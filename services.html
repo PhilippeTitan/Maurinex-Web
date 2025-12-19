@@ -52,6 +52,7 @@
     nav {
       background: rgba(0, 0, 0, 0.6);
       padding: 1rem 1.25rem;
+      min-height: 64px;
       border-bottom: 2px solid #d4850f;
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -166,11 +167,15 @@
       z-index: 1260;
     }
 
-    /* Centered mobile menu hexagon */
-    .menu-hex { position: absolute; left: 50%; top: 0.6rem; transform: translateX(-50%); z-index: 1255; }
+    /* Centered mobile menu hexagon (mobile-only) */
+    .menu-hex { display: none; position: absolute; left: 50%; top: 0.6rem; transform: translateX(-50%); z-index: 1255; }
+    body.is-mobile .menu-hex { display: block; }
     .menu-hex button {
-      position: relative; width: 56px; height: 64px; background: transparent; border: none; cursor: pointer; display:flex; align-items:center; justify-content:center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      position: relative; width: 56px; height: 64px; background: transparent; border: none; cursor: pointer; display:flex; align-items:center; justify-content:center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index: 3;
     }
+    .menu-hex button::before{ content: ''; position: absolute; inset: -100%; background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); opacity: 0.6; z-index: 1; pointer-events:none; }
+    .menu-hex button::after{ content: ''; position: absolute; inset: 4px; background: rgba(10,10,10,0.95); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:2; }
+    .menu-hex button span { position: relative; z-index: 10; color: #ff8c00; font-weight: 800; }
     .menu-dropdown { position: absolute; left: 50%; transform: translateX(-50%); top: 74px; display:none; gap:10px; flex-direction:column; align-items:center; }
     .menu-dropdown button { width:48px; height:54px; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border: none; background: linear-gradient(135deg,#ffd700,#ff8c00); color:#000; font-weight:800; }
     .menu-dropdown.open { display:flex; }
@@ -1384,6 +1389,8 @@
     /* Enable scrolling on mobile. Keep legacy iOS momentum hint but provide modern fallbacks. */
     body.is-mobile { overflow: auto; touch-action: pan-y; overscroll-behavior-y: contain; /* -webkit-overflow-scrolling: touch; (iOS only legacy) */ }
     .mobile-service-list { max-width: 1000px; margin: 0 auto; max-height: none; overflow: visible; touch-action: pan-y; overscroll-behavior-y: contain; padding-bottom: 2rem; }
+    /* Prevent service cards from appearing clickable on mobile */
+    body.is-mobile .service-card { cursor: default; }
     .mobile-service-section { border-bottom: 1px solid rgba(212,133,15,0.04); padding-bottom: 0.8rem; }
     .mobile-service-item { transition: box-shadow 160ms ease, transform 160ms ease; }
     .mobile-service-item:focus, .mobile-service-item:hover { box-shadow: 0 8px 30px rgba(212,133,15,0.08); transform: translateY(-2px); }
@@ -2201,6 +2208,8 @@
       card.style.cursor = 'pointer';
       card.setAttribute('tabindex', '0');
       card.addEventListener('click', (e) => {
+        // On mobile the cards are static and should not open the detail panel
+        if (document.body.classList.contains('is-mobile')) return;
         if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === i) {
           closeDetail();
         } else {
@@ -2208,6 +2217,7 @@
         }
       });
       card.addEventListener('keydown', (e) => {
+        if (document.body.classList.contains('is-mobile')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === i) {
@@ -2279,6 +2289,11 @@
     function updateDeviceClass() {
       const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
       document.body.classList.toggle('is-mobile', isMobile);
+      // update card tabbable state for accessibility
+      try{
+        const cs = Array.from(document.querySelectorAll('.service-card'));
+        cs.forEach(c=>{ if(isMobile){ c.setAttribute('tabindex','-1'); c.style.cursor = 'default'; } else { c.setAttribute('tabindex','0'); c.style.cursor = 'pointer'; } });
+      }catch(e){}
     }
     updateDeviceClass();
     window.addEventListener('resize', updateDeviceClass);
@@ -2395,8 +2410,6 @@
 
               // clicking a mobile list item opens the detail panel for that service group
               item.setAttribute('tabindex','0');
-              item.addEventListener('click', ()=> openDetail(idx));
-              item.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(idx); } });
 
               section.appendChild(item);
 
