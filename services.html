@@ -2333,11 +2333,8 @@ body.is-mobile .menu-hex {
 
           if(!cardsFlat.length) return;
 
-          // Filter cards to preferred mobile subset (UI / digital product / visual / creative & identity)
-          const keywords = ['ui','ux','product','produc','digital','digi','visual','vis','creative','identity','design'];
-          const kwRegex = new RegExp('(' + keywords.join('|') + ')','i');
-          const filteredCards = cardsFlat.filter(c => kwRegex.test((c.h3||'') + ' ' + (c.title||'') + ' ' + (c.description||'') + ' ' + (c.subtitle||'')));
-          const cardsToRender = filteredCards.length ? filteredCards : cardsFlat; // fallback to all if none match
+          // Render all flattened detail cards for mobile (no keyword filtering)
+          const cardsToRender = cardsFlat;
 
           // Hide original carousel container but keep it in DOM for desktop
           if(cardsContainer) cardsContainer.style.display = 'none';
