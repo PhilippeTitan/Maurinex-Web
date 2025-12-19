@@ -161,10 +161,19 @@
     /* Language selector - Premium Hexagon with Animated Glow */
     .lang-selector {
       position: absolute;
-      right: 6rem;
+      right: 2.5rem;
       top: 0.6rem;
       z-index: 1260;
     }
+
+    /* Centered mobile menu hexagon */
+    .menu-hex { position: absolute; left: 50%; top: 0.6rem; transform: translateX(-50%); z-index: 1255; }
+    .menu-hex button {
+      position: relative; width: 56px; height: 64px; background: transparent; border: none; cursor: pointer; display:flex; align-items:center; justify-content:center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+    .menu-dropdown { position: absolute; left: 50%; transform: translateX(-50%); top: 74px; display:none; gap:10px; flex-direction:column; align-items:center; }
+    .menu-dropdown button { width:48px; height:54px; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border: none; background: linear-gradient(135deg,#ffd700,#ff8c00); color:#000; font-weight:800; }
+    .menu-dropdown.open { display:flex; }
 
     .lang-selector button#langToggle {
       position: relative;
@@ -1406,6 +1415,15 @@
       <a href="about.html" data-i18n="nav.about">About</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </div>
+    <!-- Centered mobile menu hexagon -->
+    <div class="menu-hex" id="menuHex" aria-hidden="false">
+      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>☷</span></button>
+      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
+        <button data-href="index.html">Home</button>
+        <button data-href="about.html">About</button>
+        <button data-href="contact.html">Contact</button>
+      </div>
+    </div>
     <div class="lang-selector" id="langSelector">
       <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
       <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
@@ -1414,7 +1432,6 @@
         <button data-lang="es"><span>ES</span></button>
       </div>
     </div>
-    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileServicesDropdown">Menu ▾</button>
   </nav>
   <div id="mobileServicesDropdown" class="mobile-services-dropdown" aria-hidden="true">
     <a href="index.html">Home</a>
@@ -2226,82 +2243,38 @@
       disablePanelFocus();
     }
 
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-    const mobileServicesDropdown = document.getElementById('mobileServicesDropdown');
-    
-    if (mobileMenuToggle && mobileServicesDropdown) {
-      mobileMenuToggle.addEventListener('click', (e) => {
-        const open = mobileServicesDropdown.classList.toggle('open');
-        mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        mobileServicesDropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
-        
-        if (open) {
-          const rect = mobileMenuToggle.getBoundingClientRect();
-          const scrollY = window.scrollY || window.pageYOffset || 0;
-          const topPx = Math.max(rect.bottom + scrollY, 8);
-          mobileServicesDropdown.style.position = 'absolute';
-          mobileServicesDropdown.style.top = topPx + 'px';
-          mobileServicesDropdown.style.right = '0px';
-          
-          const footer = document.querySelector('footer');
-          if (footer) {
-            const footerTop = footer.getBoundingClientRect().top + scrollY;
-            const available = Math.max(120, footerTop - topPx - 12);
-            mobileServicesDropdown.style.maxHeight = available + 'px';
-          } else {
-            mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
-          }
-        } else {
-          mobileServicesDropdown.style.position = '';
-          mobileServicesDropdown.style.top = '';
-          mobileServicesDropdown.style.right = '';
-          mobileServicesDropdown.style.maxHeight = '';
-        }
-      });
-      
-      window.addEventListener('resize', () => {
-        if (!mobileServicesDropdown.classList.contains('open')) return;
-        const rect = mobileMenuToggle.getBoundingClientRect();
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-        const topPx = Math.max(rect.bottom + scrollY, 8);
-        mobileServicesDropdown.style.top = topPx + 'px';
-        mobileServicesDropdown.style.right = '0px';
-        
-        const footer = document.querySelector('footer');
-        if (footer) {
-          const footerTop = footer.getBoundingClientRect().top + scrollY;
-          const available = Math.max(120, footerTop - topPx - 12);
-          mobileServicesDropdown.style.maxHeight = available + 'px';
-        } else {
-          mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
-        }
-      });
-      
-      document.addEventListener('click', (e) => {
-        if (!mobileServicesDropdown.classList.contains('open')) return;
-        if (e.target === mobileMenuToggle || mobileServicesDropdown.contains(e.target)) return;
-        mobileServicesDropdown.classList.remove('open');
-        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        mobileServicesDropdown.setAttribute('aria-hidden', 'true');
-      });
-      
-      function pruneCurrentPageFromDropdown() {
-        try {
-          const links = Array.from(mobileServicesDropdown.querySelectorAll('a'));
-          const raw = window.location.pathname.split('/').pop();
-          const current = raw && raw.length ? raw : 'index.html';
-          links.forEach(a => {
-            const href = a.getAttribute('href') || '';
-            const name = href.split('/').pop();
-            if (!name) return;
-            if (name === current) {
-              a.remove();
-            }
-          });
-        } catch (e) {}
+    // New centered hex menu for mobile
+    (function(){
+      const menuToggle = document.getElementById('menuToggle');
+      const menuDropdown = document.getElementById('menuDropdown');
+      if(!menuToggle || !menuDropdown) return;
+
+      function openMenu(){
+        menuDropdown.classList.add('open');
+        menuDropdown.setAttribute('aria-hidden','false');
+        menuToggle.setAttribute('aria-expanded','true');
+        // focus first button
+        const first = menuDropdown.querySelector('button'); if(first) first.focus();
       }
-      pruneCurrentPageFromDropdown();
-    }
+      function closeMenu(){
+        menuDropdown.classList.remove('open');
+        menuDropdown.setAttribute('aria-hidden','true');
+        menuToggle.setAttribute('aria-expanded','false');
+        try{ menuToggle.focus(); }catch(e){}
+      }
+
+      menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
+
+      menuDropdown.addEventListener('click', (e)=>{
+        const b = e.target.closest('button[data-href]');
+        if(!b) return;
+        const href = b.getAttribute('data-href');
+        if(href) location.href = href;
+      });
+
+      document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
+    })();
 
     function updateDeviceClass() {
       const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
