@@ -1850,28 +1850,26 @@
             dot.addEventListener('click', (ev) => { ev.preventDefault(); showNestedSlide(slide, i); });
           });
 
-          // Touch swipe handlers for nested carousel
-          nested.addEventListener('touchstart', (e) => { nested._touchStartX = e.changedTouches[0].screenX; }, {passive:true});
-          nested.addEventListener('touchend', (e) => {
-            const x = e.changedTouches[0].screenX;
-            const start = nested._touchStartX || 0;
-            if(x < start - 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) + 1);
-            if(x > start + 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) - 1);
-          }, {passive:true});
+          // Touch swipe handlers for nested carousel (conditional)
+          if (!document.body.classList.contains('is-mobile')) {
+            nested.addEventListener('touchstart', (e) => { nested._touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+            nested.addEventListener('touchend', (e) => {
+              const x = e.changedTouches[0].screenX;
+              const start = nested._touchStartX || 0;
+              if(x < start - 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) + 1);
+              if(x > start + 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) - 1);
+            }, {passive:true});
+          }
         }
       });
 
-      createIndicators(detailCarouselCount);
-      updateDetailVisuals(); // Apply the classes immediately
-
-      // Swipe handlers
       if (!document.body.classList.contains('is-mobile')) {
+        createIndicators(detailCarouselCount);
+        updateDetailVisuals(); // Apply the classes immediately
+        // Swipe handlers
         detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
         detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
-      }
-      
-      // Keyboard
-      if (!document.body.classList.contains('is-mobile')) {
+        // Keyboard
         document.addEventListener('keydown', detailCarouselKeydown);
       }
     }
@@ -1993,7 +1991,9 @@
           slide.classList.add('d-hidden');
         }
       });
-      // Do not update indicators for instant changes
+      if (!document.body.classList.contains('is-mobile')) {
+        updateIndicators(detailCarouselIndex);
+      }
     }
 
     function showDetailSlide(i){
@@ -2088,6 +2088,31 @@
 
 
 
+
+    function createIndicators(count){
+      destroyIndicators();
+      const wrap = document.createElement('div');
+      wrap.className = 'detail-carousel-indicators';
+      for(let i=0;i<count;i++){
+        const d = document.createElement('div'); d.className='dot';
+        if(i===0) d.classList.add('active');
+        d.dataset.index = i;
+        d.addEventListener('click', ()=> showDetailSlide(i));
+        wrap.appendChild(d);
+      }
+      const panel = document.querySelector('.detail-panel');
+      if(panel) panel.appendChild(wrap);
+    }
+
+    function destroyIndicators(){
+      const existing = document.querySelectorAll('.detail-carousel-indicators');
+      existing.forEach(e=>e.remove());
+    }
+
+    function updateIndicators(idx){
+      const dots = document.querySelectorAll('.detail-carousel-indicators .dot');
+      dots.forEach(d=>d.classList.toggle('active', Number(d.dataset.index)===idx));
+    }
 
     /* Outside pager removed — nested carousels used instead */
 
