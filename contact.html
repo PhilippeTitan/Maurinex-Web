@@ -243,6 +243,18 @@
       }catch(e){}
     })();
   </script>
+  </script>
+  <style id="normalize-header">
+    /* Shared header normalization: keeps brand and hex controls vertically aligned */
+    .brand { left: 1rem; top: 0.6rem; }
+    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
+    .lang-selector { right: 1rem; top: 1rem; }
+    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
+  </style>
+  <script>
+    window.siteBrandName = window.siteBrandName || 'Maurinex';
+    document.addEventListener('DOMContentLoaded', function(){ try{ const b = document.querySelector('.brand .logo'); if(b) b.textContent = window.siteBrandName; }catch(e){} });
+  </script>
 </head>
 <body>
   <nav class="site-header">
