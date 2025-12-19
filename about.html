@@ -35,12 +35,13 @@
       margin-top: 0.6rem;
       text-align: left;
     }
-    .lang-selector {
-      position: absolute;
-      right: 5.5rem;
-      top: 1rem; /* Aligned with mobile menu hex */
-      z-index: 1260;
-    }    .lang-selector button#langToggle {
+    .lang-selector { 
+      position: absolute; 
+      right: 5.5rem; 
+      top: 0.6rem;
+      z-index: 1260; 
+    }
+    .lang-selector button#langToggle {
       position: relative;
       width: 56px;
       height: 64px;
@@ -308,20 +309,18 @@
     @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
     @media (max-width: 700px) {
       /* Mobile Header Layout */
-      nav { /* Keep nav as position: relative for absolute children */
-        justify-content: center; /* Center main content if any */
+      nav {
+        justify-content: space-between;
         gap: 0;
       }
       .brand {
-        position: absolute; /* Explicitly absolute */
-        left: 1rem; /* Consistent left padding */
-        top: 1rem; /* Consistent top alignment */
-        padding-left: 0;
+        position: static; /* Make it a flex item */
+        padding-left: 0; /* Adjust padding if needed */
       }
       .lang-selector {
-        position: absolute; /* Explicitly absolute */
-        right: 1rem; /* Consistent right padding */
-        top: 1rem; /* Consistent top alignment */
+        position: static; /* Make it a flex item */
+        top: auto; /* Reset desktop absolute top */
+        right: auto; /* Reset desktop absolute right */
       }
       /* Mobile Language Switcher Text */
       .lang-selector button#langToggle span {
@@ -334,9 +333,9 @@
       /* Mobile menu hex display and positioning */
       .menu-hex {
         display: block; /* Ensure it's visible on mobile */
-        position: absolute; /* Already absolute */
+        position: absolute;
         left: 50%;
-        top: 1rem; /* Consistent top alignment */
+        top: 1rem;
         transform: translateX(-50%);
         z-index: 1255;
       }
