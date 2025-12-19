@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
   <title>Home — Maurinex Web</title>
+  <script>/* opt-in page transitions: JS enables CSS fade only when JS runs */(function(){try{document.documentElement.classList.add('page-transitions');}catch(e){}})();</script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { height: 100%; }
@@ -168,8 +169,8 @@
       pointer-events: auto;
     }
 
-    /* Page fade-in on load */
-    body {
+    /* Page fade-in on load — only when JS opts in */
+    html.page-transitions body {
       opacity: 0;
     }
   </style>
