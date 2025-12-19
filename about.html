@@ -277,9 +277,56 @@
       100% { color: #e8d48a; text-shadow: none; transform: translateY(0) scale(1); }
     }
     @media (max-width:700px) {
-      /* Reduce the about box by ~10% on small screens and ensure the page scrolls
-         rather than the box. Provide broader scrollbar-hiding rules for older
-         Chrome/Safari/Blink-based browsers that don't support `scrollbar-width`. */
+      /* Mobile Header Layout */
+      nav {
+        justify-content: space-between;
+        position: relative;
+        gap: 0;
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+      
+      .brand {
+        position: static;
+        padding-left: 0;
+      }
+      
+      .lang-selector {
+        position: absolute;
+        right: 1rem;
+        top: auto;
+        bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
+      }
+      
+      /* Mobile Language Switcher Text */
+      .lang-selector button#langToggle span {
+        color: #000;
+        text-shadow: none;
+      }
+      .lang-dropdown button span {
+        color: #000;
+      }
+      
+      .menu-hex {
+        display: block !important;
+        position: absolute;
+        left: 50%;
+        top: auto;
+        bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
+        transform: translateX(-50%);
+        z-index: 1255;
+      }
+      
+      /* desktop nav links (site-nav) should be hidden on mobile */
+      .site-nav { display: none !important; }
+      
+      .lang-dropdown {
+        left: auto;
+        right: 0;
+        transform: translateX(0) translateY(-10px);
+      }
+
+      /* About page specific styles */
       .about-copy {
         max-width: 864px; /* 960 * 0.9 */
         width: calc(100% - 2.4rem);
@@ -299,61 +346,6 @@
       }
 
       .lead::first-letter { font-size: 2.6rem; }
-    }
-    footer { background: rgba(0,0,0,0.8); padding:1rem 1.5rem; text-align:center; border-top:2px solid #d4850f; color:#ffd700; letter-spacing:1px; }
-    /* mobile toggle and off-canvas panel styles */
-
-    /* entrance animation helpers (shared) */
-    .pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
-    .animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
-    @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
-    @media (max-width: 700px) {
-      /* Mobile Header Layout */
-      nav {
-        justify-content: space-between; /* This should be present */
-        position: relative;  /* Add this */
-        gap: 0; /* Keep existing */
-      }
-      
-      .brand {
-        position: static; /* As per user instruction */
-        padding-left: 0; /* Keep existing */
-      }
-      
-      .lang-selector {
-        position: absolute;  /* As per user instruction */
-        right: 1rem; /* Consistent with user instruction and current */
-        top: auto;          /* Add this */
-        bottom: -32px;      /* Add this */
-      }
-      
-      /* Mobile Language Switcher Text */
-      .lang-selector button#langToggle span {
-        color: #000; /* Keep existing */
-        text-shadow: none; /* Keep existing */
-      }
-      .lang-dropdown button span {
-        color: #000; /* Keep existing */
-      }
-      
-      .menu-hex {
-        display: block; /* Keep existing */
-        position: absolute;  /* Keep absolute */
-        left: 50%; /* Keep existing */
-        top: auto;           /* Add this */
-        bottom: -32px;       /* Add this */
-        transform: translateX(-50%); /* Keep existing */
-        z-index: 1255; /* Keep existing */
-      }
-      
-      /* desktop nav links (site-nav) should be hidden on mobile */
-      .site-nav { display: none !important; } /* Keep existing */
-      
-      .lang-dropdown {
-        left: auto; /* Keep existing */
-        right: 0;   /* Keep existing */
-        transform: translateX(0) translateY(-10px); /* Keep existing */
-      }
     }
   </style>
   <script>

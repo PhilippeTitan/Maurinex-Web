@@ -186,6 +186,8 @@
         justify-content: space-between; /* As per user instruction */
         position: relative;  /* Add this */
         gap: 0; /* Keep existing */
+        padding-top: 1.5rem; /* Adjust this to bring header down */
+        padding-bottom: 1.5rem; /* Adjust for consistency */
       }
       
       .brand {
@@ -196,8 +198,8 @@
       .lang-selector {
         position: absolute;  /* As per user instruction */
         right: 1rem; /* Consistent with user instruction and current */
-        top: auto;          /* Add this */
-        bottom: -32px;      /* Add this */
+        top: auto;           /* Aligns with header bottom */
+        bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
       }
       
       /* Mobile Language Switcher Text */
@@ -213,8 +215,8 @@
         display: block; /* Keep existing */
         position: absolute;  /* Keep absolute */
         left: 50%; /* Keep existing */
-        top: auto;           /* Add this */
-        bottom: -32px;       /* Add this */
+        top: auto;           /* Aligns with header bottom */
+        bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
         transform: translateX(-50%); /* Keep existing */
         z-index: 1255; /* Keep existing */
       }

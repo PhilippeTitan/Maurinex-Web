@@ -197,12 +197,12 @@
     .pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
     .animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
     @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
-    @media (max-width:700px) {
+    @media (max-width: 700px) {
       /* On small/mobile devices use the lightweight JFIF image as a
          blurred background for better visual continuity on mobile. */
       body::before {
         display: block;
-        background-image: url("assets/img/download.jfif");
+        background-image: url("assets/img/Maurinex Logo.jpeg"); /* Note: This is specific to index.html background */
         background-repeat: no-repeat;
         background-position: center 55%;
         background-size: cover;
@@ -215,21 +215,23 @@
       body { background: #050505; }
       /* Mobile Header Layout */
       nav {
-        justify-content: space-between; /* As per user instruction */
-        position: relative;  /* Add this */
-        gap: 0; /* Keep existing */
+        justify-content: space-between;
+        position: relative;
+        gap: 0;
+        padding-top: 1.5rem; /* Adjust this to bring header down */
+        padding-bottom: 1.5rem; /* Adjust for consistency */
       }
       
       .brand {
-        position: static; /* As per user instruction */
-        padding-left: 0; /* Keep existing */
+        position: static;
+        padding-left: 0;
       }
       
       .lang-selector {
-        position: absolute;  /* As per user instruction */
-        right: 1rem; /* Consistent with user instruction and current */
-        top: auto;          /* Add this */
-        bottom: -32px;      /* Add this */
+        position: absolute;
+        right: 1rem;
+        top: auto;           /* Aligns with header bottom */
+        bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
       }
       
       /* Mobile Language Switcher Text */
@@ -242,22 +244,22 @@
       }
       
       .menu-hex {
-        display: block; /* Keep existing */
+        display: block !important; /* Force visibility */
         position: absolute;  /* Keep absolute */
         left: 50%; /* Keep existing */
-        top: auto;           /* Add this */
-        bottom: -32px;       /* Add this */
+        top: auto;           /* Aligns with header bottom */
+        bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
         transform: translateX(-50%); /* Keep existing */
         z-index: 1255; /* Keep existing */
       }
       
       /* desktop nav links (site-nav) should be hidden on mobile */
-      .site-nav { display: none !important; } /* Keep existing */
+      .site-nav { display: none !important; }
       
       .lang-dropdown {
-        left: auto; /* Keep existing */
-        right: 0;   /* Keep existing */
-        transform: translateX(0) translateY(-10px); /* Keep existing */
+        left: auto;
+        right: 0;
+        transform: translateX(0) translateY(-10px);
       }
     }
   </style>

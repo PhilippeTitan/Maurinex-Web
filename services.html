@@ -208,10 +208,7 @@
     .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
     .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
     .lang-dropdown button:hover { transform: scale(1.05); }
-      flex-direction:column; 
-      box-shadow:0 8px 30px rgba(0,0,0,0.6); 
-    }
-    
+
     .lang-dropdown.open { display:flex; }
     
     .lang-dropdown button { 
@@ -2161,5 +2158,76 @@
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
   </script>
+    <script>
+      // Mobile: render full detail cards (flattened) as the main mobile view
+      (function(){
+        let mobileDetailContainer = null;
+
+        async function renderMobileDetailCards(){
+          if (!window.matchMedia) return;
+          const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+          const cardsContainer = document.querySelector('.cards-container');
+          if(!isMobile){
+            teardownMobileDetailCards();
+            return;
+          }
+          // already rendered
+          if(document.querySelector('.mobile-detail-cards')) return;
+
+          const lang = (typeof getSavedLang === 'function') ? getSavedLang() || 'fr' : 'fr';
+          let dets = [];
+          try{ dets = await getDetails(lang); }catch(e){ dets = []; }
+          if(!Array.isArray(dets) || dets.length === 0) return;
+
+          // Flatten all services from all categories into a single cards array
+          const cardsFlat = [];
+          dets.forEach(section => {
+            const iconFallback = section.icon || '';
+            (Array.isArray(section.services) ? section.services : []).forEach(svc => {
+              const card = Object.assign({}, svc);
+              if(!card.icon) card.icon = iconFallback;
+              // use h3/title normalization used by renderDetailCardsFromData
+              if(!card.h3) card.h3 = card.title || card.name || '';
+              cardsFlat.push(card);
+            });
+          });
+
+          if(!cardsFlat.length) return;
+
+          // Filter cards to preferred mobile subset (UI / digital product / visual / creative & identity)
+          const keywords = ['ui','ux','product','produc','digital','digi','visual','vis','creative','identity','design'];
+          const kwRegex = new RegExp('(' + keywords.join('|') + ')','i');
+          const filteredCards = cardsFlat.filter(c => kwRegex.test((c.h3||'') + ' ' + (c.title||'') + ' ' + (c.description||'') + ' ' + (c.subtitle||'')));
+          const cardsToRender = filteredCards.length ? filteredCards : cardsFlat; // fallback to all if none match
+
+          // Hide original carousel container but keep it in DOM for desktop
+          if(cardsContainer) cardsContainer.style.display = 'none';
+
+          // Create wrapper and inject rendered detail-cards markup
+          mobileDetailContainer = document.createElement('div');
+          mobileDetailContainer.className = 'mobile-detail-cards';
+          mobileDetailContainer.style.padding = '1rem';
+          try{
+            mobileDetailContainer.innerHTML = renderDetailCardsFromData(cardsToRender);
+          }catch(e){ mobileDetailContainer.textContent = 'Services unavailable.'; }
+
+          // Insert after cardsContainer if present, otherwise append to main
+          if(cardsContainer && cardsContainer.parentNode) cardsContainer.parentNode.insertBefore(mobileDetailContainer, cardsContainer.nextSibling);
+          else document.querySelector('main')?.appendChild(mobileDetailContainer);
+        }
+
+        function teardownMobileDetailCards(){
+          const existing = document.querySelector('.mobile-detail-cards');
+          if(existing) existing.remove();
+          const cardsContainer = document.querySelector('.cards-container');
+          if(cardsContainer) cardsContainer.style.display = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', ()=>{ renderMobileDetailCards(); });
+        window.addEventListener('resize', ()=>{ renderMobileDetailCards(); });
+        // Re-render on language / content refresh events
+        document.addEventListener('redrawNavCanvas', ()=>{ renderMobileDetailCards(); });
+      })();
+    </script>
 </body>
 </html>
