@@ -1220,34 +1220,38 @@
     }
 
     @media (max-width: 700px) {
-      .detail-card {
-        background: rgba(255, 255, 255, 0.03);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-        border: 1.5px solid rgba(255, 255, 255, 0.1);
-        /* internal left padding for mobile */
-        padding: 1.5rem 1.5rem 1.5rem 2.75rem;
-        margin-left: 0;
-        margin-bottom: 1.25rem;
-        box-sizing: border-box;
-      }
-
-      .detail-card::before {
-        left: 0.75rem;
-        width: 1rem;
-        height: 1rem;
-      }
-      
-      .detail-icon {
-        width: 48px;
-        height: 48px;
-        font-size: 1.5rem;
-      }
-      
-      .detail-card h3 {
-        font-size: 1.15rem;
-      }
-    }
+  nav {
+    justify-content: space-between;
+    position: relative;
+    gap: 0;
+  }
+  
+  .brand {
+    position: static;
+    padding-left: 0;
+  }
+  
+  .lang-selector {
+    position: absolute;
+    right: 1rem;
+    top: auto;
+    bottom: -32px;
+  }
+  
+  .menu-hex {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: -32px;
+    transform: translateX(-50%);
+    z-index: 1255;
+  }
+  
+  .site-nav {
+    display: none !important;
+  }
+}
   </style>
   <script>
     // warm translations into sessionStorage early to reduce flicker on navigation
@@ -1279,13 +1283,14 @@
         <button data-lang="es"><span>ES</span></button>
       </div>
     </div>
-    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileServicesDropdown">Menu ▾</button>
+    
+    <!-- Centered mobile menu hexagon -->
+    <div class="menu-hex" id="menuHex" aria-hidden="false">
+      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
+      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true"></div>
+    </div>
   </nav>
-  <div id="mobileServicesDropdown" class="mobile-services-dropdown" aria-hidden="true">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
+
   <main>
     <div class="cards-container">
       <div class="service-card active" data-index="0">
