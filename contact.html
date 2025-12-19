@@ -9,8 +9,8 @@
     * { margin:0; padding:0; box-sizing:border-box; }
     html, body { height:100%; overflow-x: hidden; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%); color:#f5f5f5; min-height:100vh; display:flex; flex-direction:column; }
-    nav { background: rgba(0,0,0,0.6); padding:1rem 1.25rem; border-bottom:2px solid #d4850f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:center; gap:1rem; }
-    .brand { position:absolute; left:1rem; display:flex; align-items:center; gap:0.6rem; padding-left:0.25rem; }
+    nav { background: rgba(0,0,0,0.6); padding:1rem 1.25rem; border-bottom:2px solid #d4850f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:0.6rem; padding-left:0.25rem; }
     .brand .logo { font-weight:800; font-size:1.15rem; letter-spacing:1px; background: linear-gradient(90deg,#ffd700,#ff8c00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; cursor:default; text-transform:uppercase; }
     /* per-letter colored glow for brand */
     .brand .logo { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; -webkit-text-fill-color: initial !important; color: #ffd700; }
@@ -25,18 +25,9 @@
     main { flex:1; padding:2rem 2rem; max-width:1400px; margin:0 auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
     h1 { font-size:3rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:4rem; text-align:center; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
     footer { background: rgba(0,0,0,0.8); padding:1rem 1.5rem; text-align:center; border-top:2px solid #d4850f; color:#ffd700; letter-spacing:1px; }
-    /* mobile toggle and off-canvas panel styles */
-    .mobile-menu-toggle { display: none; background: transparent; border:1px solid rgba(212,133,15,0.18); color:#ffd700; padding:0.4rem 0.6rem; border-radius:8px; cursor:pointer; font-weight:700; margin-left:auto; align-self:center; z-index:1250; }
-    /* Overlay the panel using fixed positioning so it doesn't affect page layout or cause scrollbars */
-    .mobile-services-dropdown { position: fixed; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
-    body.is-mobile .mobile-services-dropdown {
-      transition: none;
-    }
+
     .lang-selector { 
-      position: absolute; 
-      left: 50%;
-      transform: translateX(-50%);
-      top: 1rem;
+      top: 1rem; /* Keeping top for consistent vertical alignment with menu-hex */
       z-index: 1260; 
     }
 
@@ -81,11 +72,11 @@
     .lang-selector button#langToggle span {
       position: relative;
       z-index: 10;
-      color: #ff8c00;
+      color: #000;
       font-weight: 800;
       font-size: 1rem;
       letter-spacing: 1px;
-      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      text-shadow: none;
       pointer-events: none;
     }
 
@@ -93,7 +84,7 @@
     .lang-selector button#langToggle:hover::after { inset: 6px; }
 
     /* Centered mobile menu hexagon (mobile-only) */
-    .menu-hex { display: none; position: absolute; left: 50%; top: 0.6rem; transform: translateX(-50%); z-index: 1255; }
+    .menu-hex { display: none; position: absolute; left: 50%; top: 1rem; transform: translateX(-50%); z-index: 1255; }
     body.is-mobile .menu-hex { display: block; }
     .menu-hex button {
       position: relative; width: 56px; height: 64px; background: transparent; border: none; cursor: pointer; display:flex; align-items:center; justify-content:center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index: 3;
@@ -131,17 +122,17 @@
       opacity: 1; 
       pointer-events: auto; 
     }
-    .menu-dropdown.open button:nth-child(1) { /* Bottom-left */
+    .menu-dropdown.open button:nth-child(1) { /* Left */
       opacity: 1;
-      transform: translate(-100%, 50px) rotate(-15deg);
+      transform: translate(-150%, 0) rotate(-15deg);
     }
-    .menu-dropdown.open button:nth-child(2) { /* Under (center) */
+    .menu-dropdown.open button:nth-child(2) { /* Middle */
       opacity: 1;
-      transform: translate(-50%, 90px);
+      transform: translate(-50%, 0);
     }
-    .menu-dropdown.open button:nth-child(3) { /* Bottom-right */
+    .menu-dropdown.open button:nth-child(3) { /* Right */
       opacity: 1;
-      transform: translate(0%, 50px) rotate(15deg);
+      transform: translate(50%, 0) rotate(15deg);
     }
 
     .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
@@ -153,8 +144,8 @@
     body.is-mobile .lang-dropdown button {
       transition: none;
     }
-    .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
-    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: transparent; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    .lang-dropdown button span { position: relative; z-index: 10; color: #000; pointer-events: none; }
+    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
     body.is-mobile .lang-dropdown button::before {
       transition: none;
     }
@@ -164,7 +155,7 @@
     .mobile-services-dropdown a { display:block; color:#ffd700; padding:0.9rem 0.6rem; text-decoration:none; border-bottom:1px solid rgba(212,133,15,0.03); }
     .mobile-services-dropdown a:hover { background: rgba(255,140,52,0.03); color:#ffb347; }
 
-    @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} body.is-mobile .mobile-menu-toggle { display:inline-block; } body.is-mobile .site-nav { display:none !important; } }
+    @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
     /* contact block styling */
     .contact-info { margin-top: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(212,133,15,0.06); width: 100%; max-width:720px; text-align:left; box-shadow: 0 14px 40px rgba(0,0,0,0.55); }
     .contact-info .contact-row { display:flex; gap:1rem; align-items:center; margin:0.45rem 0; font-size:1.06rem; color:#efe6c2; }
@@ -213,14 +204,9 @@
         <button data-lang="es"><span>ES</span></button>
       </div>
     </div>
-    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileServicesDropdown">Menu ▾</button>
+
   </nav>
-  <div id="mobileServicesDropdown" class="mobile-services-dropdown" aria-hidden="true">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </div>
+
   <main>
     <h1 data-i18n="h1.title">Get in Touch</h1>
     <p data-i18n="main.lead">We're available by email and WhatsApp — typically respond within 24 hours.</p>
