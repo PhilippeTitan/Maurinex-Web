@@ -110,48 +110,55 @@
     .menu-hex button::after{ content: ''; position: absolute; inset: 4px; background: rgba(10,10,10,0.95); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:2; }
     .menu-hex button span { position: relative; z-index: 10; color: #ff8c00; font-weight: 800; }
 
-    .menu-dropdown { 
-      position: absolute; 
-      left: 50%; 
-      transform: translateX(-50%); 
-      top: 74px; 
-      display: block; /* Use block to allow absolute positioning of children */
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index:1250; 
-    }
-    .menu-dropdown button { 
-      position: absolute; /* Absolute position for individual button movement */
-      width:48px; 
-      height:54px; 
-      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
-      border: none; 
-      background: linear-gradient(135deg,#ffd700,#ff8c00); 
-      color:#000; 
-      font-weight:800; 
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
-      opacity: 0; /* Initially hidden */
-      transform: translate(-50%, 0); /* Centered horizontally, at dropdown's top */
-    }
-    /* Define positions for the open state */
-    .menu-dropdown.open { 
-      opacity: 1; 
-      pointer-events: auto; 
-    }
-    .menu-dropdown.open button:nth-child(1) { /* Left */
-      opacity: 1;
-      transform: translate(-150%, 0) rotate(-15deg);
-    }
-    .menu-dropdown.open button:nth-child(2) { /* Middle */
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-    .menu-dropdown.open button:nth-child(3) { /* Right */
-      opacity: 1;
-      transform: translate(50%, 0) rotate(15deg);
-    }
-
+        .menu-dropdown {
+          display: flex; /* Change from block to flex */
+          flex-direction: row; /* Horizontal layout */
+          justify-content: center; /* Center items horizontally */
+          align-items: center; /* Center items vertically */
+          gap: 1.2rem; /* Spacing between links */
+          padding: 0.8rem 1rem; /* Padding for the container */
+          background: rgba(0, 0, 0, 0.8); /* Background for the dropdown */
+          border-radius: 8px; /* Rounded corners */
+          min-width: 280px; /* Minimum width */
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+          /* Resetting hex-specific absolute positioning to fit new layout */
+          position: absolute; /* Keep absolute for positioning relative to nav */
+          left: 50%;
+          transform: translateX(-50%) translateY(-10px); /* Center horizontally */
+          top: 74px; /* Position below menu hex */
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.3s ease, transform 0.3s ease;
+          z-index: 1250;
+        }
+    
+        .menu-dropdown.open {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translateX(-50%) translateY(0); /* Animate into view */
+        }
+    
+        /* Style for the dynamically generated links */
+        .menu-dropdown a {
+          color: #ffd700;
+          text-decoration: none;
+          font-size: 1rem;
+          font-weight: 600;
+          letter-spacing: 1px;
+          padding: 0.4rem 0.8rem;
+          border-radius: 6px;
+          transition: all 0.2s ease;
+        }
+    
+        .menu-dropdown a:hover {
+          background: rgba(255, 215, 0, 0.1);
+          color: #ffb347;
+        }
+    
+        /* Hide old buttons if they exist */
+        .menu-dropdown button {
+            display: none;
+        }
     /* Vertical Stack Dropdown */
     .lang-dropdown {
       position: absolute;
@@ -334,6 +341,11 @@
       }
       /* desktop nav links (site-nav) should be hidden on mobile */
       .site-nav { display: none !important; }
+      .lang-dropdown {
+        left: auto; /* reset left */
+        right: 0;   /* align to right */
+        transform: translateX(0) translateY(-10px); /* reset horizontal transform */
+      }
     }
   </style>
   <script>
@@ -440,19 +452,46 @@
   </main>
   
     <script>
-    // New centered hex menu for mobile
+    // New centered hex menu for mobile (updated to traditional links)
     (function(){
       const menuToggle = document.getElementById('menuToggle');
       const menuDropdown = document.getElementById('menuDropdown');
       if(!menuToggle || !menuDropdown) return;
 
+      const menuItems = [
+        { href: 'index.html', text: 'Home' },
+        { href: 'services.html', text: 'Services' },
+        { href: 'about.html', text: 'About' },
+        { href: 'contact.html', text: 'Contact' }
+      ];
+
+      function getCurrentPageFileName() {
+        const path = window.location.pathname.split('/').pop();
+        return path || 'index.html'; // Default to index.html if path is empty
+      }
+
+      function populateMenuDropdown() {
+        const currentPage = getCurrentPageFileName();
+        menuDropdown.innerHTML = ''; // Clear existing content
+
+        menuItems.forEach(item => {
+          if (item.href !== currentPage) {
+            const link = document.createElement('a');
+            link.setAttribute('href', item.href);
+            link.textContent = item.text;
+            menuDropdown.appendChild(link);
+          }
+        });
+      }
+
       function openMenu(){
+        populateMenuDropdown(); // Ensure dropdown is fresh before opening
         menuDropdown.classList.add('open');
         menuDropdown.setAttribute('aria-hidden','false');
         if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
         menuToggle.setAttribute('aria-expanded','true');
-        // focus first button
-        const first = menuDropdown.querySelector('button'); if(first) first.focus();
+        // focus first link
+        const first = menuDropdown.querySelector('a'); if(first) first.focus();
       }
       function closeMenu(){
         menuDropdown.classList.remove('open');
@@ -465,15 +504,18 @@
       menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
 
       menuDropdown.addEventListener('click', (e)=>{
-        const b = e.target.closest('button[data-href]');
-        if(!b) return;
-        const href = b.getAttribute('data-href');
+        const a = e.target.closest('a[href]'); // Now looking for 'a' tags
+        if(!a) return;
+        const href = a.getAttribute('href');
         if(href) location.href = href;
       });
 
       document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
       document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
+
+      document.addEventListener('DOMContentLoaded', populateMenuDropdown); // Initial population
     })();
+
   </script>
   <script>
     // language selection handler for About page
@@ -573,15 +615,13 @@
       document.addEventListener('DOMContentLoaded', ()=>{
         const btn = document.getElementById('langToggle');
         const dd = document.getElementById('langDropdown');
+        const availableLangs = ['fr', 'en', 'es']; // Define available languages
+
         if (btn && dd){
-          // helper to close dropdown safely: ensure focus is moved off any inner element first
           function closeDropdown(){
-            try{
-              if (dd.contains(document.activeElement)) btn.focus();
-            }catch(e){}
+            try{ if (dd.contains(document.activeElement)) btn.focus(); }catch(e){}
             dd.classList.remove('open');
             btn.setAttribute('aria-expanded','false');
-            // prefer inert if available to fully block interaction
             if ('inert' in HTMLElement.prototype) dd.inert = true;
             dd.setAttribute('aria-hidden','true');
           }
@@ -591,37 +631,44 @@
             btn.setAttribute('aria-expanded','true');
             if ('inert' in HTMLElement.prototype) dd.inert = false;
             dd.setAttribute('aria-hidden','false');
-            // optionally focus first choice for keyboard users
             const first = dd.querySelector('button[data-lang]');
             if (first) first.focus();
           }
 
+          function renderLangDropdown(currentLang){
+            dd.innerHTML = ''; // Clear existing buttons
+            availableLangs.forEach(lang => {
+              if (lang !== currentLang) {
+                const button = document.createElement('button');
+                button.setAttribute('data-lang', lang);
+                const span = document.createElement('span');
+                span.textContent = lang.toUpperCase();
+                button.appendChild(span);
+                dd.appendChild(button);
+              }
+            });
+          }
+
           btn.addEventListener('click', ()=>{
             const isOpen = dd.classList.toggle('open');
-            if (isOpen) {
-              openDropdown();
-            } else {
-              closeDropdown();
-            }
+            if (isOpen) openDropdown();
+            else closeDropdown();
           });
 
-          // handle selection inside dropdown
-          dd.addEventListener('click',(e)=>{
+          dd.addEventListener('click', (e)=>{
             const t = e.target.closest('button[data-lang]');
             if (!t) return;
-            // apply language then move focus back to toggle BEFORE hiding
-            applyLang(t.getAttribute('data-lang'));
+            const newLang = t.getAttribute('data-lang');
+            applyLang(newLang); // Call applyLang with the new language
             try{ t.blur(); }catch(e){}
-            // move focus to toggle to avoid aria-hidden conflict
             try{ btn.focus(); }catch(e){}
-            // now close safely
             if ('inert' in HTMLElement.prototype) dd.inert = true;
             dd.classList.remove('open');
             btn.setAttribute('aria-expanded','false');
             dd.setAttribute('aria-hidden','true');
+            renderLangDropdown(newLang); // Re-render dropdown after selection
           });
 
-          // keyboard support: Escape closes dropdown and returns focus
           dd.addEventListener('keydown', (e)=>{
             if (e.key === 'Escape' || e.key === 'Esc'){
               e.preventDefault();
@@ -629,14 +676,17 @@
             }
           });
 
-          // close if clicking outside
           document.addEventListener('click', (e)=>{
             if (!dd.classList.contains('open')) return;
             if (e.target === btn || dd.contains(e.target)) return;
             closeDropdown();
           });
+
+          // Initial render of dropdown
+          const initialLang = getSavedLang() || 'fr';
+          applyLang(initialLang); // Apply initial language
+          renderLangDropdown(initialLang); // Render dropdown based on initial language
         }
-        applyLang(getSavedLang()||'fr');
       });
     })();
   </script>
