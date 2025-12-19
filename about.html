@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>About — Maurinex Web</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; overflow-x: hidden; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%); color:#f5f5f5; min-height:100vh; display:flex; flex-direction:column; }
+    nav { background: rgba(0,0,0,0.6); padding:1rem 1.25rem; border-bottom:2px solid #d4850f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:center; gap:1rem; }
+    .brand { position:absolute; left:1rem; display:flex; align-items:center; gap:0.6rem; padding-left:0.25rem; }
+    .brand .logo { font-weight:800; font-size:1.15rem; letter-spacing:1px; background: linear-gradient(90deg,#ffd700,#ff8c00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; cursor:default; text-transform:uppercase; }
+    /* per-letter colored glow for brand */
+    .brand .logo { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; -webkit-text-fill-color: initial !important; color: #ffd700; }
+    .brand .logo .char { display:inline-block; font-weight:800; text-transform:uppercase; -webkit-text-fill-color: unset; }
+    .site-nav { display:flex; align-items:center; justify-content:center; gap:1.25rem; }
+    /* allow the nav highlight canvas to be positioned relative to the nav */
+    .site-nav { position: relative; }
+    .site-nav a { color:#ffd700; text-decoration:none; margin:0 0.6rem; font-size:1rem; font-weight:600; letter-spacing:1px; transition: color 220ms ease, transform 220ms ease; text-transform:uppercase; padding:0.35rem 0.45rem; border-radius:6px; }
+    main { flex:1; padding:2rem 2rem; max-width:1400px; margin:0 auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    h1 { font-size:3rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:4rem; text-align:center; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
+    /* About text presentation: centered container with a subtle glass panel and typographic lead style */
+    .about-copy {
+      max-width: 960px;
+      width: calc(100% - 2rem);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(212,133,15,0.04);
+      padding: 1.6rem 1.75rem;
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+    /* Language selector - Premium Hexagon with Animated Glow */
+    .lang-selector { 
+      position: absolute; 
+      right: 6rem; 
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1260; 
+    }
+
+    .lang-selector button#langToggle {
+      position: relative;
+      width: 56px;
+      height: 64px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      z-index: 3;
+    }
+
+    .lang-selector button#langToggle::before {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+      animation: langRotate 3s linear infinite;
+      opacity: 0.6;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .lang-selector button#langToggle::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: rgba(10, 10, 10, 0.95);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    /* Text wrapper to ensure label sits above pseudo-elements */
+    .lang-selector button#langToggle span {
+      position: relative;
+      z-index: 10;
+      color: #ff8c00;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      pointer-events: none;
+    }
+
+    .lang-selector button#langToggle:hover::before {
+      animation-duration: 1s;
+      opacity: 1;
+    }
+
+    .lang-selector button#langToggle:hover::after {
+      inset: 6px;
+    }
+
+    @keyframes langRotate { to { transform: rotate(360deg); } }
+
+    /* Vertical Stack Dropdown */
+    .lang-dropdown {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 1250;
+      box-shadow: none;
+    }
+
+    .lang-dropdown.open { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+    .lang-dropdown button {
+      position: relative;
+      width: 56px;
+      height: 64px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      padding: 0;
+      text-align: center;
+    }
+
+    .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
+
+    .lang-dropdown button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: all 0.3s ease;
+      z-index: 0;
+    }
+
+    .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255, 215, 0, 0.6)); }
+    .lang-dropdown button:hover { transform: scale(1.05); }
+    .about-copy .accent-bar { height:4px; width:72px; background: linear-gradient(90deg,#ffd700,#ff8c00); border-radius:3px; margin-bottom:0.9rem; box-shadow: 0 8px 20px rgba(212,133,15,0.08); }
+    .lead {
+      color: #e8d48a;
+      font-size: 1.05rem;
+      line-height: 1.78;
+      letter-spacing: 0.2px;
+      margin: 0;
+      font-weight: 400;
+    }
+    /* Per-word golden flash animation — words animate in with a small flash then settle to final color */
+    .lead .word {
+      display: inline-block;
+      white-space: pre;
+      opacity: 1;
+      transition: all 0.3s ease;
+    }
+
+    /* Particle Glow Dissolve - OUT animation */
+    .lead .word.particle-glow-out {
+      animation: particleGlowOut 600ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+     @keyframes particleGlowOut {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Particle Glow Dissolve - IN animation */
+    .lead .word.particle-glow-in {
+      animation: particleGlowIn 600ms cubic-bezier(0, 0, 0.2, 1) forwards;
+    }
+
+     @keyframes particleGlowIn {
+      0% {
+        opacity: 0;
+        filter: blur(20px) brightness(0.8);
+        transform: translateY(30px) scale(0.7);
+        color: #ffd700;
+        text-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+      }
+      25% {
+        opacity: 0.5;
+        filter: blur(8px) brightness(1.3);
+        transform: translateY(15px) scale(0.9);
+        color: #ff8c00;
+        text-shadow: 0 0 45px rgba(255, 140, 52, 0.9);
+      }
+      50% {
+        opacity: 0.9;
+        filter: blur(2px) brightness(2);
+        transform: translateY(5px) scale(1.2);
+        color: #fff;
+        text-shadow: 0 0 35px rgba(255, 200, 80, 1), 0 0 60px rgba(255, 140, 52, 0.6);
+      }
+      75% {
+        opacity: 1;
+        filter: blur(0) brightness(1.5);
+        transform: translateY(2px) scale(1.1);
+        color: #ffd700;
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: translateY(0) scale(1);
+        color: #e8d48a;
+        text-shadow: none;
+      }
+    }
+    @media (max-width:700px) {
+      /* Reduce the about box by ~10% on small screens and ensure the page scrolls
+         rather than the box. Provide broader scrollbar-hiding rules for older
+         Chrome/Safari/Blink-based browsers that don't support `scrollbar-width`. */
+      .about-copy {
+        max-width: 864px; /* 960 * 0.9 */
+        width: calc(100% - 2.4rem);
+        padding: 1.1rem 1.2rem;
+        font-size: 0.98rem;
+        overflow-y: visible; /* allow page to scroll rather than the box */
+        -ms-overflow-style: none; /* IE/Edge */
+      }
+      /* WebKit/Blink: hide scrollbar visuals by collapsing width/track/thumb */
+      .about-copy::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
+      .about-copy::-webkit-scrollbar-thumb { background: transparent; }
+      .about-copy::-webkit-scrollbar-track { background: transparent; }
+
+      /* leave `scrollbar-width` as a progressive enhancement but don't rely on it */
+      @supports (scrollbar-width: none) {
+        .about-copy { scrollbar-width: none; }
+      }
+
+      .lead::first-letter { font-size: 2.6rem; }
+    }
+    footer { background: rgba(0,0,0,0.8); padding:1rem 1.5rem; text-align:center; border-top:2px solid #d4850f; color:#ffd700; letter-spacing:1px; }
+    /* mobile toggle and off-canvas panel styles */
+    .mobile-menu-toggle { display: none; background: transparent; border:1px solid rgba(212,133,15,0.18); color:#ffd700; padding:0.4rem 0.6rem; border-radius:8px; cursor:pointer; font-weight:700; margin-left:auto; align-self:center; z-index:1250; }
+    /* Overlay the panel using fixed positioning so it doesn't affect page layout or cause scrollbars */
+    .mobile-services-dropdown { position: fixed; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
+    .mobile-services-dropdown.open { transform: translateX(0); }
+    .mobile-services-dropdown a { display:block; color:#ffd700; padding:0.9rem 0.6rem; text-decoration:none; border-bottom:1px solid rgba(212,133,15,0.03); }
+    .mobile-services-dropdown a:hover { background: rgba(255,140,52,0.03); color:#ffb347; }
+    /* entrance animation helpers (shared) */
+    .pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
+    .animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
+    @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} body.is-mobile .mobile-menu-toggle { display:inline-block; } body.is-mobile .site-nav { display:none !important; } }
+  
+    /* Page transition overlay */
+    .page-transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page-transition-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Page fade-in on load */
+    body {
+      opacity: 0;
+      animation: pageReveal 600ms cubic-bezier(0.22, 0.9, 0.2, 1) forwards;
+      animation-delay: 100ms;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <script>
+    (function(){
+      function shouldReduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      function isElementVisible(el){ if(!el) return false; try{ const s = getComputedStyle(el); if(s.display==='none' || s.visibility==='hidden' || s.opacity==='0') return false; }catch(e){} const r = el.getBoundingClientRect(); return !!(r.width||r.height); }
+      function wrapWordsIfNeeded(el){ if(!el) return; try{ if(el.querySelectorAll && el.querySelectorAll('.word') && el.querySelectorAll('.word').length) return; }catch(e){} const text=(el.textContent||'').trim(); if(!text) return; const tokens=text.split(/(\s+)/); el.innerHTML=''; tokens.forEach(tok=>{ if(/^\s+$/.test(tok)){ el.appendChild(document.createTextNode(tok)); return; } const sp=document.createElement('span'); sp.className='word'; sp.textContent=tok; el.appendChild(sp); }); }
+      function translateWithFlash(el, newText){
+        if(!el) return;
+        if(shouldReduceMotion() || !isElementVisible(el)){
+          el.textContent = newText;
+          return;
+        }
+
+        const existingSpans = Array.from(el.querySelectorAll('.word'));
+        const outDuration = 75;
+        const stagger = 60;
+
+        if (!existingSpans.length){
+          // no existing words — just set and animate in
+          el.textContent = newText;
+          wrapWordsIfNeeded(el);
+          const newSpans = Array.from(el.querySelectorAll('.word'));
+          newSpans.forEach((s,i)=>{
+            setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), 160); }, i*stagger);
+          });
+          return;
+        }
+
+        // animate existing words out in a gust
+        existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i*stagger));
+
+        const totalOut = outDuration + stagger * existingSpans.length;
+        setTimeout(()=>{
+          // replace content in one go, then split and animate in
+          el.textContent = newText;
+          wrapWordsIfNeeded(el);
+          const newSpans = Array.from(el.querySelectorAll('.word'));
+          newSpans.forEach((s,i)=>{
+            setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), 160); }, i*stagger);
+          });
+        }, totalOut + 20);
+      }
+      // expose to global scope
+      window.shouldReduceMotion = shouldReduceMotion;
+      window.isElementVisible = isElementVisible;
+      window.wrapWordsIfNeeded = wrapWordsIfNeeded;
+      window.translateWithFlash = translateWithFlash;
+    })();
+  </script>
+  <script>
+    (function(){
+      // Prefetch saved language translations into sessionStorage as early as possible
+      try{
+        const saved = localStorage.getItem('siteLang') || (document.cookie.match(/(?:^|; )siteLang=([^;]+)/) || [])[1];
+        if (saved){
+          document.documentElement.lang = saved === 'fr' ? 'fr' : (saved === 'es' ? 'es' : 'en');
+          fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) return null; return r.json(); }).then(j=>{ if(!j) return; try{ sessionStorage.setItem('translations_' + saved, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
+        }
+      }catch(e){}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+  <nav class="site-header">
+    <div class="brand"><span class="logo">Maurinex</span></div>
+    <div class="site-nav">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="services.html" data-i18n="nav.services">Services</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="lang-selector" id="langSelector">
+      <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+      <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+        <button data-lang="fr"><span>FR</span></button>
+        <button data-lang="en"><span>EN</span></button>
+        <button data-lang="es"><span>ES</span></button>
+      </div>
+    </div>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileServicesDropdown">Menu ▾</button>
+  </nav>
+  <div id="mobileServicesDropdown" class="mobile-services-dropdown" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <main>
+    <h1>About Us</h1>
+    <div class="about-copy">
+      <div class="accent-bar" aria-hidden="true"></div>
+      <p class="lead" data-i18n="about.lead">Maurinex est un partenaire complet pour la planification d’événements et l’exécution digitale. Nous sommes spécialisés dans la coordination de la logistique événementielle, en veillant à ce que chaque élément technique et visuel fonctionne parfaitement, de l’installation audio/vidéo à la gestion des appareils sur site. Au-delà de l’événement, nous proposons des solutions web personnalisées, incluant des pages de destination, des applications interactives et l’intégration d’outils digitaux pour améliorer l’expérience des participants. Notre objectif est de combiner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant les projets complexes pour nos clients.</p>
+    </div>
+  </main>
+  
+  <script>
+    (function(){
+    // Draw a soft-glow rounded rect around the current nav link using canvas
+    (function(){
+      function getCurrentPageName(){
+        const raw = window.location.pathname.split('/').pop();
+        return raw && raw.length ? raw : 'index.html';
+      }
+
+      function setupNavCanvas(){
+        const nav = document.querySelector('nav');
+        if (!nav) return;
+        let canvas = nav.querySelector('.nav-highlight-canvas');
+        if (!canvas){
+          canvas = document.createElement('canvas');
+          canvas.className = 'nav-highlight-canvas';
+          canvas.style.position = 'absolute';
+          canvas.style.left = '0';
+          canvas.style.top = '0';
+          canvas.style.width = '100%';
+          canvas.style.height = '100%';
+          canvas.style.pointerEvents = 'none';
+          canvas.style.zIndex = '90';
+          nav.appendChild(canvas);
+        }
+        const ctx = canvas.getContext('2d');
+
+        function draw(){
+          const rect = nav.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(48, Math.floor(rect.height * dpr));
+          canvas.style.width = rect.width + 'px';
+          canvas.style.height = rect.height + 'px';
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+
+          const current = getCurrentPageName();
+          const link = nav.querySelector('.site-nav a[href$="' + current + '"]');
+          if (!link || document.body.classList.contains('is-mobile')) return;
+          const lb = link.getBoundingClientRect();
+          const style = getComputedStyle(link);
+          const padL = parseFloat(style.paddingLeft) || 0;
+          const padR = parseFloat(style.paddingRight) || 0;
+          const offsetX = (lb.left - rect.left) * dpr;
+          const offsetY = (lb.top - rect.top) * dpr;
+          const w = lb.width * dpr;
+          const h = lb.height * dpr;
+          const padLpx = padL * dpr;
+          const padRpx = padR * dpr;
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255,180,80,0.95)';
+          ctx.lineWidth = Math.max(2, 2 * dpr);
+          ctx.shadowBlur = 18 * dpr;
+          ctx.shadowColor = 'rgba(255,140,52,0.45)';
+          // rounded rect
+          const r = Math.max(6 * dpr, Math.min(h/2, 12 * dpr));
+          const x = offsetX - 8 * dpr - padLpx;
+          const y = offsetY - 6 * dpr;
+          const W = w + 16 * dpr + padLpx + padRpx;
+          const H = h + 12 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + W, y, x + W, y + H, r);
+          ctx.arcTo(x + W, y + H, x, y + H, r);
+          ctx.arcTo(x, y + H, x, y, r);
+          ctx.arcTo(x, y, x + W, y, r);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        let raf;
+        function schedule(){ if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+        window.addEventListener('resize', schedule);
+        window.addEventListener('scroll', schedule);
+        // allow external code (eg. language swaps) to request a redraw
+        window.addEventListener('redrawNavCanvas', schedule);
+        // initial draw after small delay to let layout settle
+        setTimeout(schedule, 120);
+      }
+      document.addEventListener('DOMContentLoaded', setupNavCanvas);
+    })();
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const mobileServicesDropdown = document.getElementById('mobileServicesDropdown');
+      if (!mobileMenuToggle || !mobileServicesDropdown) return;
+      mobileMenuToggle.addEventListener('click', () => {
+        const open = mobileServicesDropdown.classList.toggle('open');
+        mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileServicesDropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) {
+          const rect = mobileMenuToggle.getBoundingClientRect();
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const topPx = Math.max(rect.bottom + scrollY, 8);
+          mobileServicesDropdown.style.position = 'absolute';
+          mobileServicesDropdown.style.top = topPx + 'px';
+          mobileServicesDropdown.style.right = '0px';
+          const footer = document.querySelector('footer');
+          if (footer) {
+            const footerTop = footer.getBoundingClientRect().top + scrollY;
+            const available = Math.max(120, footerTop - topPx - 12);
+            mobileServicesDropdown.style.maxHeight = available + 'px';
+          } else {
+            mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
+          }
+        } else {
+          mobileServicesDropdown.style.position = '';
+          mobileServicesDropdown.style.top = '';
+          mobileServicesDropdown.style.right = '';
+          mobileServicesDropdown.style.maxHeight = '';
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!mobileServicesDropdown.classList.contains('open')) return;
+        if (e.target === mobileMenuToggle || mobileServicesDropdown.contains(e.target)) return;
+        mobileServicesDropdown.classList.remove('open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileServicesDropdown.setAttribute('aria-hidden', 'true');
+      });
+      window.addEventListener('resize', () => {
+        if (!mobileServicesDropdown.classList.contains('open')) return;
+        const rect = mobileMenuToggle.getBoundingClientRect();
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const topPx = Math.max(rect.bottom + scrollY, 8);
+        mobileServicesDropdown.style.top = topPx + 'px';
+        mobileServicesDropdown.style.right = '0px';
+        const footer = document.querySelector('footer');
+        if (footer) {
+          const footerTop = footer.getBoundingClientRect().top + scrollY;
+          const available = Math.max(120, footerTop - topPx - 12);
+          mobileServicesDropdown.style.maxHeight = available + 'px';
+        } else {
+          mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
+        }
+      });
+      // remove the link for the current page so the dropdown only shows other pages
+      function pruneCurrentPageFromDropdown() {
+        try {
+          const links = Array.from(mobileServicesDropdown.querySelectorAll('a'));
+          const raw = window.location.pathname.split('/').pop();
+          const current = raw && raw.length ? raw : 'index.html';
+          links.forEach(a => {
+            const href = a.getAttribute('href') || '';
+            const name = href.split('/').pop();
+            if (!name) return;
+            if (name === current) {
+              a.remove();
+            }
+          });
+        } catch (e) {
+          console.warn('pruneCurrentPageFromDropdown failed', e);
+        }
+      }
+      pruneCurrentPageFromDropdown();
+      function updateDeviceClass(){ const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024); document.body.classList.toggle('is-mobile', isMobile); }
+      updateDeviceClass(); window.addEventListener('resize', updateDeviceClass);
+    })();
+  </script>
+  <script>
+    // language selection handler for About page
+    (function(){
+      function shouldReduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+      function splitAndAnimate(selector, intervalMs){
+        const el = document.querySelector(selector);
+        if (!el) return;
+        if (shouldReduceMotion()){
+          // no animation — leave text as-is for reduced-motion
+          return;
+        }
+
+        const text = el.textContent.trim();
+        // split preserving whitespace
+        const tokens = text.split(/(\s+)/);
+        el.innerHTML = '';
+
+        tokens.forEach((tok, i) => {
+          if (/^\s+$/.test(tok)){
+            // preserve spaces
+            el.appendChild(document.createTextNode(tok));
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'word';
+          // mark the first real word as dropcap so the initial M styling remains
+          if (!el.querySelector('.word.dropcap')) span.classList.add('dropcap');
+          span.textContent = tok;
+          // stagger by interval
+          const delay = (i) * (intervalMs / 1000);
+          span.style.animationDelay = delay + 's';
+          // small accessibility: allow selection as normal
+          el.appendChild(span);
+        });
+
+        // trigger animations (allow layout to settle)
+        requestAnimationFrame(() => {
+          const words = el.querySelectorAll('.word');
+          words.forEach(w => w.classList.add('animate'));
+        });
+      }
+
+      function translateLeadWithFlash(el, newText){
+        if (!el) return;
+
+        const container = el.closest('.about-copy');
+        const initialHeight = container.offsetHeight;
+        container.style.minHeight = initialHeight + 'px';
+
+        if (shouldReduceMotion()){
+          el.textContent = newText;
+          container.style.minHeight = '';
+          return;
+        }
+        
+        const spans = Array.from(el.querySelectorAll('.word'));
+        const evaporateDuration = 600; // All words evaporate together
+        const pauseDuration = 150; // Blank canvas pause
+        const stagger = 75; // Word-by-word spawn speed
+        
+        if (!spans.length){
+          // No existing words - just animate in from scratch
+          el.textContent = newText;
+          splitAndAnimate('.lead', stagger);
+          // After animation, remove min-height
+          setTimeout(() => {
+            container.style.minHeight = '';
+          }, (newText.split(/(\s+)/).length * stagger) + evaporateDuration);
+          return;
+        }
+        
+        // Step 1: Evaporate ALL words at once (no stagger)
+        spans.forEach((span) => {
+          span.classList.add('particle-glow-out');
+        });
+        
+        // Step 2: After evaporation completes, clear canvas and pause
+        setTimeout(() => {
+          el.innerHTML = ''; // Blank canvas
+          
+          // Step 3: After pause, spawn new text word-by-word
+          setTimeout(() => {
+            // Split new text into word spans
+            const text = newText.trim();
+            const tokens = text.split(/(\s+)/);
+            
+            tokens.forEach((tok) => {
+              if (/^\s+$/.test(tok)){
+                el.appendChild(document.createTextNode(tok));
+                return;
+              }
+              const span = document.createElement('span');
+              span.className = 'word';
+              span.style.opacity = '0'; // Start hidden
+              // Mark first word for dropcap
+              if (!el.querySelector('.word.dropcap')) span.classList.add('dropcap');
+              span.textContent = tok;
+              el.appendChild(span);
+            });
+            
+            // Animate new words in with stagger
+            const newSpans = Array.from(el.querySelectorAll('.word'));
+            newSpans.forEach((span, i) => {
+              setTimeout(() => {
+                span.style.opacity = ''; // Reveal
+                span.classList.add('particle-glow-in');
+                setTimeout(() => {
+                  span.classList.remove('particle-glow-in');
+                }, evaporateDuration);
+              }, i * stagger);
+            });
+
+            // After new animation, remove min-height
+            setTimeout(() => {
+              container.style.minHeight = '';
+            }, (newSpans.length * stagger) + evaporateDuration);
+            
+          }, pauseDuration); // Pause after blank canvas
+          
+        }, evaporateDuration); // Wait for evaporation to finish
+      }
+
+      const translationsCache = {};
+      async function getTranslations(lang){
+        if(translationsCache[lang]) return translationsCache[lang];
+        // consult sessionStorage cache populated early to reduce flicker
+        try{
+          const s = sessionStorage.getItem('translations_' + lang);
+          if (s){ const j = JSON.parse(s); translationsCache[lang]=j; return j; }
+        }catch(e){}
+        try{ const res = await fetch('translations/' + lang + '.json'); if(res.ok){ const j = await res.json(); translationsCache[lang]=j; try{ sessionStorage.setItem('translations_' + lang, JSON.stringify(j)); }catch(e){} return j; } }catch(e){}
+        return {};
+      }
+      function setSavedLang(lang){ try{ localStorage.setItem('siteLang', lang); }catch(e){} try{ document.cookie = 'siteLang=' + lang + '; path=/; max-age=31536000'; }catch(e){} }
+      function getSavedLang(){ try{ const ls = localStorage.getItem('siteLang'); if (ls) return ls; }catch(e){} const m = document.cookie.match(/(?:^|; )siteLang=([^;]+)/); return m ? m[1] : null; }
+
+      async function applyLang(lang){
+        const translations = await getTranslations(lang);
+        document.querySelectorAll('[data-i18n]').forEach(el=>{
+          const k = el.getAttribute('data-i18n');
+          if (!(translations && translations[k])) return;
+          // special case: about.lead uses the split-and-flash behavior
+          if (k === 'about.lead' && el.classList && el.classList.contains('lead') && el.querySelectorAll('.word').length){
+            translateLeadWithFlash(el, translations[k]);
+          } else {
+            translateWithFlash(el, translations[k]);
+          }
+        });
+        document.documentElement.lang = (lang==='fr' ? 'fr' : (lang==='es' ? 'es' : 'en'));
+        setSavedLang(lang);
+        const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
+        try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
+      }
+      document.addEventListener('DOMContentLoaded', ()=>{
+        const btn = document.getElementById('langToggle');
+        const dd = document.getElementById('langDropdown');
+        if (btn && dd){
+          // helper to close dropdown safely: ensure focus is moved off any inner element first
+          function closeDropdown(){
+            try{
+              if (dd.contains(document.activeElement)) btn.focus();
+            }catch(e){}
+            dd.classList.remove('open');
+            btn.setAttribute('aria-expanded','false');
+            // prefer inert if available to fully block interaction
+            if ('inert' in HTMLElement.prototype) dd.inert = true;
+            dd.setAttribute('aria-hidden','true');
+          }
+
+          function openDropdown(){
+            dd.classList.add('open');
+            btn.setAttribute('aria-expanded','true');
+            if ('inert' in HTMLElement.prototype) dd.inert = false;
+            dd.setAttribute('aria-hidden','false');
+            // optionally focus first choice for keyboard users
+            const first = dd.querySelector('button[data-lang]');
+            if (first) first.focus();
+          }
+
+          btn.addEventListener('click', ()=>{
+            const isOpen = dd.classList.toggle('open');
+            if (isOpen) {
+              openDropdown();
+            } else {
+              closeDropdown();
+            }
+          });
+
+          // handle selection inside dropdown
+          dd.addEventListener('click',(e)=>{
+            const t = e.target.closest('button[data-lang]');
+            if (!t) return;
+            // apply language then move focus back to toggle BEFORE hiding
+            applyLang(t.getAttribute('data-lang'));
+            try{ t.blur(); }catch(e){}
+            // move focus to toggle to avoid aria-hidden conflict
+            try{ btn.focus(); }catch(e){}
+            // now close safely
+            if ('inert' in HTMLElement.prototype) dd.inert = true;
+            dd.classList.remove('open');
+            btn.setAttribute('aria-expanded','false');
+            dd.setAttribute('aria-hidden','true');
+          });
+
+          // keyboard support: Escape closes dropdown and returns focus
+          dd.addEventListener('keydown', (e)=>{
+            if (e.key === 'Escape' || e.key === 'Esc'){
+              e.preventDefault();
+              closeDropdown();
+            }
+          });
+
+          // close if clicking outside
+          document.addEventListener('click', (e)=>{
+            if (!dd.classList.contains('open')) return;
+            if (e.target === btn || dd.contains(e.target)) return;
+            closeDropdown();
+          });
+        }
+        splitAndAnimate('.lead', 150); // 150ms interval between words (0.15s per word)
+        applyLang(getSavedLang()||'fr');
+      });
+    })();
+  </script>
+  <script>
+    (function(){
+      function liveAnimateIn(){
+        const logo = document.querySelector('.brand .logo');
+        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
+        const hero = document.querySelector('h1');
+        const mainText = Array.from(document.querySelectorAll('main > *'));
+        [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
+        navLinks.forEach(l => l.classList.add('pre-animate'));
+        mainText.forEach(n => n.classList.add('pre-animate'));
+        setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
+        navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
+        setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
+        mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
+      }
+      document.addEventListener('DOMContentLoaded', liveAnimateIn);
+    })();
+  </script>
+  <script>
+    // Split brand logo into per-letter spans and apply color+glow
+    (function(){
+      const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
+      function applyLogoChars(root){
+        const logos = (root||document).querySelectorAll('.brand .logo');
+        logos.forEach(logo=>{
+          const txt = (logo.textContent||'').trim();
+          if (!txt) return;
+          if (logo.querySelector('.char')) return;
+          logo.innerHTML = '';
+          Array.from(txt).forEach((ch,i)=>{
+            const span = document.createElement('span');
+            span.className = 'char char-' + i;
+            span.textContent = ch;
+            const color = palette[i % palette.length] || '#ffd700';
+            span.style.color = color;
+            span.style.textShadow = color + ' 0 0 12px, rgba(0,0,0,0.25) 0 6px 22px';
+            logo.appendChild(span);
+          });
+        });
+      }
+      document.addEventListener('DOMContentLoaded', ()=> applyLogoChars(document));
+      window.addEventListener('redrawLogoChars', ()=> applyLogoChars(document));
+    })();
+  </script>
+
+<script>
+  // Smooth page transitions
+  (function(){
+    const overlay = document.getElementById('pageTransitionOverlay');
+    
+    // Intercept all navigation clicks
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      
+      // Only intercept internal navigation links
+      if (!link) return;
+      
+      const href = link.getAttribute('href');
+      
+      // Skip if:
+      // - External link (starts with http:// or https://)
+      // - Anchor link (starts with #)
+      // - Already on the target page
+      // - Opens in new tab (target="_blank")
+      if (
+        !href ||
+        href.startsWith('http://') ||
+        href.startsWith('https://') ||
+        href.startsWith('#') ||
+        href === window.location.pathname.split('/').pop() ||
+        link.target === '_blank'
+      ) {
+        return;
+      }
+      
+      // Prevent default navigation
+      e.preventDefault();
+      
+      // Activate overlay
+      if (overlay) overlay.classList.add('active');
+      
+      // Navigate after fade completes
+      setTimeout(() => {
+        window.location.href = href;
+      }, 400); // Match CSS transition duration
+    });
+    
+    // Remove overlay on page load (in case back button was used)
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && overlay) {
+        // Page was loaded from cache (back/forward button)
+        overlay.classList.remove('active');
+      }
+    });
+  })();
+</script>
+<script>
+  // Enhanced page reveal - wait for critical content
+  (function(){
+    // Remove the CSS animation and control fade-in via JS
+    document.body.style.opacity = '0';
+    
+    function revealPage() {
+      document.body.style.transition = 'opacity 600ms cubic-bezier(0.22, 0.9, 0.2, 1)';
+      document.body.style.opacity = '1';
+    }
+    
+    // Wait for DOM + images to load
+    if (document.readyState === 'complete') {
+      setTimeout(revealPage, 100);
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(revealPage, 100);
+      });
+    }
+    
+    // Fallback: reveal after max 1.5s even if resources haven't loaded
+    setTimeout(revealPage, 1500);
+  })();
+</script>
+</body>
+</html>

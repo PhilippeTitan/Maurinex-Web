@@ -1,0 +1,30 @@
+{
+  "nav.home": "Accueil",
+  "nav.services": "Services",
+  "nav.about": "À propos",
+  "nav.contact": "Contact",
+  "h1.top": "Bienvenue",
+  "main.lead": "Infrastructure numérique & architecture visuelle",
+  "detail.title.creative": "Creative & Identity — Détails",
+  "detail.title.dev": "Development & Infrastructure — Détails",
+  "detail.title.content": "Content Management — Détails",
+  "close": "Backspace",
+  "close.aria": "Backspace (fermer les détails)"
+  ,
+  "services.0.category": "Creative & Identity",
+  "services.0.item0.title": "Production Numérique",
+  "services.0.item0.desc": "Vidéo promotionnelle, résumés d'événements, motion design.",
+  "services.0.item1.title": "Design Graphique",
+  "services.0.item1.desc": "Suites de logos, identité de marque, supports imprimés.",
+
+  "services.1.category": "Development & Infrastructure",
+  "services.1.item0.title": "Solutions Web",
+  "services.1.item0.desc": "Pages de destination, applications événements, outils interactifs.",
+  "services.1.item1.title": "Direction Technique",
+  "services.1.item1.desc": "Gestion visuelle sur site, configuration des appareils, tests QA.",
+
+  "services.2.category": "Content Management",
+  "services.2.item0.title": "Social Pipeline",
+  "services.2.item0.desc": "Simple publication, supervision, montage complet.",
+  "about.lead": "Maurinex est un partenaire complet pour la planification d’événements et l’exécution digitale. Nous sommes spécialisés dans la coordination de la logistique événementielle, en veillant à ce que chaque élément technique et visuel fonctionne parfaitement, de l’installation audio/vidéo à la gestion des appareils sur site. Au-delà de l’événement, nous proposons des solutions web personnalisées, incluant des pages de destination, des applications interactives et l’intégration d’outils digitaux pour améliorer l’expérience des participants. Notre objectif est de combiner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant les projets complexes pour nos clients."
+}

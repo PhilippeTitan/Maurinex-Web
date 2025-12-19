@@ -1,0 +1,30 @@
+{
+  "nav.home": "Home",
+  "nav.services": "Services",
+  "nav.about": "About",
+  "nav.contact": "Contact",
+  "h1.top": "Welcome",
+  "main.lead": "Digital Infrastructure & Visual Architecture",
+  "detail.title.creative": "Creative & Identity — Details",
+  "detail.title.dev": "Development & Infrastructure — Details",
+  "detail.title.content": "Content Management — Details",
+  "close": "Backspace",
+  "close.aria": "Backspace (close details)"
+  ,
+  "services.0.category": "Creative & Identity",
+  "services.0.item0.title": "Digital Production",
+  "services.0.item0.desc": "Promotional video, event recap, motion design.",
+  "services.0.item1.title": "Graphic Design",
+  "services.0.item1.desc": "Logo suites, brand identity, physical media.",
+
+  "services.1.category": "Development & Infrastructure",
+  "services.1.item0.title": "Web Solutions",
+  "services.1.item0.desc": "Landing pages, event apps, interactive tools.",
+  "services.1.item1.title": "Technical Direction",
+  "services.1.item1.desc": "On-site visual management, device config, QA testing.",
+
+  "services.2.category": "Content Management",
+  "services.2.item0.title": "Social Pipeline",
+  "services.2.item0.desc": "Simple posting, oversight, full-scale editing.",
+  "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and integration of digital tools to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients."
+}
