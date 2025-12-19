@@ -585,17 +585,18 @@
           // mark the first real word as dropcap so the initial M styling remains
           if (!el.querySelector('.word.dropcap')) span.classList.add('dropcap');
           span.textContent = tok;
-          // stagger by interval
-          const delay = (i) * (intervalMs / 1000);
-          span.style.animationDelay = delay + 's';
-          // small accessibility: allow selection as normal
           el.appendChild(span);
         });
 
         // trigger animations (allow layout to settle)
-        requestAnimationFrame(() => {
-          const words = el.querySelectorAll('.word');
-          words.forEach(w => w.classList.add('animate'));
+        const newSpans = Array.from(el.querySelectorAll('.word'));
+        newSpans.forEach((span, i) => {
+            setTimeout(() => {
+              span.classList.add('particle-glow-in');
+              setTimeout(() => {
+                span.classList.remove('particle-glow-in');
+              }, 600);
+            }, i * intervalMs);
         });
       }
 
