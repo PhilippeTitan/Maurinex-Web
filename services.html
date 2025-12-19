@@ -1306,6 +1306,10 @@ body.is-mobile .menu-hex {
   #detailContent .detail-card.d-active, #detailContent .detail-card.d-prev, #detailContent .detail-card.d-next, #detailContent .detail-card.d-hidden { transform: none !important; opacity: 1 !important; }
   .detail-card::before { left: 0.6rem !important; top: 1rem !important; width: 0.9rem !important; height: 0.9rem !important; }
   .detail-carousel-indicators { display: none !important; }
+  /* Allow full vertical scrolling and prevent horizontal pan on mobile */
+  html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
+  body.is-mobile { touch-action: pan-y; overscroll-behavior-y: auto; }
+  .cards-container { touch-action: pan-y; }
   
   .lang-dropdown {
     left: auto;
@@ -1647,19 +1651,52 @@ body.is-mobile .menu-hex {
     let touchStartX = 0;
     let touchEndX = 0;
     
-    document.querySelector('.cards-container').addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-    
-    document.querySelector('.cards-container').addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    });
-    
-    function handleSwipe() {
-      if (touchEndX < touchStartX - 50) nextCard();
-      if (touchEndX > touchStartX + 50) prevCard();
-    }
+    // Touch handlers on the main carousel — ignore horizontal swipes when locked to mobile stacked view
+    (function(){
+      const container = document.querySelector('.cards-container');
+      if(!container) return;
+      container.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, {passive:true});
+
+      container.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, {passive:true});
+
+      function handleSwipe() {
+        // If mobile stacked view is active, do not navigate horizontally — allow vertical scroll only
+        if (document.body.classList.contains('is-mobile')) return;
+        if (touchEndX < touchStartX - 50) nextCard();
+        if (touchEndX > touchStartX + 50) prevCard();
+      }
+
+      // expose the handler name in the outer scope in case other code references it
+      window.handleSwipe = handleSwipe;
+    })();
+
+    // Prevent horizontal panning on mobile: if horizontal movement exceeds vertical, block it
+    (function(){
+      let startX = 0, startY = 0;
+      document.addEventListener('touchstart', function(e){
+        if(!document.body.classList.contains('is-mobile')) return;
+        const t = e.touches && e.touches[0];
+        if(!t) return;
+        startX = t.clientX; startY = t.clientY;
+      }, {passive:true});
+
+      document.addEventListener('touchmove', function(e){
+        if(!document.body.classList.contains('is-mobile')) return;
+        const t = e.touches && e.touches[0];
+        if(!t) return;
+        const dx = Math.abs(t.clientX - startX);
+        const dy = Math.abs(t.clientY - startY);
+        if(dx > dy && dx > 8){
+          // horizontal intent — prevent default to avoid sideways panning
+          e.preventDefault();
+        }
+      }, {passive:false});
+    })();
 
     const detailPanel = document.getElementById('detailPanel');
     const detailContent = document.getElementById('detailContent');
