@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
   <title>Services — Maurinex Web</title>
-  <script>/* opt-in page transitions: JS enables CSS fade only when JS runs */(function(){try{document.documentElement.classList.add('page-transitions');}catch(e){}})();</script>
   <style>
     * {
       margin: 0;
@@ -18,7 +17,6 @@
     
     html, body {
       height: 100%;
-      overflow-x: hidden;
     }
 
     body {
@@ -98,6 +96,7 @@
       font-size: 1rem;
       font-weight: 600;
       letter-spacing: 1px;
+      transition: color 220ms ease, transform 220ms ease;
       text-transform: uppercase;
       padding: 0.35rem 0.45rem;
       border-radius: 6px;
@@ -117,7 +116,25 @@
       z-index: 1250;
     }
 
-        .mobile-services-dropdown { position: absolute; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
+    .mobile-services-dropdown {
+      position: absolute;
+      right: 0;
+      top: 64px;
+      max-height: calc(100vh - 64px);
+      width: 260px;
+      max-width: 90%;
+      background: rgba(8,6,4,0.98);
+      border-left: 1px solid rgba(212,133,15,0.06);
+      padding: 1rem 0.75rem;
+      z-index: 1150;
+      transform: translateX(110%);
+      transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: -8px 0 24px rgba(0,0,0,0.6);
+      overflow-y: auto;
+    }
 
     /* Word-level flash transition (shared) */
     .word { display:inline-block; opacity:1; }
@@ -143,6 +160,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.3s ease;
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       z-index: 3;
     }
@@ -152,6 +170,7 @@
       position: absolute;
       inset: -100%;
       background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+      animation: langRotate 3s linear infinite;
       opacity: 0.6;
       z-index: 1;
       pointer-events: none;
@@ -179,15 +198,19 @@
     }
     .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
 
-    .lang-selector button#langToggle:hover::before { opacity: 1; }
+    .lang-selector button#langToggle:hover::before { animation-duration: 1s; opacity: 1; }
     .lang-selector button#langToggle:hover::after { inset: 6px; }
+    @keyframes langRotate { to { transform: rotate(360deg); } }
 
-    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; z-index:1250; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
     .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
-    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
-    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:0; }
+    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
+    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
     .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
     .lang-dropdown button:hover { transform: scale(1.05); }
+      flex-direction:column; 
+      box-shadow:0 8px 30px rgba(0,0,0,0.6); 
+    }
     
     .lang-dropdown.open { display:flex; }
     
@@ -221,7 +244,26 @@
       color:#ffb347; 
     }
 
-
+    .pre-animate { 
+      opacity: 0; 
+      transform: translateY(12px) scale(0.995); 
+      will-change: transform, opacity; 
+    }
+    
+    .animate-in { 
+      opacity: 1; 
+      transform: translateY(0) scale(1); 
+      transition: transform 700ms cubic-bezier(0.22,0.9,0.2,1), opacity 700ms cubic-bezier(0.22,0.9,0.2,1); 
+    }
+    
+    .service-card.pre-animate { 
+      transform: translateY(16px) scale(0.992); 
+    }
+    
+    .service-card.animate-in { 
+      transform: translateY(0) scale(1); 
+      transition: transform 560ms cubic-bezier(0.22,0.9,0.2,1), opacity 560ms cubic-bezier(0.22,0.9,0.2,1); 
+    }
 
     .detail-panel { 
       opacity: 0; 
@@ -294,6 +336,7 @@
       border: 2px solid rgba(212, 133, 15, 0.5);
       border-radius: 20px;
       padding: 2.5rem;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
                   inset 0 1px 0 rgba(255, 255, 255, 0.1);
       transform-style: preserve-3d;
@@ -395,6 +438,7 @@
       font-size: 1.1rem;
       border-radius: 10px;
       cursor: pointer;
+      transition: all 0.3s ease;
       text-transform: uppercase;
       letter-spacing: 1px;
       font-weight: 600;
@@ -437,6 +481,7 @@
       box-shadow: -20px 0 60px rgba(0,0,0,0.6);
       transform: translateX(110%);
       opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1), opacity 360ms cubic-bezier(0.2,0.9,0.2,1);
       z-index: 1200;
       overflow-y: auto;
     }
@@ -611,14 +656,16 @@
       }
     }
 
-        .detail-backdrop {
-          position: fixed;
-          inset: 0;
-          background: rgba(0,0,0,0.45);
-          opacity: 0;
-          pointer-events: none;
-          z-index: 1100;
-        }    
+    .detail-backdrop { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,0.45); 
+      opacity: 0; 
+      pointer-events: none; 
+      transition: opacity 320ms cubic-bezier(0.2,0.9,0.2,1); 
+      z-index: 1100; 
+    }
+    
     .detail-backdrop.active { 
       opacity: 1; 
       pointer-events: auto; 
@@ -808,6 +855,7 @@
       opacity: 0;
       z-index: 0;
       pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
       box-sizing: border-box;
       background: rgba(12, 8, 6, 0.95); /* Slightly darker for legibility */
     }
@@ -903,6 +951,7 @@
       width: 100%;
       opacity: 0;
       pointer-events: none;
+      transition: all 360ms cubic-bezier(0.2,0.85,0.2,1);
       box-sizing: border-box;
       padding: 0.75rem;
       max-width: 560px;
@@ -1114,6 +1163,7 @@
       cursor: pointer;
       text-align: center;
       box-shadow: 0 0 18px rgba(212,133,15,0.12);
+      transition: box-shadow 0.18s ease, transform 0.12s ease;
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
     }
@@ -1129,85 +1179,78 @@
       gap: 0.5rem;
     }
 
-
-
-    @media (max-width: 700px) {
-      .cards-container {
-        transform: scale(0.45) translateY(0); /* Shrink container even more */
-        min-height: 180px; /* Adjust min-height for even smaller cards */
-        width: 200%; /* Allow more space for side-by-side cards */
-        margin-left: -50%; /* Center the wider container */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
       }
-      .service-card {
-        width: 70%; /* Make cards narrower */
-        height: 180px; /* Shrink card height considerably */
-        padding: 0.8rem; /* Adjust padding */
-      }
-      .service-card.prev {
-        transform: translateX(-50%) translateZ(-100px) scale(0.9) rotateY(5deg); /* Bring closer */
-      }
-      .service-card.next {
-        transform: translateX(50%) translateZ(-100px) scale(0.9) rotateY(-5deg); /* Bring closer */
-      }
-      .service-category {
-        font-size: 0.8rem; /* Smaller font size */
-        margin-bottom: 0.3rem;
-      }
-      .service-title {
-        font-size: 0.7rem;
-      }
-      .service-desc {
-        font-size: 0.6rem;
-      }
-      .site-nav a { /* Adjust nav font size for smaller screens */
-        font-size: 0.7rem;
-        margin: 0 0.2rem;
-      }
-      main h1 { /* Adjust main heading for smaller screens */
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
-      /* Ensure detail panel is also appropriately sized on very small screens */
-      body.is-mobile .detail-panel {
-        width: calc(100% - 1rem);
-        padding: 0.4rem;
-      }
-      body.is-mobile .detail-hero h2 {
+      
+      nav a {
+        margin: 0 0.8rem;
         font-size: 1rem;
       }
-      .detail-card { /* Adjust detail cards too */
-        padding: 0.8rem 0.8rem 0.8rem 1.6rem;
+      
+      .service-card {
+        padding: 2rem;
+        height: 500px;
       }
+      
+      .service-category {
+        font-size: 1.6rem;
+      }
+      
+      .cards-container {
+        min-height: 500px;
+      }
+      
+      body.is-mobile .mobile-menu-toggle { 
+        display: inline-block; 
+      }
+      
+      body.is-mobile .site-nav { 
+        display: none !important; 
+      }
+      
+      .detail-card {
+        margin-left: 0;
+        /* keep a bit more internal left padding for the decorative dot */
+        padding-left: 3rem;
+        box-sizing: border-box;
+      }
+
+      .detail-card::before {
+        left: 1rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .detail-card {
+        background: rgba(255, 255, 255, 0.03);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border: 1.5px solid rgba(255, 255, 255, 0.1);
+        /* internal left padding for mobile */
+        padding: 1.5rem 1.5rem 1.5rem 2.75rem;
+        margin-left: 0;
+        margin-bottom: 1.25rem;
+        box-sizing: border-box;
+      }
+
+      .detail-card::before {
+        left: 0.75rem;
+        width: 1rem;
+        height: 1rem;
+      }
+      
       .detail-icon {
-        width: 30px;
-        height: 30px;
-        font-size: 0.8rem;
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
       }
+      
       .detail-card h3 {
-        font-size: 0.8rem;
+        font-size: 1.15rem;
       }
     }
-
-    /* Page transition overlay */
-    .page-transition-overlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    .page-transition-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* Page fade-in on load — only when JS opts in */
-    html.page-transitions body {
-      opacity: 0;
-    }
-
   </style>
   <script>
     // warm translations into sessionStorage early to reduce flicker on navigation
@@ -1223,7 +1266,6 @@
   </script>
 </head>
 <body>
-  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
   <nav class="site-header">
     <div class="brand"><span class="logo">Maurinex</span></div>
     <div class="site-nav">
@@ -1294,6 +1336,10 @@
   </aside>
   <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
 
+  </style>
+</head>
+<body>
+
   <script>
     const translationsCache = {};
     async function getTranslations(lang){
@@ -1331,7 +1377,26 @@
 
     function translateWithFlash(el, newText){
       if(!el) return;
-      el.textContent = newText;
+      if(shouldReduceMotion() || !isElementVisible(el)) { el.textContent = newText; return; }
+      const existingSpans = Array.from(el.querySelectorAll('.word'));
+      const outDuration = 120;
+      const stagger = 80;
+      const inCleanup = 220;
+      if (!existingSpans.length){
+        el.textContent = newText;
+        wrapWordsIfNeeded(el);
+        const newSpans = Array.from(el.querySelectorAll('.word'));
+        newSpans.forEach((s,i)=>{ setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), inCleanup); }, i*stagger); });
+        return;
+      }
+      existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i*stagger));
+      const totalOut = outDuration + stagger * existingSpans.length;
+      setTimeout(()=>{
+        el.textContent = newText;
+        wrapWordsIfNeeded(el);
+        const newSpans = Array.from(el.querySelectorAll('.word'));
+        newSpans.forEach((s,i)=>{ setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), inCleanup); }, i*stagger); });
+      }, totalOut + 20);
     }
 
     // details are loaded from translations/details_<lang>.json via getDetails(lang)
@@ -1511,25 +1576,22 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
       if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
     });
-
-    // Disable swipe on mobile
-    if (!document.body.classList.contains('is-mobile')) {
-      let touchStartX = 0;
-      let touchEndX = 0;
-      
-      document.querySelector('.cards-container').addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      });
-      
-      document.querySelector('.cards-container').addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-      });
-      
-      function handleSwipe() {
-        if (touchEndX < touchStartX - 50) nextCard();
-        if (touchEndX > touchStartX + 50) prevCard();
-      }
+    
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    document.querySelector('.cards-container').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    document.querySelector('.cards-container').addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+    
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 50) nextCard();
+      if (touchEndX > touchStartX + 50) prevCard();
     }
 
     const detailPanel = document.getElementById('detailPanel');
@@ -1706,16 +1768,29 @@
           const dots = Array.from(nested.querySelectorAll('.nested-carousel-indicators .dot'));
           dots.forEach((dot, i) => {
             dot.dataset.index = i;
-            // No animation on click
             dot.addEventListener('click', (ev) => { ev.preventDefault(); showNestedSlide(slide, i); });
           });
 
-          // No Touch swipe handlers for nested carousel
+          // Touch swipe handlers for nested carousel
+          nested.addEventListener('touchstart', (e) => { nested._touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+          nested.addEventListener('touchend', (e) => {
+            const x = e.changedTouches[0].screenX;
+            const start = nested._touchStartX || 0;
+            if(x < start - 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) + 1);
+            if(x > start + 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) - 1);
+          }, {passive:true});
         }
       });
+
+      createIndicators(detailCarouselCount);
+      updateDetailVisuals(); // Apply the classes immediately
+
+      // Swipe handlers
+      detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
+      detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
       
-      // No Swipe handlers for main carousel
-      // No Keyboard handlers for main carousel
+      // Keyboard
+      document.addEventListener('keydown', detailCarouselKeydown);
     }
 
     // Render helper: build .detail-cards markup from structured JSON data
@@ -1795,24 +1870,74 @@
     }
 
     function destroyDetailCarousel(){
+      if(detailCardsContainer){
+        detailCardsContainer.removeEventListener('touchstart', onDetailTouchStart);
+        detailCardsContainer.removeEventListener('touchend', onDetailTouchEnd);
+      }
+      destroyIndicators();
+      document.removeEventListener('keydown', detailCarouselKeydown);
       detailCardsContainer = null;
     }
 
+    function updateDetailVisuals() {
+      if (!detailCardsContainer) return;
+      const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
+      
+      slides.forEach((slide, index) => {
+        // Reset classes
+        slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
 
+        // Logic to handle 1, 2, or 3+ cards correctly
+        if (index === detailCarouselIndex) {
+          slide.classList.add('d-active');
+        } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
+          // If there are only 2 cards, the "prev" is also the "next". 
+          // We prioritize "prev" look if going backwards, but for static look, 
+          // we usually want 2 cards to sit side by side. 
+          // For simplicity in this 3D stack: 
+          slide.classList.add('d-prev');
+        } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {
+          // In a 2-card scenario, this condition is met by the same card as above.
+          // ClassList.add will just keep it present. 
+          // To force a distinct "right" side for the second card in a 2-card deck:
+          if (detailCarouselCount === 2) {
+             slide.classList.remove('d-prev'); // Force it to be next
+             slide.classList.add('d-next');
+          } else {
+             slide.classList.add('d-next');
+          }
+        } else {
+          slide.classList.add('d-hidden');
+        }
+      });
+
+      updateIndicators(detailCarouselIndex);
+    }
 
     function showDetailSlide(i){
       // Robust modulo for negative numbers
       detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
+      updateDetailVisuals();
       // Ensure keyboard focus stays in the panel after changing slides
       const dt = document.getElementById('detailTitle');
       if(dt) dt.focus();
+      // reset any nested carousel to first slide for the shown slide
+      try{
+        const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
+        slides.forEach(s => { if(s.classList.contains('has-nested')) showNestedSlide(s, 0); });
+      }catch(err){}
       // outside pager removed; nested carousels handle their own indicators
     }
 
     function nextDetailSlide(){ showDetailSlide(detailCarouselIndex + 1); }
     function prevDetailSlide(){ showDetailSlide(detailCarouselIndex - 1); }
 
-
+    function onDetailTouchStart(e){ detailTouchStartX = e.changedTouches[0].screenX; }
+    function onDetailTouchEnd(e){ 
+      const x = e.changedTouches[0].screenX; 
+      if(x < detailTouchStartX - 40) nextDetailSlide(); 
+      if(x > detailTouchStartX + 40) prevDetailSlide(); 
+    }
 
     function showNestedSlide(card, index){
       if(!card) return;
@@ -1829,17 +1954,48 @@
         else if(i === (index + 1) % count) s.classList.add('d-next');
         else s.classList.add('d-hidden');
       });
+      // update nested indicators
+      const dots = Array.from(nested.querySelectorAll('.nested-carousel-indicators .dot'));
+      dots.forEach(d => d.classList.toggle('active', Number(d.dataset.index) === index));
     }
 
     function nextNestedSlide(card){ if(card) showNestedSlide(card, Number(card.dataset.nestedIndex||0) + 1); }
     function prevNestedSlide(card){ if(card) showNestedSlide(card, Number(card.dataset.nestedIndex||0) - 1); }
 
+    function detailCarouselKeydown(e){ 
+      const panel = document.getElementById('detailPanel');
+      if(!panel || !panel.classList.contains('active')) return;
+      // If the active slide contains a nested carousel, handle up/down first
+      const activeSlide = document.querySelector('#detailContent .detail-card.d-active');
+      if((e.key === 'ArrowDown' || e.key === 'ArrowUp') && activeSlide && activeSlide.classList.contains('has-nested')){
+        e.preventDefault(); e.stopPropagation();
+        if(e.key === 'ArrowDown') nextNestedSlide(activeSlide);
+        else prevNestedSlide(activeSlide);
+        return;
+      }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); e.stopPropagation(); prevDetailSlide(); }
+      if(e.key==='ArrowRight'){ e.preventDefault(); e.stopPropagation(); nextDetailSlide(); }
+    }
 
+    function createIndicators(count){
+      destroyIndicators();
+      const wrap = document.createElement('div');
+      wrap.className = 'detail-carousel-indicators';
+      for(let i=0;i<count;i++){
+        const d = document.createElement('div'); d.className='dot';
+        if(i===0) d.classList.add('active');
+        d.dataset.index = i;
+        d.addEventListener('click', ()=> showDetailSlide(i));
+        wrap.appendChild(d);
+      }
+      const panel = document.querySelector('.detail-panel');
+      if(panel) panel.appendChild(wrap);
+    }
 
-
-
-
-
+    function destroyIndicators(){
+      const existing = document.querySelectorAll('.detail-carousel-indicators');
+      existing.forEach(e=>e.remove());
+    }
 
     function updateIndicators(idx){
       const dots = document.querySelectorAll('.detail-carousel-indicators .dot');
@@ -2005,43 +2161,5 @@
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
   </script>
-
-<script>
-  // Instant page transitions
-  (function(){
-    // Intercept all navigation clicks
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href]');
-      
-      // Only intercept internal navigation links
-      if (!link) return;
-      
-      const href = link.getAttribute('href');
-      
-      // Skip if:
-      // - External link (starts with http:// or https://)
-      // - Anchor link (starts with #)
-      // - Already on the target page
-      // - Opens in new tab (target="_blank")
-      if (
-        !href ||
-        href.startsWith('http://') ||
-        href.startsWith('https://') ||
-        href.startsWith('#') ||
-        href === window.location.pathname.split('/').pop() ||
-        link.target === '_blank'
-      ) {
-        return;
-      }
-      
-      // Prevent default navigation
-      e.preventDefault();
-      
-      // Navigate instantly
-      window.location.href = href;
-    });
-  })();
-</script>
-
 </body>
 </html>

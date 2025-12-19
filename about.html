@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
   <title>About — Maurinex Web</title>
-  <script>/* opt-in page transitions: JS enables CSS fade only when JS runs */(function(){try{document.documentElement.classList.add('page-transitions');}catch(e){}})();</script>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     html, body { height:100%; overflow-x: hidden; }
@@ -19,7 +18,7 @@
     .site-nav { display:flex; align-items:center; justify-content:center; gap:1.25rem; }
     /* allow the nav highlight canvas to be positioned relative to the nav */
     .site-nav { position: relative; }
-    .site-nav a { color:#ffd700; text-decoration:none; margin:0 0.6rem; font-size:1rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:0.35rem 0.45rem; border-radius:6px; }
+    .site-nav a { color:#ffd700; text-decoration:none; margin:0 0.6rem; font-size:1rem; font-weight:600; letter-spacing:1px; transition: color 220ms ease, transform 220ms ease; text-transform:uppercase; padding:0.35rem 0.45rem; border-radius:6px; }
     main { flex:1; padding:2rem 2rem; max-width:1400px; margin:0 auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
     h1 { font-size:3rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:4rem; text-align:center; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
     /* About text presentation: centered container with a subtle glass panel and typographic lead style */
@@ -55,6 +54,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.3s ease;
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       z-index: 3;
     }
@@ -64,11 +64,44 @@
       position: absolute;
       inset: -100%;
       background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+      animation: langRotate 3s linear infinite;
       opacity: 0.6;
       z-index: 1;
       pointer-events: none;
     }
-    .lang-selector button#langToggle:hover::before { opacity: 1; }
+
+    .lang-selector button#langToggle::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: rgba(10, 10, 10, 0.95);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    /* Text wrapper to ensure label sits above pseudo-elements */
+    .lang-selector button#langToggle span {
+      position: relative;
+      z-index: 10;
+      color: #ff8c00;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      pointer-events: none;
+    }
+
+    .lang-selector button#langToggle:hover::before {
+      animation-duration: 1s;
+      opacity: 1;
+    }
+
+    .lang-selector button#langToggle:hover::after {
+      inset: 6px;
+    }
+
+    @keyframes langRotate { to { transform: rotate(360deg); } }
 
     /* Vertical Stack Dropdown */
     .lang-dropdown {
@@ -83,6 +116,7 @@
       gap: 8px;
       opacity: 0;
       pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 1250;
       box-shadow: none;
     }
@@ -103,6 +137,7 @@
       font-size: 1rem;
       letter-spacing: 1px;
       cursor: pointer;
+      transition: all 0.3s ease;
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       padding: 0;
       text-align: center;
@@ -116,6 +151,7 @@
       inset: 0;
       background: linear-gradient(135deg, #ffd700, #ff8c00);
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: all 0.3s ease;
       z-index: 0;
     }
 
@@ -130,14 +166,60 @@
       margin: 0;
       font-weight: 400;
     }
-    /* Per-word golden flash animation — words animate in with a small flash then settle to final color */
-    .lead .word {
-      display: inline-block;
-      white-space: pre;
-      opacity: 1;
+    .lead::first-letter {
+      font-size: 3.2rem;
+      font-weight: 800;
+      float: left;
+      line-height: 0.9;
+      margin-right: 0.5rem;
+      color: #ffd700;
+      -webkit-text-stroke: 0.4px rgba(0,0,0,0.12);
     }
-
-
+    /* Per-word golden flash animation — words animate in with a small flash then settle to final color */
+    .lead .word { display:inline-block; opacity:0; white-space:pre; }
+    @keyframes wordFlash {
+      0% { opacity: 0; transform: translateY(6px); color: #ffd700; text-shadow: 0 0 20px rgba(255,200,80,0.95); filter: blur(1px); }
+      45% { opacity: 1; transform: translateY(0); color: #fff; text-shadow: 0 0 28px rgba(255,190,80,0.9); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0); color: #e8d48a; text-shadow: none; }
+    }
+    .lead .word.animate { animation-name: wordFlash; animation-duration: 600ms; animation-timing-function: cubic-bezier(0.22,0.9,0.2,1); animation-fill-mode: forwards; }
+    /* Smooth gust-like out/in transitions for language swaps (not the initial entrance) */
+    .lead .word {
+      transition-property: transform, opacity, filter, color, text-shadow;
+      transition-duration: 120ms, 120ms, 200ms, 140ms, 140ms; /* increased timings for smoother flash */
+      transition-timing-function: ease-out, ease-out, ease-out, ease-out, ease-out;
+    }
+    .lead .word.flash-out {
+      opacity: 0;
+      transform: translateY(-8px) rotate(-2deg) scale(0.98);
+      filter: blur(4px);
+      color: #ffd700;
+      text-shadow: 0 0 28px rgba(255,200,80,0.95);
+    }
+    .lead .word.flash-in {
+      opacity: 1;
+      transform: translateY(0) rotate(0) scale(1);
+      filter: blur(0);
+      color: #e8d48a;
+      text-shadow: none;
+    }
+    /* dropcap support for split words: style the first word's first-letter */
+    .lead .word.dropcap::first-letter {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 0.9;
+      margin-right: 0.5rem;
+      color: #ffd700;
+      -webkit-text-stroke: 0.4px rgba(0,0,0,0.12);
+      float: left;
+    }
+    /* flash pass used when swapping languages on About — a brighter, faster gold sweep */
+    .lead .word.flash { animation-name: flashPass; animation-duration: 220ms; animation-timing-function: cubic-bezier(0.22,0.9,0.2,1); animation-fill-mode: forwards; }
+    @keyframes flashPass {
+      0% { color: #ffd700; text-shadow: 0 0 24px rgba(255,200,80,0.95); transform: translateY(-4px) scale(1.02); filter: blur(.6px); }
+      40% { color: #fff; text-shadow: 0 0 34px rgba(255,200,100,0.95); transform: translateY(0) scale(1); filter: blur(0); }
+      100% { color: #e8d48a; text-shadow: none; transform: translateY(0) scale(1); }
+    }
     @media (max-width:700px) {
       /* Reduce the about box by ~10% on small screens and ensure the page scrolls
          rather than the box. Provide broader scrollbar-hiding rules for older
@@ -166,32 +248,14 @@
     /* mobile toggle and off-canvas panel styles */
     .mobile-menu-toggle { display: none; background: transparent; border:1px solid rgba(212,133,15,0.18); color:#ffd700; padding:0.4rem 0.6rem; border-radius:8px; cursor:pointer; font-weight:700; margin-left:auto; align-self:center; z-index:1250; }
     /* Overlay the panel using fixed positioning so it doesn't affect page layout or cause scrollbars */
-    .mobile-services-dropdown { position: fixed; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
+    .mobile-services-dropdown { position: fixed; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
     .mobile-services-dropdown.open { transform: translateX(0); }
     .mobile-services-dropdown a { display:block; color:#ffd700; padding:0.9rem 0.6rem; text-decoration:none; border-bottom:1px solid rgba(212,133,15,0.03); }
     .mobile-services-dropdown a:hover { background: rgba(255,140,52,0.03); color:#ffb347; }
-
+    /* entrance animation helpers (shared) */
+    .pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
+    .animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
     @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} body.is-mobile .mobile-menu-toggle { display:inline-block; } body.is-mobile .site-nav { display:none !important; } }
-  
-    /* Page transition overlay */
-    .page-transition-overlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    .page-transition-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* Page fade-in on load — only when JS opts in */
-    html.page-transitions body {
-      opacity: 0;
-    }
   </style>
   <script>
     (function(){
@@ -200,7 +264,39 @@
       function wrapWordsIfNeeded(el){ if(!el) return; try{ if(el.querySelectorAll && el.querySelectorAll('.word') && el.querySelectorAll('.word').length) return; }catch(e){} const text=(el.textContent||'').trim(); if(!text) return; const tokens=text.split(/(\s+)/); el.innerHTML=''; tokens.forEach(tok=>{ if(/^\s+$/.test(tok)){ el.appendChild(document.createTextNode(tok)); return; } const sp=document.createElement('span'); sp.className='word'; sp.textContent=tok; el.appendChild(sp); }); }
       function translateWithFlash(el, newText){
         if(!el) return;
-        el.textContent = newText;
+        if(shouldReduceMotion() || !isElementVisible(el)){
+          el.textContent = newText;
+          return;
+        }
+
+        const existingSpans = Array.from(el.querySelectorAll('.word'));
+        const outDuration = 75;
+        const stagger = 60;
+
+        if (!existingSpans.length){
+          // no existing words — just set and animate in
+          el.textContent = newText;
+          wrapWordsIfNeeded(el);
+          const newSpans = Array.from(el.querySelectorAll('.word'));
+          newSpans.forEach((s,i)=>{
+            setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), 160); }, i*stagger);
+          });
+          return;
+        }
+
+        // animate existing words out in a gust
+        existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i*stagger));
+
+        const totalOut = outDuration + stagger * existingSpans.length;
+        setTimeout(()=>{
+          // replace content in one go, then split and animate in
+          el.textContent = newText;
+          wrapWordsIfNeeded(el);
+          const newSpans = Array.from(el.querySelectorAll('.word'));
+          newSpans.forEach((s,i)=>{
+            setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), 160); }, i*stagger);
+          });
+        }, totalOut + 20);
       }
       // expose to global scope
       window.shouldReduceMotion = shouldReduceMotion;
@@ -223,7 +319,6 @@
   </script>
 </head>
 <body>
-  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
   <nav class="site-header">
     <div class="brand"><span class="logo">Maurinex</span></div>
     <div class="site-nav">
@@ -417,35 +512,41 @@
   <script>
     // language selection handler for About page
     (function(){
-      function shouldReduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-
-      function splitAndAnimate(selector, intervalMs){
-        const el = document.querySelector(selector);
-        if (!el) return;
-        const text = el.textContent.trim();
-        el.innerHTML = text; // Set text instantly
-        
-        // Re-apply dropcap if needed (first word)
-        const firstWord = el.textContent.trim().split(/\s+/)[0];
-        if (firstWord) {
-            el.innerHTML = el.innerHTML.replace(firstWord, `<span class="word dropcap">${firstWord}</span>`);
+      const translations = {
+        en: {
+          'nav.home':'Home','nav.services':'Services','nav.about':'About','nav.contact':'Contact',
+          'h1.title':'About Us','about.lead':'Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and integration of digital tools to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.'
+        },
+        fr: {
+          'nav.home':'Accueil','nav.services':'Services','nav.about':'À propos','nav.contact':'Contact',
+          'h1.title':'About Us','about.lead':'Maurinex est un partenaire complet pour la planification d’événements et l’exécution digitale. Nous sommes spécialisés dans la coordination de la logistique événementielle, en veillant à ce que chaque élément technique et visuel fonctionne parfaitement, de l’installation audio/vidéo à la gestion des appareils sur site. Au-delà de l’événement, nous proposons des solutions web personnalisées, incluant des pages de destination, des applications interactives et l’intégration d’outils digitaux pour améliorer l’expérience des participants. Notre objectif est de combiner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant les projets complexes pour nos clients.'
         }
-      }
+      };
+      function shouldReduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
       function translateLeadWithFlash(el, newText){
         if (!el) return;
+        if (shouldReduceMotion()){
+          el.textContent = newText;
+          return;
+        }
+        // Robust approach: animate existing words out, then replace whole text and animate in
+        const spans = Array.from(el.querySelectorAll('.word'));
+        const flashInterval = 120;
+        const outDuration = 75;
 
-        const container = el.closest('.about-copy');
-        if (container) {
-            container.style.minHeight = ''; // Remove min-height
+        if (!spans.length){
+          el.textContent = newText;
+          splitAndAnimate('.lead', 150);
+          return;
         }
-        el.textContent = newText;
-        
-        // Re-apply dropcap if needed (first word)
-        const firstWord = el.textContent.trim().split(/\s+/)[0];
-        if (firstWord) {
-            el.innerHTML = el.innerHTML.replace(firstWord, `<span class="word dropcap">${firstWord}</span>`);
-        }
+
+        spans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i * flashInterval));
+        const totalOut = outDuration + flashInterval * spans.length;
+        setTimeout(()=>{
+          el.textContent = newText;
+          splitAndAnimate('.lead', 150);
+        }, totalOut + 20);
       }
 
       const translationsCache = {};
@@ -545,72 +646,103 @@
             closeDropdown();
           });
         }
-        splitAndAnimate('.lead', 150); // 150ms interval between words (0.15s per word)
         applyLang(getSavedLang()||'fr');
       });
     })();
   </script>
-
   <script>
-    // Split brand logo into per-letter spans (no color/glow)
     (function(){
+      function liveAnimateIn(){
+        const logo = document.querySelector('.brand .logo');
+        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
+        const hero = document.querySelector('h1');
+        const mainText = Array.from(document.querySelectorAll('main > *'));
+        [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
+        navLinks.forEach(l => l.classList.add('pre-animate'));
+        mainText.forEach(n => n.classList.add('pre-animate'));
+        setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
+        navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
+        setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
+        mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
+      }
+      document.addEventListener('DOMContentLoaded', liveAnimateIn);
+    })();
+  </script>
+  <script>
+    // Per-word golden flash animation for the about lead paragraph
+    (function(){
+      function shouldReduceMotion(){
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function splitAndAnimate(selector, intervalMs){
+        const el = document.querySelector(selector);
+        if (!el) return;
+        if (shouldReduceMotion()){
+          // no animation — leave text as-is for reduced-motion
+          return;
+        }
+
+        const text = el.textContent.trim();
+        // split preserving whitespace
+        const tokens = text.split(/(\s+)/);
+        el.innerHTML = '';
+
+        tokens.forEach((tok, i) => {
+          if (/^\s+$/.test(tok)){
+            // preserve spaces
+            el.appendChild(document.createTextNode(tok));
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'word';
+          // mark the first real word as dropcap so the initial M styling remains
+          if (!el.querySelector('.word.dropcap')) span.classList.add('dropcap');
+          span.textContent = tok;
+          // stagger by interval
+          const delay = (i) * (intervalMs / 1000);
+          span.style.animationDelay = delay + 's';
+          // small accessibility: allow selection as normal
+          el.appendChild(span);
+        });
+
+        // trigger animations (allow layout to settle)
+        requestAnimationFrame(() => {
+          const words = el.querySelectorAll('.word');
+          words.forEach(w => w.classList.add('animate'));
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function(){
+        splitAndAnimate('.lead', 150); // 150ms interval between words (0.15s per word)
+      });
+    })();
+  </script>
+  <script>
+    // Split brand logo into per-letter spans and apply color+glow
+    (function(){
+      const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
       function applyLogoChars(root){
         const logos = (root||document).querySelectorAll('.brand .logo');
         logos.forEach(logo=>{
           const txt = (logo.textContent||'').trim();
           if (!txt) return;
-          // avoid double-wrapping
           if (logo.querySelector('.char')) return;
           logo.innerHTML = '';
-          Array.from(txt).forEach((ch)=>{
+          Array.from(txt).forEach((ch,i)=>{
             const span = document.createElement('span');
+            span.className = 'char char-' + i;
             span.textContent = ch;
+            const color = palette[i % palette.length] || '#ffd700';
+            span.style.color = color;
+            span.style.textShadow = color + ' 0 0 12px, rgba(0,0,0,0.25) 0 6px 22px';
             logo.appendChild(span);
           });
         });
       }
       document.addEventListener('DOMContentLoaded', ()=> applyLogoChars(document));
-      // handle dynamic redraws
       window.addEventListener('redrawLogoChars', ()=> applyLogoChars(document));
     })();
   </script>
-
-<script>
-  // Instant page transitions
-  (function(){
-    // Intercept all navigation clicks
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href]');
-      
-      // Only intercept internal navigation links
-      if (!link) return;
-      
-      const href = link.getAttribute('href');
-      
-      // Skip if:
-      // - External link (starts with http:// or https://)
-      // - Anchor link (starts with #)
-      // - Already on the target page
-      // - Opens in new tab (target="_blank")
-      if (
-        !href ||
-        href.startsWith('http://') ||
-        href.startsWith('https://') ||
-        href.startsWith('#') ||
-        href === window.location.pathname.split('/').pop() ||
-        link.target === '_blank'
-      ) {
-        return;
-      }
-      
-      // Prevent default navigation
-      e.preventDefault();
-      
-      // Navigate instantly
-      window.location.href = href;
-    });
-  })();
-</script>
-
 </body>
 </html>
