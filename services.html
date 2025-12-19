@@ -17,7 +17,6 @@
     
     html, body {
       height: 100%;
-      overflow-x: hidden;
     }
 
     body {
@@ -52,7 +51,6 @@
     nav {
       background: rgba(0, 0, 0, 0.6);
       padding: 1rem 1.25rem;
-      min-height: 64px;
       border-bottom: 2px solid #d4850f;
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -103,14 +101,40 @@
       padding: 0.35rem 0.45rem;
       border-radius: 6px;
     }
-    body.is-mobile .site-nav a {
-      transition: none;
-    }
-    body.is-mobile .site-nav { /* Hide desktop navigation on mobile */
+
+    .mobile-menu-toggle {
       display: none;
+      background: transparent;
+      border: 1px solid rgba(212,133,15,0.18);
+      color: #ffd700;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-left: auto;
+      align-self: center;
+      z-index: 1250;
     }
 
-
+    .mobile-services-dropdown {
+      position: absolute;
+      right: 0;
+      top: 64px;
+      max-height: calc(100vh - 64px);
+      width: 260px;
+      max-width: 90%;
+      background: rgba(8,6,4,0.98);
+      border-left: 1px solid rgba(212,133,15,0.06);
+      padding: 1rem 0.75rem;
+      z-index: 1150;
+      transform: translateX(110%);
+      transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: -8px 0 24px rgba(0,0,0,0.6);
+      overflow-y: auto;
+    }
 
     /* Word-level flash transition (shared) */
     .word { display:inline-block; opacity:1; }
@@ -121,69 +145,11 @@
     /* Language selector - Premium Hexagon with Animated Glow */
     .lang-selector {
       position: absolute;
-      right: 5.5rem;
+      right: 6rem;
       top: 0.6rem;
       z-index: 1260;
     }
 
-    /* Centered mobile menu hexagon (mobile-only) */
-    .menu-hex { display: none; position: absolute; left: 50%; top: 1rem; transform: translateX(-50%); z-index: 1255; }
-    body.is-mobile .menu-hex { display: block; }
-    .menu-hex button {
-      position: relative; width: 56px; height: 64px; background: transparent; border: none; cursor: pointer; display:flex; align-items:center; justify-content:center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index: 3;
-    }
-    .menu-hex button::before{ content: ''; position: absolute; inset: -100%; background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); opacity: 0.6; z-index: 1; pointer-events:none; }
-    .menu-hex button::after{ content: ''; position: absolute; inset: 4px; background: rgba(10,10,10,0.95); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:2; }
-    .menu-hex button span { position: relative; z-index: 10; color: #ff8c00; font-weight: 800; }
-        .menu-dropdown {
-          display: flex; /* Change from block to flex */
-          flex-direction: row; /* Horizontal layout */
-          justify-content: center; /* Center items horizontally */
-          align-items: center; /* Center items vertically */
-          gap: 1.2rem; /* Spacing between links */
-          padding: 0.8rem 1rem; /* Padding for the container */
-          background: rgba(0, 0, 0, 0.8); /* Background for the dropdown */
-          border-radius: 8px; /* Rounded corners */
-          min-width: 280px; /* Minimum width */
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-          /* Resetting hex-specific absolute positioning to fit new layout */
-          position: absolute; /* Keep absolute for positioning relative to nav */
-          left: 50%;
-          transform: translateX(-50%) translateY(-10px); /* Center horizontally */
-          top: 74px; /* Position below menu hex */
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.3s ease, transform 0.3s ease;
-          z-index: 1250;
-        }
-    
-        .menu-dropdown.open {
-          opacity: 1;
-          pointer-events: auto;
-          transform: translateX(-50%) translateY(0); /* Animate into view */
-        }
-    
-        /* Style for the dynamically generated links */
-        .menu-dropdown a {
-          color: #ffd700;
-          text-decoration: none;
-          font-size: 1rem;
-          font-weight: 600;
-          letter-spacing: 1px;
-          padding: 0.4rem 0.8rem;
-          border-radius: 6px;
-          transition: all 0.2s ease;
-        }
-    
-        .menu-dropdown a:hover {
-          background: rgba(255, 215, 0, 0.1);
-          color: #ffb347;
-        }
-    
-        /* Hide old buttons if they exist */
-        .menu-dropdown button {
-            display: none;
-        }
     .lang-selector button#langToggle {
       position: relative;
       width: 56px;
@@ -198,27 +164,16 @@
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       z-index: 3;
     }
-    body.is-mobile .lang-selector button#langToggle {
-      transition: none;
-    }
-    body.is-mobile .lang-selector button#langToggle {
-      transition: none;
-    }
-    body.is-mobile .lang-selector button#langToggle {
-      transition: none;
-    }
 
     .lang-selector button#langToggle::before {
       content: '';
       position: absolute;
       inset: -100%;
       background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+      animation: langRotate 3s linear infinite;
       opacity: 0.6;
       z-index: 1;
       pointer-events: none;
-    }
-    body.is-mobile .lang-selector button#langToggle::before {
-      animation: none;
     }
 
     .lang-selector button#langToggle::after {
@@ -229,12 +184,6 @@
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       transition: all 0.3s ease;
       z-index: 2;
-    }
-    body.is-mobile .lang-selector button#langToggle::after {
-      transition: none;
-    }
-    body.is-mobile .lang-selector button#langToggle::after {
-      transition: none;
     }
 
     .lang-selector button#langToggle span {
@@ -249,35 +198,19 @@
     }
     .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
 
-    .lang-selector button#langToggle:hover::before { opacity: 1; }
+    .lang-selector button#langToggle:hover::before { animation-duration: 1s; opacity: 1; }
     .lang-selector button#langToggle:hover::after { inset: 6px; }
-
+    @keyframes langRotate { to { transform: rotate(360deg); } }
 
     .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
-    body.is-mobile .lang-dropdown {
-      transition: none;
-    }
-    body.is-mobile .lang-dropdown {
-      transition: none;
-    }
     .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
     .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
-    body.is-mobile .lang-dropdown button {
-      transition: none;
-    }
-    body.is-mobile .lang-dropdown button {
-      transition: none;
-    }
     .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
-    body.is-mobile .lang-dropdown button::before {
-      transition: none;
-    }
-    body.is-mobile .lang-dropdown button::before {
-      transition: none;
-    }
     .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
     .lang-dropdown button:hover { transform: scale(1.05); }
-
+      flex-direction:column; 
+      box-shadow:0 8px 30px rgba(0,0,0,0.6); 
+    }
     
     .lang-dropdown.open { display:flex; }
     
@@ -311,7 +244,26 @@
       color:#ffb347; 
     }
 
-
+    .pre-animate { 
+      opacity: 0; 
+      transform: translateY(12px) scale(0.995); 
+      will-change: transform, opacity; 
+    }
+    
+    .animate-in { 
+      opacity: 1; 
+      transform: translateY(0) scale(1); 
+      transition: transform 700ms cubic-bezier(0.22,0.9,0.2,1), opacity 700ms cubic-bezier(0.22,0.9,0.2,1); 
+    }
+    
+    .service-card.pre-animate { 
+      transform: translateY(16px) scale(0.992); 
+    }
+    
+    .service-card.animate-in { 
+      transform: translateY(0) scale(1); 
+      transition: transform 560ms cubic-bezier(0.22,0.9,0.2,1), opacity 560ms cubic-bezier(0.22,0.9,0.2,1); 
+    }
 
     .detail-panel { 
       opacity: 0; 
@@ -391,12 +343,6 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-    }
-    body.is-mobile .service-card {
-      transition: none;
-    }
-    body.is-mobile .service-card {
-      transition: none;
     }
     
     .service-card.active {
@@ -499,12 +445,6 @@
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
-    body.is-mobile .nav-btn {
-      transition: none;
-    }
-    body.is-mobile .nav-btn {
-      transition: none;
-    }
     
     .nav-btn:hover {
       background: rgba(255, 215, 0, 0.2);
@@ -544,12 +484,6 @@
       transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1), opacity 360ms cubic-bezier(0.2,0.9,0.2,1);
       z-index: 1200;
       overflow-y: auto;
-    }
-    body.is-mobile .detail-panel {
-      transition: none;
-    }
-    body.is-mobile .detail-panel {
-      transition: none;
     }
 
     /* Desktop Split Screen Layout */
@@ -722,20 +656,16 @@
       }
     }
 
-            .detail-backdrop {
-              position: fixed;
-              inset: 0;
-              background: rgba(0,0,0,0.45);
-              opacity: 0;
-              pointer-events: none;
-              transition: opacity 320ms cubic-bezier(0.2,0.9,0.2,1);
-              z-index: 1100;
-            }
-            body.is-mobile .detail-backdrop {
-              transition: none;
-            }        body.is-mobile .detail-backdrop {
-          transition: none;
-        }    
+    .detail-backdrop { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,0.45); 
+      opacity: 0; 
+      pointer-events: none; 
+      transition: opacity 320ms cubic-bezier(0.2,0.9,0.2,1); 
+      z-index: 1100; 
+    }
+    
     .detail-backdrop.active { 
       opacity: 1; 
       pointer-events: auto; 
@@ -765,24 +695,23 @@
     body.is-mobile .detail-panel {
       left: 50%;
       right: auto;
-      top: auto;
-      bottom: 0;
-      width: 100%;
-      max-width: 100%;
+      top: 50%;
+      width: calc(100% - 2rem);
+      max-width: 720px;
       height: auto;
       max-height: 92vh;
       border-left: none;
-      border-radius: 12px 12px 0 0;
-      padding: 0.75rem 0.85rem;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.6);
-      transform: translateY(110%);
-      transition: transform 260ms cubic-bezier(0.2,0.9,0.2,1), opacity 180ms ease;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+      transform: translate(-50%, 110%);
+      transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1);
       display: block;
       grid-template-columns: none;
     }
 
     body.is-mobile .detail-panel.active {
-      transform: translateY(0%);
+      transform: translate(-50%, -50%);
     }
 
     body.is-mobile .detail-hero {
@@ -796,56 +725,17 @@
       text-align: left;
     }
 
-    /* Mobile: make nested carousels render as a simple stacked list */
-    body.is-mobile .nested-carousel {
-      position: static;
-      height: auto;
-      overflow: visible;
-      margin-top: 0.6rem;
-    }
-
-    body.is-mobile .nested-carousel .nested-slide {
-      position: static;
-      left: auto;
-      top: auto;
-      transform: none;
-      opacity: 1;
-      pointer-events: auto;
-      transition: none;
-      width: 100%;
-      max-width: none;
-      margin-bottom: 0.75rem;
-    }
-
-    /* ensure state classes do not hide slides on mobile */
-    body.is-mobile .nested-slide.d-hidden,
-    body.is-mobile .nested-slide.d-prev,
-    body.is-mobile .nested-slide.d-next {
-      opacity: 1 !important;
-      transform: none !important;
-      pointer-events: auto !important;
-      display: block !important;
-    }
-
-    body.is-mobile .nested-carousel .nested-carousel-indicators { display: none; }
-
-    /* make close button affixed and visible on mobile */
-    body.is-mobile .detail-close-bottom {
-      position: sticky;
-      bottom: 0.6rem;
-      z-index: 2500;
-    }
-
     body.is-mobile .detail-hero h2 {
-      margin: 0.15rem 0 0.25rem 0;
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-      text-transform: none;
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       color: #fff;
-      -webkit-background-clip: initial;
-      background-clip: initial;
-      -webkit-text-fill-color: initial;
-      text-shadow: none;
+      background: linear-gradient(90deg,#ffd700,#ff8c00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.55);
     }
 
     body.is-mobile .detail-hero-icon {
@@ -969,12 +859,6 @@
       box-sizing: border-box;
       background: rgba(12, 8, 6, 0.95); /* Slightly darker for legibility */
     }
-    body.is-mobile #detailContent .detail-card {
-      transition: none;
-    }
-    body.is-mobile #detailContent .detail-card {
-      transition: none;
-    }
 
     /* 1. Active Card: Front and Center */
     #detailContent .detail-card.d-active {
@@ -1071,12 +955,6 @@
       box-sizing: border-box;
       padding: 0.75rem;
       max-width: 560px;
-    }
-    body.is-mobile .nested-carousel .nested-slide {
-      transition: none;
-    }
-    body.is-mobile .nested-carousel .nested-slide {
-      transition: none;
     }
 
     .nested-carousel .nested-slide.d-active {
@@ -1289,12 +1167,6 @@
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
     }
-    body.is-mobile .detail-close-bottom {
-      transition: none;
-    }
-    body.is-mobile .detail-close-bottom {
-      transition: none;
-    }
     
     .detail-close-bottom:hover {
       box-shadow: 0 6px 30px rgba(212,133,15,0.22), 0 0 28px rgba(212,133,15,0.12);
@@ -1330,7 +1202,13 @@
         min-height: 500px;
       }
       
-
+      body.is-mobile .mobile-menu-toggle { 
+        display: inline-block; 
+      }
+      
+      body.is-mobile .site-nav { 
+        display: none !important; 
+      }
       
       .detail-card {
         margin-left: 0;
@@ -1373,94 +1251,6 @@
         font-size: 1.15rem;
       }
     }
-
-    /* Mobile: show only the primary service item inside each card and provide lightweight swipe/indicators */
-    @media (max-width: 700px) {
-      .service-item { display: none; }
-      .service-item.mobile-active { display: block; }
-      .service-card { padding: 1.25rem; }
-      .mobile-item-indicators { display:flex; gap:0.45rem; justify-content:center; margin-top:0.6rem; }
-      .mobile-item-indicators .dot{ width:8px; height:8px; background: rgba(212,133,15,0.14); border-radius:50%; }
-      .mobile-item-indicators .dot.active{ background:#ffd700; box-shadow:0 0 8px rgba(255,215,0,0.9); }
-    }
-    /* Mobile list styles for JSON-backed service list */
-    /* Enable scrolling on mobile. Keep legacy iOS momentum hint but provide modern fallbacks. */
-    body.is-mobile { overflow: auto; touch-action: pan-y; overscroll-behavior-y: contain; /* -webkit-overflow-scrolling: touch; (iOS only legacy) */ }
-    .mobile-service-list { max-width: 1000px; margin: 0 auto; max-height: none; overflow: visible; touch-action: pan-y; overscroll-behavior-y: contain; padding-bottom: 2rem; }
-    /* Prevent service cards from appearing clickable on mobile */
-    body.is-mobile .service-card { cursor: default; }
-    .mobile-service-section { border-bottom: 1px solid rgba(212,133,15,0.04); padding-bottom: 0.8rem; }
-    .mobile-service-item { transition: box-shadow 160ms ease, transform 160ms ease; }
-    .mobile-service-item:focus, .mobile-service-item:hover { box-shadow: 0 8px 30px rgba(212,133,15,0.08); transform: translateY(-2px); }
-    .mobile-section-icon { flex-shrink: 0; }
-    .mobile-item-icon { flex-shrink: 0; }
-    .mobile-item-badge { margin-left: 0.5rem; }
-    .mobile-features .detail-tag { margin-top: 0; }
-    .mobile-service-section + .mobile-service-section { margin-top: 1rem; }
-    /* Mobile: replace heavy carousel UI with a simple JSON-backed list */
-    @media (max-width:700px) {
-      /* On small/mobile devices use the lightweight JFIF image as a
-         blurred background for better visual continuity on mobile. */
-      body::before {
-        display: block;
-        background-image: url("assets/img/download.jfif");
-        background-repeat: no-repeat;
-        background-position: center 55%;
-        background-size: cover;
-        background-attachment: scroll;
-        filter: blur(12px) saturate(0.9);
-        opacity: 0.28;
-        pointer-events: none;
-      }
-      /* keep a dark fallback color under the image */
-      body { background: #050505; }
-      /* Mobile Header Layout */
-      nav {
-        justify-content: space-between; /* As per user instruction */
-        position: relative;  /* Add this */
-        gap: 0; /* Keep existing */
-      }
-      
-      .brand {
-        position: static; /* As per user instruction */
-        padding-left: 0; /* Keep existing */
-      }
-      
-      .lang-selector {
-        position: absolute;  /* As per user instruction */
-        right: 1rem; /* Consistent with user instruction and current */
-        top: auto;          /* Add this */
-        bottom: -32px;      /* Add this */
-      }
-      
-      /* Mobile Language Switcher Text */
-      .lang-selector button#langToggle span {
-        color: #000; /* Keep existing */
-        text-shadow: none; /* Keep existing */
-      }
-      .lang-dropdown button span {
-        color: #000; /* Keep existing */
-      }
-      
-      .menu-hex {
-        display: block; /* Keep existing */
-        position: absolute;  /* Keep absolute */
-        left: 50%; /* Keep existing */
-        top: auto;           /* Add this */
-        bottom: -32px;       /* Add this */
-        transform: translateX(-50%); /* Keep existing */
-        z-index: 1255; /* Keep existing */
-      }
-      
-      /* desktop nav links (site-nav) should be hidden on mobile */
-      .site-nav { display: none !important; } /* Keep existing */
-      
-      .lang-dropdown {
-        left: auto; /* Keep existing */
-        right: 0;   /* Keep existing */
-        transform: translateX(0) translateY(-10px); /* Keep existing */
-      }
-    }
   </style>
   <script>
     // warm translations into sessionStorage early to reduce flicker on navigation
@@ -1474,21 +1264,6 @@
       }catch(e){}
     })();
   </script>
-  <style id="normalize-header">
-    /* Shared header normalization: keeps brand and hex controls vertically aligned */
-    .brand { left: 1rem; top: 0.6rem; }
-    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
-    .lang-selector { right: 1rem; top: 1rem; }
-    /* simple z-index safety */
-    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
-  </style>
-  <script>
-    // Global brand override (applies on DOMContentLoaded)
-    window.siteBrandName = window.siteBrandName || 'Maurinex';
-    document.addEventListener('DOMContentLoaded', function(){
-      try{ const b = document.querySelector('.brand .logo'); if (b) b.textContent = window.siteBrandName; }catch(e){}
-    });
-  </script>
 </head>
 <body>
   <nav class="site-header">
@@ -1498,11 +1273,6 @@
       <a href="services.html" data-i18n="nav.services">Services</a>
       <a href="about.html" data-i18n="nav.about">About</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    </main>
-
-    <aside class="detail-panel" id="detailPanel" aria-hidden="true">
-        <button data-href="contact.html">Contact</button>
-      </div>
     </div>
     <div class="lang-selector" id="langSelector">
       <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
@@ -1512,8 +1282,13 @@
         <button data-lang="es"><span>ES</span></button>
       </div>
     </div>
+    <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobileServicesDropdown">Menu ▾</button>
   </nav>
-
+  <div id="mobileServicesDropdown" class="mobile-services-dropdown" aria-hidden="true">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
   <main>
     <div class="cards-container">
       <div class="service-card active" data-index="0">
@@ -1550,10 +1325,6 @@
     </div>
   </main>
 
-  </style>
-</head>
-<body>
-
   <aside class="detail-panel" id="detailPanel" aria-hidden="true">
     <div class="detail-header">
       <div class="detail-hero"><h2 id="detailTitle" tabindex="-1">Details</h2></div>
@@ -1564,6 +1335,10 @@
     </div>
   </aside>
   <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
+
+  </style>
+</head>
+<body>
 
   <script>
     const translationsCache = {};
@@ -1602,16 +1377,7 @@
 
     function translateWithFlash(el, newText){
       if(!el) return;
-      // Check if on mobile or reduced motion for instant update
-      if(document.body.classList.contains('is-mobile') || shouldReduceMotion() || !isElementVisible(el)){
-        el.textContent = newText;
-        // Ensure words are wrapped for potential dropcap even if no animation
-        if (!el.querySelector('.word')) { // Only wrap if not already wrapped
-          wrapWordsIfNeeded(el);
-        }
-        return;
-      }
-
+      if(shouldReduceMotion() || !isElementVisible(el)) { el.textContent = newText; return; }
       const existingSpans = Array.from(el.querySelectorAll('.word'));
       const outDuration = 120;
       const stagger = 80;
@@ -1703,82 +1469,61 @@
       try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
     }
 
-          document.addEventListener('DOMContentLoaded', ()=>{
-            const btn = document.getElementById('langToggle');
-            const dd = document.getElementById('langDropdown');
-            const availableLangs = ['fr', 'en', 'es']; // Define available languages
-    
-            if (btn && dd){
-              function closeDropdown(){
-                try{ if (dd.contains(document.activeElement)) btn.focus(); }catch(e){}
-                dd.classList.remove('open');
-                btn.setAttribute('aria-expanded','false');
-                if ('inert' in HTMLElement.prototype) dd.inert = true;
-                dd.setAttribute('aria-hidden','true');
-              }
-    
-              function openDropdown(){
-                dd.classList.add('open');
-                btn.setAttribute('aria-expanded','true');
-                if ('inert' in HTMLElement.prototype) dd.inert = false;
-                dd.setAttribute('aria-hidden','false');
-                const first = dd.querySelector('button[data-lang]');
-                if (first) first.focus();
-              }
-    
-              function renderLangDropdown(currentLang){
-                dd.innerHTML = ''; // Clear existing buttons
-                availableLangs.forEach(lang => {
-                  if (lang !== currentLang) {
-                    const button = document.createElement('button');
-                    button.setAttribute('data-lang', lang);
-                    const span = document.createElement('span');
-                    span.textContent = lang.toUpperCase();
-                    button.appendChild(span);
-                    dd.appendChild(button);
-                  }
-                });
-              }
-    
-              btn.addEventListener('click', ()=>{
-                const isOpen = dd.classList.toggle('open');
-                if (isOpen) openDropdown();
-                else closeDropdown();
-              });
-    
-              dd.addEventListener('click', (e)=>{
-                const t = e.target.closest('button[data-lang]');
-                if (!t) return;
-                const newLang = t.getAttribute('data-lang');
-                applyLang(newLang); // Call applyLang with the new language
-                try{ t.blur(); }catch(e){}
-                try{ btn.focus(); }catch(e){}
-                if ('inert' in HTMLElement.prototype) dd.inert = true;
-                dd.classList.remove('open');
-                btn.setAttribute('aria-expanded','false');
-                dd.setAttribute('aria-hidden','true');
-                renderLangDropdown(newLang); // Re-render dropdown after selection
-              });
-    
-              dd.addEventListener('keydown', (e)=>{
-                if (e.key === 'Escape' || e.key === 'Esc'){
-                  e.preventDefault();
-                  closeDropdown();
-                }
-              });
-    
-              document.addEventListener('click', (e)=>{
-                if (!dd.classList.contains('open')) return;
-                if (e.target === btn || dd.contains(e.target)) return;
-                closeDropdown();
-              });
-    
-              // Initial render of dropdown
-              const initialLang = getSavedLang() || 'fr';
-              applyLang(initialLang); // Apply initial language
-              renderLangDropdown(initialLang); // Render dropdown based on initial language
-            }
-          });
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const btn = document.getElementById('langToggle');
+      const dd = document.getElementById('langDropdown');
+      if (btn && dd){
+        function closeDropdown(){ 
+          try{ if (dd.contains(document.activeElement)) btn.focus(); }catch(e){} 
+          dd.classList.remove('open'); 
+          btn.setAttribute('aria-expanded','false'); 
+          if ('inert' in HTMLElement.prototype) dd.inert = true; 
+          dd.setAttribute('aria-hidden','true'); 
+        }
+        
+        function openDropdown(){ 
+          dd.classList.add('open'); 
+          btn.setAttribute('aria-expanded','true'); 
+          if ('inert' in HTMLElement.prototype) dd.inert = false; 
+          dd.setAttribute('aria-hidden','false'); 
+          const first = dd.querySelector('button[data-lang]'); 
+          if (first) first.focus(); 
+        }
+        
+        btn.addEventListener('click', ()=>{ 
+          const isOpen = dd.classList.toggle('open'); 
+          if (isOpen) openDropdown(); 
+          else closeDropdown(); 
+        });
+        
+        dd.addEventListener('click', (e)=>{ 
+          const t = e.target.closest('button[data-lang]'); 
+          if (!t) return; 
+          applyLang(t.getAttribute('data-lang')); 
+          try{ t.blur(); }catch(e){} 
+          try{ btn.focus(); }catch(e){} 
+          if ('inert' in HTMLElement.prototype) dd.inert = true; 
+          dd.classList.remove('open'); 
+          btn.setAttribute('aria-expanded','false'); 
+          dd.setAttribute('aria-hidden','true'); 
+        });
+        
+        dd.addEventListener('keydown', (e)=>{ 
+          if (e.key === 'Escape' || e.key === 'Esc'){ 
+            e.preventDefault(); 
+            closeDropdown(); 
+          } 
+        });
+        
+        document.addEventListener('click', (e)=>{ 
+          if (!dd.classList.contains('open')) return; 
+          if (e.target === btn || dd.contains(e.target)) return; 
+          closeDropdown(); 
+        });
+      }
+      applyLang(getSavedLang() || 'fr');
+    });
+
     // Prevent native select/highlight except on form controls (older browsers)
     document.addEventListener('selectstart', (e) => {
       try {
@@ -1825,30 +1570,28 @@
       if (newActive && typeof newActive.focus === 'function') newActive.focus();
     }
     
-    // Only enable ArrowLeft/ArrowRight navigation for non-mobile views
-    if (!isMobileView()){
-      document.addEventListener('keydown', (e) => {
-        // If detail panel is open and has its own carousel, let that handler take the keys
-        if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
-        if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
-      });
-    }
+    document.addEventListener('keydown', (e) => {
+      // If detail panel is open and has its own carousel, let that handler take the keys
+      if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
+    });
     
     let touchStartX = 0;
     let touchEndX = 0;
-
-    function isMobileView(){
-      return window.matchMedia && window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
-    }
-
-    // Only wire main carousel swipe handlers on non-mobile views
-    if (!isMobileView()){
-      const cardsContainerEl = document.querySelector('.cards-container');
-      if (cardsContainerEl) {
-        cardsContainerEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, {passive:true});
-        cardsContainerEl.addEventListener('touchend', (e) => { touchEndX = e.changedTouches[0].screenX; if (touchEndX < touchStartX - 50) nextCard(); if (touchEndX > touchStartX + 50) prevCard(); }, {passive:true});
-      }
+    
+    document.querySelector('.cards-container').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    
+    document.querySelector('.cards-container').addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+    
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 50) nextCard();
+      if (touchEndX > touchStartX + 50) prevCard();
     }
 
     const detailPanel = document.getElementById('detailPanel');
@@ -2028,28 +1771,26 @@
             dot.addEventListener('click', (ev) => { ev.preventDefault(); showNestedSlide(slide, i); });
           });
 
-          // Touch swipe handlers for nested carousel (conditional)
-          if (!document.body.classList.contains('is-mobile')) {
-            nested.addEventListener('touchstart', (e) => { nested._touchStartX = e.changedTouches[0].screenX; }, {passive:true});
-            nested.addEventListener('touchend', (e) => {
-              const x = e.changedTouches[0].screenX;
-              const start = nested._touchStartX || 0;
-              if(x < start - 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) + 1);
-              if(x > start + 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) - 1);
-            }, {passive:true});
-          }
+          // Touch swipe handlers for nested carousel
+          nested.addEventListener('touchstart', (e) => { nested._touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+          nested.addEventListener('touchend', (e) => {
+            const x = e.changedTouches[0].screenX;
+            const start = nested._touchStartX || 0;
+            if(x < start - 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) + 1);
+            if(x > start + 40) showNestedSlide(slide, Number(slide.dataset.nestedIndex||0) - 1);
+          }, {passive:true});
         }
       });
 
-      if (!document.body.classList.contains('is-mobile')) {
-        createIndicators(detailCarouselCount);
-        updateDetailVisuals(); // Apply the classes immediately
-        // Swipe handlers
-        detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
-        detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
-        // Keyboard
-        document.addEventListener('keydown', detailCarouselKeydown);
-      }
+      createIndicators(detailCarouselCount);
+      updateDetailVisuals(); // Apply the classes immediately
+
+      // Swipe handlers
+      detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
+      detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
+      
+      // Keyboard
+      document.addEventListener('keydown', detailCarouselKeydown);
     }
 
     // Render helper: build .detail-cards markup from structured JSON data
@@ -2169,28 +1910,14 @@
           slide.classList.add('d-hidden');
         }
       });
-      if (!document.body.classList.contains('is-mobile')) {
-        updateIndicators(detailCarouselIndex);
-      }
+
+      updateIndicators(detailCarouselIndex);
     }
 
     function showDetailSlide(i){
       // Robust modulo for negative numbers
       detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
-      if (document.body.classList.contains('is-mobile')) {
-        // Instant update for mobile
-        const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
-        slides.forEach((slide, index) => {
-          slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
-          if (index === detailCarouselIndex) {
-            slide.classList.add('d-active');
-          } else {
-            slide.classList.add('d-hidden');
-          }
-        });
-      } else {
-        updateDetailVisuals();
-      }
+      updateDetailVisuals();
       // Ensure keyboard focus stays in the panel after changing slides
       const dt = document.getElementById('detailTitle');
       if(dt) dt.focus();
@@ -2205,17 +1932,11 @@
     function nextDetailSlide(){ showDetailSlide(detailCarouselIndex + 1); }
     function prevDetailSlide(){ showDetailSlide(detailCarouselIndex - 1); }
 
-    function onDetailTouchStart(e){ 
-      if (!document.body.classList.contains('is-mobile')) {
-        detailTouchStartX = e.changedTouches[0].screenX; 
-      }
-    }
+    function onDetailTouchStart(e){ detailTouchStartX = e.changedTouches[0].screenX; }
     function onDetailTouchEnd(e){ 
-      if (!document.body.classList.contains('is-mobile')) {
-        const x = e.changedTouches[0].screenX; 
-        if(x < detailTouchStartX - 40) nextDetailSlide(); 
-        if(x > detailTouchStartX + 40) prevDetailSlide(); 
-      }
+      const x = e.changedTouches[0].screenX; 
+      if(x < detailTouchStartX - 40) nextDetailSlide(); 
+      if(x > detailTouchStartX + 40) prevDetailSlide(); 
     }
 
     function showNestedSlide(card, index){
@@ -2233,20 +1954,15 @@
         else if(i === (index + 1) % count) s.classList.add('d-next');
         else s.classList.add('d-hidden');
       });
-      // update nested indicators conditionally
-      if (!document.body.classList.contains('is-mobile')) {
-        const dots = Array.from(nested.querySelectorAll('.nested-carousel-indicators .dot'));
-        dots.forEach(d => d.classList.toggle('active', Number(d.dataset.index) === index));
-      }
+      // update nested indicators
+      const dots = Array.from(nested.querySelectorAll('.nested-carousel-indicators .dot'));
+      dots.forEach(d => d.classList.toggle('active', Number(d.dataset.index) === index));
     }
 
     function nextNestedSlide(card){ if(card) showNestedSlide(card, Number(card.dataset.nestedIndex||0) + 1); }
     function prevNestedSlide(card){ if(card) showNestedSlide(card, Number(card.dataset.nestedIndex||0) - 1); }
 
     function detailCarouselKeydown(e){ 
-      if (document.body.classList.contains('is-mobile')) {
-        return;
-      }
       const panel = document.getElementById('detailPanel');
       if(!panel || !panel.classList.contains('active')) return;
       // If the active slide contains a nested carousel, handle up/down first
@@ -2260,12 +1976,6 @@
       if(e.key==='ArrowLeft'){ e.preventDefault(); e.stopPropagation(); prevDetailSlide(); }
       if(e.key==='ArrowRight'){ e.preventDefault(); e.stopPropagation(); nextDetailSlide(); }
     }
-
-
-
-
-
-
 
     function createIndicators(count){
       destroyIndicators();
@@ -2298,8 +2008,6 @@
       card.style.cursor = 'pointer';
       card.setAttribute('tabindex', '0');
       card.addEventListener('click', (e) => {
-        // On mobile the cards are static and should not open the detail panel
-        if (document.body.classList.contains('is-mobile')) return;
         if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === i) {
           closeDetail();
         } else {
@@ -2307,7 +2015,6 @@
         }
       });
       card.addEventListener('keydown', (e) => {
-        if (document.body.classList.contains('is-mobile')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === i) {
@@ -2343,78 +2050,86 @@
       disablePanelFocus();
     }
 
-    // New centered hex menu for mobile (updated to traditional links)
-    (function(){
-      const menuToggle = document.getElementById('menuToggle');
-      const menuDropdown = document.getElementById('menuDropdown');
-      if(!menuToggle || !menuDropdown) return;
-
-      const menuItems = [
-        { href: 'index.html', text: 'Home' },
-        { href: 'services.html', text: 'Services' },
-        { href: 'about.html', text: 'About' },
-        { href: 'contact.html', text: 'Contact' }
-      ];
-
-      function getCurrentPageFileName() {
-        const path = window.location.pathname.split('/').pop();
-        return path || 'index.html'; // Default to index.html if path is empty
-      }
-
-      function populateMenuDropdown() {
-        const currentPage = getCurrentPageFileName();
-        menuDropdown.innerHTML = ''; // Clear existing content
-
-        menuItems.forEach(item => {
-          if (item.href !== currentPage) {
-            const link = document.createElement('a');
-            link.setAttribute('href', item.href);
-            link.textContent = item.text;
-            menuDropdown.appendChild(link);
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileServicesDropdown = document.getElementById('mobileServicesDropdown');
+    
+    if (mobileMenuToggle && mobileServicesDropdown) {
+      mobileMenuToggle.addEventListener('click', (e) => {
+        const open = mobileServicesDropdown.classList.toggle('open');
+        mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileServicesDropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
+        
+        if (open) {
+          const rect = mobileMenuToggle.getBoundingClientRect();
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const topPx = Math.max(rect.bottom + scrollY, 8);
+          mobileServicesDropdown.style.position = 'absolute';
+          mobileServicesDropdown.style.top = topPx + 'px';
+          mobileServicesDropdown.style.right = '0px';
+          
+          const footer = document.querySelector('footer');
+          if (footer) {
+            const footerTop = footer.getBoundingClientRect().top + scrollY;
+            const available = Math.max(120, footerTop - topPx - 12);
+            mobileServicesDropdown.style.maxHeight = available + 'px';
+          } else {
+            mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
           }
-        });
-      }
-
-      function openMenu(){
-        populateMenuDropdown(); // Ensure dropdown is fresh before opening
-        menuDropdown.classList.add('open');
-        menuDropdown.setAttribute('aria-hidden','false');
-        if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
-        menuToggle.setAttribute('aria-expanded','true');
-        // focus first link
-        const first = menuDropdown.querySelector('a'); if(first) first.focus();
-      }
-      function closeMenu(){
-        menuDropdown.classList.remove('open');
-        menuDropdown.setAttribute('aria-hidden','true');
-        if ('inert' in HTMLElement.prototype) menuDropdown.inert = true;
-        menuToggle.setAttribute('aria-expanded','false');
-        try{ menuToggle.focus(); }catch(e){}
-      }
-
-      menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
-
-      menuDropdown.addEventListener('click', (e)=>{
-        const a = e.target.closest('a[href]'); // Now looking for 'a' tags
-        if(!a) return;
-        const href = a.getAttribute('href');
-        if(href) location.href = href;
+        } else {
+          mobileServicesDropdown.style.position = '';
+          mobileServicesDropdown.style.top = '';
+          mobileServicesDropdown.style.right = '';
+          mobileServicesDropdown.style.maxHeight = '';
+        }
       });
-
-      document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
-      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
-
-      document.addEventListener('DOMContentLoaded', populateMenuDropdown); // Initial population
-    })();
+      
+      window.addEventListener('resize', () => {
+        if (!mobileServicesDropdown.classList.contains('open')) return;
+        const rect = mobileMenuToggle.getBoundingClientRect();
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const topPx = Math.max(rect.bottom + scrollY, 8);
+        mobileServicesDropdown.style.top = topPx + 'px';
+        mobileServicesDropdown.style.right = '0px';
+        
+        const footer = document.querySelector('footer');
+        if (footer) {
+          const footerTop = footer.getBoundingClientRect().top + scrollY;
+          const available = Math.max(120, footerTop - topPx - 12);
+          mobileServicesDropdown.style.maxHeight = available + 'px';
+        } else {
+          mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
+        }
+      });
+      
+      document.addEventListener('click', (e) => {
+        if (!mobileServicesDropdown.classList.contains('open')) return;
+        if (e.target === mobileMenuToggle || mobileServicesDropdown.contains(e.target)) return;
+        mobileServicesDropdown.classList.remove('open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileServicesDropdown.setAttribute('aria-hidden', 'true');
+      });
+      
+      function pruneCurrentPageFromDropdown() {
+        try {
+          const links = Array.from(mobileServicesDropdown.querySelectorAll('a'));
+          const raw = window.location.pathname.split('/').pop();
+          const current = raw && raw.length ? raw : 'index.html';
+          links.forEach(a => {
+            const href = a.getAttribute('href') || '';
+            const name = href.split('/').pop();
+            if (!name) return;
+            if (name === current) {
+              a.remove();
+            }
+          });
+        } catch (e) {}
+      }
+      pruneCurrentPageFromDropdown();
+    }
 
     function updateDeviceClass() {
       const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
       document.body.classList.toggle('is-mobile', isMobile);
-      // update card tabbable state for accessibility
-      try{
-        const cs = Array.from(document.querySelectorAll('.service-card'));
-        cs.forEach(c=>{ if(isMobile){ c.setAttribute('tabindex','-1'); c.style.cursor = 'default'; } else { c.setAttribute('tabindex','0'); c.style.cursor = 'pointer'; } });
-      }catch(e){}
     }
     updateDeviceClass();
     window.addEventListener('resize', updateDeviceClass);
@@ -2445,118 +2160,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
-  </script>
-  <script>
-    // Mobile: replace heavy carousel UI with a simple JSON-backed list
-    (function(){
-      async function renderMobileServiceList(){
-        if (!document.body.classList.contains('is-mobile')) return;
-        const lang = getSavedLang() || 'fr';
-        const dets = await getDetails(lang);
-        if(!Array.isArray(dets) || !dets.length) return;
-        const container = document.querySelector('.cards-container');
-        if(!container) return;
-
-        // remove any existing mobile list
-        const existing = document.querySelector('.mobile-service-list');
-        if(existing) existing.remove();
-
-        // hide original carousel container (keeps DOM for desktop scripts)
-        container.style.display = 'none';
-
-        const listWrap = document.createElement('div');
-        listWrap.className = 'mobile-service-list';
-        listWrap.style.padding = '1rem';
-        listWrap.style.width = '100%';
-
-        dets.forEach((entry, idx) => {
-          const section = document.createElement('section');
-          section.className = 'mobile-service-section';
-          section.style.borderTop = '2px solid rgba(212,133,15,0.06)';
-          section.style.paddingTop = '0.9rem';
-          section.style.marginTop = '0.9rem';
-
-          // Category header with icon and title
-          const head = document.createElement('div');
-          head.style.display = 'flex';
-          head.style.alignItems = 'center';
-          head.style.gap = '0.75rem';
-          head.style.marginBottom = '0.6rem';
-
-          // Note: category-level icon removed to avoid duplicate icons per item.
-
-          const h = document.createElement('h2');
-          h.textContent = entry.title || entry.category || ('Service ' + (idx+1));
-          h.style.margin = '0';
-          h.style.color = '#ffd700';
-          h.style.fontSize = '1.15rem';
-          h.style.letterSpacing = '0.6px';
-          head.appendChild(h);
-
-          section.appendChild(head);
-
-          if(Array.isArray(entry.services)){
-            entry.services.forEach((svc, sidx) => {
-              const item = document.createElement('div');
-              item.className = 'mobile-service-item';
-              item.style.padding = '0.9rem';
-              item.style.marginBottom = '0.6rem';
-              item.style.background = 'rgba(0,0,0,0.35)';
-              item.style.border = '1px solid rgba(212,133,15,0.06)';
-              item.style.borderRadius = '8px';
-
-              // item header row: small icon, title, optional badge
-              const row = document.createElement('div'); row.style.display = 'flex'; row.style.alignItems = 'flex-start'; row.style.gap = '0.6rem';
-              // Show a single icon per item: prefer service icon, fallback to section icon
-              const iconText = svc.icon || entry.icon || '';
-              if(iconText){
-                const si = document.createElement('div'); si.className = 'mobile-item-icon'; si.textContent = iconText; si.style.width='36px'; si.style.height='36px'; si.style.borderRadius='6px'; si.style.display='flex'; si.style.alignItems='center'; si.style.justifyContent='center'; si.style.background='linear-gradient(135deg,#ffd700,#ff8c00)'; si.style.color='#000'; si.style.fontWeight='800'; row.appendChild(si);
-              }
-
-              const meta = document.createElement('div'); meta.style.flex='1';
-              const t = document.createElement('div'); t.className = 'service-title'; t.textContent = svc.h3 || svc.title || svc.name || ''; t.style.color = '#ffb347'; t.style.fontWeight = '700'; t.style.fontSize = '1rem';
-              meta.appendChild(t);
-              if(svc.subtitle){ const ss = document.createElement('div'); ss.className='service-subtitle'; ss.textContent = svc.subtitle; ss.style.color='#ff8c00'; ss.style.fontSize='0.9rem'; ss.style.marginTop='0.18rem'; meta.appendChild(ss); }
-              row.appendChild(meta);
-
-              if(svc.badge){ const b = document.createElement('div'); b.className='mobile-item-badge'; b.textContent = svc.badge; b.style.background='linear-gradient(135deg,#ffd700,#ff8c00)'; b.style.color='#000'; b.style.padding='0.18rem 0.5rem'; b.style.borderRadius='12px'; b.style.fontSize='0.72rem'; b.style.fontWeight='800'; row.appendChild(b); }
-
-              item.appendChild(row);
-
-              if(svc.description){ const p = document.createElement('p'); p.className = 'service-desc'; p.textContent = svc.description; p.style.color = '#d4af37'; p.style.marginTop = '0.5rem'; item.appendChild(p); }
-
-              if(svc.features && svc.features.length){ const fw = document.createElement('div'); fw.className='mobile-features'; fw.style.display='flex'; fw.style.flexWrap='wrap'; fw.style.gap='0.4rem'; fw.style.marginTop='0.6rem'; svc.features.forEach(f=>{ const sp = document.createElement('span'); sp.className='detail-tag'; sp.textContent = f; sp.style.padding='0.2rem 0.5rem'; sp.style.borderRadius='10px'; sp.style.background='rgba(255,215,0,0.08)'; sp.style.border='1px solid rgba(212,133,15,0.08)'; sp.style.color='#ffd700'; sp.style.fontSize='0.75rem'; fw.appendChild(sp); }); item.appendChild(fw); }
-
-              if(svc.priceRanges && svc.priceRanges.length){ const pb = document.createElement('div'); pb.className='price-box'; pb.style.marginTop='0.6rem'; pb.style.background='rgba(255,140,52,0.06)'; pb.style.border='1px solid rgba(255,140,52,0.08)'; pb.style.padding='0.45rem'; pb.style.borderRadius='8px'; svc.priceRanges.forEach(r=>{ const el = document.createElement('div'); el.className='price-range'; el.textContent = r; el.style.color='#ffd700'; el.style.fontWeight='700'; el.style.fontSize='0.95rem'; el.style.marginTop='0.18rem'; pb.appendChild(el); }); item.appendChild(pb); }
-
-              // clicking a mobile list item opens the detail panel for that service group
-              item.setAttribute('tabindex','0');
-
-              section.appendChild(item);
-
-              // visual separator between children
-              if(sidx !== entry.services.length - 1){ const sep = document.createElement('div'); sep.style.height='8px'; section.appendChild(sep); }
-            });
-          }
-
-          listWrap.appendChild(section);
-        });
-
-        container.parentNode.insertBefore(listWrap, container.nextSibling);
-      }
-
-      function teardownMobileList(){
-        const existing = document.querySelector('.mobile-service-list');
-        if(existing) existing.remove();
-        const container = document.querySelector('.cards-container');
-        if(container) container.style.display = '';
-      }
-
-      document.addEventListener('DOMContentLoaded', renderMobileServiceList);
-      window.addEventListener('resize', ()=>{ if(document.body.classList.contains('is-mobile')) renderMobileServiceList(); else teardownMobileList(); });
-      // Re-render when language changes
-      document.addEventListener('redrawNavCanvas', ()=>{ if(document.body.classList.contains('is-mobile')) renderMobileServiceList(); });
-    })();
   </script>
 </body>
 </html>
