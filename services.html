@@ -1299,6 +1299,13 @@ body.is-mobile .menu-hex {
   .site-nav {
     display: none !important;
   }
+  /* Lock detail carousel into vertical stacked flow on mobile */
+  #detailContent { perspective: none !important; }
+  #detailContent .detail-cards { position: static !important; height: auto !important; display: block !important; transform: none !important; }
+  #detailContent .detail-card { position: relative !important; left: auto !important; top: auto !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; width: 100% !important; max-width: none !important; padding: 0.9rem 1rem !important; margin-bottom: 0.8rem !important; box-sizing: border-box !important; }
+  #detailContent .detail-card.d-active, #detailContent .detail-card.d-prev, #detailContent .detail-card.d-next, #detailContent .detail-card.d-hidden { transform: none !important; opacity: 1 !important; }
+  .detail-card::before { left: 0.6rem !important; top: 1rem !important; width: 0.9rem !important; height: 0.9rem !important; }
+  .detail-carousel-indicators { display: none !important; }
   
   .lang-dropdown {
     left: auto;
@@ -1789,14 +1796,34 @@ body.is-mobile .menu-hex {
 
     function initDetailCarousel(){
       destroyDetailCarousel(); // Safety cleanup
-      
+
       detailCardsContainer = document.querySelector('#detailContent .detail-cards');
       if(!detailCardsContainer) return;
-      
+
       const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
       detailCarouselCount = slides.length;
       detailCarouselIndex = 0;
-      
+
+      // If on mobile, convert to a stacked, scrollable list and skip 3D carousel behavior
+      if(document.body.classList.contains('is-mobile')){
+        slides.forEach(s => {
+          s.classList.remove('d-active','d-prev','d-next','d-hidden');
+          s.style.position = '';
+          s.style.left = '';
+          s.style.top = '';
+          s.style.transform = '';
+          s.style.opacity = '';
+          s.style.pointerEvents = '';
+          s.style.width = '100%';
+          s.style.maxWidth = 'none';
+          s.style.marginBottom = '0.75rem';
+        });
+        // ensure indicators are removed on mobile
+        destroyIndicators();
+        // do not wire swipe/keyboard handlers for mobile stacked view
+        return;
+      }
+
       if (!slides.length) return;
 
       // Clean inline styles that were causing conflicts
