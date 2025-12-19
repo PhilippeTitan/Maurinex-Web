@@ -9,8 +9,8 @@
     * { margin:0; padding:0; box-sizing:border-box; }
     html, body { height:100%; overflow-x: hidden; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%); color:#f5f5f5; min-height:100vh; display:flex; flex-direction:column; }
-    nav { background: rgba(0,0,0,0.6); padding:1rem 1.25rem; border-bottom:2px solid #d4850f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; }
-    .brand { display:flex; align-items:center; gap:0.6rem; padding-left:0.25rem; }
+    nav { background: rgba(0,0,0,0.6); padding:1rem 1.25rem; border-bottom:2px solid #d4850f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:center; gap:1rem; }
+    .brand { position:absolute; left:1rem; display:flex; align-items:center; gap:0.6rem; padding-left:0.25rem; }
     .brand .logo { font-weight:800; font-size:1.15rem; letter-spacing:1px; background: linear-gradient(90deg,#ffd700,#ff8c00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; cursor:default; text-transform:uppercase; }
     /* per-letter colored glow for brand */
     .brand .logo { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; -webkit-text-fill-color: initial !important; color: #ffd700; }
@@ -36,7 +36,9 @@
       text-align: left;
     }
     .lang-selector { 
-      top: 1rem; /* Keeping top for consistent vertical alignment with menu-hex */
+      position: absolute; 
+      right: 5.5rem; 
+      top: 0.6rem;
       z-index: 1260; 
     }
     .lang-selector button#langToggle {
@@ -79,11 +81,11 @@
     .lang-selector button#langToggle span {
       position: relative;
       z-index: 10;
-      color: #000;
+      color: #ff8c00;
       font-weight: 800;
       font-size: 1rem;
       letter-spacing: 1px;
-      text-shadow: none;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
       pointer-events: none;
     }
 
@@ -190,7 +192,7 @@
       text-align: center;
     }
 
-    .lang-dropdown button span { position: relative; z-index: 10; color: #000; pointer-events: none; }
+    .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
 
     .lang-dropdown button::before {
       content: '';
@@ -298,6 +300,41 @@
     .pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
     .animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
     @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
+    @media (max-width: 700px) {
+      /* Mobile Header Layout */
+      nav {
+        justify-content: space-between;
+        gap: 0;
+      }
+      .brand {
+        position: static; /* Make it a flex item */
+        padding-left: 0; /* Adjust padding if needed */
+      }
+      .lang-selector {
+        position: static; /* Make it a flex item */
+        top: auto; /* Reset desktop absolute top */
+        right: auto; /* Reset desktop absolute right */
+      }
+      /* Mobile Language Switcher Text */
+      .lang-selector button#langToggle span {
+        color: #000;
+        text-shadow: none;
+      }
+      .lang-dropdown button span {
+        color: #000;
+      }
+      /* Mobile menu hex display and positioning */
+      .menu-hex {
+        display: block; /* Ensure it's visible on mobile */
+        position: absolute;
+        left: 50%;
+        top: 1rem;
+        transform: translateX(-50%);
+        z-index: 1255;
+      }
+      /* desktop nav links (site-nav) should be hidden on mobile */
+      .site-nav { display: none !important; }
+    }
   </style>
   <script>
     (function(){

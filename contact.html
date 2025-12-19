@@ -156,6 +156,58 @@
     .mobile-services-dropdown a:hover { background: rgba(255,140,52,0.03); color:#ffb347; }
 
     @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
+    @media (max-width:700px) {
+      /* On small/mobile devices use the lightweight JFIF image as a
+         blurred background for better visual continuity on mobile. */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: url("assets/img/download.jfif"); /* Placeholder image for mobile */
+        background-repeat: no-repeat;
+        background-position: center 55%;
+        background-size: cover;
+        background-attachment: scroll;
+        filter: blur(12px) saturate(0.9);
+        opacity: 0.28;
+        pointer-events: none;
+      }
+      /* keep a dark fallback color under the image */
+      body { background: #050505; }
+      /* Mobile Header Layout */
+      nav {
+        justify-content: space-between;
+        gap: 0;
+      }
+      .brand {
+        position: static; /* Make it a flex item */
+        padding-left: 0; /* Adjust padding if needed */
+      }
+      .lang-selector {
+        position: static; /* Make it a flex item */
+        top: auto; /* Reset desktop absolute top */
+        right: auto; /* Reset desktop absolute right */
+      }
+      /* Mobile Language Switcher Text */
+      .lang-selector button#langToggle span {
+        color: #000;
+        text-shadow: none;
+      }
+      .lang-dropdown button span {
+        color: #000;
+      }
+      /* Mobile menu hex display and positioning */
+      .menu-hex {
+        display: block; /* Ensure it's visible on mobile */
+        position: absolute;
+        left: 50%;
+        top: 1rem;
+        transform: translateX(-50%);
+        z-index: 1255;
+      }
+      /* desktop nav links (site-nav) should be hidden on mobile */
+      .site-nav { display: none !important; }
+    }
     /* contact block styling */
     .contact-info { margin-top: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(212,133,15,0.06); width: 100%; max-width:720px; text-align:left; box-shadow: 0 14px 40px rgba(0,0,0,0.55); }
     .contact-info .contact-row { display:flex; gap:1rem; align-items:center; margin:0.45rem 0; font-size:1.06rem; color:#efe6c2; }

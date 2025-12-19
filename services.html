@@ -61,7 +61,8 @@
       z-index: 100;
       display: flex;
       align-items: center;
-      justify-content: space-between; /* Adjusted for left, right, middle */
+      justify-content: center;
+      gap: 1rem;
     }
 
     .brand {
@@ -69,6 +70,8 @@
       align-items: center;
       gap: 0.6rem;
       padding-left: 0.25rem;
+      position: absolute;
+      left: 1rem;
     }
 
     .brand .logo {
@@ -103,11 +106,8 @@
     body.is-mobile .site-nav a {
       transition: none;
     }
-    body.is-mobile .site-nav a {
-      transition: none;
-    }
-    body.is-mobile .site-nav a {
-      transition: none;
+    body.is-mobile .site-nav { /* Hide desktop navigation on mobile */
+      display: none;
     }
 
 
@@ -120,6 +120,9 @@
     
     /* Language selector - Premium Hexagon with Animated Glow */
     .lang-selector {
+      position: absolute;
+      right: 5.5rem;
+      top: 0.6rem;
       z-index: 1260;
     }
 
@@ -230,14 +233,14 @@
     .lang-selector button#langToggle span {
       position: relative;
       z-index: 10;
-      color: #000;
+      color: #ff8c00;
       font-weight: 800;
       font-size: 1rem;
       letter-spacing: 1px;
-      text-shadow: none;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
       pointer-events: none;
     }
-    .lang-dropdown button span { position: relative; z-index: 10; color: #000; pointer-events: none; }
+    .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
 
     .lang-selector button#langToggle:hover::before { opacity: 1; }
     .lang-selector button#langToggle:hover::after { inset: 6px; }
@@ -1387,6 +1390,42 @@
     .mobile-item-badge { margin-left: 0.5rem; }
     .mobile-features .detail-tag { margin-top: 0; }
     .mobile-service-section + .mobile-service-section { margin-top: 1rem; }
+    /* Mobile: replace heavy carousel UI with a simple JSON-backed list */
+    @media (max-width: 700px) {
+      /* Mobile Header Layout */
+      nav {
+        justify-content: space-between;
+        gap: 0;
+      }
+      .brand {
+        position: static; /* Make it a flex item */
+        padding-left: 0; /* Adjust padding if needed */
+      }
+      .lang-selector {
+        position: static; /* Make it a flex item */
+        top: auto; /* Reset desktop absolute top */
+        right: auto; /* Reset desktop absolute right */
+      }
+      /* Mobile Language Switcher Text */
+      .lang-selector button#langToggle span {
+        color: #000;
+        text-shadow: none;
+      }
+      .lang-dropdown button span {
+        color: #000;
+      }
+      /* Mobile menu hex display and positioning */
+      .menu-hex {
+        display: block; /* Ensure it's visible on mobile */
+        position: absolute;
+        left: 50%;
+        top: 1rem;
+        transform: translateX(-50%);
+        z-index: 1255;
+      }
+      /* desktop nav links (site-nav) should be hidden on mobile */
+      .site-nav { display: none !important; }
+    }
   </style>
   <script>
     // warm translations into sessionStorage early to reduce flicker on navigation
