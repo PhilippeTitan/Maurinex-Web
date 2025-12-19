@@ -715,9 +715,6 @@
             }
             body.is-mobile .detail-backdrop {
               transition: none;
-            }
-            body.is-mobile .detail-backdrop {
-              transition: none;
             }        body.is-mobile .detail-backdrop {
           transition: none;
         }    
@@ -760,7 +757,7 @@
       padding: 0.5rem;
       box-shadow: 0 14px 40px rgba(0,0,0,0.6);
       transform: translate(-50%, 110%);
-      transition: none;
+      transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1);
       display: block;
       grid-template-columns: none;
     }
@@ -782,7 +779,7 @@
 
     body.is-mobile .detail-hero h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.45rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #fff;
@@ -792,8 +789,6 @@
       -webkit-text-fill-color: transparent;
       text-shadow: 0 4px 12px rgba(0,0,0,0.55);
     }
-
-
 
     body.is-mobile .detail-hero-icon {
       display: none;
@@ -1117,7 +1112,7 @@
     
     .detail-card h3 { 
       color: #ffd700;
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       font-weight: 700;
       text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
       margin: 0 0 0.25rem 0;
@@ -1125,7 +1120,7 @@
     
     .detail-subtitle {
       color: #ff8c00;
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
@@ -1298,28 +1293,6 @@
     }
 
     @media (max-width: 700px) {
-      .cards-container {
-        transform: scale(0.6) translateY(0); /* Even more shrinkage */
-        min-height: 250px; /* Adjust min-height for even smaller cards */
-        width: 150%; /* Allow more space for side-by-side cards */
-        margin-left: -25%; /* Center the wider container */
-      }
-      .service-card {
-        height: 220px; /* Shrink card height considerably */
-        padding: 1rem; /* Adjust padding */
-      }
-      .detail-hero h2 {
-        font-size: 1.2rem;
-      }
-      .detail-card h3 {
-        font-size: 1.1rem;
-      }
-      .detail-subtitle {
-        font-size: 0.75rem;
-      }
-      .detail-card p {
-        font-size: 0.8rem;
-      }
       .detail-card {
         background: rgba(255, 255, 255, 0.03);
         -webkit-backdrop-filter: blur(10px);
@@ -1813,7 +1786,9 @@
       if (detailBackdrop) detailBackdrop.classList.remove('active');
       detailPanel.classList.remove('active');
       
-      const cleanup = () => {
+      const onTransitionEnd = (e) => {
+        if (e.target !== detailPanel) return;
+        detailPanel.removeEventListener('transitionend', onTransitionEnd);
         detailPanel.setAttribute('aria-hidden', 'true');
         disablePanelFocus();
         destroyDetailCarousel();
@@ -1821,17 +1796,7 @@
         if (previouslyFocused.el) previouslyFocused.el.focus();
         openDetailIndex = null;
       };
-
-      if (document.body.classList.contains('is-mobile')) {
-        cleanup(); // Instant cleanup for mobile
-      } else {
-        const onTransitionEnd = (e) => {
-          if (e.target !== detailPanel) return;
-          detailPanel.removeEventListener('transitionend', onTransitionEnd);
-          cleanup();
-        };
-        detailPanel.addEventListener('transitionend', onTransitionEnd);
-      }
+      detailPanel.addEventListener('transitionend', onTransitionEnd);
     }
 
     /* --- NEW JS LOGIC --- */
@@ -1898,10 +1863,9 @@
         }
       });
 
-      createIndicators(detailCarouselCount);
-      updateDetailVisuals(); // Apply the classes immediately
-
       if (!document.body.classList.contains('is-mobile')) {
+        createIndicators(detailCarouselCount);
+        updateDetailVisuals(); // Apply the classes immediately
         // Swipe handlers
         detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
         detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
