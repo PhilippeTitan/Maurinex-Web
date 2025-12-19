@@ -264,8 +264,13 @@
       function wrapWordsIfNeeded(el){ if(!el) return; try{ if(el.querySelectorAll && el.querySelectorAll('.word') && el.querySelectorAll('.word').length) return; }catch(e){} const text=(el.textContent||'').trim(); if(!text) return; const tokens=text.split(/(\s+)/); el.innerHTML=''; tokens.forEach(tok=>{ if(/^\s+$/.test(tok)){ el.appendChild(document.createTextNode(tok)); return; } const sp=document.createElement('span'); sp.className='word'; sp.textContent=tok; el.appendChild(sp); }); }
       function translateWithFlash(el, newText){
         if(!el) return;
-        if(shouldReduceMotion() || !isElementVisible(el)){
+        // Check if on mobile or reduced motion for instant update
+        if(document.body.classList.contains('is-mobile') || shouldReduceMotion() || !isElementVisible(el)){
           el.textContent = newText;
+          // Ensure words are wrapped for potential dropcap even if no animation
+          if (!el.querySelector('.word')) { // Only wrap if not already wrapped
+            wrapWordsIfNeeded(el);
+          }
           return;
         }
 
@@ -285,7 +290,7 @@
         }
 
         // animate existing words out in a gust
-        existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i*stagger));
+        existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i * stagger));
 
         const totalOut = outDuration + stagger * existingSpans.length;
         setTimeout(()=>{
@@ -526,10 +531,28 @@
 
       function translateLeadWithFlash(el, newText){
         if (!el) return;
-        if (shouldReduceMotion()){
+
+        const container = el.closest('.about-copy');
+        const initialHeight = container.offsetHeight;
+        
+        // Conditional animation based on mobile status or reduced motion
+        if (document.body.classList.contains('is-mobile') || shouldReduceMotion()){
           el.textContent = newText;
+          if (container) {
+            container.style.minHeight = ''; // Remove min-height instantly
+          }
+          // Ensure words are wrapped for potential dropcap even if no animation
+          if (!el.querySelector('.word')) { // Only wrap if not already wrapped
+            wrapWordsIfNeeded(el);
+          }
           return;
         }
+
+        // Animated version for desktop/non-mobile
+        if (container) {
+            container.style.minHeight = initialHeight + 'px'; // Set min-height for animation
+        }
+
         // Robust approach: animate existing words out, then replace whole text and animate in
         const spans = Array.from(el.querySelectorAll('.word'));
         const flashInterval = 120;
@@ -538,6 +561,9 @@
         if (!spans.length){
           el.textContent = newText;
           splitAndAnimate('.lead', 150);
+          if (container) {
+            setTimeout(() => { container.style.minHeight = ''; }, 600); // Remove min-height after animation
+          }
           return;
         }
 
@@ -546,6 +572,9 @@
         setTimeout(()=>{
           el.textContent = newText;
           splitAndAnimate('.lead', 150);
+          if (container) {
+            setTimeout(() => { container.style.minHeight = ''; }, 600); // Remove min-height after animation
+          }
         }, totalOut + 20);
       }
 
@@ -651,24 +680,6 @@
     })();
   </script>
   <script>
-    (function(){
-      function liveAnimateIn(){
-        const logo = document.querySelector('.brand .logo');
-        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
-        const hero = document.querySelector('h1');
-        const mainText = Array.from(document.querySelectorAll('main > *'));
-        [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
-        navLinks.forEach(l => l.classList.add('pre-animate'));
-        mainText.forEach(n => n.classList.add('pre-animate'));
-        setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
-        navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
-        setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
-        mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
-      }
-      document.addEventListener('DOMContentLoaded', liveAnimateIn);
-    })();
-  </script>
-  <script>
     // Per-word golden flash animation for the about lead paragraph
     (function(){
       function shouldReduceMotion(){
@@ -678,8 +689,15 @@
       function splitAndAnimate(selector, intervalMs){
         const el = document.querySelector(selector);
         if (!el) return;
-        if (shouldReduceMotion()){
-          // no animation — leave text as-is for reduced-motion
+        // Check if on mobile or reduced motion for instant update
+        if (document.body.classList.contains('is-mobile') || shouldReduceMotion()){
+          const text = el.textContent.trim();
+          el.innerHTML = text; // Set text instantly
+          // Re-apply dropcap if needed (first word)
+          const firstWord = el.textContent.trim().split(/\s+/)[0];
+          if (firstWord) {
+              el.innerHTML = el.innerHTML.replace(firstWord, `<span class="word dropcap">${firstWord}</span>`);
+          }
           return;
         }
 
@@ -719,28 +737,25 @@
     })();
   </script>
   <script>
-    // Split brand logo into per-letter spans and apply color+glow
+    // Split brand logo into per-letter spans (no color/glow)
     (function(){
-      const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
       function applyLogoChars(root){
         const logos = (root||document).querySelectorAll('.brand .logo');
         logos.forEach(logo=>{
           const txt = (logo.textContent||'').trim();
           if (!txt) return;
+          // avoid double-wrapping
           if (logo.querySelector('.char')) return;
           logo.innerHTML = '';
-          Array.from(txt).forEach((ch,i)=>{
+          Array.from(txt).forEach((ch)=>{
             const span = document.createElement('span');
-            span.className = 'char char-' + i;
             span.textContent = ch;
-            const color = palette[i % palette.length] || '#ffd700';
-            span.style.color = color;
-            span.style.textShadow = color + ' 0 0 12px, rgba(0,0,0,0.25) 0 6px 22px';
             logo.appendChild(span);
           });
         });
       }
       document.addEventListener('DOMContentLoaded', ()=> applyLogoChars(document));
+      // handle dynamic redraws
       window.addEventListener('redrawLogoChars', ()=> applyLogoChars(document));
     })();
   </script>

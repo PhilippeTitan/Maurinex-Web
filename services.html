@@ -17,6 +17,7 @@
     
     html, body {
       height: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -101,6 +102,15 @@
       padding: 0.35rem 0.45rem;
       border-radius: 6px;
     }
+    body.is-mobile .site-nav a {
+      transition: none;
+    }
+    body.is-mobile .site-nav a {
+      transition: none;
+    }
+    body.is-mobile .site-nav a {
+      transition: none;
+    }
 
     .mobile-menu-toggle {
       display: none;
@@ -135,6 +145,12 @@
       box-shadow: -8px 0 24px rgba(0,0,0,0.6);
       overflow-y: auto;
     }
+    body.is-mobile .mobile-services-dropdown {
+      transition: none;
+    }
+    body.is-mobile .mobile-services-dropdown {
+      transition: none;
+    }
 
     /* Word-level flash transition (shared) */
     .word { display:inline-block; opacity:1; }
@@ -164,16 +180,27 @@
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       z-index: 3;
     }
+    body.is-mobile .lang-selector button#langToggle {
+      transition: none;
+    }
+    body.is-mobile .lang-selector button#langToggle {
+      transition: none;
+    }
+    body.is-mobile .lang-selector button#langToggle {
+      transition: none;
+    }
 
     .lang-selector button#langToggle::before {
       content: '';
       position: absolute;
       inset: -100%;
       background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
-      animation: langRotate 3s linear infinite;
       opacity: 0.6;
       z-index: 1;
       pointer-events: none;
+    }
+    body.is-mobile .lang-selector button#langToggle::before {
+      animation: none;
     }
 
     .lang-selector button#langToggle::after {
@@ -184,6 +211,12 @@
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       transition: all 0.3s ease;
       z-index: 2;
+    }
+    body.is-mobile .lang-selector button#langToggle::after {
+      transition: none;
+    }
+    body.is-mobile .lang-selector button#langToggle::after {
+      transition: none;
     }
 
     .lang-selector button#langToggle span {
@@ -198,19 +231,35 @@
     }
     .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
 
-    .lang-selector button#langToggle:hover::before { animation-duration: 1s; opacity: 1; }
+    .lang-selector button#langToggle:hover::before { opacity: 1; }
     .lang-selector button#langToggle:hover::after { inset: 6px; }
-    @keyframes langRotate { to { transform: rotate(360deg); } }
+
 
     .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
+    body.is-mobile .lang-dropdown {
+      transition: none;
+    }
+    body.is-mobile .lang-dropdown {
+      transition: none;
+    }
     .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
     .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
+    body.is-mobile .lang-dropdown button {
+      transition: none;
+    }
+    body.is-mobile .lang-dropdown button {
+      transition: none;
+    }
     .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    body.is-mobile .lang-dropdown button::before {
+      transition: none;
+    }
+    body.is-mobile .lang-dropdown button::before {
+      transition: none;
+    }
     .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
     .lang-dropdown button:hover { transform: scale(1.05); }
-      flex-direction:column; 
-      box-shadow:0 8px 30px rgba(0,0,0,0.6); 
-    }
+
     
     .lang-dropdown.open { display:flex; }
     
@@ -244,26 +293,7 @@
       color:#ffb347; 
     }
 
-    .pre-animate { 
-      opacity: 0; 
-      transform: translateY(12px) scale(0.995); 
-      will-change: transform, opacity; 
-    }
-    
-    .animate-in { 
-      opacity: 1; 
-      transform: translateY(0) scale(1); 
-      transition: transform 700ms cubic-bezier(0.22,0.9,0.2,1), opacity 700ms cubic-bezier(0.22,0.9,0.2,1); 
-    }
-    
-    .service-card.pre-animate { 
-      transform: translateY(16px) scale(0.992); 
-    }
-    
-    .service-card.animate-in { 
-      transform: translateY(0) scale(1); 
-      transition: transform 560ms cubic-bezier(0.22,0.9,0.2,1), opacity 560ms cubic-bezier(0.22,0.9,0.2,1); 
-    }
+
 
     .detail-panel { 
       opacity: 0; 
@@ -343,6 +373,12 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+    body.is-mobile .service-card {
+      transition: none;
+    }
+    body.is-mobile .service-card {
+      transition: none;
     }
     
     .service-card.active {
@@ -445,6 +481,12 @@
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
+    body.is-mobile .nav-btn {
+      transition: none;
+    }
+    body.is-mobile .nav-btn {
+      transition: none;
+    }
     
     .nav-btn:hover {
       background: rgba(255, 215, 0, 0.2);
@@ -484,6 +526,12 @@
       transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1), opacity 360ms cubic-bezier(0.2,0.9,0.2,1);
       z-index: 1200;
       overflow-y: auto;
+    }
+    body.is-mobile .detail-panel {
+      transition: none;
+    }
+    body.is-mobile .detail-panel {
+      transition: none;
     }
 
     /* Desktop Split Screen Layout */
@@ -656,16 +704,20 @@
       }
     }
 
-    .detail-backdrop { 
-      position: fixed; 
-      inset: 0; 
-      background: rgba(0,0,0,0.45); 
-      opacity: 0; 
-      pointer-events: none; 
-      transition: opacity 320ms cubic-bezier(0.2,0.9,0.2,1); 
-      z-index: 1100; 
-    }
-    
+            .detail-backdrop {
+              position: fixed;
+              inset: 0;
+              background: rgba(0,0,0,0.45);
+              opacity: 0;
+              pointer-events: none;
+              transition: opacity 320ms cubic-bezier(0.2,0.9,0.2,1);
+              z-index: 1100;
+            }
+            body.is-mobile .detail-backdrop {
+              transition: none;
+            }        body.is-mobile .detail-backdrop {
+          transition: none;
+        }    
     .detail-backdrop.active { 
       opacity: 1; 
       pointer-events: auto; 
@@ -859,6 +911,12 @@
       box-sizing: border-box;
       background: rgba(12, 8, 6, 0.95); /* Slightly darker for legibility */
     }
+    body.is-mobile #detailContent .detail-card {
+      transition: none;
+    }
+    body.is-mobile #detailContent .detail-card {
+      transition: none;
+    }
 
     /* 1. Active Card: Front and Center */
     #detailContent .detail-card.d-active {
@@ -955,6 +1013,12 @@
       box-sizing: border-box;
       padding: 0.75rem;
       max-width: 560px;
+    }
+    body.is-mobile .nested-carousel .nested-slide {
+      transition: none;
+    }
+    body.is-mobile .nested-carousel .nested-slide {
+      transition: none;
     }
 
     .nested-carousel .nested-slide.d-active {
@@ -1167,6 +1231,12 @@
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
     }
+    body.is-mobile .detail-close-bottom {
+      transition: none;
+    }
+    body.is-mobile .detail-close-bottom {
+      transition: none;
+    }
     
     .detail-close-bottom:hover {
       box-shadow: 0 6px 30px rgba(212,133,15,0.22), 0 0 28px rgba(212,133,15,0.12);
@@ -1377,7 +1447,16 @@
 
     function translateWithFlash(el, newText){
       if(!el) return;
-      if(shouldReduceMotion() || !isElementVisible(el)) { el.textContent = newText; return; }
+      // Check if on mobile or reduced motion for instant update
+      if(document.body.classList.contains('is-mobile') || shouldReduceMotion() || !isElementVisible(el)){
+        el.textContent = newText;
+        // Ensure words are wrapped for potential dropcap even if no animation
+        if (!el.querySelector('.word')) { // Only wrap if not already wrapped
+          wrapWordsIfNeeded(el);
+        }
+        return;
+      }
+
       const existingSpans = Array.from(el.querySelectorAll('.word'));
       const outDuration = 120;
       const stagger = 80;
@@ -1786,11 +1865,15 @@
       updateDetailVisuals(); // Apply the classes immediately
 
       // Swipe handlers
-      detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
-      detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
+      if (!document.body.classList.contains('is-mobile')) {
+        detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
+        detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
+      }
       
       // Keyboard
-      document.addEventListener('keydown', detailCarouselKeydown);
+      if (!document.body.classList.contains('is-mobile')) {
+        document.addEventListener('keydown', detailCarouselKeydown);
+      }
     }
 
     // Render helper: build .detail-cards markup from structured JSON data
@@ -1910,14 +1993,26 @@
           slide.classList.add('d-hidden');
         }
       });
-
-      updateIndicators(detailCarouselIndex);
+      // Do not update indicators for instant changes
     }
 
     function showDetailSlide(i){
       // Robust modulo for negative numbers
       detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
-      updateDetailVisuals();
+      if (document.body.classList.contains('is-mobile')) {
+        // Instant update for mobile
+        const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
+        slides.forEach((slide, index) => {
+          slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
+          if (index === detailCarouselIndex) {
+            slide.classList.add('d-active');
+          } else {
+            slide.classList.add('d-hidden');
+          }
+        });
+      } else {
+        updateDetailVisuals();
+      }
       // Ensure keyboard focus stays in the panel after changing slides
       const dt = document.getElementById('detailTitle');
       if(dt) dt.focus();
@@ -1932,11 +2027,17 @@
     function nextDetailSlide(){ showDetailSlide(detailCarouselIndex + 1); }
     function prevDetailSlide(){ showDetailSlide(detailCarouselIndex - 1); }
 
-    function onDetailTouchStart(e){ detailTouchStartX = e.changedTouches[0].screenX; }
+    function onDetailTouchStart(e){ 
+      if (!document.body.classList.contains('is-mobile')) {
+        detailTouchStartX = e.changedTouches[0].screenX; 
+      }
+    }
     function onDetailTouchEnd(e){ 
-      const x = e.changedTouches[0].screenX; 
-      if(x < detailTouchStartX - 40) nextDetailSlide(); 
-      if(x > detailTouchStartX + 40) prevDetailSlide(); 
+      if (!document.body.classList.contains('is-mobile')) {
+        const x = e.changedTouches[0].screenX; 
+        if(x < detailTouchStartX - 40) nextDetailSlide(); 
+        if(x > detailTouchStartX + 40) prevDetailSlide(); 
+      }
     }
 
     function showNestedSlide(card, index){
@@ -1954,15 +2055,20 @@
         else if(i === (index + 1) % count) s.classList.add('d-next');
         else s.classList.add('d-hidden');
       });
-      // update nested indicators
-      const dots = Array.from(nested.querySelectorAll('.nested-carousel-indicators .dot'));
-      dots.forEach(d => d.classList.toggle('active', Number(d.dataset.index) === index));
+      // update nested indicators conditionally
+      if (!document.body.classList.contains('is-mobile')) {
+        const dots = Array.from(nested.querySelectorAll('.nested-carousel-indicators .dot'));
+        dots.forEach(d => d.classList.toggle('active', Number(d.dataset.index) === index));
+      }
     }
 
     function nextNestedSlide(card){ if(card) showNestedSlide(card, Number(card.dataset.nestedIndex||0) + 1); }
     function prevNestedSlide(card){ if(card) showNestedSlide(card, Number(card.dataset.nestedIndex||0) - 1); }
 
     function detailCarouselKeydown(e){ 
+      if (document.body.classList.contains('is-mobile')) {
+        return;
+      }
       const panel = document.getElementById('detailPanel');
       if(!panel || !panel.classList.contains('active')) return;
       // If the active slide contains a nested carousel, handle up/down first
@@ -1977,30 +2083,11 @@
       if(e.key==='ArrowRight'){ e.preventDefault(); e.stopPropagation(); nextDetailSlide(); }
     }
 
-    function createIndicators(count){
-      destroyIndicators();
-      const wrap = document.createElement('div');
-      wrap.className = 'detail-carousel-indicators';
-      for(let i=0;i<count;i++){
-        const d = document.createElement('div'); d.className='dot';
-        if(i===0) d.classList.add('active');
-        d.dataset.index = i;
-        d.addEventListener('click', ()=> showDetailSlide(i));
-        wrap.appendChild(d);
-      }
-      const panel = document.querySelector('.detail-panel');
-      if(panel) panel.appendChild(wrap);
-    }
 
-    function destroyIndicators(){
-      const existing = document.querySelectorAll('.detail-carousel-indicators');
-      existing.forEach(e=>e.remove());
-    }
 
-    function updateIndicators(idx){
-      const dots = document.querySelectorAll('.detail-carousel-indicators .dot');
-      dots.forEach(d=>d.classList.toggle('active', Number(d.dataset.index)===idx));
-    }
+
+
+
 
     /* Outside pager removed — nested carousels used instead */
 
