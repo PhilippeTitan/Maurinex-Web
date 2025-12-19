@@ -310,41 +310,49 @@
     @media (max-width: 700px) {
       /* Mobile Header Layout */
       nav {
-        justify-content: space-between;
-        gap: 0;
+        justify-content: space-between; /* This should be present */
+        position: relative;  /* Add this */
+        gap: 0; /* Keep existing */
       }
+      
       .brand {
-        position: static; /* Make it a flex item */
-        padding-left: 0; /* Adjust padding if needed */
+        position: static; /* As per user instruction */
+        padding-left: 0; /* Keep existing */
       }
+      
       .lang-selector {
-        position: static; /* Make it a flex item */
-        top: auto; /* Reset desktop absolute top */
-        right: auto; /* Reset desktop absolute right */
+        position: absolute;  /* As per user instruction */
+        right: 1rem; /* Consistent with user instruction and current */
+        top: auto;          /* Add this */
+        bottom: -32px;      /* Add this */
       }
+      
       /* Mobile Language Switcher Text */
       .lang-selector button#langToggle span {
-        color: #000;
-        text-shadow: none;
+        color: #000; /* Keep existing */
+        text-shadow: none; /* Keep existing */
       }
       .lang-dropdown button span {
-        color: #000;
+        color: #000; /* Keep existing */
       }
-      /* Mobile menu hex display and positioning */
+      
       .menu-hex {
-        display: block; /* Ensure it's visible on mobile */
-        position: absolute;
-        left: 50%;
-        top: 1rem;
-        transform: translateX(-50%);
-        z-index: 1255;
+        display: block; /* Keep existing */
+        position: absolute;  /* Keep absolute */
+        left: 50%; /* Keep existing */
+        top: auto;           /* Add this */
+        bottom: -32px;       /* Add this */
+        transform: translateX(-50%); /* Keep existing */
+        z-index: 1255; /* Keep existing */
       }
+      
       /* desktop nav links (site-nav) should be hidden on mobile */
-      .site-nav { display: none !important; }
+      .site-nav { display: none !important; } /* Keep existing */
+      
       .lang-dropdown {
-        left: auto; /* reset left */
-        right: 0;   /* align to right */
-        transform: translateX(0) translateY(-10px); /* reset horizontal transform */
+        left: auto; /* Keep existing */
+        right: 0;   /* Keep existing */
+        transform: translateX(0) translateY(-10px); /* Keep existing */
       }
     }
   </style>
