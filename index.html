@@ -47,7 +47,7 @@
     .site-nav { display:flex; align-items:center; justify-content:center; gap:1.25rem; }
     /* allow the nav highlight canvas to be positioned relative to the nav */
     .site-nav { position: relative; }
-    .site-nav a { color:#ffd700; text-decoration:none; margin:0 0.6rem; font-size:1rem; font-weight:600; letter-spacing:1px; transition: color 220ms ease, transform 220ms ease; text-transform:uppercase; padding:0.35rem 0.45rem; border-radius:6px; }
+    .site-nav a { color:#ffd700; text-decoration:none; margin:0 0.6rem; font-size:1rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:0.35rem 0.45rem; border-radius:6px; }
     .site-nav a:hover { color:#ff6b35; transform:translateY(-2px); text-shadow:0 0 10px rgba(255,107,53,0.45); }
     main { flex:1; padding:2rem 2rem; max-width:1400px; margin:0 auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
     h1 { font-size:3rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:4rem; text-align:center; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
@@ -64,7 +64,7 @@
     footer { background: rgba(0,0,0,0.8); padding:1rem 1.5rem; text-align:center; border-top:2px solid #d4850f; color:#ffd700; letter-spacing:1px; }
     /* mobile toggle and off-canvas panel styles */
     .mobile-menu-toggle { display: none; background: transparent; border:1px solid rgba(212,133,15,0.18); color:#ffd700; padding:0.4rem 0.6rem; border-radius:8px; cursor:pointer; font-weight:700; margin-left:auto; align-self:center; z-index:1250; }
-    .mobile-services-dropdown { position: absolute; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
+    .mobile-services-dropdown { position: absolute; right:0; top:64px; max-height: calc(100vh - 64px); width:260px; max-width:90%; background: rgba(8,6,4,0.98); border-left:1px solid rgba(212,133,15,0.06); padding:1rem 0.75rem; z-index:1150; transform: translateX(110%); display:flex; flex-direction:column; gap:0.25rem; box-shadow:-8px 0 24px rgba(0,0,0,0.6); overflow-y:auto; }
 
     /* Language selector - Premium Hexagon with Animated Glow */
     .lang-selector { 
@@ -84,7 +84,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s ease;
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
       z-index: 3;
     }
@@ -94,7 +93,6 @@
       position: absolute;
       inset: -100%;
       background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
-      animation: langRotate 3s linear infinite;
       opacity: 0.6;
       z-index: 1;
       pointer-events: none;
@@ -106,7 +104,6 @@
       inset: 4px;
       background: rgba(10, 10, 10, 0.95);
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-      transition: all 0.3s ease;
       z-index: 2;
     }
 
@@ -121,23 +118,22 @@
       pointer-events: none;
     }
 
-    .lang-selector button#langToggle:hover::before { animation-duration: 1s; opacity: 1; }
+    .lang-selector button#langToggle:hover::before { opacity: 1; }
     .lang-selector button#langToggle:hover::after { inset: 6px; }
-    @keyframes langRotate { to { transform: rotate(360deg); } }
 
-    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
+
+    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; z-index:1250; box-shadow:none; }
     .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
-    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
+    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
     .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
-    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:0; }
     .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
     .lang-dropdown button:hover { transform: scale(1.05); }
     .mobile-services-dropdown.open { transform: translateX(0); }
     .mobile-services-dropdown a { display:block; color:#ffd700; padding:0.9rem 0.6rem; text-decoration:none; border-bottom:1px solid rgba(212,133,15,0.03); }
     .mobile-services-dropdown a:hover { background: rgba(255,140,52,0.03); color:#ffb347; }
     /* entrance animation helpers (shared) */
-    .pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
-    .animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
+
     @media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} body.is-mobile .mobile-menu-toggle { display:inline-block; } body.is-mobile .site-nav { display:none !important; } }
     @media (max-width:700px) {
       /* On small/mobile devices use the lightweight JFIF image as a
@@ -165,7 +161,6 @@
       z-index: 9999;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .page-transition-overlay.active {
@@ -176,19 +171,6 @@
     /* Page fade-in on load */
     body {
       opacity: 0;
-      animation: pageReveal 600ms cubic-bezier(0.22, 0.9, 0.2, 1) forwards;
-      animation-delay: 100ms;
-    }
-
-    @keyframes pageReveal {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
   </style>
   <script>
@@ -198,29 +180,7 @@
       function wrapWordsIfNeeded(el){ if(!el) return; try{ if(el.querySelectorAll && el.querySelectorAll('.word') && el.querySelectorAll('.word').length) return; }catch(e){} const text=(el.textContent||'').trim(); if(!text) return; const tokens=text.split(/(\s+)/); el.innerHTML=''; tokens.forEach(tok=>{ if(/^\s+$/.test(tok)){ el.appendChild(document.createTextNode(tok)); return; } const sp=document.createElement('span'); sp.className='word'; sp.textContent=tok; el.appendChild(sp); }); }
       function translateWithFlash(el, newText){
         if(!el) return;
-        if(shouldReduceMotion() || !isElementVisible(el)){
-          el.textContent = newText;
-          return;
-        }
-        const existingSpans = Array.from(el.querySelectorAll('.word'));
-        const outDuration = 120;
-        const stagger = 80;
-        const inCleanup = 220;
-        if (!existingSpans.length){
-          el.textContent = newText;
-          wrapWordsIfNeeded(el);
-          const newSpans = Array.from(el.querySelectorAll('.word'));
-          newSpans.forEach((s,i)=>{ setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), inCleanup); }, i*stagger); });
-          return;
-        }
-        existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i*stagger));
-        const totalOut = outDuration + stagger * existingSpans.length;
-        setTimeout(()=>{
-          el.textContent = newText;
-          wrapWordsIfNeeded(el);
-          const newSpans = Array.from(el.querySelectorAll('.word'));
-          newSpans.forEach((s,i)=>{ setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), inCleanup); }, i*stagger); });
-        }, totalOut + 20);
+        el.textContent = newText;
       }
       window.shouldReduceMotion = shouldReduceMotion;
       window.isElementVisible = isElementVisible;
@@ -416,29 +376,10 @@
       updateDeviceClass(); window.addEventListener('resize', updateDeviceClass);
     })();
   </script>
-  <script>
-    // page entrance animations for header/nav/h1
-    (function(){
-      function liveAnimateIn(){
-        const logo = document.querySelector('.brand .logo');
-        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
-        const hero = document.querySelector('h1');
-        const mainText = Array.from(document.querySelectorAll('main > *'));
-        [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
-        navLinks.forEach(l => l.classList.add('pre-animate'));
-        mainText.forEach(n => n.classList.add('pre-animate'));
-        setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
-        navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
-        setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
-        mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
-      }
-      document.addEventListener('DOMContentLoaded', liveAnimateIn);
-    })();
-  </script>
+
     <script>
-      // Split brand logo into per-letter spans and apply color+glow
+      // Split brand logo into per-letter spans (no color/glow)
       (function(){
-        const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
         function applyLogoChars(root){
           const logos = (root||document).querySelectorAll('.brand .logo');
           logos.forEach(logo=>{
@@ -447,13 +388,9 @@
             // avoid double-wrapping
             if (logo.querySelector('.char')) return;
             logo.innerHTML = '';
-            Array.from(txt).forEach((ch,i)=>{
+            Array.from(txt).forEach((ch)=>{
               const span = document.createElement('span');
-              span.className = 'char char-' + i;
               span.textContent = ch;
-              const color = palette[i % palette.length] || '#ffd700';
-              span.style.color = color;
-              span.style.textShadow = color + ' 0 0 12px, rgba(0,0,0,0.25) 0 6px 22px';
               logo.appendChild(span);
             });
           });
@@ -465,10 +402,8 @@
     </script>
 
 <script>
-  // Smooth page transitions
+  // Instant page transitions
   (function(){
-    const overlay = document.getElementById('pageTransitionOverlay');
-    
     // Intercept all navigation clicks
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[href]');
@@ -497,47 +432,11 @@
       // Prevent default navigation
       e.preventDefault();
       
-      // Activate overlay
-      if (overlay) overlay.classList.add('active');
-      
-      // Navigate after fade completes
-      setTimeout(() => {
-        window.location.href = href;
-      }, 400); // Match CSS transition duration
-    });
-    
-    // Remove overlay on page load (in case back button was used)
-    window.addEventListener('pageshow', (e) => {
-      if (e.persisted && overlay) {
-        // Page was loaded from cache (back/forward button)
-        overlay.classList.remove('active');
-      }
+      // Navigate instantly
+      window.location.href = href;
     });
   })();
 </script>
-<script>
-  // Enhanced page reveal - wait for critical content
-  (function(){
-    // Remove the CSS animation and control fade-in via JS
-    document.body.style.opacity = '0';
-    
-    function revealPage() {
-      document.body.style.transition = 'opacity 600ms cubic-bezier(0.22, 0.9, 0.2, 1)';
-      document.body.style.opacity = '1';
-    }
-    
-    // Wait for DOM + images to load
-    if (document.readyState === 'complete') {
-      setTimeout(revealPage, 100);
-    } else {
-      window.addEventListener('load', () => {
-        setTimeout(revealPage, 100);
-      });
-    }
-    
-    // Fallback: reveal after max 1.5s even if resources haven't loaded
-    setTimeout(revealPage, 1500);
-  })();
-</script>
+
 </body>
 </html>
