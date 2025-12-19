@@ -4,21 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>Services — Maurinex Web</title>
+  <title>Services – Maurinex Web</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    /* Ensure consistent absolute card height */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     #detailContent .detail-card { max-height: 420px; overflow: hidden; }
-    
-    html, body {
-      height: 100%;
-    }
-
+    html, body { height: 100%; }
     body {
       position: relative;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -29,8 +19,6 @@
       flex-direction: column;
       overflow: hidden;
     }
-    /* Disable native text selection/highlight across the site while
-       preserving form control selection and contenteditable areas. */
     html, body, .detail-panel, .service-card, .detail-card, .site-nav, .brand {
       -webkit-user-select: none;
       -moz-user-select: none;
@@ -38,8 +26,6 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-
-    /* Re-enable selection for interactive form controls and editable regions */
     input, textarea, select, button, a[href], [contenteditable="true"] {
       -webkit-user-select: text;
       -moz-user-select: text;
@@ -102,51 +88,15 @@
       border-radius: 6px;
     }
 
-    .mobile-menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(212,133,15,0.18);
-      color: #ffd700;
-      padding: 0.4rem 0.6rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-      margin-left: auto;
-      align-self: center;
-      z-index: 1250;
-    }
-
-    .mobile-services-dropdown {
-      position: absolute;
-      right: 0;
-      top: 64px;
-      max-height: calc(100vh - 64px);
-      width: 260px;
-      max-width: 90%;
-      background: rgba(8,6,4,0.98);
-      border-left: 1px solid rgba(212,133,15,0.06);
-      padding: 1rem 0.75rem;
-      z-index: 1150;
-      transform: translateX(110%);
-      transition: transform 300ms cubic-bezier(0.2,0.9,0.2,1);
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      box-shadow: -8px 0 24px rgba(0,0,0,0.6);
-      overflow-y: auto;
-    }
-
-    /* Word-level flash transition (shared) */
     .word { display:inline-block; opacity:1; }
     .word { transition-property: transform, opacity, filter, color, text-shadow; transition-duration: 120ms, 120ms, 200ms, 140ms, 140ms; transition-timing-function: ease-out; }
     .word.flash-out { opacity:0; transform: translateY(-8px) rotate(-2deg) scale(0.98); filter: blur(4px); color: #ffd700; text-shadow: 0 0 28px rgba(255,200,80,0.95); }
     .word.flash-in { opacity:1; transform: translateY(0) rotate(0) scale(1); filter: blur(0); color: inherit; text-shadow: none; }
     
-    /* Language selector - Premium Hexagon with Animated Glow */
     .lang-selector {
       position: absolute;
-      right: 6rem;
-      top: 0.6rem;
+      right: 1rem;
+      top: 1rem;
       z-index: 1260;
     }
 
@@ -209,6 +159,123 @@
     .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
     .lang-dropdown button:hover { transform: scale(1.05); }
 
+    /* Mobile menu hexagon */
+    .menu-hex { 
+      display: none; 
+      position: absolute; 
+      left: 50%; 
+      top: 1rem; 
+      transform: translateX(-50%); 
+      z-index: 1255; 
+    }
+    
+    body.is-mobile .menu-hex { display: block; }
+     
+     /* Centered mobile menu hexagon (mobile-only) */
+    .menu-hex { 
+    display: none; 
+    position: absolute; 
+    left: 50%; 
+  top: 1rem; 
+  transform: translateX(-50%); 
+  z-index: 1255; 
+
+}
+
+body.is-mobile .menu-hex { 
+  display: block; 
+}
+
+.menu-hex button {
+  position: relative; 
+  width: 56px; 
+  height: 64px; 
+  background: transparent; 
+  border: none; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  z-index: 3;
+}
+
+.menu-hex button::before { 
+  content: ''; 
+  position: absolute; 
+  inset: -100%; 
+  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); 
+  opacity: 0.6; 
+  z-index: 1; 
+  pointer-events: none; 
+}
+
+.menu-hex button::after { 
+  content: ''; 
+  position: absolute; 
+  inset: 4px; 
+  background: rgba(10,10,10,0.95); 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  z-index: 2; 
+}
+
+.menu-hex button span { 
+  position: relative; 
+  z-index: 10; 
+  color: #ff8c00; 
+  font-weight: 800; 
+}
+
+.menu-dropdown {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  min-width: 280px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  top: 74px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1250;
+}
+
+.menu-dropdown.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.menu-dropdown a {
+  color: #ffd700;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.menu-dropdown a:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffb347;
+}
+
+    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
+    .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
+    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
+    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
+    .lang-dropdown button:hover { transform: scale(1.05); }
+
     .lang-dropdown.open { display:flex; }
     
     .lang-dropdown button { 
@@ -224,22 +291,7 @@
       background: rgba(255,140,52,0.03); 
     }
     
-    .mobile-services-dropdown.open { 
-      transform: translateX(0); 
-    }
-    
-    .mobile-services-dropdown a { 
-      display:block; 
-      color:#ffd700; 
-      padding:0.9rem 0.6rem; 
-      text-decoration:none; 
-      border-bottom:1px solid rgba(212,133,15,0.03); 
-    }
-    
-    .mobile-services-dropdown a:hover { 
-      background: rgba(255,140,52,0.03); 
-      color:#ffb347; 
-    }
+    /* mobile services dropdown removed in favor of centered hex menu */
 
     .pre-animate { 
       opacity: 0; 
@@ -1199,10 +1251,6 @@
         min-height: 500px;
       }
       
-      body.is-mobile .mobile-menu-toggle { 
-        display: inline-block; 
-      }
-      
       body.is-mobile .site-nav { 
         display: none !important; 
       }
@@ -1251,6 +1299,16 @@
   .site-nav {
     display: none !important;
   }
+  
+  .lang-dropdown {
+    left: auto;
+    right: 0;
+    transform: translateX(0) translateY(-10px);
+  }
+  
+  .lang-dropdown.open {
+    transform: translateX(0) translateY(0);
+  }
 }
   </style>
   <script>
@@ -1275,6 +1333,12 @@
       <a href="about.html" data-i18n="nav.about">About</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </div>
+    <!-- Centered mobile menu hexagon -->
+    <div class="menu-hex" id="menuHex" aria-hidden="false">
+      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
+      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true"></div>
+    </div>
+
     <div class="lang-selector" id="langSelector">
       <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
       <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
@@ -1282,12 +1346,6 @@
         <button data-lang="en"><span>EN</span></button>
         <button data-lang="es"><span>ES</span></button>
       </div>
-    </div>
-    
-    <!-- Centered mobile menu hexagon -->
-    <div class="menu-hex" id="menuHex" aria-hidden="false">
-      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
-      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true"></div>
     </div>
   </nav>
 
@@ -2052,82 +2110,7 @@
       disablePanelFocus();
     }
 
-    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-    const mobileServicesDropdown = document.getElementById('mobileServicesDropdown');
-    
-    if (mobileMenuToggle && mobileServicesDropdown) {
-      mobileMenuToggle.addEventListener('click', (e) => {
-        const open = mobileServicesDropdown.classList.toggle('open');
-        mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        mobileServicesDropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
-        
-        if (open) {
-          const rect = mobileMenuToggle.getBoundingClientRect();
-          const scrollY = window.scrollY || window.pageYOffset || 0;
-          const topPx = Math.max(rect.bottom + scrollY, 8);
-          mobileServicesDropdown.style.position = 'absolute';
-          mobileServicesDropdown.style.top = topPx + 'px';
-          mobileServicesDropdown.style.right = '0px';
-          
-          const footer = document.querySelector('footer');
-          if (footer) {
-            const footerTop = footer.getBoundingClientRect().top + scrollY;
-            const available = Math.max(120, footerTop - topPx - 12);
-            mobileServicesDropdown.style.maxHeight = available + 'px';
-          } else {
-            mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
-          }
-        } else {
-          mobileServicesDropdown.style.position = '';
-          mobileServicesDropdown.style.top = '';
-          mobileServicesDropdown.style.right = '';
-          mobileServicesDropdown.style.maxHeight = '';
-        }
-      });
-      
-      window.addEventListener('resize', () => {
-        if (!mobileServicesDropdown.classList.contains('open')) return;
-        const rect = mobileMenuToggle.getBoundingClientRect();
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-        const topPx = Math.max(rect.bottom + scrollY, 8);
-        mobileServicesDropdown.style.top = topPx + 'px';
-        mobileServicesDropdown.style.right = '0px';
-        
-        const footer = document.querySelector('footer');
-        if (footer) {
-          const footerTop = footer.getBoundingClientRect().top + scrollY;
-          const available = Math.max(120, footerTop - topPx - 12);
-          mobileServicesDropdown.style.maxHeight = available + 'px';
-        } else {
-          mobileServicesDropdown.style.maxHeight = `calc(100vh - ${topPx}px)`;
-        }
-      });
-      
-      document.addEventListener('click', (e) => {
-        if (!mobileServicesDropdown.classList.contains('open')) return;
-        if (e.target === mobileMenuToggle || mobileServicesDropdown.contains(e.target)) return;
-        mobileServicesDropdown.classList.remove('open');
-        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        mobileServicesDropdown.setAttribute('aria-hidden', 'true');
-      });
-      
-      function pruneCurrentPageFromDropdown() {
-        try {
-          const links = Array.from(mobileServicesDropdown.querySelectorAll('a'));
-          const raw = window.location.pathname.split('/').pop();
-          const current = raw && raw.length ? raw : 'index.html';
-          links.forEach(a => {
-            const href = a.getAttribute('href') || '';
-            const name = href.split('/').pop();
-            if (!name) return;
-            if (name === current) {
-              a.remove();
-            }
-          });
-        } catch (e) {}
-      }
-      pruneCurrentPageFromDropdown();
-    }
+    // legacy mobile button/dropdown removed; replaced by centered hex menu JS below
 
     function updateDeviceClass() {
       const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
@@ -2160,6 +2143,93 @@
       setTimeout(() => { if (hero) hero.classList.add('animate-in'); }, 340);
       serviceCards.forEach((c, i) => setTimeout(() => c.classList.add('animate-in'), 420 + i * 80));
     }
+
+    // New centered hex menu JS will control the mobile menu button and dropdown
+    (function(){
+      const menuToggle = () => document.getElementById('menuToggle');
+      const menuDropdown = () => document.getElementById('menuDropdown');
+      // defensive: if elements not present, defer until DOM ready
+      function initIfReady(){
+        const mt = menuToggle();
+        const md = menuDropdown();
+        if(!mt || !md) return;
+        (function(){
+          const menuItems = [
+            { href: 'index.html', text: 'Home' },
+            { href: 'services.html', text: 'Services' },
+            { href: 'about.html', text: 'About' },
+            { href: 'contact.html', text: 'Contact' }
+          ];
+
+          function getCurrentPageFileName() {
+            const path = window.location.pathname.split('/').pop();
+            return path || 'index.html';
+          }
+
+          function populateMenuDropdown() {
+            const currentPage = getCurrentPageFileName();
+            md.innerHTML = '';
+
+            menuItems.forEach(item => {
+              if (item.href !== currentPage) {
+                const link = document.createElement('a');
+                link.setAttribute('href', item.href);
+                link.textContent = item.text;
+                md.appendChild(link);
+              }
+            });
+          }
+
+          function openMenu(){
+            populateMenuDropdown();
+            md.classList.add('open');
+            md.setAttribute('aria-hidden','false');
+            if ('inert' in HTMLElement.prototype) md.inert = false;
+            mt.setAttribute('aria-expanded','true');
+            const first = md.querySelector('a');
+            if(first) first.focus();
+          }
+
+          function closeMenu(){
+            md.classList.remove('open');
+            md.setAttribute('aria-hidden','true');
+            if ('inert' in HTMLElement.prototype) md.inert = true;
+            mt.setAttribute('aria-expanded','false');
+            try{ mt.focus(); }catch(e){}
+          }
+
+          mt.addEventListener('click', ()=>{
+            if(md.classList.contains('open')) closeMenu();
+            else openMenu();
+          });
+
+          md.addEventListener('click', (e)=>{
+            const a = e.target.closest('a[href]');
+            if(!a) return;
+            const href = a.getAttribute('href');
+            if(href) location.href = href;
+          });
+
+          document.addEventListener('click', (e)=>{
+            if(md.classList.contains('open') && e.target !== mt && !md.contains(e.target)) closeMenu();
+          });
+
+          document.addEventListener('keydown', (e)=>{
+            if(e.key === 'Escape' && md.classList.contains('open')) closeMenu();
+          });
+
+          // initial inert state
+          md.setAttribute('aria-hidden','true');
+          if ('inert' in HTMLElement.prototype) md.inert = true;
+          // populate on DOMContentLoaded once
+          document.addEventListener('DOMContentLoaded', populateMenuDropdown);
+        })();
+      }
+
+      // Try init now or on DOM ready
+      if(document.readyState === 'complete' || document.readyState === 'interactive') initIfReady();
+      else document.addEventListener('DOMContentLoaded', initIfReady);
+    })();
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
   </script>
