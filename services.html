@@ -176,9 +176,47 @@
     .menu-hex button::before{ content: ''; position: absolute; inset: -100%; background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); opacity: 0.6; z-index: 1; pointer-events:none; }
     .menu-hex button::after{ content: ''; position: absolute; inset: 4px; background: rgba(10,10,10,0.95); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:2; }
     .menu-hex button span { position: relative; z-index: 10; color: #ff8c00; font-weight: 800; }
-    .menu-dropdown { position: absolute; left: 50%; transform: translateX(-50%); top: 74px; display:none; gap:10px; flex-direction:column; align-items:center; }
-    .menu-dropdown button { width:48px; height:54px; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border: none; background: linear-gradient(135deg,#ffd700,#ff8c00); color:#000; font-weight:800; }
-    .menu-dropdown.open { display:flex; }
+    .menu-dropdown { 
+      position: absolute; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      top: 74px; 
+      display: block; /* Use block to allow absolute positioning of children */
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index:1250; 
+    }
+    .menu-dropdown button { 
+      position: absolute; /* Absolute position for individual button movement */
+      width:48px; 
+      height:54px; 
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+      border: none; 
+      background: linear-gradient(135deg,#ffd700,#ff8c00); 
+      color:#000; 
+      font-weight:800; 
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+      opacity: 0; /* Initially hidden */
+      transform: translate(-50%, 0); /* Centered horizontally, at dropdown's top */
+    }
+    /* Define positions for the open state */
+    .menu-dropdown.open { 
+      opacity: 1; 
+      pointer-events: auto; 
+    }
+    .menu-dropdown.open button:nth-child(1) { /* Bottom-left */
+      opacity: 1;
+      transform: translate(-100%, 50px) rotate(-15deg);
+    }
+    .menu-dropdown.open button:nth-child(2) { /* Under (center) */
+      opacity: 1;
+      transform: translate(-50%, 90px);
+    }
+    .menu-dropdown.open button:nth-child(3) { /* Bottom-right */
+      opacity: 1;
+      transform: translate(0%, 50px) rotate(15deg);
+    }
 
     .lang-selector button#langToggle {
       position: relative;
@@ -264,7 +302,8 @@
     body.is-mobile .lang-dropdown button {
       transition: none;
     }
-    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: transparent; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    .lang-dropdown button:hover::before { background: linear-gradient(135deg,#ffd700,#ff8c00); }
     body.is-mobile .lang-dropdown button::before {
       transition: none;
     }
@@ -1424,7 +1463,7 @@
     </div>
     <!-- Centered mobile menu hexagon -->
     <div class="menu-hex" id="menuHex" aria-hidden="false">
-      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>☷</span></button>
+      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
       <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
         <button data-href="index.html">Home</button>
         <button data-href="about.html">About</button>
@@ -2262,6 +2301,7 @@
       function openMenu(){
         menuDropdown.classList.add('open');
         menuDropdown.setAttribute('aria-hidden','false');
+        if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
         menuToggle.setAttribute('aria-expanded','true');
         // focus first button
         const first = menuDropdown.querySelector('button'); if(first) first.focus();
@@ -2269,6 +2309,7 @@
       function closeMenu(){
         menuDropdown.classList.remove('open');
         menuDropdown.setAttribute('aria-hidden','true');
+        if ('inert' in HTMLElement.prototype) menuDropdown.inert = true;
         menuToggle.setAttribute('aria-expanded','false');
         try{ menuToggle.focus(); }catch(e){}
       }
