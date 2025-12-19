@@ -122,10 +122,9 @@
     .lang-selector {
       position: absolute;
       right: 5.5rem;
-      top: 0.6rem;
+      top: 1rem; /* Aligned with mobile menu hex */
       z-index: 1260;
     }
-
     /* Centered mobile menu hexagon (mobile-only) */
     .menu-hex { display: none; position: absolute; left: 50%; top: 1rem; transform: translateX(-50%); z-index: 1255; }
     body.is-mobile .menu-hex { display: block; }
@@ -1400,18 +1399,20 @@
     /* Mobile: replace heavy carousel UI with a simple JSON-backed list */
     @media (max-width: 700px) {
       /* Mobile Header Layout */
-      nav {
-        justify-content: space-between;
+      nav { /* Keep nav as position: relative for absolute children */
+        justify-content: center; /* Center main content if any */
         gap: 0;
       }
       .brand {
-        position: static; /* Make it a flex item */
-        padding-left: 0; /* Adjust padding if needed */
+        position: absolute; /* Explicitly absolute */
+        left: 1rem; /* Consistent left padding */
+        top: 1rem; /* Consistent top alignment */
+        padding-left: 0;
       }
       .lang-selector {
-        position: static; /* Make it a flex item */
-        top: auto; /* Reset desktop absolute top */
-        right: auto; /* Reset desktop absolute right */
+        position: absolute; /* Explicitly absolute */
+        right: 1rem; /* Consistent right padding */
+        top: 1rem; /* Consistent top alignment */
       }
       /* Mobile Language Switcher Text */
       .lang-selector button#langToggle span {
@@ -1424,9 +1425,9 @@
       /* Mobile menu hex display and positioning */
       .menu-hex {
         display: block; /* Ensure it's visible on mobile */
-        position: absolute;
+        position: absolute; /* Already absolute */
         left: 50%;
-        top: 1rem;
+        top: 1rem; /* Consistent top alignment */
         transform: translateX(-50%);
         z-index: 1255;
       }
