@@ -1543,6 +1543,7 @@ body.is-mobile .menu-hex {
     document.addEventListener('DOMContentLoaded', ()=>{
       const btn = document.getElementById('langToggle');
       const dd = document.getElementById('langDropdown');
+      const availableLangs = ['fr','en','es'];
       if (btn && dd){
         function closeDropdown(){ 
           try{ if (dd.contains(document.activeElement)) btn.focus(); }catch(e){} 
@@ -1560,6 +1561,19 @@ body.is-mobile .menu-hex {
           const first = dd.querySelector('button[data-lang]'); 
           if (first) first.focus(); 
         }
+
+        function renderLangDropdown(currentLang){
+          dd.innerHTML = '';
+          availableLangs.forEach(lang => {
+            if(lang !== currentLang){
+              const button = document.createElement('button');
+              button.setAttribute('data-lang', lang);
+              const span = document.createElement('span'); span.textContent = lang.toUpperCase();
+              button.appendChild(span);
+              dd.appendChild(button);
+            }
+          });
+        }
         
         btn.addEventListener('click', ()=>{ 
           const isOpen = dd.classList.toggle('open'); 
@@ -1570,13 +1584,15 @@ body.is-mobile .menu-hex {
         dd.addEventListener('click', (e)=>{ 
           const t = e.target.closest('button[data-lang]'); 
           if (!t) return; 
-          applyLang(t.getAttribute('data-lang')); 
+          const newLang = t.getAttribute('data-lang');
+          applyLang(newLang); 
           try{ t.blur(); }catch(e){} 
           try{ btn.focus(); }catch(e){} 
           if ('inert' in HTMLElement.prototype) dd.inert = true; 
           dd.classList.remove('open'); 
           btn.setAttribute('aria-expanded','false'); 
           dd.setAttribute('aria-hidden','true'); 
+          renderLangDropdown(newLang);
         });
         
         dd.addEventListener('keydown', (e)=>{ 
@@ -1591,8 +1607,11 @@ body.is-mobile .menu-hex {
           if (e.target === btn || dd.contains(e.target)) return; 
           closeDropdown(); 
         });
+        
+        const initialLang = getSavedLang() || 'fr';
+        applyLang(initialLang);
+        renderLangDropdown(initialLang);
       }
-      applyLang(getSavedLang() || 'fr');
     });
 
     // Prevent native select/highlight except on form controls (older browsers)
