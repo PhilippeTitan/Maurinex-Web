@@ -2290,9 +2290,33 @@ body.is-mobile .menu-hex {
         })();
       }
 
-      // Try init now or on DOM ready
+      // Try init now or on DOM ready; also schedule a microtask to ensure elements parsed
       if(document.readyState === 'complete' || document.readyState === 'interactive') initIfReady();
       else document.addEventListener('DOMContentLoaded', initIfReady);
+      setTimeout(initIfReady, 0);
+      // Fallback: delegated click handler to guarantee first-tap opens the menu if initialization missed attaching handlers
+      document.addEventListener('click', function(e){
+        const t = e.target && e.target.closest ? e.target.closest('#menuToggle') : null;
+        if(!t) return;
+        const md = document.getElementById('menuDropdown');
+        const mt = document.getElementById('menuToggle');
+        if(!md || !mt) return;
+        // If dropdown already open, let existing handler manage it
+        if(md.classList.contains('open')) return;
+        // Populate and open immediately as a robust fallback
+        try{
+          md.innerHTML = '';
+          const items = [
+            { href: 'index.html', text: 'Home' },
+            { href: 'services.html', text: 'Services' },
+            { href: 'about.html', text: 'About' },
+            { href: 'contact.html', text: 'Contact' }
+          ];
+          const current = (window.location.pathname.split('/').pop() || 'index.html');
+          items.forEach(item => { if(item.href !== current){ const a = document.createElement('a'); a.href = item.href; a.textContent = item.text; md.appendChild(a); } });
+          md.classList.add('open'); md.setAttribute('aria-hidden','false'); if('inert' in HTMLElement.prototype) md.inert = false; mt.setAttribute('aria-expanded','true'); const first = md.querySelector('a'); if(first) first.focus();
+        }catch(err){}
+      }, {capture:false, passive:true});
     })();
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
