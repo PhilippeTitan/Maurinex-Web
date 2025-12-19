@@ -1177,45 +1177,34 @@
     }
 
     @media (max-width: 768px) {
-      h1 {
-        font-size: 2rem;
-      }
-      
-      nav a {
-        margin: 0 0.8rem;
-        font-size: 1rem;
-      }
-      
-      .service-card {
-        padding: 2rem;
-        height: 500px;
-      }
-      
-      .service-category {
-        font-size: 1.6rem;
-      }
-      
       .cards-container {
-        min-height: 500px;
+        transform: none;
+        min-height: auto;
+        padding-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
       }
-      
-      body.is-mobile .mobile-menu-toggle { 
-        display: inline-block; 
+      .service-card {
+        position: relative;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        margin-bottom: 2rem;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        left: auto;
+        top: auto;
       }
-      
-      body.is-mobile .site-nav { 
-        display: none !important; 
+      .service-card.active, .service-card.next, .service-card.prev, .service-card.hidden, .service-card.hidden-right {
+        position: relative;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
       }
-      
-      .detail-card {
-        margin-left: 0;
-        /* keep a bit more internal left padding for the decorative dot */
-        padding-left: 3rem;
-        box-sizing: border-box;
-      }
-
-      .detail-card::before {
-        left: 1rem;
+      .nav-buttons {
+        display: none;
       }
     }
 
@@ -1280,6 +1269,37 @@
       to {
         opacity: 1;
         transform: translateY(0);
+      }
+    }
+    @media (max-width: 768px) {
+      .cards-container {
+        transform: none;
+        min-height: auto;
+        padding-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .service-card {
+        position: relative;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        margin-bottom: 2rem;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        left: auto;
+        top: auto;
+      }
+      .service-card.active, .service-card.next, .service-card.prev, .service-card.hidden, .service-card.hidden-right {
+        position: relative;
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+      }
+      .nav-buttons {
+        display: none;
       }
     }
   </style>
@@ -1604,22 +1624,25 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
       if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
     });
-    
-    let touchStartX = 0;
-    let touchEndX = 0;
-    
-    document.querySelector('.cards-container').addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    });
-    
-    document.querySelector('.cards-container').addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    });
-    
-    function handleSwipe() {
-      if (touchEndX < touchStartX - 50) nextCard();
-      if (touchEndX > touchStartX + 50) prevCard();
+
+    // Disable swipe on mobile
+    if (!document.body.classList.contains('is-mobile')) {
+      let touchStartX = 0;
+      let touchEndX = 0;
+      
+      document.querySelector('.cards-container').addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+      
+      document.querySelector('.cards-container').addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+      
+      function handleSwipe() {
+        if (touchEndX < touchStartX - 50) nextCard();
+        if (touchEndX > touchStartX + 50) prevCard();
+      }
     }
 
     const detailPanel = document.getElementById('detailPanel');

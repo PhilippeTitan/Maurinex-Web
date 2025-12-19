@@ -644,19 +644,22 @@
             const text = newText.trim();
             const tokens = text.split(/(\s+)/);
             
+            let fragment = document.createDocumentFragment();
+
             tokens.forEach((tok) => {
               if (/^\s+$/.test(tok)){
-                el.appendChild(document.createTextNode(tok));
+                fragment.appendChild(document.createTextNode(tok));
                 return;
               }
               const span = document.createElement('span');
               span.className = 'word';
               span.style.opacity = '0'; // Start hidden
               // Mark first word for dropcap
-              if (!el.querySelector('.word.dropcap')) span.classList.add('dropcap');
+              if (!fragment.querySelector('.word.dropcap')) span.classList.add('dropcap');
               span.textContent = tok;
-              el.appendChild(span);
+              fragment.appendChild(span);
             });
+            el.appendChild(fragment);
             
             // Animate new words in with stagger
             const newSpans = Array.from(el.querySelectorAll('.word'));
@@ -671,9 +674,10 @@
             });
 
             // After new animation, remove min-height
+            const totalInDuration = (newSpans.length * stagger) + evaporateDuration;
             setTimeout(() => {
               container.style.minHeight = '';
-            }, (newSpans.length * stagger) + evaporateDuration);
+            }, totalInDuration);
             
           }, pauseDuration); // Pause after blank canvas
           
