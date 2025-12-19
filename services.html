@@ -715,6 +715,9 @@
             }
             body.is-mobile .detail-backdrop {
               transition: none;
+            }
+            body.is-mobile .detail-backdrop {
+              transition: none;
             }        body.is-mobile .detail-backdrop {
           transition: none;
         }    
@@ -757,7 +760,7 @@
       padding: 0.5rem;
       box-shadow: 0 14px 40px rgba(0,0,0,0.6);
       transform: translate(-50%, 110%);
-      transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1);
+      transition: none;
       display: block;
       grid-template-columns: none;
     }
@@ -1810,9 +1813,7 @@
       if (detailBackdrop) detailBackdrop.classList.remove('active');
       detailPanel.classList.remove('active');
       
-      const onTransitionEnd = (e) => {
-        if (e.target !== detailPanel) return;
-        detailPanel.removeEventListener('transitionend', onTransitionEnd);
+      const cleanup = () => {
         detailPanel.setAttribute('aria-hidden', 'true');
         disablePanelFocus();
         destroyDetailCarousel();
@@ -1820,7 +1821,17 @@
         if (previouslyFocused.el) previouslyFocused.el.focus();
         openDetailIndex = null;
       };
-      detailPanel.addEventListener('transitionend', onTransitionEnd);
+
+      if (document.body.classList.contains('is-mobile')) {
+        cleanup(); // Instant cleanup for mobile
+      } else {
+        const onTransitionEnd = (e) => {
+          if (e.target !== detailPanel) return;
+          detailPanel.removeEventListener('transitionend', onTransitionEnd);
+          cleanup();
+        };
+        detailPanel.addEventListener('transitionend', onTransitionEnd);
+      }
     }
 
     /* --- NEW JS LOGIC --- */
@@ -1887,9 +1898,10 @@
         }
       });
 
+      createIndicators(detailCarouselCount);
+      updateDetailVisuals(); // Apply the classes immediately
+
       if (!document.body.classList.contains('is-mobile')) {
-        createIndicators(detailCarouselCount);
-        updateDetailVisuals(); // Apply the classes immediately
         // Swipe handlers
         detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, {passive:true});
         detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, {passive:true});
