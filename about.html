@@ -688,14 +688,7 @@
           renderLangDropdown(initialLang); // Render dropdown based on initial language
         }
       });
-    })();
-  </script>
-  <script>
-    // Per-word golden flash animation for the about lead paragraph
-    (function(){
-      function shouldReduceMotion(){
-        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      }
+    
 
       function splitAndAnimate(selector, intervalMs){
         const el = document.querySelector(selector);
