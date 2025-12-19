@@ -1361,6 +1361,16 @@
         font-size: 1.15rem;
       }
     }
+
+    /* Mobile: show only the primary service item inside each card and provide lightweight swipe/indicators */
+    @media (max-width: 700px) {
+      .service-item { display: none; }
+      .service-item.mobile-active { display: block; }
+      .service-card { padding: 1.25rem; }
+      .mobile-item-indicators { display:flex; gap:0.45rem; justify-content:center; margin-top:0.6rem; }
+      .mobile-item-indicators .dot{ width:8px; height:8px; background: rgba(212,133,15,0.14); border-radius:50%; }
+      .mobile-item-indicators .dot.active{ background:#ffd700; box-shadow:0 0 8px rgba(255,215,0,0.9); }
+    }
   </style>
   <script>
     // warm translations into sessionStorage early to reduce flicker on navigation
@@ -2312,6 +2322,51 @@
     }
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
+  </script>
+  <script>
+    // Mobile: show one service-item per card with swipe and indicators
+    (function(){
+      function initMobileServiceItems(){
+        if (!document.body.classList.contains('is-mobile')) return;
+        const cards = Array.from(document.querySelectorAll('.service-card'));
+        cards.forEach(card => {
+          const items = Array.from(card.querySelectorAll('.service-item'));
+          if (!items.length || items.length === 1) return;
+          // mark first visible
+          items.forEach((it,i)=> it.classList.toggle('mobile-active', i===0));
+          card.dataset.mobileIndex = 0;
+          // add indicators
+          let inds = card.querySelector('.mobile-item-indicators');
+          if (!inds){
+            inds = document.createElement('div'); inds.className = 'mobile-item-indicators';
+            items.forEach((it,i)=>{
+              const d = document.createElement('div'); d.className = 'dot'+(i===0? ' active':''); d.dataset.index = i;
+              d.addEventListener('click', ()=> showMobileItem(card, i));
+              inds.appendChild(d);
+            });
+            card.appendChild(inds);
+          }
+
+          // touch handlers
+          let startX = 0;
+          card.addEventListener('touchstart', (e)=>{ startX = e.changedTouches[0].screenX; }, {passive:true});
+          card.addEventListener('touchend', (e)=>{ const x = e.changedTouches[0].screenX; if (x < startX - 40) showMobileItem(card, Number(card.dataset.mobileIndex||0) + 1); if (x > startX + 40) showMobileItem(card, Number(card.dataset.mobileIndex||0) - 1); }, {passive:true});
+        });
+
+        function showMobileItem(card, index){
+          const items = Array.from(card.querySelectorAll('.service-item'));
+          const count = items.length; if (!count) return;
+          index = (index + count) % count;
+          items.forEach((it,i)=> it.classList.toggle('mobile-active', i===index));
+          card.dataset.mobileIndex = index;
+          const dots = card.querySelectorAll('.mobile-item-indicators .dot');
+          dots.forEach(d=> d.classList.toggle('active', Number(d.dataset.index) === index));
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initMobileServiceItems);
+      window.addEventListener('resize', initMobileServiceItems);
+    })();
   </script>
 </body>
 </html>
