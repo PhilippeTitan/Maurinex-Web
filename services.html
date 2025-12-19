@@ -1374,7 +1374,7 @@
     /* Mobile list styles for JSON-backed service list */
     /* Enable scrolling on mobile. Keep legacy iOS momentum hint but provide modern fallbacks. */
     body.is-mobile { overflow: auto; touch-action: pan-y; overscroll-behavior-y: contain; /* -webkit-overflow-scrolling: touch; (iOS only legacy) */ }
-    .mobile-service-list { max-width: 1000px; margin: 0 auto; max-height: calc(100vh - 88px); overflow-y: auto; touch-action: pan-y; overscroll-behavior-y: contain; padding-bottom: 2rem; }
+    .mobile-service-list { max-width: 1000px; margin: 0 auto; max-height: none; overflow: visible; touch-action: pan-y; overscroll-behavior-y: contain; padding-bottom: 2rem; }
     .mobile-service-section { border-bottom: 1px solid rgba(212,133,15,0.04); padding-bottom: 0.8rem; }
     .mobile-service-item { transition: box-shadow 160ms ease, transform 160ms ease; }
     .mobile-service-item:focus, .mobile-service-item:hover { box-shadow: 0 8px 30px rgba(212,133,15,0.08); transform: translateY(-2px); }
@@ -2374,13 +2374,7 @@
           head.style.gap = '0.75rem';
           head.style.marginBottom = '0.6rem';
 
-          if(entry.icon){
-            const ico = document.createElement('div');
-            ico.className = 'mobile-section-icon';
-            ico.textContent = entry.icon;
-            ico.style.width = '44px'; ico.style.height = '44px'; ico.style.borderRadius = '8px'; ico.style.display = 'flex'; ico.style.alignItems = 'center'; ico.style.justifyContent = 'center'; ico.style.background = 'linear-gradient(135deg,#ffd700,#ff8c00)'; ico.style.color = '#000'; ico.style.fontWeight = '800'; ico.style.boxShadow = '0 6px 18px rgba(255,215,0,0.12)';
-            head.appendChild(ico);
-          }
+          // Note: category-level icon removed to avoid duplicate icons per item.
 
           const h = document.createElement('h2');
           h.textContent = entry.title || entry.category || ('Service ' + (idx+1));
@@ -2404,8 +2398,10 @@
 
               // item header row: small icon, title, optional badge
               const row = document.createElement('div'); row.style.display = 'flex'; row.style.alignItems = 'flex-start'; row.style.gap = '0.6rem';
-              if(svc.icon){
-                const si = document.createElement('div'); si.className = 'mobile-item-icon'; si.textContent = svc.icon; si.style.width='36px'; si.style.height='36px'; si.style.borderRadius='6px'; si.style.display='flex'; si.style.alignItems='center'; si.style.justifyContent='center'; si.style.background='linear-gradient(135deg,#ffd700,#ff8c00)'; si.style.color='#000'; si.style.fontWeight='800'; row.appendChild(si);
+              // Show a single icon per item: prefer service icon, fallback to section icon
+              const iconText = svc.icon || entry.icon || '';
+              if(iconText){
+                const si = document.createElement('div'); si.className = 'mobile-item-icon'; si.textContent = iconText; si.style.width='36px'; si.style.height='36px'; si.style.borderRadius='6px'; si.style.display='flex'; si.style.alignItems='center'; si.style.justifyContent='center'; si.style.background='linear-gradient(135deg,#ffd700,#ff8c00)'; si.style.color='#000'; si.style.fontWeight='800'; row.appendChild(si);
               }
 
               const meta = document.createElement('div'); meta.style.flex='1';
