@@ -17,6 +17,7 @@
     
     html, body {
       height: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -1176,39 +1177,25 @@
       gap: 0.5rem;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 700px) {
       .cards-container {
-        transform: none;
-        min-height: auto;
-        padding-bottom: 2rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        transform: scale(0.65) translateY(0); /* Shrink container further */
+        min-height: 380px; /* Adjust min-height for smaller cards */
       }
       .service-card {
-        position: relative;
-        transform: none !important;
-        opacity: 1 !important;
-        filter: none !important;
-        margin-bottom: 2rem;
-        width: 100%;
-        max-width: 500px;
-        height: auto;
-        left: auto;
-        top: auto;
+        height: 300px; /* Shrink card height */
+        padding: 1.5rem; /* Adjust padding */
       }
-      .service-card.active, .service-card.next, .service-card.prev, .service-card.hidden, .service-card.hidden-right {
-        position: relative;
-        transform: none !important;
-        opacity: 1 !important;
-        filter: none !important;
+      .service-category {
+        font-size: 1.4rem; /* Smaller font size */
+        margin-bottom: 1rem;
       }
-      .nav-buttons {
-        display: none;
+      .service-title {
+        font-size: 1rem;
       }
-    }
-
-    @media (max-width: 700px) {
+      .service-desc {
+        font-size: 0.85rem;
+      }
       .detail-card {
         background: rgba(255, 255, 255, 0.03);
         -webkit-backdrop-filter: blur(10px);
