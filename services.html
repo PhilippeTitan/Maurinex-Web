@@ -1279,6 +1279,11 @@
     bottom: -32px;
   }
   
+  /* Mobile Language Switcher Text */
+  .lang-dropdown button span {
+    color: #000;
+  }
+  
   .menu-hex {
     display: block;
     position: absolute;
@@ -2590,15 +2595,21 @@
         });
       }
 
-      function openMenu(){
-        populateMenuDropdown();
-        menuDropdown.classList.add('open');
-        menuDropdown.setAttribute('aria-hidden','false');
-        if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
-        menuToggle.setAttribute('aria-expanded','true');
-        const first = menuDropdown.querySelector('a');
-        if(first) first.focus();
-      }
+            function openMenu(){
+
+              menuDropdown.classList.add('open');
+
+              menuDropdown.setAttribute('aria-hidden','false');
+
+              if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
+
+              menuToggle.setAttribute('aria-expanded','true');
+
+              // focus first link
+
+              const first = menuDropdown.querySelector('a'); if(first) first.focus();
+
+            }
 
       function closeMenu(){
         menuDropdown.classList.remove('open');

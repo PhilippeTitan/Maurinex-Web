@@ -72,11 +72,11 @@
     .lang-selector button#langToggle span {
       position: relative;
       z-index: 10;
-      color: #000;
+      color: #ff8c00;
       font-weight: 800;
       font-size: 1rem;
       letter-spacing: 1px;
-      text-shadow: none;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
       pointer-events: none;
     }
 
@@ -151,7 +151,7 @@
     body.is-mobile .lang-dropdown button {
       transition: none;
     }
-    .lang-dropdown button span { position: relative; z-index: 10; color: #000; pointer-events: none; }
+    .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
     .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
     body.is-mobile .lang-dropdown button::before {
       transition: none;
@@ -203,10 +203,6 @@
       }
       
       /* Mobile Language Switcher Text */
-      .lang-selector button#langToggle span {
-        color: #000; /* Keep existing */
-        text-shadow: none; /* Keep existing */
-      }
       .lang-dropdown button span {
         color: #000; /* Keep existing */
       }
@@ -487,7 +483,6 @@
       }
 
       function openMenu(){
-        populateMenuDropdown(); // Ensure dropdown is fresh before opening
         menuDropdown.classList.add('open');
         menuDropdown.setAttribute('aria-hidden','false');
         if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;

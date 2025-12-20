@@ -235,10 +235,6 @@
       }
       
       /* Mobile Language Switcher Text */
-      .lang-selector button#langToggle span {
-        color: #000; /* Keep existing */
-        text-shadow: none; /* Keep existing */
-      }
       .lang-dropdown button span {
         color: #000; /* Keep existing */
       }
@@ -595,7 +591,6 @@
       }
 
       function openMenu(){
-        populateMenuDropdown(); // Ensure dropdown is fresh before opening
         menuDropdown.classList.add('open');
         menuDropdown.setAttribute('aria-hidden','false');
         if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
