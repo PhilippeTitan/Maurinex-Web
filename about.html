@@ -490,7 +490,13 @@
         }
       }
       
-      document.addEventListener('DOMContentLoaded', ()=>{
+      // Initialize immediately with saved language
+      const initialLang = getSavedLang() || 'fr';
+      
+      document.addEventListener('DOMContentLoaded', async ()=>{
+        // Apply language immediately on page load
+        await applyLang(initialLang);
+        
         const btn = document.getElementById('langToggle');
         const dd = document.getElementById('langDropdown');
         const availableLangs = ['fr', 'en', 'es'];
@@ -560,8 +566,6 @@
             closeDropdown();
           });
 
-          const initialLang = getSavedLang() || 'fr';
-          applyLang(initialLang);
           renderLangDropdown(initialLang);
         }
       });
