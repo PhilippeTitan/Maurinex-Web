@@ -3,13 +3,16 @@
   "nav.services": "Servicios",
   "nav.about": "Acerca de",
   "nav.contact": "Contacto",
+  "h1.title": "Acerca de",
   "h1.top": "Bienvenido",
   "main.lead": "Infraestructura digital y arquitectura visual",
   "detail.title.creative": "Creativo e Identidad — Detalles",
   "detail.title.dev": "Desarrollo e Infraestructura — Detalles",
   "detail.title.content": "Gestión de Contenidos — Detalles",
   "close": "Retroceso",
-  "close.aria": "Retroceso (cerrar detalles)"
+  "close.aria": "Retroceso (cerrar detalles)",
+  "contact.email": "Email",
+  "contact.whatsapp": "WhatsApp"
   ,
   "services.0.category": "Creative & Identity",
   "services.0.item0.title": "Producción Digital",

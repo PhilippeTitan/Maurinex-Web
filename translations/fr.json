@@ -3,13 +3,16 @@
   "nav.services": "Services",
   "nav.about": "À propos",
   "nav.contact": "Contact",
+  "h1.title": "À propos",
   "h1.top": "Bienvenue",
   "main.lead": "Infrastructure numérique & architecture visuelle",
   "detail.title.creative": "Creative & Identity — Détails",
   "detail.title.dev": "Development & Infrastructure — Détails",
   "detail.title.content": "Content Management — Détails",
   "close": "Backspace",
-  "close.aria": "Backspace (fermer les détails)"
+  "close.aria": "Backspace (fermer les détails)",
+  "contact.email": "Email",
+  "contact.whatsapp": "WhatsApp"
   ,
   "services.0.category": "Creative & Identity",
   "services.0.item0.title": "Production Numérique",
