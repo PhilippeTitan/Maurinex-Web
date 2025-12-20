@@ -266,7 +266,8 @@
       function wrapWordsIfNeeded(el){ if(!el) return; try{ if(el.querySelectorAll && el.querySelectorAll('.word') && el.querySelectorAll('.word').length) return; }catch(e){} const text=(el.textContent||'').trim(); if(!text) return; const tokens=text.split(/(\s+)/); el.innerHTML=''; tokens.forEach(tok=>{ if(/^\s+$/.test(tok)){ el.appendChild(document.createTextNode(tok)); return; } const sp=document.createElement('span'); sp.className='word'; sp.textContent=tok; el.appendChild(sp); }); }
       function translateWithFlash(el, newText){
         if(!el) return;
-        if(shouldReduceMotion() || !isElementVisible(el)){
+        // Respect explicit mobile class, reduced-motion preference, and hidden elements
+        if(document.body.classList.contains('is-mobile') || shouldReduceMotion() || !isElementVisible(el)){
           el.textContent = newText;
           return;
         }
