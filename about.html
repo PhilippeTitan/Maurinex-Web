@@ -347,7 +347,7 @@
     <h1 data-i18n="h1.title">About Us</h1>
     <div class="about-copy">
       <div class="accent-bar" aria-hidden="true"></div>
-      <p class="lead" data-i18n="about.lead">Maurinex est un partenaire complet pour la planification d'événements et l'exécution digitale. Nous sommes spécialisés dans la coordination de la logistique événementielle, en veillant à ce que chaque élément technique et visuel fonctionne parfaitement, de l'installation audio/vidéo à la gestion des appareils sur site. Au-delà de l'événement, nous proposons des solutions web personnalisées, incluant des pages de destination, des applications interactives et l'intégration d'outils digitaux pour améliorer l'expérience des participants. Notre objectif est de combiner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant les projets complexes pour nos clients.</p>
+      <p class="lead" data-i18n="about.lead">Loading...</p>
     </div>
   </main>
   
@@ -471,12 +471,17 @@
       }
 
       async function applyLang(lang){
+        console.log('Applying language:', lang);
         const translations = await getTranslations(lang);
+        console.log('Translations loaded:', translations);
         
         document.querySelectorAll('[data-i18n]').forEach(el=>{
           const k = el.getAttribute('data-i18n');
           if (translations && translations[k]) {
+            console.log('Translating', k, 'to:', translations[k]);
             el.textContent = translations[k];
+          } else {
+            console.log('Missing translation for:', k);
           }
         });
         
