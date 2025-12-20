@@ -1322,6 +1322,13 @@ body.is-mobile .menu-hex {
   }
 }
   </style>
+  <style id="normalize-header">
+    /* Shared header normalization: keeps brand and hex controls vertically aligned */
+    .brand { left: 1rem; top: 0.6rem; }
+    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
+    .lang-selector { right: 1rem; top: 1rem; }
+    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
+  </style>
   <script>
     // warm translations into sessionStorage early to reduce flicker on navigation
     (function(){
@@ -2229,113 +2236,64 @@ body.is-mobile .menu-hex {
 
     // New centered hex menu JS will control the mobile menu button and dropdown
     (function(){
-      const menuToggle = () => document.getElementById('menuToggle');
-      const menuDropdown = () => document.getElementById('menuDropdown');
-      // defensive: if elements not present, defer until DOM ready
-      function initIfReady(){
-        const mt = menuToggle();
-        const md = menuDropdown();
-        if(!mt || !md) return;
-        (function(){
-          const menuItems = [
-            { href: 'index.html', text: 'Home' },
-            { href: 'services.html', text: 'Services' },
-            { href: 'about.html', text: 'About' },
-            { href: 'contact.html', text: 'Contact' }
-          ];
+      const menuToggle = document.getElementById('menuToggle');
+      const menuDropdown = document.getElementById('menuDropdown');
+      if(!menuToggle || !menuDropdown) return;
 
-          function getCurrentPageFileName() {
-            const path = window.location.pathname.split('/').pop();
-            return path || 'index.html';
-          }
+      const menuItems = [
+        { href: 'index.html', text: 'Home' },
+        { href: 'services.html', text: 'Services' },
+        { href: 'about.html', text: 'About' },
+        { href: 'contact.html', text: 'Contact' }
+      ];
 
-          function populateMenuDropdown() {
-            const currentPage = getCurrentPageFileName();
-            md.innerHTML = '';
-
-            menuItems.forEach(item => {
-              if (item.href !== currentPage) {
-                const link = document.createElement('a');
-                link.setAttribute('href', item.href);
-                link.textContent = item.text;
-                md.appendChild(link);
-              }
-            });
-          }
-
-          function openMenu(){
-            populateMenuDropdown();
-            md.classList.add('open');
-            md.setAttribute('aria-hidden','false');
-            if ('inert' in HTMLElement.prototype) md.inert = false;
-            mt.setAttribute('aria-expanded','true');
-            const first = md.querySelector('a');
-            if(first) first.focus();
-          }
-
-          function closeMenu(){
-            md.classList.remove('open');
-            md.setAttribute('aria-hidden','true');
-            if ('inert' in HTMLElement.prototype) md.inert = true;
-            mt.setAttribute('aria-expanded','false');
-            try{ mt.focus(); }catch(e){}
-          }
-
-          mt.addEventListener('click', ()=>{
-            if(md.classList.contains('open')) closeMenu();
-            else openMenu();
-          });
-
-          md.addEventListener('click', (e)=>{
-            const a = e.target.closest('a[href]');
-            if(!a) return;
-            const href = a.getAttribute('href');
-            if(href) location.href = href;
-          });
-
-          document.addEventListener('click', (e)=>{
-            if(md.classList.contains('open') && e.target !== mt && !md.contains(e.target)) closeMenu();
-          });
-
-          document.addEventListener('keydown', (e)=>{
-            if(e.key === 'Escape' && md.classList.contains('open')) closeMenu();
-          });
-
-          // initial inert state
-          md.setAttribute('aria-hidden','true');
-          if ('inert' in HTMLElement.prototype) md.inert = true;
-          // populate on DOMContentLoaded once
-          document.addEventListener('DOMContentLoaded', populateMenuDropdown);
-        })();
+      function getCurrentPageFileName() {
+        const path = window.location.pathname.split('/').pop();
+        return path || 'index.html';
       }
 
-      // Try init now or on DOM ready; also schedule a microtask to ensure elements parsed
-      if(document.readyState === 'complete' || document.readyState === 'interactive') initIfReady();
-      else document.addEventListener('DOMContentLoaded', initIfReady);
-      setTimeout(initIfReady, 0);
-      // Fallback: delegated click handler to guarantee first-tap opens the menu if initialization missed attaching handlers
-      document.addEventListener('click', function(e){
-        const t = e.target && e.target.closest ? e.target.closest('#menuToggle') : null;
-        if(!t) return;
-        const md = document.getElementById('menuDropdown');
-        const mt = document.getElementById('menuToggle');
-        if(!md || !mt) return;
-        // If dropdown already open, let existing handler manage it
-        if(md.classList.contains('open')) return;
-        // Populate and open immediately as a robust fallback
-        try{
-          md.innerHTML = '';
-          const items = [
-            { href: 'index.html', text: 'Home' },
-            { href: 'services.html', text: 'Services' },
-            { href: 'about.html', text: 'About' },
-            { href: 'contact.html', text: 'Contact' }
-          ];
-          const current = (window.location.pathname.split('/').pop() || 'index.html');
-          items.forEach(item => { if(item.href !== current){ const a = document.createElement('a'); a.href = item.href; a.textContent = item.text; md.appendChild(a); } });
-          md.classList.add('open'); md.setAttribute('aria-hidden','false'); if('inert' in HTMLElement.prototype) md.inert = false; mt.setAttribute('aria-expanded','true'); const first = md.querySelector('a'); if(first) first.focus();
-        }catch(err){}
-      }, {capture:false, passive:true});
+      function populateMenuDropdown() {
+        const currentPage = getCurrentPageFileName();
+        menuDropdown.innerHTML = '';
+
+        menuItems.forEach(item => {
+          if (item.href !== currentPage) {
+            const link = document.createElement('a');
+            link.setAttribute('href', item.href);
+            link.textContent = item.text;
+            menuDropdown.appendChild(link);
+          }
+        });
+      }
+
+      function openMenu(){
+        populateMenuDropdown();
+        menuDropdown.classList.add('open');
+        menuDropdown.setAttribute('aria-hidden','false');
+        if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
+        menuToggle.setAttribute('aria-expanded','true');
+        const first = menuDropdown.querySelector('a');
+        if(first) first.focus();
+      }
+
+      function closeMenu(){
+        menuDropdown.classList.remove('open');
+        menuDropdown.setAttribute('aria-hidden','true');
+        if ('inert' in HTMLElement.prototype) menuDropdown.inert = true;
+        menuToggle.setAttribute('aria-expanded','false');
+        try{ menuToggle.focus(); }catch(e){}
+      }
+
+      menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
+
+      menuDropdown.addEventListener('click', (e)=>{ const a = e.target.closest('a[href]'); if(!a) return; const href = a.getAttribute('href'); if(href) location.href = href; });
+
+      document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
+
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
+
+      // initial inert state and populate on DOMContentLoaded
+      menuDropdown.setAttribute('aria-hidden','true'); if ('inert' in HTMLElement.prototype) menuDropdown.inert = true; document.addEventListener('DOMContentLoaded', populateMenuDropdown);
     })();
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
