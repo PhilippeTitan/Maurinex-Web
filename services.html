@@ -1302,11 +1302,9 @@ body.is-mobile .menu-hex {
   /* Mobile compact inline cards - Option 3 */
   #detailContent { perspective: none !important; }
 
+  /* Hide desktop detail carousel container on mobile — mobile cards are primary */
   #detailContent .detail-cards { 
-    position: static !important; 
-    height: auto !important; 
-    display: block !important; 
-    transform: none !important; 
+    display: none !important;
   }
 
   #detailContent .detail-card { 
