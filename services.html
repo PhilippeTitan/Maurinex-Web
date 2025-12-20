@@ -1,10 +1,855 @@
 <!doctype html>
 <html lang="en" translate="no">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Maurinex — Services</title>
-    <style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Services – Maurinex Web</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* Header spacing matches index */
+    #detailContent .detail-card { max-height: 420px; overflow: hidden; }
+    html, body { height: 100%; }
+    body {
+      position: relative;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    html, body, .detail-panel, .service-card, .detail-card, .site-nav, .brand {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea, select, button, a[href], [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: text;
+    }
+    
+    nav {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 1rem 1.25rem;
+      border-bottom: 2px solid #d4850f;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-left: 0.25rem;
+      position: absolute;
+      left: 1rem;
+    }
+
+    .brand .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: #ffd700;
+      cursor: default;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .site-nav a {
+      color: #ffd700;
+      text-decoration: none;
+      margin: 0 0.6rem;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: color 220ms ease, transform 220ms ease;
+      text-transform: uppercase;
+      padding: 0.35rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .word { display:inline-block; opacity:1; }
+    .word { transition-property: transform, opacity, filter, color, text-shadow; transition-duration: 120ms, 120ms, 200ms, 140ms, 140ms; transition-timing-function: ease-out; }
+    .word.flash-out { opacity:0; transform: translateY(-8px) rotate(-2deg) scale(0.98); filter: blur(4px); color: #ffd700; text-shadow: 0 0 28px rgba(255,200,80,0.95); }
+    .word.flash-in { opacity:1; transform: translateY(0) rotate(0) scale(1); filter: blur(0); color: inherit; text-shadow: none; }
+    
+    .lang-selector {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      z-index: 1260;
+    }
+
+    .lang-selector button#langToggle {
+      position: relative;
+      width: 56px;
+      height: 64px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      z-index: 3;
+    }
+
+    .lang-selector button#langToggle::before {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+      animation: langRotate 3s linear infinite;
+      opacity: 0.6;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .lang-selector button#langToggle::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: rgba(10, 10, 10, 0.95);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .lang-selector button#langToggle span {
+      position: relative;
+      z-index: 10;
+      color: #ff8c00;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      pointer-events: none;
+    }
+    .lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
+
+    .lang-selector button#langToggle:hover::before { animation-duration: 1s; opacity: 1; }
+    .lang-selector button#langToggle:hover::after { inset: 6px; }
+    @keyframes langRotate { to { transform: rotate(360deg); } }
+
+    /* lang-dropdown initial definition removed to avoid duplicate rules; kept further down with full styles */
+
+    /* Mobile menu hexagon */
+    .menu-hex { 
+      display: none; 
+      position: absolute; 
+      left: 50%; 
+      top: 1rem; 
+      transform: translateX(-50%); 
+      z-index: 1255; 
+    }
+    
+    body.is-mobile .menu-hex { display: block; }
+     
+    /* Duplicate .menu-hex removed — single definition retained above */
+
+.menu-hex button {
+  position: relative; 
+  width: 56px; 
+  height: 64px; 
+  background: transparent; 
+  border: none; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  z-index: 3;
+}
+
+.menu-hex button::before { 
+  content: ''; 
+  position: absolute; 
+  inset: -100%; 
+  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); 
+  opacity: 0.6; 
+  z-index: 1; 
+  pointer-events: none; 
+}
+
+.menu-hex button::after { 
+  content: ''; 
+  position: absolute; 
+  inset: 4px; 
+  background: rgba(10,10,10,0.95); 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  z-index: 2; 
+}
+
+.menu-hex button span { 
+  position: relative; 
+  z-index: 10; 
+  color: #ff8c00; 
+  font-weight: 800; 
+}
+
+.menu-dropdown {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  min-width: 280px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  top: 74px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1250;
+}
+
+.menu-dropdown.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.menu-dropdown a {
+  color: #ffd700;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.menu-dropdown a:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffb347;
+}
+
+    .lang-selector {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      z-index: 1260;
+    }
+    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
+    .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
+    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
+    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
+    .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
+    .lang-dropdown button:hover { transform: scale(1.05); }
+
+    
+    .lang-dropdown button { 
+      background:transparent; 
+      color:#ffd700; 
+      border:0; 
+      padding:0.6rem 1rem; 
+      text-align:left; 
+      cursor:pointer; 
+    }
+    
+    .lang-dropdown button:hover { 
+      background: rgba(255,140,52,0.03); 
+    }
+    
+    /* mobile services dropdown removed in favor of centered hex menu */
+
+    .pre-animate { 
+      opacity: 0; 
+      transform: translateY(12px) scale(0.995); 
+      will-change: transform, opacity; 
+    }
+    
+    .animate-in { 
+      opacity: 1; 
+      transform: translateY(0) scale(1); 
+      transition: transform 700ms cubic-bezier(0.22,0.9,0.2,1), opacity 700ms cubic-bezier(0.22,0.9,0.2,1); 
+    }
+    
+    .service-card.pre-animate { 
+      transform: translateY(16px) scale(0.992); 
+    }
+    
+    .service-card.animate-in { 
+      transform: translateY(0) scale(1); 
+      transition: transform 560ms cubic-bezier(0.22,0.9,0.2,1), opacity 560ms cubic-bezier(0.22,0.9,0.2,1); 
+    }
+
+    .detail-panel { 
+      opacity: 0; 
+    }
+    
+    .detail-panel.active { 
+      opacity: 1; 
+      transition: transform 360ms cubic-bezier(0.2,0.9,0.2,1), opacity 360ms cubic-bezier(0.2,0.9,0.2,1); 
+    }
+    
+    .site-nav a:hover {
+      color: #ff6b35;
+      transform: translateY(-2px);
+      text-shadow: 0 0 10px rgba(255, 107, 53, 0.45);
+    }
+
+    .site-nav a:nth-child(2) {
+      font-weight: 800;
+      color: #ffb347;
+      text-shadow: 0 6px 18px rgba(255,140,52,0.06);
+      transform-origin: center;
+    }
+    
+    main {
+      flex: 1;
+      padding: 1.6rem 1.75rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4rem;
+      text-align: center;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    
+    .cards-container {
+      perspective: 2000px;
+      position: relative;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.85) translateY(17%);
+      transform-origin: center top;
+      width: 100%;
+      max-width: 1000px;
+    }
+    
+    .service-card {
+      position: absolute;
+      width: 85%;
+      max-width: 600px;
+      height: 450px;
+      background: rgba(255, 255, 255, 0.05);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(212, 133, 15, 0.5);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .service-card.active {
+      transform: translateX(0) translateZ(0) scale(1);
+      opacity: 1;
+      filter: blur(0);
+      z-index: 3;
+    }
+    
+    .service-card.prev {
+      transform: translateX(-40%) translateZ(-200px) scale(0.85);
+      opacity: 0.4;
+      filter: blur(3px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .service-card.next {
+      transform: translateX(40%) translateZ(-200px) scale(0.85);
+      opacity: 0.4;
+      filter: blur(3px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .service-card.hidden {
+      transform: translateX(-100%) scale(0.7);
+      opacity: 0;
+      filter: blur(10px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .service-card.hidden-right {
+      transform: translateX(100%) scale(0.7);
+      opacity: 0;
+      filter: blur(10px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .service-category {
+      font-size: 1.8rem;
+      color: #ffd700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+    
+    .service-item {
+      margin-bottom: 1.5rem;
+      padding: 1.2rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #ff8c00;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    
+    .service-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .service-title {
+      font-size: 1.2rem;
+      color: #ffa500;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    
+    .service-desc {
+      color: #d4af37;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+    
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .nav-btn {
+      background: rgba(255, 215, 0, 0.1);
+      border: 2px solid #d4850f;
+      color: #ffd700;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    
+    .nav-btn:hover {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: #ff6b35;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(212, 133, 15, 0.4);
+    }
+    
+    .nav-btn:active {
+      transform: translateY(0);
+    }
+    
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      border-top: 2px solid #d4850f;
+      color: #ffd700;
+      letter-spacing: 1px;
+      margin: 1.5rem 0 0;
+      width: 100%;
+    }
+
+    .detail-panel {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 380px;
+      max-width: 90%;
+      background: rgba(12, 8, 6, 0.98);
+      border-left: 2px solid #d4850f;
+      padding: 1.5rem;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+      transform: translateX(110%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1), opacity 360ms cubic-bezier(0.2,0.9,0.2,1);
+      z-index: 1200;
+      overflow-y: auto;
+    }
+
+    /* Desktop Split Screen Layout */
+    @media (min-width: 901px) {
+      .detail-panel {
+        left: 50%;
+        right: auto;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        width: 90%;
+        max-width: 1100px;
+        /* slightly smaller modal height to gain vertical breathing room */
+        height: 80vh;
+        align-items: center;
+        border-left: none;
+        border: 2px solid rgba(212, 133, 15, 0.5);
+        border-radius: 20px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        overflow: hidden;
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      }
+
+      .detail-panel.active {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+
+      .detail-hero {
+        background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(255, 140, 52, 0.03));
+        border-right: 2px solid rgba(212, 133, 15, 0.3);
+        /* tighter padding on desktop to save vertical space */
+        padding: 1.25rem 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .detail-hero-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.4rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 8px 28px rgba(255, 215, 0, 0.32);
+      }
+
+      .detail-hero h2 {
+        font-size: 1.45rem;
+        margin-bottom: 0.35rem;
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+      }
+
+      .detail-hero-subtitle {
+        color: #ff8c00;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+      }
+
+      .detail-hero-description {
+        color: #d4af37;
+        line-height: 1.5;
+        font-size: 0.95rem;
+      }
+
+      /* densify right column on large screens so more items are visible without scrolling */
+      .detail-cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.3rem;
+      }
+
+      /* center detail content vertically within the whole detail panel */
+      #detailContent {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+      }
+
+      #detailContent .detail-cards {
+        align-items: center;
+      }
+
+      /* ensure header and content align center in the grid */
+      .detail-header { align-self: center; }
+      #detailContent { align-self: center; }
+
+      /* reduce interior padding and allow more vertical space for content */
+      #detailContent {
+        padding: 0.6rem 0.8rem;
+        /* max-height: calc(80vh - 3.5rem); */
+        /* overflow-y: auto; */
+      }
+
+      /* replacement compact card styles per spec */
+      .detail-card {
+        /* top/right/bottom/left — keep left larger for decorative dot */
+        padding: 0.5rem 0.6rem 0.5rem 1.6rem;
+        margin-bottom: 0.45rem;
+        box-sizing: border-box;
+      }
+
+      /* Smaller headings and denser body text */
+      .detail-card h3 { font-size: 0.82rem; margin-bottom: 0.18rem; }
+      .detail-subtitle { font-size: 0.65rem; }
+      .detail-card p { font-size: 0.72rem; line-height: 1.35; }
+
+      /* Compact icons */
+      .detail-icon { width: 32px; height: 32px; font-size: 1rem; }
+      .detail-hero-icon { width: 32px; height: 32px; font-size: 1rem; margin-bottom: 0.5rem; }
+
+      /* Tighter spacing for features and price boxes */
+      .detail-badge { padding: 0.28rem 0.5rem; font-size: 0.62rem; }
+      .detail-tag { padding: 0.25rem 0.45rem; font-size: 0.6rem; }
+      .price-box { padding: 0.5rem; }
+      .price-box .price-range { font-size: 0.72rem; }
+
+      .detail-footer {
+        position: absolute;
+        top: 1.5rem;
+        right: calc(380px + 1.5rem);
+        padding: 0;
+        background: transparent;
+        border: none;
+        margin: 0;
+      }
+
+      .detail-close-bottom {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 2px solid rgba(212, 133, 15, 0.3);
+      }
+
+      .detail-close-bottom:hover {
+        background: rgba(255, 215, 0, 0.1);
+        border-color: #ff8c00;
+        transform: rotate(90deg) translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .detail-panel.active {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .detail-backdrop { 
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,0.45); 
+      opacity: 0; 
+      pointer-events: none; 
+      transition: opacity 320ms cubic-bezier(0.2,0.9,0.2,1); 
+      z-index: 1100; 
+    }
+    
+    .detail-backdrop.active { 
+      opacity: 1; 
+      pointer-events: auto; 
+    }
+
+    .detail-panel { 
+      -ms-overflow-style: none; 
+    }
+    
+    @supports (scrollbar-width: none) {
+      .detail-panel { 
+        scrollbar-width: none; 
+      }
+    }
+    
+    @supports (scrollbar-color: transparent transparent) {
+      .detail-panel { 
+        scrollbar-color: transparent transparent; 
+      }
+    }
+    
+    .detail-panel::-webkit-scrollbar { 
+      width: 0; 
+      height: 0; 
+    }
+
+    body.is-mobile .detail-panel {
+      left: 50%;
+      right: auto;
+      top: 50%;
+      width: calc(100% - 2rem);
+      max-width: 720px;
+      height: auto;
+      max-height: 92vh;
+      border-left: none;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+      transform: translate(-50%, 110%);
+      transition: transform 0.35s cubic-bezier(0.2,0.9,0.2,1);
+      display: block;
+      grid-template-columns: none;
+    }
+
+    body.is-mobile .detail-panel.active {
+      transform: translate(-50%, -50%);
+    }
+
+    body.is-mobile .detail-hero {
+      width: 100%;
+      padding: 0.8rem 0.8rem 0.9rem 0.8rem;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, rgba(255,215,0,0.04), rgba(255,140,52,0.02));
+      border-radius: 8px;
+      border-right: none;
+      display: block;
+      text-align: left;
+    }
+
+    body.is-mobile .detail-hero h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(90deg,#ffd700,#ff8c00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.55);
+    }
+
+    body.is-mobile .detail-hero-icon {
+      display: none;
+    }
+
+    body.is-mobile .detail-hero-subtitle,
+    body.is-mobile .detail-hero-description {
+      display: none;
+    }
+
+    body.is-mobile #detailContent {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0.25rem 0 3.5rem 0;
+    }
+
+    body.is-mobile .detail-footer {
+      position: static;
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0.75rem;
+      background: transparent;
+      border-top: 1px solid rgba(212,133,15,0.04);
+      margin-top: 0.6rem;
+    }
+
+    body.is-mobile .detail-close-bottom {
+      width: 100%;
+      max-width: 680px;
+      background: transparent;
+      border: 1.5px solid rgba(212,133,15,0.18);
+      color: #ffd700;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(212,133,15,0.12);
+      transition: box-shadow 0.18s ease, transform 0.12s ease;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: block;
+      font-size: 1rem;
+    }
+
+    body.is-mobile .detail-close-bottom:hover {
+      box-shadow: 0 6px 30px rgba(212,133,15,0.22), 0 0 28px rgba(212,133,15,0.12);
+      transform: translateY(-2px);
+    }
+
+    .detail-close {
+      position: sticky;
+      top: 0.5rem;
+      margin-left: auto;
+      background: transparent;
+      color: #ffd700;
+      border: 0;
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .detail-hero {
+      width: 100%;
+      padding: 0.8rem 0.8rem 0.9rem 0.8rem;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, rgba(255,215,0,0.04), rgba(255,140,52,0.02));
+      border-radius: 8px;
+    }
+    
+    .detail-hero h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
       background: linear-gradient(90deg,#ffd700,#ff8c00);
       -webkit-background-clip: text;
       background-clip: text;
@@ -37,7 +882,318 @@
     /* The individual card */
     #detailContent .detail-card {
       position: absolute;
-  
+      left: 50%;
+      top: 50%;
+      /* Initial state centered */
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 90%; 
+      max-width: 480px; /* Stop them from being too wide */
+      margin: 0;
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-sizing: border-box;
+      background: rgba(12, 8, 6, 0.95); /* Slightly darker for legibility */
+    }
+
+    /* 1. Active Card: Front and Center */
+    #detailContent .detail-card.d-active {
+      transform: translate(-50%, -50%) translateZ(0) scale(1);
+      opacity: 1;
+      z-index: 10;
+      pointer-events: auto;
+      filter: blur(0);
+    }
+
+    /* 2. Previous Card: Behind and Left */
+    #detailContent .detail-card.d-prev {
+      transform: translate(-60%, -50%) translateZ(-100px) scale(0.9) rotateY(5deg);
+      /* make previous card visually invisible instead of only blurred */
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 3. Next Card: Behind and Right */
+    #detailContent .detail-card.d-next {
+      transform: translate(-40%, -50%) translateZ(-100px) scale(0.9) rotateY(-5deg);
+      /* make next card visually invisible instead of only blurred */
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 4. Hidden: Way behind */
+    #detailContent .detail-card.d-hidden {
+      transform: translate(-50%, -50%) translateZ(-200px) scale(0.8);
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .detail-carousel-indicators {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 1rem;
+      display: flex;
+      gap: 0.35rem;
+      justify-content: center;
+      z-index: 1320;
+      pointer-events: auto;
+    }
+
+    /* Ensure footer is a positioned container so indicators can be placed above the button */
+    .detail-footer { position: relative; z-index: 1200; }
+
+    /* Place the indicators visually on top of the close button */
+    .detail-carousel-indicators {
+      /* sit slightly above the footer/button */
+      bottom: 3.2rem; 
+      z-index: 2200;
+      pointer-events: auto;
+    }
+
+    /* Make sure the close button sits below indicators */
+    .detail-close-bottom { position: relative; z-index: 2000; }
+
+    .detail-carousel-indicators .dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(212,133,15,0.22);
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(212,133,15,0.06) inset;
+    }
+
+    .detail-carousel-indicators .dot.active {
+      background: #ffd700;
+      box-shadow: 0 0 8px rgba(255,215,0,0.9);
+    }
+
+    /* Nested carousel used for per-card slides (replaces scroll-viewport) */
+    .nested-carousel {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      margin-top: 0.6rem;
+      transform-style: preserve-3d;
+    }
+
+    .nested-carousel .nested-slide {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      width: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 360ms cubic-bezier(0.2,0.85,0.2,1);
+      box-sizing: border-box;
+      padding: 0.75rem;
+      max-width: 560px;
+    }
+
+    .nested-carousel .nested-slide.d-active {
+      transform: translate(-50%, -50%) translateZ(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 20;
+    }
+
+    .nested-carousel .nested-slide.d-prev {
+      transform: translate(-60%, -50%) translateZ(-60px) scale(0.92) rotateY(4deg);
+      opacity: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .nested-carousel .nested-slide.d-next {
+      transform: translate(-40%, -50%) translateZ(-60px) scale(0.92) rotateY(-4deg);
+      opacity: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .nested-carousel .nested-slide.d-hidden {
+      transform: translate(-50%, -50%) translateZ(-120px) scale(0.9);
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .nested-carousel .nested-carousel-indicators {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0.6rem;
+    }
+
+    .detail-card {
+      /* Keep basic card style but override position/margin with the new block above */
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      /* keep internal spacing for the decorative dot to avoid gutter overflow */
+      padding: 1.75rem 1.75rem 1.75rem 3.25rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border-left: 3px solid transparent;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-card::before {
+      content: '';
+      position: absolute;
+      /* place the decorative dot inside the card padding to avoid negative offsets */
+      left: 1rem;
+      top: 1.75rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(255, 215, 0, 0.2);
+    }
+    
+    .detail-card:hover { 
+      border-left-color: #ff8c00;
+      transform: translateX(4px);
+      box-shadow: 0 12px 40px rgba(212, 133, 15, 0.2);
+    }
+    
+    .detail-card .detail-card-header { 
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .detail-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.28);
+    }
+    
+    .detail-title-section {
+      flex: 1;
+    }
+    
+    .detail-card h3 { 
+      color: #ffd700;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+      margin: 0 0 0.25rem 0;
+    }
+    
+    .detail-subtitle {
+      color: #ff8c00;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .detail-card h4 { 
+      margin: 1rem 0 0.35rem 0; 
+      font-size: 0.95rem; 
+      color: #ffa500; 
+    }
+    
+    .detail-card p { 
+      color: #d4af37;
+      line-height: 1.6;
+      margin: 0 0 1rem 0;
+    }
+    
+    .detail-badge {
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      color: #000;
+      padding: 0.22rem 0.6rem;
+      border-radius: 14px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      box-shadow: 0 1px 6px rgba(255, 215, 0, 0.28);
+      margin-left: auto;
+    }
+    
+    .detail-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      margin-bottom: 0.6rem;
+    }
+    
+    .detail-tag {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(212, 133, 15, 0.3);
+      padding: 0.22rem 0.5rem;
+      border-radius: 14px;
+      color: #ffd700;
+      font-size: 0.68rem;
+    }
+
+    .price-box { 
+      margin-top: 0.28rem;
+      background: rgba(255, 140, 52, 0.08);
+      border-radius: 8px;
+      padding: 0.5rem;
+      border: 1px solid rgba(255, 140, 52, 0.16);
+    }
+    
+    .price-box strong {
+      color: #ff8c00;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    
+    .price-box .price-range { 
+      color: #ffd700;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: block;
+      background: transparent;
+      padding: 0.28rem 0;
+      border-radius: 0;
+      margin-top: 0.3rem;
+    }
+
+    /* Nested slides styling (replaces page-bubble) */
+    .nested-slide {
+      background: rgba(0,0,0,0.40);
+      border: 1px solid rgba(212,133,15,0.12);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 12px;
+      transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    }
+    .nested-slide h4 { margin-top: 0; }
+    .nested-carousel .nested-slide:last-child { margin-bottom: 0; }
+
+    .detail-footer {
+      position: static;
+      display: flex;
+      justify-content: center;
+      padding: 1rem 0.75rem;
+      background: transparent;
+      border-top: 1px solid rgba(212,133,15,0.04);
+      margin-top: 0.6rem;
+    }
+
+    .detail-close-bottom {
+      width: 100%;
+      max-width: 680px;
+      background: transparent;
+      border: 1.5px solid rgba(212,133,15,0.18);
+      color: #ffd700;
       padding: 0.85rem 1rem;
       border-radius: 10px;
       font-weight: 800;
@@ -103,7 +1259,317 @@
   /* Allow header overflow and vertical scroll on small screens */
   body { overflow-x: hidden; overflow-y: auto; }
 
+  nav {
+    justify-content: space-between;
+    position: relative;
+    gap: 0;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
   
+  .brand {
+    position: static;
+    padding-left: 0;
+  }
+  
+  .lang-selector {
+    position: absolute;
+    right: 1rem;
+    top: auto;
+    bottom: -32px;
+  }
+  
+  /* Mobile Language Switcher Text */
+  .lang-dropdown button span {
+    color: #000;
+  }
+  
+  .menu-hex {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: -32px;
+    transform: translateX(-50%);
+    z-index: 1255;
+  }
+  
+  .site-nav {
+    display: none !important;
+  }
+
+  .lang-dropdown {
+    left: auto;
+    right: 0;
+    transform: translateX(0) translateY(-10px);
+  }
+  /* Ensure desktop carousel is hidden on mobile so only mobile cards show */
+  .cards-container { display: none !important; }
+  /* Blank mobile stage removed — keep only desktop carousel hidden below */
+  /* Mobile compact inline cards - Option 3 */
+  #detailContent { perspective: none !important; }
+
+  /* Hide desktop detail carousel container on mobile — mobile cards are primary */
+  #detailContent .detail-cards { 
+    display: none !important;
+  }
+
+  #detailContent .detail-card { 
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    
+    /* Compact inline styling */
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0.8rem 1rem !important;
+    margin-bottom: 0.8rem !important;
+    border-left: 3px solid #ff8c00;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove decorative dot on mobile */
+  #detailContent .detail-card::before {
+    display: none !important;
+  }
+
+  /* Compact header layout */
+  .detail-card .detail-card-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0.6rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  .detail-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 1rem !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .detail-title-section {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .detail-card h3 {
+    font-size: 0.9rem !important;
+    margin-bottom: 0.1rem !important;
+    font-weight: 700 !important;
+  }
+
+  .detail-subtitle {
+    font-size: 0.65rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .detail-badge {
+    padding: 0.2rem 0.5rem !important;
+    border-radius: 10px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    align-self: flex-start !important;
+    margin-left: auto !important;
+  }
+
+  /* Compact description */
+  .detail-card p {
+    color: #d4af37 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+    margin: 0 0 0.6rem 0 !important;
+  }
+
+  /* Inline row for features and price */
+  .detail-features {
+    display: flex !important;
+    gap: 0.3rem !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .detail-tag {
+    background: rgba(255, 215, 0, 0.1) !important;
+    border: 1px solid rgba(212, 133, 15, 0.3) !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 10px !important;
+    color: #ffd700 !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* Compact price box */
+  .price-box {
+    margin-top: 0.6rem !important;
+    background: rgba(255, 140, 52, 0.08) !important;
+    border-radius: 6px !important;
+    padding: 0.5rem !important;
+    border: 1px solid rgba(255, 140, 52, 0.16) !important;
+  }
+
+  .price-box .price-range {
+    color: #ff8c00 !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    display: block !important;
+    margin-bottom: 0.3rem !important;
+  }
+
+  .price-box .price-range:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Hide nested carousel on mobile - flatten all content */
+  .nested-carousel {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin-top: 0.6rem !important;
+    transform-style: flat !important;
+  }
+
+  .nested-carousel .nested-slide {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .nested-carousel .nested-slide h4 {
+    color: #ffa500 !important;
+    font-size: 0.85rem !important;
+    margin: 0.8rem 0 0.3rem 0 !important;
+  }
+
+  .nested-carousel .nested-slide p {
+    font-size: 0.75rem !important;
+  }
+
+  /* Hide nested carousel indicators on mobile */
+  .nested-carousel .nested-carousel-indicators {
+    display: none !important;
+  }
+
+  /* Remove all carousel class states on mobile */
+  #detailContent .detail-card.d-active,
+  #detailContent .detail-card.d-prev,
+  #detailContent .detail-card.d-next,
+  #detailContent .detail-card.d-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Hide main carousel indicators */
+  .detail-carousel-indicators {
+    display: none !important;
+  }
+  /* Allow full vertical scrolling and prevent horizontal pan on mobile */
+  html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
+  body.is-mobile { touch-action: pan-y; overscroll-behavior-y: auto; }
+  .cards-container { touch-action: pan-y; }
+  
+  .lang-dropdown {
+    left: auto;
+    right: 0;
+    transform: translateX(0) translateY(-10px);
+  }
+
+
+}
+  </style>
+
+  <style>
+  /* Mobile detail cards styling - Option 3 Compact Inline */
+  .mobile-detail-cards {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .mobile-detail-cards .detail-card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    
+    /* Compact inline styling */
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 0.8rem 1rem !important;
+    margin-bottom: 0.8rem !important;
+    border-left: 3px solid #ff8c00 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove decorative dot on mobile */
+  .mobile-detail-cards .detail-card::before {
+    display: none !important;
+  }
+
+  /* Compact header layout */
+  .mobile-detail-cards .detail-card-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0.6rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  .mobile-detail-cards .detail-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 1rem !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-detail-cards .detail-title-section {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .mobile-detail-cards .detail-card h3 {
+    font-size: 0.9rem !important;
+    margin-bottom: 0.1rem !important;
+    font-weight: 700 !important;
+    color: #ffd700 !important;
+  }
+
+  .mobile-detail-cards .detail-subtitle {
+    font-size: 0.65rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #ff8c00 !important;
+  }
+
+  .mobile-detail-cards .detail-badge {
+    padding: 0.2rem 0.5rem !important;
+    border-radius: 10px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    align-self: flex-start !important;
+    margin-left: auto !important;
   }
 
   /* Compact description */
@@ -154,7 +1620,318 @@
 
   /* Flatten nested carousel content */
   .mobile-detail-cards .nested-carousel {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin-top: 0.6rem !important;
+  }
+
+  .mobile-detail-cards .nested-slide {
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 0.6rem !important;
+    width: 100% !important;
+  }
+
+  .mobile-detail-cards .nested-slide h4 {
+    color: #ffa500 !important;
+    font-size: 0.85rem !important;
+    margin: 0.8rem 0 0.3rem 0 !important;
+  }
+
+  .mobile-detail-cards .nested-slide p {
+    font-size: 0.75rem !important;
+    color: #d4af37 !important;
+  }
+
+  /* Hide nested carousel indicators */
+  .mobile-detail-cards .nested-carousel-indicators {
+    display: none !important;
+  }
+  </style>
+
+  <style id="normalize-header">
+    /* Shared header normalization: keeps brand and hex controls vertically aligned */
+    .brand { left: 1rem; top: 0.6rem; }
+    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
+    .lang-selector { right: 1rem; top: 1rem; }
+    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
+  </style>
+  <script>
+    // warm translations into sessionStorage early to reduce flicker on navigation
+    (function(){
+      try{
+        const saved = (function(){ try{ return localStorage.getItem('siteLang'); }catch(e){return null;} })() || (function(){ const m=document.cookie.match(/(?:^|; )siteLang=([^;]+)/); return m?m[1]:null; })();
+        if(!saved) return;
+        const key = 'translations_' + saved;
+        if(sessionStorage.getItem(key)) return;
+        fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) throw new Error('no'); return r.json(); }).then(j=>{ try{ sessionStorage.setItem(key, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
+      }catch(e){}
+    })();
+  </script>
+</head>
+<body>
+  <nav class="site-header">
+    <div class="brand"><span class="logo">Maurinex</span></div>
+    <div class="site-nav">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="services.html" data-i18n="nav.services">Services</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </div>
+    <!-- Centered mobile menu hexagon -->
+    <div class="menu-hex" id="menuHex" aria-hidden="false">
+      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
+      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true"></div>
+    </div>
+
+    <div class="lang-selector" id="langSelector">
+      <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+      <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+        <button data-lang="fr"><span>FR</span></button>
+        <button data-lang="en"><span>EN</span></button>
+        <button data-lang="es"><span>ES</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="cards-container">
+      <div class="service-card active" data-index="0">
+        <div class="service-category" data-i18n="services.0.category">Creative & Identity</div>
+        <div class="service-item">
+          <div class="service-title" data-i18n="services.0.item0.title">Production Numérique</div>
+          <p class="service-desc" data-i18n="services.0.item0.desc">Promotional video, event recap, motion design.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-title" data-i18n="services.0.item1.title">Design Graphique</div>
+          <p class="service-desc" data-i18n="services.0.item1.desc">Logo suites, brand identity, physical media.</p>
+        </div>
+      </div>
+      
+      <div class="service-card next" data-index="1">
+        <div class="service-category" data-i18n="services.1.category">Development & Infrastructure</div>
+        <div class="service-item">
+          <div class="service-title" data-i18n="services.1.item0.title">Solutions Web</div>
+          <p class="service-desc" data-i18n="services.1.item0.desc">Landing pages, event apps, interactive tools.</p>
+        </div>
+        <div class="service-item">
+          <div class="service-title" data-i18n="services.1.item1.title">Direction Technique</div>
+          <p class="service-desc" data-i18n="services.1.item1.desc">On-site visual management, device config, QA testing.</p>
+        </div>
+      </div>
+      
+      <div class="service-card hidden-right" data-index="2">
+        <div class="service-category" data-i18n="services.2.category">Content Management</div>
+        <div class="service-item">
+          <div class="service-title" data-i18n="services.2.item0.title">Social Pipeline</div>
+          <p class="service-desc" data-i18n="services.2.item0.desc">Simple posting, oversight, full-scale editing.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <div class="detail-header">
+      <div class="detail-hero"><h2 id="detailTitle" tabindex="-1">Details</h2></div>
+    </div>
+    <div id="detailContent"></div>
+    <div class="detail-footer">
+      <button class="detail-close-bottom" id="detailCloseBottom" aria-label="Backspace (close details)">Backspace</button>
+    </div>
+  </aside>
+  <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
   
+  <script>
+    const translationsCache = {};
+    async function getTranslations(lang){
+      if(translationsCache[lang]) return translationsCache[lang];
+      try{
+        const res = await fetch('translations/' + lang + '.json');
+        if(res.ok){ const json = await res.json(); translationsCache[lang] = json; return json; }
+      }catch(e){}
+      return {};
+    }
+
+    function shouldReduceMotion(){
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function isElementVisible(el){
+      if(!el) return false;
+      try{
+        const s = getComputedStyle(el);
+        if(s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') return false;
+      }catch(e){}
+      const r = el.getBoundingClientRect();
+      return !!(r.width || r.height);
+    }
+
+    function wrapWordsIfNeeded(el){
+      if(!el) return;
+      if(el.querySelectorAll && el.querySelectorAll('.word') && el.querySelectorAll('.word').length) return;
+      const text = (el.textContent || '').trim();
+      if(!text) return;
+      const tokens = text.split(/(\s+)/);
+      el.innerHTML = '';
+      tokens.forEach(tok => { const sp = document.createElement('span'); sp.className = 'word'; sp.textContent = tok; el.appendChild(sp); });
+    }
+
+    function translateWithFlash(el, newText){
+      if(!el) return;
+      if(shouldReduceMotion() || !isElementVisible(el)) { el.textContent = newText; return; }
+      const existingSpans = Array.from(el.querySelectorAll('.word'));
+      const outDuration = 120;
+      const stagger = 80;
+      const inCleanup = 220;
+      if (!existingSpans.length){
+        el.textContent = newText;
+        wrapWordsIfNeeded(el);
+        const newSpans = Array.from(el.querySelectorAll('.word'));
+        newSpans.forEach((s,i)=>{ setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), inCleanup); }, i*stagger); });
+        return;
+      }
+      existingSpans.forEach((s,i)=> setTimeout(()=> s.classList.add('flash-out'), i*stagger));
+      const totalOut = outDuration + stagger * existingSpans.length;
+      setTimeout(()=>{
+        el.textContent = newText;
+        wrapWordsIfNeeded(el);
+        const newSpans = Array.from(el.querySelectorAll('.word'));
+        newSpans.forEach((s,i)=>{ setTimeout(()=>{ s.classList.add('flash-in'); setTimeout(()=> s.classList.remove('flash-in'), inCleanup); }, i*stagger); });
+      }, totalOut + 20);
+    }
+
+    // details are loaded from translations/details_<lang>.json via getDetails(lang)
+    const detailsCache = {};
+    async function getDetails(lang){
+      if(detailsCache[lang]) return detailsCache[lang];
+      try{
+        const res = await fetch('translations/details_' + lang + '.json');
+        if(res.ok){ const j = await res.json(); detailsCache[lang] = j; return j; }
+      }catch(e){}
+      try{ if(lang !== 'es'){ const r = await fetch('translations/details_es.json'); if(r.ok){ const j = await r.json(); detailsCache[lang] = j; return j; } } }catch(e){}
+      try{ if(lang !== 'fr'){ const r = await fetch('translations/details_fr.json'); if(r.ok){ const j = await r.json(); detailsCache[lang] = j; return j; } } }catch(e){}
+      try{ if(lang !== 'en'){ const r = await fetch('translations/details_en.json'); if(r.ok){ const j = await r.json(); detailsCache[lang] = j; return j; } } }catch(e){}
+      // If bundled detailsContent exists (legacy backup embed), use it
+      try{ if (typeof detailsContent !== 'undefined' && detailsContent){ const dc = detailsContent[lang] || detailsContent.fr || detailsContent.en; detailsCache[lang] = dc; return dc; } }catch(e){}
+      return [];
+    }
+
+    function setSavedLang(lang){ 
+      try{ localStorage.setItem('siteLang', lang); }catch(e){} 
+      try{ document.cookie = 'siteLang=' + lang + '; path=/; max-age=31536000'; }catch(e){} 
+    }
+    
+    function getSavedLang(){ 
+      try{ 
+        const ls = localStorage.getItem('siteLang'); 
+        if (ls) return ls; 
+      }catch(e){} 
+      const m = document.cookie.match(/(?:^|; )siteLang=([^;]+)/); 
+      return m ? m[1] : null; 
+    }
+
+    async function applyLang(lang){
+      const translations = await getTranslations(lang);
+      // Swap UI strings with animated flash where appropriate
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k = el.getAttribute('data-i18n');
+        if (!(translations && translations[k])) return;
+        // animated swap for visible elements, instant for hidden or reduced-motion
+        translateWithFlash(el, translations[k]);
+      });
+      document.documentElement.lang = (lang === 'fr' ? 'fr' : (lang === 'es' ? 'es' : 'en'));
+      setSavedLang(lang);
+      const btn = document.getElementById('langToggle'); 
+      if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang === 'fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
+
+      // If the panel is open, refresh its content from the details JSON for the new language
+      const detailPanel = document.getElementById('detailPanel');
+      if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex !== null) {
+        const detailTitleEl = document.getElementById('detailTitle');
+        const detailContentEl = document.getElementById('detailContent');
+        const dets = await getDetails(lang);
+        const item = (dets && dets[openDetailIndex]) || null;
+        if (item) {
+          // Prefer translation-provided detail titles when available
+          const lookup = [translations && translations['detail.title.creative'], translations && translations['detail.title.dev'], translations && translations['detail.title.content']];
+          if (detailTitleEl) translateWithFlash(detailTitleEl, lookup[openDetailIndex] || item.title || 'Details');
+          if (detailContentEl) {
+            detailContentEl.innerHTML = renderDetailCardsFromData(item.services);
+            try{ initDetailCarousel(); }catch(e){}
+            // animate headings/paragraphs inside the newly rendered detail content
+            setTimeout(()=>{
+              const els = detailContentEl.querySelectorAll('h3, h4, p');
+              els.forEach(e => translateWithFlash(e, e.textContent || ''));
+            }, 60);
+          }
+        }
+      }
+
+      try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const btn = document.getElementById('langToggle');
+      const dd = document.getElementById('langDropdown');
+      const availableLangs = ['fr','en','es'];
+      if (btn && dd){
+        function closeDropdown(){ 
+          try{ if (dd.contains(document.activeElement)) btn.focus(); }catch(e){} 
+          dd.classList.remove('open'); 
+          btn.setAttribute('aria-expanded','false'); 
+          if ('inert' in HTMLElement.prototype) dd.inert = true; 
+          dd.setAttribute('aria-hidden','true'); 
+        }
+        
+        function openDropdown(){ 
+          dd.classList.add('open'); 
+          btn.setAttribute('aria-expanded','true'); 
+          if ('inert' in HTMLElement.prototype) dd.inert = false; 
+          dd.setAttribute('aria-hidden','false'); 
+          const first = dd.querySelector('button[data-lang]'); 
+          if (first) first.focus(); 
+        }
+
+        function renderLangDropdown(currentLang){
+          dd.innerHTML = '';
+          availableLangs.forEach(lang => {
+            if(lang !== currentLang){
+              const button = document.createElement('button');
+              button.setAttribute('data-lang', lang);
+              const span = document.createElement('span'); span.textContent = lang.toUpperCase();
+              button.appendChild(span);
+              dd.appendChild(button);
+            }
+          });
+        }
+        
+        btn.addEventListener('click', ()=>{ 
+          const isOpen = dd.classList.toggle('open'); 
+          if (isOpen) openDropdown(); 
+          else closeDropdown(); 
+        });
+        
+        dd.addEventListener('click', (e)=>{ 
+          const t = e.target.closest('button[data-lang]'); 
+          if (!t) return; 
+          const newLang = t.getAttribute('data-lang');
+          applyLang(newLang); 
+          try{ t.blur(); }catch(e){} 
+          try{ btn.focus(); }catch(e){} 
+          if ('inert' in HTMLElement.prototype) dd.inert = true; 
+          dd.classList.remove('open'); 
+          btn.setAttribute('aria-expanded','false'); 
+          dd.setAttribute('aria-hidden','true'); 
+          renderLangDropdown(newLang);
+        });
+        
+        dd.addEventListener('keydown', (e)=>{ 
           if (e.key === 'Escape' || e.key === 'Esc'){ 
             e.preventDefault(); 
             closeDropdown(); 
@@ -973,144 +2750,5 @@
       })();
     </script>
       <!-- Mobile test card removed — real mobile cards are rendered by JS -->
-  <script id="new-lang-script">
-    // language selection handler (data-i18n driven)
-    (function(){
-      const translationsCache = {};
-      async function getTranslations(lang){
-        if(translationsCache[lang]) return translationsCache[lang];
-        try{
-          const s = sessionStorage.getItem('translations_' + lang);
-          if (s){ const j = JSON.parse(s); translationsCache[lang]=j; return j; }
-        }catch(e){}
-        try{
-          const res = await fetch('translations/' + lang + '.json');
-          if(res.ok){
-            const json = await res.json();
-            translationsCache[lang] = json;
-            try{ sessionStorage.setItem('translations_' + lang, JSON.stringify(json)); }catch(e){}
-            return json;
-          }
-        }catch(e){}
-        return {};
-      }
-      // persistence helpers: localStorage + cookie
-      function setSavedLang(lang){ try{ localStorage.setItem('siteLang', lang); }catch(e){} try{ document.cookie = 'siteLang=' + lang + '; path=/; max-age=31536000'; }catch(e){} }
-      function getSavedLang(){ try{ const ls = localStorage.getItem('siteLang'); if (ls) return ls; }catch(e){} const m = document.cookie.match(/(?:^|; )siteLang=([^;]+)/); return m ? m[1] : null; }
-
-      async function applyLang(lang){
-        const translations = await getTranslations(lang);
-        document.querySelectorAll('[data-i18n]').forEach(el=>{
-            const key = el.getAttribute('data-i18n');
-            if (!(translations && translations[key])) return;
-            try{ translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
-          });
-        document.documentElement.lang = (lang==='fr' ? 'fr' : (lang === 'es' ? 'es' : 'en'));
-        setSavedLang(lang);
-        const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
-        
-        // If the panel is open, refresh its content from the details JSON for the new language
-        const detailPanel = document.getElementById('detailPanel');
-        if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex !== null) {
-            const detailTitleEl = document.getElementById('detailTitle');
-            const detailContentEl = document.getElementById('detailContent');
-            const dets = await getDetails(lang);
-            const item = (dets && dets[openDetailIndex]) || null;
-            if (item) {
-                const lookup = [translations && translations['detail.title.creative'], translations && translations['detail.title.dev'], translations && translations['detail.title.content']];
-                if (detailTitleEl) translateWithFlash(detailTitleEl, lookup[openDetailIndex] || item.title || 'Details');
-                if (detailContentEl) {
-                    detailContentEl.innerHTML = renderDetailCardsFromData(item.services);
-                    try{ initDetailCarousel(); }catch(e){}
-                    // animate headings/paragraphs inside the newly rendered detail content
-                    setTimeout(()=>{
-                        const els = detailContentEl.querySelectorAll('h3, h4, p');
-                        els.forEach(e => translateWithFlash(e, e.textContent || ''));
-                    }, 60);
-                }
-            }
-        }
-
-        try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
-      }
-
-      document.addEventListener('DOMContentLoaded', ()=>{
-        const btn = document.getElementById('langToggle');
-        const dd = document.getElementById('langDropdown');
-        const availableLangs = ['fr', 'en', 'es']; // Define available languages
-
-        if (btn && dd){
-          function closeDropdown(){
-            try{ if (dd.contains(document.activeElement)) btn.focus(); }catch(e){}
-            dd.classList.remove('open');
-            btn.setAttribute('aria-expanded','false');
-            if ('inert' in HTMLElement.prototype) dd.inert = true;
-            dd.setAttribute('aria-hidden','true');
-          }
-
-          function openDropdown(){
-            dd.classList.add('open');
-            btn.setAttribute('aria-expanded','true');
-            if ('inert' in HTMLElement.prototype) dd.inert = false;
-            dd.setAttribute('aria-hidden','false');
-            const first = dd.querySelector('button[data-lang]');
-            if (first) first.focus();
-          }
-
-          function renderLangDropdown(currentLang){
-            dd.innerHTML = ''; // Clear existing buttons
-            availableLangs.forEach(lang => {
-              if (lang !== currentLang) {
-                const button = document.createElement('button');
-                button.setAttribute('data-lang', lang);
-                const span = document.createElement('span');
-                span.textContent = lang.toUpperCase();
-                button.appendChild(span);
-                dd.appendChild(button);
-              }
-            });
-          }
-
-          btn.addEventListener('click', ()=>{
-            const isOpen = dd.classList.toggle('open');
-            if (isOpen) openDropdown();
-            else closeDropdown();
-          });
-
-          dd.addEventListener('click', (e)=>{
-            const t = e.target.closest('button[data-lang]');
-            if (!t) return;
-            const newLang = t.getAttribute('data-lang');
-            applyLang(newLang); // Call applyLang with the new language
-            try{ t.blur(); }catch(e){}
-            try{ btn.focus(); }catch(e){}
-            if ('inert' in HTMLElement.prototype) dd.inert = true;
-            dd.classList.remove('open');
-            btn.setAttribute('aria-expanded','false');
-            dd.setAttribute('aria-hidden','true');
-            renderLangDropdown(newLang); // Re-render dropdown after selection
-          });
-
-          dd.addEventListener('keydown', (e)=>{
-            if (e.key === 'Escape' || e.key === 'Esc'){
-              e.preventDefault();
-              closeDropdown();
-            }
-          });
-
-          document.addEventListener('click', (e)=>{
-            if (!dd.classList.contains('open')) return;
-            if (e.target === btn || dd.contains(e.target)) return;
-            closeDropdown();
-          });
-
-          // Initial render of dropdown
-          const initialLang = getSavedLang() || 'fr';
-          applyLang(initialLang); // Apply initial language
-          renderLangDropdown(initialLang); // Render dropdown based on initial language
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
