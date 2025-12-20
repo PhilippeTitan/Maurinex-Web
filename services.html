@@ -7,6 +7,7 @@
   <title>Services – Maurinex Web</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* Header spacing matches index */
     #detailContent .detail-card { max-height: 420px; overflow: hidden; }
     html, body { height: 100%; }
     body {
@@ -42,7 +43,7 @@
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 2300;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -152,12 +153,7 @@
     .lang-selector button#langToggle:hover::after { inset: 6px; }
     @keyframes langRotate { to { transform: rotate(360deg); } }
 
-    .lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
-    .lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
-    .lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
-    .lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
-    .lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
-    .lang-dropdown button:hover { transform: scale(1.05); }
+    /* lang-dropdown initial definition removed to avoid duplicate rules; kept further down with full styles */
 
     /* Mobile menu hexagon */
     .menu-hex { 
@@ -171,20 +167,7 @@
     
     body.is-mobile .menu-hex { display: block; }
      
-     /* Centered mobile menu hexagon (mobile-only) */
-    .menu-hex { 
-    display: none; 
-    position: absolute; 
-    left: 50%; 
-  top: 1rem; 
-  transform: translateX(-50%); 
-  z-index: 1255; 
-
-}
-
-body.is-mobile .menu-hex { 
-  display: block; 
-}
+    /* Duplicate .menu-hex removed — single definition retained above */
 
 .menu-hex button {
   position: relative; 
@@ -338,7 +321,7 @@ body.is-mobile .menu-hex {
     
     main {
       flex: 1;
-      padding: 2rem 2rem;
+      padding: 1.6rem 1.75rem;
       max-width: 1400px;
       margin: 0 auto;
       width: 100%;
@@ -1268,10 +1251,15 @@ body.is-mobile .menu-hex {
     }
 
     @media (max-width: 700px) {
+  /* Allow header overflow and vertical scroll on small screens */
+  body { overflow-x: hidden; overflow-y: auto; }
+
   nav {
     justify-content: space-between;
     position: relative;
     gap: 0;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
   }
   
   .brand {
@@ -1299,6 +1287,9 @@ body.is-mobile .menu-hex {
   .site-nav {
     display: none !important;
   }
+  /* Ensure desktop carousel is hidden on mobile so only mobile cards show */
+  .cards-container { display: none !important; }
+  /* Blank mobile stage removed — keep only desktop carousel hidden below */
   /* Mobile compact inline cards - Option 3 */
   #detailContent { perspective: none !important; }
 
@@ -2626,15 +2617,23 @@ body.is-mobile .menu-hex {
       // Mobile: render full detail cards (flattened) as the main mobile view
       (function(){
         let mobileDetailContainer = null;
+        // store detached desktop nodes so we can restore later
+        const detached = {
+          cards: null, cardsParent: null, cardsNext: null,
+          panel: null, panelParent: null, panelNext: null,
+          backdrop: null, backdropParent: null, backdropNext: null
+        };
 
         async function renderMobileDetailCards(){
           if (!window.matchMedia) return;
           const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
-          const cardsContainer = document.querySelector('.cards-container');
+
+          // If not mobile, ensure we restore any detached desktop nodes and exit
           if(!isMobile){
             teardownMobileDetailCards();
             return;
           }
+
           // already rendered
           if(document.querySelector('.mobile-detail-cards')) return;
 
@@ -2650,38 +2649,78 @@ body.is-mobile .menu-hex {
             (Array.isArray(section.services) ? section.services : []).forEach(svc => {
               const card = Object.assign({}, svc);
               if(!card.icon) card.icon = iconFallback;
-              // use h3/title normalization used by renderDetailCardsFromData
               if(!card.h3) card.h3 = card.title || card.name || '';
               cardsFlat.push(card);
             });
           });
-
           if(!cardsFlat.length) return;
 
-          // Render all flattened detail cards for mobile (no keyword filtering)
-          const cardsToRender = cardsFlat;
+          // Detach desktop nodes from DOM to avoid layout pushes on mobile
+          const cardsContainer = document.querySelector('.cards-container');
+          if(cardsContainer && !detached.cards){
+            detached.cards = cardsContainer;
+            detached.cardsParent = cardsContainer.parentNode;
+            detached.cardsNext = cardsContainer.nextSibling;
+            detached.cardsParent.removeChild(cardsContainer);
+          }
 
-          // Hide original carousel container but keep it in DOM for desktop
-          if(cardsContainer) cardsContainer.style.display = 'none';
+          const panel = document.querySelector('aside.detail-panel');
+          if(panel && !detached.panel){
+            detached.panel = panel;
+            detached.panelParent = panel.parentNode;
+            detached.panelNext = panel.nextSibling;
+            detached.panelParent.removeChild(panel);
+          }
+
+          const backdrop = document.getElementById('detailBackdrop');
+          if(backdrop && !detached.backdrop){
+            detached.backdrop = backdrop;
+            detached.backdropParent = backdrop.parentNode;
+            detached.backdropNext = backdrop.nextSibling;
+            detached.backdropParent.removeChild(backdrop);
+          }
 
           // Create wrapper and inject rendered detail-cards markup
           mobileDetailContainer = document.createElement('div');
           mobileDetailContainer.className = 'mobile-detail-cards';
           mobileDetailContainer.style.padding = '1rem';
           try{
-            mobileDetailContainer.innerHTML = renderDetailCardsFromData(cardsToRender);
+            mobileDetailContainer.innerHTML = renderDetailCardsFromData(cardsFlat);
           }catch(e){ mobileDetailContainer.textContent = 'Services unavailable.'; }
 
-          // Insert after cardsContainer if present, otherwise append to main
-          if(cardsContainer && cardsContainer.parentNode) cardsContainer.parentNode.insertBefore(mobileDetailContainer, cardsContainer.nextSibling);
-          else document.querySelector('main')?.appendChild(mobileDetailContainer);
+          // Append mobile container into main (safe place)
+          const main = document.querySelector('main') || document.body;
+          main.appendChild(mobileDetailContainer);
         }
 
         function teardownMobileDetailCards(){
           const existing = document.querySelector('.mobile-detail-cards');
           if(existing) existing.remove();
-          const cardsContainer = document.querySelector('.cards-container');
-          if(cardsContainer) cardsContainer.style.display = '';
+
+          // restore detached desktop nodes if present
+          if(detached.cards){
+            try{
+              if(detached.cardsNext) detached.cardsParent.insertBefore(detached.cards, detached.cardsNext);
+              else detached.cardsParent.appendChild(detached.cards);
+            }catch(e){ /* ignore */ }
+            detached.cards = null; detached.cardsParent = null; detached.cardsNext = null;
+          }
+
+          if(detached.panel){
+            try{
+              if(detached.panelNext) detached.panelParent.insertBefore(detached.panel, detached.panelNext);
+              else detached.panelParent.appendChild(detached.panel);
+            }catch(e){}
+            detached.panel = null; detached.panelParent = null; detached.panelNext = null;
+          }
+
+          if(detached.backdrop){
+            try{
+              if(detached.backdropNext) detached.backdropParent.insertBefore(detached.backdrop, detached.backdropNext);
+              else detached.backdropParent.appendChild(detached.backdrop);
+            }catch(e){}
+            detached.backdrop = null; detached.backdropParent = null; detached.backdropNext = null;
+          }
         }
 
         document.addEventListener('DOMContentLoaded', ()=>{ renderMobileDetailCards(); });
@@ -2690,5 +2729,6 @@ body.is-mobile .menu-hex {
         document.addEventListener('redrawNavCanvas', ()=>{ renderMobileDetailCards(); });
       })();
     </script>
+      <!-- Mobile test card removed — real mobile cards are rendered by JS -->
 </body>
 </html>
