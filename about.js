@@ -4,7 +4,13 @@
   // about.html specific animation for the lead paragraph
   function splitAndAnimate(selector){
     const el = document.querySelector(selector);
-    if (!el || document.body.classList.contains('is-mobile') || window.shouldReduceMotion()) return;
+    if (!el) return;
+    if (document.body.classList.contains('is-mobile') || window.shouldReduceMotion()){
+      // On mobile or with reduced motion, just make the element visible without animations
+      el.style.opacity = 1;
+      el.style.filter = 'none';
+      return;
+    }
     // The element starts invisible and blurred by default CSS
     setTimeout(() => {
       el.classList.add('animate-in-blur'); // Just add the class animate it in
