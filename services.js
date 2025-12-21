@@ -19,6 +19,7 @@
           card.classList.add('hidden-right');
         }
       });
+      window.updateCardCounts(); // Update card counts after cards are updated
     }
     
     function nextCard() {
@@ -445,6 +446,7 @@
         const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
         slides.forEach(s => { if(s.classList.contains('has-nested')) showNestedSlide(s, 0); });
       }catch(err){}
+      window.updateCardCounts(); // Update card counts after carousel slide changes
       // outside pager removed; nested carousels handle their own indicators
     }
 
@@ -707,22 +709,10 @@
 
 
         console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
-        logPageContent(lang); // Call the new function here
+        window.updateCardCounts(); // Update card counts after mobile cards are rendered
       }
 
-      function logPageContent(lang) {
-        const mobileContainer = document.querySelector('.mobile-detail-cards');
-        if (mobileContainer) {
-          let content = '';
-          // Extract text from relevant elements, e.g., h3, p, span with data-i18n
-          mobileContainer.querySelectorAll('h3, p, span[data-i18n]').forEach(el => {
-            content += el.textContent.trim() + ' ';
-          });
-          console.log(`[logPageContent] Extracted mobile content for ${lang}: ${content.substring(0, 200)}...`);
-        } else {
-          console.log(`[logPageContent] No .mobile-detail-cards container found to extract content for ${lang}.`);
-        }
-      }
+
 
       function teardownMobileDetailCards(){
         const existing = document.querySelector('.mobile-detail-cards');
@@ -762,5 +752,54 @@
       // Explicitly expose functions to global scope
       window.renderMobileDetailCards = renderMobileDetailCards;
       window.teardownMobileDetailCards = teardownMobileDetailCards;
+    })();
+
+    // --- Card Counter System ---
+    (function(){
+      let cardCounterDisplay = null;
+
+      function createCardCounterDisplay(){
+        if(cardCounterDisplay) return; // Already created
+
+        cardCounterDisplay = document.createElement('div');
+        cardCounterDisplay.id = 'cardCounterDisplay';
+        cardCounterDisplay.style.position = 'fixed';
+        cardCounterDisplay.style.bottom = '5px';
+        cardCounterDisplay.style.left = '5px';
+        cardCounterDisplay.style.background = 'rgba(0,0,0,0.7)';
+        cardCounterDisplay.style.color = 'white';
+        cardCounterDisplay.style.padding = '5px 8px';
+        cardCounterDisplay.style.borderRadius = '5px';
+        cardCounterDisplay.style.fontSize = '12px';
+        cardCounterDisplay.style.zIndex = '99999';
+        document.body.appendChild(cardCounterDisplay);
+      }
+
+      function updateCardCounts(){
+        createCardCounterDisplay(); // Ensure display exists
+
+        let desktopCardCount = 0;
+        let mobileCardCount = 0;
+
+        // Count desktop cards that are visible in the carousel
+        const desktopCards = document.querySelectorAll('.cards-container .service-card.active, .cards-container .service-card.prev, .cards-container .service-card.next');
+        desktopCardCount = desktopCards.length;
+
+        // Count mobile cards (only if mobile container is present and visible)
+        const mobileContainer = document.querySelector('.mobile-detail-cards');
+        if (mobileContainer && getComputedStyle(mobileContainer).display !== 'none') {
+          const mobileDetailCards = mobileContainer.querySelectorAll('.detail-card');
+          mobileCardCount = mobileDetailCards.length;
+        }
+
+        cardCounterDisplay.textContent = `Cards: Desktop(${desktopCardCount}) Mobile(${mobileCardCount})`;
+      }
+
+      // Initial call and hooks to update
+      document.addEventListener('DOMContentLoaded', updateCardCounts);
+      window.addEventListener('resize', updateCardCounts);
+
+      // Expose globally for direct calls from other functions
+      window.updateCardCounts = updateCardCounts;
     })();
 })();
