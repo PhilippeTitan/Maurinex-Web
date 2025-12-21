@@ -304,7 +304,12 @@
       document.body.classList.toggle('is-mobile', isMobile);
     }
   }
-  document.addEventListener('DOMContentLoaded', updateDeviceClass); // Call after DOM is loaded
+  // Immediately check if DOMContentLoaded has already fired
+  if (document.readyState === 'loading') { // Loading still, wait for DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', updateDeviceClass);
+  } else { // DOM already loaded
+    updateDeviceClass();
+  }
   window.addEventListener('resize', updateDeviceClass);
   window.updateDeviceClass = updateDeviceClass; // Expose globally
 })();
