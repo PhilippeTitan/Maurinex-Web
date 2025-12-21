@@ -716,6 +716,21 @@
         });
 
         console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
+        logPageContent(lang); // Call the new function here
+      }
+
+      function logPageContent(lang) {
+        const mobileContainer = document.querySelector('.mobile-detail-cards');
+        if (mobileContainer) {
+          let content = '';
+          // Extract text from relevant elements, e.g., h3, p, span with data-i18n
+          mobileContainer.querySelectorAll('h3, p, span[data-i18n]').forEach(el => {
+            content += el.textContent.trim() + ' ';
+          });
+          console.log(`[logPageContent] Extracted mobile content for ${lang}: ${content.substring(0, 200)}...`);
+        } else {
+          console.log(`[logPageContent] No .mobile-detail-cards container found to extract content for ${lang}.`);
+        }
       }
 
       function teardownMobileDetailCards(){
