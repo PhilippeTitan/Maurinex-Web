@@ -181,12 +181,8 @@
           const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
           const isInitialLoadAfterLangChange = sessionStorage.getItem('reloadingForLangChange');
   
-          if (isMobileView && !isInitialLoadAfterLangChange) {
-            sessionStorage.setItem('reloadingForLangChange', 'true');
-            console.log("[app.js] Mobile view detected on language change, triggering page reload for visual consistency.");
-            location.reload();
-            return;
-          } else if (isMobileView && isInitialLoadAfterLangChange) {
+          // If this is a reload due to a previous language change on mobile, clear the flag and proceed with applying translations
+          if (isMobileView && isInitialLoadAfterLangChange) {
             sessionStorage.removeItem('reloadingForLangChange');
             console.log("[app.js] Reloaded after language change on mobile. Flag cleared.");
           }
@@ -206,9 +202,17 @@
               brand.innerHTML = rebuilt;
             }
           document.documentElement.lang = (lang==='fr' ? 'fr' : (lang === 'es' ? 'es' : 'en'));
-          setSavedLang(lang);
+          setSavedLang(lang); // New language is saved here BEFORE potential reload
           const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
           
+          // Now, if it's a mobile view and not an initial load after lang change, trigger reload
+          if (isMobileView && !isInitialLoadAfterLangChange) {
+            sessionStorage.setItem('reloadingForLangChange', 'true'); // Set flag before reloading
+            console.log("[app.js] Mobile view detected on language change, triggering page reload for visual consistency.");
+            location.reload(); // This will cause a full page reload AFTER the new lang is saved
+            return; // Exit here as the page will reload
+          }
+
           // Call the page-specific translation hook
           console.log(`[app.js] Calling applyPageSpecificTranslations for ${lang}`);
           try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
