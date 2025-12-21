@@ -781,8 +781,8 @@
         let desktopCardCount = 0;
         let mobileCardCount = 0;
 
-        // Count desktop cards that are visible in the carousel
-        const desktopCards = document.querySelectorAll('.cards-container .service-card.active, .cards-container .service-card.prev, .cards-container .service-card.next');
+        // Count all desktop service cards
+        const desktopCards = document.querySelectorAll('.service-card');
         desktopCardCount = desktopCards.length;
 
         // Count mobile cards (only if mobile container is present and visible)
