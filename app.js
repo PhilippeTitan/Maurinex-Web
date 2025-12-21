@@ -99,6 +99,23 @@
     try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
   }
 
+  // details are loaded from translations/details_<lang>.json via getDetails(lang)
+  const detailsCache = {};
+  async function getDetails(lang){
+    if(detailsCache[lang]) return detailsCache[lang];
+    try{
+      const res = await fetch('translations/details_' + lang + '.json');
+      if(res.ok){ const j = await res.json(); detailsCache[lang] = j; return j; }
+    }catch(e){}
+    try{ if(lang !== 'es'){ const r = await fetch('translations/details_es.json'); if(r.ok){ const j = await r.json(); detailsCache[lang] = j; return j; } } }catch(e){}
+    try{ if(lang !== 'fr'){ const r = await fetch('translations/details_fr.json'); if(r.ok){ const j = await r.json(); detailsCache[lang] = j; return j; } } }catch(e){}
+    try{ if(lang !== 'en'){ const r = await fetch('translations/details_en.json'); if(r.ok){ const j = await r.json(); detailsCache[lang] = j; return j; } } }catch(e){}
+    // If bundled detailsContent exists (legacy backup embed), use it
+    try{ if (typeof detailsContent !== 'undefined' && detailsContent){ const dc = detailsContent[lang] || detailsContent.fr || detailsContent.en; detailsCache[lang] = dc; return dc; } }catch(e){}
+    return [];
+  }
+  window.getDetails = getDetails; // Expose globally
+
   document.addEventListener('DOMContentLoaded', ()=>{
     const btn = document.getElementById('langToggle');
     const dd = document.getElementById('langDropdown');
