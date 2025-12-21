@@ -745,7 +745,14 @@
         }
       }
 
-      window.addEventListener('resize', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
+      let resizeTimer;
+      window.addEventListener('resize', ()=>{
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const currentLang = window.getSavedLang() || 'fr';
+          window.renderMobileDetailCards(currentLang);
+        }, 200); // 200ms debounce time
+      });
       // Re-render on language / content refresh events
       document.addEventListener('redrawNavCanvas', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
 
