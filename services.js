@@ -750,7 +750,6 @@
         }
       }
 
-      document.addEventListener('DOMContentLoaded', ()=>{ const initialLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(initialLang); });
       window.addEventListener('resize', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
       // Re-render on language / content refresh events
       document.addEventListener('redrawNavCanvas', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
