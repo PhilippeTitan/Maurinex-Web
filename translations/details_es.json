@@ -1,0 +1,92 @@
+[
+  {
+    "icon": "🎬",
+    "title": "Creative & Identity",
+    "subtitle": "Servicios de Producción y Diseño",
+    "description": "Servicios creativos profesionales para la identidad visual y la presencia en línea.",
+    "services": [
+      {
+        "icon": "🎬",
+        "h3": "Producción digital y visual",
+        "subtitle": "Vídeo & Motion Design",
+        "badge": "Popular",
+        "description": "Creación y montaje de contenido para eventos, redes sociales o material promocional.",
+        "features": ["Vídeos promocionales", "Montajes de eventos", "Motion design"],
+        "priceRanges": ["Simple: $50–70", "Evento: $150–200", "Animación: $80–120"]
+      },
+      {
+        "icon": "🎨",
+        "h3": "Diseño gráfico",
+        "subtitle": "Identidad visual",
+        "description": "Logotipos, folletos, tarjetas, visuales de producto y maquetación para identidad de marca.",
+        "features": ["Logotipos", "Identidad de marca", "Material impreso"],
+        "priceRanges": ["Simple: $50–70", "Paquete completo: $150–250"]
+      }
+    ]
+  },
+  {
+    "icon": "💻",
+    "title": "Development & Infrastructure",
+    "subtitle": "Soluciones Web y Técnicas",
+    "description": "Soluciones técnicas completas para su presencia online y gestión de eventos.",
+    "services": [
+      {
+        "icon": "💻",
+        "h3": "Creación de sitios & aplicaciones",
+        "subtitle": "Soluciones web",
+        "badge": "Popular",
+        "description": "Landing pages, páginas de eventos e integraciones interactivas.",
+        "features": ["Landing pages", "Páginas de eventos", "Herramientas interactivas"],
+        "priceRanges": ["Simple: $70–100", "Interactivo: $150–250"]
+      },
+      {
+        "icon": "🎯",
+        "h3": "Dirección visual de eventos",
+        "subtitle": "Gestión on-site",
+        "description": "Planificación y gestión de elementos visuales en el sitio.",
+        "features": ["Colocación de pantallas", "Identidad visual", "Flujo de visitantes"],
+        "priceRanges": ["Día: $120–170/día", "Medio día: $70–100"]
+      },
+      {
+        "icon": "🔧",
+        "h3": "Instalación & soporte técnico",
+        "subtitle": "Soporte de evento",
+        "description": "Preparación, configuración y asistencia técnica durante el evento.",
+        "priceRanges": ["$50–70/h o $120–150/día"]
+      }
+    ]
+  },
+  {
+    "icon": "📱",
+    "title": "Content Management",
+    "subtitle": "Redes Sociales & Soporte",
+    "description": "Gestión de contenido y servicios de soporte técnico para su empresa.",
+    "services": [
+      {
+        "icon": "📱",
+        "h3": "Publicaciones & pipeline social",
+        "subtitle": "Gestión de contenido",
+        "paged": true,
+        "pages": [
+          {"type": "p", "text": "Desde publicaciones simples hasta edición completa y publicación."},
+          {"type": "h4", "text": "Publicación simple"},
+          {"type": "p", "text": "Publicar los contenidos proporcionados."},
+          {"type": "div", "class": "price-box", "text": "$5 por publicación"},
+          {"type": "h4", "text": "Supervisión / Verificación"},
+          {"type": "p", "text": "Verificar la calidad y la estructura de los contenidos."},
+          {"type": "div", "class": "price-box", "text": "$50 por tarea (ej. verificación evento → $70)"},
+          {"type": "h4", "text": "Edición completa + Publicación"},
+          {"type": "p", "text": "Edición completa y puesta en línea."},
+          {"type": "div", "class": "price-box", "text": "Base $200 (≤5 min) • +$15 / 5 min extra"}
+        ]
+      },
+      {
+        "icon": "🔍",
+        "h3": "Diagnósticos, Pruebas & Desplazamientos",
+        "subtitle": "Soporte técnico",
+        "description": "Inspección técnica, pruebas y gastos de viaje.",
+        "priceRanges": ["Diagnóstico: $50–70", "Pruebas: $30–50/hr", "Viaje: $20–30"]
+      }
+    ]
+  }
+]
