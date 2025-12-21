@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="fr" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>About – Maurinex Web</title>
+  <title>About â€“ Maurinex Web</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     html, body { height:100%; overflow-x: hidden; }
@@ -215,10 +215,18 @@
       letter-spacing: 0.2px;
       margin: 0;
       font-weight: 400;
-      opacity: 1;
-      transition: opacity 0.4s ease;
+      filter: blur(8px); /* Start blurred */
+      opacity: 0;        /* Start invisible */
+      transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     
+/* New Blur-in Animation Styles */
+.lead.animate-in-blur { /* Only add this class to animate it in */
+  filter: blur(0);
+  opacity: 1;
+}
+
     .lead::first-letter {
       font-size: 3.2rem;
       font-weight: 800;
@@ -302,7 +310,13 @@
           fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) return null; return r.json(); }).then(j=>{ if(!j) return; try{ sessionStorage.setItem('translations_' + saved, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
         }
       }catch(e){}
-    })();
+    
+            // expose to global scope
+            window.shouldReduceMotion = shouldReduceMotion;
+            window.isElementVisible = isElementVisible;
+            window.wrapWordsIfNeeded = wrapWordsIfNeeded;
+            window.translateWithFlash = translateWithFlash;
+})();
   </script>
   
   <style id="normalize-header">
@@ -347,7 +361,7 @@
     <h1 data-i18n="h1.title">About Us</h1>
     <div class="about-copy">
       <div class="accent-bar" aria-hidden="true"></div>
-      <p class="lead" id="aboutLead" data-i18n="about.lead">Maurinex est un partenaire complet pour la planification d'événements et l'exécution numérique. Nous nous spécialisons dans la coordination de la logistique événementielle, en veillant à ce que chaque élément technique et visuel fonctionne parfaitement, de l'installation audio/vidéo à la gestion des appareils sur site. En complément de l'événement, nous proposons des solutions web sur mesure, notamment des pages d'atterrissage, des applications interactives et des intégrations numériques pour améliorer l'expérience des participants. Notre objectif est de combiner créativité et technologie pour offrir des expériences fluides et professionnelles, en simplifiant les projets complexes pour nos clients.</p>
+      <p class="lead" id="aboutLead" data-i18n="about.lead">Maurinex est un partenaire complet pour la planification d'Ã©vÃ©nements et l'exÃ©cution numÃ©rique. Nous nous spÃ©cialisons dans la coordination de la logistique Ã©vÃ©nementielle, en veillant Ã  ce que chaque Ã©lÃ©ment technique et visuel fonctionne parfaitement, de l'installation audio/vidÃ©o Ã  la gestion des appareils sur site. En complÃ©ment de l'Ã©vÃ©nement, nous proposons des solutions web sur mesure, notamment des pages d'atterrissage, des applications interactives et des intÃ©grations numÃ©riques pour amÃ©liorer l'expÃ©rience des participants. Notre objectif est de combiner crÃ©ativitÃ© et technologie pour offrir des expÃ©riences fluides et professionnelles, en simplifiant les projets complexes pour nos clients.</p>
     </div>
   </main>
   
@@ -478,8 +492,11 @@
         document.querySelectorAll('[data-i18n]').forEach(el=>{
           const k = el.getAttribute('data-i18n');
           if (translations && translations[k]) {
-            console.log('Translating', k, 'to:', translations[k]);
-            el.textContent = translations[k];
+            if (k === 'about.lead'){
+              translateLeadWithFlash(el, translations[k]);
+            } else {
+              el.textContent = translations[k];
+            }
           } else {
             console.log('Missing translation for:', k);
           }
@@ -501,6 +518,7 @@
       document.addEventListener('DOMContentLoaded', async ()=>{
         // Apply language immediately on page load
         await applyLang(initialLang);
+        splitAndAnimate('.lead');
         
         const btn = document.getElementById('langToggle');
         const dd = document.getElementById('langDropdown');
@@ -574,7 +592,30 @@
           renderLangDropdown(initialLang);
         }
       });
-    })();
+    
+        function splitAndAnimate(selector){
+          const el = document.querySelector(selector);
+          if (!el || document.body.classList.contains('is-mobile') || shouldReduceMotion()) return;
+          // The element starts invisible and blurred by default CSS
+          setTimeout(() => {
+            el.classList.add('animate-in-blur'); // Just add the class animate it in
+          }, 100);
+        }
+
+        function translateLeadWithFlash(el, newText){
+          if (!el) return;
+          if (document.body.classList.contains('is-mobile') || shouldReduceMotion()){
+            el.textContent = newText;
+            return;
+          }
+          el.classList.remove('animate-in-blur'); // Start blurring ou
+          // Wait for the blur-out transition to complete (800ms)
+          setTimeout(() => {
+            el.textContent = newText; // Change text now that it's blurred out/invisible
+            el.classList.add('animate-in-blur'); // Start blurring in
+          }, 800); // 800ms matches the CSS transition duration
+        }
+})();
   </script>
   
   <script>
