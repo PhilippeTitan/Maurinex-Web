@@ -302,7 +302,7 @@
     const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     document.body.classList.toggle('is-mobile', isMobile);
   }
-  updateDeviceClass();
+  document.addEventListener('DOMContentLoaded', updateDeviceClass); // Call after DOM is loaded
   window.addEventListener('resize', updateDeviceClass);
   window.updateDeviceClass = updateDeviceClass; // Expose globally
 })();

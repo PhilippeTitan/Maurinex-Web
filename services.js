@@ -1,7 +1,16 @@
 // --- Page-Specific JavaScript for services.html ---
 (function(){
-  // The global window.getTranslations (from app.js) will now contain detailsPageData.
-  // The old getDetails function is removed.
+  // Since details are now loaded from translations/<lang>.json via window.getTranslations(lang).detailsPageData
+  // We redefine window.getDetails for backward compatibility within this services.js scope.
+  const detailsCache = {}; // Still use a cache for efficiency
+  async function getDetails(lang) {
+    if (detailsCache[lang]) return detailsCache[lang];
+    const fullTranslations = await window.getTranslations(lang);
+    const details = fullTranslations.detailsPageData || [];
+    detailsCache[lang] = details;
+    return details;
+  }
+  window.getDetails = getDetails; // Expose globally within this IIFE's scope
 
   let currentIndex = 0;
   const cards = document.querySelectorAll('.service-card');
@@ -385,7 +394,7 @@
         art.dataset.nestedIndex = 0;
         if(pagesCount > 1) art.classList.add('has-nested');
       }
-      if(card.priceRanges && card.priceRanges.length){ const pb = document.createElement('div'); pb.className='price-box'; card.priceRanges.forEach(r=>{ const el = document.createElement('div'); el.className='price-range'; el.textContent = r; pb.appendChild(pb); }); art.appendChild(pb); }
+      if(card.priceRanges && card.priceRanges.length){ const pb = document.createElement('div'); pb.className='price-box'; card.priceRanges.forEach(r=>{ const el = document.createElement('div'); el.className='price-range'; el.textContent = r; pb.appendChild(el); }); art.appendChild(pb); }
       wrap.appendChild(art);
     });
     return wrap.outerHTML;
@@ -718,6 +727,5 @@
     document.addEventListener('redrawNavCanvas', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
 
     // Explicitly expose functions to global scope
-    window.renderMobileDetailCards = renderMobileDetailCards;
-    window.teardownMobileDetailCards = teardownMobileDetailCards;
-  })();
+}
+})();
