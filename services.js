@@ -703,17 +703,7 @@
         main.offsetHeight; 
         console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
         
-        // Now apply translations to the newly rendered content
-        const currentTranslations = await window.getTranslations(lang);
-        document.querySelectorAll('.mobile-detail-cards [data-i18n]').forEach(el => {
-            const k = el.getAttribute('data-i18n');
-            if (currentTranslations && currentTranslations[k]) {
-                console.log("[renderMobileDetailCards] Translating data-i18n '" + k + "' to '" + currentTranslations[k].substring(0, 20) + "...'");
-                window.translateWithFlash(el, currentTranslations[k]);
-            } else {
-                console.log("[renderMobileDetailCards] Missing translation for data-i18n '" + k + "' in '" + lang + "'.");
-            }
-        });
+
 
         console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
         logPageContent(lang); // Call the new function here
