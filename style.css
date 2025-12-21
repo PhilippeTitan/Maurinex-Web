@@ -1,3 +1,4 @@
+/* Global Base Styles */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; }
 body {
@@ -7,10 +8,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  position: relative; /* Added for correct positioning of detail panel and background */
-  overflow: hidden; /* Prevent body scroll by default, handled by specific elements */
+  position: relative;
+  overflow: hidden;
 }
-html, body, .detail-panel, .service-card, .detail-card, .site-nav, .brand {
+
+/* User Selection Controls */
+html, body, .site-nav, .brand {
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -24,25 +27,128 @@ input, textarea, select, button, a[href], [contenteditable="true"] {
   user-select: text;
   -webkit-touch-callout: text;
 }
-/* avoid horizontal scroll introduced by background element */
+
+/* Layout */
 html, body { overflow-x: hidden; }
-/* ensure nav and main sit above the background layer */
 nav, main, footer { position: relative; z-index: 1; }
-nav { background: rgba(0,0,0,0.6); padding: 1rem 1.25rem; border-bottom: 2px solid #d4850f; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; display:flex; align-items:center; justify-content:center; gap:1rem; }
-.brand { position: absolute; left: 1rem; display:flex; align-items:center; gap:0.6rem; padding-left:0.25rem; }
-.brand .logo { font-weight:800; font-size:1.15rem; letter-spacing:1px; background: linear-gradient(90deg,#ffd700,#ff8c00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; cursor:default; text-transform:uppercase; }
+
+/* Navigation */
+nav { 
+  background: rgba(0,0,0,0.6); 
+  padding: 1rem 1.25rem; 
+  border-bottom: 2px solid #d4850f; 
+  -webkit-backdrop-filter: blur(10px); 
+  backdrop-filter: blur(10px); 
+  position: sticky; 
+  top: 0; 
+  z-index: 100; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  gap:1rem; 
+}
+
+.brand { 
+  position: absolute; 
+  left: 1rem; 
+  display:flex; 
+  align-items:center; 
+  gap:0.6rem; 
+  padding-left:0.25rem; 
+}
+
+.brand .logo { 
+  font-weight:800; 
+  font-size:1.15rem; 
+  letter-spacing:1px; 
+  background: linear-gradient(90deg,#ffd700,#ff8c00); 
+  -webkit-background-clip:text; 
+  background-clip:text; 
+  -webkit-text-fill-color:transparent; 
+  cursor:default; 
+  text-transform:uppercase; 
+}
+
 /* per-letter colored glow for brand */
-.brand .logo { background: none !important; -webkit-background-clip: initial !important; background-clip: initial !important; -webkit-text-fill-color: initial !important; color: #ffd700; }
-.brand .logo .char { display:inline-block; font-weight:800; text-transform:uppercase; -webkit-text-fill-color: unset; }
-.site-nav { display:flex; align-items:center; justify-content:center; gap:1.25rem; }
-/* allow the nav highlight canvas to be positioned relative to the nav */
-.site-nav { position: relative; }
-.site-nav a { color:#ffd700; text-decoration:none; margin:0 0.6rem; font-size:1rem; font-weight:600; letter-spacing:1px; transition: color 220ms ease, transform 220ms ease; text-transform:uppercase; padding:0.35rem 0.45rem; border-radius:6px; }
-.site-nav a:hover { color:#ff6b35; transform:translateY(-2px); text-shadow:0 0 10px rgba(255,107,53,0.45); }
-main { flex:1; padding:1.6rem 1.75rem; max-width:1400px; margin:0 auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-h1 { font-size:3rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:4rem; text-align:center; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
+.brand .logo { 
+  background: none !important; 
+  -webkit-background-clip: initial !important; 
+  background-clip: initial !important; 
+  -webkit-text-fill-color: initial !important; 
+  color: #ffd700; 
+}
+
+.brand .logo .char { 
+  display:inline-block; 
+  font-weight:800; 
+  text-transform:uppercase; 
+  -webkit-text-fill-color: unset; 
+}
+
+.site-nav { 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  gap:1.25rem; 
+  position: relative; 
+}
+
+.site-nav a { 
+  color:#ffd700; 
+  text-decoration:none; 
+  margin:0 0.6rem; 
+  font-size:1rem; 
+  font-weight:600; 
+  letter-spacing:1px; 
+  transition: color 220ms ease, transform 220ms ease; 
+  text-transform:uppercase; 
+  padding:0.35rem 0.45rem; 
+  border-radius:6px; 
+}
+
+.site-nav a:hover { 
+  color:#ff6b35; 
+  transform:translateY(-2px); 
+  text-shadow:0 0 10px rgba(255,107,53,0.45); 
+}
+
+/* Main Content */
+main { 
+  flex:1; 
+  padding:1.6rem 1.75rem; 
+  max-width:1400px; 
+  margin:0 auto; 
+  width:100%; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+  justify-content:center; 
+  text-align:center; 
+}
+
+/* Typography */
+h1 { 
+  font-size:3rem; 
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ff6b35 100%); 
+  -webkit-background-clip:text; 
+  -webkit-text-fill-color:transparent; 
+  background-clip:text; 
+  margin-bottom:4rem; 
+  text-align:center; 
+  letter-spacing:3px; 
+  text-transform:uppercase; 
+  font-weight:700; 
+}
+
 .h1-top { display:block; }
-.h1-brand { display:block; font-size:3.6rem; margin-top:0.2rem; letter-spacing:4px; }
+
+.h1-brand { 
+  display:block; 
+  font-size:3.6rem; 
+  margin-top:0.2rem; 
+  letter-spacing:4px; 
+}
+
 .accent-letter {
   color: #ff4b4b !important;
   -webkit-text-fill-color: #ff4b4b !important;
@@ -51,11 +157,18 @@ h1 { font-size:3rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
 }
-footer { background: rgba(0,0,0,0.8); padding:1rem 1.5rem; text-align:center; border-top:2px solid #d4850f; color:#ffd700; letter-spacing:1px; }
-/* mobile toggle and off-canvas panel styles */
 
+/* Footer */
+footer { 
+  background: rgba(0,0,0,0.8); 
+  padding:1rem 1.5rem; 
+  text-align:center; 
+  border-top:2px solid #d4850f; 
+  color:#ffd700; 
+  letter-spacing:1px; 
+}
 
-/* Language selector - Premium Hexagon with Animated Glow */
+/* Language Selector - Premium Hexagon with Animated Glow */
 .lang-selector { 
   position: absolute; 
   right: 5.5rem; 
@@ -114,85 +227,222 @@ footer { background: rgba(0,0,0,0.8); padding:1rem 1.5rem; text-align:center; bo
 .lang-selector button#langToggle:hover::after { inset: 6px; }
 @keyframes langRotate { to { transform: rotate(360deg); } }
 
-.lang-dropdown { position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-10px); background: transparent; border: none; display:flex; flex-direction:column; gap:8px; opacity:0; pointer-events:none; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index:1250; box-shadow:none; }
-.lang-dropdown.open { opacity:1; transform: translateX(-50%) translateY(0); pointer-events:auto; }
-.lang-dropdown button { position:relative; width:56px; height:64px; background:transparent; border:none; display:flex; align-items:center; justify-content:center; color:#000; font-weight:800; font-size:1rem; letter-spacing:1px; cursor:pointer; transition: all 0.3s ease; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); padding:0; text-align:center; }
-.lang-dropdown button span { position: relative; z-index: 10; color: inherit; pointer-events: none; }
-.lang-dropdown button::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg,#ffd700,#ff8c00); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); transition: all 0.3s ease; z-index:0; }
-.lang-dropdown button:hover::before { transform: scale(1.05); filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); }
-.lang-dropdown button:hover { transform: scale(1.05); }
-.mobile-services-dropdown.open { transform: translateX(0); }
-.mobile-services-dropdown a { display:block; color:#ffd700; padding:0.9rem 0.6rem; text-decoration:none; border-bottom:1px solid rgba(212,133,15,0.03); }
-.mobile-services-dropdown a:hover { background: rgba(255,140,52,0.03); color:#ffb347; }
-/* Centered mobile menu hexagon (mobile-only) */
-.menu-hex { display: none; position: absolute; left: 50%; top: 1rem; transform: translateX(-50%); z-index: 1255; }
-body.is-mobile .menu-hex { display: block; }
-.menu-hex button {
-  position: relative; width: 56px; height: 64px; background: transparent; border: none; cursor: pointer; display:flex; align-items:center; justify-content:center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index: 3;
+.lang-dropdown { 
+  position: absolute; 
+  top: 70px; 
+  left: 50%; 
+  transform: translateX(-50%) translateY(-10px); 
+  background: transparent; 
+  border: none; 
+  display:flex; 
+  flex-direction:column; 
+  gap:8px; 
+  opacity:0; 
+  pointer-events:none; 
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+  z-index:1250; 
+  box-shadow:none; 
 }
-.menu-hex button::before{ content: ''; position: absolute; inset: -100%; background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); opacity: 0.6; z-index: 1; pointer-events:none; }
-.menu-hex button::after{ content: ''; position: absolute; inset: 4px; background: rgba(10,10,10,0.95); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); z-index:2; }
-.menu-hex button span { position: relative; z-index: 10; color: #ff8c00; font-weight: 800; }
 
-    .menu-dropdown {
-      display: flex; /* Change from block to flex */
-      flex-direction: row; /* Horizontal layout */
-      justify-content: center; /* Center items horizontally */
-      align-items: center; /* Center items vertically */
-      gap: 1.2rem; /* Spacing between links */
-      padding: 0.8rem 1rem; /* Padding for the container */
-      background: rgba(0, 0, 0, 0.8); /* Background for the dropdown */
-      border-radius: 8px; /* Rounded corners */
-      min-width: 280px; /* Minimum width */
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-      /* Resetting hex-specific absolute positioning to fit new layout */
-      position: absolute; /* Keep absolute for positioning relative to nav */
-      left: 50%;
-      transform: translateX(-50%) translateY(-10px); /* Center horizontally */
-      top: 74px; /* Position below menu hex */
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      z-index: 1250;
-    }
+.lang-dropdown.open { 
+  opacity:1; 
+  transform: translateX(-50%) translateY(0); 
+  pointer-events:auto; 
+}
 
-    .menu-dropdown.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0); /* Animate into view */
-    }
+.lang-dropdown button { 
+  position:relative; 
+  width:56px; 
+  height:64px; 
+  background:transparent; 
+  border:none; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  color:#000; 
+  font-weight:800; 
+  font-size:1rem; 
+  letter-spacing:1px; 
+  cursor:pointer; 
+  transition: all 0.3s ease; 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  padding:0; 
+  text-align:center; 
+}
 
-    /* Style for the dynamically generated links */
-    .menu-dropdown a {
-      color: #ffd700;
-      text-decoration: none;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-    }
+.lang-dropdown button span { 
+  position: relative; 
+  z-index: 10; 
+  color: inherit; 
+  pointer-events: none; 
+}
 
-    .menu-dropdown a:hover {
-      background: rgba(255, 215, 0, 0.1);
-      color: #ffb347;
-    }
+.lang-dropdown button::before { 
+  content:''; 
+  position:absolute; 
+  inset:0; 
+  background: linear-gradient(135deg,#ffd700,#ff8c00); 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  transition: all 0.3s ease; 
+  z-index:0; 
+}
 
-    /* Hide old buttons if they exist */
-    .menu-dropdown button {
-        display: none;
-    }
-    /* entrance animation helpers (shared) */
-.pre-animate { opacity: 0; transform: translateY(10px); will-change: transform, opacity; }
-.animate-in { opacity: 1; transform: translateY(0); transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); }
-@media (max-width:768px) { h1{font-size:2rem;} .site-nav a{margin:0 0.8rem; font-size:1rem;} }
+.lang-dropdown button:hover::before { 
+  transform: scale(1.05); 
+  filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); 
+}
+
+.lang-dropdown button:hover { transform: scale(1.05); }
+
+/* Mobile Menu Hexagon */
+.menu-hex { 
+  display: none; 
+  position: absolute; 
+  left: 50%; 
+  top: 1rem; 
+  transform: translateX(-50%); 
+  z-index: 1255; 
+}
+
+body.is-mobile .menu-hex { display: block; }
+
+.menu-hex button {
+  position: relative; 
+  width: 56px; 
+  height: 64px; 
+  background: transparent; 
+  border: none; 
+  cursor: pointer; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  z-index: 3;
+}
+
+.menu-hex button::before{ 
+  content: ''; 
+  position: absolute; 
+  inset: -100%; 
+  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); 
+  opacity: 0.6; 
+  z-index: 1; 
+  pointer-events:none; 
+}
+
+.menu-hex button::after{ 
+  content: ''; 
+  position: absolute; 
+  inset: 4px; 
+  background: rgba(10,10,10,0.95); 
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
+  z-index:2; 
+}
+
+.menu-hex button span { 
+  position: relative; 
+  z-index: 10; 
+  color: #ff8c00; 
+  font-weight: 800; 
+}
+
+.menu-dropdown {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 8px;
+  min-width: 280px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  top: 74px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1250;
+}
+
+.menu-dropdown.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.menu-dropdown a {
+  color: #ffd700;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.menu-dropdown a:hover {
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffb347;
+}
+
+.menu-dropdown button { display: none; }
+
+/* Text Flash Animation Styles */
+.word { 
+  display:inline-block; 
+  opacity:1; 
+}
+
+.word { 
+  transition-property: transform, opacity, filter, color, text-shadow; 
+  transition-duration: 120ms, 120ms, 200ms, 140ms, 140ms; 
+  transition-timing-function: ease-out; 
+}
+
+.word.flash-out { 
+  opacity:0; 
+  transform: translateY(-8px) rotate(-2deg) scale(0.98); 
+  filter: blur(4px); 
+  color: #ffd700; 
+  text-shadow: 0 0 28px rgba(255,200,80,0.95); 
+}
+
+.word.flash-in { 
+  opacity:1; 
+  transform: translateY(0) rotate(0) scale(1); 
+  filter: blur(0); 
+  color: inherit; 
+  text-shadow: none; 
+}
+
+/* Entrance Animation Helpers */
+.pre-animate { 
+  opacity: 0; 
+  transform: translateY(10px); 
+  will-change: transform, opacity; 
+}
+
+.animate-in { 
+  opacity: 1; 
+  transform: translateY(0); 
+  transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); 
+}
+
+/* Responsive Typography */
+@media (max-width:768px) { 
+  h1{font-size:2rem;} 
+  .site-nav a{margin:0 0.8rem; font-size:1rem;} 
+}
+
+/* Mobile Styles */
 @media (max-width: 700px) {
-  /* On small/mobile devices use the lightweight JFIF image as a
-     blurred background for better visual continuity on mobile. */
   body::before {
     display: block;
-    background-image: url("assets/img/Maurinex Logo.jpeg"); /* Note: This is specific to index.html background */
+    background-image: url("assets/img/Maurinex Logo.jpeg");
     background-repeat: no-repeat;
     background-position: center 55%;
     background-size: cover;
@@ -201,15 +451,15 @@ body.is-mobile .menu-hex { display: block; }
     opacity: 0.28;
     pointer-events: none;
   }
-  /* keep a dark fallback color under the image */
+  
   body { background: #050505; }
-  /* Mobile Header Layout */
+  
   nav {
     justify-content: space-between;
     position: relative;
     gap: 0;
-    padding-top: 1.5rem; /* Adjust this to bring header down */
-    padding-bottom: 1.5rem; /* Adjust for consistency */
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
   }
   
   .brand {
@@ -220,26 +470,24 @@ body.is-mobile .menu-hex { display: block; }
   .lang-selector {
     position: absolute;
     right: 1rem;
-    top: auto;           /* Aligns with header bottom */
-    bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
+    top: auto;
+    bottom: -32px;
   }
   
-  /* Mobile Language Switcher Text */
   .lang-dropdown button span {
-    color: #000; /* Keep existing */
+    color: #000;
   }
   
   .menu-hex {
-    display: block !important; /* Force visibility */
-    position: absolute;  /* Keep absolute */
-    left: 50%; /* Keep existing */
-    top: auto;           /* Aligns with header bottom */
-    bottom: -32px;       /* Positions hexagon to sit on the header line (Do not change) */
-    transform: translateX(-50%); /* Keep existing */
-    z-index: 1255; /* Keep existing */
+    display: block !important;
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: -32px;
+    transform: translateX(-50%);
+    z-index: 1255;
   }
   
-  /* desktop nav links (site-nav) should be hidden on mobile */
   .site-nav { display: none !important; }
   
   .lang-dropdown {

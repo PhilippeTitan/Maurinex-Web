@@ -234,80 +234,82 @@
 
 // --- Mobile Menu Logic ---
 (function(){
-  const menuToggle = document.getElementById('menuToggle');
-  const menuDropdown = document.getElementById('menuDropdown');
-  if(!menuToggle || !menuDropdown) return;
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const menuDropdown = document.getElementById('menuDropdown');
+    if(!menuToggle || !menuDropdown) return;
 
-  const menuItems = [
-    { href: 'index.html', text: 'Home' },
-    { href: 'services.html', text: 'Services' },
-    { href: 'about.html', text: 'About' },
-    { href: 'contact.html', text: 'Contact' }
-  ];
+    const menuItems = [
+      { href: 'index.html', text: 'Home' },
+      { href: 'services.html', text: 'Services' },
+      { href: 'about.html', text: 'About' },
+      { href: 'contact.html', text: 'Contact' }
+    ];
 
-  function getCurrentPageFileName() {
-    const path = window.location.pathname.split('/').pop();
-    return path || 'index.html'; // Default to index.html if path is empty
-  }
+    function getCurrentPageFileName() {
+      const path = window.location.pathname.split('/').pop();
+      return path || 'index.html'; // Default to index.html if path is empty
+    }
 
-  function populateMenuDropdown() {
-    const currentPage = getCurrentPageFileName();
-    menuDropdown.innerHTML = ''; // Clear existing content
+    function populateMenuDropdown() {
+      const currentPage = getCurrentPageFileName();
+      menuDropdown.innerHTML = ''; // Clear existing content
 
-    menuItems.forEach(item => {
-      if (item.href !== currentPage) {
-        const link = document.createElement('a');
-        link.setAttribute('href', item.href);
-        link.textContent = item.text;
-        menuDropdown.appendChild(link);
-      }
+      menuItems.forEach(item => {
+        if (item.href !== currentPage) {
+          const link = document.createElement('a');
+          link.setAttribute('href', item.href);
+          link.textContent = item.text;
+          menuDropdown.appendChild(link);
+        }
+      });
+    }
+
+    function openMenu(){
+      menuDropdown.classList.add('open');
+      menuDropdown.setAttribute('aria-hidden','false');
+      if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
+      menuToggle.setAttribute('aria-expanded','true');
+      // focus first link
+      const first = menuDropdown.querySelector('a'); if(first) first.focus();
+    }
+    function closeMenu(){
+      menuDropdown.classList.remove('open');
+      menuDropdown.setAttribute('aria-hidden','true');
+      if ('inert' in HTMLElement.prototype) menuDropdown.inert = true;
+      menuToggle.setAttribute('aria-expanded','false');
+      try{ menuToggle.focus(); }catch(e){}
+    }
+
+    menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
+
+    menuDropdown.addEventListener('click', (e)=>{
+      const a = e.target.closest('a[href]');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(href) location.href = href;
     });
-  }
 
-  function openMenu(){
-    menuDropdown.classList.add('open');
-    menuDropdown.setAttribute('aria-hidden','false');
-    if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
-    menuToggle.setAttribute('aria-expanded','true');
-    // focus first link
-    const first = menuDropdown.querySelector('a'); if(first) first.focus();
-  }
-  function closeMenu(){
-    menuDropdown.classList.remove('open');
-    menuDropdown.setAttribute('aria-hidden','true');
-    if ('inert' in HTMLElement.prototype) menuDropdown.inert = true;
-    menuToggle.setAttribute('aria-expanded','false');
-    try{ menuToggle.focus(); }catch(e){}
-  }
+    document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
 
-  menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
-
-  menuDropdown.addEventListener('click', (e)=>{
-    const a = e.target.closest('a[href]'); // Now looking for 'a' tags
-    if(!a) return;
-    const href = a.getAttribute('href');
-    if(href) location.href = href;
+    populateMenuDropdown(); // Initial population
+    window.populateMenuDropdown = populateMenuDropdown; // Expose globally
   });
-
-  document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
-  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
-
-  document.addEventListener('DOMContentLoaded', populateMenuDropdown); // Initial population
-  window.populateMenuDropdown = populateMenuDropdown; // Expose globally
 })();
 
 // --- Device Class Helper (Common) ---
 (function(){
   function updateDeviceClass(){
     const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
-    if (document.body) { // Add null check for document.body
+    if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
     }
   }
   // Immediately check if DOMContentLoaded has already fired
-  if (document.readyState === 'loading') { // Loading still, wait for DOMContentLoaded
+  if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', updateDeviceClass);
-  } else { // DOM already loaded
+  } else {
     updateDeviceClass();
   }
   window.addEventListener('resize', updateDeviceClass);
