@@ -636,12 +636,9 @@
         }
 
         // If mobile-detail-cards already exists, remove all instances for a fresh render
-        console.log(`[renderMobileDetailCards] Before removal: ${document.querySelectorAll('.mobile-detail-cards').length} .mobile-detail-cards elements present.`);
         document.querySelectorAll('.mobile-detail-cards').forEach(cardEl => {
-            console.log("[renderMobileDetailCards] Found existing mobile cards, removing for fresh render.");
             cardEl.remove();
         });
-        console.log(`[renderMobileDetailCards] After removal: ${document.querySelectorAll('.mobile-detail-cards').length} .mobile-detail-cards elements present.`);
 
         let dets = [];
         try{
@@ -704,13 +701,11 @@
 
         // Append mobile container into main (safe place)
         const main = document.querySelector('main') || document.body;
-        console.log(`[renderMobileDetailCards] Before appending to main: ${main.children.length} children in main.`);
         main.appendChild(mobileDetailContainer);
         // Force reflow/repaint
         mobileDetailContainer.offsetHeight; // Trigger reflow
         mobileDetailContainer.style.display = 'block'; // Show after reflow
         console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
-        console.log(`[renderMobileDetailCards] After appending to main: ${main.children.length} children in main.`);
         
 
 
