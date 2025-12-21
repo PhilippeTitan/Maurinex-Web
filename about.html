@@ -301,8 +301,62 @@
     }
   </style>
   
-  <script>
-    (function(){
+    <script>
+    (function () {
+      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      // Helper function to check if an element is visible in the viewport
+      function isElementVisible(el) {
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return (
+          rect.top >= 0 &&
+          rect.left >= 0 &&
+          rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+          rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+      }
+
+      function shouldReduceMotion() {
+        // Check for user's system preference
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return true;
+        }
+
+        // Check for a data attribute on the body for explicit control
+        if (document.body.dataset.reduceMotion === 'true') {
+          return true;
+        }
+
+        return false;
+      }
+
+      // Function to wrap words in <span> tags if not already wrapped and if not on mobile
+      function wrapWordsIfNeeded(selector) {
+        const element = document.querySelector(selector);
+        if (!element || document.body.classList.contains('is-mobile') || shouldReduceMotion()) {
+          return;
+        }
+        if (!element.querySelector('span.word')) { // Check if words are already wrapped
+          const text = element.textContent;
+          element.innerHTML = text.split(/\s+/).map(word => `<span class="word">${word}</span>`).join(' ');
+        }
+      }
+
+      // Original translateWithFlash (non-animated, for general use)
+      function translateWithFlash(element, newText) {
+        if (!element || shouldReduceMotion()) {
+          element.textContent = newText;
+          return;
+        }
+
+        element.style.opacity = '0'; // Start fade out
+        setTimeout(() => {
+          element.textContent = newText;
+          element.style.opacity = '1'; // Fade in
+        }, 300); // Duration of fade out
+      }
+
+      // Initial language saving logic
       try{
         const saved = localStorage.getItem('siteLang') || (document.cookie.match(/(?:^|; )siteLang=([^;]+)/) || [])[1];
         if (saved){
@@ -310,13 +364,13 @@
           fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) return null; return r.json(); }).then(j=>{ if(!j) return; try{ sessionStorage.setItem('translations_' + saved, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
         }
       }catch(e){}
-    
-            // expose to global scope
-            window.shouldReduceMotion = shouldReduceMotion;
-            window.isElementVisible = isElementVisible;
-            window.wrapWordsIfNeeded = wrapWordsIfNeeded;
-            window.translateWithFlash = translateWithFlash;
-})();
+
+      // expose to global scope
+      window.shouldReduceMotion = shouldReduceMotion;
+      window.isElementVisible = isElementVisible;
+      window.wrapWordsIfNeeded = wrapWordsIfNeeded;
+      window.translateWithFlash = translateWithFlash;
+    })();
   </script>
   
   <style id="normalize-header">
@@ -595,7 +649,7 @@
     
         function splitAndAnimate(selector){
           const el = document.querySelector(selector);
-          if (!el || document.body.classList.contains('is-mobile') || shouldReduceMotion()) return;
+          if (!el || document.body.classList.contains('is-mobile') || window.shouldReduceMotion()) return;
           // The element starts invisible and blurred by default CSS
           setTimeout(() => {
             el.classList.add('animate-in-blur'); // Just add the class animate it in
@@ -604,7 +658,7 @@
 
         function translateLeadWithFlash(el, newText){
           if (!el) return;
-          if (document.body.classList.contains('is-mobile') || shouldReduceMotion()){
+          if (document.body.classList.contains('is-mobile') || window.shouldReduceMotion()){
             el.textContent = newText;
             return;
           }
