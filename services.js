@@ -81,17 +81,19 @@
         startX = t.clientX; startY = t.clientY;
       }, {passive:true});
 
-      document.addEventListener('touchmove', function(e){
-        if(!document.body.classList.contains('is-mobile')) return;
-        const t = e.touches && e.touches[0];
-        if(!t) return;
-        const dx = Math.abs(t.clientX - startX);
-        const dy = Math.abs(t.clientY - startY);
-        if(dx > dy && dx > 8){
-          // horizontal intent — prevent default to avoid sideways panning
-          e.preventDefault();
-        }
-      }, {passive:false});
+      // Removed touchmove preventDefault to allow natural scrolling behavior on mobile.
+      // The intention was to prevent horizontal panning, but it interfered with vertical scrolling.
+      // document.addEventListener('touchmove', function(e){
+      //   if(!document.body.classList.contains('is-mobile')) return;
+      //   const t = e.touches && e.touches[0];
+      //   if(!t) return;
+      //   const dx = Math.abs(t.clientX - startX);
+      //   const dy = Math.abs(t.clientY - startY);
+      //   if(dx > dy && dx > 8){
+      //     // horizontal intent — prevent default to avoid sideways panning
+      //     e.preventDefault();
+      //   }
+      // }, {passive:false});
     })();
 
     const detailPanel = document.getElementById('detailPanel');
