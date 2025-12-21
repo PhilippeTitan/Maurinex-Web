@@ -300,7 +300,9 @@
 (function(){
   function updateDeviceClass(){
     const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
-    document.body.classList.toggle('is-mobile', isMobile);
+    if (document.body) { // Add null check for document.body
+      document.body.classList.toggle('is-mobile', isMobile);
+    }
   }
   document.addEventListener('DOMContentLoaded', updateDeviceClass); // Call after DOM is loaded
   window.addEventListener('resize', updateDeviceClass);

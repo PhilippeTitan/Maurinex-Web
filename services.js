@@ -727,5 +727,4 @@
     document.addEventListener('redrawNavCanvas', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
 
     // Explicitly expose functions to global scope
-}
 })();
