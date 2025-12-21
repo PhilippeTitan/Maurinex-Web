@@ -1,3 +1,76 @@
+// --- Log to screen ---
+(function(){
+  let logContainer = null;
+  function createLogContainer(){
+    if(logContainer) return;
+    logContainer = document.createElement('div');
+    logContainer.style.position = 'fixed';
+    logContainer.style.bottom = '0';
+    logContainer.style.left = '0';
+    logContainer.style.right = '0';
+    logContainer.style.maxHeight = '200px';
+    logContainer.style.overflowY = 'scroll';
+    logContainer.style.background = 'rgba(0,0,0,0.8)';
+    logContainer.style.color = 'white';
+    logContainer.style.fontSize = '12px';
+    logContainer.style.zIndex = '99999';
+    logContainer.style.fontFamily = 'monospace';
+    document.body.appendChild(logContainer);
+  }
+
+  function logToScreen(message){
+    if(!logContainer) createLogContainer();
+    const p = document.createElement('p');
+    p.style.margin = '0';
+    p.style.padding = '2px 5px';
+    p.style.borderBottom = '1px solid #333';
+    p.textContent = message;
+    logContainer.appendChild(p);
+    logContainer.scrollTop = logContainer.scrollHeight;
+  }
+
+  const oldConsoleLog = console.log;
+  console.log = function(...args){
+    oldConsoleLog.apply(console, args);
+    try{
+      const message = args.map(arg => {
+        if(typeof arg === 'object' && arg !== null){
+          try{ return JSON.stringify(arg); }catch(e){ return 'Unserializable Object'; }
+        }
+        return String(arg);
+      }).join(' ');
+      logToScreen(message);
+    }catch(e){}
+  }
+
+  const oldConsoleWarn = console.warn;
+  console.warn = function(...args){
+    oldConsoleWarn.apply(console, args);
+    try{
+      const message = args.map(arg => {
+        if(typeof arg === 'object' && arg !== null){
+          try{ return JSON.stringify(arg); }catch(e){ return 'Unserializable Object'; }
+        }
+        return String(arg);
+      }).join(' ');
+      logToScreen(`WARN: ${message}`);
+    }catch(e){}
+  }
+
+  const oldConsoleError = console.error;
+  console.error = function(...args){
+    oldConsoleError.apply(console, args);
+    try{
+      const message = args.map(arg => {
+        if(typeof arg === 'object' && arg !== null){
+          try{ return JSON.stringify(arg); }catch(e){ return 'Unserializable Object'; }
+        }
+        return String(arg);
+      }).join(' ');
+      logToScreen(`ERROR: ${message}`);
+    }catch(e){}
+  }
+})();
 // --- Common Utility Functions ---
 (function(){
   function shouldReduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
@@ -75,6 +148,7 @@
   window.applyPageSpecificTranslations = (lang, translations) => {};
 
   async function applyLang(lang){
+    console.log(`[app.js] applyLang started for ${lang}`);
     const translations = await getTranslations(lang);
     document.querySelectorAll('[data-i18n]').forEach(el=>{
         const key = el.getAttribute('data-i18n');
@@ -94,7 +168,9 @@
     const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
     
     // Call the page-specific translation hook
+    console.log(`[app.js] Calling applyPageSpecificTranslations for ${lang}`);
     try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
+    console.log(`[app.js] Finished calling applyPageSpecificTranslations for ${lang}`);
 
     try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
   }
