@@ -9,7 +9,13 @@ body {
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
+  overflow: hidden; /* Keep existing overflow property */
+  opacity: 0; /* Initially hidden for fade-in effect */
+  transition: opacity 0.8s ease-out; /* Smooth transition for fade-in */
+}
+
+body.page-loaded {
+  opacity: 1; /* Fully visible after load */
 }
 
 /* User Selection Controls */

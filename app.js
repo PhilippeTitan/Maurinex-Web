@@ -352,24 +352,28 @@
 
 
 // --- Page Entrance Animations ---
-(function(){
-  function liveAnimateIn(){
-    const logo = document.querySelector('.brand .logo');
-    const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
-    const hero = document.querySelector('h1');
-    const mainText = Array.from(document.querySelectorAll('main > *'));
-    [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
-    navLinks.forEach(l => l.classList.add('pre-animate'));
-    mainText.forEach(n => n.classList.add('pre-animate'));
-    setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
-    navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
-    setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
-    mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
-  }
-  document.addEventListener('DOMContentLoaded', liveAnimateIn);
-  window.liveAnimateIn = liveAnimateIn; // Expose globally
-})();
+    (function(){
+      function liveAnimateIn(){
+        const logo = document.querySelector('.brand .logo');
+        const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
+        const hero = document.querySelector('h1');
+        const mainText = Array.from(document.querySelectorAll('main > *'));
+        [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
+        navLinks.forEach(l => l.classList.add('pre-animate'));
+        mainText.forEach(n => n.classList.add('pre-animate'));
+        setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
+        navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
+        setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
+        mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
 
+        // Add class to body to trigger fade-in after other animations start
+        setTimeout(() => {
+          document.body.classList.add('page-loaded');
+        }, 100); // A small delay to allow initial setup
+      }
+      document.addEventListener('DOMContentLoaded', liveAnimateIn);
+      window.liveAnimateIn = liveAnimateIn; // Expose globally
+    })();
 // --- Mobile Menu Logic ---
 (function(){
   document.addEventListener('DOMContentLoaded', function() {
