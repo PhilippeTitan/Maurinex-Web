@@ -15,6 +15,7 @@
     logContainer.style.fontSize = '12px';
     logContainer.style.zIndex = '99999';
     logContainer.style.fontFamily = 'monospace';
+    logContainer.style.userSelect = 'text'; // Make text selectable
     document.body.appendChild(logContainer);
   }
 
