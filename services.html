@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
@@ -167,7 +167,7 @@
     
     body.is-mobile .menu-hex { display: block; }
      
-    /* Duplicate .menu-hex removed — single definition retained above */
+    /* Duplicate .menu-hex removed â€” single definition retained above */
 
 .menu-hex button {
   position: relative; 
@@ -635,7 +635,7 @@
 
       /* replacement compact card styles per spec */
       .detail-card {
-        /* top/right/bottom/left — keep left larger for decorative dot */
+        /* top/right/bottom/left â€” keep left larger for decorative dot */
         padding: 0.5rem 0.6rem 0.5rem 1.6rem;
         margin-bottom: 0.45rem;
         box-sizing: border-box;
@@ -1306,11 +1306,11 @@
   }
   /* Ensure desktop carousel is hidden on mobile so only mobile cards show */
   .cards-container { display: none !important; }
-  /* Blank mobile stage removed — keep only desktop carousel hidden below */
+  /* Blank mobile stage removed â€” keep only desktop carousel hidden below */
   /* Mobile compact inline cards - Option 3 */
   #detailContent { perspective: none !important; }
 
-  /* Hide desktop detail carousel container on mobile — mobile cards are primary */
+  /* Hide desktop detail carousel container on mobile â€” mobile cards are primary */
   #detailContent .detail-cards { 
     display: none !important;
   }
@@ -1707,7 +1707,7 @@
       <div class="service-card active" data-index="0">
         <div class="service-category" data-i18n="services.0.category">Creative & Identity</div>
         <div class="service-item">
-          <div class="service-title" data-i18n="services.0.item0.title">Production Numérique</div>
+          <div class="service-title" data-i18n="services.0.item0.title">Production NumÃ©rique</div>
           <p class="service-desc" data-i18n="services.0.item0.desc">Promotional video, event recap, motion design.</p>
         </div>
         <div class="service-item">
@@ -1750,6 +1750,7 @@
   <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
   
   <script>
+    console.log('// Translation system script loaded!');
     const translationsCache = {};
     async function getTranslations(lang){
       if(translationsCache[lang]) return translationsCache[lang];
@@ -1839,6 +1840,7 @@
     }
 
     async function applyLang(lang){
+      console.log("[applyLang] START: Applying language '" + lang + "'");
       const translations = await getTranslations(lang);
       // Swap UI strings with animated flash where appropriate
       document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -1855,6 +1857,7 @@
       // If the panel is open, refresh its content from the details JSON for the new language
       const detailPanel = document.getElementById('detailPanel');
       if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex !== null) {
+        console.log("[applyLang] Refreshing detail panel for language '" + lang + "'");
         const detailTitleEl = document.getElementById('detailTitle');
         const detailContentEl = document.getElementById('detailContent');
         const dets = await getDetails(lang);
@@ -1875,7 +1878,17 @@
         }
       }
 
+      // If on mobile, re-render and re-translate the mobile-specific cards
+      const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+      if (isMobileView && window.renderMobileDetailCards) {
+        console.log("[applyLang] Mobile view detected, calling renderMobileDetailCards with '" + lang + "'");
+        window.renderMobileDetailCards(lang);
+      } else {
+        console.log("[applyLang] Not mobile view or renderMobileDetailCards not available. isMobileView: " + isMobileView);
+      }
+
       try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
+      console.log("[applyLang] END: Language '" + lang + "' applied");
     }
 
     document.addEventListener('DOMContentLoaded', ()=>{
@@ -2008,7 +2021,7 @@
     let touchStartX = 0;
     let touchEndX = 0;
     
-    // Touch handlers on the main carousel — ignore horizontal swipes when locked to mobile stacked view
+    // Touch handlers on the main carousel â€” ignore horizontal swipes when locked to mobile stacked view
     (function(){
       const container = document.querySelector('.cards-container');
       if(!container) return;
@@ -2022,7 +2035,7 @@
       }, {passive:true});
 
       function handleSwipe() {
-        // If mobile stacked view is active, do not navigate horizontally — allow vertical scroll only
+        // If mobile stacked view is active, do not navigate horizontally â€” allow vertical scroll only
         if (document.body.classList.contains('is-mobile')) return;
         if (touchEndX < touchStartX - 50) nextCard();
         if (touchEndX > touchStartX + 50) prevCard();
@@ -2049,7 +2062,7 @@
         const dx = Math.abs(t.clientX - startX);
         const dy = Math.abs(t.clientY - startY);
         if(dx > dy && dx > 8){
-          // horizontal intent — prevent default to avoid sideways panning
+          // horizontal intent â€” prevent default to avoid sideways panning
           e.preventDefault();
         }
       }, {passive:false});
@@ -2321,7 +2334,7 @@
           if(sections.length > 0){
             if(introNodes.length) sections[0].nodes = introNodes.concat(sections[0].nodes);
           } else {
-            // No headings at all — treat entire content as a single slide
+            // No headings at all â€” treat entire content as a single slide
             sections.push({ nodes: introNodes.length ? introNodes : card.pages.map(p => { const el = document.createElement('div'); el.textContent = p.text || ''; return el; }) });
           }
 
@@ -2483,7 +2496,7 @@
       dots.forEach(d=>d.classList.toggle('active', Number(d.dataset.index)===idx));
     }
 
-    /* Outside pager removed — nested carousels used instead */
+    /* Outside pager removed â€” nested carousels used instead */
 
     cards.forEach((card, i) => {
       card.style.cursor = 'pointer';
@@ -2631,126 +2644,171 @@
 
       // initial inert state and populate on DOMContentLoaded
       menuDropdown.setAttribute('aria-hidden','true'); if ('inert' in HTMLElement.prototype) menuDropdown.inert = true; document.addEventListener('DOMContentLoaded', populateMenuDropdown);
-    })();
+    
+    // expose to global scope
+    window.getTranslations = getTranslations;
+    window.getDetails = getDetails;
+    window.setSavedLang = setSavedLang;
+    window.getSavedLang = getSavedLang;
+    window.applyLang = applyLang;
+    window.shouldReduceMotion = shouldReduceMotion;
+    window.isElementVisible = isElementVisible;
+    window.wrapWordsIfNeeded = wrapWordsIfNeeded;
+    window.translateWithFlash = translateWithFlash;
+})();
 
     document.addEventListener('DOMContentLoaded', liveAnimateIn);
   </script>
-    <script>
-      // Mobile: render full detail cards (flattened) as the main mobile view
-      (function(){
-        let mobileDetailContainer = null;
-        // store detached desktop nodes so we can restore later
-        const detached = {
-          cards: null, cardsParent: null, cardsNext: null,
-          panel: null, panelParent: null, panelNext: null,
-          backdrop: null, backdropParent: null, backdropNext: null
-        };
+              <script>
+    console.log('// Mobile cards rendering script loaded!');
+    // Mobile: render full detail cards (flattened) as the main mobile view
+    (function(){
+      let mobileDetailContainer = null;
+      // store detached desktop nodes so we can restore later
+      window.detached = { // Expose it globally
+        cards: null, cardsParent: null, cardsNext: null,
+        panel: null, panelParent: null, panelNext: null,
+        backdrop: null, backdropParent: null, backdropNext: null
+      };
 
-        async function renderMobileDetailCards(){
-          if (!window.matchMedia) return;
-          const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+      async function renderMobileDetailCards(lang){
+        console.log("[renderMobileDetailCards] START: Rendering for language '" + lang + "'");
+        if (!window.matchMedia) { console.log("[renderMobileDetailCards] No window.matchMedia, exiting."); return; }
+        const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+        console.log("[renderMobileDetailCards] isMobile: " + isMobile);
 
-          // If not mobile, ensure we restore any detached desktop nodes and exit
-          if(!isMobile){
-            teardownMobileDetailCards();
-            return;
-          }
+        // If not mobile, ensure we restore any detached desktop nodes and exit
+        if(!isMobile){
+          console.log("[renderMobileDetailCards] Not mobile, tearing down mobile cards.");
+          window.teardownMobileDetailCards();
+          return;
+        }
 
-          // already rendered
-          if(document.querySelector('.mobile-detail-cards')) return;
+        // If mobile-detail-cards already exists, remove it for a fresh render
+        const existingMobileCards = document.querySelector('.mobile-detail-cards');
+        if(existingMobileCards){
+            console.log("[renderMobileDetailCards] Found existing mobile cards, removing for fresh render.");
+            existingMobileCards.remove();
+        }
 
-          const lang = (typeof getSavedLang === 'function') ? getSavedLang() || 'fr' : 'fr';
-          let dets = [];
-          try{ dets = await getDetails(lang); }catch(e){ dets = []; }
-          if(!Array.isArray(dets) || dets.length === 0) return;
+        let dets = [];
+        try{
+          dets = await window.getDetails(lang);
+          console.log("[renderMobileDetailCards] Details fetched for '" + lang + "': " + (dets ? dets.length : 'None'));
+        }catch(e){
+          console.error("[renderMobileDetailCards] Error fetching details for '" + lang + "':", e);
+          dets = [];
+        }
+        if(!Array.isArray(dets) || dets.length === 0) { console.log("[renderMobileDetailCards] No details available for '" + lang + "', exiting."); return; }
 
-          // Flatten all services from all categories into a single cards array
-          const cardsFlat = [];
-          dets.forEach(section => {
-            const iconFallback = section.icon || '';
-            (Array.isArray(section.services) ? section.services : []).forEach(svc => {
-              const card = Object.assign({}, svc);
-              if(!card.icon) card.icon = iconFallback;
-              if(!card.h3) card.h3 = card.title || card.name || '';
-              cardsFlat.push(card);
-            });
+        // Flatten all services from all categories into a single cards array
+        const cardsFlat = [];
+        dets.forEach(section => {
+          const iconFallback = section.icon || '';
+          (Array.isArray(section.services) ? section.services : []).forEach(svc => {
+            const card = Object.assign({}, svc);
+            if(!card.icon) card.icon = iconFallback;
+            if(!card.h3) card.h3 = card.title || card.name || '';
+            cardsFlat.push(card);
           });
-          if(!cardsFlat.length) return;
+        });
+        if(!cardsFlat.length) { console.log("[renderMobileDetailCards] No flattened cards to render for '" + lang + "', exiting."); return; }
 
-          // Detach desktop nodes from DOM to avoid layout pushes on mobile
-          const cardsContainer = document.querySelector('.cards-container');
-          if(cardsContainer && !detached.cards){
-            detached.cards = cardsContainer;
-            detached.cardsParent = cardsContainer.parentNode;
-            detached.cardsNext = cardsContainer.nextSibling;
-            detached.cardsParent.removeChild(cardsContainer);
-          }
+        // Detach desktop nodes from DOM to avoid layout pushes on mobile
+        const cardsContainer = document.querySelector('.cards-container');
+        if(cardsContainer && !window.detached.cards){ // Use window.detached
+          console.log("[renderMobileDetailCards] Detaching desktop cards container.");
+          window.detached.cards = cardsContainer;
+          window.detached.cardsParent = cardsContainer.parentNode;
+          window.detached.cardsNext = cardsContainer.nextSibling;
+          window.detached.cardsParent.removeChild(cardsContainer);
+        }
+        const panel = document.querySelector('aside.detail-panel');
+        if(panel && !window.detached.panel){ // Use window.detached
+          console.log("[renderMobileDetailCards] Detaching desktop detail panel.");
+          window.detached.panel = panel;
+          window.detached.panelParent = panel.parentNode;
+          window.detached.panelNext = panel.nextSibling;
+          window.detached.panelParent.removeChild(panel);
+        }
+        const backdrop = document.getElementById('detailBackdrop');
+        if(backdrop && !window.detached.backdrop){ // Use window.detached
+          console.log("[renderMobileDetailCards] Detaching desktop backdrop.");
+          window.detached.backdrop = backdrop;
+          window.detached.backdropParent = backdrop.parentNode;
+          window.detached.backdropNext = backdrop.nextSibling;
+          window.detached.backdropParent.removeChild(backdrop);
+        }
 
-          const panel = document.querySelector('aside.detail-panel');
-          if(panel && !detached.panel){
-            detached.panel = panel;
-            detached.panelParent = panel.parentNode;
-            detached.panelNext = panel.nextSibling;
-            detached.panelParent.removeChild(panel);
-          }
+        // Create wrapper and inject rendered detail-cards markup
+        const mobileDetailContainer = document.createElement('div');
+        mobileDetailContainer.className = 'mobile-detail-cards';
+        mobileDetailContainer.style.padding = '1rem';
+        try{
+          mobileDetailContainer.innerHTML = window.renderDetailCardsFromData(cardsFlat);
+          console.log("[renderMobileDetailCards] HTML rendered to mobileDetailContainer for '" + lang + "'. First card title: " + (mobileDetailContainer.querySelector('.detail-card h3')?.textContent || 'N/A'));
+        }catch(e){ mobileDetailContainer.textContent = 'Services unavailable.'; console.error("[renderMobileDetailCards] Error rendering mobile cards for '" + lang + "':", e); }
 
-          const backdrop = document.getElementById('detailBackdrop');
-          if(backdrop && !detached.backdrop){
-            detached.backdrop = backdrop;
-            detached.backdropParent = backdrop.parentNode;
-            detached.backdropNext = backdrop.nextSibling;
-            detached.backdropParent.removeChild(backdrop);
-          }
+        // Append mobile container into main (safe place)
+        const main = document.querySelector('main') || document.body;
+        main.appendChild(mobileDetailContainer);
+        console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
+        
+        // Now apply translations to the newly rendered content
+        const currentTranslations = await window.getTranslations(lang);
+        document.querySelectorAll('.mobile-detail-cards [data-i18n]').forEach(el => {
+            const k = el.getAttribute('data-i18n');
+            if (currentTranslations && currentTranslations[k]) {
+                console.log("[renderMobileDetailCards] Translating data-i18n '" + k + "' to '" + currentTranslations[k].substring(0, 20) + "...'");
+                window.translateWithFlash(el, currentTranslations[k]);
+            } else {
+                console.log("[renderMobileDetailCards] Missing translation for data-i18n '" + k + "' in '" + lang + "'.");
+            }
+        });
 
-          // Create wrapper and inject rendered detail-cards markup
-          mobileDetailContainer = document.createElement('div');
-          mobileDetailContainer.className = 'mobile-detail-cards';
-          mobileDetailContainer.style.padding = '1rem';
+        console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
+      }
+
+      function teardownMobileDetailCards(){
+        const existing = document.querySelector('.mobile-detail-cards');
+        if(existing) existing.remove();
+
+        // restore detached desktop nodes if present
+        if(window.detached.cards){ // Use window.detached
           try{
-            mobileDetailContainer.innerHTML = renderDetailCardsFromData(cardsFlat);
-          }catch(e){ mobileDetailContainer.textContent = 'Services unavailable.'; }
-
-          // Append mobile container into main (safe place)
-          const main = document.querySelector('main') || document.body;
-          main.appendChild(mobileDetailContainer);
+            if(window.detached.cardsNext) window.detached.cardsParent.insertBefore(window.detached.cards, window.detached.cardsNext);
+            else window.detached.cardsParent.appendChild(window.detached.cards);
+          }catch(e){ /* ignore */ }
+          window.detached.cards = null; window.detached.cardsParent = null; window.detached.cardsNext = null;
         }
 
-        function teardownMobileDetailCards(){
-          const existing = document.querySelector('.mobile-detail-cards');
-          if(existing) existing.remove();
-
-          // restore detached desktop nodes if present
-          if(detached.cards){
-            try{
-              if(detached.cardsNext) detached.cardsParent.insertBefore(detached.cards, detached.cardsNext);
-              else detached.cardsParent.appendChild(detached.cards);
-            }catch(e){ /* ignore */ }
-            detached.cards = null; detached.cardsParent = null; detached.cardsNext = null;
-          }
-
-          if(detached.panel){
-            try{
-              if(detached.panelNext) detached.panelParent.insertBefore(detached.panel, detached.panelNext);
-              else detached.panelParent.appendChild(detached.panel);
-            }catch(e){}
-            detached.panel = null; detached.panelParent = null; detached.panelNext = null;
-          }
-
-          if(detached.backdrop){
-            try{
-              if(detached.backdropNext) detached.backdropParent.insertBefore(detached.backdrop, detached.backdropNext);
-              else detached.backdropParent.appendChild(detached.backdrop);
-            }catch(e){}
-            detached.backdrop = null; detached.backdropParent = null; detached.backdropNext = null;
-          }
+        if(window.detached.panel){ // Use window.detached
+          try{
+            if(window.detached.panelNext) window.detached.panelParent.insertBefore(window.detached.panel, window.detached.panelNext);
+            else window.detached.panelParent.appendChild(window.detached.panel);
+          }catch(e){}
+          window.detached.panel = null; window.detached.panelParent = null; window.detached.panelNext = null;
         }
 
-        document.addEventListener('DOMContentLoaded', ()=>{ renderMobileDetailCards(); });
-        window.addEventListener('resize', ()=>{ renderMobileDetailCards(); });
-        // Re-render on language / content refresh events
-        document.addEventListener('redrawNavCanvas', ()=>{ renderMobileDetailCards(); });
-      })();
-    </script>
-      <!-- Mobile test card removed — real mobile cards are rendered by JS -->
+        if(window.detached.backdrop){ // Use window.detached
+          try{
+            if(window.detached.backdropNext) window.detached.backdropParent.insertBefore(window.detached.backdrop, window.detached.backdropNext);
+            else window.detached.backdropParent.appendChild(window.detached.backdrop);
+          }catch(e){}
+          window.detached.backdrop = null; window.detached.backdropParent = null; window.detached.backdropNext = null;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', ()=>{ const initialLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(initialLang); });
+      window.addEventListener('resize', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
+      // Re-render on language / content refresh events
+      document.addEventListener('redrawNavCanvas', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
+
+      // Explicitly expose functions to global scope
+      window.renderMobileDetailCards = renderMobileDetailCards;
+      window.teardownMobileDetailCards = teardownMobileDetailCards;
+    })();
+  </script>
+      <!-- Mobile test card removed â€” real mobile cards are rendered by JS -->
 </body>
 </html>
