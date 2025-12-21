@@ -726,7 +726,6 @@
     // Re-render on language / content refresh events
     document.addEventListener('redrawNavCanvas', ()=>{ const currentLang = window.getSavedLang() || 'fr'; window.renderMobileDetailCards(currentLang); });
 
-}
     // Explicitly expose functions to global scope
     window.renderMobileDetailCards = renderMobileDetailCards;
     window.teardownMobileDetailCards = teardownMobileDetailCards;
