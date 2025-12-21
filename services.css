@@ -1213,6 +1213,10 @@
   }
 
 
+    body.is-mobile .detail-panel:not(.active),
+    body.is-mobile .detail-backdrop:not(.active) {
+      display: none !important;
+    }
 }
   
   /* Mobile detail cards styling - Option 3 Compact Inline */
