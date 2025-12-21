@@ -691,6 +691,7 @@
         const mobileDetailContainer = document.createElement('div');
         mobileDetailContainer.className = 'mobile-detail-cards';
         mobileDetailContainer.style.padding = '1rem';
+        mobileDetailContainer.style.display = 'none'; // Hide before updating content
         try{
           mobileDetailContainer.innerHTML = window.renderDetailCardsFromData(cardsFlat);
           console.log("[renderMobileDetailCards] HTML rendered to mobileDetailContainer for '" + lang + "'. First card title: " + (mobileDetailContainer.querySelector('.detail-card h3')?.textContent || 'N/A'));
@@ -700,7 +701,8 @@
         const main = document.querySelector('main') || document.body;
         main.appendChild(mobileDetailContainer);
         // Force reflow/repaint
-        main.offsetHeight; 
+        mobileDetailContainer.offsetHeight; // Trigger reflow
+        mobileDetailContainer.style.display = 'block'; // Show after reflow
         console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
         
 
