@@ -17,6 +17,33 @@
     logContainer.style.fontFamily = 'monospace';
     logContainer.style.userSelect = 'text'; // Make text selectable
     document.body.appendChild(logContainer);
+
+    // Add copy button
+    const copyButton = document.createElement('button');
+    copyButton.textContent = 'Copy Logs';
+    copyButton.style.position = 'absolute';
+    copyButton.style.top = '5px';
+    copyButton.style.right = '5px';
+    copyButton.style.background = '#333';
+    copyButton.style.color = 'white';
+    copyButton.style.border = '1px solid #555';
+    copyButton.style.padding = '5px';
+    copyButton.style.cursor = 'pointer';
+    copyButton.style.zIndex = '100000'; // Ensure it's above log content
+    logContainer.prepend(copyButton); // Add button at the top
+
+    copyButton.addEventListener('click', async () => {
+      const logs = Array.from(logContainer.querySelectorAll('p')).map(p => p.textContent).join('\n');
+      try {
+        await navigator.clipboard.writeText(logs);
+        copyButton.textContent = 'Copied!';
+        setTimeout(() => { copyButton.textContent = 'Copy Logs'; }, 2000);
+      } catch (err) {
+        console.error('Failed to copy logs: ', err);
+        copyButton.textContent = 'Failed!';
+        setTimeout(() => { copyButton.textContent = 'Copy Logs'; }, 2000);
+      }
+    });
   }
 
   function logToScreen(message){
