@@ -699,6 +699,8 @@
         // Append mobile container into main (safe place)
         const main = document.querySelector('main') || document.body;
         main.appendChild(mobileDetailContainer);
+        // Force reflow/repaint
+        main.offsetHeight; 
         console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
         
         // Now apply translations to the newly rendered content
