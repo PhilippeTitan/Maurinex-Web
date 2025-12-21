@@ -728,4 +728,15 @@
 
 }
     // Explicitly expose functions to global scope
-})();
+    window.renderMobileDetailCards = renderMobileDetailCards;
+    window.teardownMobileDetailCards = teardownMobileDetailCards;
+  })();
+
+  // Expose other key functions to global scope
+  window.openDetail = openDetail;
+  window.closeDetail = closeDetail;
+  window.nextCard = nextCard;
+  window.prevCard = prevCard;
+  window.updateCards = updateCards;
+
+})(); // This closes the main IIFE that starts at line 1
