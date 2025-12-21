@@ -631,12 +631,11 @@
           return;
         }
 
-        // If mobile-detail-cards already exists, remove it for a fresh render
-        const existingMobileCards = document.querySelector('.mobile-detail-cards');
-        if(existingMobileCards){
+        // If mobile-detail-cards already exists, remove all instances for a fresh render
+        document.querySelectorAll('.mobile-detail-cards').forEach(cardEl => {
             console.log("[renderMobileDetailCards] Found existing mobile cards, removing for fresh render.");
-            existingMobileCards.remove();
-        }
+            cardEl.remove();
+        });
 
         let dets = [];
         try{
