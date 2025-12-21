@@ -175,34 +175,47 @@
   // Default no-op for page-specific translations. Pages can override this.
   window.applyPageSpecificTranslations = (lang, translations) => {};
 
-  async function applyLang(lang){
-    console.log(`[app.js] applyLang started for ${lang}`);
-    const translations = await getTranslations(lang);
-    document.querySelectorAll('[data-i18n]').forEach(el=>{
-        const key = el.getAttribute('data-i18n');
-        if (!(translations && translations[key])) return;
-        try{ window.translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
-      });
-      // ensure brand accents remain wrapped after language changes
-      const brand = document.querySelector('.h1-brand');
-      if (brand && !brand.querySelector('.accent-letter')){
-        // remake the accent spans in-case the brand text was replaced by translation
-        const txt = brand.textContent.trim() || 'Maurinex';
-        const rebuilt = txt.replace(/([aA])/,'<span class="accent-letter">$1</span>').replace(/([iI])/,'<span class="accent-letter">$1</span>');
-        brand.innerHTML = rebuilt;
-      }
-    document.documentElement.lang = (lang==='fr' ? 'fr' : (lang === 'es' ? 'es' : 'en'));
-    setSavedLang(lang);
-    const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
-    
-    // Call the page-specific translation hook
-    console.log(`[app.js] Calling applyPageSpecificTranslations for ${lang}`);
-    try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
-    console.log(`[app.js] Finished calling applyPageSpecificTranslations for ${lang}`);
-
-    try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
-  }
-
+        async function applyLang(lang){
+          console.log(`[app.js] applyLang started for ${lang}`);
+  
+          const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+          const isInitialLoadAfterLangChange = sessionStorage.getItem('reloadingForLangChange');
+  
+          if (isMobileView && !isInitialLoadAfterLangChange) {
+            sessionStorage.setItem('reloadingForLangChange', 'true');
+            console.log("[app.js] Mobile view detected on language change, triggering page reload for visual consistency.");
+            location.reload();
+            return;
+          } else if (isMobileView && isInitialLoadAfterLangChange) {
+            sessionStorage.removeItem('reloadingForLangChange');
+            console.log("[app.js] Reloaded after language change on mobile. Flag cleared.");
+          }
+  
+          const translations = await getTranslations(lang);
+          document.querySelectorAll('[data-i18n]').forEach(el=>{
+              const key = el.getAttribute('data-i18n');
+              if (!(translations && translations[key])) return;
+              try{ window.translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
+            });
+            // ensure brand accents remain wrapped after language changes
+            const brand = document.querySelector('.h1-brand');
+            if (brand && !brand.querySelector('.accent-letter')){
+              // remake the accent spans in-case the brand text was replaced by translation
+              const txt = brand.textContent.trim() || 'Maurinex';
+              const rebuilt = txt.replace(/([aA])/,'<span class="accent-letter">$1</span>').replace(/([iI])/,'<span class="accent-letter">$1</span>');
+              brand.innerHTML = rebuilt;
+            }
+          document.documentElement.lang = (lang==='fr' ? 'fr' : (lang === 'es' ? 'es' : 'en'));
+          setSavedLang(lang);
+          const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
+          
+          // Call the page-specific translation hook
+          console.log(`[app.js] Calling applyPageSpecificTranslations for ${lang}`);
+          try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
+          console.log(`[app.js] Finished calling applyPageSpecificTranslations for ${lang}`);
+  
+          try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
+        }
   // details are loaded from translations/details_<lang>.json via getDetails(lang)
   const detailsCache = {};
   async function getDetails(lang){
