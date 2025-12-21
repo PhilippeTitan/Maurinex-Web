@@ -200,12 +200,6 @@
     try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
     console.log(`[app.js] Finished calling applyPageSpecificTranslations for ${lang}`);
 
-    const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
-    if (isMobileView) {
-      console.log("[app.js] Mobile view detected on language change, reloading page to ensure visual consistency.");
-      location.reload();
-    }
-
     try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
   }
 
