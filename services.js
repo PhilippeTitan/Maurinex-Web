@@ -785,6 +785,15 @@
       function updateCardCounts(){
         createCardCounterDisplay(); // Ensure display exists
 
+        const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+
+        if (!isMobileView) {
+          cardCounterDisplay.style.display = 'none';
+          return; // Hide on desktop and exit
+        } else {
+          cardCounterDisplay.style.display = 'block'; // Show on mobile
+        }
+
         let desktopCardCount = 0;
         let mobileCardCount = 0;
 
