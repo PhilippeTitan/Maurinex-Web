@@ -12,7 +12,7 @@ body::before {
   pointer-events: none;
   z-index: 0;
 }
-body { background: #050505; } /* keep a dark fallback color under the image */
+
 
 .contact-info { margin-top: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(212,133,15,0.06); width: 100%; max-width:720px; text-align:left; box-shadow: 0 14px 40px rgba(0,0,0,0.55); }
 .contact-info .contact-row { display:flex; gap:1rem; align-items:center; margin:0.45rem 0; font-size:1.06rem; color:#efe6c2; }

@@ -505,3 +505,8 @@ body.is-mobile .menu-hex { display: block; }
     transform: translateX(0) translateY(-10px);
   }
 }
+
+  /* Mobile background consistency */
+  body.is-mobile {
+    background: #050505;
+  }
