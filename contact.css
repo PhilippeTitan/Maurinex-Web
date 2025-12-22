@@ -1,17 +1,4 @@
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("assets/img/download.webp"), url("assets/img/download.jfif"); /* WebP first, then JFIF fallback */
-  background-repeat: no-repeat;
-  background-position: center 55%;
-  background-size: cover;
-  background-attachment: scroll;
-  filter: blur(12px) saturate(0.9);
-  opacity: 0.28;
-  pointer-events: none;
-  z-index: 0;
-}
+
 
 
 .contact-info { margin-top: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(212,133,15,0.06); width: 100%; max-width:720px; text-align:left; box-shadow: 0 14px 40px rgba(0,0,0,0.55); }
