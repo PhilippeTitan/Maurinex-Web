@@ -1184,7 +1184,7 @@
   }
   /* Allow full vertical scrolling and prevent horizontal pan on mobile */
   html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
-  body.is-mobile { touch-action: pan-y !important; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+  body.is-mobile { touch-action: pan-y !important; overscroll-behavior-y: contain; }
   .cards-container { touch-action: pan-y !important; }
   
   .lang-dropdown {
