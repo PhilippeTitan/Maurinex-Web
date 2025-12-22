@@ -5,7 +5,7 @@ body::before {
   /* nudge the image down by ~5% for visual balance */
   background-position: center 33%;
   /* render the image slightly smaller (90%) so it appears shrunk without scaling the pseudo-element */
-  background-size:75% auto;
+  background-size:50% auto;
   background-attachment: fixed;
   filter: blur(10px) saturate(0.9);
   /* don't scale the pseudo-element (avoids overflow/scrollbars) */
@@ -23,7 +23,7 @@ body { background: #000000; } /* Use a solid black background to blend with the 
     background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Use optimized JPEG */
     background-repeat: no-repeat;
     background-position: center 55%;
-    background-size: cover;
+    background-size: 50% auto;
     background-attachment: scroll;
     filter: blur(12px) saturate(0.9);
     opacity: 0.28;
