@@ -427,26 +427,7 @@
       pointer-events: auto; 
     }
 
-    .detail-panel { 
-      -ms-overflow-style: none; 
-    }
-    
-    @supports (scrollbar-width: none) {
-      .detail-panel { 
-        scrollbar-width: none; 
-      }
-    }
-    
-    @supports (scrollbar-color: transparent transparent) {
-      .detail-panel { 
-        scrollbar-color: transparent transparent; 
-      }
-    }
-    
-    .detail-panel::-webkit-scrollbar { 
-      width: 0; 
-      height: 0; 
-    }
+
 
     body.is-mobile .detail-panel {
       left: 50%;
