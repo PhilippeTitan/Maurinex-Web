@@ -13,6 +13,25 @@
 
   
 
+  <script>
+    // warm translations into sessionStorage early to reduce flicker on navigation
+    (function(){
+      try{
+        const saved = (function(){ try{ return localStorage.getItem('siteLang'); }catch(e){return null;} })() || (function(){ const m=document.cookie.match(/(?:^|; )siteLang=([^;]+)/); return m?m[1]:null; })();
+        if(!saved) return;
+        const key = 'translations_' + saved;
+        if(sessionStorage.getItem(key)) return;
+        fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) throw new Error('no'); return r.json(); }).then(j=>{ try{ sessionStorage.setItem(key, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
+      }catch(e){}
+    })();
+  </script>
+  <style id="normalize-header">
+    /* Shared header normalization: keeps brand and hex controls vertically aligned */
+    .brand { left: 1rem; top: 0.6rem; }
+    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
+    .lang-selector { right: 1rem; top: 1rem; }
+    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
+  </style>
 </head>
 <body>
   <nav class="site-header">
@@ -47,27 +66,7 @@
   
 
   
-  <script>
-    // Brand logo character split
-    (function(){
-      function applyLogoChars(root){
-        const logos = (root||document).querySelectorAll('.brand .logo');
-        logos.forEach(logo=>{
-          const txt = (logo.textContent||'').trim();
-          if (!txt) return;
-          if (logo.querySelector('.char')) return;
-          logo.innerHTML = '';
-          Array.from(txt).forEach((ch)=>{
-            const span = document.createElement('span');
-            span.textContent = ch;
-            logo.appendChild(span);
-          });
-        });
-      }
-      document.addEventListener('DOMContentLoaded', ()=> applyLogoChars(document));
-      window.addEventListener('redrawLogoChars', ()=> applyLogoChars(document));
-    })();
-  </script>
+
   <script src="app.js"></script>
   <script src="about.js"></script>
 </body>
