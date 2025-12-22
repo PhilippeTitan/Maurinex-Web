@@ -14,7 +14,7 @@ body::before {
   pointer-events: none;
   z-index: 0;
 }
-body { background: transparent; } /* Ensure body is transparent to show body::before */
+body { background: #000000; } /* Use a solid black background to blend with the blurred logo */
 @media (max-width: 700px) {
   /* On small/mobile devices use the lightweight JFIF image as a
      blurred background for better visual continuity on mobile. */
