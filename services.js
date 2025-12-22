@@ -19,7 +19,6 @@
           card.classList.add('hidden-right');
         }
       });
-      window.updateCardCounts(); // Update card counts after cards are updated
     }
     
     function nextCard() {
@@ -448,7 +447,6 @@
         const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
         slides.forEach(s => { if(s.classList.contains('has-nested')) showNestedSlide(s, 0); });
       }catch(err){}
-      window.updateCardCounts(); // Update card counts after carousel slide changes
       // outside pager removed; nested carousels handle their own indicators
     }
 
@@ -710,7 +708,6 @@
 
 
         console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
-        window.updateCardCounts(); // Update card counts after mobile cards are rendered
       }
 
 
@@ -761,61 +758,6 @@
       window.teardownMobileDetailCards = teardownMobileDetailCards;
     })();
 
-    // --- Card Counter System ---
-    (function(){
-      let cardCounterDisplay = null;
 
-      function createCardCounterDisplay(){
-        if(cardCounterDisplay) return; // Already created
 
-        cardCounterDisplay = document.createElement('div');
-        cardCounterDisplay.id = 'cardCounterDisplay';
-        cardCounterDisplay.style.position = 'fixed';
-        cardCounterDisplay.style.bottom = '5px';
-        cardCounterDisplay.style.left = '5px';
-        cardCounterDisplay.style.background = 'rgba(0,0,0,0.7)';
-        cardCounterDisplay.style.color = 'white';
-        cardCounterDisplay.style.padding = '5px 8px';
-        cardCounterDisplay.style.borderRadius = '5px';
-        cardCounterDisplay.style.fontSize = '12px';
-        cardCounterDisplay.style.zIndex = '99999';
-        document.body.appendChild(cardCounterDisplay);
-      }
-
-      function updateCardCounts(){
-        createCardCounterDisplay(); // Ensure display exists
-
-        const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
-
-        if (!isMobileView) {
-          cardCounterDisplay.style.display = 'none';
-          return; // Hide on desktop and exit
-        } else {
-          cardCounterDisplay.style.display = 'block'; // Show on mobile
-        }
-
-        let desktopCardCount = 0;
-        let mobileCardCount = 0;
-
-        // Count all desktop service cards
-        const desktopCards = document.querySelectorAll('.service-card');
-        desktopCardCount = desktopCards.length;
-
-        // Count mobile cards (only if mobile container is present and visible)
-        const mobileContainer = document.querySelector('.mobile-detail-cards');
-        if (mobileContainer && getComputedStyle(mobileContainer).display !== 'none') {
-          const mobileDetailCards = mobileContainer.querySelectorAll('.detail-card');
-          mobileCardCount = mobileDetailCards.length;
-        }
-
-        cardCounterDisplay.textContent = `Cards: Desktop(${desktopCardCount}) Mobile(${mobileCardCount})`;
-      }
-
-      // Initial call and hooks to update
-      document.addEventListener('DOMContentLoaded', updateCardCounts);
-      window.addEventListener('resize', updateCardCounts);
-
-      // Expose globally for direct calls from other functions
-      window.updateCardCounts = updateCardCounts;
-    })();
 })();
