@@ -112,7 +112,7 @@
     async function openDetail(index) {
       if (!detailPanel) return;
       const currentLang = window.getSavedLang() || 'fr'; // Use global getSavedLang
-      const langBucket = await window.getDetails(currentLang); // Use global getDetails
+      const langBucket = window.MaurinexTranslations.serviceDetails[currentLang];
       const data = (langBucket && langBucket[index]) || null;
       if (!data) {
         console.warn('No detail data for index', index, 'lang', currentLang);
@@ -564,8 +564,7 @@
         console.log("[applyPageSpecificTranslations] Refreshing detail panel for language '" + lang + "'");
         const detailTitleEl = document.getElementById('detailTitle');
         const detailContentEl = document.getElementById('detailContent');
-        const dets = await window.getDetails(lang);
-        const item = (dets && dets[openDetailIndex]) || null;
+                  const dets = window.MaurinexTranslations.serviceDetails[lang]; // Updated this line        const item = (dets && dets[openDetailIndex]) || null;
         if (item) {
           const lookup = [translations && translations['detail.title.creative'], translations && translations['detail.title.dev'], translations && translations['detail.title.content']];
           if (detailTitleEl) window.translateWithFlash(detailTitleEl, lookup[openDetailIndex] || item.title || 'Details');
@@ -618,14 +617,7 @@
             cardEl.remove();
         });
 
-        let dets = [];
-        try{
-          dets = await window.getDetails(lang);
-          console.log("[renderMobileDetailCards] Details fetched for '" + lang + "': " + (dets ? dets.length : 'None'));
-        }catch(e){
-          console.error("[renderMobileDetailCards] Error fetching details for '" + lang + "':", e);
-          dets = [];
-        }
+        const dets = window.MaurinexTranslations.serviceDetails[lang];
         if(!Array.isArray(dets) || dets.length === 0) { console.log("[renderMobileDetailCards] No details available for '" + lang + "', exiting."); return; }
 
         // Flatten all services from all categories into a single cards array
