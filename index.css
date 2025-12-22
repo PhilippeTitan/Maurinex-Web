@@ -1,13 +1,13 @@
 body::before {
   content: '';
-      background-image: url("assets/img/download (5).jfif"); /* New mobile background image */  background-repeat: no-repeat;
-  /* nudge the image down by ~5% for visual balance */
+  position: fixed;
+  inset: 0; /* Ensures it covers the whole screen */
+  background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Desktop Image */
+  background-repeat: no-repeat;
   background-position: center 33%;
-  /* render the image slightly smaller (90%) so it appears shrunk without scaling the pseudo-element */
-  background-size:90% auto;
+  background-size:42.5% auto; /* Desktop Size */
   background-attachment: fixed;
   filter: blur(10px) saturate(0.9);
-  /* don't scale the pseudo-element (avoids overflow/scrollbars) */
   transform: none;
   opacity: 0.22;
   pointer-events: none;
@@ -15,18 +15,15 @@ body::before {
 }
 body { background: #000000; } /* Use a solid black background to blend with the blurred logo */
 @media (max-width: 700px) {
-  /* On small/mobile devices use the lightweight JFIF image as a
-     blurred background for better visual continuity on mobile. */
   body::before {
     display: block;
-    background-image: url("assets/img/download (5).jfif"); /* Use optimized JPEG */
+    background-image: url("assets/img/download (5).jfif"); /* Mobile Image */
     background-repeat: no-repeat;
     background-position: center 55%;
-    background-size: 65% auto;
+    background-size: 65% auto; /* Mobile Size */
     background-attachment: scroll;
     filter: blur(12px) saturate(0.9);
     opacity: 0.28;
     pointer-events: none;
   }
-
 }
