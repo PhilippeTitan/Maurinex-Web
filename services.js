@@ -50,14 +50,17 @@
     (function(){
       const container = document.querySelector('.cards-container');
       if(!container) return;
-      container.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, {passive:true});
+      // Only attach touch handlers if not in mobile view
+      if (!document.body.classList.contains('is-mobile')) {
+        container.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, {passive:true});
 
-      container.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-      }, {passive:true});
+        container.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          handleSwipe();
+        }, {passive:true});
+      }
 
       function handleSwipe() {
         // If mobile stacked view is active, do not navigate horizontally — allow vertical scroll only
@@ -70,30 +73,7 @@
       window.handleSwipe = handleSwipe;
     })();
 
-    // Prevent horizontal panning on mobile: if horizontal movement exceeds vertical, block it
-    (function(){
-      let startX = 0, startY = 0;
-      document.addEventListener('touchstart', function(e){
-        if(!document.body.classList.contains('is-mobile')) return;
-        const t = e.touches && e.touches[0];
-        if(!t) return;
-        startX = t.clientX; startY = t.clientY;
-      }, {passive:true});
 
-      // Removed touchmove preventDefault to allow natural scrolling behavior on mobile.
-      // The intention was to prevent horizontal panning, but it interfered with vertical scrolling.
-      // document.addEventListener('touchmove', function(e){
-      //   if(!document.body.classList.contains('is-mobile')) return;
-      //   const t = e.touches && e.touches[0];
-      //   if(!t) return;
-      //   const dx = Math.abs(t.clientX - startX);
-      //   const dy = Math.abs(t.clientY - startY);
-      //   if(dx > dy && dx > 8){
-      //     // horizontal intent — prevent default to avoid sideways panning
-      //     e.preventDefault();
-      //   }
-      // }, {passive:false});
-    })();
 
     const detailPanel = document.getElementById('detailPanel');
     const detailContent = document.getElementById('detailContent');
