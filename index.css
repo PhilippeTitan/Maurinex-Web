@@ -1,7 +1,6 @@
 body::before {
   content: '';
-  background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Use optimized JPEG */
-  background-repeat: no-repeat;
+      background-image: url("assets/img/download (5).jfif"); /* New mobile background image */  background-repeat: no-repeat;
   /* nudge the image down by ~5% for visual balance */
   background-position: center 33%;
   /* render the image slightly smaller (90%) so it appears shrunk without scaling the pseudo-element */
@@ -20,7 +19,7 @@ body { background: #000000; } /* Use a solid black background to blend with the 
      blurred background for better visual continuity on mobile. */
   body::before {
     display: block;
-    background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Use optimized JPEG */
+    background-image: url("assets/img/download (5).jfif"); /* Use optimized JPEG */
     background-repeat: no-repeat;
     background-position: center 55%;
     background-size: 65% auto;
