@@ -1,7 +1,6 @@
 body::before {
   content: '';
-  position: fixed;
-  background-image: url("assets/img/Maurinex_Logo.webp"), url("assets/img/Maurinex Logo.jpeg"); /* WebP first, then JPEG fallback */
+  background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Use optimized JPEG */
   background-repeat: no-repeat;
   /* nudge the image down by ~5% for visual balance */
   background-position: center 33%;
@@ -21,7 +20,7 @@ body { background: transparent; } /* Ensure body is transparent to show body::be
      blurred background for better visual continuity on mobile. */
   body::before {
     display: block;
-    background-image: url("assets/img/Maurinex_Logo.webp"), url("assets/img/Maurinex Logo.jpeg"); /* WebP first, then JPEG fallback */
+    background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Use optimized JPEG */
     background-repeat: no-repeat;
     background-position: center 55%;
     background-size: cover;
