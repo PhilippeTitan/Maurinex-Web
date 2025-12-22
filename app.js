@@ -181,7 +181,6 @@
     }
   });
 
-  window.getTranslations = getTranslations;
   window.setSavedLang = setSavedLang;
   window.getSavedLang = getSavedLang;
   window.applyLang = applyLang;
