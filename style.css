@@ -326,25 +326,28 @@ body.is-mobile .menu-hex { display: block; }
   z-index: 3;
 }
 
-.menu-hex button::before{ 
-  content: ''; 
-  position: absolute; 
-  inset: -100%; 
-  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700); 
-  opacity: 0.6; 
-  z-index: 1; 
-  pointer-events:none; 
+.menu-hex button::before{
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+  animation: langRotate 3s linear infinite; /* Added animation */
+  opacity: 0.6;
+  z-index: 1;
+  pointer-events:none;
+}
+.menu-hex button::after{
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: rgba(10,10,10,0.95);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  transition: all 0.3s ease; /* Added transition */
+  z-index:2;
 }
 
-.menu-hex button::after{ 
-  content: ''; 
-  position: absolute; 
-  inset: 4px; 
-  background: rgba(10,10,10,0.95); 
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
-  z-index:2; 
-}
-
+.menu-hex button:hover::before { animation-duration: 1s; opacity: 1; }
+.menu-hex button:hover::after { inset: 6px; }
 .menu-hex button span { 
   position: relative; 
   z-index: 10; 
