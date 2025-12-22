@@ -14,19 +14,7 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact.css">
-  <script>
-    // warm translations into sessionStorage early to reduce flicker on navigation
-    (function(){
-      try{
-        const saved = (function(){ try{ return localStorage.getItem('siteLang'); }catch(e){return null;} })() || (function(){ const m=document.cookie.match(/(?:^|; )siteLang=([^;]+)/); return m?m[1]:null; })();
-        if(!saved) return;
-        const key = 'translations_' + saved;
-        if(sessionStorage.getItem(key)) return;
-        fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) throw new Error('no'); return r.json(); }).then(j=>{ try{ sessionStorage.setItem(key, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
-      }catch(e){}
-    })();
-    </script>
-    <style id="normalize-header">
+      <style id="normalize-header">
       /* Shared header normalization: keeps brand and hex controls vertically aligned */
       .brand { left: 1rem; top: 1rem; }
       .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
@@ -76,6 +64,7 @@
 
 
 
+  <script src="translations/all.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
