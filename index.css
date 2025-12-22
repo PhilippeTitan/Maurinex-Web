@@ -5,7 +5,7 @@ body::before {
   background-image: url("assets/img/Maurinex_Logo_optimized.jpeg"); /* Desktop Image */
   background-repeat: no-repeat;
   background-position: center 33%;
-  background-size:42.5% auto; /* Desktop Size */
+  background-size:60% auto; /* Desktop Size - zoomed in */
   background-attachment: fixed;
   filter: blur(10px) saturate(0.9);
   transform: none;
