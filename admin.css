@@ -1,7 +1,7 @@
 /* General Admin Body */
 .admin-body {
-    opacity: 1 !important; /* OVERRIDE: Fixes invisibility from global style.css */
-    background: #1a1a1a;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
     color: #f5f5f5;
 }
 
@@ -10,97 +10,160 @@
     justify-content: flex-start;
 }
 
-/* Hidden Utility Class */
-.hidden {
-    display: none !important;
-}
-
 .admin-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2rem;
-    background: rgba(0, 0, 0, 0.7);
+    padding: 1.25rem 2rem;
+    background: rgba(0, 0, 0, 0.8);
     border-bottom: 2px solid #d4850f;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
     z-index: 1100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .admin-header h1 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     margin: 0;
-    background: none;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: unset;
-    color: #ffd700;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 1rem;
 }
 
 .admin-actions .action-button {
-    background-color: #4a90e2;
+    background: linear-gradient(135deg, #4a90e2, #357abd);
     color: white;
     border: none;
-    padding: 0.6rem 1.2rem;
-    border-radius: 4px;
-    font-size: 0.9rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s;
-    margin-left: 1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-actions .action-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.admin-actions .action-button:hover::before {
+    opacity: 1;
+}
+
+.admin-actions .action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
 }
 
 .admin-actions .action-button.save {
-    background-color: #48bb78;
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
 }
+
 .admin-actions .action-button.save:hover {
-    background-color: #38a169;
-}
-.admin-actions .action-button:hover {
-    background-color: #357abd;
+    box-shadow: 0 6px 20px rgba(72, 187, 120, 0.5);
 }
 
-
-/* Make service cards clickable/editable */
+/* Service Cards - Enhanced */
 .service-card {
     cursor: pointer;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-card:hover {
+    transform: scale(1.02);
+    border-color: #ff8c00;
+    box-shadow: 0 25px 70px rgba(212, 133, 15, 0.4);
 }
 
 .service-card:hover::after {
-    content: 'Click to View/Edit'; /* Updated text */
+    content: '✏️ Click to Edit';
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: #ffd700;
     font-size: 1.5rem;
-    font-weight: bold;
+    font-weight: 700;
     border-radius: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
 }
 
-/* Modal Styles - Generic */
+/* Modal Backdrop */
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
+.modal-backdrop.active {
+    opacity: 1;
+}
+
+/* Modal Base */
 .modal {
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.95);
-    background: #1e1e1e;
-    border: 2px solid #d4850f;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transform: translate(-50%, -50%) scale(0.9);
+    background: linear-gradient(135deg, #1e1e1e 0%, #1a1410 100%);
+    border: 2px solid rgba(212, 133, 15, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
     z-index: 2001;
     display: flex;
     flex-direction: column;
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modal.active {
@@ -113,121 +176,376 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid #333;
+    padding: 1.5rem 2rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 2px solid rgba(212, 133, 15, 0.3);
+    border-radius: 16px 16px 0 0;
 }
 
 .modal-header h2 {
     margin: 0;
-    font-size: 1.2rem;
-    color: #ffd700;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 .modal-close {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 2rem;
+    background: transparent;
+    border: 2px solid rgba(212, 133, 15, 0.3);
+    color: #ffd700;
+    font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: #ff8c00;
+    transform: rotate(90deg);
 }
 
 .modal-content {
-    padding: 1.5rem;
+    padding: 2rem;
     overflow-y: auto;
+    max-height: calc(80vh - 200px);
+}
+
+/* Custom Scrollbar for Modal */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #ff8c00, #ff6b35);
 }
 
 .modal-footer {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid #333;
+    padding: 1.5rem 2rem;
+    border-top: 2px solid rgba(212, 133, 15, 0.3);
     display: flex;
     justify-content: space-between;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 0 0 16px 16px;
 }
 
 .modal-footer .delete {
-    background-color: #e53e3e;
-}
-.modal-footer .delete:hover {
-    background-color: #c53030;
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
 }
 
-/* Specific styles for Detail View Modal */
+.modal-footer .delete:hover {
+    box-shadow: 0 6px 20px rgba(229, 62, 62, 0.5);
+}
+
+/* Modal Size Variants */
 #detail-view-modal {
     width: 90%;
-    max-width: 1100px; /* Similar to main site's detail panel */
-    height: 80vh; /* Fixed height for consistent look */
+    max-width: 1100px;
+    height: 80vh;
 }
 
-/* Specific styles for Service Edit Modal */
 #service-edit-modal {
     width: 90%;
-    max-width: 600px; /* Smaller for single service editing */
+    max-width: 650px;
     max-height: 90vh;
 }
 
-/* Form Group styles within Modal */
+/* Form Groups - Enhanced */
 .form-group {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: #ff8c00;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: #ffd700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .form-group input[type="text"],
 .form-group textarea {
     width: 100%;
-    padding: 0.75rem;
-    background: #111;
-    border: 1px solid #444;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(212, 133, 15, 0.3);
     color: #f5f5f5;
-    border-radius: 4px;
+    border-radius: 8px;
     font-size: 1rem;
     box-sizing: border-box;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff8c00;
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
 }
 
 .form-group textarea {
-    min-height: 100px;
+    min-height: 120px;
     resize: vertical;
+}
+
+/* Category Edit Section */
+.category-edit-section {
+    padding: 1.5rem;
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid rgba(212, 133, 15, 0.2);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.category-edit-section h3 {
+    color: #ff8c00;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Admin Detail Cards Wrapper */
+.admin-detail-cards-wrapper {
+    margin-top: 2rem;
+}
+
+.admin-detail-cards-wrapper h3 {
+    color: #ff8c00;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Admin Editable Cards */
+.admin-editable-card {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(212, 133, 15, 0.2);
+    border-left: 4px solid #ff8c00;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.admin-editable-card:hover {
+    background: rgba(0, 0, 0, 0.5);
+    border-left-color: #ffd700;
+    transform: translateX(4px);
+    box-shadow: 0 8px 25px rgba(212, 133, 15, 0.2);
+}
+
+/* Admin Detail Card Actions */
+.admin-detail-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(212, 133, 15, 0.1);
+}
+
+.detail-card .admin-edit-button,
+.detail-card .admin-delete-button {
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-card .admin-edit-button {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    box-shadow: 0 3px 10px rgba(72, 187, 120, 0.3);
+}
+
+.detail-card .admin-edit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 187, 120, 0.5);
+}
+
+.detail-card .admin-delete-button {
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    color: white;
+    box-shadow: 0 3px 10px rgba(229, 62, 62, 0.3);
+}
+
+.detail-card .admin-delete-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 62, 62, 0.5);
+}
+
+/* Add Service Button */
+.add-service-button {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.add-service-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
 }
 
 /* Login Form Styles */
 #login-container {
-    max-width: 400px;
+    max-width: 450px;
     margin: 5rem auto;
-    padding: 2rem;
-    background-color: #111;
-    border: 1px solid #333;
-    border-radius: 8px;
+    padding: 3rem;
+    background: linear-gradient(135deg, #1e1e1e, #1a1410);
+    border: 2px solid rgba(212, 133, 15, 0.5);
+    border-radius: 16px;
     text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+#login-container h1 {
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+#login-container label {
+    display: block;
+    text-align: left;
+    margin-bottom: 0.75rem;
+    color: #ffd700;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+#login-container input[type="password"] {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(212, 133, 15, 0.3);
+    color: #f5f5f5;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+#login-container input[type="password"]:focus {
+    outline: none;
+    border-color: #ff8c00;
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
+}
+
+#login-container button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+#login-container button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
 }
 
 .error-message {
-    color: #e53e3e;
+    color: #ff6b6b;
     margin-top: 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 .status-message {
     text-align: center;
-    margin-top: 1rem;
-    font-weight: 500;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-weight: 600;
     color: #48bb78;
+    background: rgba(72, 187, 120, 0.1);
+    border: 1px solid rgba(72, 187, 120, 0.3);
+    border-radius: 8px;
 }
 
-/* Make admin page responsive */
-@media (max-width: 700px) {
+/* Mobile Responsive Styles */
+ @media (max-width: 700px) {
     .admin-body {
         padding: 0.5rem;
     }
+    
     .admin-header {
         flex-direction: column;
         gap: 1rem;
+        padding: 1rem;
     }
+    
+    .admin-header h1 {
+        font-size: 1.3rem;
+    }
+    
+    .admin-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .admin-actions .action-button {
+        width: 100%;
+    }
+    
     .cards-container {
-        /* In mobile, we want a scrollable list, not a carousel */
         transform: none;
         perspective: none;
         min-height: unset;
@@ -236,73 +554,48 @@
         gap: 1rem;
         padding: 1rem;
     }
+    
     .service-card {
-        position: static;
-        width: 100%;
-        height: auto;
-        transform: none !important; /* Important to override carousel styles */
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
         opacity: 1 !important;
         filter: none !important;
     }
+    
     .service-card:hover::after {
         border-radius: 12px;
+        font-size: 1.2rem;
     }
 
-    /* Modal responsiveness */
     .modal {
         width: 95%;
         max-width: unset;
+        max-height: 90vh;
     }
-}
-
-/* Styles for "Add Service" Button inside modal */
-.add-service-button {
-    background-color: #4a90e2;
-    color: white;
-    border: none;
-    padding: 0.6rem 1.2rem;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    margin-top: 1rem;
-}
-.add-service-button:hover {
-    background-color: #357abd;
-}
-
-.detail-card .admin-edit-button {
-    background-color: #28a745;
-    color: white;
-    border: none;
-    padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    margin-top: 0.5rem;
-    margin-right: 0.5rem;
-}
-.detail-card .admin-edit-button:hover {
-    background-color: #218838;
-}
-.detail-card .admin-delete-button {
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    margin-top: 0.5rem;
-}
-.detail-card .admin-delete-button:hover {
-    background-color: #c82333;
-}
-
-.admin-detail-card-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 0.8rem;
+    
+    .modal-header,
+    .modal-content,
+    .modal-footer {
+        padding: 1rem;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.1rem;
+    }
+    
+    #login-container {
+        margin: 2rem auto;
+        padding: 2rem 1.5rem;
+    }
+    
+    .admin-detail-card-actions {
+        flex-direction: column;
+    }
+    
+    .detail-card .admin-edit-button,
+    .detail-card .admin-delete-button {
+        width: 100%;
+    }
 }
