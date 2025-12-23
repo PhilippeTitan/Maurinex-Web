@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    console.log('admin.js: DOMContentLoaded fired.');
+
     // --- Constants & State ---
     const ADMIN_PASSWORD = 'maurinexadmin';
     const API_ENDPOINT = '/api/update-translations';
@@ -53,18 +55,32 @@ document.addEventListener('DOMContentLoaded', () => {
         cardsContainer.innerHTML = '<p>Loading content...</p>';
         try {
             // Data is already available from the script tag in admin.html
+            console.log('initializeApp: window.MaurinexTranslations before assignment:', window.MaurinexTranslations);
             originalTranslationsData = window.MaurinexTranslations;
             if (!originalTranslationsData) throw new Error('Translations object not found.');
+            console.log('initializeApp: originalTranslationsData after assignment:', originalTranslationsData);
             
+            console.log('Calling setupDeviceClass');
             setupDeviceClass(); // This will trigger renderAdminUI on initial setup
         } catch (error) {
-            console.error('Error loading or parsing translations:', error);
+            console.error('Error loading or parsing translations in initializeApp:', error);
             cardsContainer.innerHTML = `<p class="error-message">Could not load content. See console.</p>`;
         }
     }
 
     // --- Main Admin UI Rendering (Category Cards) ---
     function renderAdminUI() {
+        console.log('renderAdminUI: Called.');
+        console.log('renderAdminUI: originalTranslationsData:', originalTranslationsData);
+        console.log('renderAdminUI: currentEditLang:', currentEditLang);
+        if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
+             console.error('renderAdminUI: originalTranslationsData or serviceDetails is missing/null.');
+             cardsContainer.innerHTML = `<p class="error-message">Error rendering UI: Translations data not loaded correctly.</p>`;
+             return;
+        }
+        console.log('renderAdminUI: serviceDetails for currentEditLang:', originalTranslationsData.serviceDetails[currentEditLang]);
+
+
         const lang = currentEditLang;
         const serviceCategories = originalTranslationsData.serviceDetails[lang] || [];
         cardsContainer.innerHTML = ''; // Clear existing cards
@@ -143,7 +159,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Detail View Modal Logic (Adapted from services.js detail panel) ---
     function openDetailViewModal(lang, catIndex) {
-        const category = originalTranslationsData.serviceDetails[lang][catIndex];
+        console.log('openDetailViewModal: Called with lang:', lang, 'catIndex:', catIndex);
+        console.log('openDetailViewModal: originalTranslationsData:', originalTranslationsData);
+        console.log('openDetailViewModal: originalTranslationsData.serviceDetails:', originalTranslationsData ? originalTranslationsData.serviceDetails : 'originalTranslationsData is null');
+        console.log('openDetailViewModal: originalTranslationsData.serviceDetails[lang]:', originalTranslationsData && originalTranslationsData.serviceDetails ? originalTranslationsData.serviceDetails[lang] : 'serviceDetails[lang] is null/undefined');
+        const category = originalTranslationsData.serviceDetails[lang][catIndex]; // LINE 146
+        console.log('openDetailViewModal: Category object after line 146:', category);
+
         detailViewTitle.textContent = `Editing: ${category.category_title} (${lang.toUpperCase()})`;
         detailViewContent.innerHTML = '';
 
@@ -250,14 +272,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function closeServiceEditModal() {
+        console.log('closeServiceEditModal: Called.');
+        const lang = serviceEditModal.dataset.lang;
+        const catIndex = parseInt(serviceEditModal.dataset.catIndex);
+        console.log('closeServiceEditModal: Calling openDetailViewModal with lang:', lang, 'catIndex:', catIndex);
+        console.log('closeServiceEditModal: originalTranslationsData.serviceDetails exists?', originalTranslationsData && originalTranslationsData.serviceDetails);
+
         serviceEditModal.classList.remove('active');
         setTimeout(() => {
             serviceEditModal.classList.add('hidden');
             serviceEditBackdrop.classList.add('hidden');
         }, 300);
         // Re-render the detail view modal content to show updated service
-        const lang = serviceEditModal.dataset.lang;
-        const catIndex = parseInt(serviceEditModal.dataset.catIndex);
         openDetailViewModal(lang, catIndex);
     }
 
@@ -409,7 +435,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function setProperty(obj, path, value) {
         const keys = path.split('.');
         let current = obj;
-        for (let i = 0; i < keys.length; i++) {
+        for (let i = 0; i < keys.length;
+ i++) {
             const key = keys[i];
             if (i === keys.length - 1) {
                 current[key] = value;
@@ -425,9 +452,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Device Class Helper (Adapted from app.js) ---
     function setupDeviceClass() {
+        console.log('setupDeviceClass: Called.');
         const update = () => {
             const isMobile = window.matchMedia('(max-width: 700px)').matches;
             document.body.classList.toggle('is-mobile', isMobile);
+            console.log('setupDeviceClass: Calling renderAdminUI');
             renderAdminUI(); // Re-render main categories when device type changes
         };
         let resizeTimer;
