@@ -1,4 +1,4 @@
-const fetch = require('node-fetch');
+
 
 // The main handler for the Netlify function
 exports.handler = async (event) => {
