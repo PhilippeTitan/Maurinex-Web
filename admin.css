@@ -10,6 +10,11 @@
     justify-content: flex-start;
 }
 
+/* Hidden Utility Class */
+.hidden {
+    display: none !important;
+}
+
 .admin-header {
     display: flex;
     justify-content: space-between;

@@ -40,8 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (e.target.password.value === ADMIN_PASSWORD) {
-            loginContainer.style.display = 'none';
-            editorContainer.style.display = 'block';
+            loginContainer.classList.add('hidden');
+            editorContainer.classList.remove('hidden');
             initializeApp();
         } else {
             loginError.textContent = 'Incorrect password.';
@@ -207,16 +207,16 @@ document.addEventListener('DOMContentLoaded', () => {
         detailViewModal.dataset.lang = lang;
         detailViewModal.dataset.catIndex = catIndex;
         
-        detailViewModal.style.display = 'flex';
-        detailViewBackdrop.style.display = 'block';
+        detailViewModal.classList.remove('hidden');
+        detailViewBackdrop.classList.remove('hidden');
         setTimeout(() => detailViewModal.classList.add('active'), 10);
     }
 
     function closeDetailViewModal() {
         detailViewModal.classList.remove('active');
         setTimeout(() => {
-            detailViewModal.style.display = 'none';
-            detailViewBackdrop.style.display = 'none';
+            detailViewModal.classList.add('hidden');
+            detailViewBackdrop.classList.add('hidden');
         }, 300);
         renderAdminUI(); // Re-render main categories in case any category properties were edited
     }
@@ -244,16 +244,16 @@ document.addEventListener('DOMContentLoaded', () => {
         serviceEditModal.dataset.catIndex = catIndex;
         serviceEditModal.dataset.serviceIndex = serviceIndex;
 
-        serviceEditModal.style.display = 'flex';
-        serviceEditBackdrop.style.display = 'block';
+        serviceEditModal.classList.remove('hidden');
+        serviceEditBackdrop.classList.remove('hidden');
         setTimeout(() => serviceEditModal.classList.add('active'), 10);
     }
 
     function closeServiceEditModal() {
         serviceEditModal.classList.remove('active');
         setTimeout(() => {
-            serviceEditModal.style.display = 'none';
-            serviceEditBackdrop.style.display = 'none';
+            serviceEditModal.classList.add('hidden');
+            serviceEditBackdrop.classList.add('hidden');
         }, 300);
         // Re-render the detail view modal content to show updated service
         const lang = serviceEditModal.dataset.lang;
