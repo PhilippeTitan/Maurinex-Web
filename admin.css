@@ -3,11 +3,14 @@
     opacity: 1 !important;
     background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
     color: #f5f5f5;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* Override main site styles for admin context */
 .admin-body main {
     justify-content: flex-start;
+    padding-top: 7rem;
 }
 
 .admin-header {
@@ -19,8 +22,10 @@
     border-bottom: 2px solid #d4850f;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1100;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }

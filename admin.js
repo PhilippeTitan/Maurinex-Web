@@ -49,11 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Hide and make inert for other elements using direct style manipulation
     if (editorContainer) { 
-        editorContainer.classList.add('hidden'); // Keep for consistency, but rely on style
+        editorContainer.classList.add('hidden'); 
         editorContainer.inert = true; 
         editorContainer.style.visibility = 'hidden';
-        editorContainer.style.height = '0px';
-        editorContainer.style.overflow = 'hidden'; // Add overflow hidden to prevent content spilling
+        // editorContainer.style.height = '0px'; // REMOVED
+        // editorContainer.style.overflow = 'hidden'; // REMOVED
     } 
     if (detailViewModal) { 
         detailViewModal.classList.add('hidden'); 
@@ -100,6 +100,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- Debug Logging after Critical Elements Check ---
+    logElementStatus(loginContainer, 'Initial State: loginContainer');
+    logElementStatus(editorContainer, 'Initial State: editorContainer');
+    logElementStatus(document.querySelector('.admin-header'), 'Initial State: .admin-header');
+    logElementStatus(document.querySelector('.admin-body main'), 'Initial State: .admin-body main');
+    logElementStatus(document.body, 'Initial State: document.body');
+
 
     // --- Login ---
     loginForm.addEventListener('submit', (e) => {
@@ -107,12 +114,24 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target.password.value === ADMIN_PASSWORD) {
             loginContainer.classList.add('hidden');
             loginContainer.inert = true; // Make login container inert after successful login
+            loginContainer.style.visibility = 'hidden';
+            loginContainer.style.height = '0px';
+            loginContainer.style.overflow = 'hidden';
             editorContainer.classList.remove('hidden');
-            editorContainer.inert = false;
+            editorContainer.inert = false; // Make interactive
             editorContainer.style.visibility = '';
-            editorContainer.style.height = '';
-            editorContainer.style.overflow = ''; // Make interactive
+            // editorContainer.style.height = ''; // REMOVED
+            // editorContainer.style.overflow = ''; // REMOVED
             initializeApp();
+
+            // --- Debug Logging after successful login ---
+            setTimeout(() => { // Log after a short delay to allow DOM to settle
+                logElementStatus(loginContainer, 'After Login: loginContainer (should be hidden)');
+                logElementStatus(editorContainer, 'After Login: editorContainer (should be visible)');
+                logElementStatus(document.querySelector('.admin-header'), 'After Login: .admin-header');
+                logElementStatus(document.querySelector('.admin-body main'), 'After Login: .admin-body main');
+                logElementStatus(document.body, 'After Login: document.body');
+            }, 100);
         } else {
             loginError.textContent = 'Incorrect password.';
         }
@@ -596,5 +615,33 @@ document.addEventListener('DOMContentLoaded', () => {
             resizeTimer = setTimeout(update, 100);
         });
         update();
+    }
+
+    // --- Debug Logging Utility Function ---
+    function logElementStatus(element, message) {
+        if (!element) {
+            console.warn(`logElementStatus: Element not found for message: "${message}"`);
+            return;
+        }
+        const rect = element.getBoundingClientRect();
+        const computedStyle = window.getComputedStyle(element);
+
+        console.log(`--- ${message} ---`);
+        console.log(`  ID/Class: ${element.id || element.className}`);
+        console.log(`  Position: (Top: ${rect.top}, Left: ${rect.left}, Width: ${rect.width}, Height: ${rect.height})`);
+        console.log(`  Computed Styles:`);
+        console.log(`    display: ${computedStyle.display}`);
+        console.log(`    position: ${computedStyle.position}`);
+        console.log(`    top: ${computedStyle.top}`);
+        console.log(`    left: ${computedStyle.left}`);
+        console.log(`    right: ${computedStyle.right}`);
+        console.log(`    paddingTop: ${computedStyle.paddingTop}`);
+        console.log(`    visibility: ${computedStyle.visibility}`);
+        console.log(`    height: ${computedStyle.height}`);
+        console.log(`    overflow: ${computedStyle.overflow}`);
+        console.log(`    opacity: ${computedStyle.opacity}`);
+        console.log(`    zIndex: ${computedStyle.zIndex}`);
+        console.log(`    transform: ${computedStyle.transform}`);
+        console.log('--------------------');
     }
 });
