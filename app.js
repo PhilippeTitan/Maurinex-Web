@@ -1,4 +1,3 @@
-
 // --- Common Utility Functions ---
 (function(){
   function shouldReduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
@@ -322,4 +321,31 @@
   }
   window.addEventListener('resize', updateDeviceClass);
   window.updateDeviceClass = updateDeviceClass; // Expose globally
+})();
+
+// --- Admin Panel Easter Egg ---
+(function() {
+    document.addEventListener('DOMContentLoaded', () => {
+        const brandLogo = document.querySelector('.brand');
+        if (brandLogo) {
+            let clickCount = 0;
+            let clickTimer = null;
+
+            brandLogo.addEventListener('click', () => {
+                clickCount++;
+                
+                if (clickTimer) {
+                    clearTimeout(clickTimer);
+                }
+                
+                clickTimer = setTimeout(() => {
+                    clickCount = 0;
+                }, 2000); // Reset after 2 seconds of inactivity
+
+                if (clickCount === 7) {
+                    window.location.href = '/admin.html';
+                }
+            });
+        }
+    });
 })();
