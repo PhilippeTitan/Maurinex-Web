@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loginContainer.style.visibility = 'hidden';
             loginContainer.style.height = '0px';
             loginContainer.style.overflow = 'hidden';
+            loginContainer.style.display = 'none'; // Add this line to remove it from flow
             editorContainer.classList.remove('hidden');
             editorContainer.inert = false; // Make interactive
             editorContainer.style.visibility = '';
