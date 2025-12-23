@@ -20,37 +20,49 @@
         </form>
     </div>
 
-    <div id="editor-container" style="display: none;">
+    <div id="editor-container" class="hidden">
         <header class="admin-header">
             <h1>Content Editor</h1>
             <div class="admin-actions">
-                <button id="add-category-button" class="action-button">Add Category</button>
+                <button id="add-category-button" class="action-button">Add New Category</button>
                 <button id="save-all-button" class="action-button save">Save All Changes</button>
             </div>
         </header>
         
         <main>
             <div class="cards-container">
-                <!-- Service cards will be dynamically generated here -->
+                <!-- Service category cards will be dynamically generated here -->
             </div>
         </main>
         
         <div id="save-status" class="status-message"></div>
     </div>
 
-    <!-- Modal for Editing -->
-    <div id="edit-modal-backdrop" class="modal-backdrop" style="display: none;"></div>
-    <div id="edit-modal" class="modal" style="display: none;">
+    <!-- Modal for Detail View -->
+    <div id="detail-view-backdrop" class="modal-backdrop hidden"></div>
+    <div id="detail-view-modal" class="modal hidden">
         <div class="modal-header">
-            <h2 id="modal-title">Edit Content</h2>
-            <button id="modal-close-button" class="modal-close">&times;</button>
+            <h2 id="detail-view-title">Category Details</h2>
+            <button id="detail-view-close-button" class="modal-close">&times;</button>
         </div>
-        <div id="modal-content" class="modal-content">
-            <!-- Form content will be dynamically generated here -->
+        <div id="detail-view-content" class="modal-content">
+            <!-- Admin detail cards will be rendered here -->
+        </div>
+    </div>
+    
+    <!-- Modal for Editing a Single Service -->
+    <div id="service-edit-backdrop" class="modal-backdrop hidden"></div>
+    <div id="service-edit-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2 id="service-edit-title">Edit Service</h2>
+            <button id="service-edit-close-button" class="modal-close">&times;</button>
+        </div>
+        <div id="service-edit-content" class="modal-content">
+            <!-- Form for a single service will be generated here -->
         </div>
         <div class="modal-footer">
-            <button id="modal-delete-button" class="action-button delete">Delete</button>
-            <button id="modal-save-button" class="action-button save">Apply Changes</button>
+            <button id="service-delete-button" class="action-button delete">Delete Service</button>
+            <button id="service-save-button" class="action-button save">Apply Changes</button>
         </div>
     </div>
 
