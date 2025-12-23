@@ -38,29 +38,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceDeleteButton = document.getElementById('service-delete-button');
     const serviceEditCloseButton = document.getElementById('service-edit-close-button');
     
-    // --- Check initial visibility of elements that should be hidden ---
-    const checkInitialVisibility = () => {
-        const checkElements = [
-            { id: 'editor-container', el: editorContainer },
-            { id: 'detail-view-modal', el: detailViewModal },
-            { id: 'detail-view-backdrop', el: detailViewBackdrop },
-            { id: 'service-edit-modal', el: serviceEditModal },
-            { id: 'service-edit-backdrop', el: serviceEditBackdrop }
-        ];
-        checkElements.forEach(item => {
-            if (item.el && !item.el.classList.contains('hidden') && window.getComputedStyle(item.el).display !== 'none') {
-                console.warn(`admin.js: WARNING: Element #${item.id} should be hidden but is visible! Check CSS loading/caching.`);
-            }
-        });
+    // --- NEW LOGIC: Initialize inert state for elements that should be hidden ---
+    // Ensure login is visible and interactive
+    if (loginContainer) { loginContainer.classList.remove('hidden'); loginContainer.inert = false; } 
+
+    // Hide and make inert for other elements
+    if (editorContainer) { editorContainer.classList.add('hidden'); editorContainer.inert = true; } 
+    if (detailViewModal) { detailViewModal.classList.add('hidden'); detailViewModal.inert = true; }
+    if (detailViewBackdrop) { detailViewBackdrop.classList.add('hidden'); detailViewBackdrop.inert = true; }
+    if (serviceEditModal) { serviceEditModal.classList.add('hidden'); serviceEditModal.inert = true; }
+    if (serviceEditBackdrop) { serviceEditBackdrop.classList.add('hidden'); serviceEditBackdrop.inert = true; }
+    // --- END NEW ---
+
+    // --- Critical Elements Check (simplified logs) ---
+    const criticalElements = {
+        'loginContainer': loginContainer, 'loginForm': loginForm, 'editorContainer': editorContainer,
+        'detailViewBackdrop': detailViewBackdrop, 'detailViewModal': detailViewModal, 'detailViewCloseButton': detailViewCloseButton,
+        'serviceEditBackdrop': serviceEditBackdrop, 'serviceEditModal': serviceEditModal, 'serviceEditCloseButton': serviceEditCloseButton,
+        'saveStatus': saveStatus 
     };
-    checkInitialVisibility(); // Check immediately on DOMContentLoaded
+    for (const key in criticalElements) {
+        if (!criticalElements[key]) {
+            console.error(`admin.js: ERROR: Critical DOM element '${key}' not found! This will likely cause issues.`);
+        } else {
+             console.log(`admin.js: Element '${key}' found.`);
+        }
+    }
+
 
     // --- Login ---
     loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (e.target.password.value === ADMIN_PASSWORD) {
             loginContainer.classList.add('hidden');
+            loginContainer.inert = true; // Make login container inert after successful login
             editorContainer.classList.remove('hidden');
+            editorContainer.inert = false; // Make interactive
             initializeApp();
         } else {
             loginError.textContent = 'Incorrect password.';
@@ -71,14 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
     async function initializeApp() {
         cardsContainer.innerHTML = '<p>Loading content...</p>';
         try {
-            // Data is already available from the script tag in admin.html
-            console.log('initializeApp: window.MaurinexTranslations before assignment:', window.MaurinexTranslations);
             originalTranslationsData = window.MaurinexTranslations;
             if (!originalTranslationsData) throw new Error('Translations object not found.');
-            console.log('initializeApp: originalTranslationsData after assignment:', originalTranslationsData);
             
-            console.log('Calling setupDeviceClass');
-            setupDeviceClass(); // This will trigger renderAdminUI on initial setup
+            setupDeviceClass();
         } catch (error) {
             console.error('Error loading or parsing translations in initializeApp:', error);
             cardsContainer.innerHTML = `<p class="error-message">Could not load content. See console.</p>`;
@@ -87,20 +96,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Main Admin UI Rendering (Category Cards) ---
     function renderAdminUI() {
-        console.log('renderAdminUI: Called.');
-        console.log('renderAdminUI: originalTranslationsData:', originalTranslationsData);
-        console.log('renderAdminUI: currentEditLang:', currentEditLang);
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
              console.error('renderAdminUI: originalTranslationsData or serviceDetails is missing/null. Aborting renderAdminUI.');
              cardsContainer.innerHTML = `<p class="error-message">Error rendering UI: Translations data not loaded correctly.</p>`;
              return;
         }
-        console.log('renderAdminUI: serviceDetails for currentEditLang:', originalTranslationsData.serviceDetails[currentEditLang]);
-
-
         const lang = currentEditLang;
         const serviceCategories = originalTranslationsData.serviceDetails[lang] || [];
-        cardsContainer.innerHTML = ''; // Clear existing cards
+        cardsContainer.innerHTML = '';
 
         if (serviceCategories.length === 0) {
             cardsContainer.innerHTML = `<p style="text-align: center; margin-top: 2rem;">No service categories found. Add one!</p>`;
@@ -115,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let itemsHtml = (category.services || []).map(service => `
                 <div class="service-item">
                     <div class="service-title">${service.h3 || ''}</div>
-                    <p class="service-desc">${service.summary || ''}</p>
+                    <p>${service.summary || ''}</p>
                 </div>
             `).join('');
 
@@ -132,12 +135,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Main UI Carousel Logic (Adapted from services.js) ---
     function initCarousel() {
-        // Clear previous event listeners by cloning nodes and re-attaching
         const oldCards = Array.from(cardsContainer.querySelectorAll('.service-card'));
         oldCards.forEach(oldCard => {
             const newCard = oldCard.cloneNode(true);
             oldCard.parentNode.replaceChild(newCard, oldCard);
-            // Re-attach listener
             const lang = newCard.dataset.lang;
             const catIndex = parseInt(newCard.dataset.catIndex);
             newCard.addEventListener('click', () => openDetailViewModal(lang, catIndex));
@@ -152,16 +153,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateCards() {
-        if (document.body.classList.contains('is-mobile')) return; // Carousel only on desktop
-        if (!cards.length) return;
-        cards.forEach((card, index) => {
-            card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
-            if (index === currentIndex) card.classList.add('active');
-            else if (index === (currentIndex - 1 + totalCards) % totalCards) card.classList.add('prev');
-            else if (index === (currentIndex + 1) % totalCards) card.classList.add('next');
-            else if (index < currentIndex) card.classList.add('hidden');
-            else card.classList.add('hidden-right');
-        });
+        if (!document.body.classList.contains('is-mobile')) { // Only update if not mobile (carousel)
+            if (!cards.length) return;
+            cards.forEach((card, index) => {
+                card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
+                if (index === currentIndex) card.classList.add('active');
+                else if (index === (currentIndex - 1 + totalCards) % totalCards) card.classList.add('prev');
+                else if (index === (currentIndex + 1) % totalCards) card.classList.add('next');
+                else if (index < currentIndex) card.classList.add('hidden');
+                else card.classList.add('hidden-right');
+            });
+        }
     }
 
     function nextCard() { if (totalCards > 0 && !document.body.classList.contains('is-mobile')) { currentIndex = (currentIndex + 1) % totalCards; updateCards(); } }
@@ -169,32 +171,22 @@ document.addEventListener('DOMContentLoaded', () => {
     
     document.addEventListener('keydown', (e) => {
         if (detailViewModal.classList.contains('active') || serviceEditModal.classList.contains('active')) return;
-        if (document.body.classList.contains('is-mobile')) return; // Disable keyboard nav on mobile
+        if (document.body.classList.contains('is-mobile')) return;
         if (e.key === 'ArrowLeft') prevCard();
         if (e.key === 'ArrowRight') nextCard();
     });
 
-    // --- Detail View Modal Logic (Adapted from services.js detail panel) ---
+    // --- Detail View Modal Logic ---
     function openDetailViewModal(lang, catIndex) {
-        console.log('openDetailViewModal: Called with lang:', lang, 'catIndex:', catIndex);
-        console.log('openDetailViewModal: originalTranslationsData:', originalTranslationsData);
-        console.log('openDetailViewModal: originalTranslationsData.serviceDetails:', originalTranslationsData ? originalTranslationsData.serviceDetails : 'originalTranslationsData is null');
-        console.log('openDetailViewModal: originalTranslationsData.serviceDetails[lang]:', originalTranslationsData && originalTranslationsData.serviceDetails ? originalTranslationsData.serviceDetails[lang] : 'serviceDetails[lang] is null/undefined');
-        
-        // --- ADD GUARD CLAUSE ---
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails || !originalTranslationsData.serviceDetails[lang] || isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex]) {
             console.error('openDetailViewModal: Invalid state. originalTranslationsData or category data missing/invalid. Aborting.');
             return;
         }
-        // --- END GUARD CLAUSE ---
 
-        const category = originalTranslationsData.serviceDetails[lang][catIndex]; // LINE 146
-        console.log('openDetailViewModal: Category object after line 146:', category);
-
+        const category = originalTranslationsData.serviceDetails[lang][catIndex];
         detailViewTitle.textContent = `Editing: ${category.category_title} (${lang.toUpperCase()})`;
         detailViewContent.innerHTML = '';
 
-        // Category-level fields (for editing the main category properties)
         const categoryEditSection = document.createElement('div');
         categoryEditSection.className = 'category-edit-section';
         categoryEditSection.innerHTML = '<h3>Category Properties</h3>';
@@ -204,15 +196,13 @@ document.addEventListener('DOMContentLoaded', () => {
         categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.description`, 'Detail Panel Description', category.description, 'textarea'));
         detailViewContent.appendChild(categoryEditSection);
 
-        // Render individual service cards within the detail view modal
         const serviceCardsWrapper = document.createElement('div');
-        serviceCardsWrapper.className = 'admin-detail-cards-wrapper'; // New class for styling
+        serviceCardsWrapper.className = 'admin-detail-cards-wrapper';
         serviceCardsWrapper.innerHTML = '<h3>Services in this Category</h3>';
         
         (category.services || []).forEach((service, serviceIndex) => {
             const art = document.createElement('article');
-            art.className = 'detail-card admin-editable-card'; // Add admin-editable-card class
-            // Mimic detail card structure
+            art.className = 'detail-card admin-editable-card';
             art.innerHTML = `
                 <div class="detail-card-header">
                     <div class="detail-icon">${service.icon || '🛠️'}</div>
@@ -228,13 +218,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button class="action-button admin-delete-button">Delete Service</button>
                 </div>
             `;
-            // Add listeners for edit/delete buttons
             art.querySelector('.admin-edit-button').addEventListener('click', (e) => {
-                e.stopPropagation(); // Prevent card click from propagating
+                e.stopPropagation();
                 openServiceEditModal(lang, catIndex, serviceIndex);
             });
             art.querySelector('.admin-delete-button').addEventListener('click', (e) => {
-                e.stopPropagation(); // Prevent card click from propagating
+                e.stopPropagation();
                 if (confirm('Are you sure you want to delete this service? This action cannot be undone.')) {
                     deleteService(lang, catIndex, serviceIndex);
                 }
@@ -242,7 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
             serviceCardsWrapper.appendChild(art);
         });
         
-        // Add "Add New Service" button
         const addServiceButton = document.createElement('button');
         addServiceButton.className = 'action-button add-service-button';
         addServiceButton.textContent = 'Add New Service';
@@ -256,42 +244,59 @@ document.addEventListener('DOMContentLoaded', () => {
         
         detailViewModal.classList.remove('hidden');
         detailViewBackdrop.classList.remove('hidden');
+        detailViewModal.inert = false;
+        detailViewBackdrop.inert = false;
         setTimeout(() => detailViewModal.classList.add('active'), 10);
     }
 
     function closeDetailViewModal() {
-        console.log('closeDetailViewModal: Called.');
-        // --- ADD GUARD CLAUSE ---
+        if (!detailViewModal.classList.contains('active')) {
+            console.warn('closeDetailViewModal: Modal not active, aborting closure.');
+            return;
+        }
+
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
             console.warn('closeDetailViewModal: originalTranslationsData not initialized, aborting re-render.');
             detailViewModal.classList.remove('active');
             setTimeout(() => {
                 detailViewModal.classList.add('hidden');
                 detailViewBackdrop.classList.add('hidden');
+                detailViewModal.inert = true;
+                detailViewBackdrop.inert = true;
             }, 300);
             return;
         }
-        // --- END GUARD CLAUSE ---
 
         detailViewModal.classList.remove('active');
         setTimeout(() => {
             detailViewModal.classList.add('hidden');
             detailViewBackdrop.classList.add('hidden');
+            detailViewModal.inert = true; // Make inert again
+            detailViewBackdrop.inert = true; // Make inert again
         }, 300);
-        renderAdminUI(); // Re-render main categories in case any category properties were edited
+        renderAdminUI();
     }
     
-    detailViewCloseButton.addEventListener('click', closeDetailViewModal);
-    detailViewBackdrop.addEventListener('click', closeDetailViewModal);
+    console.log('admin.js: Attaching detailViewCloseButton listener.');
+    if (detailViewCloseButton) {
+        detailViewCloseButton.addEventListener('click', closeDetailViewModal);
+    } else {
+        console.error('admin.js: detailViewCloseButton not found!');
+    }
+    console.log('admin.js: Attaching detailViewBackdrop listener.');
+    if (detailViewBackdrop) {
+        detailViewBackdrop.addEventListener('click', closeDetailViewModal);
+    } else {
+        console.error('admin.js: detailViewBackdrop not found!');
+    }
+
 
     // --- Service Edit Modal Logic ---
     function openServiceEditModal(lang, catIndex, serviceIndex) {
-        // --- ADD GUARD CLAUSE ---
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails || !originalTranslationsData.serviceDetails[lang] || isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex] || !originalTranslationsData.serviceDetails[lang][catIndex].services || isNaN(serviceIndex) || serviceIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex].services[serviceIndex]) {
             console.error('openServiceEditModal: Invalid state. Translations data or service data missing/invalid. Aborting.');
             return;
         }
-        // --- END GUARD CLAUSE ---
 
         const service = originalTranslationsData.serviceDetails[lang][catIndex].services[serviceIndex];
         serviceEditTitle.textContent = `Edit Service: ${service.h3}`;
@@ -306,60 +311,69 @@ document.addEventListener('DOMContentLoaded', () => {
         serviceEditContent.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.services.${serviceIndex}.features`, 'Features (comma-separated)', (service.features || []).join(', '), 'textarea'));
         serviceEditContent.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.services.${serviceIndex}.priceRanges`, 'Price Ranges (one per line)', (service.priceRanges || []).join('\n'), 'textarea'));
         
-        // Store current editing context for save/delete
         serviceEditModal.dataset.lang = lang;
         serviceEditModal.dataset.catIndex = catIndex;
         serviceEditModal.dataset.serviceIndex = serviceIndex;
 
         serviceEditModal.classList.remove('hidden');
         serviceEditBackdrop.classList.remove('hidden');
+        serviceEditModal.inert = false;
+        serviceEditBackdrop.inert = false;
         setTimeout(() => serviceEditModal.classList.add('active'), 10);
     }
 
     function closeServiceEditModal() {
-        console.log('closeServiceEditModal: Called.');
+        if (!serviceEditModal.classList.contains('active')) {
+            console.warn('closeServiceEditModal: Modal not active, aborting closure.');
+            return;
+        }
         
-        // --- ADD GUARD CLAUSE ---
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
             console.warn('closeServiceEditModal: originalTranslationsData not initialized, aborting re-render.');
             serviceEditModal.classList.remove('active');
             setTimeout(() => {
                 serviceEditModal.classList.add('hidden');
                 serviceEditBackdrop.classList.add('hidden');
+                serviceEditModal.inert = true;
+                serviceEditBackdrop.inert = true;
             }, 300);
             return;
         }
-        // --- END GUARD CLAUSE ---
 
         const lang = serviceEditModal.dataset.lang;
         const catIndex = parseInt(serviceEditModal.dataset.catIndex);
         
-        // --- ADD VALIDATION FOR catIndex ---
         if (isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex]) {
             console.warn('closeServiceEditModal: Invalid catIndex or category data missing, aborting re-render.');
             serviceEditModal.classList.remove('active');
             setTimeout(() => {
                 serviceEditModal.classList.add('hidden');
                 serviceEditBackdrop.classList.add('hidden');
+                serviceEditModal.inert = true;
+                serviceEditBackdrop.inert = true;
             }, 300);
             return;
         }
-        // --- END VALIDATION ---
-
-        console.log('closeServiceEditModal: Calling openDetailViewModal with lang:', lang, 'catIndex:', catIndex);
-        console.log('closeServiceEditModal: originalTranslationsData.serviceDetails exists?', originalTranslationsData && originalTranslationsData.serviceDetails);
 
         serviceEditModal.classList.remove('active');
         setTimeout(() => {
             serviceEditModal.classList.add('hidden');
             serviceEditBackdrop.classList.add('hidden');
+            serviceEditModal.inert = true;
+            serviceEditBackdrop.inert = true;
         }, 300);
-        // Re-render the detail view modal content to show updated service
         openDetailViewModal(lang, catIndex);
     }
 
-    serviceEditCloseButton.addEventListener('click', closeServiceEditModal);
-    serviceEditBackdrop.addEventListener('click', closeServiceEditModal);
+    console.log('admin.js: Attaching serviceEditCloseButton listener.');
+    if (serviceEditCloseButton) {
+        serviceEditCloseButton.addEventListener('click', closeServiceEditModal);
+    } else { console.error('admin.js: serviceEditCloseButton not found!'); }
+    console.log('admin.js: Attaching serviceEditBackdrop listener.');
+    if (serviceEditBackdrop) {
+        serviceEditBackdrop.addEventListener('click', closeServiceEditModal);
+    } else { console.error('admin.js: serviceEditBackdrop not found!'); }
+    
     serviceDeleteButton.addEventListener('click', () => {
         if (confirm('Are you sure you want to delete this service? This action cannot be undone.')) {
             const { lang, catIndex, serviceIndex } = serviceEditModal.dataset;
@@ -370,17 +384,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     serviceSaveButton.addEventListener('click', () => {
         const { lang, catIndex, serviceIndex } = serviceEditModal.dataset;
-        // Update the in-memory object for the specific service
         serviceEditContent.querySelectorAll('[data-path]').forEach(input => {
             let value = input.value;
             const path = input.dataset.path;
             
-            // Handle array fields
             if (path.endsWith('.features') || path.endsWith('.priceRanges')) {
                 const separator = path.endsWith('.features') ? ',' : '\n';
                 value = value.split(separator).map(s => s.trim()).filter(Boolean);
             }
-            // Ensure boolean conversion if needed (e.g., for paged)
             if (input.type === 'checkbox') value = input.checked;
 
             setProperty(originalTranslationsData, path, value);
@@ -391,7 +402,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Global Actions (Add/Delete/Save) ---
     addCategoryButton.addEventListener('click', () => {
-        // Simple add: create a default new category for each language
         const newCategoryTemplate = {
             icon: "🆕",
             title: "New Category",
@@ -403,8 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.keys(originalTranslationsData.serviceDetails).forEach(lang => {
             originalTranslationsData.serviceDetails[lang].push(JSON.parse(JSON.stringify(newCategoryTemplate)));
         });
-        renderAdminUI(); // Re-render main categories
-        // Open the detail view for the newly created category for immediate editing
+        renderAdminUI();
         const newCatIndex = originalTranslationsData.serviceDetails['en'].length - 1;
         openDetailViewModal('en', newCatIndex);
     });
@@ -420,23 +429,19 @@ document.addEventListener('DOMContentLoaded', () => {
             features: [],
             priceRanges: []
         };
-        // Add to all languages
         Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
             if (!originalTranslationsData.serviceDetails[l][catIndex].services) {
                 originalTranslationsData.serviceDetails[l][catIndex].services = [];
             }
             originalTranslationsData.serviceDetails[l][catIndex].services.push(JSON.parse(JSON.stringify(newServiceTemplate)));
         });
-        // Re-open the detail view modal to show the new service
         openDetailViewModal(lang, catIndex);
     }
 
     function deleteService(lang, catIndex, serviceIndex) {
-        // Delete from all languages
         Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
             originalTranslationsData.serviceDetails[l][catIndex].services.splice(serviceIndex, 1);
         });
-        // Re-open the detail view modal to show updated list
         openDetailViewModal(lang, catIndex);
     }
 
@@ -445,7 +450,6 @@ document.addEventListener('DOMContentLoaded', () => {
         saveStatus.textContent = 'Saving...';
         saveStatus.style.color = '#fff';
         try {
-            // Re-integrate translations object into the main data structure to be saved
             const dataToSave = {
                 translations: originalTranslationsData.translations,
                 serviceDetails: originalTranslationsData.serviceDetails
@@ -455,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    password: ADMIN_PASSWORD, // Sent from client, but verified server-side
+                    password: ADMIN_PASSWORD,
                     data: dataToSave,
                 }),
             });
@@ -463,8 +467,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error(result.message || 'An unknown error occurred on the server.');
             saveStatus.textContent = 'Successfully saved! Netlify is rebuilding the site.';
             saveStatus.style.color = '#48bb78';
-            // Optionally, refresh UI after save to ensure all current state is reflected
-            // renderAdminUI();
         } catch (error) {
             console.error('Error saving changes:', error);
             saveStatus.textContent = `Error: ${error.message}`;
@@ -485,11 +487,10 @@ document.addEventListener('DOMContentLoaded', () => {
         input.value = value || '';
 
         if (type === 'textarea') {
-            input.rows = 4; // Default rows for textarea
+            input.rows = 4;
         } else if (type === 'checkbox') {
             input.type = 'checkbox';
             input.checked = !!value;
-            // For checkboxes, the label usually goes after the checkbox
             group.appendChild(input);
             group.appendChild(label);
             return group;
@@ -502,18 +503,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return group;
     }
 
-    // Helper to set a value on a nested object based on a string path
     function setProperty(obj, path, value) {
         const keys = path.split('.');
         let current = obj;
-        for (let i = 0; i < keys.length;
- i++) {
+        for (let i = 0; i < keys.length; i++) {
             const key = keys[i];
             if (i === keys.length - 1) {
                 current[key] = value;
             } else {
                 if (!current[key]) {
-                    // Try to infer type for new elements: array if key is a number, object otherwise
                     current[key] = isNaN(parseInt(keys[i+1])) ? {} : [];
                 }
                 current = current[key];
@@ -523,18 +521,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Device Class Helper (Adapted from app.js) ---
     function setupDeviceClass() {
-        console.log('setupDeviceClass: Called.');
         const update = () => {
             const isMobile = window.matchMedia('(max-width: 700px)').matches;
             document.body.classList.toggle('is-mobile', isMobile);
-            console.log('setupDeviceClass: Calling renderAdminUI');
-            renderAdminUI(); // Re-render main categories when device type changes
+            renderAdminUI();
         };
         let resizeTimer;
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(update, 100);
         });
-        update(); // Initial check and render
+        update();
     }
 });
