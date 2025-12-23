@@ -40,14 +40,49 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // --- NEW LOGIC: Initialize inert state for elements that should be hidden ---
     // Ensure login is visible and interactive
-    if (loginContainer) { loginContainer.classList.remove('hidden'); loginContainer.inert = false; } 
+    if (loginContainer) { 
+        loginContainer.classList.remove('hidden'); 
+        loginContainer.inert = false; 
+        loginContainer.style.visibility = ''; // Ensure visibility is not hidden
+        loginContainer.style.height = '';     // Ensure height is not 0
+    } 
 
-    // Hide and make inert for other elements
-    if (editorContainer) { editorContainer.classList.add('hidden'); editorContainer.inert = true; } 
-    if (detailViewModal) { detailViewModal.classList.add('hidden'); detailViewModal.inert = true; }
-    if (detailViewBackdrop) { detailViewBackdrop.classList.add('hidden'); detailViewBackdrop.inert = true; }
-    if (serviceEditModal) { serviceEditModal.classList.add('hidden'); serviceEditModal.inert = true; }
-    if (serviceEditBackdrop) { serviceEditBackdrop.classList.add('hidden'); serviceEditBackdrop.inert = true; }
+    // Hide and make inert for other elements using direct style manipulation
+    if (editorContainer) { 
+        editorContainer.classList.add('hidden'); // Keep for consistency, but rely on style
+        editorContainer.inert = true; 
+        editorContainer.style.visibility = 'hidden';
+        editorContainer.style.height = '0px';
+        editorContainer.style.overflow = 'hidden'; // Add overflow hidden to prevent content spilling
+    } 
+    if (detailViewModal) { 
+        detailViewModal.classList.add('hidden'); 
+        detailViewModal.inert = true; 
+        detailViewModal.style.visibility = 'hidden';
+        detailViewModal.style.height = '0px';
+        detailViewModal.style.overflow = 'hidden';
+    }
+    if (detailViewBackdrop) { 
+        detailViewBackdrop.classList.add('hidden'); 
+        detailViewBackdrop.inert = true; 
+        detailViewBackdrop.style.visibility = 'hidden';
+        detailViewBackdrop.style.height = '0px';
+        detailViewBackdrop.style.overflow = 'hidden';
+    }
+    if (serviceEditModal) { 
+        serviceEditModal.classList.add('hidden'); 
+        serviceEditModal.inert = true; 
+        serviceEditModal.style.visibility = 'hidden';
+        serviceEditModal.style.height = '0px';
+        serviceEditModal.style.overflow = 'hidden';
+    }
+    if (serviceEditBackdrop) { 
+        serviceEditBackdrop.classList.add('hidden'); 
+        serviceEditBackdrop.inert = true; 
+        serviceEditBackdrop.style.visibility = 'hidden';
+        serviceEditBackdrop.style.height = '0px';
+        serviceEditBackdrop.style.overflow = 'hidden';
+    }
     // --- END NEW ---
 
     // --- Critical Elements Check (simplified logs) ---
@@ -73,7 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
             loginContainer.classList.add('hidden');
             loginContainer.inert = true; // Make login container inert after successful login
             editorContainer.classList.remove('hidden');
-            editorContainer.inert = false; // Make interactive
+            editorContainer.inert = false;
+            editorContainer.style.visibility = '';
+            editorContainer.style.height = '';
+            editorContainer.style.overflow = ''; // Make interactive
             initializeApp();
         } else {
             loginError.textContent = 'Incorrect password.';
@@ -243,9 +281,16 @@ document.addEventListener('DOMContentLoaded', () => {
         detailViewModal.dataset.catIndex = catIndex;
         
         detailViewModal.classList.remove('hidden');
-        detailViewBackdrop.classList.remove('hidden');
         detailViewModal.inert = false;
+        detailViewModal.style.visibility = '';
+        detailViewModal.style.height = '';
+        detailViewModal.style.overflow = '';
+        
+        detailViewBackdrop.classList.remove('hidden');
         detailViewBackdrop.inert = false;
+        detailViewBackdrop.style.visibility = '';
+        detailViewBackdrop.style.height = '';
+        detailViewBackdrop.style.overflow = '';
         setTimeout(() => detailViewModal.classList.add('active'), 10);
     }
 
@@ -271,8 +316,14 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             detailViewModal.classList.add('hidden');
             detailViewBackdrop.classList.add('hidden');
-            detailViewModal.inert = true; // Make inert again
-            detailViewBackdrop.inert = true; // Make inert again
+            detailViewModal.inert = true;
+            detailViewBackdrop.inert = true;
+            detailViewModal.style.visibility = 'hidden';
+            detailViewModal.style.height = '0px';
+            detailViewModal.style.overflow = 'hidden';
+            detailViewBackdrop.style.visibility = 'hidden';
+            detailViewBackdrop.style.height = '0px';
+            detailViewBackdrop.style.overflow = 'hidden';
         }, 300);
         renderAdminUI();
     }
@@ -316,9 +367,16 @@ document.addEventListener('DOMContentLoaded', () => {
         serviceEditModal.dataset.serviceIndex = serviceIndex;
 
         serviceEditModal.classList.remove('hidden');
-        serviceEditBackdrop.classList.remove('hidden');
         serviceEditModal.inert = false;
+        serviceEditModal.style.visibility = '';
+        serviceEditModal.style.height = '';
+        serviceEditModal.style.overflow = '';
+
+        serviceEditBackdrop.classList.remove('hidden');
         serviceEditBackdrop.inert = false;
+        serviceEditBackdrop.style.visibility = '';
+        serviceEditBackdrop.style.height = '';
+        serviceEditBackdrop.style.overflow = '';
         setTimeout(() => serviceEditModal.classList.add('active'), 10);
     }
 
@@ -361,6 +419,12 @@ document.addEventListener('DOMContentLoaded', () => {
             serviceEditBackdrop.classList.add('hidden');
             serviceEditModal.inert = true;
             serviceEditBackdrop.inert = true;
+            serviceEditModal.style.visibility = 'hidden';
+            serviceEditModal.style.height = '0px';
+            serviceEditModal.style.overflow = 'hidden';
+            serviceEditBackdrop.style.visibility = 'hidden';
+            serviceEditBackdrop.style.height = '0px';
+            serviceEditBackdrop.style.overflow = 'hidden';
         }, 300);
         openDetailViewModal(lang, catIndex);
     }
