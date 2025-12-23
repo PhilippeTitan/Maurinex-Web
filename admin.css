@@ -1,5 +1,6 @@
 /* General Admin Body */
 .admin-body {
+    opacity: 1 !important; /* OVERRIDE: Fixes invisibility from global style.css */
     background: #1a1a1a;
     color: #f5f5f5;
 }
