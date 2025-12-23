@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel</title>
+    <title>Admin Panel - Maurinex</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="services.css">
     <link rel="stylesheet" href="admin.css">
 </head>
-<body>
+<body class="admin-body">
 
     <div id="login-container" class="container">
         <h1>Admin Login</h1>
@@ -18,17 +20,42 @@
         </form>
     </div>
 
-    <div id="editor-container" class="container" style="display: none;">
-        <header>
+    <div id="editor-container" style="display: none;">
+        <header class="admin-header">
             <h1>Content Editor</h1>
-            <button id="save-all-button">Save All Changes</button>
+            <div class="admin-actions">
+                <button id="add-category-button" class="action-button">Add Category</button>
+                <button id="save-all-button" class="action-button save">Save All Changes</button>
+            </div>
         </header>
-        <div id="editor-content">
-            <!-- Content will be dynamically generated here -->
-        </div>
+        
+        <main>
+            <div class="cards-container">
+                <!-- Service cards will be dynamically generated here -->
+            </div>
+        </main>
+        
         <div id="save-status" class="status-message"></div>
     </div>
 
+    <!-- Modal for Editing -->
+    <div id="edit-modal-backdrop" class="modal-backdrop" style="display: none;"></div>
+    <div id="edit-modal" class="modal" style="display: none;">
+        <div class="modal-header">
+            <h2 id="modal-title">Edit Content</h2>
+            <button id="modal-close-button" class="modal-close">&times;</button>
+        </div>
+        <div id="modal-content" class="modal-content">
+            <!-- Form content will be dynamically generated here -->
+        </div>
+        <div class="modal-footer">
+            <button id="modal-delete-button" class="action-button delete">Delete</button>
+            <button id="modal-save-button" class="action-button save">Apply Changes</button>
+        </div>
+    </div>
+
+    <!-- Dependencies for Admin Logic -->
+    <script src="translations/all.js"></script>
     <script src="admin.js"></script>
 </body>
 </html>
