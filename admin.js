@@ -37,6 +37,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceSaveButton = document.getElementById('service-save-button');
     const serviceDeleteButton = document.getElementById('service-delete-button');
     const serviceEditCloseButton = document.getElementById('service-edit-close-button');
+    
+    // --- Check initial visibility of elements that should be hidden ---
+    const checkInitialVisibility = () => {
+        const checkElements = [
+            { id: 'editor-container', el: editorContainer },
+            { id: 'detail-view-modal', el: detailViewModal },
+            { id: 'detail-view-backdrop', el: detailViewBackdrop },
+            { id: 'service-edit-modal', el: serviceEditModal },
+            { id: 'service-edit-backdrop', el: serviceEditBackdrop }
+        ];
+        checkElements.forEach(item => {
+            if (item.el && !item.el.classList.contains('hidden') && window.getComputedStyle(item.el).display !== 'none') {
+                console.warn(`admin.js: WARNING: Element #${item.id} should be hidden but is visible! Check CSS loading/caching.`);
+            }
+        });
+    };
+    checkInitialVisibility(); // Check immediately on DOMContentLoaded
 
     // --- Login ---
     loginForm.addEventListener('submit', (e) => {
@@ -74,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('renderAdminUI: originalTranslationsData:', originalTranslationsData);
         console.log('renderAdminUI: currentEditLang:', currentEditLang);
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
-             console.error('renderAdminUI: originalTranslationsData or serviceDetails is missing/null.');
+             console.error('renderAdminUI: originalTranslationsData or serviceDetails is missing/null. Aborting renderAdminUI.');
              cardsContainer.innerHTML = `<p class="error-message">Error rendering UI: Translations data not loaded correctly.</p>`;
              return;
         }
@@ -163,6 +180,14 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('openDetailViewModal: originalTranslationsData:', originalTranslationsData);
         console.log('openDetailViewModal: originalTranslationsData.serviceDetails:', originalTranslationsData ? originalTranslationsData.serviceDetails : 'originalTranslationsData is null');
         console.log('openDetailViewModal: originalTranslationsData.serviceDetails[lang]:', originalTranslationsData && originalTranslationsData.serviceDetails ? originalTranslationsData.serviceDetails[lang] : 'serviceDetails[lang] is null/undefined');
+        
+        // --- ADD GUARD CLAUSE ---
+        if (!originalTranslationsData || !originalTranslationsData.serviceDetails || !originalTranslationsData.serviceDetails[lang] || isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex]) {
+            console.error('openDetailViewModal: Invalid state. originalTranslationsData or category data missing/invalid. Aborting.');
+            return;
+        }
+        // --- END GUARD CLAUSE ---
+
         const category = originalTranslationsData.serviceDetails[lang][catIndex]; // LINE 146
         console.log('openDetailViewModal: Category object after line 146:', category);
 
@@ -235,6 +260,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function closeDetailViewModal() {
+        console.log('closeDetailViewModal: Called.');
+        // --- ADD GUARD CLAUSE ---
+        if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
+            console.warn('closeDetailViewModal: originalTranslationsData not initialized, aborting re-render.');
+            detailViewModal.classList.remove('active');
+            setTimeout(() => {
+                detailViewModal.classList.add('hidden');
+                detailViewBackdrop.classList.add('hidden');
+            }, 300);
+            return;
+        }
+        // --- END GUARD CLAUSE ---
+
         detailViewModal.classList.remove('active');
         setTimeout(() => {
             detailViewModal.classList.add('hidden');
@@ -248,6 +286,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Service Edit Modal Logic ---
     function openServiceEditModal(lang, catIndex, serviceIndex) {
+        // --- ADD GUARD CLAUSE ---
+        if (!originalTranslationsData || !originalTranslationsData.serviceDetails || !originalTranslationsData.serviceDetails[lang] || isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex] || !originalTranslationsData.serviceDetails[lang][catIndex].services || isNaN(serviceIndex) || serviceIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex].services[serviceIndex]) {
+            console.error('openServiceEditModal: Invalid state. Translations data or service data missing/invalid. Aborting.');
+            return;
+        }
+        // --- END GUARD CLAUSE ---
+
         const service = originalTranslationsData.serviceDetails[lang][catIndex].services[serviceIndex];
         serviceEditTitle.textContent = `Edit Service: ${service.h3}`;
         serviceEditContent.innerHTML = '';
@@ -273,8 +318,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeServiceEditModal() {
         console.log('closeServiceEditModal: Called.');
+        
+        // --- ADD GUARD CLAUSE ---
+        if (!originalTranslationsData || !originalTranslationsData.serviceDetails) {
+            console.warn('closeServiceEditModal: originalTranslationsData not initialized, aborting re-render.');
+            serviceEditModal.classList.remove('active');
+            setTimeout(() => {
+                serviceEditModal.classList.add('hidden');
+                serviceEditBackdrop.classList.add('hidden');
+            }, 300);
+            return;
+        }
+        // --- END GUARD CLAUSE ---
+
         const lang = serviceEditModal.dataset.lang;
         const catIndex = parseInt(serviceEditModal.dataset.catIndex);
+        
+        // --- ADD VALIDATION FOR catIndex ---
+        if (isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex]) {
+            console.warn('closeServiceEditModal: Invalid catIndex or category data missing, aborting re-render.');
+            serviceEditModal.classList.remove('active');
+            setTimeout(() => {
+                serviceEditModal.classList.add('hidden');
+                serviceEditBackdrop.classList.add('hidden');
+            }, 300);
+            return;
+        }
+        // --- END VALIDATION ---
+
         console.log('closeServiceEditModal: Calling openDetailViewModal with lang:', lang, 'catIndex:', catIndex);
         console.log('closeServiceEditModal: originalTranslationsData.serviceDetails exists?', originalTranslationsData && originalTranslationsData.serviceDetails);
 
