@@ -54,13 +54,13 @@
 }
 
 
-/* Make service cards editable */
+/* Make service cards clickable/editable */
 .service-card {
     cursor: pointer;
 }
 
 .service-card:hover::after {
-    content: 'Click to Edit';
+    content: 'Click to View/Edit'; /* Updated text */
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.6);
@@ -73,8 +73,7 @@
     border-radius: 20px;
 }
 
-
-/* Modal Styles */
+/* Modal Styles - Generic */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -87,9 +86,6 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) scale(0.95);
-    width: 90%;
-    max-width: 800px;
-    max-height: 90vh;
     background: #1e1e1e;
     border: 2px solid #d4850f;
     border-radius: 12px;
@@ -150,6 +146,19 @@
     background-color: #c53030;
 }
 
+/* Specific styles for Detail View Modal */
+#detail-view-modal {
+    width: 90%;
+    max-width: 1100px; /* Similar to main site's detail panel */
+    height: 80vh; /* Fixed height for consistent look */
+}
+
+/* Specific styles for Service Edit Modal */
+#service-edit-modal {
+    width: 90%;
+    max-width: 600px; /* Smaller for single service editing */
+    max-height: 90vh;
+}
 
 /* Form Group styles within Modal */
 .form-group {
@@ -233,4 +242,62 @@
     .service-card:hover::after {
         border-radius: 12px;
     }
+
+    /* Modal responsiveness */
+    .modal {
+        width: 95%;
+        max-width: unset;
+    }
+}
+
+/* Styles for "Add Service" Button inside modal */
+.add-service-button {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+}
+.add-service-button:hover {
+    background-color: #357abd;
+}
+
+.detail-card .admin-edit-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+}
+.detail-card .admin-edit-button:hover {
+    background-color: #218838;
+}
+.detail-card .admin-delete-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 0.5rem;
+}
+.detail-card .admin-delete-button:hover {
+    background-color: #c82333;
+}
+
+.admin-detail-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.8rem;
 }
