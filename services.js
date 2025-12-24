@@ -842,4 +842,5 @@
 
   document.addEventListener('wheel', handleWheel, { passive: true });
 })();
+
 })();
