@@ -1,10 +1,8 @@
-
-
 // The main handler for the Netlify function
 exports.handler = async (event) => {
     // 1. Check for required environment variables
     const { MAURNET_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME } = process.env;
-    if (!GITHUB_TOKEN || !GITHUB_REPO_OWNER || !GITHUB_REPO_NAME) {
+    if (!MAURNET_TOKEN || !GITHUB_REPO_OWNER || !GITHUB_REPO_NAME) { // Corrected GITHUB_TOKEN to MAURNET_TOKEN
         return {
             statusCode: 500,
             body: JSON.stringify({ message: 'Server configuration error: Missing GitHub environment variables.' }),
