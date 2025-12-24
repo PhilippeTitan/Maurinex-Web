@@ -123,7 +123,7 @@
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.85);
-    -webkit-backdrop-filter: blur(8px); /* Swapped order */
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
@@ -252,24 +252,77 @@
     gap: 0.75rem;
     background: rgba(0, 0, 0, 0.4);
     border-radius: 0 0 16px 16px;
+    flex-wrap: wrap;
 }
 
-.modal-footer .delete {
-    background: linear-gradient(135deg, #8b0000, #5c0000);
-    box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3); /* Adjusted for darker red */
+/* Modal Footer Action Buttons - Unified Style */
+.modal-footer .action-button {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    position: relative;
+    overflow: hidden;
 }
 
-.modal-footer .delete:hover {
-    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.5); /* Adjusted for darker red */
+.modal-footer .action-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-.action-button.gold {
+.modal-footer .action-button:hover:not(:disabled)::before {
+    opacity: 1;
+}
+
+.modal-footer .action-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
+}
+
+/* Gold colored buttons (Apply Properties, Save Category, Add Service) */
+.modal-footer .action-button.gold {
     background: linear-gradient(135deg, #ffd700, #ff8c00);
     color: #000;
     box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
 }
-.action-button.gold:hover {
+
+.modal-footer .action-button.gold:hover:not(:disabled) {
     box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+}
+
+/* Dark red delete button */
+.modal-footer .action-button.delete {
+    background: linear-gradient(135deg, #8b0000, #5c0000);
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+}
+
+.modal-footer .action-button.delete:hover:not(:disabled) {
+    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.5);
+}
+
+/* Disabled state for all modal footer buttons */
+.modal-footer .action-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.modal-footer .action-button:disabled::before {
+    display: none;
 }
 
 /* Modal Size Variants */
@@ -390,7 +443,7 @@
 .detail-card .admin-delete-button {
     border: none;
     padding: 0.6rem 1.2rem;
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -419,29 +472,6 @@
 .detail-card .admin-delete-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(229, 62, 62, 0.5);
-}
-
-/* Add Service Button */
-.add-service-button {
-    background: linear-gradient(135deg, #4a90e2, #357abd);
-    color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 1.5rem;
-    width: 100%;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
-}
-
-.add-service-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.5);
 }
 
 /* Login Form Styles */
@@ -535,7 +565,7 @@
 }
 
 /* Mobile Responsive Styles */
- @media (max-width: 700px) {
+@media (max-width: 700px) {
     .admin-body {
         padding: 0.5rem;
     }
@@ -597,6 +627,14 @@
     
     .modal-header h2 {
         font-size: 1.1rem;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .modal-footer .action-button {
+        width: 100%;
     }
     
     #login-container {
