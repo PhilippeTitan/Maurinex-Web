@@ -252,6 +252,33 @@ document.addEventListener('DOMContentLoaded', () => {
         categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.title`, 'Detail Panel Title', category.title));
         categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.subtitle`, 'Detail Panel Subtitle', category.subtitle, 'textarea'));
         categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.description`, 'Detail Panel Description', category.description, 'textarea'));
+        
+        // Add an Apply button specifically for category properties
+        const applyPropertiesButton = document.createElement('button');
+        applyPropertiesButton.className = 'action-button apply-properties-button save';
+        applyPropertiesButton.textContent = 'Apply Properties';
+        applyPropertiesButton.style.marginTop = '1rem'; // Add some spacing
+        applyPropertiesButton.style.width = 'fit-content'; // Make it fit content
+        applyPropertiesButton.style.marginLeft = 'auto'; // Push to the right
+        applyPropertiesButton.style.display = 'block'; // Ensure it takes full width for margin-left:auto to work
+
+        applyPropertiesButton.addEventListener('click', () => {
+            // Collect changes only from this section
+            categoryEditSection.querySelectorAll('[data-path]').forEach(input => {
+                let value = input.value;
+                const path = input.dataset.path;
+                if (input.type === 'textarea' && (path.endsWith('.features') || path.endsWith('.priceRanges'))) {
+                    const separator = path.endsWith('.features') ? ',' : '\n';
+                    value = value.split(separator).map(s => s.trim()).filter(Boolean);
+                }
+                if (input.type === 'checkbox') value = input.checked;
+                setProperty(originalTranslationsData, path, value);
+            });
+            // Optionally provide some visual feedback (e.g., a temporary checkmark)
+            console.log('Category properties applied!');
+        });
+        categoryEditSection.appendChild(applyPropertiesButton);
+
         detailViewContent.appendChild(categoryEditSection);
 
         const serviceCardsWrapper = document.createElement('div');
@@ -289,13 +316,54 @@ document.addEventListener('DOMContentLoaded', () => {
             serviceCardsWrapper.appendChild(art);
         });
         
-        const addServiceButton = document.createElement('button');
-        addServiceButton.className = 'action-button add-service-button';
-        addServiceButton.textContent = 'Add New Service';
-        addServiceButton.addEventListener('click', () => addService(lang, catIndex));
-        serviceCardsWrapper.appendChild(addServiceButton);
-
         detailViewContent.appendChild(serviceCardsWrapper);
+
+        // Get reference to the modal footer and clear its content
+        const detailViewFooter = detailViewModal.querySelector('.modal-footer');
+        if (detailViewFooter) {
+            detailViewFooter.innerHTML = ''; // Clear existing content if any
+
+            // Add New Service button
+            const addServiceButton = document.createElement('button');
+            addServiceButton.className = 'action-button add-service-button';
+            addServiceButton.textContent = 'Add New Service';
+            addServiceButton.addEventListener('click', () => addService(lang, catIndex));
+            detailViewFooter.appendChild(addServiceButton);
+
+            // Save Category button
+            const saveCategoryButton = document.createElement('button');
+            saveCategoryButton.className = 'action-button save-category-button save'; // Re-use save class
+            saveCategoryButton.textContent = 'Save Category Changes';
+            saveCategoryButton.addEventListener('click', () => {
+                // Logic to save category-level data
+                detailViewContent.querySelectorAll('[data-path]').forEach(input => {
+                    let value = input.value;
+                    const path = input.dataset.path;
+                    if (input.type === 'textarea' && (path.endsWith('.features') || path.endsWith('.priceRanges'))) {
+                        const separator = path.endsWith('.features') ? ',' : '\n';
+                        value = value.split(separator).map(s => s.trim()).filter(Boolean);
+                    }
+                    if (input.type === 'checkbox') value = input.checked;
+                    setProperty(originalTranslationsData, path, value);
+                });
+                closeDetailViewModal(); // Close after saving
+            });
+            detailViewFooter.appendChild(saveCategoryButton);
+
+            // Delete Category button
+            const deleteCategoryButton = document.createElement('button');
+            deleteCategoryButton.className = 'action-button delete-category-button delete'; // Re-use delete class
+            deleteCategoryButton.textContent = 'Delete Category';
+            deleteCategoryButton.addEventListener('click', () => {
+                if (confirm('Are you sure you want to delete this category and all its services? This action cannot be undone.')) {
+                    Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
+                        originalTranslationsData.serviceDetails[l].splice(catIndex, 1);
+                    });
+                    closeDetailViewModal(); // Close after deleting
+                }
+            });
+            detailViewFooter.appendChild(deleteCategoryButton);
+        }
 
         detailViewModal.dataset.lang = lang;
         detailViewModal.dataset.catIndex = catIndex;
