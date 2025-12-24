@@ -795,52 +795,51 @@
   })();
   document.addEventListener('DOMContentLoaded', renderServiceCards);
 
-// --- Scroll Wheel Navigation ---
 (function() {
+  let lastScrollY = window.scrollY;
   let isThrottled = false;
 
-  function handleWheel(e) {
-    console.log("Scroll detected: deltaY = " + e.deltaY); // Log wheel event detection
-    // Ignore on mobile
-    if (document.body.classList.contains('is-mobile')) {
-      console.log("Scroll ignored: Mobile view.");
+  function handlePageScroll(e) {
+    const isMobile = document.body.classList.contains('is-mobile');
+    const panelActive = detailPanel && detailPanel.classList.contains('active');
+
+    if (isMobile || panelActive) {
+      // On mobile or when panel is open, just keep lastScrollY updated and do nothing else.
+      lastScrollY = window.scrollY;
       return;
     }
-    
-    // Ignore if detail panel is open
-    if (detailPanel && detailPanel.classList.contains('active')) {
-      console.log("Scroll ignored: Detail panel active.");
-      return;
-    }
-    
-    // Throttle wheel events to prevent too-rapid firing
+
     if (isThrottled) {
-      console.log("Scroll ignored: Throttled.");
       return;
     }
     
-    const threshold = 50; // Minimum scroll delta to trigger navigation
+    const currentScrollY = window.scrollY;
+    const scrollDirection = currentScrollY > lastScrollY ? 'down' : 'up';
     
-    if (Math.abs(e.deltaY) > threshold) {
-      if (e.deltaY > 0) {
-        console.log("Scroll: Calling nextCard()"); // Log nextCard call
+    // Check if there was any significant scroll at all
+    if (currentScrollY !== lastScrollY) {
+      console.log("[DEBUG] Scroll detected:", scrollDirection);
+
+      if (scrollDirection === 'down') {
+        console.log("[DEBUG] Scrolling down → nextCard()");
         nextCard();
       } else {
-        console.log("Scroll: Calling prevCard()"); // Log prevCard call
+        console.log("[DEBUG] Scrolling up → prevCard()");
         prevCard();
       }
-      
-      // Throttle for 300ms
+
       isThrottled = true;
       setTimeout(() => {
         isThrottled = false;
-      }, 300);
-    } else {
-      console.log("Scroll ignored: DeltaY below threshold (" + e.deltaY + ").");
+      }, 500); // Increased throttle for scroll event as it can be very noisy
     }
+    
+    // Always update the last scroll position
+    lastScrollY = currentScrollY;
   }
 
-  document.addEventListener('wheel', handleWheel, { passive: true });
+  // Use the 'scroll' event on the window
+  window.addEventListener('scroll', handlePageScroll, { passive: true });
 })();
 
 })();
