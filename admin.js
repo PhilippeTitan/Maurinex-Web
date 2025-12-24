@@ -37,15 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to update button states in the detail modal
     function updateDetailModalButtonStates() {
         const applyPropertiesBtn = detailViewModal.querySelector('.apply-properties-button');
-        const saveCategoryBtn = detailViewModal.querySelector('.save-category-button');
+        // const saveCategoryBtn = detailViewModal.querySelector('.save-category-button'); // Removed saveCategoryBtn
         const deleteCategoryBtn = detailViewModal.querySelector('.delete-category-button');
 
         if (applyPropertiesBtn) {
             applyPropertiesBtn.disabled = !categoryPropertiesChanged;
         }
-        if (saveCategoryBtn) {
-            saveCategoryBtn.disabled = !(categoryPropertiesChanged || categoryServicesChanged);
-        }
+        // if (saveCategoryBtn) { saveCategoryBtn.disabled = !(categoryPropertiesChanged || categoryServicesChanged); } // Removed saveCategoryBtn logic
         if (deleteCategoryBtn) {
             deleteCategoryBtn.disabled = false; // Always enabled
         }
@@ -189,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
         initCarousel();
     }
 
-    // --- Main UI Carousel Logic ---
     function initCarousel() {
         const oldCards = Array.from(cardsContainer.querySelectorAll('.service-card'));
         oldCards.forEach(oldCard => {
@@ -227,14 +224,14 @@ document.addEventListener('DOMContentLoaded', () => {
             currentIndex = (currentIndex + 1) % totalCards; 
             updateCards(); 
         } 
-    }
+    } 
     
     function prevCard() { 
         if (totalCards > 0 && !document.body.classList.contains('is-mobile')) { 
             currentIndex = (currentIndex - 1 + totalCards) % totalCards; 
             updateCards(); 
         } 
-    }
+    } 
     
     document.addEventListener('keydown', (e) => {
         if (detailViewModal.classList.contains('active') || serviceEditModal.classList.contains('active')) return;
@@ -291,7 +288,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (inputElement) {
                 inputElement.addEventListener('input', () => {
                     const path = inputElement.dataset.path;
-                    categoryPropertiesChanged = (inputElement.value !== initialPropertyValues[path]);
+                    const currentValue = inputElement.value;
+                    categoryPropertiesChanged = (currentValue !== initialPropertyValues[path]);
                     updateDetailModalButtonStates();
                 });
             }
@@ -370,26 +368,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log('Category properties applied!');
             });
             detailViewFooter.appendChild(applyPropertiesButton);
-
-            // Save Category button
-            const saveCategoryButton = document.createElement('button');
-            saveCategoryButton.className = 'action-button save-category-button gold';
-            saveCategoryButton.textContent = 'Save Category';
-            saveCategoryButton.disabled = true;
-            saveCategoryButton.addEventListener('click', () => {
-                detailViewContent.querySelectorAll('[data-path]').forEach(input => {
-                    let value = input.value;
-                    const path = input.dataset.path;
-                    if (input.type === 'textarea' && (path.endsWith('.features') || path.endsWith('.priceRanges'))) {
-                        const separator = path.endsWith('.features') ? ',' : '\n';
-                        value = value.split(separator).map(s => s.trim()).filter(Boolean);
-                    }
-                    if (input.type === 'checkbox') value = input.checked;
-                    setProperty(originalTranslationsData, path, value);
-                });
-                closeDetailViewModal();
-            });
-            detailViewFooter.appendChild(saveCategoryButton);
 
             // Delete Category button
             const deleteCategoryButton = document.createElement('button');
