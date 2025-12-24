@@ -839,7 +839,7 @@
             prevCard('wheel');
           }
         }
-      }, 1000); // 1000ms debounce time
+      }, 50); // 50 > 1000ms debounce time cause too much lag
     }
 
     // Attach listener to the whole document to capture events even when detail panel is active
