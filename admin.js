@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 editorContainer.style.visibility = '';
                 initializeApp();
             } else {
-                loginError.textContent = result.message || 'Login failed. Please try again.';
+                loginError.textContent = result.message || `Login failed. Status: ${response.status}. Please try again.`;
             }
         } catch (error) {
             console.error('Error during login fetch:', error);

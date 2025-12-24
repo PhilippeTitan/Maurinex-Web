@@ -516,7 +516,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url("assets/img/download.webp"), url("assets/img/download.jfif"); /* WebP first, then JFIF fallback */
+  background-image: url("assets/img/download.jfif"); /* Only JFIF fallback now */
   background-repeat: no-repeat;
   background-position: center 55%;
   background-size: cover;
