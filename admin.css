@@ -263,14 +263,6 @@
     box-shadow: 0 6px 20px rgba(197, 48, 48, 0.5);
 }
 
-.modal-footer .delete:hover {
-    box-shadow: 0 6px 20px rgba(229, 62, 62, 0.5);
-}
-
-.modal-footer .action-button {
-    border-radius: 50px; /* Pill-shaped */
-}
-
 .modal-footer .action-button.save {
     background: linear-gradient(135deg, #ffd700, #ff8c00);
     color: #000;

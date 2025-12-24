@@ -22,12 +22,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveStatus = document.getElementById('save-status');
     const addCategoryButton = document.getElementById('add-category-button');
 
+    // --- State for Detail View Modal Change Tracking ---
+    let categoryPropertiesChanged = false;
+    let categoryServicesChanged = false;
+
     // --- Detail View Modal Elements ---
     const detailViewBackdrop = document.getElementById('detail-view-backdrop');
     const detailViewModal = document.getElementById('detail-view-modal');
     const detailViewTitle = document.getElementById('detail-view-title');
     const detailViewContent = document.getElementById('detail-view-content');
     const detailViewCloseButton = document.getElementById('detail-view-close-button');
+
+    // Function to update button states in the detail modal
+    function updateDetailModalButtonStates() {
+        const applyPropertiesBtn = detailViewModal.querySelector('.apply-properties-button');
+        const saveCategoryBtn = detailViewModal.querySelector('.save-category-button');
+        const deleteCategoryBtn = detailViewModal.querySelector('.delete-category-button');
+
+        if (applyPropertiesBtn) {
+            applyPropertiesBtn.disabled = !categoryPropertiesChanged;
+        }
+        if (saveCategoryBtn) {
+            saveCategoryBtn.disabled = !(categoryPropertiesChanged || categoryServicesChanged);
+        }
+        if (deleteCategoryBtn) {
+            deleteCategoryBtn.disabled = false; // Always enabled
+        }
+    }
 
     // --- Service Edit Modal Elements ---
     const serviceEditBackdrop = document.getElementById('service-edit-backdrop');
@@ -236,6 +257,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Detail View Modal Logic ---
     function openDetailViewModal(lang, catIndex) {
+        // Reset change tracking state for a new modal opening
+        categoryPropertiesChanged = false;
+        categoryServicesChanged = false;
+        
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails || !originalTranslationsData.serviceDetails[lang] || isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex]) {
             console.error('openDetailViewModal: Invalid state. originalTranslationsData or category data missing/invalid. Aborting.');
             return;
@@ -248,11 +273,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const categoryEditSection = document.createElement('div');
         categoryEditSection.className = 'category-edit-section';
         categoryEditSection.innerHTML = '<h3>Category Properties</h3>';
-        categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.category_title`, 'Card Title', category.category_title));
-        categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.title`, 'Detail Panel Title', category.title));
-        categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.subtitle`, 'Detail Panel Subtitle', category.subtitle, 'textarea'));
-        categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.description`, 'Detail Panel Description', category.description, 'textarea'));
-        
+
+        const cardTitleFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.category_title`, 'Card Title', category.category_title);
+        categoryEditSection.appendChild(cardTitleFormGroup);
+        const detailPanelTitleFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.title`, 'Detail Panel Title', category.title);
+        categoryEditSection.appendChild(detailPanelTitleFormGroup);
+        const detailPanelSubtitleFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.subtitle`, 'Detail Panel Subtitle', category.subtitle, 'textarea');
+        categoryEditSection.appendChild(detailPanelSubtitleFormGroup);
+        const detailPanelDescriptionFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.description`, 'Detail Panel Description', category.description, 'textarea');
+        categoryEditSection.appendChild(detailPanelDescriptionFormGroup);
+
+        // Attach event listeners to track changes in category properties
+        [cardTitleFormGroup, detailPanelTitleFormGroup, detailPanelSubtitleFormGroup, detailPanelDescriptionFormGroup].forEach(formGroup => {
+            const inputElement = formGroup.querySelector('input, textarea');
+            if (inputElement) {
+                inputElement.addEventListener('input', () => {
+                    categoryPropertiesChanged = true;
+                    updateDetailModalButtonStates();
+                });
+            }
+        });
+
         detailViewContent.appendChild(categoryEditSection);
 
         const serviceCardsWrapper = document.createElement('div');
@@ -363,6 +404,9 @@ document.addEventListener('DOMContentLoaded', () => {
         detailViewModal.dataset.lang = lang;
         detailViewModal.dataset.catIndex = catIndex;
         
+        // Update button states initially
+        updateDetailModalButtonStates();
+
         detailViewModal.classList.remove('hidden');
         detailViewModal.inert = false;
         detailViewModal.style.visibility = '';
@@ -378,6 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function closeDetailViewModal() {
+        updateDetailModalButtonStates(); // Call to reset/update button states on close
         if (!detailViewModal.classList.contains('active')) {
             console.warn('closeDetailViewModal: Modal not active, aborting closure.');
             return;
@@ -543,6 +588,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             setProperty(originalTranslationsData, path, value);
         });
+        categoryServicesChanged = true; // Mark services as changed
+        updateDetailModalButtonStates(); // Update button states
         closeServiceEditModal();
     });
 
@@ -582,6 +629,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             originalTranslationsData.serviceDetails[l][catIndex].services.push(JSON.parse(JSON.stringify(newServiceTemplate)));
         });
+        categoryServicesChanged = true; // Mark services as changed
+        updateDetailModalButtonStates(); // Update button states
         openDetailViewModal(lang, catIndex);
     }
 
@@ -589,6 +638,8 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
             originalTranslationsData.serviceDetails[l][catIndex].services.splice(serviceIndex, 1);
         });
+        categoryServicesChanged = true; // Mark services as changed
+        updateDetailModalButtonStates(); // Update button states
         openDetailViewModal(lang, catIndex);
     }
 
