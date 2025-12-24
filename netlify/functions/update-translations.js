@@ -20,7 +20,7 @@ exports.handler = async (event) => {
     try {
         // 3. Parse the incoming data and validate password
         const { password, data } = JSON.parse(event.body);
-        const ADMIN_PASSWORD = 'maurinexadmin'; // This should also ideally be an env variable, but is fine for now.
+        const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD; // Read from environment variable
 
         if (password !== ADMIN_PASSWORD) {
             return {
