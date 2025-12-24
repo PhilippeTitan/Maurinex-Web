@@ -95,24 +95,20 @@
     });
   }
 
-  function nextCard(source = 'key') {
+  function nextCard() {
     if (!cards.length) return;
     currentIndex = (currentIndex + 1) % totalCards;
     updateCards();
-    if (source !== 'wheel') {
-      const newActive = document.querySelector('.service-card.active');
-      if (newActive && typeof newActive.focus === 'function') newActive.focus();
-    }
+    const newActive = document.querySelector('.service-card.active');
+    if (newActive && typeof newActive.focus === 'function') newActive.focus();
   }
 
-  function prevCard(source = 'key') {
+  function prevCard() {
     if (!cards.length) return;
     currentIndex = (currentIndex - 1 + totalCards) % totalCards;
     updateCards();
-    if (source !== 'wheel') {
-      const newActive = document.querySelector('.service-card.active');
-      if (newActive && typeof newActive.focus === 'function') newActive.focus();
-    }
+    const newActive = document.querySelector('.service-card.active');
+    if (newActive && typeof newActive.focus === 'function') newActive.focus();
   }
   document.addEventListener('keydown', (e) => {
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
@@ -496,13 +492,11 @@
     updateIndicators(detailCarouselIndex);
   }
 
-  function showDetailSlide(i, source = 'key') {
+  function showDetailSlide(i) {
     detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
     updateDetailVisuals();
-    if (source !== 'wheel') {
-      const dt = document.getElementById('detailTitle');
-      if (dt) dt.focus();
-    }
+    const dt = document.getElementById('detailTitle');
+    if (dt) dt.focus();
     try {
       const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
       slides.forEach(s => {
@@ -511,12 +505,12 @@
     } catch (err) {}
   }
 
-  function nextDetailSlide(source = 'key') {
-    showDetailSlide(detailCarouselIndex + 1, source);
+  function nextDetailSlide() {
+    showDetailSlide(detailCarouselIndex + 1);
   }
 
-  function prevDetailSlide(source = 'key') {
-    showDetailSlide(detailCarouselIndex - 1, source);
+  function prevDetailSlide() {
+    showDetailSlide(detailCarouselIndex - 1);
   }
 
   function onDetailTouchStart(e) {
@@ -798,48 +792,19 @@
   })();
   document.addEventListener('DOMContentLoaded', renderServiceCards);
 
-  // --- Scroll Wheel Navigation ---
+  // --- Scroll Wheel Navigation (Debug Logging) ---
   (function() {
-    let scrollTimeout;
-    const scrollContainer = document.querySelector('.cards-container');
-    const detailPanel = document.getElementById('detailPanel');
-
     function handleWheel(e) {
       // Ignore on mobile
       if (document.body.classList.contains('is-mobile')) return;
-      
-      // Ignore if an input-like element is focused
-      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-        return;
-      }
 
-      // Prevent page scrolling
-      e.preventDefault();
-
-      // Debounce the scroll event
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
+      if (e.deltaY > 0) {
+        console.log("Scroll down detected");
+      } else if (e.deltaY < 0) {
+        console.log("Scroll up detected");
       }
-      scrollTimeout = setTimeout(() => {
-        const isDetailActive = detailPanel && detailPanel.classList.contains('active');
-        
-        if (e.deltaY > 0) { // Scrolling down/right
-          if (isDetailActive) {
-            nextDetailSlide('wheel');
-          } else {
-            nextCard('wheel');
-          }
-        } else { // Scrolling up/left
-          if (isDetailActive) {
-            prevDetailSlide('wheel');
-          } else {
-            prevCard('wheel');
-          }
-        }
-      }, 50); // 50ms debounce time
     }
 
-    // Attach listener to the whole document to capture events even when detail panel is active
-    document.addEventListener('wheel', handleWheel, { passive: false });
+    document.addEventListener('wheel', handleWheel, { passive: true });
   })();
 })();
