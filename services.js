@@ -792,19 +792,38 @@
   })();
   document.addEventListener('DOMContentLoaded', renderServiceCards);
 
-  // --- Scroll Wheel Navigation (Debug Logging) ---
-  (function() {
-    function handleWheel(e) {
-      // Ignore on mobile
-      if (document.body.classList.contains('is-mobile')) return;
+  // --- Scroll Wheel Navigation ---
+(function() {
+  let wheelTimeout;
+  let isThrottled = false;
 
+  function handleWheel(e) {
+    // Ignore on mobile
+    if (document.body.classList.contains('is-mobile')) return;
+    
+    // Ignore if detail panel is open
+    if (detailPanel && detailPanel.classList.contains('active')) return;
+    
+    // Throttle wheel events to prevent too-rapid firing
+    if (isThrottled) return;
+    
+    const threshold = 50; // Minimum scroll delta to trigger navigation
+    
+    if (Math.abs(e.deltaY) > threshold) {
       if (e.deltaY > 0) {
-        console.log("Scroll down detected");
-      } else if (e.deltaY < 0) {
-        console.log("Scroll up detected");
+        nextCard();
+      } else {
+        prevCard();
       }
+      
+      // Throttle for 300ms
+      isThrottled = true;
+      setTimeout(() => {
+        isThrottled = false;
+      }, 300);
     }
+  }
 
-    document.addEventListener('wheel', handleWheel, { passive: true });
-  })();
+  document.addEventListener('wheel', handleWheel, { passive: true });
+})();
 })();
