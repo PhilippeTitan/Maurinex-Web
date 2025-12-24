@@ -78,46 +78,50 @@
   }
 
   function updateCards() {
-    if (!cards.length) return;
-    cards.forEach((card, index) => {
-      card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
-      if (index === currentIndex) {
-        card.classList.add('active');
-      } else if (index === (currentIndex - 1 + totalCards) % totalCards) {
-        card.classList.add('prev');
-      } else if (index === (currentIndex + 1) % totalCards) {
-        card.classList.add('next');
-      } else if (index < currentIndex) {
-        card.classList.add('hidden');
-      } else {
-        card.classList.add('hidden-right');
-      }
-    });
+    if (!document.body.classList.contains('is-mobile')) {
+        if (!cards.length) return;
+        cards.forEach((card, index) => {
+            card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
+            if (index === currentIndex) {
+                card.classList.add('active');
+            } else if (index === (currentIndex - 1 + totalCards) % totalCards) {
+                card.classList.add('prev');
+            } else if (index === (currentIndex + 1) % totalCards) {
+                card.classList.add('next');
+            } else if (index < currentIndex) {
+                card.classList.add('hidden');
+            } else {
+                card.classList.add('hidden-right');
+            }
+        });
+    }
   }
 
-  function nextCard() {
-    if (!cards.length) return;
-    currentIndex = (currentIndex + 1) % totalCards;
-    updateCards();
-    const newActive = document.querySelector('.service-card.active');
-    if (newActive && typeof newActive.focus === 'function') newActive.focus();
+  function nextCard() { 
+    if (totalCards > 0 && !document.body.classList.contains('is-mobile')) { 
+        currentIndex = (currentIndex + 1) % totalCards; 
+        updateCards(); 
+    } 
   }
 
-  function prevCard() {
-    if (!cards.length) return;
-    currentIndex = (currentIndex - 1 + totalCards) % totalCards;
-    updateCards();
-    const newActive = document.querySelector('.service-card.active');
-    if (newActive && typeof newActive.focus === 'function') newActive.focus();
+  function prevCard() { 
+    if (totalCards > 0 && !document.body.classList.contains('is-mobile')) { 
+        currentIndex = (currentIndex - 1 + totalCards) % totalCards; 
+        updateCards(); 
+    } 
   }
   document.addEventListener('keydown', (e) => {
+    console.log("Keydown detected: " + e.key); // Log keydown detection
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
+    if (document.body.classList.contains('is-mobile')) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
+      console.log("Key navigation: Calling prevCard()"); // Log prevCard call
       prevCard();
     }
     if (e.key === 'ArrowRight') {
       e.preventDefault();
+      console.log("Key navigation: Calling nextCard()"); // Log nextCard call
       nextCard();
     }
   });
