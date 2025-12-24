@@ -603,32 +603,118 @@
         font-size: 1.3rem;
     }
     
+    /* Hide original header actions and replace with floating icons */
     .admin-actions {
-        width: 100%;
-        flex-direction: column;
+        display: none;
+    }
+
+    /* --- Global Floating Action Buttons --- */
+
+    /* Add New Category FAB */
+    #add-category-button {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 1.5rem;
+        z-index: 1500;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        /* Hide text */
+        font-size: 0;
+        transition: all 0.2s ease-in-out;
+    }
+
+    #add-category-button:hover {
+        transform: scale(1.1);
+    }
+
+    #add-category-button::before {
+        content: '\002B'; /* Plus Sign */
+        font-size: 2rem;
+        color: white;
+        font-weight: bold;
+    }
+
+    /* Save All Changes FAB */
+    #save-all-button {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 1500;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #48bb78, #38a169); /* Green for save */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(72, 187, 120, 0.5);
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        /* Hide text */
+        font-size: 0;
+        /* Hide when disabled */
+        transform: scale(0);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #save-all-button:not(:disabled) {
+        transform: scale(1);
+        opacity: 1;
+        pointer-events: auto;
     }
     
-    .admin-actions .action-button {
-        width: 100%;
+    #save-all-button::before {
+        content: '\1F4BE'; /* Floppy Disk Emoji */
+        font-size: 2rem;
+        font-family: 'Segoe UI Symbol', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
     }
+
     
+    /* Override cards-container for mobile admin view */
     .cards-container {
-        transform: none;
-        perspective: none;
-        min-height: unset;
-        flex-direction: column;
-        align-items: stretch;
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: unset !important;
+        transform: none !important;
+        transform-origin: unset !important;
         gap: 1rem;
         padding: 1rem;
+        max-width: none !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
     }
     
+    /* Override service-card for mobile admin view */
     .service-card {
-        position: static !important;
+        position: relative !important;
         width: 100% !important;
+        max-width: none !important;
         height: auto !important;
         transform: none !important;
         opacity: 1 !important;
         filter: none !important;
+        pointer-events: auto !important;
+        
+        /* Mimic compact styling from services.css */
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px !important;
+        padding: 0.8rem 1rem !important;
+        margin-bottom: 0.8rem !important;
+        border-left: 3px solid #ff8c00 !important;
+        box-sizing: border-box !important;
     }
     
     .service-card:hover::after {
@@ -643,34 +729,156 @@
     }
     
     .modal-header,
-    .modal-content,
-    .modal-footer {
+    .modal-content {
         padding: 1rem;
     }
     
     .modal-header h2 {
         font-size: 1.1rem;
     }
-    
+
+    /* Hide the original modal footer buttons when floating icons are active */
     .modal-footer {
-        flex-direction: column;
+        display: none !important;
     }
     
-    .modal-footer .action-button {
-        width: 100%;
+    /* Floating Action Buttons for Modals */
+    .mobile-float-icon {
+        position: fixed;
+        bottom: 1rem; /* Adjust as needed */
+        z-index: 2000; /* Ensure it's above other content */
+        width: 50px;
+        height: 50px;
+        border-radius: 50%; /* Make them circular */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem; /* Icon size */
+        color: white; /* Default icon color, specific icons will override */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        /* Hide the default button text visually */
+        text-indent: -9999px;
+        overflow: hidden;
+        white-space: nowrap;
+        opacity: 0; /* Initially hidden */
+        pointer-events: none;
+    }
+
+    .modal.active .mobile-float-icon {
+        opacity: 1; /* Show when modal is active */
+        pointer-events: auto;
+    }
+
+    .mobile-float-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
     }
     
+    .mobile-float-icon::before {
+        position: absolute;
+        text-indent: 0;
+        font-family: 'Segoe UI Symbol', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; /* Ensure emoji support */
+    }
+
+    /* Specific Floating Icons */
+    .mobile-float-icon.add-service-icon {
+        left: 1rem;
+        /* Gold background for Add */
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        color: #000; /* Black icon */
+    }
+    .mobile-float-icon.add-service-icon::before {
+        content: '\002B'; /* Plus sign */
+    }
+
+    .mobile-float-icon.apply-properties-icon {
+        left: 50%;
+        transform: translateX(-50%);
+        /* Gold background for Apply */
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        color: #000; /* Black icon */
+    }
+    .mobile-float-icon.apply-properties-icon::before {
+        content: '\2713'; /* Checkmark */
+    }
+
+    .mobile-float-icon.delete-category-icon {
+        right: 1rem;
+        /* Dark red background for Delete */
+        background: linear-gradient(135deg, #8b0000, #5c0000);
+    }
+    .mobile-float-icon.delete-category-icon::before {
+        content: '\1F5D1'; /* Trash can emoji */
+    }
+
+    /* Additional Mobile Styles from original for completeness */
     #login-container {
         margin: 2rem auto;
         padding: 2rem 1.5rem;
     }
     
-    .admin-detail-card-actions {
-        flex-direction: column;
+    .admin-editable-card {
+        position: relative; /* Make card a positioning context for icons */
+        padding-right: 60px; /* Add padding to prevent content overlap with icons */
     }
-    
-    .detail-card .admin-edit-button,
-    .detail-card .admin-delete-button {
-        width: 100%;
+
+    /* Hide the original button container, as icons are positioned absolutely */
+    .admin-detail-card-actions {
+        display: none;
+    }
+
+    /* Base styles for the new service card action icons */
+    .mobile-service-action-icon {
+        position: absolute;
+        z-index: 10;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        transition: all 0.2s ease-in-out;
+    }
+
+    .mobile-service-action-icon::before {
+        font-size: 1.2rem;
+        color: white;
+        text-indent: 0;
+        font-family: 'Segoe UI Symbol', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    }
+
+    .mobile-service-action-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Edit Service Icon (Pencil) */
+    .edit-service-action-icon {
+        top: 1rem;
+        right: 1rem;
+        background: linear-gradient(135deg, #48bb78, #38a169); /* Green */
+    }
+
+    .edit-service-action-icon::before {
+        content: '\270E'; /* Pencil icon */
+    }
+
+    /* Delete Service Icon (Trash Can) */
+    .delete-service-action-icon {
+        bottom: 1rem;
+        right: 1rem;
+        background: linear-gradient(135deg, #e53e3e, #c53030); /* Red */
+    }
+
+    .delete-service-action-icon::before {
+        content: '\1F5D1'; /* Trash can icon */
+        font-size: 1.4rem; /* Slightly larger for better visibility */
     }
 }
