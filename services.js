@@ -792,12 +792,12 @@
     });
     window.renderMobileDetailCards = renderMobileDetailCards;
     window.teardownMobileDetailCards = teardownMobileDetailCards;
-  })();
-  document.addEventListener('DOMContentLoaded', renderServiceCards);
-
-(function() {
-  let lastScrollY = window.scrollY;
-  let isThrottled = false;
+    })();
+    document.addEventListener('DOMContentLoaded', renderServiceCards);
+  
+  (function() {
+    let lastScrollY = window.scrollY;
+    let isThrottled = false;
 
   function handlePageScroll(e) {
     const isMobile = document.body.classList.contains('is-mobile');
@@ -840,6 +840,66 @@
 
   // Use the 'scroll' event on the window
   window.addEventListener('scroll', handlePageScroll, { passive: true });
+})();
+
+// --- Auto-Test Feature ---
+(function() {
+    let testInterval = null;
+    
+    function runCarouselTest() {
+        if (testInterval) {
+            console.log("[TEST] Test already running.");
+            return;
+        }
+        console.log("[TEST] Starting auto-test. Calling nextCard() every 2 seconds.");
+        testInterval = setInterval(() => {
+            console.log("[TEST] Firing nextCard().");
+            nextCard();
+        }, 2000);
+    }
+
+    function stopCarouselTest() {
+        if (!testInterval) {
+            console.log("[TEST] Test is not running.");
+            return;
+        }
+        console.log("[TEST] Stopping auto-test.");
+        clearInterval(testInterval);
+        testInterval = null;
+    }
+
+    // Expose to window for console access
+    window.runCarouselTest = runCarouselTest;
+    window.stopCarouselTest = stopCarouselTest;
+
+    // Add a button to the UI
+    document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main');
+        if (main) {
+            const testButton = document.createElement('button');
+            testButton.textContent = 'Start/Stop Carousel Auto-Test';
+            testButton.style.position = 'fixed';
+            testButton.style.bottom = '1rem';
+            testButton.style.left = '1rem';
+            testButton.style.zIndex = '2000';
+            testButton.style.padding = '1rem';
+            testButton.style.background = '#ff4b4b';
+            testButton.style.color = 'white';
+            testButton.style.border = 'none';
+            testButton.style.borderRadius = '8px';
+            testButton.style.cursor = 'pointer';
+            
+            testButton.addEventListener('click', () => {
+                if (testInterval) {
+                    stopCarouselTest();
+                } else {
+                    runCarouselTest();
+                }
+            });
+            
+            main.appendChild(testButton);
+        }
+    });
 })();
 
 })();
