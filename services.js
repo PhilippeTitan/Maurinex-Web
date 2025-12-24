@@ -78,50 +78,50 @@
   }
 
   function updateCards() {
-    if (!document.body.classList.contains('is-mobile')) {
-        if (!cards.length) return;
-        cards.forEach((card, index) => {
-            card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
-            if (index === currentIndex) {
-                card.classList.add('active');
-            } else if (index === (currentIndex - 1 + totalCards) % totalCards) {
-                card.classList.add('prev');
-            } else if (index === (currentIndex + 1) % totalCards) {
-                card.classList.add('next');
-            } else if (index < currentIndex) {
-                card.classList.add('hidden');
-            } else {
-                card.classList.add('hidden-right');
-            }
-        });
+    if (!cards.length) return;
+    cards.forEach((card, index) => {
+      card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
+      if (index === currentIndex) {
+        card.classList.add('active');
+      } else if (index === (currentIndex - 1 + totalCards) % totalCards) {
+        card.classList.add('prev');
+      } else if (index === (currentIndex + 1) % totalCards) {
+        card.classList.add('next');
+      } else if (index < currentIndex) {
+        card.classList.add('hidden');
+      } else {
+        card.classList.add('hidden-right');
+      }
+    });
+  }
+
+  function nextCard(source = 'key') {
+    if (!cards.length) return;
+    currentIndex = (currentIndex + 1) % totalCards;
+    updateCards();
+    if (source !== 'wheel' && source !== 'test') {
+      const newActive = document.querySelector('.service-card.active');
+      if (newActive && typeof newActive.focus === 'function') newActive.focus();
     }
   }
 
-  function nextCard() { 
-    if (totalCards > 0 && !document.body.classList.contains('is-mobile')) { 
-        currentIndex = (currentIndex + 1) % totalCards; 
-        updateCards(); 
-    } 
-  }
-
-  function prevCard() { 
-    if (totalCards > 0 && !document.body.classList.contains('is-mobile')) { 
-        currentIndex = (currentIndex - 1 + totalCards) % totalCards; 
-        updateCards(); 
-    } 
+  function prevCard(source = 'key') {
+    if (!cards.length) return;
+    currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+    updateCards();
+    if (source !== 'wheel' && source !== 'test') {
+      const newActive = document.querySelector('.service-card.active');
+      if (newActive && typeof newActive.focus === 'function') newActive.focus();
+    }
   }
   document.addEventListener('keydown', (e) => {
-    console.log("Keydown detected: " + e.key); // Log keydown detection
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
-    if (document.body.classList.contains('is-mobile')) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      console.log("Key navigation: Calling prevCard()"); // Log prevCard call
       prevCard();
     }
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      console.log("Key navigation: Calling nextCard()"); // Log nextCard call
       nextCard();
     }
   });
@@ -496,11 +496,13 @@
     updateIndicators(detailCarouselIndex);
   }
 
-  function showDetailSlide(i) {
+  function showDetailSlide(i, source = 'key') {
     detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
     updateDetailVisuals();
-    const dt = document.getElementById('detailTitle');
-    if (dt) dt.focus();
+    if (source !== 'wheel') {
+      const dt = document.getElementById('detailTitle');
+      if (dt) dt.focus();
+    }
     try {
       const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
       slides.forEach(s => {
@@ -509,12 +511,12 @@
     } catch (err) {}
   }
 
-  function nextDetailSlide() {
-    showDetailSlide(detailCarouselIndex + 1);
+  function nextDetailSlide(source = 'key') {
+    showDetailSlide(detailCarouselIndex + 1, source);
   }
 
-  function prevDetailSlide() {
-    showDetailSlide(detailCarouselIndex - 1);
+  function prevDetailSlide(source = 'key') {
+    showDetailSlide(detailCarouselIndex - 1, source);
   }
 
   function onDetailTouchStart(e) {
@@ -795,4 +797,141 @@
     window.teardownMobileDetailCards = teardownMobileDetailCards;
   })();
   document.addEventListener('DOMContentLoaded', renderServiceCards);
+  // --- Scroll Wheel Navigation ---
+  (function() {
+    let scrollTimeout;
+
+    function handleWheel(e) {
+      // Ignore on mobile
+      if (document.body.classList.contains('is-mobile')) return;
+
+      // Ignore if an input-like element is focused
+      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        return;
+      }
+
+      // Prevent page scrolling
+      e.preventDefault();
+
+      // Debounce the scroll event
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
+      scrollTimeout = setTimeout(() => {
+        const isDetailActive = detailPanel && detailPanel.classList.contains('active');
+
+        if (e.deltaY > 0) { // Scrolling down/right
+          if (isDetailActive) {
+            nextDetailSlide('wheel');
+          } else {
+            nextCard('wheel');
+          }
+        } else { // Scrolling up/left
+          if (isDetailActive) {
+            prevDetailSlide('wheel');
+          } else {
+            prevCard('wheel');
+          }
+        }
+      }, 50); // 50ms debounce time
+    }
+
+    // Attach listener to the whole document to capture events even when detail panel is active
+    document.addEventListener('wheel', handleWheel, { passive: false });
+  })();
+
+  // --- Auto-Test Feature ---
+  (function() {
+    let testInterval = null;
+    let testButton = null;
+    
+    function runCarouselTest() {
+      if (testInterval) {
+        console.log("[TEST] Test already running.");
+        return;
+      }
+      console.log("[TEST] Starting auto-test. Calling nextCard() every 2 seconds.");
+      console.log("[TEST] Current index before start:", currentIndex);
+      console.log("[TEST] Total cards:", totalCards);
+      
+      if (testButton) {
+        testButton.textContent = 'STOP Auto-Test';
+        testButton.style.background = '#4CAF50';
+      }
+      
+      testInterval = setInterval(() => {
+        console.log("[TEST] Firing nextCard(). Before: index=" + currentIndex);
+        nextCard('test');
+        console.log("[TEST] After nextCard(). Now: index=" + currentIndex);
+        
+        // Force a visual update
+        const activeCard = document.querySelector('.service-card.active');
+        if (activeCard) {
+          console.log("[TEST] Active card data-index:", activeCard.dataset.index);
+        } else {
+          console.log("[TEST] WARNING: No active card found!");
+        }
+      }, 2000);
+    }
+
+    function stopCarouselTest() {
+      if (!testInterval) {
+        console.log("[TEST] Test is not running.");
+        return;
+      }
+      console.log("[TEST] Stopping auto-test.");
+      clearInterval(testInterval);
+      testInterval = null;
+      
+      if (testButton) {
+        testButton.textContent = 'START Auto-Test';
+        testButton.style.background = '#ff4b4b';
+      }
+    }
+
+    // Expose to window for console access
+    window.runCarouselTest = runCarouselTest;
+    window.stopCarouselTest = stopCarouselTest;
+
+    // Add a button to the UI
+    function createTestButton() {
+      if (testButton) return; // Already created
+      
+      testButton = document.createElement('button');
+      testButton.textContent = 'START Auto-Test';
+      testButton.style.position = 'fixed';
+      testButton.style.bottom = '1rem';
+      testButton.style.left = '1rem';
+      testButton.style.zIndex = '99999';
+      testButton.style.padding = '1rem';
+      testButton.style.background = '#ff4b4b';
+      testButton.style.color = 'white';
+      testButton.style.border = 'none';
+      testButton.style.borderRadius = '8px';
+      testButton.style.cursor = 'pointer';
+      testButton.style.fontWeight = 'bold';
+      testButton.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+      
+      testButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        console.log("[TEST] Button clicked!");
+        if (testInterval) {
+          stopCarouselTest();
+        } else {
+          runCarouselTest();
+        }
+      });
+      
+      document.body.appendChild(testButton);
+      console.log("[TEST] Button added to page");
+    }
+    
+    document.addEventListener('DOMContentLoaded', createTestButton);
+    // Also try immediately in case DOMContentLoaded already fired
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      createTestButton();
+    }
+  })();
+
 })();
