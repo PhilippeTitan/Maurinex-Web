@@ -359,14 +359,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // Add New Service button
             const addServiceButton = document.createElement('button');
             addServiceButton.className = 'action-button gold mobile-float-icon add-service-icon'; // Added classes
-            addServiceButton.textContent = ''; // Removed text
+            addServiceButton.textContent = 'Add New Service'; // Removed text
             addServiceButton.addEventListener('click', () => addService(lang, catIndex));
             detailViewFooter.appendChild(addServiceButton);
 
             // Apply Properties button
             const applyPropertiesButton = document.createElement('button');
             applyPropertiesButton.className = 'action-button apply-properties-button gold mobile-float-icon apply-properties-icon'; // Added classes
-            applyPropertiesButton.textContent = ''; // Removed text
+            applyPropertiesButton.textContent = 'Apply Properties'; // Removed text
             applyPropertiesButton.disabled = true;
             applyPropertiesButton.addEventListener('click', () => {
                 detailViewContent.querySelectorAll('.category-edit-section [data-path]').forEach(input => {
@@ -389,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Delete Category button
             const deleteCategoryButton = document.createElement('button');
             deleteCategoryButton.className = 'action-button delete-category-button delete mobile-float-icon delete-category-icon'; // Added classes
-            deleteCategoryButton.textContent = ''; // Removed text
+            deleteCategoryButton.textContent = 'Delete Category'; // Removed text
             deleteCategoryButton.addEventListener('click', () => {
                 if (confirm('Are you sure you want to delete this category and all its services?')) {
                     Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
