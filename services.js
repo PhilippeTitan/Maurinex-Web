@@ -111,16 +111,13 @@
     if (newActive && typeof newActive.focus === 'function') newActive.focus();
   }
   document.addEventListener('keydown', (e) => {
-    console.log("Keydown detected: " + e.key); // Log keydown detection
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      console.log("Key navigation: Calling prevCard()"); // Log prevCard call
       prevCard();
     }
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      console.log("Key navigation: Calling nextCard()"); // Log nextCard call
       nextCard();
     }
   });
@@ -791,141 +788,7 @@
       window.renderMobileDetailCards(currentLang);
     });
     window.renderMobileDetailCards = renderMobileDetailCards;
-            window.teardownMobileDetailCards = teardownMobileDetailCards;
-          })();
-        
-          window.applyPageSpecificTranslations = (lang, translations) => {
-            console.log("[services.js] applyPageSpecificTranslations hook fired. Rendering cards.");
-            renderServiceCards();
-          };
-        
-          (function() {
-            let lastScrollY = window.scrollY;
-            let isThrottled = false;  function handlePageScroll(e) {
-    const isMobile = document.body.classList.contains('is-mobile');
-    const panelActive = detailPanel && detailPanel.classList.contains('active');
-
-    if (isMobile || panelActive) {
-      // On mobile or when panel is open, just keep lastScrollY updated and do nothing else.
-      lastScrollY = window.scrollY;
-      return;
-    }
-
-    if (isThrottled) {
-      return;
-    }
-    
-    const currentScrollY = window.scrollY;
-    const scrollDirection = currentScrollY > lastScrollY ? 'down' : 'up';
-    
-    // Check if there was any significant scroll at all
-    if (currentScrollY !== lastScrollY) {
-      console.log("[DEBUG] Scroll detected:", scrollDirection);
-
-      if (scrollDirection === 'down') {
-        console.log("[DEBUG] Scrolling down → nextCard()");
-        nextCard();
-      } else {
-        console.log("[DEBUG] Scrolling up → prevCard()");
-        prevCard();
-      }
-
-      isThrottled = true;
-      setTimeout(() => {
-        isThrottled = false;
-      }, 500); // Increased throttle for scroll event as it can be very noisy
-    }
-    
-    // Always update the last scroll position
-    lastScrollY = currentScrollY;
-  }
-
-  // Use the 'scroll' event on the window
-  window.addEventListener('scroll', handlePageScroll, { passive: true });
-})();
-
-// --- Auto-Test Feature ---
-(function() {
-    let testInterval = null;
-    let testButton = null;
-
-    function runCarouselTest() {
-        if (testInterval) {
-            console.log("[TEST] Test already running.");
-            return;
-        }
-        console.log("[TEST] Starting auto-test...");
-        if (testButton) {
-            testButton.textContent = 'STOP Auto-Test';
-            testButton.style.background = '#48bb78'; // Green
-        }
-        testInterval = setInterval(() => {
-            console.log(`[TEST] Current index before: ${currentIndex}`);
-            nextCard();
-            console.log(`[TEST] Current index after: ${currentIndex}`);
-            const activeCard = document.querySelector('.service-card.active');
-            if (activeCard) {
-                console.log(`[TEST] Active card found with index: ${activeCard.dataset.index}`);
-            } else {
-                console.log("[TEST] WARNING: No active card found after update.");
-            }
-        }, 2000);
-    }
-
-    function stopCarouselTest() {
-        if (!testInterval) {
-            console.log("[TEST] Test is not running.");
-            return;
-        }
-        console.log("[TEST] Stopping auto-test.");
-        if (testButton) {
-            testButton.textContent = 'START Auto-Test';
-            testButton.style.background = '#ff4b4b'; // Red
-        }
-        clearInterval(testInterval);
-        testInterval = null;
-    }
-
-    // Expose to window for console access
-    window.runCarouselTest = runCarouselTest;
-    window.stopCarouselTest = stopCarouselTest;
-
-    function createTestButton() {
-        if (document.getElementById('carousel-auto-test-button')) return; // Don't create if it exists
-
-        testButton = document.createElement('button');
-        testButton.id = 'carousel-auto-test-button';
-        testButton.textContent = 'START Auto-Test';
-        testButton.style.position = 'fixed';
-        testButton.style.bottom = '1rem';
-        testButton.style.left = '1rem';
-        testButton.style.zIndex = '99999';
-        testButton.style.padding = '1rem';
-        testButton.style.background = '#ff4b4b'; // Red
-        testButton.style.color = 'white';
-        testButton.style.border = 'none';
-        testButton.style.borderRadius = '8px';
-        testButton.style.cursor = 'pointer';
-        
-        testButton.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (testInterval) {
-                stopCarouselTest();
-            } else {
-                runCarouselTest();
-            }
-        });
-        
-        document.body.appendChild(testButton);
-    }
-    
-    // Fallback initialization for robust button creation
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', createTestButton);
-    } else {
-      createTestButton();
-    }
-})();
-
+    window.teardownMobileDetailCards = teardownMobileDetailCards;
+  })();
+  document.addEventListener('DOMContentLoaded', renderServiceCards);
 })();
