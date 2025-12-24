@@ -791,15 +791,17 @@
       window.renderMobileDetailCards(currentLang);
     });
     window.renderMobileDetailCards = renderMobileDetailCards;
-    window.teardownMobileDetailCards = teardownMobileDetailCards;
-    })();
-    document.addEventListener('DOMContentLoaded', renderServiceCards);
-  
-  (function() {
-    let lastScrollY = window.scrollY;
-    let isThrottled = false;
-
-  function handlePageScroll(e) {
+            window.teardownMobileDetailCards = teardownMobileDetailCards;
+          })();
+        
+          window.applyPageSpecificTranslations = (lang, translations) => {
+            console.log("[services.js] applyPageSpecificTranslations hook fired. Rendering cards.");
+            renderServiceCards();
+          };
+        
+          (function() {
+            let lastScrollY = window.scrollY;
+            let isThrottled = false;  function handlePageScroll(e) {
     const isMobile = document.body.classList.contains('is-mobile');
     const panelActive = detailPanel && detailPanel.classList.contains('active');
 
