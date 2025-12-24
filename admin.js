@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- State for Detail View Modal Change Tracking ---
     let categoryPropertiesChanged = false;
     let categoryServicesChanged = false;
+    let initialPropertyValues = {};
 
     // --- Detail View Modal Elements ---
     const detailViewBackdrop = document.getElementById('detail-view-backdrop');
@@ -260,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset change tracking state for a new modal opening
         categoryPropertiesChanged = false;
         categoryServicesChanged = false;
+        initialPropertyValues = {};
         
         if (!originalTranslationsData || !originalTranslationsData.serviceDetails || !originalTranslationsData.serviceDetails[lang] || isNaN(catIndex) || catIndex < 0 || !originalTranslationsData.serviceDetails[lang][catIndex]) {
             console.error('openDetailViewModal: Invalid state. originalTranslationsData or category data missing/invalid. Aborting.');
@@ -274,13 +276,24 @@ document.addEventListener('DOMContentLoaded', () => {
         categoryEditSection.className = 'category-edit-section';
         categoryEditSection.innerHTML = '<h3>Category Properties</h3>';
 
-        const cardTitleFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.category_title`, 'Card Title', category.category_title);
+        // Store initial values and create form groups
+        const cardTitlePath = `serviceDetails.${lang}.${catIndex}.category_title`;
+        const detailTitlePath = `serviceDetails.${lang}.${catIndex}.title`;
+        const detailSubtitlePath = `serviceDetails.${lang}.${catIndex}.subtitle`;
+        const detailDescPath = `serviceDetails.${lang}.${catIndex}.description`;
+
+        initialPropertyValues[cardTitlePath] = category.category_title || '';
+        initialPropertyValues[detailTitlePath] = category.title || '';
+        initialPropertyValues[detailSubtitlePath] = category.subtitle || '';
+        initialPropertyValues[detailDescPath] = category.description || '';
+
+        const cardTitleFormGroup = createFormGroup(cardTitlePath, 'Card Title', category.category_title);
         categoryEditSection.appendChild(cardTitleFormGroup);
-        const detailPanelTitleFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.title`, 'Detail Panel Title', category.title);
+        const detailPanelTitleFormGroup = createFormGroup(detailTitlePath, 'Detail Panel Title', category.title);
         categoryEditSection.appendChild(detailPanelTitleFormGroup);
-        const detailPanelSubtitleFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.subtitle`, 'Detail Panel Subtitle', category.subtitle, 'textarea');
+        const detailPanelSubtitleFormGroup = createFormGroup(detailSubtitlePath, 'Detail Panel Subtitle', category.subtitle, 'textarea');
         categoryEditSection.appendChild(detailPanelSubtitleFormGroup);
-        const detailPanelDescriptionFormGroup = createFormGroup(`serviceDetails.${lang}.${catIndex}.description`, 'Detail Panel Description', category.description, 'textarea');
+        const detailPanelDescriptionFormGroup = createFormGroup(detailDescPath, 'Detail Panel Description', category.description, 'textarea');
         categoryEditSection.appendChild(detailPanelDescriptionFormGroup);
 
         // Attach event listeners to track changes in category properties
@@ -288,7 +301,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const inputElement = formGroup.querySelector('input, textarea');
             if (inputElement) {
                 inputElement.addEventListener('input', () => {
-                    categoryPropertiesChanged = true;
+                    const path = inputElement.dataset.path;
+                    const currentValue = inputElement.value;
+                    categoryPropertiesChanged = (currentValue !== initialPropertyValues[path]);
                     updateDetailModalButtonStates();
                 });
             }
@@ -340,17 +355,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Add New Service button
             const addServiceButton = document.createElement('button');
-            addServiceButton.className = 'action-button add-service-button';
+            addServiceButton.className = 'action-button gold'; // Changed to gold class
             addServiceButton.textContent = 'Add New Service';
             addServiceButton.addEventListener('click', () => addService(lang, catIndex));
             detailViewFooter.appendChild(addServiceButton);
 
             // Apply Properties button (moved from categoryEditSection)
             const applyPropertiesButton = document.createElement('button');
-            applyPropertiesButton.className = 'action-button apply-properties-button save';
+            applyPropertiesButton.className = 'action-button apply-properties-button gold'; // Changed to gold class
             applyPropertiesButton.textContent = 'Apply Properties';
+            applyPropertiesButton.disabled = true; // Start disabled
             applyPropertiesButton.addEventListener('click', () => {
-                // Collect changes only from the main detail view content
                 detailViewContent.querySelectorAll('.category-edit-section [data-path]').forEach(input => {
                     let value = input.value;
                     const path = input.dataset.path;
@@ -360,16 +375,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     if (input.type === 'checkbox') value = input.checked;
                     setProperty(originalTranslationsData, path, value);
+                    // Update initial values after apply
+                    initialPropertyValues[path] = input.value;
                 });
+                categoryPropertiesChanged = false; // Reset after applying
+                updateDetailModalButtonStates();
                 console.log('Category properties applied from footer!');
-                // We don't close the modal here, as it's an "apply" not "save & close"
             });
             detailViewFooter.appendChild(applyPropertiesButton);
 
             // Save Category button
             const saveCategoryButton = document.createElement('button');
-            saveCategoryButton.className = 'action-button save-category-button save'; // Re-use save class
+            saveCategoryButton.className = 'action-button save-category-button gold'; // Changed to gold class
             saveCategoryButton.textContent = 'Save Category Changes';
+            saveCategoryButton.disabled = true; // Start disabled
             saveCategoryButton.addEventListener('click', () => {
                 // Logic to save category-level data
                 detailViewContent.querySelectorAll('[data-path]').forEach(input => {
@@ -388,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Delete Category button
             const deleteCategoryButton = document.createElement('button');
-            deleteCategoryButton.className = 'action-button delete-category-button delete'; // Re-use delete class
+            deleteCategoryButton.className = 'action-button delete-category-button delete';
             deleteCategoryButton.textContent = 'Delete Category';
             deleteCategoryButton.addEventListener('click', () => {
                 if (confirm('Are you sure you want to delete this category and all its services? This action cannot be undone.')) {
@@ -404,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
         detailViewModal.dataset.lang = lang;
         detailViewModal.dataset.catIndex = catIndex;
         
-        // Update button states initially
+        // Update button states initially (all should be disabled except delete)
         updateDetailModalButtonStates();
 
         detailViewModal.classList.remove('hidden');

@@ -255,21 +255,20 @@
 }
 
 .modal-footer .delete {
-    background: linear-gradient(135deg, #c53030, #9b2c2c);
-    box-shadow: 0 4px 12px rgba(197, 48, 48, 0.3);
+    background: linear-gradient(135deg, #8b0000, #5c0000);
+    box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3); /* Adjusted for darker red */
 }
 
 .modal-footer .delete:hover {
-    box-shadow: 0 6px 20px rgba(197, 48, 48, 0.5);
+    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.5); /* Adjusted for darker red */
 }
 
-.modal-footer .action-button.save {
+.action-button.gold {
     background: linear-gradient(135deg, #ffd700, #ff8c00);
     color: #000;
     box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
 }
-
-.modal-footer .action-button.save:hover {
+.action-button.gold:hover {
     box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
 }
 
@@ -391,7 +390,7 @@
 .detail-card .admin-delete-button {
     border: none;
     padding: 0.6rem 1.2rem;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
