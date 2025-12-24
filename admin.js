@@ -37,13 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to update button states in the detail modal
     function updateDetailModalButtonStates() {
         const applyPropertiesBtn = detailViewModal.querySelector('.apply-properties-button');
-        // const saveCategoryBtn = detailViewModal.querySelector('.save-category-button'); // Removed saveCategoryBtn
         const deleteCategoryBtn = detailViewModal.querySelector('.delete-category-button');
 
         if (applyPropertiesBtn) {
             applyPropertiesBtn.disabled = !categoryPropertiesChanged;
         }
-        // if (saveCategoryBtn) { saveCategoryBtn.disabled = !(categoryPropertiesChanged || categoryServicesChanged); } // Removed saveCategoryBtn logic
         if (deleteCategoryBtn) {
             deleteCategoryBtn.disabled = false; // Always enabled
         }

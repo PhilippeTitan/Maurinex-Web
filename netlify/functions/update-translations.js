@@ -3,7 +3,7 @@
 // The main handler for the Netlify function
 exports.handler = async (event) => {
     // 1. Check for required environment variables
-    const { GITHUB_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME } = process.env;
+    const { MAURNET_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME } = process.env;
     if (!GITHUB_TOKEN || !GITHUB_REPO_OWNER || !GITHUB_REPO_NAME) {
         return {
             statusCode: 500,
@@ -55,7 +55,7 @@ window.MaurinexTranslations = ${JSON.stringify(data, null, 2)};
             const response = await fetch(githubApiUrl, {
                 method: 'GET',
                 headers: {
-                    'Authorization': `token ${GITHUB_TOKEN}`,
+                    'Authorization': `token ${MAURNET_TOKEN}`,
                     'Accept': 'application/vnd.github.v3+json',
                 },
             });
@@ -76,7 +76,7 @@ window.MaurinexTranslations = ${JSON.stringify(data, null, 2)};
         const updateResponse = await fetch(githubApiUrl, {
             method: 'PUT',
             headers: {
-                'Authorization': `token ${GITHUB_TOKEN}`,
+                'Authorization': `token ${MAURNET_TOKEN}`,
                 'Accept': 'application/vnd.github.v3+json',
             },
             body: JSON.stringify({
