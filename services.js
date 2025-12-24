@@ -50,15 +50,13 @@
   }
 
   function initServiceCarousel() {
-    cards = document.querySelectorAll('.service-card');
-    totalCards = cards.length;
-    currentIndex = 0;
-    updateCards();
-    cards.forEach((card, i) => {
-      card.style.cursor = 'pointer';
-      card.setAttribute('tabindex', '0');
+    // First, replace the static cards with interactive clones to attach listeners
+    const staticCards = Array.from(document.querySelectorAll('.service-card'));
+    staticCards.forEach((card, i) => {
       const newCard = card.cloneNode(true);
       card.parentNode.replaceChild(newCard, card);
+      newCard.setAttribute('tabindex', '0');
+      newCard.style.cursor = 'pointer';
       newCard.addEventListener('click', () => handleCardActivation(i));
       newCard.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -67,6 +65,14 @@
         }
       });
     });
+
+    // NOW, query for the live, interactive cards
+    cards = document.querySelectorAll('.service-card');
+    totalCards = cards.length;
+    currentIndex = 0;
+    
+    // And finally, apply the initial classes to the live cards
+    updateCards();
   }
 
   function handleCardActivation(index) {
