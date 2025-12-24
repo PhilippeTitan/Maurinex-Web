@@ -111,13 +111,16 @@
     if (newActive && typeof newActive.focus === 'function') newActive.focus();
   }
   document.addEventListener('keydown', (e) => {
+    console.log("Keydown detected: " + e.key); // Log keydown detection
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
+      console.log("Key navigation: Calling prevCard()"); // Log prevCard call
       prevCard();
     }
     if (e.key === 'ArrowRight') {
       e.preventDefault();
+      console.log("Key navigation: Calling nextCard()"); // Log nextCard call
       nextCard();
     }
   });
@@ -798,21 +801,33 @@
   let isThrottled = false;
 
   function handleWheel(e) {
+    console.log("Wheel scroll detected: deltaY = " + e.deltaY); // Log wheel event detection
     // Ignore on mobile
-    if (document.body.classList.contains('is-mobile')) return;
+    if (document.body.classList.contains('is-mobile')) {
+      console.log("Wheel scroll ignored: Mobile view.");
+      return;
+    }
     
     // Ignore if detail panel is open
-    if (detailPanel && detailPanel.classList.contains('active')) return;
+    if (detailPanel && detailPanel.classList.contains('active')) {
+      console.log("Wheel scroll ignored: Detail panel active.");
+      return;
+    }
     
     // Throttle wheel events to prevent too-rapid firing
-    if (isThrottled) return;
+    if (isThrottled) {
+      console.log("Wheel scroll ignored: Throttled.");
+      return;
+    }
     
     const threshold = 50; // Minimum scroll delta to trigger navigation
     
     if (Math.abs(e.deltaY) > threshold) {
       if (e.deltaY > 0) {
+        console.log("Wheel scroll: Calling nextCard()"); // Log nextCard call
         nextCard();
       } else {
+        console.log("Wheel scroll: Calling prevCard()"); // Log prevCard call
         prevCard();
       }
       
@@ -821,6 +836,8 @@
       setTimeout(() => {
         isThrottled = false;
       }, 300);
+    } else {
+      console.log("Wheel scroll ignored: DeltaY below threshold (" + e.deltaY + ").");
     }
   }
 
