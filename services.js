@@ -839,105 +839,13 @@
             prevCard('wheel');
           }
         }
-      }, 50); // 50ms debounce time
+      }, 1000); // 1000ms debounce time
     }
 
     // Attach listener to the whole document to capture events even when detail panel is active
     document.addEventListener('wheel', handleWheel, { passive: false });
   })();
 
-  // --- Auto-Test Feature ---
-  (function() {
-    let testInterval = null;
-    let testButton = null;
-    
-    function runCarouselTest() {
-      if (testInterval) {
-        console.log("[TEST] Test already running.");
-        return;
-      }
-      console.log("[TEST] Starting auto-test. Calling nextCard() every 2 seconds.");
-      console.log("[TEST] Current index before start:", currentIndex);
-      console.log("[TEST] Total cards:", totalCards);
-      
-      if (testButton) {
-        testButton.textContent = 'STOP Auto-Test';
-        testButton.style.background = '#4CAF50';
-      }
-      
-      testInterval = setInterval(() => {
-        console.log("[TEST] Firing nextCard(). Before: index=" + currentIndex);
-        nextCard('test');
-        console.log("[TEST] After nextCard(). Now: index=" + currentIndex);
-        
-        // Force a visual update
-        const activeCard = document.querySelector('.service-card.active');
-        if (activeCard) {
-          console.log("[TEST] Active card data-index:", activeCard.dataset.index);
-        } else {
-          console.log("[TEST] WARNING: No active card found!");
-        }
-      }, 2000);
-    }
 
-    function stopCarouselTest() {
-      if (!testInterval) {
-        console.log("[TEST] Test is not running.");
-        return;
-      }
-      console.log("[TEST] Stopping auto-test.");
-      clearInterval(testInterval);
-      testInterval = null;
-      
-      if (testButton) {
-        testButton.textContent = 'START Auto-Test';
-        testButton.style.background = '#ff4b4b';
-      }
-    }
-
-    // Expose to window for console access
-    window.runCarouselTest = runCarouselTest;
-    window.stopCarouselTest = stopCarouselTest;
-
-    // Add a button to the UI
-    function createTestButton() {
-      if (testButton) return; // Already created
-      
-      testButton = document.createElement('button');
-      testButton.textContent = 'START Auto-Test';
-      testButton.style.position = 'fixed';
-      testButton.style.bottom = '1rem';
-      testButton.style.left = '1rem';
-      testButton.style.zIndex = '99999';
-      testButton.style.padding = '1rem';
-      testButton.style.background = '#ff4b4b';
-      testButton.style.color = 'white';
-      testButton.style.border = 'none';
-      testButton.style.borderRadius = '8px';
-      testButton.style.cursor = 'pointer';
-      testButton.style.fontWeight = 'bold';
-      testButton.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
-      
-      testButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        console.log("[TEST] Button clicked!");
-        if (testInterval) {
-          stopCarouselTest();
-        } else {
-          runCarouselTest();
-        }
-      });
-      
-      document.body.appendChild(testButton);
-      console.log("[TEST] Button added to page");
-    }
-    
-    document.addEventListener('DOMContentLoaded', createTestButton);
-    // Also try immediately in case DOMContentLoaded already fired
-    if (document.readyState === 'interactive' || document.readyState === 'complete') {
-      createTestButton();
-    }
-  })();
 
 })();
