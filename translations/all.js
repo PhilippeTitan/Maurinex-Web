@@ -139,7 +139,7 @@ window.MaurinexTranslations = {
             "summary": "Logo suites, brand identity, physical media."
           }
         ],
-        "category_title": "Creative & Identity"
+        "category_title": "Creative & Identit"
       },
       {
         "icon": "💻",
