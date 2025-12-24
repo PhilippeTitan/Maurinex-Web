@@ -1,12 +1,20 @@
 // netlify/functions/login.js
 
+const jwt = require('jsonwebtoken');
+
 exports.handler = async (event) => {
-    // Ensure ADMIN_PASSWORD environment variable is set
-    const { ADMIN_PASSWORD } = process.env;
+    // Ensure ADMIN_PASSWORD and JWT_SECRET_Maurinex environment variables are set
+    const { ADMIN_PASSWORD, JWT_SECRET_Maurinex } = process.env;
     if (!ADMIN_PASSWORD) {
         return {
             statusCode: 500,
             body: JSON.stringify({ message: 'Server configuration error: ADMIN_PASSWORD environment variable is not set.' }),
+        };
+    }
+    if (!JWT_SECRET_Maurinex) {
+        return {
+            statusCode: 500,
+            body: JSON.stringify({ message: 'Server configuration error: JWT_SECRET_Maurinex environment variable is not set.' }),
         };
     }
 
@@ -24,9 +32,12 @@ exports.handler = async (event) => {
 
         // Validate the password
         if (password === ADMIN_PASSWORD) {
+            // Generate a JWT token
+            const token = jwt.sign({ user: 'admin' }, JWT_SECRET_Maurinex, { expiresIn: '1h' }); // Token expires in 1 hour
+            
             return {
                 statusCode: 200,
-                body: JSON.stringify({ success: true, message: 'Login successful.' }),
+                body: JSON.stringify({ success: true, message: 'Login successful.', token: token }),
             };
         } else {
             return {

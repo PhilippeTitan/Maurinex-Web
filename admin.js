@@ -129,6 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (response.ok && result.success) {
+                // Store the JWT token securely in sessionStorage
+                sessionStorage.setItem('maurinexAuthToken', result.token);
+
                 loginContainer.classList.add('hidden');
                 loginContainer.inert = true;
                 loginContainer.style.visibility = 'hidden';
@@ -600,6 +603,14 @@ document.addEventListener('DOMContentLoaded', () => {
     saveAllButton.addEventListener('click', async () => {
         saveStatus.textContent = 'Saving...';
         saveStatus.style.color = '#fff';
+
+        const authToken = sessionStorage.getItem('maurinexAuthToken');
+        if (!authToken) {
+            saveStatus.textContent = 'Error: Not authenticated. Please log in again.';
+            saveStatus.style.color = '#e53e3e';
+            return;
+        }
+
         try {
             const dataToSave = {
                 translations: originalTranslationsData.translations,
@@ -608,9 +619,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const response = await fetch(API_ENDPOINT, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}` // Include the JWT token
+                },
                 body: JSON.stringify({
-                    password: ADMIN_PASSWORD,
                     data: dataToSave,
                 }),
             });

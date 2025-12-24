@@ -1,11 +1,18 @@
-// The main handler for the Netlify function
+const jwt = require('jsonwebtoken');
+
 exports.handler = async (event) => {
     // 1. Check for required environment variables
-    const { MAURNET_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME } = process.env;
-    if (!MAURNET_TOKEN || !GITHUB_REPO_OWNER || !GITHUB_REPO_NAME) { // Corrected GITHUB_TOKEN to MAURNET_TOKEN
+    const { MAURNET_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME, JWT_SECRET_Maurinex } = process.env;
+    if (!MAURNET_TOKEN || !GITHUB_REPO_OWNER || !GITHUB_REPO_NAME) {
         return {
             statusCode: 500,
             body: JSON.stringify({ message: 'Server configuration error: Missing GitHub environment variables.' }),
+        };
+    }
+    if (!JWT_SECRET_Maurinex) {
+        return {
+            statusCode: 500,
+            body: JSON.stringify({ message: 'Server configuration error: JWT_SECRET_Maurinex environment variable is not set.' }),
         };
     }
 
@@ -17,22 +24,35 @@ exports.handler = async (event) => {
         };
     }
 
-    try {
-        // 3. Parse the incoming data and validate password
-        const { password, data } = JSON.parse(event.body);
-        const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD; // Read from environment variable
+    // 3. Authenticate with JWT
+    const authHeader = event.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        return {
+            statusCode: 401,
+            body: JSON.stringify({ message: 'Unauthorized: No token provided or invalid format.' }),
+        };
+    }
+    const token = authHeader.split(' ')[1];
 
-        if (password !== ADMIN_PASSWORD) {
-            return {
-                statusCode: 401,
-                body: JSON.stringify({ message: 'Unauthorized: Invalid password.' }),
-            };
-        }
+    try {
+        jwt.verify(token, JWT_SECRET_Maurinex);
+        // Token is valid, proceed with the operation
+    } catch (error) {
+        return {
+            statusCode: 401,
+            body: JSON.stringify({ message: `Unauthorized: Invalid token. ${error.message}` }),
+        };
+    }
+
+    // 4. Parse the incoming data (no password expected anymore)
+    try {
+        const { data } = JSON.parse(event.body);
+        
         if (!data) {
             return { statusCode: 400, body: JSON.stringify({ message: 'Bad Request: No data provided.' }) };
         }
 
-        // 4. Prepare file content for GitHub
+        // 5. Prepare file content for GitHub
         const fileContent = `/**
  * Maurinex Translation & Service Data
  * Synchronized: EN, ES, FR
@@ -91,7 +111,7 @@ window.MaurinexTranslations = ${JSON.stringify(data, null, 2)};
             throw new Error(`Failed to commit file to GitHub: ${errorBody.message}`);
         }
 
-        // 5. Return success response
+        // 6. Return success response
         return {
             statusCode: 200,
             body: JSON.stringify({ success: true, message: 'Content saved. Netlify is rebuilding the site.' }),
