@@ -2,17 +2,17 @@ const jwt = require('jsonwebtoken');
 
 exports.handler = async (event) => {
     // 1. Check for required environment variables
-    const { MAURNET_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME, JWT_SECRET_Maurinex } = process.env;
+    const { MAURNET_TOKEN, GITHUB_REPO_OWNER, GITHUB_REPO_NAME, FIXED_JWT_SECRET_MAURINEX_PROD } = process.env;
     if (!MAURNET_TOKEN || !GITHUB_REPO_OWNER || !GITHUB_REPO_NAME) {
         return {
             statusCode: 500,
             body: JSON.stringify({ message: 'Server configuration error: Missing GitHub environment variables.' }),
         };
     }
-    if (!JWT_SECRET_Maurinex) {
+    if (!FIXED_JWT_SECRET_MAURINEX_PROD) { // Guard for FIXED_JWT_SECRET_MAURINEX_PROD
         return {
             statusCode: 500,
-            body: JSON.stringify({ message: 'Server configuration error: JWT_SECRET_Maurinex environment variable is not set.' }),
+            body: JSON.stringify({ message: 'Server configuration error: FIXED_JWT_SECRET_MAURINEX_PROD environment variable is not set.' }),
         };
     }
 
@@ -35,7 +35,7 @@ exports.handler = async (event) => {
     const token = authHeader.split(' ')[1];
 
     try {
-        jwt.verify(token, JWT_SECRET_Maurinex);
+        jwt.verify(token, FIXED_JWT_SECRET_MAURINEX_PROD); // Use FIXED_JWT_SECRET_MAURINEX_PROD
         // Token is valid, proceed with the operation
     } catch (error) {
         return {

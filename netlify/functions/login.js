@@ -3,19 +3,18 @@
 const jwt = require('jsonwebtoken');
 
 exports.handler = async (event) => {
-    // Ensure ADMIN_PASSWORD and JWT_SECRET_Maurinex environment variables are set
-    const { ADMIN_PASSWORD, JWT_SECRET_Maurinex } = process.env;
-    console.log('Login function received environment variables:', process.env); // DIAGNOSTIC LOG
+    // Ensure ADMIN_PASSWORD and FIXED_JWT_SECRET_MAURINEX_PROD environment variables are set
+    const { ADMIN_PASSWORD, FIXED_JWT_SECRET_MAURINEX_PROD } = process.env;
     if (!ADMIN_PASSWORD) {
         return {
             statusCode: 500,
             body: JSON.stringify({ message: 'Server configuration error: ADMIN_PASSWORD environment variable is not set.' }),
         };
     }
-    if (!JWT_SECRET_Maurinex) {
+    if (!FIXED_JWT_SECRET_MAURINEX_PROD) { // Guard for FIXED_JWT_SECRET_MAURINEX_PROD
         return {
             statusCode: 500,
-            body: JSON.stringify({ message: 'Server configuration error: JWT_SECRET_Maurinex environment variable is not set.' }),
+            body: JSON.stringify({ message: 'Server configuration error: FIXED_JWT_SECRET_MAURINEX_PROD environment variable is not set.' }),
         };
     }
 
@@ -34,7 +33,7 @@ exports.handler = async (event) => {
         // Validate the password
         if (password === ADMIN_PASSWORD) {
             // Generate a JWT token
-            const token = jwt.sign({ user: 'admin' }, JWT_SECRET_Maurinex, { expiresIn: '1h' }); // Token expires in 1 hour
+            const token = jwt.sign({ user: 'admin' }, FIXED_JWT_SECRET_MAURINEX_PROD, { expiresIn: '1h' }); // Token expires in 1 hour
             
             return {
                 statusCode: 200,
