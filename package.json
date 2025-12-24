@@ -8,15 +8,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PhilippeTitan/Maurinex-Web.git"
+    "url": "git+https://github.com/repo-owner/repo-name.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/PhilippeTitan/Maurinex-Web/issues"
+    "url": "https://github.com/repo-owner/repo-name/issues"
   },
-  "homepage": "https://github.com/PhilippeTitan/Maurinex-Web#readme",
+  "homepage": "https://github.com/repo-owner/repo-name#readme",
   "dependencies": {
     "body-parser": "^2.2.1",
     "express": "^5.2.1",
