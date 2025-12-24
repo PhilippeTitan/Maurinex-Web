@@ -95,20 +95,24 @@
     });
   }
 
-  function nextCard() {
+  function nextCard(source = 'key') {
     if (!cards.length) return;
     currentIndex = (currentIndex + 1) % totalCards;
     updateCards();
-    const newActive = document.querySelector('.service-card.active');
-    if (newActive && typeof newActive.focus === 'function') newActive.focus();
+    if (source !== 'wheel') {
+      const newActive = document.querySelector('.service-card.active');
+      if (newActive && typeof newActive.focus === 'function') newActive.focus();
+    }
   }
 
-  function prevCard() {
+  function prevCard(source = 'key') {
     if (!cards.length) return;
     currentIndex = (currentIndex - 1 + totalCards) % totalCards;
     updateCards();
-    const newActive = document.querySelector('.service-card.active');
-    if (newActive && typeof newActive.focus === 'function') newActive.focus();
+    if (source !== 'wheel') {
+      const newActive = document.querySelector('.service-card.active');
+      if (newActive && typeof newActive.focus === 'function') newActive.focus();
+    }
   }
   document.addEventListener('keydown', (e) => {
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active') && detailCarouselCount > 0) return;
@@ -492,11 +496,13 @@
     updateIndicators(detailCarouselIndex);
   }
 
-  function showDetailSlide(i) {
+  function showDetailSlide(i, source = 'key') {
     detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
     updateDetailVisuals();
-    const dt = document.getElementById('detailTitle');
-    if (dt) dt.focus();
+    if (source !== 'wheel') {
+      const dt = document.getElementById('detailTitle');
+      if (dt) dt.focus();
+    }
     try {
       const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
       slides.forEach(s => {
@@ -505,12 +511,12 @@
     } catch (err) {}
   }
 
-  function nextDetailSlide() {
-    showDetailSlide(detailCarouselIndex + 1);
+  function nextDetailSlide(source = 'key') {
+    showDetailSlide(detailCarouselIndex + 1, source);
   }
 
-  function prevDetailSlide() {
-    showDetailSlide(detailCarouselIndex - 1);
+  function prevDetailSlide(source = 'key') {
+    showDetailSlide(detailCarouselIndex - 1, source);
   }
 
   function onDetailTouchStart(e) {
@@ -819,15 +825,15 @@
         
         if (e.deltaY > 0) { // Scrolling down/right
           if (isDetailActive) {
-            nextDetailSlide();
+            nextDetailSlide('wheel');
           } else {
-            nextCard();
+            nextCard('wheel');
           }
         } else { // Scrolling up/left
           if (isDetailActive) {
-            prevDetailSlide();
+            prevDetailSlide('wheel');
           } else {
-            prevCard();
+            prevCard('wheel');
           }
         }
       }, 50); // 50ms debounce time
