@@ -253,32 +253,6 @@ document.addEventListener('DOMContentLoaded', () => {
         categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.subtitle`, 'Detail Panel Subtitle', category.subtitle, 'textarea'));
         categoryEditSection.appendChild(createFormGroup(`serviceDetails.${lang}.${catIndex}.description`, 'Detail Panel Description', category.description, 'textarea'));
         
-        // Add an Apply button specifically for category properties
-        const applyPropertiesButton = document.createElement('button');
-        applyPropertiesButton.className = 'action-button apply-properties-button save';
-        applyPropertiesButton.textContent = 'Apply Properties';
-        applyPropertiesButton.style.marginTop = '1rem'; // Add some spacing
-        applyPropertiesButton.style.width = 'fit-content'; // Make it fit content
-        applyPropertiesButton.style.marginLeft = 'auto'; // Push to the right
-        applyPropertiesButton.style.display = 'block'; // Ensure it takes full width for margin-left:auto to work
-
-        applyPropertiesButton.addEventListener('click', () => {
-            // Collect changes only from this section
-            categoryEditSection.querySelectorAll('[data-path]').forEach(input => {
-                let value = input.value;
-                const path = input.dataset.path;
-                if (input.type === 'textarea' && (path.endsWith('.features') || path.endsWith('.priceRanges'))) {
-                    const separator = path.endsWith('.features') ? ',' : '\n';
-                    value = value.split(separator).map(s => s.trim()).filter(Boolean);
-                }
-                if (input.type === 'checkbox') value = input.checked;
-                setProperty(originalTranslationsData, path, value);
-            });
-            // Optionally provide some visual feedback (e.g., a temporary checkmark)
-            console.log('Category properties applied!');
-        });
-        categoryEditSection.appendChild(applyPropertiesButton);
-
         detailViewContent.appendChild(categoryEditSection);
 
         const serviceCardsWrapper = document.createElement('div');
@@ -329,6 +303,27 @@ document.addEventListener('DOMContentLoaded', () => {
             addServiceButton.textContent = 'Add New Service';
             addServiceButton.addEventListener('click', () => addService(lang, catIndex));
             detailViewFooter.appendChild(addServiceButton);
+
+            // Apply Properties button (moved from categoryEditSection)
+            const applyPropertiesButton = document.createElement('button');
+            applyPropertiesButton.className = 'action-button apply-properties-button save';
+            applyPropertiesButton.textContent = 'Apply Properties';
+            applyPropertiesButton.addEventListener('click', () => {
+                // Collect changes only from the main detail view content
+                detailViewContent.querySelectorAll('.category-edit-section [data-path]').forEach(input => {
+                    let value = input.value;
+                    const path = input.dataset.path;
+                    if (input.type === 'textarea' && (path.endsWith('.features') || path.endsWith('.priceRanges'))) {
+                        const separator = path.endsWith('.features') ? ',' : '\n';
+                        value = value.split(separator).map(s => s.trim()).filter(Boolean);
+                    }
+                    if (input.type === 'checkbox') value = input.checked;
+                    setProperty(originalTranslationsData, path, value);
+                });
+                console.log('Category properties applied from footer!');
+                // We don't close the modal here, as it's an "apply" not "save & close"
+            });
+            detailViewFooter.appendChild(applyPropertiesButton);
 
             // Save Category button
             const saveCategoryButton = document.createElement('button');
