@@ -845,16 +845,28 @@
 // --- Auto-Test Feature ---
 (function() {
     let testInterval = null;
-    
+    let testButton = null;
+
     function runCarouselTest() {
         if (testInterval) {
             console.log("[TEST] Test already running.");
             return;
         }
-        console.log("[TEST] Starting auto-test. Calling nextCard() every 2 seconds.");
+        console.log("[TEST] Starting auto-test...");
+        if (testButton) {
+            testButton.textContent = 'STOP Auto-Test';
+            testButton.style.background = '#48bb78'; // Green
+        }
         testInterval = setInterval(() => {
-            console.log("[TEST] Firing nextCard().");
+            console.log(`[TEST] Current index before: ${currentIndex}`);
             nextCard();
+            console.log(`[TEST] Current index after: ${currentIndex}`);
+            const activeCard = document.querySelector('.service-card.active');
+            if (activeCard) {
+                console.log(`[TEST] Active card found with index: ${activeCard.dataset.index}`);
+            } else {
+                console.log("[TEST] WARNING: No active card found after update.");
+            }
         }, 2000);
     }
 
@@ -864,6 +876,10 @@
             return;
         }
         console.log("[TEST] Stopping auto-test.");
+        if (testButton) {
+            testButton.textContent = 'START Auto-Test';
+            testButton.style.background = '#ff4b4b'; // Red
+        }
         clearInterval(testInterval);
         testInterval = null;
     }
@@ -872,34 +888,42 @@
     window.runCarouselTest = runCarouselTest;
     window.stopCarouselTest = stopCarouselTest;
 
-    // Add a button to the UI
-    document.addEventListener('DOMContentLoaded', () => {
-        const main = document.querySelector('main');
-        if (main) {
-            const testButton = document.createElement('button');
-            testButton.textContent = 'Start/Stop Carousel Auto-Test';
-            testButton.style.position = 'fixed';
-            testButton.style.bottom = '1rem';
-            testButton.style.left = '1rem';
-            testButton.style.zIndex = '99999'; // Increased z-index
-            testButton.style.padding = '1rem';
-            testButton.style.background = '#ff4b4b';
-            testButton.style.color = 'white';
-            testButton.style.border = 'none';
-            testButton.style.borderRadius = '8px';
-            testButton.style.cursor = 'pointer';
-            
-            testButton.addEventListener('click', () => {
-                if (testInterval) {
-                    stopCarouselTest();
-                } else {
-                    runCarouselTest();
-                }
-            });
-            
-            main.appendChild(testButton);
-        }
-    });
+    function createTestButton() {
+        if (document.getElementById('carousel-auto-test-button')) return; // Don't create if it exists
+
+        testButton = document.createElement('button');
+        testButton.id = 'carousel-auto-test-button';
+        testButton.textContent = 'START Auto-Test';
+        testButton.style.position = 'fixed';
+        testButton.style.bottom = '1rem';
+        testButton.style.left = '1rem';
+        testButton.style.zIndex = '99999';
+        testButton.style.padding = '1rem';
+        testButton.style.background = '#ff4b4b'; // Red
+        testButton.style.color = 'white';
+        testButton.style.border = 'none';
+        testButton.style.borderRadius = '8px';
+        testButton.style.cursor = 'pointer';
+        
+        testButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (testInterval) {
+                stopCarouselTest();
+            } else {
+                runCarouselTest();
+            }
+        });
+        
+        document.body.appendChild(testButton);
+    }
+    
+    // Fallback initialization for robust button creation
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', createTestButton);
+    } else {
+      createTestButton();
+    }
 })();
 
 })();
