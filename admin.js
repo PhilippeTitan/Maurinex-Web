@@ -2,8 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('admin.js: DOMContentLoaded fired.');
 
     // --- Constants & State ---
-    const ADMIN_PASSWORD = 'maurinexadmin';
     const API_ENDPOINT = '/api/update-translations';
+    const LOGIN_API_ENDPOINT = '/api/login';
     let originalTranslationsData = null;
     let currentEditLang = 'en';
 
@@ -114,21 +114,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Login ---
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => { // Made async
         e.preventDefault();
-        if (e.target.password.value === ADMIN_PASSWORD) {
-            loginContainer.classList.add('hidden');
-            loginContainer.inert = true;
-            loginContainer.style.visibility = 'hidden';
-            loginContainer.style.height = '0px';
-            loginContainer.style.overflow = 'hidden';
-            loginContainer.style.display = 'none';
-            editorContainer.classList.remove('hidden');
-            editorContainer.inert = false;
-            editorContainer.style.visibility = '';
-            initializeApp();
-        } else {
-            loginError.textContent = 'Incorrect password.';
+        const enteredPassword = e.target.password.value;
+        loginError.textContent = ''; // Clear previous errors
+
+        try {
+            const response = await fetch(LOGIN_API_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: enteredPassword }),
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                loginContainer.classList.add('hidden');
+                loginContainer.inert = true;
+                loginContainer.style.visibility = 'hidden';
+                loginContainer.style.height = '0px';
+                loginContainer.style.overflow = 'hidden';
+                loginContainer.style.display = 'none';
+                editorContainer.classList.remove('hidden');
+                editorContainer.inert = false;
+                editorContainer.style.visibility = '';
+                initializeApp();
+            } else {
+                loginError.textContent = result.message || 'Login failed. Please try again.';
+            }
+        } catch (error) {
+            console.error('Error during login fetch:', error);
+            loginError.textContent = 'Network error or server unavailable.';
         }
     });
 
