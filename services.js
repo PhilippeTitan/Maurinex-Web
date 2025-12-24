@@ -791,4 +791,49 @@
     window.teardownMobileDetailCards = teardownMobileDetailCards;
   })();
   document.addEventListener('DOMContentLoaded', renderServiceCards);
+
+  // --- Scroll Wheel Navigation ---
+  (function() {
+    let scrollTimeout;
+    const scrollContainer = document.querySelector('.cards-container');
+    const detailPanel = document.getElementById('detailPanel');
+
+    function handleWheel(e) {
+      // Ignore on mobile
+      if (document.body.classList.contains('is-mobile')) return;
+      
+      // Ignore if an input-like element is focused
+      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        return;
+      }
+
+      // Prevent page scrolling
+      e.preventDefault();
+
+      // Debounce the scroll event
+      if (scrollTimeout) {
+        clearTimeout(scrollTimeout);
+      }
+      scrollTimeout = setTimeout(() => {
+        const isDetailActive = detailPanel && detailPanel.classList.contains('active');
+        
+        if (e.deltaY > 0) { // Scrolling down/right
+          if (isDetailActive) {
+            nextDetailSlide();
+          } else {
+            nextCard();
+          }
+        } else { // Scrolling up/left
+          if (isDetailActive) {
+            prevDetailSlide();
+          } else {
+            prevCard();
+          }
+        }
+      }, 50); // 50ms debounce time
+    }
+
+    // Attach listener to the whole document to capture events even when detail panel is active
+    document.addEventListener('wheel', handleWheel, { passive: false });
+  })();
 })();
