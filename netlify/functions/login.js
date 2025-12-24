@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 exports.handler = async (event) => {
     // Ensure ADMIN_PASSWORD and JWT_SECRET_Maurinex environment variables are set
     const { ADMIN_PASSWORD, JWT_SECRET_Maurinex } = process.env;
+    console.log('Login function received environment variables:', process.env); // DIAGNOSTIC LOG
     if (!ADMIN_PASSWORD) {
         return {
             statusCode: 500,
