@@ -795,26 +795,38 @@
   })();
   document.addEventListener('DOMContentLoaded', renderServiceCards);
 
-  // --- Scroll Wheel Navigation ---
+// --- Scroll Wheel Navigation ---
 (function() {
   let isThrottled = false;
 
   function handleWheel(e) {
+    console.log("Scroll detected: deltaY = " + e.deltaY); // Log wheel event detection
     // Ignore on mobile
-    if (document.body.classList.contains('is-mobile')) return;
+    if (document.body.classList.contains('is-mobile')) {
+      console.log("Scroll ignored: Mobile view.");
+      return;
+    }
     
     // Ignore if detail panel is open
-    if (detailPanel && detailPanel.classList.contains('active')) return;
+    if (detailPanel && detailPanel.classList.contains('active')) {
+      console.log("Scroll ignored: Detail panel active.");
+      return;
+    }
     
     // Throttle wheel events to prevent too-rapid firing
-    if (isThrottled) return;
+    if (isThrottled) {
+      console.log("Scroll ignored: Throttled.");
+      return;
+    }
     
     const threshold = 50; // Minimum scroll delta to trigger navigation
     
     if (Math.abs(e.deltaY) > threshold) {
       if (e.deltaY > 0) {
+        console.log("Scroll: Calling nextCard()"); // Log nextCard call
         nextCard();
       } else {
+        console.log("Scroll: Calling prevCard()"); // Log prevCard call
         prevCard();
       }
       
@@ -823,6 +835,8 @@
       setTimeout(() => {
         isThrottled = false;
       }, 300);
+    } else {
+      console.log("Scroll ignored: DeltaY below threshold (" + e.deltaY + ").");
     }
   }
 
