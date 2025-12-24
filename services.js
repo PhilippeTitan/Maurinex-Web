@@ -881,7 +881,7 @@
             testButton.style.position = 'fixed';
             testButton.style.bottom = '1rem';
             testButton.style.left = '1rem';
-            testButton.style.zIndex = '2000';
+            testButton.style.zIndex = '99999'; // Increased z-index
             testButton.style.padding = '1rem';
             testButton.style.background = '#ff4b4b';
             testButton.style.color = 'white';
