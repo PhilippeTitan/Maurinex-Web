@@ -443,11 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             detailViewFooter.appendChild(deleteCategoryButton);
 
-            // --- TEST-ONLY: Fake Proposal Test Button ---
-            const fakeProposalTestButton = document.createElement('button');
-            fakeProposalTestButton.className = 'action-button secondary test-only-button';
-            fakeProposalTestButton.textContent = 'Fake Proposal Test';
-            fakeProposalTestButton.addEventListener('click', async () => {
+            // --- TEST-ONLY: Test Local LibreTranslate Button ---
+            const testLocalLibreTranslateButton = document.createElement('button');
+            testLocalLibreTranslateButton.className = 'action-button secondary test-only-button';
+            testLocalLibreTranslateButton.textContent = 'Test Local LibreTranslate';
+            testLocalLibreTranslateButton.addEventListener('click', async () => {
                 const testKey = `serviceDetails.en.0.category_title`;
                 const inputToChange = detailViewContent.querySelector(`[data-path="${testKey}"]`);
                 
@@ -458,36 +458,45 @@ document.addEventListener('DOMContentLoaded', () => {
                     inputToChange.value = newValue;
                     inputToChange.dispatchEvent(new Event('input', { bubbles: true }));
 
-                    console.log(`[FAKE PROPOSAL TEST] Modified key: ${testKey} to "${newValue}"`);
+                    console.log(`[TEST LOCAL LIBRETRANSLATE] Modified key: ${testKey} to "${newValue}"`);
 
-                    // Manually construct a mock proposalData
-                    const mockProposalData = {
-                        key: testKey.replace('serviceDetails.en.0.', ''), // "category_title"
-                        original: newValue,
-                        old: {
-                            en: "Creativity & Identity",
-                            fr: "Création & Identité",
-                            es: "Creativo e Identidad"
-                        },
-                        proposals: {
-                            fr: `${newValue} (FR - MOCK)`,
-                            es: `${newValue} (ES - MOCK)`
-                        },
-                        warnings: ["This is a mock warning for testing purposes."]
-                    };
+                    const genericKey = testKey.replace('serviceDetails.en.0.', ''); // "category_title"
 
-                    // Store the mock proposalData in sessionStorage
-                    sessionStorage.setItem("translationProposal", JSON.stringify(mockProposalData));
+                    try {
+                        const response = await fetch('/api/translationProposal', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                key: genericKey,
+                                newText: newValue,
+                                targetLanguages: ['fr', 'es']
+                            })
+                        });
 
-                    // Redirect to the proposal review page
-                    window.location.href = "/admin-proposals.html";
+                        if (!response.ok) {
+                            const errorResult = await response.json();
+                            throw new Error(errorResult.message || 'Failed to get translation proposals.');
+                        }
+
+                        const result = await response.json();
+                        
+                        // Store the entire result object in sessionStorage
+                        sessionStorage.setItem("translationProposal", JSON.stringify(result));
+
+                        // Redirect to the proposal review page
+                        window.location.href = "/admin-proposals.html";
+
+                    } catch (error) {
+                        console.error("Error getting translation proposals from local LibreTranslate:", error);
+                        alert("Local translation service unavailable. Please start LibreTranslate on your machine.");
+                    }
 
                 } else {
-                    console.error(`[FAKE PROPOSAL TEST] Could not find input for key: ${testKey}`);
+                    console.error(`[TEST LOCAL LIBRETRANSLATE] Could not find input for key: ${testKey}`);
                     alert(`Test Error: Could not find the input field for the test key. This test can only be run on the first category ('Creativity & Identity').`);
                 }
             });
-            detailViewFooter.appendChild(fakeProposalTestButton);
+            detailViewFooter.appendChild(testLocalLibreTranslateButton);
             // --- END TEST-ONLY ---
         }
 
