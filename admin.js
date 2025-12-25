@@ -625,7 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                const response = await fetch('/api/update-translations', {
+                const response = await fetch('/api/commitTranslation', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -633,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     },
                     body: JSON.stringify({
                         key: updatedTranslations.key,
-                        approvedTranslations: updatedTranslations
+                        approved: updatedTranslations // Use 'approved' as per new contract
                     })
                 });
 
