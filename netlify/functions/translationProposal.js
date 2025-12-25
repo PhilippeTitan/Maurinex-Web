@@ -126,6 +126,12 @@ exports.handler = async (event) => {
 
     // Get proposals for target languages
     for (const lang of targetLanguages) {
+      // DEV FALLBACK: If DEV_MOCK_TRANSLATION is enabled, generate mock translations
+      if (process.env.DEV_MOCK_TRANSLATION === 'true') {
+        proposals[lang] = `${newText} (${lang.toUpperCase()} - MOCK)`;
+        console.log(`[MOCK TRANSLATION] Generated mock for ${lang}: ${proposals[lang]}`);
+        continue; // Skip actual API call
+      }
       const response = await fetch(LIBRE_TRANSLATE_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -137,7 +143,40 @@ exports.handler = async (event) => {
         })
       });
 
+      // HARDENING: Validate response status
+      if (!response.ok) {
+        const errorBody = await response.text();
+        console.error(`LibreTranslate API error for ${lang}: ${response.status} - ${response.statusText}`, errorBody);
+        return {
+          statusCode: 502, // Bad Gateway
+          body: JSON.stringify({
+            message: `Translation API returned an error for ${lang}: ${response.status} - ${response.statusText}. Response: ${errorBody.substring(0, 200)}...`
+          })
+        };
+      }
+
+      // HARDENING: Validate content-type before parsing JSON
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const rawBody = await response.text();
+        console.error(`LibreTranslate API returned non-JSON content for ${lang}. Content-Type: ${contentType}`);
+        return {
+          statusCode: 502, // Bad Gateway
+          body: JSON.stringify({
+            message: `Translation API returned unexpected content type for ${lang}. Expected application/json, got ${contentType}. Raw response: ${rawBody.substring(0, 200)}...`
+          })
+        };
+      }
+
       const data = await response.json();
+      if (!data || !data.translatedText) {
+        console.error(`LibreTranslate API returned malformed JSON for ${lang}:`, data);
+        return {
+          statusCode: 502,
+          body: JSON.stringify({ message: `Translation API returned malformed JSON for ${lang}.` })
+        };
+      }
+
       proposals[lang] = data.translatedText;
     }
 
