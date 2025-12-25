@@ -443,34 +443,51 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             detailViewFooter.appendChild(deleteCategoryButton);
 
-            // --- TEST-ONLY: Simulate Change Button ---
-            const simulateChangeButton = document.createElement('button');
-            simulateChangeButton.className = 'action-button secondary test-only-button';
-            simulateChangeButton.textContent = 'Simulate Translation Change';
-            simulateChangeButton.addEventListener('click', () => {
+            // --- TEST-ONLY: Fake Proposal Test Button ---
+            const fakeProposalTestButton = document.createElement('button');
+            fakeProposalTestButton.className = 'action-button secondary test-only-button';
+            fakeProposalTestButton.textContent = 'Fake Proposal Test';
+            fakeProposalTestButton.addEventListener('click', async () => {
                 const testKey = `serviceDetails.en.0.category_title`;
                 const inputToChange = detailViewContent.querySelector(`[data-path="${testKey}"]`);
                 
                 if (inputToChange) {
-                    const originalValue = "Creativity & Identity";
-                    const newValue = "Liberty & Identity";
+                    const newValue = "Liberty & Identity"; // Always change to this for determinism
                     
+                    // Simulate user input
                     inputToChange.value = newValue;
-
-                    // Dispatch input event to trigger change detection
                     inputToChange.dispatchEvent(new Event('input', { bubbles: true }));
 
-                    // Optional: visual cue
-                    inputToChange.classList.add('test-highlight');
-                    setTimeout(() => inputToChange.classList.remove('test-highlight'), 1500);
+                    console.log(`[FAKE PROPOSAL TEST] Modified key: ${testKey} to "${newValue}"`);
 
-                    console.log(`[TEST] Simulated change for key: ${testKey}. New value: "${newValue}"`);
+                    // Manually construct a mock proposalData
+                    const mockProposalData = {
+                        key: testKey.replace('serviceDetails.en.0.', ''), // "category_title"
+                        original: newValue,
+                        old: {
+                            en: "Creativity & Identity",
+                            fr: "Création & Identité",
+                            es: "Creativo e Identidad"
+                        },
+                        proposals: {
+                            fr: `${newValue} (FR - MOCK)`,
+                            es: `${newValue} (ES - MOCK)`
+                        },
+                        warnings: ["This is a mock warning for testing purposes."]
+                    };
+
+                    // Store the mock proposalData in sessionStorage
+                    sessionStorage.setItem("translationProposal", JSON.stringify(mockProposalData));
+
+                    // Redirect to the proposal review page
+                    window.location.href = "/admin-proposals.html";
+
                 } else {
-                    console.error(`[TEST] Could not find input for key: ${testKey}`);
+                    console.error(`[FAKE PROPOSAL TEST] Could not find input for key: ${testKey}`);
                     alert(`Test Error: Could not find the input field for the test key. This test can only be run on the first category ('Creativity & Identity').`);
                 }
             });
-            detailViewFooter.appendChild(simulateChangeButton);
+            detailViewFooter.appendChild(fakeProposalTestButton);
             // --- END TEST-ONLY ---
         }
 

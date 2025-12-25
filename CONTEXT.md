@@ -21,14 +21,17 @@ c:\MAURINEX\Maurinex Web
 - `netlify.toml`, `_redirects`: Configuration files for Netlify, handling redirects for the API functions and static pages.
 
 ## Recent notable changes: Translation Proposal Engine
-The most significant recent change is the implementation of a full-stack "Translation Proposal Engine" to streamline the process of updating translations.
+The most significant recent change is the implementation of a full-stack "Translation Proposal Engine" to streamline the process of updating translations. The `translationProposal.js` Netlify function now points to a local LibreTranslate instance (`http://localhost:5000/translate`).
 
 ### Workflow:
 1.  **Editing:** An administrator logs into the `/admin.html` panel. They can edit any English text field for the site's content.
 2.  **Proposal:** Upon saving a change to an English field, the `admin.js` script sends the new text to the `/api/translationProposal` Netlify function.
-3.  **Generation:** The `translationProposal` function fetches the current translations from GitHub, gets new translation proposals from the LibreTranslate API for French and Spanish, and returns the old and new text for all languages to the frontend.
+3.  **Generation:** The `translationProposal` function fetches the current translations from GitHub, gets new translation proposals from the **local LibreTranslate instance** for French and Spanish, and returns the old and new text for all languages to the frontend.
 4.  **Review:** The user is redirected to `/admin-proposals.html`, where they can see a diff of the changes and the generated proposals. They can approve or reject the proposals for French and Spanish.
 5.  **Commit:** Upon approval, the `admin-proposals.js` script sends the approved translations to the `/api/commitTranslation` Netlify function.
 6.  **Saving:** The `commitTranslation` function updates the `translations/all.js` file in the GitHub repository, which triggers a new Netlify build to deploy the changes.
+
+### UI Testing Helper:
+A "Fake Proposal Test" button has been added to the admin panel. This button simulates an English edit, creates mock `proposalData` in `sessionStorage`, and redirects to `/admin-proposals.html` to allow for end-to-end testing of the UI diff, editable translations, and commit logic without relying on the external translation API.
 
 This new system provides a streamlined and semi-automated way to manage translations, ensuring consistency and reducing manual work.

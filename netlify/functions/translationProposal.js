@@ -1,5 +1,16 @@
-const fetch = require('node-fetch'); // Node-fetch in Netlify Functions
-const LIBRE_TRANSLATE_API = "https://translate.argosopentech.com/translate";
+// This Netlify function is part of the Translation Proposal Engine.
+// Its primary role is to generate translation proposals for a given English text
+// using a local LibreTranslate instance. It does not handle state updates or commits
+// to the GitHub repository directly; these are managed by other parts of the system.
+//
+// Expects:
+// - POST request with JSON body: { key: string, newText: string, targetLanguages: string[] }
+// - Local LibreTranslate instance running at http://localhost:5000/translate
+//
+// Returns:
+// - JSON body: { key: string, original: string, old: object, proposals: object, warnings: string[] }
+//
+const LIBRE_TRANSLATE_API = "http://localhost:5000/translate";
 
 // Helper function to get a nested property value from an object using a string path
 function getNestedProperty(obj, path) {
@@ -80,7 +91,7 @@ exports.handler = async (event) => {
             method: 'GET',
             headers: {
                 'Authorization': `token ${MAURNET_TOKEN}`,
-                'Accept': 'application/vnd.github.v3.raw', // Request raw content
+                'Accept': 'application/vnd.github.com.raw', // Request raw content
             },
         });
 
@@ -126,12 +137,6 @@ exports.handler = async (event) => {
 
     // Get proposals for target languages
     for (const lang of targetLanguages) {
-      // DEV FALLBACK: If DEV_MOCK_TRANSLATION is enabled, generate mock translations
-      if (process.env.DEV_MOCK_TRANSLATION === 'true') {
-        proposals[lang] = `${newText} (${lang.toUpperCase()} - MOCK)`;
-        console.log(`[MOCK TRANSLATION] Generated mock for ${lang}: ${proposals[lang]}`);
-        continue; // Skip actual API call
-      }
       const response = await fetch(LIBRE_TRANSLATE_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -143,40 +148,7 @@ exports.handler = async (event) => {
         })
       });
 
-      // HARDENING: Validate response status
-      if (!response.ok) {
-        const errorBody = await response.text();
-        console.error(`LibreTranslate API error for ${lang}: ${response.status} - ${response.statusText}`, errorBody);
-        return {
-          statusCode: 502, // Bad Gateway
-          body: JSON.stringify({
-            message: `Translation API returned an error for ${lang}: ${response.status} - ${response.statusText}. Response: ${errorBody.substring(0, 200)}...`
-          })
-        };
-      }
-
-      // HARDENING: Validate content-type before parsing JSON
-      const contentType = response.headers.get('content-type');
-      if (!contentType || !contentType.includes('application/json')) {
-        const rawBody = await response.text();
-        console.error(`LibreTranslate API returned non-JSON content for ${lang}. Content-Type: ${contentType}`);
-        return {
-          statusCode: 502, // Bad Gateway
-          body: JSON.stringify({
-            message: `Translation API returned unexpected content type for ${lang}. Expected application/json, got ${contentType}. Raw response: ${rawBody.substring(0, 200)}...`
-          })
-        };
-      }
-
-      const data = await response.json();
-      if (!data || !data.translatedText) {
-        console.error(`LibreTranslate API returned malformed JSON for ${lang}:`, data);
-        return {
-          statusCode: 502,
-          body: JSON.stringify({ message: `Translation API returned malformed JSON for ${lang}.` })
-        };
-      }
-
+      const data = await response.json(); // Assume JSON response from local instance
       proposals[lang] = data.translatedText;
     }
 
