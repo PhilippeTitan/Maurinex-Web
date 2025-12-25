@@ -91,14 +91,14 @@ exports.handler = async (event) => {
 
     // 4. Parse the incoming data - Expects granular update: { key: "generic.key.path", en: "value", fr: "value", es: "value" }
     let incomingKey;
-    let approvedTranslations;
+    let translationsToCommit;
     try {
         const body = JSON.parse(event.body);
         incomingKey = body.key;
-        approvedTranslations = body.approvedTranslations; // e.g., {en: "new text", fr: "nouveau texte"}
+        translationsToCommit = body.translations; // e.g., {en: "new text", fr: "nouveau texte"}
 
-        if (!incomingKey || !approvedTranslations || Object.keys(approvedTranslations).length === 0) {
-            return { statusCode: 400, body: JSON.stringify({ message: 'Bad Request: Missing key or approvedTranslations.' }) };
+        if (!incomingKey || !translationsToCommit || Object.keys(translationsToCommit).length === 0) {
+            return { statusCode: 400, body: JSON.stringify({ message: 'Bad Request: Missing key or translations.' }) };
         }
     } catch (e) {
         return { statusCode: 400, body: JSON.stringify({ message: `Bad Request: Invalid JSON body. ${e.message}` }) };
@@ -142,9 +142,9 @@ exports.handler = async (event) => {
         currentSha = githubGetResponse.headers.get('etag').replace(/"/g, ''); // SHA is often in Etag header for raw content
 
         // B. Apply granular updates
-        for (const lang of Object.keys(approvedTranslations)) {
+        for (const lang of Object.keys(translationsToCommit)) {
             const langSpecificKey = incomingKey.replace('.', `.${lang}.`); // Reconstruct lang-specific path
-            const newValue = approvedTranslations[lang];
+            const newValue = translationsToCommit[lang];
             setNestedProperty(existingTranslationsData, langSpecificKey, newValue);
         }
 

@@ -55,14 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceSaveButton = document.getElementById('service-save-button');
     const serviceDeleteButton = document.getElementById('service-delete-button');
     const serviceEditCloseButton = document.getElementById('service-edit-close-button');
-
-    // --- Proposal Review Modal Elements ---
-    const proposalReviewBackdrop = document.getElementById('proposal-review-backdrop');
-    const proposalReviewModal = document.getElementById('proposal-review-modal');
-    const proposalReviewTitle = document.getElementById('proposal-review-title');
-    const proposalReviewContent = document.getElementById('proposal-review-content');
-    const proposalReviewCloseButton = document.getElementById('proposal-review-close-button');
-    const commitTranslationsButton = document.getElementById('commit-translations-button');
     
     // --- Initialize inert state for elements that should be hidden ---
     if (loginContainer) { 
@@ -366,12 +358,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Add New Service button
             const addServiceButton = document.createElement('button');
-            addServiceButton.className = 'action-button gold mobile-float-icon add-service-icon'; // Added classes
-            addServiceButton.textContent = 'Add New Service'; // Removed text
+            addServiceButton.className = 'action-button gold mobile-float-icon add-service-icon';
+            addServiceButton.textContent = 'Add Service';
             addServiceButton.addEventListener('click', () => addService(lang, catIndex));
             detailViewFooter.appendChild(addServiceButton);
 
-            // "Propose Translations" button (previously "Apply Properties")
+            // "Propose Translations" button
             const applyPropertiesButton = document.createElement('button');
             applyPropertiesButton.className = 'action-button apply-properties-button gold mobile-float-icon apply-properties-icon';
             applyPropertiesButton.textContent = 'Propose Translations';
@@ -392,13 +384,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                // For now, we will process one proposal at a time as per the brief's focus.
-                // In a future enhancement, this could handle multiple proposals at once.
+                if (changedInputs.length > 1) {
+                    alert("Please propose changes for only one English field at a time.");
+                    return;
+                }
+
                 const inputToProcess = changedInputs[0];
                 const path = inputToProcess.dataset.path;
                 const newText = inputToProcess.value;
 
-                // Make the key generic by removing the language part (e.g., "en.")
+                // Make the key generic by removing the language part
                 const genericKey = path.replace(`.${lang}.`, '.');
 
                 console.log(`[PROPOSAL] Requesting translation for key: ${genericKey}`);
@@ -421,8 +416,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const result = await response.json();
                     
-                    openProposalReviewModal(result); // Open the new "Review Proposals" modal
-                    console.log("[PROPOSAL] Received proposals:", result);
+                    // Store the entire result object in sessionStorage
+                    sessionStorage.setItem("translationProposal", JSON.stringify(result));
+
+                    // Redirect to the proposal review page
+                    window.location.href = "/admin-proposals.html";
 
                 } catch (error) {
                     console.error("Error getting translation proposals:", error);
@@ -433,8 +431,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Delete Category button
             const deleteCategoryButton = document.createElement('button');
-            deleteCategoryButton.className = 'action-button delete-category-button delete mobile-float-icon delete-category-icon'; // Added classes
-            deleteCategoryButton.textContent = 'Delete Category'; // Removed text
+            deleteCategoryButton.className = 'action-button delete-category-button delete mobile-float-icon delete-category-icon';
+            deleteCategoryButton.textContent = 'Delete Category';
             deleteCategoryButton.addEventListener('click', () => {
                 if (confirm('Are you sure you want to delete this category and all its services?')) {
                     Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
@@ -499,159 +497,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (detailViewBackdrop) {
         detailViewBackdrop.addEventListener('click', closeDetailViewModal);
-    }
-
-    // --- Proposal Review Modal Logic ---
-    function openProposalReviewModal(proposalData) {
-        if (!proposalReviewModal || !proposalReviewBackdrop) return;
-        
-        proposalReviewTitle.textContent = `Review Proposals for Key: ${proposalData.key}`;
-        
-        let contentHtml = `<div class="proposal-key">Key: <span>${proposalData.key}</span></div>`;
-        contentHtml += `<div class="proposal-grid">`;
-
-        // Function to safely get a nested property value
-        const getNestedProperty = (obj, path) => {
-            const parts = path.split('.');
-            let current = obj;
-            for (const part of parts) {
-                if (current === undefined || current === null) return undefined;
-                current = current[part];
-            }
-            return current;
-        };
-
-        const availableLangs = ['en', 'fr', 'es']; // Assuming these are our languages
-
-        for (const lang of availableLangs) {
-            let oldText = "";
-            let newText = "";
-            let proposed = false;
-
-            if (lang === 'en') {
-                // For English, newText is the original edited text
-                newText = proposalData.original;
-                // Get the old English text from the live data (originalTranslationsData)
-                // Need to reconstruct the full language-specific path
-                const langSpecificKey = proposalData.key.replace('.', `.${lang}.`);
-                oldText = getNestedProperty(originalTranslationsData, langSpecificKey) || '';
-            } else {
-                // For other languages, get old text from live data and new is the proposal
-                const langSpecificKey = proposalData.key.replace('.', `.${lang}.`);
-                oldText = getNestedProperty(originalTranslationsData, langSpecificKey) || '';
-                newText = proposalData.proposals[lang] || '';
-                proposed = true;
-            }
-
-            contentHtml += `
-                <div class="proposal-lang-section">
-                    <h3>${lang.toUpperCase()}</h3>
-                    <div class="proposal-item">
-                        <label>Old Text:</label>
-                        <textarea class="old-text" readonly>${oldText}</textarea>
-                    </div>
-                    <div class="proposal-item">
-                        <label>New/Proposed Text:</label>
-                        <textarea class="proposed-text" data-lang="${lang}" data-key="${proposalData.key}" ${!proposed ? 'readonly' : ''}>${newText}</textarea>
-                    </div>
-                    ${proposed ? `
-                        <div class="proposal-actions">
-                            <input type="checkbox" id="approve-${lang}" class="approve-checkbox" checked>
-                            <label for="approve-${lang}">Approve</label>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }
-        contentHtml += `</div>`; // Close proposal-grid
-
-        proposalReviewContent.innerHTML = contentHtml;
-
-        proposalReviewModal.classList.remove('hidden');
-        proposalReviewBackdrop.classList.remove('hidden');
-        setTimeout(() => {
-            proposalReviewModal.classList.add('active');
-            proposalReviewBackdrop.classList.add('active');
-        }, 10);
-    }
-
-    function closeProposalReviewModal() {
-        if (!proposalReviewModal || !proposalReviewBackdrop) return;
-        
-        proposalReviewModal.classList.remove('active');
-        proposalReviewBackdrop.classList.remove('active');
-        setTimeout(() => {
-            proposalReviewModal.classList.add('hidden');
-            proposalReviewBackdrop.classList.add('hidden');
-        }, 300);
-    }
-
-    if (proposalReviewCloseButton) {
-        proposalReviewCloseButton.addEventListener('click', closeProposalReviewModal);
-    }
-    if (proposalReviewBackdrop) {
-        proposalReviewBackdrop.addEventListener('click', closeProposalReviewModal);
-    }
-
-    if (commitTranslationsButton) {
-        commitTranslationsButton.addEventListener('click', async () => {
-            const proposalKey = proposalReviewModal.dataset.key; // Store key in dataset when opening modal
-            if (!proposalKey) {
-                alert("Error: No key associated with proposals.");
-                return;
-            }
-
-            const updatedTranslations = { key: proposalKey };
-            const proposalSections = proposalReviewContent.querySelectorAll('.proposal-lang-section');
-
-            proposalSections.forEach(section => {
-                const lang = section.querySelector('.proposed-text').dataset.lang;
-                const approveCheckbox = section.querySelector('.approve-checkbox');
-                const proposedTextarea = section.querySelector('.proposed-text');
-
-                // Only commit if approved or if it's the English source text
-                // Also get the potentially tweaked value from the textarea
-                if (lang === 'en' || (approveCheckbox && approveCheckbox.checked)) {
-                    updatedTranslations[lang] = proposedTextarea.value;
-                }
-            });
-            
-            console.log("[COMMIT] Committing approved translations:", updatedTranslations);
-
-            const authToken = sessionStorage.getItem('maurinexAuthToken');
-            if (!authToken) {
-                alert('Error: Not authenticated. Please log in again.');
-                return;
-            }
-
-            try {
-                const response = await fetch('/api/commitTranslation', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${authToken}`
-                    },
-                    body: JSON.stringify({
-                        key: updatedTranslations.key,
-                        approved: updatedTranslations // Use 'approved' as per new contract
-                    })
-                });
-
-                if (!response.ok) {
-                    const errorResult = await response.json();
-                    throw new Error(errorResult.message || 'Failed to commit translations.');
-                }
-
-                const result = await response.json();
-                alert(`Translations committed successfully! ${result.message}`);
-                closeProposalReviewModal();
-                renderAdminUI(); // Re-render the admin UI to show updated values
-
-            } catch (error) {
-                console.error("Error committing translations:", error);
-                alert(`Error committing translations: ${error.message}`);
-            }
-        });
     }
 
     // --- Service Edit Modal Logic ---
