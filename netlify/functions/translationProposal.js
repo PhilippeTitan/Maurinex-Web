@@ -1,5 +1,5 @@
 const fetch = require('node-fetch'); // Node-fetch in Netlify Functions
-const LIBRE_TRANSLATE_API = "https://libretranslate.de/translate";
+const LIBRE_TRANSLATE_API = "https://translate.argosopentech.com/translate";
 
 // Helper function to get a nested property value from an object using a string path
 function getNestedProperty(obj, path) {
