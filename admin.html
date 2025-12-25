@@ -69,6 +69,21 @@
         </div>
     </div>
 
+    <!-- Modal for Translation Proposal Review -->
+    <div id="proposal-review-backdrop" class="modal-backdrop hidden"></div>
+    <div id="proposal-review-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2 id="proposal-review-title">Review Translation Proposals</h2>
+            <button id="proposal-review-close-button" class="modal-close">&times;</button>
+        </div>
+        <div id="proposal-review-content" class="modal-content">
+            <!-- Proposal diffs will be rendered here -->
+        </div>
+        <div class="modal-footer">
+            <button id="commit-translations-button" class="action-button save">Commit Approved Translations</button>
+        </div>
+    </div>
+
     <!-- Dependencies for Admin Logic -->
     <script src="translations/all.js"></script>
     <script src="admin.js"></script>
