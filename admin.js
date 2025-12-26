@@ -443,11 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             detailViewFooter.appendChild(deleteCategoryButton);
 
-            // --- TEST-ONLY: Test Local LibreTranslate Button ---
-            const testLocalLibreTranslateButton = document.createElement('button');
-            testLocalLibreTranslateButton.className = 'action-button secondary test-only-button';
-            testLocalLibreTranslateButton.textContent = 'Test Local LibreTranslate';
-            testLocalLibreTranslateButton.addEventListener('click', async () => {
+            // --- TEST-ONLY: Test Python Translation Button ---
+            const testPythonTranslateButton = document.createElement('button');
+            testPythonTranslateButton.className = 'action-button secondary test-only-button';
+            testPythonTranslateButton.textContent = 'Test';
+            testPythonTranslateButton.addEventListener('click', async () => {
                 const testKey = `serviceDetails.en.0.category_title`;
                 const inputToChange = detailViewContent.querySelector(`[data-path="${testKey}"]`);
                 
@@ -458,12 +458,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     inputToChange.value = newValue;
                     inputToChange.dispatchEvent(new Event('input', { bubbles: true }));
 
-                    console.log(`[TEST LOCAL LIBRETRANSLATE] Modified key: ${testKey} to "${newValue}"`);
+                    console.log(`[TEST PYTHON TRANSLATE] Modified key: ${testKey} to "${newValue}"`);
 
-                    const genericKey = testKey.replace('serviceDetails.en.0.', ''); // "category_title"
+                    const genericKey = testKey.replace('.en.0.', '.'); 
 
                     try {
-                        const response = await fetch('/api/translationProposal', {
+                        const response = await fetch('/api/get_translation', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
@@ -487,16 +487,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         window.location.href = "/admin-proposals.html";
 
                     } catch (error) {
-                        console.error("Error getting translation proposals from local LibreTranslate:", error);
-                        alert("Local translation service unavailable. Please start LibreTranslate on your machine.");
+                        console.error("Error getting translation proposals from python function:", error);
+                        alert("Local translation service unavailable. Please start the dev server on your machine.");
                     }
 
                 } else {
-                    console.error(`[TEST LOCAL LIBRETRANSLATE] Could not find input for key: ${testKey}`);
+                    console.error(`[TEST PYTHON TRANSLATE] Could not find input for key: ${testKey}`);
                     alert(`Test Error: Could not find the input field for the test key. This test can only be run on the first category ('Creativity & Identity').`);
                 }
             });
-            detailViewFooter.appendChild(testLocalLibreTranslateButton);
+            detailViewFooter.appendChild(testPythonTranslateButton);
             // --- END TEST-ONLY ---
         }
 
