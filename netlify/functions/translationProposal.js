@@ -137,19 +137,35 @@ exports.handler = async (event) => {
 
     // Get proposals for target languages
     for (const lang of targetLanguages) {
-      const response = await fetch(LIBRE_TRANSLATE_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          q: newText,
-          source: 'en',
-          target: lang,
-          format: 'text'
-        })
-      });
+      console.log(`[translationProposal] Fetching translation for lang '${lang}' from ${LIBRE_TRANSLATE_API}`);
+      try {
+        const response = await fetch(LIBRE_TRANSLATE_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            q: newText,
+            source: 'en',
+            target: lang,
+            format: 'text'
+          })
+        });
 
-      const data = await response.json(); // Assume JSON response from local instance
-      proposals[lang] = data.translatedText;
+        if (!response.ok) {
+          const errorBody = await response.text();
+          throw new Error(`LibreTranslate API responded with status ${response.status}: ${errorBody}`);
+        }
+
+        const data = await response.json();
+        if (!data.translatedText) {
+            throw new Error(`LibreTranslate response for lang '${lang}' was missing 'translatedText'. Response: ${JSON.stringify(data)}`);
+        }
+        proposals[lang] = data.translatedText;
+
+      } catch (e) {
+        console.error(`[translationProposal] FATAL: Could not connect to LibreTranslate for lang '${lang}'. Error:`, e);
+        // Re-throw the error to be caught by the main handler, which will return a 500 response
+        throw new Error(`Failed to get translation for ${lang.toUpperCase()}. Is the local LibreTranslate service running at ${LIBRE_TRANSLATE_API}? Details: ${e.message}`);
+      }
     }
 
     return {

@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <textarea class="old-text" readonly>${oldText}</textarea>
                     </div>
                     <div class="proposal-item">
-                        <label>${isSourceLanguage ? 'New' : 'Proposed'} ${lang.toUpperCase()}</label>
+                        <label>${isSourceLanguage ? 'New' : 'Proposed (Editable)'} ${lang.toUpperCase()}</label>
                         <textarea class="proposed-text" data-lang="${lang}" ${isSourceLanguage ? 'readonly' : ''}>${newText}</textarea>
                     </div>
                     <div class="proposal-actions">

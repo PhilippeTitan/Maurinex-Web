@@ -11,8 +11,8 @@ from functools import wraps
 from html import unescape
 from timeit import default_timer
 
-import argostranslatefiles
-from argostranslatefiles import get_supported_formats
+# DISABLED: import argostranslatefiles
+# DISABLED: from argostranslatefiles import get_supported_formats
 from flask import Blueprint, Flask, Response, abort, jsonify, render_template, request, send_file, url_for, make_response
 from flask_babel import Babel
 from flask_swagger import swagger
@@ -1002,14 +1002,14 @@ def create_app(args):
                 request.req_cost = max(1, int(os.path.getsize(filepath) / char_limit))
 
             if source_lang == "auto":
-                src_texts = argostranslatefiles.get_texts(filepath)
+                # src_texts DISABLED
                 candidate_langs = detect_languages(src_texts)
                 detected_src_lang = candidate_langs[0]
                 src_lang = next(iter([l for l in languages if l.code == detected_src_lang["language"]]), None)
                 if src_lang is None:
                     abort(400, description=_("%(lang)s is not supported", lang=detected_src_lang["language"]))
 
-            translated_file_path = argostranslatefiles.translate_file(src_lang.get_translation(tgt_lang), filepath)
+
             translated_filename = os.path.basename(translated_file_path)
 
             return jsonify(
