@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log(`[PROPOSAL] Requesting translation for key: ${genericKey}`);
                 
                 try {
-                    const response = await fetch('/api/translationProposal', {
+                    const response = await fetch('/api/get_translation', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
