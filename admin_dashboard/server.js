@@ -11,7 +11,11 @@ const app = express();
 const port = 3000;
 
 // --- Middleware ---
+// Serve dashboard-specific static files (e.g., index.html, dashboard.js)
 app.use(express.static(path.join(__dirname, 'public')));
+// Serve project-level static files (e.g., /translations/all.js)
+app.use(express.static(path.join(__dirname, '..')));
+
 app.use(express.json({ limit: '5mb' }));
 
 // --- Paths ---
