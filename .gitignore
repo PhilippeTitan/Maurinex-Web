@@ -8,3 +8,4 @@ npm-debug.log
 
 # Environment variables
 .env
+admin_dashboard/.env

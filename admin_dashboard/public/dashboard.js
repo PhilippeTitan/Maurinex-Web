@@ -10,38 +10,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const dockerStatus = document.getElementById('docker-status');
     const dockerCommandOutput = document.getElementById('docker-command-output');
 
-    // --- Hardcoded Password ---
-    // In a real app, this would not be hardcoded. For this local tool, it's a simple gate.
-    const ADMIN_PASSWORD = 'Melmil123452005';
-
-    // --- Event Listeners ---
-
-    // Login logic
-    loginButton.addEventListener('click', handleLogin);
-    passwordInput.addEventListener('keyup', (event) => {
-        if (event.key === 'Enter') {
-            handleLogin();
-        }
-    });
-
-    // Start Docker button logic
-    startDockerButton.addEventListener('click', handleStartDocker);
-
-    // --- Functions ---
-
     /**
-     * Handles the login attempt.
+     * Handles the login attempt by sending the password to the backend.
      */
-    function handleLogin() {
+    async function handleLogin() {
         const enteredPassword = passwordInput.value;
-        if (enteredPassword === ADMIN_PASSWORD) {
-            // Success: hide overlay, show dashboard
-            loginOverlay.classList.add('hidden');
-            dashboard.classList.remove('hidden');
-        } else {
-            // Failure: show error
-            loginError.textContent = 'Incorrect password.';
-            passwordInput.value = '';
+        loginError.textContent = '';
+
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ password: enteredPassword }),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                // Success: hide overlay, show dashboard
+                loginOverlay.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+            } else {
+                // Failure: show error
+                loginError.textContent = result.message || 'Incorrect password.';
+                passwordInput.value = '';
+            }
+        } catch (error) {
+            console.error('Login fetch error:', error);
+            loginError.textContent = 'Error communicating with the server.';
         }
     }
 

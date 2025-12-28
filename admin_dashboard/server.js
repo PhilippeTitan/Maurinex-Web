@@ -1,3 +1,6 @@
+// Load environment variables from .env file
+require('dotenv').config();
+
 const express = require('express');
 const { exec } = require('child_process');
 const path = require('path');
@@ -10,6 +13,26 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
 // --- API Endpoints ---
+
+/**
+ * Endpoint to handle login attempts.
+ * It checks the provided password against the ADMIN_PASSWORD environment variable.
+ */
+app.post('/api/login', (req, res) => {
+    const { password } = req.body;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+
+    if (!adminPassword) {
+        return res.status(500).json({ success: false, message: 'ADMIN_PASSWORD is not set on the server.' });
+    }
+
+    if (password === adminPassword) {
+        res.json({ success: true });
+    } else {
+        res.status(401).json({ success: false, message: 'Incorrect password.' });
+    }
+});
+
 
 /**
  * Endpoint to start the LibreTranslate Docker container.
