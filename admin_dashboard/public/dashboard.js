@@ -129,9 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (response.ok && result.success) {
-                // Store the JWT token securely in sessionStorage
-                sessionStorage.setItem('maurinexAuthToken', result.token);
-
+                // Login successful, no token needed for local tool
                 loginContainer.classList.add('hidden');
                 loginContainer.inert = true;
                 loginContainer.style.visibility = 'hidden';
@@ -141,27 +139,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 editorContainer.classList.remove('hidden');
                 editorContainer.inert = false;
                 editorContainer.style.visibility = '';
-                initializeApp();
+                initializeApp(); // Initialize the main app view
             } else {
                 loginError.textContent = result.message || `Login failed. Status: ${response.status}. Please try again.`;
             }
         } catch (error) {
             console.error('Error during login fetch:', error);
-            loginError.textContent = 'Network error or server unavailable.';
+            loginError.textContent = 'Network error or server unavailable. Is the local server running?';
         }
     });
 
     // --- Initialization ---
     async function initializeApp() {
-        cardsContainer.innerHTML = '<p>Loading content...</p>';
+        cardsContainer.innerHTML = '<p>Loading content from local server...</p>';
         try {
-            originalTranslationsData = window.MaurinexTranslations;
-            if (!originalTranslationsData) throw new Error('Translations object not found.');
+            // Fetch initial data from the local server's API
+            const response = await fetch('/api/translations');
+            if (!response.ok) {
+                const errorResult = await response.json();
+                throw new Error(errorResult.message || 'Failed to fetch translations.');
+            }
+            originalTranslationsData = await response.json();
+
+            if (!originalTranslationsData) {
+                throw new Error('Translations object from server is empty or invalid.');
+            }
             
+            // Once data is loaded, set up the UI
             setupDeviceClass();
         } catch (error) {
             console.error('Error loading or parsing translations in initializeApp:', error);
-            cardsContainer.innerHTML = `<p class="error-message">Could not load content. See console.</p>`;
+            cardsContainer.innerHTML = `<p class="error-message">Could not load content. Error: ${error.message}</p>`;
         }
     }
 
@@ -399,44 +407,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log(`[PROPOSAL] Requesting translation for key: ${genericKey}`);
                 
                 try {
-                    const response = await fetch('/api/get_translation', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            key: genericKey,
-                            newText: newText,
-                            targetLanguages: ['fr', 'es']
-                        })
-                    });
-
-                    if (!response.ok) {
-                        const errorText = await response.text(); // Read the body as text once
-                        let errorDetail;
-                        try {
-                            const errorResult = JSON.parse(errorText); // Try to parse the text
-                            errorDetail = errorResult.error || JSON.stringify(errorResult);
-                            console.error('Server returned an error:', errorResult);
-                        } catch (e) {
-                            errorDetail = errorText; // If parsing fails, the detail is the text itself
-                            console.error('Server returned a non-JSON response. Full response body logged below:');
-                            console.log(errorDetail);
+                    const proposals = {};
+                    // Get proposals for each target language
+                    for (const lang of ['fr', 'es']) {
+                        const response = await fetch('/api/propose-translation', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                text: newText,
+                                target_lang: lang
+                            })
+                        });
+                        const result = await response.json();
+                        if (!result.success) {
+                            throw new Error(`Failed to get ${lang.toUpperCase()} translation: ${result.message}`);
                         }
-                        throw new Error(`Failed to get translation proposals. Status: ${response.status}. See console for details.`);
+                        proposals[lang] = result.translatedText;
                     }
 
-                    const responseText = await response.text();
-                    console.log("Received response text from server:", responseText); // Log the raw text
-                    try {
-                        const result = JSON.parse(responseText); // Parse the text
-                        // Store the entire result object in sessionStorage
-                        sessionStorage.setItem("translationProposal", JSON.stringify(result));
-                        // Redirect to the proposal review page
-                        window.location.href = "/admin-proposals.html";
-                    } catch (e) {
-                        console.error("Failed to parse successful response from server as JSON.", e);
-                        console.error("Raw response that failed to parse:", responseText);
-                        alert("Received an invalid response from the server. See console for details.");
-                    }
+                    // Get the old text for comparison
+                    const oldText = initialPropertyValues[path];
+
+                    // Prepare data for the proposal review page
+                    const proposalData = {
+                        key: genericKey,
+                        original: newText,
+                        proposals: proposals,
+                        old: { en: oldText } // We only need the old English text for the diff
+                    };
+
+                    sessionStorage.setItem("translationProposal", JSON.stringify(proposalData));
+                    window.location.href = "/admin-proposals.html";
 
                 } catch (error) {
                     console.error("Error getting translation proposals:", error);
