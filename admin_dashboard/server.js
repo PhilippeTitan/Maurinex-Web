@@ -4,19 +4,23 @@ require('dotenv').config();
 const express = require('express');
 const { exec } = require('child_process');
 const path = require('path');
+const fs = require('fs').promises;
 
 const app = express();
 const port = 3000; // The local admin dashboard will run on this port
 
 // --- Middleware ---
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.json());
+// Increase the limit to handle potentially large translation files
+app.use(express.json({ limit: '5mb' }));
+
+// --- Paths ---
+const translationsFilePath = path.join(__dirname, '..', 'translations', 'all.js');
 
 // --- API Endpoints ---
 
 /**
  * Endpoint to handle login attempts.
- * It checks the provided password against the ADMIN_PASSWORD environment variable.
  */
 app.post('/api/login', (req, res) => {
     const { password } = req.body;
@@ -36,20 +40,14 @@ app.post('/api/login', (req, res) => {
 
 /**
  * Endpoint to start the LibreTranslate Docker container.
- * It executes 'docker-compose up -d' from the correct directory.
  */
 app.post('/api/start-libretranslate', (req, res) => {
-    // IMPORTANT: The path to your docker-compose.yml file.
-    // We navigate out of 'admin_dashboard' and into the 'LibreTranslate-main' directory.
     const dockerComposeDir = path.join(__dirname, '..', 'LibreTranslate-main', 'LibreTranslate-main');
-
     console.log(`Attempting to start LibreTranslate via docker-compose in: ${dockerComposeDir}`);
 
-    // Execute the docker-compose command
     exec('docker-compose up -d', { cwd: dockerComposeDir }, (error, stdout, stderr) => {
         if (error) {
             console.error(`exec error: ${error}`);
-            // Send a detailed error response to the client
             return res.status(500).json({ 
                 success: false, 
                 message: 'Failed to start Docker container.',
@@ -70,6 +68,44 @@ app.post('/api/start-libretranslate', (req, res) => {
         });
     });
 });
+
+/**
+ * GET endpoint to read and parse the translations file.
+ */
+app.get('/api/translations', async (req, res) => {
+    try {
+        const fileContent = await fs.readFile(translationsFilePath, 'utf8');
+        // Isolate the JSON object from the JavaScript file
+        const jsonString = fileContent.replace('window.MaurinexTranslations =', '').trim().slice(0, -1); // remove trailing semicolon
+        const translations = JSON.parse(jsonString);
+        res.json(translations);
+    } catch (error) {
+        console.error('Error reading translations file:', error);
+        res.status(500).json({ success: false, message: 'Failed to read translations file.' });
+    }
+});
+
+/**
+ * POST endpoint to save the updated translations file.
+ */
+app.post('/api/translations', async (req, res) => {
+    try {
+        const updatedTranslations = req.body;
+        if (!updatedTranslations) {
+            return res.status(400).json({ success: false, message: 'No translation data provided.' });
+        }
+
+        // Format the data back into the JavaScript file structure
+        const fileContent = `window.MaurinexTranslations = ${JSON.stringify(updatedTranslations, null, 2)};`;
+
+        await fs.writeFile(translationsFilePath, fileContent, 'utf8');
+        res.json({ success: true, message: 'Translations saved successfully.' });
+    } catch (error) {
+        console.error('Error writing translations file:', error);
+        res.status(500).json({ success: false, message: 'Failed to save translations file.' });
+    }
+});
+
 
 // --- Server ---
 app.listen(port, () => {
