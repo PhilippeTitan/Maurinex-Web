@@ -410,17 +410,33 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
 
                     if (!response.ok) {
-                        const errorResult = await response.json();
-                        throw new Error(errorResult.error || 'Failed to get translation proposals.');
+                        const errorText = await response.text(); // Read the body as text once
+                        let errorDetail;
+                        try {
+                            const errorResult = JSON.parse(errorText); // Try to parse the text
+                            errorDetail = errorResult.error || JSON.stringify(errorResult);
+                            console.error('Server returned an error:', errorResult);
+                        } catch (e) {
+                            errorDetail = errorText; // If parsing fails, the detail is the text itself
+                            console.error('Server returned a non-JSON response. Full response body logged below:');
+                            console.log(errorDetail);
+                        }
+                        throw new Error(`Failed to get translation proposals. Status: ${response.status}. See console for details.`);
                     }
 
-                    const result = await response.json();
-                    
-                    // Store the entire result object in sessionStorage
-                    sessionStorage.setItem("translationProposal", JSON.stringify(result));
-
-                    // Redirect to the proposal review page
-                    window.location.href = "/admin-proposals.html";
+                    const responseText = await response.text();
+                    console.log("Received response text from server:", responseText); // Log the raw text
+                    try {
+                        const result = JSON.parse(responseText); // Parse the text
+                        // Store the entire result object in sessionStorage
+                        sessionStorage.setItem("translationProposal", JSON.stringify(result));
+                        // Redirect to the proposal review page
+                        window.location.href = "/admin-proposals.html";
+                    } catch (e) {
+                        console.error("Failed to parse successful response from server as JSON.", e);
+                        console.error("Raw response that failed to parse:", responseText);
+                        alert("Received an invalid response from the server. See console for details.");
+                    }
 
                 } catch (error) {
                     console.error("Error getting translation proposals:", error);
@@ -474,17 +490,33 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
 
                         if (!response.ok) {
-                            const errorResult = await response.json();
-                            throw new Error(errorResult.message || 'Failed to get translation proposals.');
+                            const errorText = await response.text(); // Read the body as text once
+                            let errorDetail;
+                            try {
+                                const errorResult = JSON.parse(errorText); // Try to parse the text
+                                errorDetail = errorResult.message || JSON.stringify(errorResult);
+                                console.error('Server returned an error:', errorResult);
+                            } catch (e) {
+                                errorDetail = errorText; // If parsing fails, the detail is the text itself
+                                console.error('Server returned a non-JSON response. Full response body logged below:');
+                                console.log(errorDetail);
+                            }
+                            throw new Error(`Failed to get translation proposals. Status: ${response.status}. See console for details.`);
                         }
 
-                        const result = await response.json();
-                        
-                        // Store the entire result object in sessionStorage
-                        sessionStorage.setItem("translationProposal", JSON.stringify(result));
-
-                        // Redirect to the proposal review page
-                        window.location.href = "/admin-proposals.html";
+                        const responseText = await response.text();
+                        console.log("Received response text from server:", responseText); // Log the raw text
+                        try {
+                            const result = JSON.parse(responseText); // Parse the text
+                            // Store the entire result object in sessionStorage
+                            sessionStorage.setItem("translationProposal", JSON.stringify(result));
+                            // Redirect to the proposal review page
+                            window.location.href = "/admin-proposals.html";
+                        } catch (e) {
+                            console.error("Failed to parse successful response from server as JSON.", e);
+                            console.error("Raw response that failed to parse:", responseText);
+                            alert("Received an invalid response from the server. See console for details.");
+                        }
 
                     } catch (error) {
                         console.error("Error getting translation proposals from python function:", error);
