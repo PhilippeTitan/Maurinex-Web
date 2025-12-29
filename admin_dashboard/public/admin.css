@@ -72,7 +72,7 @@
 
 
 /* Override main site styles for admin context */
-#editor-container main { /* Target main within editor-container */
+.admin-dashboard-content { /* Target main within editor-container */
     flex-grow: 1; /* Allow main content to take remaining space */
     padding-top: 70px; /* Adjust for admin-header height */
     padding-left: 2rem; /* Add some left padding */
@@ -606,7 +606,6 @@
     border-radius: 8px;
     font-size: 1rem;
     box-sizing: border-box;
-    margin-bottom: 1.5rem;
     transition: all 0.3s ease;
 }
 
