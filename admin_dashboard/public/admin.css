@@ -7,27 +7,95 @@
     overflow-x: hidden;
 }
 
-/* Override main site styles for admin context */
-.admin-body main {
-    justify-content: flex-start;
-    padding-top: 7rem;
+/* Overall layout for editor-container */
+#editor-container {
+    display: flex; /* Use flexbox to arrange sidebar and main content */
+    min-height: 100vh;
 }
 
-.admin-header {
+/* Admin Sidebar */
+.admin-sidebar {
+    width: 280px;
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(212, 133, 15, 0.2);
+    padding: 2rem 0;
+    z-index: 1000;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 2rem;
-    background: rgba(0, 0, 0, 0.8);
-    border-bottom: 2px solid #d4850f;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    position: fixed;
+    flex-direction: column;
+    position: sticky; /* Keep it fixed when scrolling main content */
     top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1100;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    height: 100vh;
+}
+
+.admin-sidebar .sidebar-section {
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(212, 133, 15, 0.1);
+}
+
+.admin-sidebar .sidebar-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.admin-sidebar .sidebar-section h2 {
+    font-size: 1rem;
+    color: #ffd700;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* LibreTranslate system control group styling within sidebar */
+.admin-sidebar .system-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.admin-sidebar .system-control-group .action-button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+}
+
+.admin-sidebar .system-control-group .status-message {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+
+/* Override main site styles for admin context */
+#editor-container main { /* Target main within editor-container */
+    flex-grow: 1; /* Allow main content to take remaining space */
+    padding-top: 70px; /* Adjust for admin-header height */
+    padding-left: 2rem; /* Add some left padding */
+    padding-right: 2rem; /* Add some right padding */
+}
+
+/* Adjust admin-header */
+#editor-container .admin-header {
+    position: sticky; /* Changed from fixed to sticky */
+    left: 280px; /* Position header next to sidebar */
+    width: calc(100% - 280px);
+    top: 0;
+    transition: left 0.3s ease, width 0.3s ease;
+    background: rgba(0, 0, 0, 0.8); /* Re-add background, as it was removed by previous change */
+    border-bottom: 2px solid #d4850f; /* Re-add border-bottom */
+    -webkit-backdrop-filter: blur(10px); /* Re-add webkit-backdrop-filter */
+    backdrop-filter: blur(10px); /* Re-add backdrop-filter */
+    z-index: 1000; /* Ensure it's above main content */
+    padding: 1.25rem 2rem; /* Re-add padding */
+    display: flex; /* Re-add display flex */
+    justify-content: space-between; /* Re-add justify-content */
+    align-items: center; /* Re-add align-items */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); /* Re-add box-shadow */
 }
 
 .admin-header h1 {
@@ -35,8 +103,8 @@
     margin: 0;
     background: linear-gradient(90deg, #ffd700, #ff8c00);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -191,8 +259,8 @@
     font-size: 1.4rem;
     background: linear-gradient(90deg, #ffd700, #ff8c00);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-weight: 700;
     letter-spacing: 1.5px;
 }

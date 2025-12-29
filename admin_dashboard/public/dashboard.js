@@ -17,22 +17,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const loginError = document.getElementById('login-error');
     const editorContainer = document.getElementById('editor-container');
-    const cardsContainer = document.querySelector('.cards-container');
+    const cardsContainer = document.querySelector('.cards-container'); // This might need to be adjusted later if a new main content container is introduced
     const saveAllButton = document.getElementById('save-all-button');
     const saveStatus = document.getElementById('save-status');
     const addCategoryButton = document.getElementById('add-category-button');
 
-    // --- LibreTranslate System Control Elements ---
+    // --- LibreTranslate System Control Elements (now in sidebar) ---
     const startLibreTranslateButton = document.getElementById('start-libretranslate-button');
     const stopLibreTranslateButton = document.getElementById('stop-libretranslate-button');
     const restartLibreTranslateButton = document.getElementById('restart-libretranslate-button');
     const getLibreTranslateStatusButton = document.getElementById('get-libretranslate-status-button');
     const libretranslateStatusDisplay = document.getElementById('libretranslate-status-display');
+    // The dot and text itself are not part of this specific structure in this older version, so their selection is not needed here.
 
     // Function to update the LibreTranslate status display
     async function updateLibreTranslateStatusDisplay() {
-        if (!libretranslateStatusDisplay) return;
+        if (!libretranslateStatusDisplay) return; // Only check libretranslateStatusDisplay
         libretranslateStatusDisplay.textContent = 'Fetching status...';
+        libretranslateStatusDisplay.style.color = ''; // Reset color
         try {
             const response = await fetch('/api/system/libretranslate/status');
             const result = await response.json();
@@ -88,14 +90,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginContainer) { 
         loginContainer.classList.remove('hidden'); 
         loginContainer.inert = false; 
-        loginContainer.style.visibility = '';
-        loginContainer.style.height = '';
+        loginContainer.style.display = 'flex'; // Use flex for login container to center
     } 
 
     if (editorContainer) { 
         editorContainer.classList.add('hidden'); 
         editorContainer.inert = true; 
-        editorContainer.style.visibility = 'hidden';
+        editorContainer.style.display = 'none'; // Hide completely initially
     } 
     if (detailViewModal) { 
         detailViewModal.classList.add('hidden'); 
@@ -131,7 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'loginContainer': loginContainer, 'loginForm': loginForm, 'editorContainer': editorContainer,
         'detailViewBackdrop': detailViewBackdrop, 'detailViewModal': detailViewModal, 'detailViewCloseButton': detailViewCloseButton,
         'serviceEditBackdrop': serviceEditBackdrop, 'serviceEditModal': serviceEditModal, 'serviceEditCloseButton': serviceEditCloseButton,
-        'saveStatus': saveStatus 
+        'saveStatus': saveStatus, 'sidebar': document.getElementById('sidebar'), // Check for the new sidebar
+        'startLibreTranslateButton': startLibreTranslateButton,
+        'stopLibreTranslateButton': stopLibreTranslateButton, 'restartLibreTranslateButton': restartLibreTranslateButton,
+        'getLibreTranslateStatusButton': getLibreTranslateStatusButton, 'libretranslateStatusDisplay': libretranslateStatusDisplay
     };
     for (const key in criticalElements) {
         if (!criticalElements[key]) {
@@ -160,13 +164,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Login successful, no token needed for local tool
                 loginContainer.classList.add('hidden');
                 loginContainer.inert = true;
-                loginContainer.style.visibility = 'hidden';
-                loginContainer.style.height = '0px';
-                loginContainer.style.overflow = 'hidden';
-                loginContainer.style.display = 'none';
+                loginContainer.style.display = 'none'; // Hide completely
                 editorContainer.classList.remove('hidden');
                 editorContainer.inert = false;
-                editorContainer.style.visibility = '';
+                editorContainer.style.display = 'flex'; // Use flex for editor-container now
                 initializeApp(); // Initialize the main app view
             } else {
                 loginError.textContent = result.message || `Login failed. Status: ${response.status}. Please try again.`;
@@ -180,6 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Initialization ---
     async function initializeApp() {
         cardsContainer.innerHTML = '<p>Loading content from local server...</p>';
+        await updateLibreTranslateStatusDisplay(); // Call status update on app init
         try {
             // Fetch initial data from the local server's API
             const response = await fetch('/api/translations');
@@ -195,11 +197,13 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Once data is loaded, set up the UI
             setupDeviceClass();
+            renderAdminUI(); // Initial render of UI components after data load
         } catch (error) {
             console.error('Error loading or parsing translations in initializeApp:', error);
             cardsContainer.innerHTML = `<p class="error-message">Could not load content. Error: ${error.message}</p>`;
         }
     }
+
 
     // --- Main Admin UI Rendering (Category Cards) ---
     function renderAdminUI() {

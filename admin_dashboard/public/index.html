@@ -20,11 +20,9 @@
     </div>
 
     <div id="editor-container" class="hidden">
-        <header class="admin-header">
-            <h1>Content Editor</h1>
-            <div class="admin-actions">
-                <button id="add-category-button" class="action-button">Add New Category</button>
-                
+        <div id="sidebar" class="admin-sidebar">
+            <div class="sidebar-section">
+                <h2>System Controls</h2>
                 <div class="system-control-group">
                     <button id="start-libretranslate-button" class="action-button secondary">Start LibreTranslate</button>
                     <button id="stop-libretranslate-button" class="action-button secondary">Stop LibreTranslate</button>
@@ -32,7 +30,12 @@
                     <button id="get-libretranslate-status-button" class="action-button secondary">Get LibreTranslate Status</button>
                     <div id="libretranslate-status-display" class="status-message"></div>
                 </div>
-
+            </div>
+        </div>
+        <header class="admin-header">
+            <h1>Content Editor</h1>
+            <div class="admin-actions">
+                <button id="add-category-button" class="action-button">Add New Category</button>
                 <button id="save-all-button" class="action-button save">Save All Changes</button>
             </div>
         </header>
