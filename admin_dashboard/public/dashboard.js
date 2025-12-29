@@ -22,6 +22,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveStatus = document.getElementById('save-status');
     const addCategoryButton = document.getElementById('add-category-button');
 
+    // --- LibreTranslate System Control Elements ---
+    const startLibreTranslateButton = document.getElementById('start-libretranslate-button');
+    const stopLibreTranslateButton = document.getElementById('stop-libretranslate-button');
+    const restartLibreTranslateButton = document.getElementById('restart-libretranslate-button');
+    const getLibreTranslateStatusButton = document.getElementById('get-libretranslate-status-button');
+    const libretranslateStatusDisplay = document.getElementById('libretranslate-status-display');
+
+    // Function to update the LibreTranslate status display
+    async function updateLibreTranslateStatusDisplay() {
+        if (!libretranslateStatusDisplay) return;
+        libretranslateStatusDisplay.textContent = 'Fetching status...';
+        try {
+            const response = await fetch('/api/system/libretranslate/status');
+            const result = await response.json();
+            if (response.ok) {
+                libretranslateStatusDisplay.textContent = `LibreTranslate Status: ${result.status.toUpperCase()} (${result.health ? result.health.toUpperCase() : 'N/A'}) - ${result.message}`;
+                libretranslateStatusDisplay.style.color = (result.status === 'running' && result.health === 'ok') ? '#48bb78' : '#e53e3e';
+            } else {
+                libretranslateStatusDisplay.textContent = `Error fetching status: ${result.message || 'Unknown error.'}`;
+                libretranslateStatusDisplay.style.color = '#e53e3e';
+            }
+        } catch (error) {
+            console.error('Error fetching LibreTranslate status:', error);
+            libretranslateStatusDisplay.textContent = `Network error: ${error.message}`;
+            libretranslateStatusDisplay.style.color = '#e53e3e';
+        }
+    }
+
     // --- State for Detail View Modal Change Tracking ---
     let categoryPropertiesChanged = false;
     let categoryServicesChanged = false;
@@ -371,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
             addServiceButton.addEventListener('click', () => addService(lang, catIndex));
             detailViewFooter.appendChild(addServiceButton);
 
-            // "Propose Translations" button
+            // "Propose Translations" button (now combines previous "Test" button functionality)
             const applyPropertiesButton = document.createElement('button');
             applyPropertiesButton.className = 'action-button apply-properties-button gold mobile-float-icon apply-properties-icon';
             applyPropertiesButton.textContent = 'Propose Translations';
@@ -407,37 +435,42 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log(`[PROPOSAL] Requesting translation for key: ${genericKey}`);
                 
                 try {
-                    const proposals = {};
-                    // Get proposals for each target language
-                    for (const lang of ['fr', 'es']) {
-                        const response = await fetch('/api/propose-translation', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                text: newText,
-                                target_lang: lang
-                            })
-                        });
-                        const result = await response.json();
-                        if (!result.success) {
-                            throw new Error(`Failed to get ${lang.toUpperCase()} translation: ${result.message}`);
+                    const response = await fetch('/api/get_translation', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            key: genericKey,
+                            newText: newText,
+                            targetLanguages: ['fr', 'es']
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        let errorDetail;
+                        try {
+                            const errorResult = JSON.parse(errorText);
+                            errorDetail = errorResult.message || JSON.stringify(errorResult);
+                            console.error('Server returned an error:', errorResult);
+                        } catch (e) {
+                            errorDetail = errorText;
+                            console.error('Server returned a non-JSON response. Full response body logged below:');
+                            console.log(errorDetail);
                         }
-                        proposals[lang] = result.translatedText;
+                        throw new Error(`Failed to get translation proposals. Status: ${response.status}. See console for details.`);
                     }
 
-                    // Get the old text for comparison
-                    const oldText = initialPropertyValues[path];
-
-                    // Prepare data for the proposal review page
-                    const proposalData = {
-                        key: genericKey,
-                        original: newText,
-                        proposals: proposals,
-                        old: { en: oldText } // We only need the old English text for the diff
-                    };
-
-                    sessionStorage.setItem("translationProposal", JSON.stringify(proposalData));
-                    window.location.href = "/admin-proposals.html";
+                    const responseText = await response.text();
+                    console.log("Received response text from server:", responseText);
+                    try {
+                        const result = JSON.parse(responseText);
+                        sessionStorage.setItem("translationProposal", JSON.stringify(result));
+                        window.location.href = "/admin-proposals.html";
+                    } catch (e) {
+                        console.error("Failed to parse successful response from server as JSON.", e);
+                        console.error("Raw response that failed to parse:", responseText);
+                        alert("Received an invalid response from the server. See console for details.");
+                    }
 
                 } catch (error) {
                     console.error("Error getting translation proposals:", error);
@@ -445,92 +478,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
             detailViewFooter.appendChild(applyPropertiesButton);
-
-            // Delete Category button
-            const deleteCategoryButton = document.createElement('button');
-            deleteCategoryButton.className = 'action-button delete-category-button delete mobile-float-icon delete-category-icon';
-            deleteCategoryButton.textContent = 'Delete Category';
-            deleteCategoryButton.addEventListener('click', () => {
-                if (confirm('Are you sure you want to delete this category and all its services?')) {
-                    Object.keys(originalTranslationsData.serviceDetails).forEach(l => {
-                        originalTranslationsData.serviceDetails[l].splice(catIndex, 1);
-                    });
-                    closeDetailViewModal();
-                }
-            });
-            detailViewFooter.appendChild(deleteCategoryButton);
-
-            // --- TEST-ONLY: Test Python Translation Button ---
-            const testPythonTranslateButton = document.createElement('button');
-            testPythonTranslateButton.className = 'action-button secondary test-only-button';
-            testPythonTranslateButton.textContent = 'Test';
-            testPythonTranslateButton.addEventListener('click', async () => {
-                const testKey = `serviceDetails.en.0.category_title`;
-                const inputToChange = detailViewContent.querySelector(`[data-path="${testKey}"]`);
-                
-                if (inputToChange) {
-                    const newValue = "Liberty & Identity"; // Always change to this for determinism
-                    
-                    // Simulate user input
-                    inputToChange.value = newValue;
-                    inputToChange.dispatchEvent(new Event('input', { bubbles: true }));
-
-                    console.log(`[TEST PYTHON TRANSLATE] Modified key: ${testKey} to "${newValue}"`);
-
-                    const genericKey = testKey.replace('.en.0.', '.'); 
-
-                    try {
-                        const response = await fetch('/api/get_translation', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                key: genericKey,
-                                newText: newValue,
-                                targetLanguages: ['fr', 'es']
-                            })
-                        });
-
-                        if (!response.ok) {
-                            const errorText = await response.text(); // Read the body as text once
-                            let errorDetail;
-                            try {
-                                const errorResult = JSON.parse(errorText); // Try to parse the text
-                                errorDetail = errorResult.message || JSON.stringify(errorResult);
-                                console.error('Server returned an error:', errorResult);
-                            } catch (e) {
-                                errorDetail = errorText; // If parsing fails, the detail is the text itself
-                                console.error('Server returned a non-JSON response. Full response body logged below:');
-                                console.log(errorDetail);
-                            }
-                            throw new Error(`Failed to get translation proposals. Status: ${response.status}. See console for details.`);
-                        }
-
-                        const responseText = await response.text();
-                        console.log("Received response text from server:", responseText); // Log the raw text
-                        try {
-                            const result = JSON.parse(responseText); // Parse the text
-                            // Store the entire result object in sessionStorage
-                            sessionStorage.setItem("translationProposal", JSON.stringify(result));
-                            // Redirect to the proposal review page
-                            window.location.href = "/admin-proposals.html";
-                        } catch (e) {
-                            console.error("Failed to parse successful response from server as JSON.", e);
-                            console.error("Raw response that failed to parse:", responseText);
-                            alert("Received an invalid response from the server. See console for details.");
-                        }
-
-                    } catch (error) {
-                        console.error("Error getting translation proposals from python function:", error);
-                        alert("Local translation service unavailable. Please start the dev server on your machine.");
-                    }
-
-                } else {
-                    console.error(`[TEST PYTHON TRANSLATE] Could not find input for key: ${testKey}`);
-                    alert(`Test Error: Could not find the input field for the test key. This test can only be run on the first category ('Creativity & Identity').`);
-                }
-            });
-            detailViewFooter.appendChild(testPythonTranslateButton);
-            // --- END TEST-ONLY ---
         }
 
         detailViewModal.dataset.lang = lang;
@@ -700,6 +647,122 @@ document.addEventListener('DOMContentLoaded', () => {
         openDetailViewModal('en', newCatIndex);
     });
 
+    const startLibreTranslateButton = document.getElementById('start-libretranslate-button');
+    if (startLibreTranslateButton) {
+        startLibreTranslateButton.addEventListener('click', async () => {
+            const originalButtonText = startLibreTranslateButton.textContent;
+            startLibreTranslateButton.textContent = 'Starting...';
+            startLibreTranslateButton.disabled = true;
+            libretranslateStatusDisplay.textContent = ''; // Clear previous status
+
+            try {
+                const response = await fetch('/api/system/libretranslate/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    libretranslateStatusDisplay.textContent = 'LibreTranslate container is starting...';
+                    libretranslateStatusDisplay.style.color = '#48bb78';
+                } else {
+                    libretranslateStatusDisplay.textContent = `Error starting LibreTranslate: ${result.message || 'Unknown error.'}`;
+                    libretranslateStatusDisplay.style.color = '#e53e3e';
+                }
+            } catch (error) {
+                console.error('Error starting LibreTranslate:', error);
+                libretranslateStatusDisplay.textContent = `Network error or server unavailable: ${error.message}`;
+                libretranslateStatusDisplay.style.color = '#e53e3e';
+            } finally {
+                startLibreTranslateButton.textContent = originalButtonText;
+                startLibreTranslateButton.disabled = false;
+                await updateLibreTranslateStatusDisplay(); // Refresh status after action
+            }
+        });
+    }
+
+    if (stopLibreTranslateButton) {
+        stopLibreTranslateButton.addEventListener('click', async () => {
+            const originalButtonText = stopLibreTranslateButton.textContent;
+            stopLibreTranslateButton.textContent = 'Stopping...';
+            stopLibreTranslateButton.disabled = true;
+            libretranslateStatusDisplay.textContent = ''; // Clear previous status
+
+            try {
+                const response = await fetch('/api/system/libretranslate/stop', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    libretranslateStatusDisplay.textContent = 'LibreTranslate container is stopping...';
+                    libretranslateStatusDisplay.style.color = '#48bb78';
+                } else {
+                    libretranslateStatusDisplay.textContent = `Error stopping LibreTranslate: ${result.message || 'Unknown error.'}`;
+                    libretranslateStatusDisplay.style.color = '#e53e3e';
+                }
+            } catch (error) {
+                console.error('Error stopping LibreTranslate:', error);
+                libretranslateStatusDisplay.textContent = `Network error or server unavailable: ${error.message}`;
+                libretranslateStatusDisplay.style.color = '#e53e3e';
+            } finally {
+                stopLibreTranslateButton.textContent = originalButtonText;
+                stopLibreTranslateButton.disabled = false;
+                await updateLibreTranslateStatusDisplay(); // Refresh status after action
+            }
+        });
+    }
+
+    if (restartLibreTranslateButton) {
+        restartLibreTranslateButton.addEventListener('click', async () => {
+            const originalButtonText = restartLibreTranslateButton.textContent;
+            restartLibreTranslateButton.textContent = 'Restarting...';
+            restartLibreTranslateButton.disabled = true;
+            libretranslateStatusDisplay.textContent = ''; // Clear previous status
+
+            try {
+                const response = await fetch('/api/system/libretranslate/restart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    libretranslateStatusDisplay.textContent = 'LibreTranslate container is restarting...';
+                    libretranslateStatusDisplay.style.color = '#48bb78';
+                } else {
+                    libretranslateStatusDisplay.textContent = `Error restarting LibreTranslate: ${result.message || 'Unknown error.'}`;
+                    libretranslateStatusDisplay.style.color = '#e53e3e';
+                }
+            } catch (error) {
+                console.error('Error restarting LibreTranslate:', error);
+                libretranslateStatusDisplay.textContent = `Network error or server unavailable: ${error.message}`;
+                libretranslateStatusDisplay.style.color = '#e53e3e';
+            } finally {
+                restartLibreTranslateButton.textContent = originalButtonText;
+                restartLibreTranslateButton.disabled = false;
+                await updateLibreTranslateStatusDisplay(); // Refresh status after action
+            }
+        });
+    }
+
+    if (getLibreTranslateStatusButton) {
+        getLibreTranslateStatusButton.addEventListener('click', async () => {
+            getLibreTranslateStatusButton.textContent = 'Refreshing...';
+            getLibreTranslateStatusButton.disabled = true;
+            await updateLibreTranslateStatusDisplay(); // Just refresh the display
+            getLibreTranslateStatusButton.textContent = 'Get LibreTranslate Status'; // Revert text
+            getLibreTranslateStatusButton.disabled = false;
+        });
+    }
+
+    // Call status display on page load to show initial status
+    updateLibreTranslateStatusDisplay();
+
     function addService(lang, catIndex) {
         const newServiceTemplate = {
             icon: "✨",
@@ -736,32 +799,17 @@ document.addEventListener('DOMContentLoaded', () => {
         saveStatus.textContent = 'Saving...';
         saveStatus.style.color = '#fff';
 
-        const authToken = sessionStorage.getItem('maurinexAuthToken');
-        if (!authToken) {
-            saveStatus.textContent = 'Error: Not authenticated. Please log in again.';
-            saveStatus.style.color = '#e53e3e';
-            return;
-        }
-
         try {
-            const dataToSave = {
-                translations: originalTranslationsData.translations,
-                serviceDetails: originalTranslationsData.serviceDetails
-            };
-
-            const response = await fetch(API_ENDPOINT, {
+            const response = await fetch('/api/translations', {
                 method: 'POST',
                 headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${authToken}` // Include the JWT token
+                    'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    data: dataToSave,
-                }),
+                body: JSON.stringify(originalTranslationsData),
             });
             const result = await response.json();
             if (!response.ok) throw new Error(result.message || 'Server error occurred.');
-            saveStatus.textContent = 'Successfully saved! Site is rebuilding.';
+            saveStatus.textContent = 'Successfully saved!';
             saveStatus.style.color = '#48bb78';
         } catch (error) {
             console.error('Error saving changes:', error);

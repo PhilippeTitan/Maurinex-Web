@@ -114,18 +114,11 @@ document.addEventListener('DOMContentLoaded', () => {
             
             console.log("[COMMIT] Committing translations:", translationsToCommit);
 
-            const authToken = sessionStorage.getItem('maurinexAuthToken');
-            if (!authToken) {
-                alert('Error: Not authenticated. Please log in again.');
-                return;
-            }
-
             try {
                 const response = await fetch('/api/commitTranslation', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${authToken}`
+                        'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
                         key: proposalKey,
@@ -141,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const result = await response.json();
                 alert(`Translations committed successfully! ${result.message}`);
                 sessionStorage.removeItem('translationProposal'); // Clear storage
-                window.location.href = '/admin.html'; // Redirect back
+                window.location.href = '/'; // Redirect back to the main dashboard
 
             } catch (error) {
                 console.error("Error committing translations:", error);

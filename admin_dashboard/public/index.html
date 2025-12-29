@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Maurinex</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/services.css">
 </head>
 <body class="admin-body">
 
@@ -23,6 +24,15 @@
             <h1>Content Editor</h1>
             <div class="admin-actions">
                 <button id="add-category-button" class="action-button">Add New Category</button>
+                
+                <div class="system-control-group">
+                    <button id="start-libretranslate-button" class="action-button secondary">Start LibreTranslate</button>
+                    <button id="stop-libretranslate-button" class="action-button secondary">Stop LibreTranslate</button>
+                    <button id="restart-libretranslate-button" class="action-button secondary">Restart LibreTranslate</button>
+                    <button id="get-libretranslate-status-button" class="action-button secondary">Get LibreTranslate Status</button>
+                    <div id="libretranslate-status-display" class="status-message"></div>
+                </div>
+
                 <button id="save-all-button" class="action-button save">Save All Changes</button>
             </div>
         </header>
