@@ -647,7 +647,6 @@ document.addEventListener('DOMContentLoaded', () => {
         openDetailViewModal('en', newCatIndex);
     });
 
-    const startLibreTranslateButton = document.getElementById('start-libretranslate-button');
     if (startLibreTranslateButton) {
         startLibreTranslateButton.addEventListener('click', async () => {
             const originalButtonText = startLibreTranslateButton.textContent;

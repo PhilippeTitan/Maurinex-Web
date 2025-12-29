@@ -123,7 +123,7 @@ const execPromise = (command, options) => {
  */
 async function checkLibreTranslateContainerExists() {
     try {
-        const { stdout: psAllOutput } = await execPromise('docker-compose ps -a -q libretranslate', { cwd: dockerComposeDir });
+        const { stdout: psAllOutput } = await execPromise('docker ps -a --format "{{.ID}}" --filter "name=libretranslate"');
         return psAllOutput.trim() !== '';
     } catch (error) {
         console.error('Error checking LibreTranslate container existence:', error.message);
@@ -137,7 +137,7 @@ async function checkLibreTranslateContainerExists() {
  */
 async function checkLibreTranslateContainerIsRunning() {
     try {
-        const { stdout: psRunningOutput } = await execPromise('docker-compose ps -q libretranslate', { cwd: dockerComposeDir });
+        const { stdout: psRunningOutput } = await execPromise('docker ps --format "{{.ID}}" --filter "name=libretranslate"');
         return psRunningOutput.trim() !== '';
     } catch (error) {
         console.error('Error checking LibreTranslate container running status:', error.message);
@@ -158,8 +158,8 @@ async function startLibreTranslateContainer() {
             if (isRunning) {
                 return { success: true, message: 'LibreTranslate container is already running.' };
             } else {
-                console.log("LibreTranslate container is stopped. Attempting 'docker-compose start libretranslate'.");
-                const { stdout, stderr } = await execPromise('docker-compose start libretranslate', { cwd: dockerComposeDir });
+                console.log("LibreTranslate container is stopped. Attempting 'docker start libretranslate'.");
+                const { stdout, stderr } = await execPromise('docker start libretranslate');
                 return { success: true, message: 'LibreTranslate container started.', output: stdout || stderr };
             }
         } else {
@@ -181,8 +181,8 @@ async function stopLibreTranslateContainer() {
     try {
         const isRunning = await checkLibreTranslateContainerIsRunning();
         if (isRunning) {
-            console.log("LibreTranslate container is running. Attempting 'docker-compose stop libretranslate'.");
-            const { stdout, stderr } = await execPromise('docker-compose stop libretranslate', { cwd: dockerComposeDir });
+            console.log("LibreTranslate container is running. Attempting 'docker stop libretranslate'.");
+            const { stdout, stderr } = await execPromise('docker stop libretranslate');
             return { success: true, message: 'LibreTranslate container stopped.', output: stdout || stderr };
         } else {
             return { success: true, message: 'LibreTranslate container is not running.' };
