@@ -1,8 +1,3 @@
-/**
- * Maurinex Translation & Service Data
- * Synchronized: EN, ES, FR
- */
-
 window.MaurinexTranslations = {
   "translations": {
     "en": {
