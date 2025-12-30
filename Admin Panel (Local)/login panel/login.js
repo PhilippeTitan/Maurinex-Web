@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (response.ok && result.success) {
-                window.location.href = 'admin_panel_content/index.html';
+                window.location.href = '/admin';
             } else {
                 loginError.textContent = result.message || `Login failed. Status: ${response.status}. Please try again.`;
             }

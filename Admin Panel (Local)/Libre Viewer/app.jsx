@@ -1,10 +1,66 @@
-// Minimal entry that renders only the ControlCenter modal as the entire page
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <ControlCenter
-    showClose={false}
-    status="RUNNING"
-    lastCommand="docker-compose ps libretranslate"
-    commandOutput="LibreTranslate container is running and healthy"
-    onClose={() => { /* standalone: no-op */ }}
-  />
-);
+const { useState, useEffect, useCallback } = React;
+
+function App() {
+  const [showCarousel, setShowCarousel] = useState(false);
+  
+  // Correctly destructure ALL the values from the hook
+  const { 
+    status, 
+    metrics, 
+    commandOutput, 
+    lastCommand, 
+    isLoading, 
+    start, 
+    stop, 
+    restart, 
+    getLogs, 
+    pull 
+  } = useDocker();
+
+  const adminView = (
+     <ControlCenter
+        status={status}
+        metrics={metrics}
+        lastCommand={lastCommand}
+        commandOutput={commandOutput}
+        isLoading={isLoading}
+        // Pass the correct functions from the hook
+        onStart={start}
+        onStop={stop}
+        onRestart={restart}
+        onLogs={getLogs}
+        onPull={pull}
+        onClose={() => { /* no-op */ }}
+        showClose={false}
+      />
+  );
+
+  return (
+    <div className="flex h-screen bg-zinc-950 text-gray-200">
+      <aside className="w-24 bg-gradient-to-b from-gray-900 to-black flex-shrink-0 flex items-start justify-center p-4 shadow-lg">
+        <button
+          id="adminToggle"
+          aria-pressed={showCarousel}
+          onClick={() => setShowCarousel(!showCarousel)}
+          className="writing-mode-vertical-rl transform rotate-180 bg-gray-800 text-yellow-200 font-bold py-3 px-4 rounded-lg cursor-pointer hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        >
+          {showCarousel ? 'ADMIN' : 'SERVICES'}
+        </button>
+      </aside>
+
+      <main className="flex-1 p-6 overflow-auto">
+        {showCarousel ? (
+          <div className="w-full h-full max-w-5xl mx-auto">
+            <Carousel />
+          </div>
+        ) : (
+          <div className="flex items-center justify-center h-full">
+            {adminView}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);

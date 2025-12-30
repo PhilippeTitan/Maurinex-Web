@@ -45,3 +45,10 @@ body {
   .power-icon::before,
   .power-icon::after { border-color: rgba(0,0,0,0.8); background: rgba(0,0,0,0.8); }
 }
+
+/* Styles for the Edit Mode toggle checkbox to replace inline styles */
+.toggle-checkbox-focus {
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: none;
+}
