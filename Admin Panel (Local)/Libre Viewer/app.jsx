@@ -2,20 +2,27 @@ const { useState, useEffect, useCallback } = React;
 
 function App() {
   const [showCarousel, setShowCarousel] = useState(false);
-  
-  // Correctly destructure ALL the values from the hook
-  const { 
-    status, 
-    metrics, 
-    commandOutput, 
-    lastCommand, 
-    isLoading, 
-    start, 
-    stop, 
-    restart, 
-    getLogs, 
-    pull 
-  } = useDocker();
+
+  // Correctly destructure ALL the values from the hook, including getStatus
+  const {
+    status,
+    metrics,
+    commandOutput,
+    lastCommand,
+    isLoading,
+    start,
+    stop,
+    restart,
+    getStatus, // <-- Added this
+    getLogs,
+    pull
+  }
+  = useDocker();
+
+  // Fetch initial status when the component mounts
+  useEffect(() => {
+    getStatus();
+  }, [getStatus]);
 
   const adminView = (
      <ControlCenter
@@ -28,6 +35,7 @@ function App() {
         onStart={start}
         onStop={stop}
         onRestart={restart}
+        onStatus={getStatus} // <-- Correctly passing getStatus
         onLogs={getLogs}
         onPull={pull}
         onClose={() => { /* no-op */ }}
@@ -37,14 +45,14 @@ function App() {
 
   return (
     <div className="flex h-screen bg-zinc-950 text-gray-200">
-      <aside className="w-24 bg-gradient-to-b from-gray-900 to-black flex-shrink-0 flex items-start justify-center p-4 shadow-lg">
+      <aside className="w-24 bg-gradient-to-b from-gray-900 to-black flex-shrink-0 flex items-start justify-center p-4 shadow-lg relative z-[60]"> {/* Added relative z-[60] here */}
         <button
           id="adminToggle"
           aria-pressed={showCarousel}
           onClick={() => setShowCarousel(!showCarousel)}
-          className="writing-mode-vertical-rl transform rotate-180 bg-gray-800 text-yellow-200 font-bold py-3 px-4 rounded-lg cursor-pointer hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+          className="bg-gray-800 text-yellow-200 font-bold py-3 px-4 rounded-lg cursor-pointer hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400"
         >
-          {showCarousel ? 'ADMIN' : 'SERVICES'}
+          {showCarousel ? 'ADMIN VIEW' : 'CAROUSEL VIEW'}
         </button>
       </aside>
 

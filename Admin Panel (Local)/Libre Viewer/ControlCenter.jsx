@@ -91,23 +91,16 @@ const ControlCenter = ({
           </div>
 
           <div className="relative">
-            <div className="relative grid grid-cols-4 gap-3 p-1 bg-zinc-900/30 backdrop-blur-xl rounded-2xl border border-zinc-700/30">
+            <div className="relative grid grid-cols-3 gap-6 p-1 bg-zinc-900/30 backdrop-blur-xl rounded-2xl border border-zinc-700/30 justify-items-center">
               <PowerButton variant="emerald" icon="⏻" label="Start" sublabel="up -d" onClick={onStart} />
               <PowerButton variant="rose" icon="⏻" label="Stop" sublabel="down" onClick={onStop} />
-              <button onClick={onRestart} className="group relative p-5 bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/30 overflow-hidden">
+              <button onClick={onRestart} className="group relative w-44 p-5 bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/30 overflow-hidden">
                  <div className="relative">
                   <span className="w-6 h-6 mb-2 text-white mx-auto block text-center drop-shadow-lg">🔁</span>
                   <span className="block text-sm font-bold text-white uppercase tracking-wide">Restart</span>
                   <span className="block text-xs text-blue-200/60 mt-1 font-mono">restart</span>
                 </div>
               </button>
-              <div className="group relative p-5 bg-gradient-to-br from-orange-600 to-yellow-600 rounded-xl transition-all duration-300 overflow-hidden">
-                <div className="relative">
-                  <span className="w-6 h-6 mb-2 text-black mx-auto block text-center drop-shadow-lg">🔁</span>
-                  <span className="block text-sm font-bold text-black uppercase tracking-wide">Auto</span>
-                  <span className="block text-xs text-black/60 mt-1 font-mono">every 4s</span>
-                </div>
-              </div>
             </div>
           </div>
 

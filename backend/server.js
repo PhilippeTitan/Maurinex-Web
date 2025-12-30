@@ -60,12 +60,32 @@ class DockerCommandExecutor {
     getLogs() { return this.#run(`docker-compose logs --tail 100 --no-color ${this.serviceName}`); }
 
     async getStatus() {
-        const result = await this.#run(`docker-compose ps ${this.serviceName}`);
-        if (!result.success) return result;
+        // First try docker-compose ps (project-aware)
+        const composeResult = await this.#run(`docker-compose ps ${this.serviceName}`);
+        // Also probe plain `docker ps` to detect containers started outside of compose
+        let dockerPsOutput = '';
+        try {
+            const { stdout } = await execPromise(`docker ps --format "{{.Names}}|{{.Status}}|{{.Image}}"`);
+            dockerPsOutput = stdout || '';
+        } catch (e) {
+            dockerPsOutput = '';
+        }
 
-        const isRunning = result.output.includes("Up") || result.output.includes("running");
+        // Determine running state by checking either compose output or docker ps lines
+        const composeRunning = composeResult.success && (composeResult.output.includes('Up') || composeResult.output.toLowerCase().includes('running'));
+        const dockerRunning = dockerPsOutput.split(/\r?\n/).some(line => {
+            if (!line) return false;
+            const parts = line.split('|');
+            const name = (parts[0] || '').toLowerCase();
+            const status = (parts[1] || '').toLowerCase();
+            const image = (parts[2] || '').toLowerCase();
+            return status.includes('up') && (name.includes('libretranslate') || image.includes('libretranslate'));
+        });
+
+        const isRunning = composeRunning || dockerRunning;
         const status = isRunning ? 'RUNNING' : 'STOPPED';
-        return { success: true, status, output: result.output };
+        const combinedOutput = `compose:\n${composeResult.output || ''}\n--- docker ps:\n${dockerPsOutput}`;
+        return { success: true, status, output: combinedOutput };
     }
 
     async getMetrics() {

@@ -53,27 +53,25 @@ function useDocker() {
   }, []);
 
   const getFullStatus = useCallback(async () => {
-    setIsLoading(true);
-    setLastCommand('Getting full status...');
     try {
-        const response = await fetch(`${API_BASE_URL}/full-status`, {
-             method: 'GET',
-             headers: { 'Authorization': `Bearer ${SECRET_TOKEN}` }
-        });
-        const result = await response.json();
-        if (result.success) {
-            setStatus(result.status);
-            setMetrics(result.metrics);
-            setCommandOutput(result.output || 'Status updated.');
-        } else {
-            setStatus('ERROR');
-            setCommandOutput(result.message || 'Failed to get status.');
-        }
-    } catch (err) {
+      // Do not set `isLoading` or change `lastCommand` for periodic status checks
+      const response = await fetch(`${API_BASE_URL}/full-status`, {
+         method: 'GET',
+         headers: { 'Authorization': `Bearer ${SECRET_TOKEN}` }
+      });
+      const result = await response.json();
+      if (result.success) {
+        setStatus(result.status);
+        setMetrics(result.metrics);
+        // Update the console output only when there is meaningful output
+        if (result.output) setCommandOutput(result.output);
+      } else {
         setStatus('ERROR');
-        setCommandOutput(`Failed to connect to backend for status check: ${err.message}`);
-    } finally {
-        setIsLoading(false);
+        setCommandOutput(result.message || 'Failed to get status.');
+      }
+    } catch (err) {
+      setStatus('ERROR');
+      setCommandOutput(`Failed to connect to backend for status check: ${err.message}`);
     }
   }, []);
 

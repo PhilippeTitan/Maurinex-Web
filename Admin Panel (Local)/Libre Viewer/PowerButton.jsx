@@ -38,7 +38,8 @@ const PowerButton = ({
 
   const v = variants[variant] || variants.emerald;
 
-  const wrapperClass = `group relative p-5 bg-gradient-to-br from-${v.from} to-${v.to} hover:from-${v.hoverFrom} hover:to-${v.hoverTo} rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl ${v.shadow} overflow-hidden`;
+  // Fixed width to match other control buttons and consistent padding
+  const wrapperClass = `group relative w-44 p-5 bg-gradient-to-br from-${v.from} to-${v.to} hover:from-${v.hoverFrom} hover:to-${v.hoverTo} rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-2xl ${v.shadow} overflow-hidden`;
 
   return (
     <button className={wrapperClass} onClick={onClick}>
