@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Translation Proposals</title>
+    <link rel="stylesheet" href="../admin_panel/admin.css">
+    <link rel="stylesheet" href="admin_proposal.css">
+</head>
+<body class="admin-body">
+
+    <div id="proposal-review-container" class="container">
+        <header class="admin-header">
+            <h1 id="proposal-review-page-title">Review Translation Proposals</h1>
+        </header>
+        
+        <main>
+            <div id="proposal-review-content">
+                <!-- Proposal diffs will be dynamically rendered here by admin_proposal.js -->
+            </div>
+        </main>
+
+        <div class="modal-footer">
+            <button id="commit-approved-button" class="action-button save">Commit Approved Translations</button>
+            <button id="cancel-review-button" class="action-button delete">Cancel & Return to Admin</button>
+        </div>
+    </div>
+
+    <script src="../admin_panel/translations/all.js"></script>
+    <script src="admin_proposal.js"></script>
+</body>
+</html>

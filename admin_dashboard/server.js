@@ -11,15 +11,15 @@ const app = express();
 const port = 3000;
 
 // --- Middleware ---
-// Serve dashboard-specific static files (e.g., index.html, dashboard.js)
+// Serve general public files (e.g., login.html, login.js, login.css)
 app.use(express.static(path.join(__dirname, 'public')));
-// Serve project-level static files (e.g., /translations/all.js)
-app.use(express.static(path.join(__dirname, '..')));
+// Serve admin panel content under /admin to avoid overriding root routes
+app.use('/admin', express.static(path.join(__dirname, 'public', 'admin_panel_content')));
 
 app.use(express.json({ limit: '5mb' }));
 
 // --- Paths ---
-const translationsFilePath = path.join(__dirname, '..', 'translations', 'all.js');
+const translationsFilePath = path.join(__dirname, 'public', 'admin_panel_content', 'translations', 'all.js');
 
 // --- API Endpoints ---
 
@@ -477,6 +477,11 @@ systemRouter.post('/libretranslate/restart', async (req, res) => {
 
 // Register the system router
 app.use('/api/system', systemRouter);
+
+app.get('/', (req, res) => {
+    // Serve the reorganized login page inside admin_local_panel/login
+    res.sendFile(path.join(__dirname, 'public', 'admin_local_panel', 'login', 'login.html'));
+});
 
 // --- Server ---
 app.listen(port, () => {

@@ -1,0 +1,972 @@
+Ah! You want me to recreate the **complete integration guide** in the same instructional format as if I'm talking to another AI. Here it is:
+
+---
+
+# LibreTranslate Control Center - Integration Guide
+
+## 🎯 Implementation Plan
+
+You're getting **TWO** awesome features:
+1. **Quick Action Icons** in the header (always visible)
+2. **Full Control Center Modal** (opens when you click "System Controls" button)
+
+---
+
+## 📋 Step 1: Update HTML Structure
+
+### In `index.html`, modify the admin header:
+
+```html
+<header class="admin-header">
+    <h1>Content Editor</h1>
+    <div class="admin-actions">
+        <!-- Quick LibreTranslate Controls (Icon Only) -->
+        <div class="libretranslate-quick-controls">
+            <button id="quick-start-lt" class="quick-control-btn start" title="Start LibreTranslate" data-command="up -d">
+                <span class="icon">▶</span>
+            </button>
+            <button id="quick-stop-lt" class="quick-control-btn stop" title="Stop LibreTranslate" data-command="down">
+                <span class="icon">■</span>
+            </button>
+            <button id="quick-restart-lt" class="quick-control-btn restart" title="Restart LibreTranslate" data-command="restart">
+                <span class="icon">↻</span>
+            </button>
+            <button id="quick-status-lt" class="quick-control-btn status" title="Check Status" data-command="ps">
+                <span class="icon">📊</span>
+            </button>
+        </div>
+        
+        <!-- Open Full Control Center -->
+        <button id="open-system-controls" class="action-button secondary">
+            <span class="icon">⚙️</span> System Controls
+        </button>
+        
+        <button id="add-category-button" class="action-button">Add New Category</button>
+        <button id="save-all-button" class="action-button save">Save All Changes</button>
+    </div>
+</header>
+```
+
+### Add the Control Center Modal (before closing `</body>`):
+
+```html
+<!-- LibreTranslate Control Center Modal -->
+<div id="lt-control-backdrop" class="modal-backdrop"></div>
+<div id="lt-control-modal" class="modal lt-control-center">
+    <div class="modal-header lt-terminal-header">
+        <div class="lt-header-left">
+            <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="lt-title-section">
+                <div class="lt-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h2>LibreTranslate Control Center</h2>
+                    <p class="lt-subtitle">docker-compose • system management</p>
+                </div>
+            </div>
+        </div>
+        <button id="lt-control-close" class="modal-close">&times;</button>
+    </div>
+    
+    <div class="modal-content lt-control-content">
+        <!-- Dashboard Metrics -->
+        <div class="lt-metrics-grid">
+            <div class="lt-metric-card status">
+                <div class="metric-header">
+                    <span class="metric-label">Status</span>
+                    <span class="status-indicator"></span>
+                </div>
+                <p class="metric-value" id="lt-status-value">RUNNING</p>
+                <p class="metric-detail">200 OK</p>
+            </div>
+            
+            <div class="lt-metric-card uptime">
+                <div class="metric-header">
+                    <span class="metric-label">Uptime</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <p class="metric-value" id="lt-uptime-value">24h</p>
+                <p class="metric-detail">99.8%</p>
+            </div>
+            
+            <div class="lt-metric-card memory">
+                <div class="metric-header">
+                    <span class="metric-label">Memory</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                </div>
+                <p class="metric-value" id="lt-memory-value">2.1GB</p>
+                <p class="metric-detail">of 4GB</p>
+            </div>
+            
+            <div class="lt-metric-card cpu">
+                <div class="metric-header">
+                    <span class="metric-label">CPU</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                        <rect x="9" y="9" width="6" height="6"></rect>
+                        <line x1="9" y1="1" x2="9" y2="4"></line>
+                        <line x1="15" y1="1" x2="15" y2="4"></line>
+                        <line x1="9" y1="20" x2="9" y2="23"></line>
+                        <line x1="15" y1="20" x2="15" y2="23"></line>
+                    </svg>
+                </div>
+                <p class="metric-value" id="lt-cpu-value">12%</p>
+                <p class="metric-detail">4 cores</p>
+            </div>
+        </div>
+        
+        <!-- Terminal Console -->
+        <div class="lt-console">
+            <div class="console-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+                <span>console output</span>
+                <div class="console-controls">
+                    <span class="control-line"></span>
+                    <span class="control-line"></span>
+                </div>
+            </div>
+            <div class="console-body" id="lt-console-output">
+                <div class="console-line">
+                    <span class="prompt">$</span>
+                    <span class="command" id="lt-last-command">docker-compose ps libretranslate</span>
+                </div>
+                <div class="console-output" id="lt-command-output">
+                    LibreTranslate container is running and healthy
+                </div>
+                <div class="console-complete">
+                    <span class="check">✓</span>
+                    <span class="time">Completed in 0.3s</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Control Buttons -->
+        <div class="lt-controls-wrapper">
+            <div class="lt-controls-grid">
+                <button class="lt-control-btn start" data-command="up -d" data-action="start">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <span class="btn-label">Start</span>
+                    <span class="btn-command">up -d</span>
+                </button>
+                
+                <button class="lt-control-btn stop" data-command="down" data-action="stop">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                    </svg>
+                    <span class="btn-label">Stop</span>
+                    <span class="btn-command">down</span>
+                </button>
+                
+                <button class="lt-control-btn restart" data-command="restart" data-action="restart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    <span class="btn-label">Restart</span>
+                    <span class="btn-command">restart</span>
+                </button>
+                
+                <button class="lt-control-btn status" data-command="ps" data-action="status">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span class="btn-label">Status</span>
+                    <span class="btn-command">ps</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Advanced Options -->
+        <details class="lt-advanced">
+            <summary>
+                <div class="advanced-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6"></path>
+                        <path d="M17 7h6m-6 10h6M1 7h6m-6 10h6"></path>
+                    </svg>
+                    <span>Advanced Options</span>
+                </div>
+                <span class="dropdown-arrow">▼</span>
+            </summary>
+            <div class="advanced-content">
+                <button class="advanced-option">
+                    <div>
+                        <p class="option-title">View Logs</p>
+                        <p class="option-command">docker-compose logs -f</p>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                </button>
+                
+                <button class="advanced-option">
+                    <div>
+                        <p class="option-title">Pull Latest Image</p>
+                        <p class="option-command">docker-compose pull</p>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </details>
+    </div>
+</div>
+```
+
+---
+
+## 🎨 Step 2: Add CSS to `admin.css`
+
+Add this at the end of your `admin.css` file:
+
+```css
+/* ============================================
+   LIBRETRANSLATE CONTROL CENTER STYLES
+   ============================================ */
+
+/* Quick Controls in Header */
+.libretranslate-quick-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding-right: 1rem;
+    border-right: 1px solid rgba(212, 133, 15, 0.2);
+}
+
+.quick-control-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-control-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.quick-control-btn:hover::before {
+    opacity: 1;
+}
+
+.quick-control-btn.start {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    box-shadow: 0 3px 10px rgba(72, 187, 120, 0.3);
+}
+
+.quick-control-btn.stop {
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    box-shadow: 0 3px 10px rgba(229, 62, 62, 0.3);
+}
+
+.quick-control-btn.restart {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    box-shadow: 0 3px 10px rgba(74, 144, 226, 0.3);
+}
+
+.quick-control-btn.status {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+}
+
+.quick-control-btn .icon {
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.quick-control-btn.status .icon {
+    color: #000;
+}
+
+.quick-control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.quick-control-btn:active {
+    transform: translateY(0);
+}
+
+/* Control Center Modal */
+.lt-control-center {
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+}
+
+.lt-terminal-header {
+    background: linear-gradient(to right, #27272a, #18181b);
+    border-bottom: 2px solid rgba(212, 133, 15, 0.3);
+}
+
+.lt-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.terminal-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.terminal-dots .dot.red {
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.terminal-dots .dot.yellow {
+    background: #eab308;
+    box-shadow: 0 0 10px rgba(234, 179, 8, 0.5);
+}
+
+.terminal-dots .dot.green {
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.lt-title-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.lt-icon {
+    padding: 0.5rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff8c00, #ffd700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(255, 140, 0, 0.4);
+}
+
+.lt-icon svg {
+    color: #000;
+}
+
+.lt-terminal-header h2 {
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+.lt-subtitle {
+    font-size: 0.7rem;
+    color: #71717a;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+.lt-control-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Dashboard Metrics */
+.lt-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.lt-metric-card {
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.lt-metric-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 12px;
+}
+
+.lt-metric-card:hover {
+    transform: scale(1.05);
+}
+
+.lt-metric-card:hover::before {
+    opacity: 1;
+}
+
+.lt-metric-card.status {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05));
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.lt-metric-card.status::before {
+    background: rgba(34, 197, 94, 0.05);
+}
+
+.lt-metric-card.uptime {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.lt-metric-card.uptime::before {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.lt-metric-card.memory {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(168, 85, 247, 0.05));
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.lt-metric-card.memory::before {
+    background: rgba(168, 85, 247, 0.05);
+}
+
+.lt-metric-card.cpu {
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 215, 0, 0.05));
+    border-color: rgba(255, 140, 0, 0.3);
+}
+
+.lt-metric-card.cpu::before {
+    background: rgba(255, 140, 0, 0.05);
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.lt-metric-card.status .metric-label {
+    color: #22c55e;
+}
+
+.lt-metric-card.uptime .metric-label {
+    color: #3b82f6;
+}
+
+.lt-metric-card.memory .metric-label {
+    color: #a855f7;
+}
+
+.lt-metric-card.cpu .metric-label {
+    color: #ff8c00;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.metric-header svg {
+    width: 16px;
+    height: 16px;
+}
+
+.lt-metric-card.uptime svg {
+    color: #3b82f6;
+}
+
+.lt-metric-card.memory svg {
+    color: #a855f7;
+}
+
+.lt-metric-card.cpu svg {
+    color: #ff8c00;
+}
+
+.metric-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0.25rem 0;
+}
+
+.metric-detail {
+    font-size: 0.7rem;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+.lt-metric-card.status .metric-detail {
+    color: rgba(34, 197, 94, 0.6);
+}
+
+.lt-metric-card.uptime .metric-detail {
+    color: rgba(59, 130, 246, 0.6);
+}
+
+.lt-metric-card.memory .metric-detail {
+    color: rgba(168, 85, 247, 0.6);
+}
+
+.lt-metric-card.cpu .metric-detail {
+    color: rgba(255, 140, 0, 0.6);
+}
+
+/* Terminal Console */
+.lt-console {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(113, 113, 122, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-family: 'Courier New', monospace;
+}
+
+.console-header {
+    background: rgba(39, 39, 42, 0.8);
+    border-bottom: 1px solid rgba(113, 113, 122, 0.5);
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #a1a1aa;
+}
+
+.console-header svg {
+    color: #ff8c00;
+}
+
+.console-controls {
+    margin-left: auto;
+    display: flex;
+    gap: 0.25rem;
+}
+
+.control-line {
+    width: 24px;
+    height: 2px;
+    background: #52525b;
+    border-radius: 1px;
+}
+
+.console-body {
+    padding: 1rem;
+    max-height: 8rem;
+    overflow-y: auto;
+}
+
+.console-line {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.prompt {
+    color: #22c55e;
+    user-select: none;
+}
+
+.command {
+    color: #a1a1aa;
+    font-size: 0.875rem;
+}
+
+.console-output {
+    padding-left: 1.5rem;
+    color: #22c55e;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.console-complete {
+    padding-left: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.console-complete .check {
+    color: #22c55e;
+}
+
+.console-complete .time {
+    color: #71717a;
+}
+
+/* Control Buttons Grid */
+.lt-controls-wrapper {
+    position: relative;
+}
+
+.lt-controls-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(255, 140, 0, 0.05), rgba(255, 215, 0, 0.05), rgba(255, 140, 0, 0.05));
+    border-radius: 16px;
+    filter: blur(20px);
+}
+
+.lt-controls-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    padding: 0.25rem;
+    background: rgba(39, 39, 42, 0.3);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(113, 113, 122, 0.3);
+}
+
+.lt-control-btn {
+    padding: 1.25rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lt-control-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lt-control-btn:hover::before {
+    opacity: 1;
+}
+
+.lt-control-btn:hover {
+    transform: scale(1.05);
+}
+
+.lt-control-btn.start {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.lt-control-btn.stop {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.lt-control-btn.restart {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.lt-control-btn.status {
+    background: linear-gradient(135deg, #ff8c00, #ffd700);
+}
+
+.lt-control-btn svg {
+    width: 24px;
+    height: 24px;
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.lt-control-btn.status svg {
+    color: #000;
+}
+
+.btn-label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.lt-control-btn.status .btn-label {
+    color: #000;
+}
+
+.btn-command {
+    font-size: 0.7rem;
+    font-family: 'Courier New', monospace;
+    opacity: 0.6;
+}
+
+.lt-control-btn.status .btn-command {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.lt-control-btn:not(.status) .btn-command {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Advanced Options */
+.lt-advanced {
+    margin-top: 0.5rem;
+}
+
+.lt-advanced summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.lt-advanced summary::-webkit-details-marker {
+    display: none;
+}
+
+.advanced-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(39, 39, 42, 0.3);
+    border: 1px solid rgba(113, 113, 122, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.lt-advanced summary:hover .advanced-header {
+    border-color: rgba(255, 140, 0, 0.3);
+}
+
+.advanced-header > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.advanced-header svg {
+    color: #ff8c00;
+}
+
+.advanced-header span:not(.dropdown-arrow) {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #d4d4d8;
+}
+
+.dropdown-arrow {
+    color: #71717a;
+    transition: transform 0.3s ease;
+}
+
+.lt-advanced[open] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.advanced-content {
+    margin-top: 0.75rem;
+    padding: 1rem;
+    background: rgba(39, 39, 42, 0.2);
+    border: 1px solid rgba(113, 113, 122, 0.2);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.advanced-option {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(39, 39, 42, 0.5);
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.advanced-option:hover {
+    background: rgba(63, 63, 70, 0.5);
+}
+
+.option-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #d4d4d8;
+    margin: 0 0 0.25rem 0;
+}
+
+.option-command {
+    font-size: 0.7rem;
+    font-family: 'Courier New', monospace;
+    color: #71717a;
+    margin: 0;
+}
+
+.advanced-option svg {
+    color: #ff8c00;
+    flex-shrink: 0;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .lt-control-center {
+        width: 95%;
+        height: auto;
+        max-height: 95vh;
+        grid-template-columns: 1fr;
+    }
+
+    .detail-hero {
+        border-right: none;
+        border-bottom: 2px solid rgba(212, 133, 15, 0.3);
+    }
+
+    .lt-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lt-controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+
+
+Step 3: JavaScript Implementation
+Add this to your dashboard.js or create a new libretranslate-controls.js:
+javascript// LibreTranslate Control Center functionality
+document.addEventListener('DOMContentLoaded', () => {
+    const openBtn = document.getElementById('open-system-controls');
+    const modal = document.getElementById('lt-control-modal');
+    const backdrop = document.getElementById('lt-control-backdrop');
+    const closeBtn = document.getElementById('lt-control-close');
+
+    // Open modal
+    if (openBtn) {
+        openBtn.addEventListener('click', () => {
+            modal.classList.add('active');
+            backdrop.classList.add('active');
+        });
+    }
+
+    // Close modal
+    const closeModal = () => {
+        modal.classList.remove('active');
+        backdrop.classList.remove('active');
+    };
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+
+    // Control button handlers
+    const controlButtons = document.querySelectorAll('.lt-control-btn');
+    controlButtons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const action = btn.dataset.action;
+            const command = btn.dataset.command;
+            
+            // Update console
+            const lastCommandEl = document.getElementById('lt-last-command');
+            const commandOutputEl = document.getElementById('lt-command-output');
+            
+            if (lastCommandEl) {
+                lastCommandEl.textContent = `docker-compose ${command} libretranslate`;
+            }
+            
+            if (commandOutputEl) {
+                commandOutputEl.textContent = 'Processing...';
+            }
+
+            // Make API call
+            try {
+                const response = await fetch(`/api/libretranslate/${action}`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                if (commandOutputEl) {
+                    commandOutputEl.textContent = data.message || 'Command executed successfully';
+                }
+                
+                // Update status card
+                const statusValue = document.getElementById('lt-status-value');
+                if (statusValue && data.status) {
+                    statusValue.textContent = data.status;
+                }
+            } catch (error) {
+                if (commandOutputEl) {
+                    commandOutputEl.textContent = `Error: ${error.message}`;
+                }
+            }
+        });
+    });
+
+    // Quick control buttons (in header)
+    const quickButtons = document.querySelectorAll('.quick-control-btn');
+    quickButtons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const command = btn.dataset.command;
+            // Same logic as above but without opening modal
+            console.log(`Executing quick command: ${command}`);
+        });
+    });
+});
