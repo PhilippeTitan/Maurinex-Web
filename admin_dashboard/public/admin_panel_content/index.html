@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Maurinex</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body admin-dashboard-layout">
+
+    <div id="editor-container" class="hidden">
+        <div id="sidebar" class="admin-sidebar">
+            <div class="sidebar-section">
+                <h2>System Controls</h2>
+                <div class="system-control-group">
+                    <button id="start-libretranslate-button" class="action-button secondary">Start LibreTranslate</button>
+                    <button id="stop-libretranslate-button" class="action-button secondary">Stop LibreTranslate</button>
+                    <button id="restart-libretranslate-button" class="action-button secondary">Restart LibreTranslate</button>
+                    <button id="get-libretranslate-status-button" class="action-button secondary">Get LibreTranslate Status</button>
+                    <div id="libretranslate-status-display" class="status-message"></div>
+                </div>
+            </div>
+        </div>
+        <header class="admin-header">
+            <h1>Content Editor</h1>
+            <div class="admin-actions">
+                <!-- Quick LibreTranslate Controls (Icon Only) -->
+                <div class="libretranslate-quick-controls">
+                    <button id="quick-start-lt" class="quick-control-btn start" title="Start LibreTranslate" data-command="up -d">
+                        <span class="icon">▶</span>
+                    </button>
+                    <button id="quick-stop-lt" class="quick-control-btn stop" title="Stop LibreTranslate" data-command="down">
+                        <span class="icon">■</span>
+                    </button>
+                    <button id="quick-restart-lt" class="quick-control-btn restart" title="Restart LibreTranslate" data-command="restart">
+                        <span class="icon">↻</span>
+                    </button>
+                    <button id="quick-status-lt" class="quick-control-btn status" title="Check Status" data-command="ps">
+                        <span class="icon">📊</span>
+                    </button>
+                </div>
+                
+                <!-- Open Full Control Center -->
+                <button id="open-system-controls" class="action-button secondary">
+                    <span class="icon">⚙️</span> System Controls
+                </button>
+                
+                <button id="add-category-button" class="action-button">Add New Category</button>
+                <button id="save-all-button" class="action-button save">Save All Changes</button>
+            </div>
+        </header>
+        
+        <main class="admin-dashboard-content">
+            <div class="cards-container">
+                <!-- Service category cards will be dynamically generated here -->
+            </div>
+        </main>
+        
+        <div id="save-status" class="status-message hidden"></div>
+    </div>
+
+    <!-- Modal for Detail View -->
+    <div id="detail-view-backdrop" class="modal-backdrop hidden"></div>
+    <div id="detail-view-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2 id="detail-view-title">Category Details</h2>
+            <button id="detail-view-close-button" class="modal-close">&times;</button>
+        </div>
+        <div id="detail-view-content" class="modal-content">
+            <!-- Admin detail cards will be rendered here -->
+        </div>
+        <div class="modal-footer">
+            <!-- Action buttons will be placed here -->
+        </div>
+    </div>
+    
+    <!-- Modal for Editing a Single Service -->
+    <div id="service-edit-backdrop" class="modal-backdrop hidden"></div>
+    <div id="service-edit-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2 id="service-edit-title">Edit Service</h2>
+            <button id="service-edit-close-button" class="modal-close">&times;</button>
+        </div>
+        <div id="service-edit-content" class="modal-content">
+            <!-- Form for a single service will be generated here -->
+        </div>
+        <div class="modal-footer">
+            <button id="service-delete-button" class="action-button delete">Delete Service</button>
+            <button id="service-save-button" class="action-button save">Apply Changes</button>
+        </div>
+    </div>
+
+    <!-- Dependencies for Admin Logic -->
+    <script src="translations/all.js"></script>
+    <script src="dashboard.js"></script>
+
+    <!-- LibreTranslate Control Center Modal -->
+    <div id="lt-control-backdrop" class="modal-backdrop"></div>
+    <div id="lt-control-modal" class="modal lt-control-center">
+        <div class="modal-header lt-terminal-header">
+            <div class="lt-header-left">
+                <div class="terminal-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="lt-title-section">
+                    <div class="lt-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>LibreTranslate Control Center</h2>
+                        <p class="lt-subtitle">docker-compose • system management</p>
+                    </div>
+                </div>
+            </div>
+            <button id="lt-control-close" class="modal-close">&times;</button>
+        </div>
+        
+        <div class="modal-content lt-control-content">
+            <!-- Dashboard Metrics -->
+            <div class="lt-metrics-grid">
+                <div class="lt-metric-card status">
+                    <div class="metric-header">
+                        <span class="metric-label">Status</span>
+                        <span class="status-indicator"></span>
+                    </div>
+                    <p class="metric-value" id="lt-status-value">RUNNING</p>
+                    <p class="metric-detail">200 OK</p>
+                </div>
+                
+                <div class="lt-metric-card uptime">
+                    <div class="metric-header">
+                        <span class="metric-label">Uptime</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <p class="metric-value" id="lt-uptime-value">24h</p>
+                    <p class="metric-detail">99.8%</p>
+                </div>
+                
+                <div class="lt-metric-card memory">
+                    <div class="metric-header">
+                        <span class="metric-label">Memory</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <p class="metric-value" id="lt-memory-value">2.1GB</p>
+                    <p class="metric-detail">of 4GB</p>
+                </div>
+                
+                <div class="lt-metric-card cpu">
+                    <div class="metric-header">
+                        <span class="metric-label">CPU</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                        </svg>
+                    </div>
+                    <p class="metric-value" id="lt-cpu-value">12%</p>
+                    <p class="metric-detail">4 cores</p>
+                </div>
+            </div>
+            
+            <!-- Terminal Console -->
+            <div class="lt-console">
+                <div class="console-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <span>console output</span>
+                    <div class="console-controls">
+                        <span class="control-line"></span>
+                        <span class="control-line"></span>
+                    </div>
+                </div>
+                <div class="console-body" id="lt-console-output">
+                    <div class="console-line">
+                        <span class="prompt">$</span>
+                        <span class="command" id="lt-last-command">docker-compose ps libretranslate</span>
+                    </div>
+                    <div class="console-output" id="lt-command-output">
+                        LibreTranslate container is running and healthy
+                    </div>
+                    <div class="console-complete">
+                        <span class="check">✓</span>
+                        <span class="time">Completed in 0.3s</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Control Buttons -->
+            <div class="lt-controls-wrapper">
+                <div class="lt-controls-grid">
+                    <button class="lt-control-btn start" data-command="up -d" data-action="start">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        <span class="btn-label">Start</span>
+                        <span class="btn-command">up -d</span>
+                    </button>
+                    
+                    <button class="lt-control-btn stop" data-command="down" data-action="stop">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                        </svg>
+                        <span class="btn-label">Stop</span>
+                        <span class="btn-command">down</span>
+                    </button>
+                    
+                    <button class="lt-control-btn restart" data-command="restart" data-action="restart">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        <span class="btn-label">Restart</span>
+                        <span class="btn-command">restart</span>
+                    </button>
+                    
+                    <button class="lt-control-btn status" data-command="ps" data-action="status">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        <span class="btn-label">Status</span>
+                        <span class="btn-command">ps</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Advanced Options -->
+            <details class="lt-advanced">
+                <summary>
+                    <div class="advanced-header">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6"></path>
+                            <path d="M17 7h6m-6 10h6M1 7h6m-6 10h6"></path>
+                        </svg>
+                        <span>Advanced Options</span>
+                    </div>
+                    <span class="dropdown-arrow">▼</span>
+                </summary>
+                <div class="advanced-content">
+                    <button class="advanced-option">
+                        <div>
+                            <p class="option-title">View Logs</p>
+                            <p class="option-command">docker-compose logs -f</p>
+                        </div>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="4 17 10 11 4 5"></polyline>
+                            <line x1="12" y1="19" x2="20" y2="19"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="advanced-option">
+                        <div>
+                            <p class="option-title">Pull Latest Image</p>
+                            <p class="option-command">docker-compose pull</p>
+                        </div>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </details>
+        </div>
+    </div>
+</body>
+</html>

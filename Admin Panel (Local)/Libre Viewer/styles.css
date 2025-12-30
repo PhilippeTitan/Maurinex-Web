@@ -1,0 +1,47 @@
+/* Minimal project stylesheet (Tailwind is loaded via CDN for utilities) */
+html, body, #root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Small helper for icon sizing inside buttons when using emoji placeholders */
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+
+/* CSS power icon used inside `PowerButton` */
+.power-icon {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  position: relative;
+}
+.power-icon::before {
+  /* outer ring */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255,255,255,0.95);
+  box-sizing: border-box;
+}
+.power-icon::after {
+  /* inner vertical line */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 44%;
+  background: rgba(255,255,255,0.95);
+  border-radius: 1px;
+}
+
+/* Slightly darker stroke for icons on light backgrounds */
+@media (prefers-color-scheme: light) {
+  .power-icon::before,
+  .power-icon::after { border-color: rgba(0,0,0,0.8); background: rgba(0,0,0,0.8); }
+}

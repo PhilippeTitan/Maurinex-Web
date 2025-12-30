@@ -1,0 +1,5 @@
+/* admin.css for admin_panel - import canonical admin styles from existing admin_panel_content */
+@import url("../../admin_panel_content/admin.css");
+
+/* Local overrides (if needed) can be added below */
+

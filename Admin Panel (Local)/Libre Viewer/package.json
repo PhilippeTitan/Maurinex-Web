@@ -1,0 +1,12 @@
+{
+  "name": "admin-panel-local",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "devtools": "npx react-devtools"
+  },
+  "devDependencies": {
+    "react-devtools": "^7.0.1"
+  }
+}
