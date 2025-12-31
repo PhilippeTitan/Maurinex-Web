@@ -351,6 +351,12 @@ app.use('/proposal-assets', express.static(path.join(__dirname, '../Admin Panel 
 app.use('/common-assets', express.static(path.join(__dirname, '../')));
 
 
+// --- Static Asset Serving for Libre Viewer ---
+// Serve public assets directly under /admin (for CSS, translations)
+app.use('/admin', express.static(path.join(__dirname, '../Admin Panel (Local)/Libre Viewer/public')));
+// Serve source files under /admin/src (for main.jsx and other components)
+app.use('/admin/src', express.static(path.join(__dirname, '../Admin Panel (Local)/Libre Viewer/src')));
+
 // --- Page Routing ---
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../Admin Panel (Local)/login panel/login.html'));
