@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Reusable PowerButton component (renders a gradient button with overlay and icon)
 const PowerButton = ({
   variant = 'emerald', // 'emerald' | 'rose' | 'blue' | 'orange'
@@ -52,3 +54,4 @@ const PowerButton = ({
     </button>
   );
 };
+export default PowerButton;

@@ -1,34 +1,17 @@
 <!doctype html>
-<script src="http://localhost:8097"></script>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Admin — Ultimate Hybrid (React)</title>
-    <link rel="stylesheet" href="/common-assets/services.css" />
-    <link rel="stylesheet" href="/admin-assets/styles.css" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="/common-assets/translations/all.js"></script>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="/admin-proposals.css">
+    <script src="/translations/all.js"></script>
   </head>
   <body class="bg-zinc-950">
     <div id="root"></div>
 
-    <!-- PowerButton (design) -->
-    <script type="text/babel" src="/admin-assets/PowerButton.jsx"></script>
-
-    <!-- UI-only Control Center component -->
-    <script type="text/babel" src="/admin-assets/ControlCenter.jsx"></script>
-
-    <!-- Carousel Component -->
-    <script type="text/babel" src="/admin-assets/Carousel.jsx"></script>
-
-    <!-- Docker Hook -->
-    <script type="text/babel" src="/admin-assets/useDocker.js"></script>
-
-    <!-- App (JSX compiled in-browser for quick dev using Babel) -->
-    <script type="text/babel" src="/admin-assets/app.jsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

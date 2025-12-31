@@ -1,4 +1,4 @@
-const { useState, useCallback, useEffect } = React;
+import { useState, useCallback, useEffect } from 'react';
 
 const API_BASE_URL = 'http://localhost:3001/api/libretranslate';
 // This token must match the one in `backend/server.js`
@@ -103,3 +103,4 @@ function useDocker() {
     getStatus: getFullStatus, // getStatus now points to the full status refresh
   };
 }
+export default useDocker;

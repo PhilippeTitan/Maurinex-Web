@@ -1,17 +1,20 @@
-const ControlCenter = ({ 
-  onClose,
+import React from 'react';
+import PowerButton from './PowerButton';
+
+const ControlCenter = ({
   status,
   metrics,
   lastCommand,
   commandOutput,
   isLoading,
-  showClose,
   onStart,
   onStop,
   onRestart,
   onStatus,
   onLogs,
-  onPull
+  onPull,
+  onClose,
+  showClose,
 }) => {
 
   const statusIndicator = {
@@ -140,3 +143,5 @@ const ControlCenter = ({
     </div>
   );
 };
+
+export default ControlCenter;

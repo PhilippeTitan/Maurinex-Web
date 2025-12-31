@@ -1,4 +1,8 @@
-const { useState, useEffect, useCallback } = React;
+import React, { useState, useEffect, useCallback } from 'react';
+import { AuthProvider } from './AuthContext'; // Import AuthProvider
+import useDocker from './useDocker'; // Import useDocker
+import ControlCenter from './ControlCenter'; // Import ControlCenter
+import Carousel from './Carousel'; // Import Carousel
 
 function App() {
   const [showCarousel, setShowCarousel] = useState(false);
@@ -52,23 +56,20 @@ function App() {
           onClick={() => setShowCarousel(!showCarousel)}
           className="bg-gray-800 text-yellow-200 font-bold py-3 px-4 rounded-lg cursor-pointer hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-yellow-400"
         >
-          {showCarousel ? 'ADMIN VIEW' : 'CAROUSEL VIEW'}
+          {showCarousel ? 'SHOW ADMIN' : 'SHOW CAROUSEL'}
         </button>
       </aside>
 
       <main className="flex-1 p-6 overflow-auto">
-        {showCarousel ? (
-          <div className="w-full h-full max-w-5xl mx-auto">
-            <Carousel />
-          </div>
-        ) : (
-          <div className="flex items-center justify-center h-full">
-            {adminView}
-          </div>
-        )}
+        <div className="w-full h-full max-w-5xl mx-auto">
+          <Carousel />
+        </div>
       </main>
+
+      {/* Render adminView (ControlCenter) as an overlay when showCarousel is false */}
+      {!showCarousel && adminView}
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+export default App;
