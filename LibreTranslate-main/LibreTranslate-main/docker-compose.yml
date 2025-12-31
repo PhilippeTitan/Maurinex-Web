@@ -23,5 +23,6 @@ services:
     volumes:
       - libretranslate_models:/home/libretranslate/.local
 
-volumes:
-  libretranslate_models:
+# volumes:
+#   libretranslate_api_keys:
+#   libretranslate_models:
