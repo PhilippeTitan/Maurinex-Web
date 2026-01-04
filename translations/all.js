@@ -133,19 +133,7 @@ window.MaurinexTranslations = {
             ],
             "summary": "Logo suites, brand identity, physical media."
           },
-          {
-            "h3": "Test 1",
-            "summary": "tes",
-            "subtitle": "test",
-            "badge": "Popular",
-            "priceRanges": [
-              "1$",
-              "2$"
-            ],
-            "features": [
-              "ig"
-            ]
-          }
+          "__DELETE_SIGNAL__"
         ],
         "category_title": "Creativity & Identity"
       },
@@ -311,19 +299,7 @@ window.MaurinexTranslations = {
             ],
             "summary": "Conjuntos de logos, identidad de marca, material impreso."
           },
-          {
-            "h3": "Prueba 1",
-            "summary": "tes",
-            "subtitle": "prueba",
-            "badge": "Popular",
-            "priceRanges": [
-              "1 dólar",
-              "2 dólares"
-            ],
-            "features": [
-              "ig"
-            ]
-          }
+          "__DELETE_SIGNAL__"
         ],
         "category_title": "Creativo e Identidad"
       },
@@ -489,19 +465,7 @@ window.MaurinexTranslations = {
             ],
             "summary": "Suites de logos, identité de marque, supports imprimés."
           },
-          {
-            "h3": "Essai 1",
-            "summary": "t es",
-            "subtitle": "essai",
-            "badge": "Populaire",
-            "priceRanges": [
-              "1$",
-              "2$"
-            ],
-            "features": [
-              "ig"
-            ]
-          }
+          "__DELETE_SIGNAL__"
         ],
         "category_title": "Création & Identité"
       },
