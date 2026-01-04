@@ -238,23 +238,24 @@
                 .replace(/\.services\[/g, ' > ITEM [')
                 .replace(/\[(\d+)\]/g, '[$1]')
                 .replace(/\.(\w+)/g, ' > $1')
-                .replace(/\./g, ' > ')
                 .toUpperCase();
 
-            const oldVal = (change.originalValue && String(change.originalValue).trim() !== "") ? change.originalValue : '(empty)';
-            const newVal = Array.isArray(change.currentValue) ? change.currentValue.join(' | ') : change.currentValue;
-            const newValDisplay = (newVal && String(newVal).trim() !== "") ? newVal : '(empty)';
+            let deltaHtml = '';
+            if (change.type === 'delete') {
+                deltaHtml = `<span class="delta-old" style="text-decoration: line-through; opacity: 0.5;">${change.originalValue}</span> <span class="status-pill offline" style="margin-left: 10px; background: rgba(248, 113, 113, 0.1); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3);">REMOVAL</span>`;
+            } else if (change.type === 'add') {
+                deltaHtml = `<span class="status-pill online" style="background: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3);">NEW ITEM</span>`;
+            } else {
+                const oldVal = (change.originalValue && String(change.originalValue).trim() !== "") ? change.originalValue : '(empty)';
+                const newVal = Array.isArray(change.currentValue) ? change.currentValue.join(' | ') : change.currentValue;
+                deltaHtml = `<span class="delta-old">${oldVal}</span> <span class="delta-arrow">➔</span> <span class="delta-new">${newVal}</span>`;
+            }
 
             return `
                 <div class="vault-item">
                     <span class="vault-item-key">${prettyKey}</span>
-                    <div class="vault-item-delta">
-                        <span class="delta-old">${oldVal}</span>
-                        <span class="delta-arrow">➔</span>
-                        <span class="delta-new">${newValDisplay}</span>
-                    </div>
-                </div>
-            `;
+                    <div class="vault-item-delta">${deltaHtml}</div>
+                </div>`;
         }).join('');
     }
 
@@ -364,12 +365,17 @@
       const langServices = serviceDetailsData['en'];
       if (!langServices) return;
 
-      container.innerHTML = langServices.map((category, idx) => `
-          <div class="service-card" data-index="${idx}" onclick="handleCardActivation(${idx})">
+      // Filter out staged deletions
+      const visibleCategories = langServices.filter(c => !c._staged_deleted);
+
+      container.innerHTML = visibleCategories.map((category) => {
+          const actualIdx = serviceDetailsData['en'].indexOf(category);
+          return `
+          <div class="service-card" data-index="${actualIdx}" onclick="handleCardActivation(${actualIdx})">
             <div class="service-category">${category.category_title || ''}</div>
-            ${(category.services || []).map(s => `<div class="service-item"><div class="service-title">${s.h3 || ''}</div><p class="service-desc">${s.summary || ''}</p></div>`).join('')}
-          </div>
-      `).join('');
+            ${(category.services || []).filter(s => !s._staged_deleted).map(s => `<div class="service-item"><div class="service-title">${s.h3 || ''}</div><p class="service-desc">${s.summary || ''}</p></div>`).join('')}
+          </div>`;
+      }).join('');
 
       cards = Array.from(container.querySelectorAll('.service-card'));
       totalCards = cards.length;
@@ -401,7 +407,7 @@
     function openDetail(index) {
         const lang = 'en'; 
         const category = serviceDetailsData[lang]?.[index];
-        if (!category) return;
+        if (!category || category._staged_deleted) return;
 
         openDetailIndex = index;
         const detailTitleEl = document.getElementById('detailViewTitle');
@@ -430,7 +436,9 @@
         });
         propertiesHtml += '</div>';
 
-        detailContent.innerHTML = propertiesHtml + `<div class="admin-detail-cards-wrapper"><h3>Services</h3>${renderDetailCardsFromData(category.services, index)}</div>`;
+        // LAW: Filter deleted services from the list
+        const visibleServices = (category.services || []).filter(s => !s._staged_deleted);
+        detailContent.innerHTML = propertiesHtml + `<div class="admin-detail-cards-wrapper"><h3>Services</h3>${renderDetailCardsFromData(visibleServices, index)}</div>`;
 
         const footer = document.querySelector('.hero-detail-modal .modal-footer');
         if (footer) footer.innerHTML = `
@@ -453,11 +461,13 @@
     }
 
     function renderDetailCardsFromData(cardsData, catIndex) {
-        if (!Array.isArray(cardsData)) return '<div class="empty-state">No services found.</div>';
+        if (!Array.isArray(cardsData) || cardsData.length === 0) return '<div class="empty-state">No active services.</div>';
         const lang = 'en';
 
-        return cardsData.map((card, index) => {
-            const serviceKeyPrefix = `serviceDetails.${lang}[${catIndex}].services[${index}]`;
+        return cardsData.map((card) => {
+            // NOTE: We must find the original index in the true data structure for the key
+            const actualIndex = serviceDetailsData[lang][catIndex].services.indexOf(card);
+            const serviceKeyPrefix = `serviceDetails.${lang}[${catIndex}].services[${actualIndex}]`;
             
             // Helper to generate an inline field
             const getField = (subKey, label, value, type = 'text', isArray = false) => {
@@ -494,7 +504,7 @@
                         ${getField('priceRanges', 'Prices (one per line)', (card.priceRanges || []).join('\n'), 'textarea', true)}
                     </div>
                     <div class="admin-detail-card-actions" style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
-                        <button class="action-button delete" onclick="deleteService(${catIndex}, ${index})">Delete Service</button>
+                        <button class="action-button delete" onclick="deleteService(${catIndex}, ${actualIndex})">Delete Service</button>
                     </div>
                 </article>`;
         }).join('');
@@ -534,16 +544,68 @@
         btn.innerText = 'Translating...';
         btn.disabled = true;
 
-        terminalLines.push({ type: 'info', text: `[QUEUE] Processing ${stagedChanges.size} changes through LibreTranslate...` });
+        terminalLines.push({ type: 'info', text: `[QUEUE] Analyzing ${stagedChanges.size} changes for structural safety...` });
         renderTerminal(true);
+
+        // --- STRUCTURAL SORTING LAW ---
+        // We must process items in an order that doesn't break array indices
+        // 1. Edits (no index shift)
+        // 2. Deletions (REVERSE index order to prevent shifting remaining items)
+        // 3. Additions (end of array)
+        const sortedChanges = Array.from(stagedChanges.values()).sort((a, b) => {
+            if (a.type === b.type) {
+                if (a.type === 'delete') {
+                    // Extract indices and sort descending
+                    const idxA = parseInt(a.key.match(/\[(\d+)\]/)?.[1] || 0);
+                    const idxB = parseInt(b.key.match(/\[(\d+)\]/)?.[1] || 0);
+                    return idxB - idxA;
+                }
+                return 0;
+            }
+            if (a.type === 'delete') return -1; // Process deletes before adds for clarity
+            if (b.type === 'delete') return 1;
+            return 0;
+        });
 
         const proposalQueue = [];
         const availableLangs = ['fr', 'es']; // Target languages
 
         try {
-            for (const change of stagedChanges.values()) {
-                const { key, originalLang, isArray, currentValue, originalValue } = change;
+            for (const change of sortedChanges) {
+                const { key, originalLang, isArray, currentValue, originalValue, type } = change;
                 
+                if (type === 'delete') {
+                    terminalLines.push({ type: 'error', text: `  > Staging removal for: ${key.split('.').pop()}` });
+                    proposalQueue.push({
+                        key: key,
+                        isDeletion: true,
+                        old: { en: originalValue },
+                        proposals: { fr: 'REMOVED', es: 'REMOVED' },
+                        original: 'REMOVED',
+                        originalLang: 'en'
+                    });
+                    continue;
+                }
+
+                if (type === 'add') {
+                    terminalLines.push({ type: 'success', text: `  > Staging addition for: ${key.split('.').pop()}` });
+                    // Capture the full new object from the working data
+                    const pathParts = key.replace('serviceDetails.en', '').split(/[[\]\.]+/).filter(Boolean);
+                    let newObj = serviceDetailsData['en'];
+                    pathParts.forEach(p => { if(newObj) newObj = newObj[p]; });
+
+                    proposalQueue.push({
+                        key: key,
+                        isAddition: true,
+                        newObject: newObj,
+                        old: { en: '(none)' },
+                        proposals: { fr: 'NEW_ITEM', es: 'NEW_ITEM' },
+                        original: 'NEW ITEM',
+                        originalLang: 'en'
+                    });
+                    continue;
+                }
+
                 terminalLines.push({ type: 'info', text: `  > Fetching suggestions for: ${key.split('.').pop()}` });
                 renderTerminal(true);
 
@@ -619,37 +681,78 @@
     }
 
     function addService(catIndex) {
-        const t = { icon: "✨", h3: "New Service", subtitle: "", summary: "", badge: "", description: "", features: [], priceRanges: [] };
-        Object.keys(serviceDetailsData).forEach(l => {
-            if (!serviceDetailsData[l][catIndex].services) serviceDetailsData[l][catIndex].services = [];
-            serviceDetailsData[l][catIndex].services.push(JSON.parse(JSON.stringify(t)));
+        const t = { 
+            icon: "✨", h3: "New Service", subtitle: "", summary: "", badge: "", description: "", 
+            features: [], priceRanges: [], _is_new: true 
+        };
+        if (!serviceDetailsData['en'][catIndex].services) serviceDetailsData['en'][catIndex].services = [];
+        serviceDetailsData['en'][catIndex].services.push(t);
+        
+        const svcIndex = serviceDetailsData['en'][catIndex].services.length - 1;
+        stagedChanges.set(`serviceDetails.en[${catIndex}].services[${svcIndex}]`, {
+            key: `serviceDetails.en[${catIndex}].services[${svcIndex}]`,
+            type: 'add',
+            currentValue: 'New Service Added'
         });
+
+        updateProposeButtonState();
+        renderVaultItems();
         openDetail(catIndex);
     }
 
     function deleteCategory(catIndex) {
-        if (confirm('Delete category?')) {
-            Object.keys(serviceDetailsData).forEach(l => serviceDetailsData[l].splice(catIndex, 1));
-            closeDetail(); renderServicesEditor();
+        const cat = serviceDetailsData['en'][catIndex];
+        if (confirm(`Stage '${cat.category_title}' for removal?`)) {
+            // Garbage Collect: Remove all staged edits for this category and its services
+            const prefix = `serviceDetails.en[${catIndex}]`;
+            for (const key of stagedChanges.keys()) {
+                if (key.startsWith(prefix)) stagedChanges.delete(key);
+            }
+
+            cat._staged_deleted = true;
+            stagedChanges.set(prefix, {
+                key: prefix,
+                type: 'delete',
+                originalValue: cat.category_title,
+                currentValue: 'REMOVED'
+            });
+            closeDetail(); 
+            renderServicesEditor();
+            updateProposeButtonState();
+            renderVaultItems();
         }
     }
 
     function deleteService(catIndex, serviceIndex) {
-        if (confirm('Delete service?')) {
-            // EN LAW: Targeted deletion
-            serviceDetailsData['en'][catIndex].services.splice(serviceIndex, 1);
-            openDetail(catIndex); // Re-render the list
+        const svc = serviceDetailsData['en'][catIndex].services[serviceIndex];
+        if (confirm(`Stage service '${svc.h3}' for removal?`)) {
+            // Garbage Collect: Remove all staged edits for this specific service
+            const prefix = `serviceDetails.en[${catIndex}].services[${serviceIndex}]`;
+            for (const key of stagedChanges.keys()) {
+                if (key.startsWith(prefix)) stagedChanges.delete(key);
+            }
+
+            svc._staged_deleted = true;
+            stagedChanges.set(prefix, {
+                key: prefix,
+                type: 'delete',
+                originalValue: svc.h3,
+                currentValue: 'REMOVED'
+            });
+            openDetail(catIndex);
+            updateProposeButtonState();
+            renderVaultItems();
         }
     }
 
     function updateProposeButtonState() {
-        const btn = document.getElementById('proposeAllChangesBtn');
+        const btn = document.getElementById('review-changes-button');
         const counter = document.getElementById('changeCounter');
         
         const count = stagedChanges.size;
         if (counter) counter.innerText = count;
         
-        if (btn) btn.disabled = !(isEditModeActive && count > 0);
+        if (btn) btn.disabled = (count === 0);
     }
 
     function buildAndProposeQueue() {
@@ -731,20 +834,22 @@
                 break;
 
             case 'sync-verify':
-                terminalLines.push({ type: 'info', text: 'Scanning all.js for missing keys...' });
+                terminalLines.push({ type: 'info', text: 'Initiating Deep Scan of all.js...' });
                 try {
                     const res = await fetch('/api/translations/sync-verify');
                     const data = await res.json();
                     if (data.ok) {
-                        const m = data.report.missing;
-                        if (Object.keys(m).length === 0) {
-                            terminalLines.push({ type: 'success', text: `[OK] All ${data.report.total} keys are perfectly synced across EN, FR, and ES.` });
+                        const r = data.report;
+                        terminalLines.push({ type: 'info', text: `Scan Stats: ${r.coreTotal} Core Keys, ${r.serviceTotal} Service Categories.` });
+                        
+                        if (r.missing.fr.length === 0 && r.missing.es.length === 0) {
+                            terminalLines.push({ type: 'success', text: '[OK] All languages are 100% synchronized.' });
                         } else {
-                            if (m.fr) terminalLines.push({ type: 'error', text: `[MISSING] FR is missing ${m.fr.length} keys: ${m.fr.slice(0,3).join(', ')}...` });
-                            if (m.es) terminalLines.push({ type: 'error', text: `[MISSING] ES is missing ${m.es.length} keys: ${m.es.slice(0,3).join(', ')}...` });
+                            if (r.missing.fr.length > 0) terminalLines.push({ type: 'error', text: `[MISSING] FR: ${r.missing.fr.length} items. (e.g. ${r.missing.fr[0]})` });
+                            if (r.missing.es.length > 0) terminalLines.push({ type: 'error', text: `[MISSING] ES: ${r.missing.es.length} items. (e.g. ${r.missing.es[0]})` });
                         }
                     }
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Scan failed.' }); }
+                } catch (e) { terminalLines.push({ type: 'error', text: 'Deep Scan failed.' }); }
                 break;
 
             case 'backup':

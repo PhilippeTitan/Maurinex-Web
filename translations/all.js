@@ -147,7 +147,7 @@ window.MaurinexTranslations = {
             ]
           }
         ],
-        "category_title": "Creative & Identity"
+        "category_title": "Creativity & Identity"
       },
       {
         "icon": "💻",
@@ -325,7 +325,7 @@ window.MaurinexTranslations = {
             ]
           }
         ],
-        "category_title": "Identidad creativa"
+        "category_title": "Creativo e Identidad"
       },
       {
         "icon": "💻",
@@ -503,7 +503,7 @@ window.MaurinexTranslations = {
             ]
           }
         ],
-        "category_title": "Identité et créativité"
+        "category_title": "Création & Identité"
       },
       {
         "icon": "💻",

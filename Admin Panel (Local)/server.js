@@ -171,7 +171,6 @@ function setNestedValue(obj, path, value) {
     for (let i = 0; i < parts.length - 1; i++) {
         let part = parts[i];
         
-        // 1. Handle explicit array syntax: 'services[0]'
         const arrayMatch = part.match(/^(\w+)\[(\d+)\]$/);
         if (arrayMatch) {
             const name = arrayMatch[1];
@@ -179,15 +178,11 @@ function setNestedValue(obj, path, value) {
             if (!current[name]) current[name] = [];
             if (!current[name][index]) current[name][index] = {};
             current = current[name][index];
-        } 
-        // 2. Handle plain numeric indices: '0'
-        else if (/^\d+$/.test(part)) {
+        } else if (/^\d+$/.test(part)) {
             const index = parseInt(part, 10);
             if (!current[index]) current[index] = {};
             current = current[index];
-        }
-        // 3. Standard object key
-        else {
+        } else {
             if (!current[part]) current[part] = {};
             current = current[part];
         }
@@ -196,15 +191,22 @@ function setNestedValue(obj, path, value) {
     let last = parts[parts.length - 1];
     const lastArrayMatch = last.match(/^(\w+)\[(\d+)\]$/);
     
+    const isDelete = value === "__DELETE_SIGNAL__";
+
     if (lastArrayMatch) {
         const name = lastArrayMatch[1];
         const index = parseInt(lastArrayMatch[2], 10);
         if (!current[name]) current[name] = [];
-        current[name][index] = value;
+        
+        if (isDelete) current[name].splice(index, 1);
+        else current[name][index] = value;
     } else if (/^\d+$/.test(last)) {
-        current[parseInt(last, 10)] = value;
+        const index = parseInt(last, 10);
+        if (isDelete) current.splice(index, 1);
+        else current[index] = value;
     } else {
-        current[last] = value;
+        if (!isDelete) current[last] = value;
+        // Object property deletion could be added here if needed: else delete current[last];
     }
 }
 
@@ -504,13 +506,36 @@ app.get('/api/translations/sync-verify', (req, res) => {
     if (!match) return res.status(500).json({ error: 'Could not parse all.js' });
     
     const data = JSON.parse(match[1]);
-    const enKeys = Object.keys(data.translations.en || {});
-    const report = { total: enKeys.length, missing: {} };
+    const report = { coreTotal: 0, serviceTotal: 0, missing: { fr: [], es: [] } };
+    
+    // 1. Scan Core Translations
+    const enCore = Object.keys(data.translations.en || {});
+    report.coreTotal = enCore.length;
     
     ['fr', 'es'].forEach(lang => {
-      const langKeys = data.translations[lang] || {};
-      const missing = enKeys.filter(key => !langKeys[key]);
-      if (missing.length > 0) report.missing[lang] = missing;
+        enCore.forEach(key => {
+            if (!data.translations[lang][key]) report.missing[lang].push(`CORE: ${key}`);
+        });
+    });
+
+    // 2. Scan Service Details (Deep Scan)
+    const enServices = data.serviceDetails.en || [];
+    report.serviceTotal = enServices.length;
+
+    ['fr', 'es'].forEach(lang => {
+        const langServices = data.serviceDetails[lang] || [];
+        enServices.forEach((cat, cIdx) => {
+            if (!langServices[cIdx]) {
+                report.missing[lang].push(`SERVICE: Category[${cIdx}] missing entirely`);
+                return;
+            }
+            // Check sub-services
+            cat.services.forEach((svc, sIdx) => {
+                if (!langServices[cIdx].services[sIdx]) {
+                    report.missing[lang].push(`SERVICE: Cat[${cIdx}] > Item[${sIdx}] missing`);
+                }
+            });
+        });
     });
     
     res.json({ ok: true, report });

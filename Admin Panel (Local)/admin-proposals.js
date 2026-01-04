@@ -58,7 +58,48 @@ document.addEventListener('DOMContentLoaded', async () => {
         const container = document.getElementById('proposal-review-content');
         if (!container) return;
 
-        const { key, old: oldValues, proposals, originalLang, original } = data;
+        const { key, old: oldValues, proposals, originalLang, original, isDeletion, isAddition, newObject } = data;
+
+        if (isDeletion) {
+            container.innerHTML = `
+                <div class="review-card" style="border-color: var(--danger); background: rgba(248, 113, 113, 0.05); text-align: center;">
+                    <div class="lang-badge" style="background: var(--danger);">REMOVAL ACTION</div>
+                    <h2 style="color: var(--danger); margin-bottom: 1rem;">DELETION REQUEST</h2>
+                    <p style="font-family: 'Fira Code', monospace; color: #71717a;">Target Key: ${key}</p>
+                    <div class="text-container" style="margin: 2rem 0; font-size: 1.2rem; color: #fff;">
+                        "${oldValues.en}" will be permanently removed from all languages.
+                    </div>
+                    <div class="card-actions" style="justify-content: center; border: none;">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="approve-deletion" class="approve-checkbox" checked>
+                            <div class="switch-rail"><div class="switch-knob"></div></div>
+                            <span class="toggle-label">Confirm Permanent Deletion</span>
+                        </label>
+                    </div>
+                </div>`;
+            return;
+        }
+
+        if (isAddition) {
+            const itemName = newObject.category_title || newObject.h3 || "New Item";
+            container.innerHTML = `
+                <div class="review-card" style="border-color: var(--success); background: rgba(74, 222, 128, 0.05); text-align: center;">
+                    <div class="lang-badge" style="background: var(--success);">ADDITION ACTION</div>
+                    <h2 style="color: var(--success); margin-bottom: 1rem;">ADDITION REQUEST</h2>
+                    <p style="font-family: 'Fira Code', monospace; color: #71717a;">Target Key: ${key}</p>
+                    <div class="text-container" style="margin: 2rem 0; font-size: 1.2rem; color: #fff;">
+                        "${itemName}" will be physically created in all language buckets.
+                    </div>
+                    <div class="card-actions" style="justify-content: center; border: none;">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="approve-addition" class="approve-checkbox" checked>
+                            <div class="switch-rail"><div class="switch-knob"></div></div>
+                            <span class="toggle-label">Confirm Infrastructure Addition</span>
+                        </label>
+                    </div>
+                </div>`;
+            return;
+        }
 
         // Start Matrix
         let html = `<div class="comparison-matrix">`;
@@ -152,17 +193,40 @@ document.addEventListener('DOMContentLoaded', async () => {
             commitBtn.innerText = 'Syncing...';
 
             const translationsToCommit = {};
-            const inputs = document.querySelectorAll('.proposed-text');
-
-            inputs.forEach(input => {
-                const lang = input.dataset.lang;
-                const checkbox = document.getElementById(`approve-${lang}`);
-                
-                // If it's the source language OR the checkbox is checked, commit it
-                if (lang === proposalData.originalLang || (checkbox && checkbox.checked)) {
-                    translationsToCommit[lang] = input.value;
+            
+            if (proposalData.isDeletion) {
+                const confirmDelete = document.getElementById('approve-deletion');
+                if (confirmDelete && confirmDelete.checked) {
+                    // Send special signal to backend to remove indices
+                    ['en', 'fr', 'es'].forEach(l => translationsToCommit[l] = "__DELETE_SIGNAL__");
+                } else {
+                    // Skip if not confirmed
+                    proposalQueue.shift();
+                    sessionStorage.setItem('translationProposalQueue', JSON.stringify(proposalQueue));
+                    window.location.reload();
+                    return;
                 }
-            });
+            } else if (proposalData.isAddition) {
+                const confirmAdd = document.getElementById('approve-addition');
+                if (confirmAdd && confirmAdd.checked) {
+                    // Send the new object to all languages
+                    ['en', 'fr', 'es'].forEach(l => translationsToCommit[l] = proposalData.newObject);
+                } else {
+                    proposalQueue.shift();
+                    sessionStorage.setItem('translationProposalQueue', JSON.stringify(proposalQueue));
+                    window.location.reload();
+                    return;
+                }
+            } else {
+                const inputs = document.querySelectorAll('.proposed-text');
+                inputs.forEach(input => {
+                    const lang = input.dataset.lang;
+                    const checkbox = document.getElementById(`approve-${lang}`);
+                    if (lang === proposalData.originalLang || (checkbox && checkbox.checked)) {
+                        translationsToCommit[lang] = input.value;
+                    }
+                });
+            }
 
             try {
                 const res = await fetch('/api/commitTranslation', {
