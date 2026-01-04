@@ -7,7 +7,7 @@ window.MaurinexTranslations = {
       "nav.contact": "Contact",
       "h1.title": "About Us",
       "h1.top": "Welcome",
-      "main.lead": "Digital Infrastructure & Visual Architecture",
+      "main.lead": "",
       "detail.title.creative": "Creative & Identity — Details",
       "detail.title.dev": "Development & Infrastructure — Details",
       "detail.title.content": "Content & Social Management — Details",
