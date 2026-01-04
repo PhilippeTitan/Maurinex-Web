@@ -217,7 +217,7 @@ window.MaurinexTranslations = {
             "summary": "Device setup, AV management, QA testing."
           }
         ],
-        "category_title": "LE PACHOUUUUUUUUUUUUU"
+        "category_title": "Development & Infrastructure"
       },
       {
         "icon": "📱",
@@ -464,7 +464,7 @@ window.MaurinexTranslations = {
             "summary": "Configuración de equipos, gestión AV, pruebas QA."
           }
         ],
-        "category_title": "LE PACHOUUUUUUUUUUUUUUU"
+        "category_title": "Development \" Infrastructure"
       },
       {
         "icon": "📱",
@@ -711,7 +711,7 @@ window.MaurinexTranslations = {
             "summary": "Config appareils, gestion AV, tests QA."
           }
         ],
-        "category_title": "LE PACHOUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+        "category_title": "Développement et infrastructures"
       },
       {
         "icon": "📱",
