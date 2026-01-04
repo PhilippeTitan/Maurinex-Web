@@ -21,6 +21,11 @@ app.get('/admin-proposals', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin-proposals.html'));
 });
 
+// LAW: Always serve the root translations to the admin panel
+app.get('/all.js', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'translations', 'all.js'));
+});
+
 function runCmd(cmd, opts = {}) {
   return new Promise((resolve) => {
     exec(cmd, { ...opts, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
