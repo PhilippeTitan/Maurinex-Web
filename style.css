@@ -482,7 +482,7 @@ body::before {
   body { background: #050505; }
   
   nav {
-    justify-content: center;
+    justify-content: space-between;
     position: relative;
     gap: 0;
     padding-top: 1.5rem;
@@ -506,15 +506,13 @@ body::before {
   }
   
   .menu-hex {
-    display: flex !important;
-    justify-content: center;
-    position: relative;
-    left: auto;
+    display: block !important;
+    position: absolute;
+    left: 50%;
     top: auto;
-    bottom: auto;
-    transform: none;
-    margin-top: 1rem;
-    z-index: 10;
+    bottom: -32px;
+    transform: translateX(-50%);
+    z-index: 1255;
   }
   
   .site-nav { display: none !important; }
