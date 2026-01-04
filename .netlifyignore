@@ -1,0 +1,2 @@
+# Ignore the local admin dashboard from Netlify builds
+admin_dashboard/

@@ -1,0 +1,28 @@
+services:
+  libretranslate:
+    container_name: libretranslate
+    image: libretranslate/libretranslate:1.8.3
+    mem_limit: 2048m
+    cpu_shares: 512
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', './venv/bin/python scripts/healthcheck.py']
+      interval: 10s
+      timeout: 4s
+      retries: 4
+      start_period: 5s
+    ## Uncomment this for logging in docker compose logs
+    # tty: true
+    ## Uncomment above command and define your args if necessary
+    # command: --ssl --ga-id MY-GA-ID --req-limit 100 --char-limit 500
+    environment:
+      - LT_UPDATE_MODELS=true
+      - LT_LOAD_ONLY=en,es,fr
+    volumes:
+      - libretranslate_models:/home/libretranslate/.local
+
+# volumes:
+#   libretranslate_api_keys:
+#   libretranslate_models:
