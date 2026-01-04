@@ -288,8 +288,7 @@ window.MaurinexTranslations = {
               "On-site support"
             ],
             "priceRanges": [
-              "$30–50/hr",
-              "Day Rate: $120–150"
+              "15$ (trips stack)"
             ],
             "summary": "Diagnostics, testing, on-site support."
           }
@@ -536,8 +535,7 @@ window.MaurinexTranslations = {
               "Soporte in situ"
             ],
             "priceRanges": [
-              "$30–50/h",
-              "Día completo: $120–150"
+              "15$ (la pila de pistas)"
             ],
             "summary": "Diagnósticos, pruebas, soporte in situ."
           }
@@ -784,8 +782,7 @@ window.MaurinexTranslations = {
               "Support sur site"
             ],
             "priceRanges": [
-              "30–50 $/h",
-              "Tarif Journée : 120–150 $"
+              "15$ (pile de voyage)"
             ],
             "summary": "Diagnostics, tests, support sur site."
           }
