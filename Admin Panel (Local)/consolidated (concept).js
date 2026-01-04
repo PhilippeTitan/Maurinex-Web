@@ -259,29 +259,25 @@
         }).join('');
     }
 
-    function discardAllChanges() {
+    async function discardAllChanges() {
         if (!confirm('Discard all pending changes? This cannot be undone.')) return;
         
         stagedChanges.clear();
+        
+        // LAW: Full reset from disk to wipe structural additions/removals
+        await refreshDataFromDisk(true);
+        
         updateProposeButtonState();
         renderVaultItems();
         
-        // Refresh views to restore original text
-        const controlTab = document.getElementById('controlTab');
-        if (controlTab && controlTab.classList.contains('active')) {
-            const workspace = document.getElementById('controlWorkspace');
-            if (workspace && workspace.classList.contains('active')) {
-                const title = document.getElementById('activeSectionTitle').innerText;
-                const sectionId = title.replace(' WORKSPACE', '').toLowerCase();
-                renderSectionEditor(sectionId);
-            }
-        }
-        
+        // Close modal if open
         if (detailPanel?.classList.contains('active')) {
-            openDetail(openDetailIndex);
+            closeDetail();
         }
 
         renderServicesEditor();
+        exitControlWorkspace();
+        
         const vault = document.getElementById('historyVaultDropdown');
         if (vault) vault.classList.remove('active');
     }
@@ -373,7 +369,12 @@
           return `
           <div class="service-card" data-index="${actualIdx}" onclick="handleCardActivation(${actualIdx})">
             <div class="service-category">${category.category_title || ''}</div>
-            ${(category.services || []).filter(s => !s._staged_deleted).map(s => `<div class="service-item"><div class="service-title">${s.h3 || ''}</div><p class="service-desc">${s.summary || ''}</p></div>`).join('')}
+            ${(category.services || []).filter(s => !s._staged_deleted).map(s => {
+                if ((s.h3 && s.h3.trim() !== '') || (s.summary && s.summary.trim() !== '')) {
+                    return `<div class="service-item"><div class="service-title">${s.h3 || ''}</div><p class="service-desc">${s.summary || ''}</p></div>`;
+                }
+                return '';
+            }).join('')}
           </div>`;
       }).join('');
 

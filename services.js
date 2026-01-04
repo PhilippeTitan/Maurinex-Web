@@ -32,12 +32,14 @@
       let itemsHtml = '';
       if (category.services) {
         category.services.forEach(service => {
-          itemsHtml += `
-            <div class="service-item">
-              <div class="service-title">${service.h3 || ''}</div>
-              <p class="service-desc">${service.summary || ''}</p>
-            </div>
-          `;
+          if ((service.h3 && service.h3.trim() !== '') || (service.summary && service.summary.trim() !== '')) {
+            itemsHtml += `
+              <div class="service-item">
+                <div class="service-title">${service.h3 || ''}</div>
+                <p class="service-desc">${service.summary || ''}</p>
+              </div>
+            `;
+          }
         });
       }
       cardEl.innerHTML = `

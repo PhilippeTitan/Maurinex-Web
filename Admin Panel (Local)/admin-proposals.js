@@ -236,6 +236,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
 
                 if (!res.ok) throw new Error('Commit failed at endpoint.');
+                const result = await res.json();
+
+                // Advanced Git Feedback
+                if (result.git && !result.git.ok) {
+                    // Don't block the queue, but warn the user
+                    console.error('[GIT ERROR]', result.git.error);
+                    await showHudToast('Local Save OK - Git Push FAILED', '⚠️');
+                }
 
                 // Advance Queue
                 proposalQueue.shift();

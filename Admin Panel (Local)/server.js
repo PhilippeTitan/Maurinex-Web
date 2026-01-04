@@ -244,17 +244,31 @@ async function gitPushChanges() {
 
 
 
-  // 3. Push to GitHub
+    // 3. Push to GitHub
 
-  const push = await runCmd('git push', { cwd: rootDir });
 
-  if (push.err) {
 
-      console.error('[GIT] Push failed:', push.stderr);
+    const push = await runCmd('git push', { cwd: rootDir });
 
-      return { ok: false, error: push.stderr };
 
-  }
+
+    if (push.err) {
+
+
+
+        const errorMsg = push.stderr || push.stdout || 'Unknown Git Error';
+
+
+
+        console.error('[GIT] Push failed:', errorMsg);
+
+
+
+        return { ok: false, error: errorMsg };
+
+
+
+    }
 
 
 
