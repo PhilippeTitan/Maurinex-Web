@@ -705,6 +705,9 @@
       dets.forEach(section => {
         const iconFallback = section.icon || '';
         (Array.isArray(section.services) ? section.services : []).forEach(svc => {
+          // CONTENT GUARD: Skip if no title or description
+          if (!svc.h3 && !svc.summary && !svc.description && !svc.title) return;
+
           const card = Object.assign({}, svc);
           if (!card.icon) card.icon = iconFallback;
           if (!card.h3) card.h3 = card.title || card.name || '';
