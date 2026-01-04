@@ -10,24 +10,36 @@ window.MaurinexTranslations = {
       "main.lead": "Digital Infrastructure & Visual Architecture",
       "detail.title.creative": "Creative & Identity — Details",
       "detail.title.dev": "Development & Infrastructure — Details",
-      "detail.title.content": "Content Management — Details",
+      "detail.title.content": "Content & Social Management — Details",
+      "detail.title.event": "Event Support & Logistics — Details",
+      "detail.title.optional": "Optional & Stretch Skills — Details",
       "close": "Back",
       "close.aria": "Back (close details)",
       "contact.email": "Email",
       "contact.whatsapp": "WhatsApp",
       "services.0.category": "Creative & Identity",
       "services.0.item0.title": "Digital Production",
-      "services.0.item0.desc": "Promotional video, event recap, motion design.",
+      "services.0.item0.desc": "Video production, social templates, storyboarding.",
       "services.0.item1.title": "Graphic Design",
-      "services.0.item1.desc": "Logo suites, brand identity, physical media.",
+      "services.0.item1.desc": "Logos, flyers, branding packages.",
       "services.1.category": "Development & Infrastructure",
-      "services.1.item0.title": "Web Solutions",
-      "services.1.item0.desc": "Landing pages, event apps, interactive tools.",
-      "services.1.item1.title": "Technical Direction",
-      "services.1.item1.desc": "On-site visual management, device config, QA testing.",
-      "services.2.category": "Content Management",
+      "services.1.item0.title": "Web & Apps",
+      "services.1.item0.desc": "Landing pages, event apps, QR integration.",
+      "services.1.item1.title": "Technical / On-Site",
+      "services.1.item1.desc": "Device setup, AV management, QA testing.",
+      "services.2.category": "Content & Social Management",
       "services.2.item0.title": "Social Pipeline",
-      "services.2.item0.desc": "Simple posting, oversight, full-scale editing.",
+      "services.2.item0.desc": "Posting, oversight, full-scale editing.",
+      "services.2.item1.title": "Support & Travel",
+      "services.2.item1.desc": "Diagnostics, testing, on-site support.",
+      "services.3.category": "Event Support & Logistics",
+      "services.3.item0.title": "Event Planning",
+      "services.3.item0.desc": "Visual management, screen placement, AV support.",
+      "services.3.item1.title": "Live Coordination",
+      "services.3.item1.desc": "Live content, digital coordination, event apps.",
+      "services.4.category": "Optional / Stretch Skills",
+      "services.4.item0.title": "Specialized Tools",
+      "services.4.item0.desc": "Email marketing, live streaming, automation.",
       "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients."
     },
     "es": {
@@ -41,23 +53,35 @@ window.MaurinexTranslations = {
       "detail.title.creative": "Creativo e Identidad — Detalles",
       "detail.title.dev": "Desarrollo e Infraestructura — Detalles",
       "detail.title.content": "Gestión de Contenidos — Detalles",
+      "detail.title.event": "Logística y Soporte de Eventos — Detalles",
+      "detail.title.optional": "Habilidades Opcionales — Detalles",
       "close": "Volver",
       "close.aria": "Volver (cerrar detalles)",
       "contact.email": "Email",
       "contact.whatsapp": "WhatsApp",
       "services.0.category": "Creativo e Identidad",
       "services.0.item0.title": "Producción Digital",
-      "services.0.item0.desc": "Vídeos promocionales, resúmenes de eventos, motion design.",
+      "services.0.item0.desc": "Producción de video, plantillas sociales, guiones.",
       "services.0.item1.title": "Diseño Gráfico",
-      "services.0.item1.desc": "Conjuntos de logos, identidad de marca, material impreso.",
+      "services.0.item1.desc": "Logotipos, folletos, paquetes de marca.",
       "services.1.category": "Desarrollo e Infraestructura",
-      "services.1.item0.title": "Soluciones Web",
-      "services.1.item0.desc": "Landing pages, apps para eventos, herramientas interactivas.",
-      "services.1.item1.title": "Dirección Técnica",
-      "services.1.item1.desc": "Gestión visual in situ, configuración de dispositivos, pruebas QA.",
-      "services.2.category": "Gestión de Contenidos",
+      "services.1.item0.title": "Web y Apps",
+      "services.1.item0.desc": "Landing pages, apps para eventos, integración QR.",
+      "services.1.item1.title": "Técnico / In Situ",
+      "services.1.item1.desc": "Configuración de equipos, gestión AV, pruebas QA.",
+      "services.2.category": "Gestión de Contenidos y Redes",
       "services.2.item0.title": "Pipeline Social",
-      "services.2.item0.desc": "Publicación simple, supervisión, edición completa.",
+      "services.2.item0.desc": "Publicación, supervisión, edición completa.",
+      "services.2.item1.title": "Soporte y Viajes",
+      "services.2.item1.desc": "Diagnósticos, pruebas, soporte in situ.",
+      "services.3.category": "Logística y Soporte de Eventos",
+      "services.3.item0.title": "Planificación",
+      "services.3.item0.desc": "Gestión visual, colocación de pantallas, soporte AV.",
+      "services.3.item1.title": "Coordinación en Vivo",
+      "services.3.item1.desc": "Contenido en vivo, coordinación digital, apps.",
+      "services.4.category": "Habilidades Opcionales",
+      "services.4.item0.title": "Herramientas Especializadas",
+      "services.4.item0.desc": "Email marketing, streaming en vivo, automatización.",
       "about.lead": "Maurinex es un socio integral para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación de la logística del evento, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/vídeo hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas páginas de destino, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando los proyectos complejos para nuestros clientes."
     },
     "fr": {
@@ -71,24 +95,36 @@ window.MaurinexTranslations = {
       "detail.title.creative": "Création & Identité — Détails",
       "detail.title.dev": "Développement & Infrastructure — Détails",
       "detail.title.content": "Gestion de Contenu — Détails",
+      "detail.title.event": "Logistique & Support Événementiel — Détails",
+      "detail.title.optional": "Compétences Optionnelles — Détails",
       "close": "Retour",
       "close.aria": "Retour (fermer les détails)",
       "contact.email": "Email",
       "contact.whatsapp": "WhatsApp",
       "services.0.category": "Création & Identité",
       "services.0.item0.title": "Production Numérique",
-      "services.0.item0.desc": "Vidéo promotionnelle, résumés d'événements, motion design.",
+      "services.0.item0.desc": "Production vidéo, templates sociaux, storyboarding.",
       "services.0.item1.title": "Design Graphique",
-      "services.0.item1.desc": "Suites de logos, identité de marque, supports imprimés.",
+      "services.0.item1.desc": "Logos, flyers, packs identité visuelle.",
       "services.1.category": "Développement & Infrastructure",
-      "services.1.item0.title": "Soluciones Web",
-      "services.1.item0.desc": "Pages de destination, applications événements, outils interactivos.",
-      "services.1.item1.title": "Dirección Técnica",
-      "services.1.item1.desc": "Gestión visual in situ, configuración de dispositivos, pruebas QA.",
-      "services.2.category": "Gestion de Contenidos",
+      "services.1.item0.title": "Web & Apps",
+      "services.1.item0.desc": "Landing pages, apps événements, intégration QR.",
+      "services.1.item1.title": "Technique / Sur Site",
+      "services.1.item1.desc": "Config appareils, gestion AV, tests QA.",
+      "services.2.category": "Gestion de Contenu & Social",
       "services.2.item0.title": "Pipeline Social",
-      "services.2.item0.desc": "Publicación simple, supervisión, edición completa.",
-      "about.lead": "Maurinex es un partner completo para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación de la logística del evento, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/video hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas páginas de destino, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando los proyectos complejos para nuestros clientes."
+      "services.2.item0.desc": "Publication, supervision, montage complet.",
+      "services.2.item1.title": "Support & Déplacement",
+      "services.2.item1.desc": "Diagnostics, tests, support sur site.",
+      "services.3.category": "Logistique & Support Événementiel",
+      "services.3.item0.title": "Planification",
+      "services.3.item0.desc": "Gestion visuelle, placement écrans, support AV.",
+      "services.3.item1.title": "Coordination Live",
+      "services.3.item1.desc": "Contenu live, coordination digitale, apps.",
+      "services.4.category": "Compétences Optionnelles",
+      "services.4.item0.title": "Outils Spécialisés",
+      "services.4.item0.desc": "Email marketing, live streaming, automatisation.",
+      "about.lead": "Maurinex est un partenaire complet pour la planification d'événements et l'exécution numérique. Nous nous spécialisons dans la coordination logistique, garantissant que chaque élément technique et visuel fonctionne parfaitement, de l'installation audio/vidéo à la gestion des équipements sur site. Au-delà de l'événement, nous proposons des solutions web sur mesure, notamment des pages de destination, des applications interactives et des intégrations numériques pour améliorer l'expérience des participants. Notre objectif est de fusionner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant ainsi les projets complexes de nos clients."
     }
   },
   "serviceDetails": {
@@ -97,97 +133,101 @@ window.MaurinexTranslations = {
         "icon": "🎬",
         "title": "Creative & Identity",
         "subtitle": "Production & Design Services",
-        "description": "Professional creative services for visual identity and your online presence.",
+        "description": "Professional creative services for visual identity and digital production.",
         "services": [
           {
-            "icon": "🎬",
-            "h3": "Digital production & visuals",
-            "subtitle": "Video & Motion Design",
+            "icon": "🎥",
+            "h3": "Digital Production & Video",
+            "subtitle": "Video & Social Content",
             "badge": "Popular",
-            "description": "Creation and editing of content for events, social platforms, and promotional materials.",
+            "description": "Comprehensive video services from concept to delivery for social and events.",
             "features": [
               "Promotional videos",
-              "Event edits",
-              "Motion design"
+              "Event recaps",
+              "Social media templates",
+              "Audio editing"
             ],
             "priceRanges": [
-              "Simple: $50–70",
-              "Event: $150–200",
-              "Animation: $80–120"
+              "Editing/VFX: $30–50/hr",
+              "Storyboarding: $40–80",
+              "Templates: $40–60"
             ],
-            "summary": "Promotional video, event recap, motion design."
+            "summary": "Video production, social templates, storyboarding."
           },
           {
             "icon": "🎨",
-            "h3": "Graphic design",
-            "subtitle": "Visual identity",
-            "description": "Logos, flyers, cards, product visuals and layouts for brand identity.",
+            "h3": "Graphic Design",
+            "subtitle": "Visual Identity",
+            "description": "Full branding and print design to establish a strong visual presence.",
             "features": [
-              "Logos",
-              "Brand identity",
-              "Printed material"
+              "Logo suites",
+              "Full branding packages",
+              "Flyers & posters",
+              "Product visuals"
             ],
             "priceRanges": [
-              "Simple: $50–70",
-              "Full package: $150–250"
+              "Flyers/Posters: $30–50",
+              "Branding: $120–150"
             ],
-            "summary": "Logo suites, brand identity, physical media."
+            "summary": "Logos, flyers, branding packages."
           }
         ],
-        "category_title": "love & Identity"
+        "category_title": "Creative & Identity"
       },
       {
         "icon": "💻",
         "title": "Development & Infrastructure",
         "subtitle": "Web & Technical Solutions",
-        "description": "Full technical solutions for your online presence and event management.",
+        "description": "Technical foundations and custom web builds for business and events.",
         "services": [
           {
-            "icon": "💻",
-            "h3": "Websites & applications",
-            "subtitle": "Web solutions",
+            "icon": "🌐",
+            "h3": "Web & Apps",
+            "subtitle": "Digital Solutions",
             "badge": "Popular",
-            "description": "Custom development of landing pages, event-specific apps, and interactive sites.",
+            "description": "Custom development of pages, apps, and automated workflows.",
             "features": [
-              "Landing pages",
-              "Event applications",
-              "Personalized dashboards"
+              "Landing & Event pages",
+              "Interactive apps",
+              "QR integration",
+              "Automation scripts"
             ],
             "priceRanges": [
-              "Landing page: $150–250",
-              "Event App: $300–500",
-              "Custom: Quote based"
+              "Landing page: $150–300",
+              "Dashboard/App: $400–600+",
+              "Automation: $30–50/hr"
             ],
-            "summary": "Landing pages, event apps, interactive tools."
+            "summary": "Landing pages, event apps, QR integration."
           },
           {
-            "icon": "🛠️",
-            "h3": "Technical management",
-            "subtitle": "Direction & Support",
-            "description": "Support for visual equipment, device setup, and technical direction during events.",
+            "icon": "⚙️",
+            "h3": "Technical / On-Site",
+            "subtitle": "Hardware & Config",
+            "description": "On-site setup and technical management for hardware and AV equipment.",
             "features": [
-              "Visual supervision",
               "Device configuration",
-              "Technical direction"
+              "Event tech management",
+              "AV setup",
+              "QA Diagnostics"
             ],
             "priceRanges": [
-              "$30–50/hr",
-              "Full day: $120–150"
+              "Technical: $50–70/hr",
+              "Day Rate: $120–150"
             ],
-            "summary": "On-site visual management, device config, QA testing."
+            "summary": "Device setup, AV management, QA testing."
           }
         ],
         "category_title": "Development & Infrastructure"
       },
       {
         "icon": "📱",
-        "title": "Content Management",
-        "subtitle": "Social Media & Support",
-        "description": "Content management and technical support services for your business.",
+        "title": "Content & Social Management",
+        "subtitle": "Social Media & Tech Support",
+        "description": "End-to-end content management and technical troubleshooting.",
         "services": [
           {
-            "icon": "📱",
-            "h3": "Publishing & social pipeline",
+            "icon": "📲",
+            "h3": "Publishing & Social",
             "subtitle": "Content management",
             "paged": true,
             "pages": [
@@ -201,12 +241,12 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Publish provided content."
+                "text": "Publish provided photo/video content."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "$5 per publication"
+                "text": "$5 per post (vol. discounts)"
               },
               {
                 "type": "h4",
@@ -214,12 +254,12 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Quality and structure checks of supplied content."
+                "text": "Quality control and content verification."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "$50 per task (example: event check → $70)"
+                "text": "$50 per task (Event: $70)"
               },
               {
                 "type": "h4",
@@ -227,34 +267,113 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Complete editing and publication."
+                "text": "Complete editing and rollout."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "Base $200 (≤5 min) • +$15 / 5 min extra"
+                "text": "Base $200 (≤5 min) • +$15 / 5 min"
               }
             ],
-            "summary": "Simple posting, oversight, full-scale editing."
+            "summary": "Posting, oversight, full-scale editing."
           },
           {
             "icon": "🔍",
-            "h3": "Diagnostics, Testing & Travel",
-            "subtitle": "Technical Support",
-            "description": "On-site support and quality assurance for your systems.",
+            "h3": "Support & Travel",
+            "subtitle": "Diagnostics & Testing",
+            "description": "On-site technical support and system testing.",
             "features": [
               "System diagnostics",
               "Connectivity tests",
-              "On-site travel"
+              "On-site support"
             ],
             "priceRanges": [
               "$30–50/hr",
-              "Full day: $120–150"
+              "Day Rate: $120–150"
             ],
-            "summary": "Technical Support"
+            "summary": "Diagnostics, testing, on-site support."
           }
         ],
-        "category_title": "Content Management"
+        "category_title": "Content & Social Management"
+      },
+      {
+        "icon": "🎪",
+        "title": "Event Support & Logistics",
+        "subtitle": "On-Site Event Execution",
+        "description": "Specialized support for live events and digital coordination.",
+        "services": [
+          {
+            "icon": "📍",
+            "h3": "Event Planning & Visuals",
+            "subtitle": "On-Site Logistics",
+            "description": "Managing visual placement and technical equipment during events.",
+            "features": [
+              "Visual management",
+              "Screen placement",
+              "AV support"
+            ],
+            "priceRanges": [
+              "Full Day: $120–170",
+              "Half Day: $70–100"
+            ],
+            "summary": "Visual management, screen placement, AV support."
+          },
+          {
+            "icon": "⚡",
+            "h3": "Live Coordination",
+            "subtitle": "Digital Event Management",
+            "description": "Real-time content updates and digital interaction management.",
+            "features": [
+              "Live content management",
+              "Digital coordination",
+              "QR & Form management"
+            ],
+            "priceRanges": [
+              "$50–80/hr"
+            ],
+            "summary": "Live content, digital coordination, event apps."
+          }
+        ],
+        "category_title": "Event Support & Logistics"
+      },
+      {
+        "icon": "🚀",
+        "title": "Optional & Stretch Skills",
+        "subtitle": "Advanced Specialized Services",
+        "description": "Additional capabilities available on request for specific needs.",
+        "services": [
+          {
+            "icon": "📧",
+            "h3": "Marketing & Automation",
+            "subtitle": "Advanced Tools",
+            "description": "Scale your reach with automated marketing and specialized tools.",
+            "features": [
+              "Email campaigns",
+              "Advanced automation",
+              "Zapier/Make setup"
+            ],
+            "priceRanges": [
+              "Custom Quote"
+            ],
+            "summary": "Email marketing, automation, tool setup."
+          },
+          {
+            "icon": "🎥",
+            "h3": "Specialized Creative",
+            "subtitle": "Live & Visual",
+            "description": "Niche services for high-impact visual presence.",
+            "features": [
+              "Live streaming setup",
+              "Custom illustration",
+              "Infographics"
+            ],
+            "priceRanges": [
+              "On Demand"
+            ],
+            "summary": "Live streaming, illustration, infographics."
+          }
+        ],
+        "category_title": "Optional & Stretch Skills"
       }
     ],
     "es": [
@@ -262,116 +381,120 @@ window.MaurinexTranslations = {
         "icon": "🎬",
         "title": "Creativo e Identidad",
         "subtitle": "Servicios de Producción y Diseño",
-        "description": "Servicios creativos profesionales para la identidad visual y la presencia en línea.",
+        "description": "Servicios creativos profesionales para identidad visual y producción digital.",
         "services": [
           {
-            "icon": "🎬",
-            "h3": "Producción digital y visual",
-            "subtitle": "Vídeo & Motion Design",
+            "icon": "🎥",
+            "h3": "Producción Digital y Video",
+            "subtitle": "Video y Contenido Social",
             "badge": "Popular",
-            "description": "Creación y montaje de contenido para eventos, redes sociales o material promocional.",
+            "description": "Servicios integrales de video desde el concepto hasta la entrega.",
             "features": [
-              "Vídeos promocionales",
-              "Montajes de eventos",
-              "Motion design"
+              "Videos promocionales",
+              "Resúmenes de eventos",
+              "Plantillas para redes",
+              "Edición de audio"
             ],
             "priceRanges": [
-              "Simple: $50–70",
-              "Evento: $150–200",
-              "Animación: $80–120"
+              "Edición/VFX: $30–50/h",
+              "Storyboarding: $40–80",
+              "Plantillas: $40–60"
             ],
-            "summary": "Vídeos promocionales, resúmenes de eventos, motion design."
+            "summary": "Producción de video, plantillas sociales, guiones."
           },
           {
             "icon": "🎨",
-            "h3": "Diseño gráfico",
-            "subtitle": "Identidad visual",
-            "description": "Logotipos, folletos, tarjetas, visuales de producto y maquetación para identidad de marca.",
+            "h3": "Diseño Gráfico",
+            "subtitle": "Identidad Visual",
+            "description": "Diseño de marca completo y material impreso para una presencia visual sólida.",
             "features": [
-              "Logotipos",
-              "Identidad de marca",
-              "Material impreso"
+              "Suites de logotipos",
+              "Paquetes de marca",
+              "Folletos y carteles",
+              "Visuales de producto"
             ],
             "priceRanges": [
-              "Simple: $50–70",
-              "Paquete completo: $150–250"
+              "Folletos: $30–50",
+              "Branding: $120–150"
             ],
-            "summary": "Conjuntos de logos, identidad de marca, material impreso."
+            "summary": "Logotipos, folletos, paquetes de marca."
           }
         ],
-        "category_title": "amor e identidad"
+        "category_title": "Creativo e Identidad"
       },
       {
         "icon": "💻",
         "title": "Desarrollo e Infraestructura",
         "subtitle": "Soluciones Web y Técnicas",
-        "description": "Soluciones técnicas completas para su presencia online y gestión de eventos.",
+        "description": "Bases técnicas y desarrollos web a medida para empresas y eventos.",
         "services": [
           {
-            "icon": "💻",
-            "h3": "Sitios web y aplicaciones",
-            "subtitle": "Soluciones web",
+            "icon": "🌐",
+            "h3": "Web y Apps",
+            "subtitle": "Soluciones Digitales",
             "badge": "Popular",
-            "description": "Desarrollo a medida de landing pages, apps específicas para eventos y sitios interactivos.",
+            "description": "Desarrollo de páginas, apps y flujos de trabajo automatizados.",
             "features": [
               "Landing pages",
-              "Aplicaciones para eventos",
-              "Dashboards personalizados"
+              "Apps para eventos",
+              "Integración QR",
+              "Automatización"
             ],
             "priceRanges": [
-              "Landing page: $150–250",
-              "App evento: $300–500",
-              "Personalizado: Según presupuesto"
+              "Landing page: $150–300",
+              "App evento: $400–600+",
+              "Automatización: $30–50/h"
             ],
-            "summary": "Landing pages, apps para eventos, herramientas interactivas."
+            "summary": "Landing pages, apps para eventos, integración QR."
           },
           {
-            "icon": "🛠️",
-            "h3": "Gestión técnica",
-            "subtitle": "Dirección y Soporte",
-            "description": "Soporte de equipos visuales, configuración de dispositivos y dirección técnica durante eventos.",
+            "icon": "⚙️",
+            "h3": "Técnico / In Situ",
+            "subtitle": "Hardware y Config",
+            "description": "Configuración y gestión técnica de equipos y sistemas AV.",
             "features": [
-              "Supervisión visual",
-              "Configuración de dispositivos",
-              "Dirección técnica"
+              "Config. de dispositivos",
+              "Gestión tech eventos",
+              "Montaje AV",
+              "Diagnósticos QA"
             ],
             "priceRanges": [
-              "$30–50/hr",
+              "Técnico: $50–70/h",
               "Día completo: $120–150"
             ],
-            "summary": "Gestión visual in situ, configuración de dispositivos, pruebas QA."
+            "summary": "Configuración de equipos, gestión AV, pruebas QA."
           }
         ],
         "category_title": "Desarrollo e Infraestructura"
       },
       {
         "icon": "📱",
-        "title": "Gestión de Contenidos",
-        "subtitle": "Redes Sociales & Soporte",
-        "description": "Gestión de contenido y servicios de soporte técnico para su empresa.",
+        "title": "Gestión de Contenidos y Redes",
+        "subtitle": "Redes Sociales y Soporte Técnico",
+        "description": "Gestión integral de contenidos y resolución de problemas técnicos.",
         "services": [
           {
-            "icon": "📱",
-            "h3": "Publicaciones & pipeline social",
+            "icon": "📲",
+            "h3": "Publicación y Redes",
             "subtitle": "Gestión de contenido",
             "paged": true,
             "pages": [
               {
                 "type": "p",
-                "text": "Desde publicaciones simples hasta edición completa y publicación."
+                "text": "Desde publicación simple hasta edición y rollout completo."
               },
               {
                 "type": "h4",
-                "text": "Publicación simple"
+                "text": "Publicación Simple"
               },
               {
                 "type": "p",
-                "text": "Publicar los contenidos proporcionados."
+                "text": "Publicar contenido de foto/video proporcionado."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "$5 por publicación"
+                "text": "$5 por post"
               },
               {
                 "type": "h4",
@@ -379,12 +502,12 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Verificar la calidad y la estructura de los contenidos."
+                "text": "Control de calidad y verificación de contenidos."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "$50 por tarea (ej. verificación evento → $70)"
+                "text": "$50 por tarea (Evento: $70)"
               },
               {
                 "type": "h4",
@@ -392,34 +515,113 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Edición completa y puesta en línea."
+                "text": "Edición y publicación completa."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "Base $200 (≤5 min) • +$15 / 5 min extra"
+                "text": "Base $200 (≤5 min) • +$15 / 5 min"
               }
             ],
-            "summary": "Publicación simple, supervisión, edición completa."
+            "summary": "Publicación, supervisión, edición completa."
           },
           {
             "icon": "🔍",
-            "h3": "Diagnósticos, Pruebas & Desplazamientos",
-            "subtitle": "Soporte técnico",
-            "description": "Soporte in situ y aseguramiento de calidad para sus sistemas.",
+            "h3": "Soporte y Viajes",
+            "subtitle": "Diagnósticos y Pruebas",
+            "description": "Soporte técnico in situ y pruebas de sistemas.",
             "features": [
               "Diagnóstico de sistemas",
-              "Pruebas de conectividad",
-              "Desplazamientos in situ"
+              "Pruebas de conexión",
+              "Soporte in situ"
             ],
             "priceRanges": [
-              "$30–50/hr",
+              "$30–50/h",
               "Día completo: $120–150"
             ],
-            "summary": "Soporte técnico"
+            "summary": "Diagnósticos, pruebas, soporte in situ."
           }
         ],
         "category_title": "Gestión de Contenidos"
+      },
+      {
+        "icon": "🎪",
+        "title": "Logística y Soporte de Eventos",
+        "subtitle": "Ejecución de Eventos en Vivo",
+        "description": "Soporte especializado para eventos en vivo y coordinación digital.",
+        "services": [
+          {
+            "icon": "📍",
+            "h3": "Planificación y Visuales",
+            "subtitle": "Logística In Situ",
+            "description": "Gestión de medios visuales y equipos técnicos durante el evento.",
+            "features": [
+              "Gestión visual",
+              "Colocación de pantallas",
+              "Soporte AV"
+            ],
+            "priceRanges": [
+              "Día completo: $120–170",
+              "Medio día: $70–100"
+            ],
+            "summary": "Gestión visual, colocación de pantallas, soporte AV."
+          },
+          {
+            "icon": "⚡",
+            "h3": "Coordinación en Vivo",
+            "subtitle": "Gestión Digital de Eventos",
+            "description": "Actualizaciones de contenido en tiempo real y gestión de interacción digital.",
+            "features": [
+              "Gestión de contenido live",
+              "Coordinación digital",
+              "Gestión de QR y Formularios"
+            ],
+            "priceRanges": [
+              "$50–80/h"
+            ],
+            "summary": "Contenido en vivo, coordinación digital, apps."
+          }
+        ],
+        "category_title": "Logística y Soporte de Eventos"
+      },
+      {
+        "icon": "🚀",
+        "title": "Habilidades Opcionales",
+        "subtitle": "Servicios Especializados Avanzados",
+        "description": "Capacidades adicionales disponibles bajo petición.",
+        "services": [
+          {
+            "icon": "📧",
+            "h3": "Marketing y Automatización",
+            "subtitle": "Herramientas Avanzadas",
+            "description": "Escala tu alcance con marketing automatizado.",
+            "features": [
+              "Campañas de email",
+              "Automatización avanzada",
+              "Configuración Zapier/Make"
+            ],
+            "priceRanges": [
+              "Presupuesto a medida"
+            ],
+            "summary": "Email marketing, automatización, herramientas."
+          },
+          {
+            "icon": "🎥",
+            "h3": "Creativo Especializado",
+            "subtitle": "Live y Visual",
+            "description": "Servicios de nicho para una presencia visual de alto impacto.",
+            "features": [
+              "Setup de streaming",
+              "Ilustración personalizada",
+              "Infografías"
+            ],
+            "priceRanges": [
+              "Bajo demanda"
+            ],
+            "summary": "Email marketing, streaming en vivo, automatización."
+          }
+        ],
+        "category_title": "Habilidades Opcionales"
       }
     ],
     "fr": [
@@ -427,98 +629,102 @@ window.MaurinexTranslations = {
         "icon": "🎬",
         "title": "Création & Identité",
         "subtitle": "Services de Production & Design",
-        "description": "Services créatifs professionnels pour l'identité visuelle et la présence numérique de votre marque.",
+        "description": "Services créatifs professionnels pour l'identité visuelle et la production numérique.",
         "services": [
           {
-            "icon": "🎬",
-            "h3": "Production numérique & visuelle",
-            "subtitle": "Vidéo & Motion Design",
+            "icon": "🎥",
+            "h3": "Production Numérique & Vidéo",
+            "subtitle": "Vidéo & Contenu Social",
             "badge": "Populaire",
-            "description": "Création et montage de contenu pour événements, réseaux sociaux, ou supports promotionnels.",
+            "description": "Services vidéo complets, du concept à la livraison.",
             "features": [
               "Vidéos promotionnelles",
-              "Montages événements",
-              "Motion design"
+              "Résumés d'événements",
+              "Templates sociaux",
+              "Montage audio"
             ],
             "priceRanges": [
-              "Simple : 50–70 $",
-              "Événement : 150–200 $",
-              "Animation : 80–120 $"
+              "Montage/VFX : 30–50 $/h",
+              "Storyboarding : 40–80 $",
+              "Templates : 40–60 $"
             ],
-            "summary": "Vidéo promotionnelle, résumés d'événements, motion design."
+            "summary": "Production vidéo, templates sociaux, storyboarding."
           },
           {
             "icon": "🎨",
-            "h3": "Design graphique",
-            "subtitle": "Identité visuelle",
-            "description": "Logos, flyers, cartes, visuels produits et mise en page pour identité visuelle.",
+            "h3": "Design Graphique",
+            "subtitle": "Identité Visuelle",
+            "description": "Branding complet et design imprimé pour une présence visuelle forte.",
             "features": [
-              "Logos",
-              "Identité de marque",
-              "Matériel imprimé"
+              "Suites de logos",
+              "Packs identité visuelle",
+              "Flyers & affiches",
+              "Visuels produits"
             ],
             "priceRanges": [
-              "Simple : 50–70 $",
-              "Package complet : 150–250 $"
+              "Flyers : 30–50 $",
+              "Branding : 120–150 $"
             ],
-            "summary": "Suites de logos, identité de marque, supports imprimés."
+            "summary": "Logos, flyers, packs identité visuelle."
           }
         ],
-        "category_title": "amour & identité"
+        "category_title": "Création & Identité"
       },
       {
         "icon": "💻",
         "title": "Développement & Infrastructure",
-        "subtitle": "Web & Solutions Techniques",
-        "description": "Solutions techniques complètes pour votre présence en ligne et la gestion d'événements.",
+        "subtitle": "Solutions Web & Techniques",
+        "description": "Fondations techniques et développements web sur mesure.",
         "services": [
           {
-            "icon": "💻",
-            "h3": "Sites web & applications",
-            "subtitle": "Solutions web",
-            "badge": "Popular",
-            "description": "Développement sur mesure de landing pages, applications dédiées aux événements et sites interactifs.",
+            "icon": "🌐",
+            "h3": "Web & Apps",
+            "subtitle": "Solutions Numériques",
+            "badge": "Populaire",
+            "description": "Développement de pages, d'applications et de workflows automatisés.",
             "features": [
-              "Landing pages",
-              "Applications d'événements",
-              "Tableaux de bord personnalisés"
+              "Landing & Event pages",
+              "Apps interactives",
+              "Intégration QR",
+              "Automatisation"
             ],
             "priceRanges": [
-              "Landing page : 150–250 $",
-              "App événement : 300–500 $",
-              "Sur mesure : Sur devis"
+              "Landing page : 150–300 $",
+              "App événement : 400–600 $+",
+              "Automatisation : 30–50 $/h"
             ],
-            "summary": "Pages de destination, applications événements, outils interactivos."
+            "summary": "Landing pages, apps événements, intégration QR."
           },
           {
-            "icon": "🛠️",
-            "h3": "Gestion technique",
-            "subtitle": "Direction & Support",
-            "description": "Assistance pour l'équipement visuel, configuration des appareils et direction technique lors d'événements.",
+            "icon": "⚙️",
+            "h3": "Technique / Sur Site",
+            "subtitle": "Hardware & Config",
+            "description": "Installation sur site et gestion technique des équipements AV.",
             "features": [
-              "Supervision visuelle",
-              "Configuration d'appareils",
-              "Direction technique"
+              "Configuration appareils",
+              "Gestion tech événement",
+              "Installation AV",
+              "Diagnostics QA"
             ],
             "priceRanges": [
-              "30–50 $/h",
-              "Journée : 120–150 $"
+              "Technique : 50–70 $/h",
+              "Tarif Journée : 120–150 $"
             ],
-            "summary": "Gestión visual in situ, configuración de dispositivos, pruebas QA."
+            "summary": "Config appareils, gestion AV, tests QA."
           }
         ],
         "category_title": "Développement & Infrastructure"
       },
       {
         "icon": "📱",
-        "title": "Gestión de Contenidos",
-        "subtitle": "Redes Sociales & Soporte",
-        "description": "Gestión de contenido y servicios de soporte técnico para su empresa.",
+        "title": "Gestion de Contenu & Social",
+        "subtitle": "Réseaux Sociaux & Support Technique",
+        "description": "Gestion complète des contenus et dépannage technique.",
         "services": [
           {
-            "icon": "📱",
-            "h3": "Services de publication & pipeline social",
-            "subtitle": "Gestion de contenido",
+            "icon": "📲",
+            "h3": "Publication & Social",
+            "subtitle": "Gestion de contenu",
             "paged": true,
             "pages": [
               {
@@ -531,12 +737,12 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Publier les contenus fournis."
+                "text": "Publier les contenus photo/vidéo fournis."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "5 $ par publication"
+                "text": "5 $ par post"
               },
               {
                 "type": "h4",
@@ -544,12 +750,12 @@ window.MaurinexTranslations = {
               },
               {
                 "type": "p",
-                "text": "Vérifier la qualité et la structure des contenus."
+                "text": "Contrôle qualité et vérification des contenus."
               },
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "50 $ par tâche (ex. vérification événement → 70 $)"
+                "text": "50 $ par tâche (Événement : 70 $)"
               },
               {
                 "type": "h4",
@@ -562,29 +768,108 @@ window.MaurinexTranslations = {
               {
                 "type": "div",
                 "class": "price-box",
-                "text": "Base 200 $ (≤5 min) • +$15 / 5 min suppl."
+                "text": "Base 200 $ (≤5 min) • +15 $ / 5 min"
               }
             ],
-            "summary": "Publicación simple, supervisión, edición completa."
+            "summary": "Publication, supervision, montage complet."
           },
           {
             "icon": "🔍",
-            "h3": "Diagnostics, Tests & Déplacements",
-            "subtitle": "Support technique",
-            "description": "Support sur site et assurance qualité pour vos systèmes.",
+            "h3": "Support & Déplacement",
+            "subtitle": "Diagnostics & Tests",
+            "description": "Support technique sur site et tests de systèmes.",
             "features": [
-              "Diagnostic système",
+              "Diagnostics système",
               "Tests de connectivité",
-              "Déplacements sur site"
+              "Support sur site"
             ],
             "priceRanges": [
               "30–50 $/h",
-              "Journée : 120–150 $"
+              "Tarif Journée : 120–150 $"
             ],
-            "summary": "Support technique"
+            "summary": "Diagnostics, tests, support sur site."
           }
         ],
-        "category_title": "Gestion de Contenidos"
+        "category_title": "Gestion de Contenu"
+      },
+      {
+        "icon": "🎪",
+        "title": "Logistique & Support Événementiel",
+        "subtitle": "Exécution d'Événements en Direct",
+        "description": "Support spécialisé pour les événements live et coordination numérique.",
+        "services": [
+          {
+            "icon": "📍",
+            "h3": "Planification & Visuels",
+            "subtitle": "Logistique Sur Site",
+            "description": "Gestion des supports visuels et équipements techniques.",
+            "features": [
+              "Gestion visuelle",
+              "Placement écrans",
+              "Support AV"
+            ],
+            "priceRanges": [
+              "Journée : 120–170 $",
+              "Demi-journée : 70–100 $"
+            ],
+            "summary": "Gestion visuelle, placement écrans, support AV."
+          },
+          {
+            "icon": "⚡",
+            "h3": "Coordination Live",
+            "subtitle": "Gestion Événementielle Numérique",
+            "description": "Mises à jour de contenu en temps réel et gestion des interactions.",
+            "features": [
+              "Gestion contenu live",
+              "Coordination numérique",
+              "Gestion QR & Formulaires"
+            ],
+            "priceRanges": [
+              "50–80 $/h"
+            ],
+            "summary": "Contenu live, coordination digitale, apps."
+          }
+        ],
+        "category_title": "Logistique & Support Événementiel"
+      },
+      {
+        "icon": "🚀",
+        "title": "Compétences Optionnelles",
+        "subtitle": "Services Spécialisés Avancés",
+        "description": "Capacités additionnelles disponibles sur demande.",
+        "services": [
+          {
+            "icon": "📧",
+            "h3": "Marketing & Automatisation",
+            "subtitle": "Outils Avancés",
+            "description": "Optimisez votre portée avec le marketing automatisé.",
+            "features": [
+              "Campagnes d'emailing",
+              "Automatisation avancée",
+              "Config Zapier/Make"
+            ],
+            "priceRanges": [
+              "Sur devis"
+            ],
+            "summary": "Email marketing, automation, outils."
+          },
+          {
+            "icon": "🎥",
+            "h3": "Création Spécialisée",
+            "subtitle": "Live & Visuel",
+            "description": "Services de niche pour une présence visuelle forte.",
+            "features": [
+              "Setup streaming live",
+              "Illustration sur mesure",
+              "Infographies"
+            ],
+            "priceRanges": [
+              "À la demande"
+            ],
+            "summary": "Email marketing, live streaming, automatisation."
+          }
+        ],
+        "category_title": "Compétences Optionnelles"
       }
     ]
   }

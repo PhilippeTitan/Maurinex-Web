@@ -197,23 +197,104 @@
 
       const parentContainer = target.closest('.editor-group') || target.closest('.form-group');
 
-      if (newValueStr === originalValueStr) {
-          stagedChanges.delete(key);
-          if (parentContainer) parentContainer.classList.remove('field-modified');
-      } else {
-          stagedChanges.set(key, {
+      // History / Staging Logic
+      let change = stagedChanges.get(key);
+      if (!change) {
+          change = {
               key,
               originalLang,
               isArray,
               originalValue: originalValueStr,
-              currentValue: newValue
-          });
-          
-          if (parentContainer) parentContainer.classList.add('field-modified');
+              currentValue: isArray ? (originalValue || []) : (originalValueStr || ""),
+              history: [originalValueStr],
+              currentIndex: 0
+          };
       }
 
+      // Only push if different from current history pointer
+      const currentHistoryVal = change.history[change.currentIndex];
+      if (newValueStr !== currentHistoryVal) {
+          // Truncate future history if we diverge
+          change.history = change.history.slice(0, change.currentIndex + 1);
+          change.history.push(newValueStr);
+          change.currentIndex++;
+      }
+
+      change.currentValue = newValue;
+
+      // Determine if effectively dirty (differs from disk)
+      const isDirty = (newValueStr !== originalValueStr);
+
+      // If matches original AND no history to redo, clean up
+      if (!isDirty && change.history.length <= 1) {
+          stagedChanges.delete(key);
+          if (parentContainer) parentContainer.classList.remove('field-modified');
+      } else {
+          stagedChanges.set(key, change);
+          if (parentContainer) {
+              // Mark visually modified only if value differs from original
+              if (isDirty) parentContainer.classList.add('field-modified');
+              else parentContainer.classList.remove('field-modified');
+          }
+      }
+
+      updateHistoryUI(key);
       updateProposeButtonState();
       renderVaultItems();
+    }
+
+    function navigateHistory(key, direction) {
+        const change = stagedChanges.get(key);
+        if (!change) return;
+
+        let newIndex = change.currentIndex + direction;
+        if (newIndex < 0) newIndex = 0;
+        if (newIndex >= change.history.length) newIndex = change.history.length - 1;
+
+        if (newIndex !== change.currentIndex) {
+            change.currentIndex = newIndex;
+            const valStr = change.history[newIndex];
+            change.currentValue = change.isArray ? valStr.split('\n') : valStr;
+
+            // Update Input DOM
+            const input = document.querySelector(`[data-path="${key}"]`);
+            if (input) input.value = valStr;
+            
+            // Visual feedback for dirty state
+            const parentContainer = input ? (input.closest('.editor-group') || input.closest('.form-group')) : null;
+            if (parentContainer) {
+                if (valStr !== change.originalValue) parentContainer.classList.add('field-modified');
+                else parentContainer.classList.remove('field-modified');
+            }
+
+            updateHistoryUI(key);
+            renderVaultItems();
+            updateProposeButtonState();
+        }
+    }
+
+    function updateHistoryUI(key) {
+        // Find the history controls container for this key
+        // IDs are sanitized: key.replace(/[\[\].]/g, '_') -> "history_controls_" + sanitized
+        const sanitizedKey = key.replace(/[\[\].]/g, '_');
+        const container = document.getElementById(`history_${sanitizedKey}`);
+        if (!container) return;
+
+        const change = stagedChanges.get(key);
+        const btnPrev = container.querySelector('.history-prev');
+        const btnNext = container.querySelector('.history-next');
+        const counter = container.querySelector('.history-counter');
+
+        if (!change || change.history.length <= 1) {
+            if (btnPrev) btnPrev.disabled = true;
+            if (btnNext) btnNext.disabled = true;
+            if (counter) counter.innerText = ''; // Hide counter if no history
+            return;
+        }
+
+        if (btnPrev) btnPrev.disabled = (change.currentIndex <= 0);
+        if (btnNext) btnNext.disabled = (change.currentIndex >= change.history.length - 1);
+        if (counter) counter.innerText = `(${change.currentIndex + 1}/${change.history.length})`;
     }
 
     function toggleHistoryVault() {
@@ -342,9 +423,26 @@
                 const displayValue = stagedChange ? (Array.isArray(stagedChange.currentValue) ? stagedChange.currentValue.join('\n') : stagedChange.currentValue) : String(value);
                 const isLong = displayValue.length > 60;
 
+                // Check for history to pre-enable buttons if re-rendering
+                let counterText = '';
+                let prevDisabled = 'disabled';
+                let nextDisabled = 'disabled';
+                if (stagedChange && stagedChange.history && stagedChange.history.length > 1) {
+                    counterText = `(${stagedChange.currentIndex + 1}/${stagedChange.history.length})`;
+                    if (stagedChange.currentIndex > 0) prevDisabled = '';
+                    if (stagedChange.currentIndex < stagedChange.history.length - 1) nextDisabled = '';
+                }
+
                 return `
-                    <div class="editor-group ${stagedChange ? 'field-modified' : ''}" style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.05);">
-                        <label for="${elementId}">${key.replace(/\./g, ' > ').toUpperCase()}</label>
+                    <div class="editor-group ${stagedChange && displayValue !== stagedChange.originalValue ? 'field-modified' : ''}" style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.05);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <label for="${elementId}" style="margin:0;">${key.replace(/\./g, ' > ').toUpperCase()}</label>
+                            <div class="history-controls" id="history_${elementId}">
+                                <button class="history-btn history-prev" onclick="navigateHistory('${fieldKey}', -1)" ${prevDisabled}>&lt;</button>
+                                <span class="history-counter">${counterText}</span>
+                                <button class="history-btn history-next" onclick="navigateHistory('${fieldKey}', 1)" ${nextDisabled}>&gt;</button>
+                            </div>
+                        </div>
                         ${isLong 
                             ? `<textarea id="${elementId}" name="${fieldKey}" rows="4" data-path="${fieldKey}" onchange="handleServiceChange(event, '${fieldKey}', '${lang}', false)">${displayValue}</textarea>` 
                             : `<input id="${elementId}" name="${fieldKey}" type="text" value="${displayValue}" data-path="${fieldKey}" onchange="handleServiceChange(event, '${fieldKey}', '${lang}', false)">`}
@@ -427,9 +525,26 @@
             const displayValue = stagedChange ? (Array.isArray(stagedChange.currentValue) ? stagedChange.currentValue.join('\n') : stagedChange.currentValue) : f.value;
             const elementId = f.key.replace(/[\[\].]/g, '_');
 
+            // History Controls State
+            let counterText = '';
+            let prevDisabled = 'disabled';
+            let nextDisabled = 'disabled';
+            if (stagedChange && stagedChange.history && stagedChange.history.length > 1) {
+                counterText = `(${stagedChange.currentIndex + 1}/${stagedChange.history.length})`;
+                if (stagedChange.currentIndex > 0) prevDisabled = '';
+                if (stagedChange.currentIndex < stagedChange.history.length - 1) nextDisabled = '';
+            }
+
             propertiesHtml += `
-                <div class="form-group ${stagedChange ? 'field-modified' : ''}">
-                    <label for="${elementId}">${f.label}</label>
+                <div class="form-group ${stagedChange && displayValue !== stagedChange.originalValue ? 'field-modified' : ''}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <label for="${elementId}" style="margin:0;">${f.label}</label>
+                        <div class="history-controls" id="history_${elementId}">
+                            <button class="history-btn history-prev" onclick="navigateHistory('${f.key}', -1)" ${prevDisabled}>&lt;</button>
+                            <span class="history-counter">${counterText}</span>
+                            <button class="history-btn history-next" onclick="navigateHistory('${f.key}', 1)" ${nextDisabled}>&gt;</button>
+                        </div>
+                    </div>
                     ${f.type === 'textarea' 
                         ? `<textarea id="${elementId}" name="${f.key}" data-path="${f.key}" rows="4" onchange="handleServiceChange(event, '${f.key}', '${lang}', false)">${displayValue}</textarea>` 
                         : `<input id="${elementId}" name="${f.key}" data-path="${f.key}" type="text" value="${displayValue}" onchange="handleServiceChange(event, '${f.key}', '${lang}', false)">`}
@@ -477,9 +592,26 @@
                 const displayValue = stagedChange ? (Array.isArray(stagedChange.currentValue) ? stagedChange.currentValue.join('\n') : stagedChange.currentValue) : value;
                 const elementId = fieldKey.replace(/[\[\].]/g, '_');
 
+                // History Controls State
+                let counterText = '';
+                let prevDisabled = 'disabled';
+                let nextDisabled = 'disabled';
+                if (stagedChange && stagedChange.history && stagedChange.history.length > 1) {
+                    counterText = `(${stagedChange.currentIndex + 1}/${stagedChange.history.length})`;
+                    if (stagedChange.currentIndex > 0) prevDisabled = '';
+                    if (stagedChange.currentIndex < stagedChange.history.length - 1) nextDisabled = '';
+                }
+
                 return `
-                    <div class="form-group ${stagedChange ? 'field-modified' : ''}" style="margin-bottom: 1rem;">
-                        <label for="${elementId}" style="font-size: 0.65rem;">${label}</label>
+                    <div class="form-group ${stagedChange && displayValue !== stagedChange.originalValue ? 'field-modified' : ''}" style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
+                            <label for="${elementId}" style="font-size: 0.65rem; margin:0;">${label}</label>
+                            <div class="history-controls" id="history_${elementId}" style="margin-left: 0.5rem;">
+                                <button class="history-btn history-prev" onclick="navigateHistory('${fieldKey}', -1)" ${prevDisabled}>&lt;</button>
+                                <span class="history-counter">${counterText}</span>
+                                <button class="history-btn history-next" onclick="navigateHistory('${fieldKey}', 1)" ${nextDisabled}>&gt;</button>
+                            </div>
+                        </div>
                         ${type === 'textarea' 
                             ? `<textarea id="${elementId}" data-path="${fieldKey}" rows="3" onchange="handleServiceChange(event, '${fieldKey}', '${lang}', ${isArray})" style="padding: 0.5rem; font-size: 0.85rem;">${displayValue}</textarea>` 
                             : `<input id="${elementId}" type="text" data-path="${fieldKey}" value="${displayValue}" onchange="handleServiceChange(event, '${fieldKey}', '${lang}', ${isArray})" style="padding: 0.5rem; font-size: 0.85rem;">`}
@@ -795,6 +927,8 @@
                 terminalLines.push({ type: 'info', text: 'Available commands:' });
                 terminalLines.push({ type: 'info', text: '  docker-start  - Launch Docker Desktop app' });
                 terminalLines.push({ type: 'info', text: '  libre-start   - Start LibreTranslate container' });
+                terminalLines.push({ type: 'info', text: '  libre-pause   - Suspend translation engine' });
+                terminalLines.push({ type: 'info', text: '  libre-unpause - Resume translation engine' });
                 terminalLines.push({ type: 'info', text: '  status        - Check infrastructure health' });
                 terminalLines.push({ type: 'info', text: '  sync-verify   - Check missing translation keys' });
                 terminalLines.push({ type: 'info', text: '  backup        - Create a timestamped backup of all.js' });
@@ -819,7 +953,25 @@
                 try {
                     const res = await fetch('/api/container/start', { method: 'POST', body: JSON.stringify({ name: 'libretranslate' }), headers: {'Content-Type': 'application/json'} });
                     const data = await res.json();
-                    terminalLines.push({ type: 'success', text: 'Container start command sent.' });
+                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
+                } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
+                break;
+
+            case 'libre-pause':
+                terminalLines.push({ type: 'info', text: 'Suspending LibreTranslate execution...' });
+                try {
+                    const res = await fetch('/api/container/pause', { method: 'POST', body: JSON.stringify({ name: 'libretranslate' }), headers: {'Content-Type': 'application/json'} });
+                    const data = await res.json();
+                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
+                } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
+                break;
+
+            case 'libre-unpause':
+                terminalLines.push({ type: 'info', text: 'Resuming LibreTranslate execution...' });
+                try {
+                    const res = await fetch('/api/container/unpause', { method: 'POST', body: JSON.stringify({ name: 'libretranslate' }), headers: {'Content-Type': 'application/json'} });
+                    const data = await res.json();
+                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
                 } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
                 break;
 
@@ -829,7 +981,10 @@
                     const res = await fetch('/api/metrics');
                     const data = await res.json();
                     terminalLines.push({ type: 'success', text: `Docker: ${data.dockerOk ? 'ONLINE' : 'OFFLINE'}` });
-                    terminalLines.push({ type: 'success', text: `LibreTranslate: ${data.container?.running ? 'RUNNING' : 'STOPPED'}` });
+                    let engineStatus = 'OFFLINE';
+                    if (data.container?.paused) engineStatus = 'SUSPENDED';
+                    else if (data.container?.running) engineStatus = 'RUNNING';
+                    terminalLines.push({ type: 'success', text: `LibreTranslate: ${engineStatus}` });
                     terminalLines.push({ type: 'success', text: `Memory: ${data.memory?.usedPercent}% usage` });
                 } catch (e) { terminalLines.push({ type: 'error', text: 'Metrics service unreachable.' }); }
                 break;
@@ -899,7 +1054,12 @@
         const data = await res.json();
 
         // 1. Update Health Pulse
-        if (data.container?.running) {
+        if (data.container?.paused) {
+            ring.className = 'status-ring amber';
+            statusText.innerText = 'SUSPENDED';
+            ltPortStatus.innerText = 'PAUSED';
+            ltPortStatus.classList.remove('active');
+        } else if (data.container?.running) {
             ring.className = 'status-ring online';
             statusText.innerText = 'ACTIVE';
             ltPortStatus.innerText = 'ACTIVE';

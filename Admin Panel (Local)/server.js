@@ -35,8 +35,8 @@ function runCmd(cmd, opts = {}) {
 }
 
 async function getContainerInfo(name) {
-  // Fetch Running state, StartedAt, and ID
-  const inspect = await runCmd(`docker inspect --format "{{.State.Running}}||{{.State.StartedAt}}||{{.Id}}" ${name}`);
+  // Fetch Running state, StartedAt, ID, and Paused state
+  const inspect = await runCmd(`docker inspect --format "{{.State.Running}}||{{.State.StartedAt}}||{{.Id}}||{{.State.Paused}}" ${name}`);
   if (!inspect.err && inspect.stdout) {
     const parts = inspect.stdout.trim().split('||');
     return {
@@ -44,6 +44,7 @@ async function getContainerInfo(name) {
       running: parts[0] === 'true',
       startedAt: parts[1] || null,
       id: parts[2] || null,
+      paused: parts[3] === 'true',
       raw: inspect.stdout.trim()
     };
   }
@@ -55,6 +56,7 @@ async function getContainerInfo(name) {
     return {
       exists: true,
       running: status.toLowerCase().startsWith('up'),
+      paused: status.toLowerCase().includes('paused'),
       statusText: status,
       id: id
     };
@@ -73,11 +75,13 @@ app.post('/api/container/start', async (req, res) => {
   const name = req.body.name || 'libretranslate';
   const info = await getContainerInfo(name);
   
-  if (info.exists && info.running) {
+  if (info.exists && info.running && !info.paused) {
     return res.json({ ok: true, alreadyRunning: true, message: `Container '${name}' is already running.` });
   }
 
   let out = await runCmd(`docker start ${name}`);
+  if (info.paused) out = await runCmd(`docker unpause ${name}`);
+
   const updatedInfo = await getContainerInfo(name);
   res.json({ ok: !out.err, cmdOut: out.err ? out.stderr : out.stdout, info: updatedInfo, message: out.err ? 'Failed to start container' : 'Container started successfully.' });
 });
@@ -96,6 +100,36 @@ app.post('/api/container/stop', async (req, res) => {
   let out = await runCmd(`docker stop ${name}`);
   const updatedInfo = await getContainerInfo(name);
   res.json({ ok: !out.err, cmdOut: out.err ? out.stderr : out.stdout, info: updatedInfo, message: out.err ? 'Failed to stop container' : 'Container stopped successfully.' });
+});
+
+app.post('/api/container/pause', async (req, res) => {
+  const name = req.body.name || 'libretranslate';
+  const info = await getContainerInfo(name);
+  if (!info.running) return res.json({ ok: false, message: 'Cannot pause a container that is not running.' });
+  if (info.paused) return res.json({ ok: true, message: 'Container is already paused.' });
+
+  const out = await runCmd(`docker pause ${name}`);
+  res.json({ ok: !out.err, message: out.err ? 'Pause failed' : 'Container execution suspended (PAUSED)' });
+});
+
+app.post('/api/container/unpause', async (req, res) => {
+  const name = req.body.name || 'libretranslate';
+  const info = await getContainerInfo(name);
+
+  if (!info.exists) {
+      return res.json({ ok: false, message: `Container '${name}' does not exist.` });
+  }
+
+  if (!info.running) {
+      return res.json({ ok: false, message: `Container is STOPPED. Use 'libre-start' to launch it.` });
+  }
+
+  if (!info.paused) {
+      return res.json({ ok: true, message: 'Container is already active (not paused).' });
+  }
+
+  const out = await runCmd(`docker unpause ${name}`);
+  res.json({ ok: !out.err, message: out.err ? 'Unpause failed' : 'Container execution resumed (ACTIVE)' });
 });
 
 app.post('/api/container/restart', async (req, res) => {
