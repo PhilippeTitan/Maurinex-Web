@@ -506,13 +506,15 @@ body::before {
   }
   
   .menu-hex {
-    display: block !important;
-    position: absolute;
-    left: 50%;
+    display: flex !important;
+    justify-content: center;
+    position: relative;
+    left: auto;
     top: auto;
-    bottom: -32px;
-    transform: translateX(-50%);
-    z-index: 1255;
+    bottom: auto;
+    transform: none;
+    margin-top: 1rem;
+    z-index: 10;
   }
   
   .site-nav { display: none !important; }
