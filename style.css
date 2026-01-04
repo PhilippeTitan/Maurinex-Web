@@ -482,7 +482,7 @@ body::before {
   body { background: #050505; }
   
   nav {
-    justify-content: space-between;
+    justify-content: center;
     position: relative;
     gap: 0;
     padding-top: 1.5rem;
