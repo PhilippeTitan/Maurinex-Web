@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgical Review Station — Maurinex</title>
+    <link rel="stylesheet" href="admin-proposals.css">
+</head>
+<body class="admin-body">
+
+    <div id="proposal-review-container" class="container">
+        <!-- QUEUE NAVIGATION HUD -->
+        <header class="queue-hud">
+            <div class="hud-progress">
+                <span class="progress-label">Queue Progress</span>
+                <div class="progress-bar-container">
+                    <div id="queueProgressBar" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="queueCounterDisplay" class="progress-label">0 / 0</span>
+            </div>
+            <div class="hud-actions">
+                <button class="action-button" style="background: rgba(255,255,255,0.05); padding: 0.5rem 1.25rem; font-size: 0.7rem;" onclick="bulkApprove()">Bulk Approve</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="proposal-key-display">
+                <span id="activeKeyBreadcrumb" class="key-breadcrumb">---</span>
+            </div>
+
+            <div id="proposal-review-content">
+                <!-- Comparison Matrix will be rendered here -->
+            </div>
+        </main>
+
+        <div class="modal-footer">
+            <button id="cancel-review-button" class="action-button delete">Abort Review</button>
+            <button id="commit-approved-button" class="action-button save">Commit & Next Item</button>
+        </div>
+    </div>
+
+    <script src="all.js"></script>
+    <script src="admin-proposals.js"></script>
+</body>
+</html>

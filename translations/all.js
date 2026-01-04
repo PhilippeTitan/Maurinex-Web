@@ -1,3 +1,8 @@
+/**
+ * Maurinex Translation & Service Data
+ * Synchronized: EN, ES, FR
+ */
+
 window.MaurinexTranslations = {
   "translations": {
     "en": {
@@ -134,7 +139,7 @@ window.MaurinexTranslations = {
             "summary": "Logo suites, brand identity, physical media."
           }
         ],
-        "category_title": "Love & Identity"
+        "category_title": "Creativity & Identity"
       },
       {
         "icon": "💻",
@@ -299,7 +304,7 @@ window.MaurinexTranslations = {
             "summary": "Conjuntos de logos, identidad de marca, material impreso."
           }
         ],
-        "category_title": "Amor e identidad"
+        "category_title": "Creativo e Identidad"
       },
       {
         "icon": "💻",
@@ -464,7 +469,7 @@ window.MaurinexTranslations = {
             "summary": "Suites de logos, identité de marque, supports imprimés."
           }
         ],
-        "category_title": "Aimer & Identité"
+        "category_title": "Création & Identité"
       },
       {
         "icon": "💻",
