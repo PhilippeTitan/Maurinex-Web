@@ -183,6 +183,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                     sessionStorage.removeItem('translationProposalQueue');
                     sessionStorage.removeItem('proposalTotalCount');
                     await showHudToast('Sync Complete: All proposals committed', '🛰️');
+                    
+                    // Auto-cleanup by default
+                    try {
+                        await fetch('/api/translations/cleanup-backups', { method: 'POST' });
+                    } catch (e) {
+                        console.error('Auto-cleanup failed:', e);
+                    }
+
                     window.location.href = '/?hard-refresh=' + Date.now();
                 }
             } catch (err) {

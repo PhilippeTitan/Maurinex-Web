@@ -132,9 +132,22 @@ window.MaurinexTranslations = {
               "Full package: $150–250"
             ],
             "summary": "Logo suites, brand identity, physical media."
+          },
+          {
+            "h3": "Test 1",
+            "summary": "tes",
+            "subtitle": "test",
+            "badge": "Popular",
+            "priceRanges": [
+              "1$",
+              "2$"
+            ],
+            "features": [
+              "ig"
+            ]
           }
         ],
-        "category_title": "Love & Identity"
+        "category_title": "Creativity & Identity"
       },
       {
         "icon": "💻",
@@ -297,9 +310,22 @@ window.MaurinexTranslations = {
               "Paquete completo: $150–250"
             ],
             "summary": "Conjuntos de logos, identidad de marca, material impreso."
+          },
+          {
+            "h3": "Prueba 1",
+            "summary": "tes",
+            "subtitle": "prueba",
+            "badge": "Popular",
+            "priceRanges": [
+              "1 dólar",
+              "2 dólares"
+            ],
+            "features": [
+              "ig"
+            ]
           }
         ],
-        "category_title": "Amor e identidad"
+        "category_title": "Creativo e Identidad"
       },
       {
         "icon": "💻",
@@ -462,9 +488,22 @@ window.MaurinexTranslations = {
               "Package complet : 150–250 $"
             ],
             "summary": "Suites de logos, identité de marque, supports imprimés."
+          },
+          {
+            "h3": "Essai 1",
+            "summary": "t es",
+            "subtitle": "essai",
+            "badge": "Populaire",
+            "priceRanges": [
+              "1$",
+              "2$"
+            ],
+            "features": [
+              "ig"
+            ]
           }
         ],
-        "category_title": "Amour & identité"
+        "category_title": "Création & Identité"
       },
       {
         "icon": "💻",

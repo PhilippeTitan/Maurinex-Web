@@ -550,6 +550,23 @@ app.get('/api/translations/current', (req, res) => {
   }
 });
 
+app.post('/api/translations/cleanup-backups', (req, res) => {
+  try {
+    const allJsPath = path.join(__dirname, '..', 'translations', 'all.js');
+    const backupPath = allJsPath + '.bak';
+    
+    if (fs.existsSync(backupPath)) {
+      fs.unlinkSync(backupPath);
+      console.log('[CLEANUP] Backup file deleted.');
+      res.json({ ok: true, message: 'Backup file removed successfully.' });
+    } else {
+      res.json({ ok: true, message: 'No backup file found to delete.' });
+    }
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 const START_PORT = parseInt(process.env.PORT, 10) || 3000;
 
 function tryListen(port, maxAttempts = 10) {

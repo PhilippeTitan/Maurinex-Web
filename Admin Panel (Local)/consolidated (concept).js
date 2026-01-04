@@ -454,78 +454,54 @@
 
     function renderDetailCardsFromData(cardsData, catIndex) {
         if (!Array.isArray(cardsData)) return '<div class="empty-state">No services found.</div>';
-        return cardsData.map((card, index) => `
-            <article class="detail-card admin-editable-card" data-card-index="${index}" onclick="handleDetailCardClick(event, ${catIndex}, ${index})">
-                <div class="detail-card-header">
-                    <div class="detail-icon">${card.icon || '✦'}</div>
-                    <div class="detail-title-section"><h3>${card.h3 || ''}</h3><div class="detail-subtitle">${card.subtitle || ''}</div></div>
-                    ${card.badge ? `<div class="detail-badge">${card.badge}</div>` : ''}
-                </div>
-                <p>${card.summary || card.description || ''}</p>
-                <div class="admin-detail-card-actions">
-                    <button class="action-button save" onclick="openServiceEditModal(${catIndex}, ${index})">Edit Details</button>
-                    <button class="action-button delete" onclick="deleteService(${catIndex}, ${index})">Delete</button>
-                </div>
-            </article>`).join('');
+        const lang = 'en';
+
+        return cardsData.map((card, index) => {
+            const serviceKeyPrefix = `serviceDetails.${lang}[${catIndex}].services[${index}]`;
+            
+            // Helper to generate an inline field
+            const getField = (subKey, label, value, type = 'text', isArray = false) => {
+                const fieldKey = `${serviceKeyPrefix}.${subKey}`;
+                const stagedChange = stagedChanges.get(fieldKey);
+                const displayValue = stagedChange ? (Array.isArray(stagedChange.currentValue) ? stagedChange.currentValue.join('\n') : stagedChange.currentValue) : value;
+                const elementId = fieldKey.replace(/[\[\].]/g, '_');
+
+                return `
+                    <div class="form-group ${stagedChange ? 'field-modified' : ''}" style="margin-bottom: 1rem;">
+                        <label for="${elementId}" style="font-size: 0.65rem;">${label}</label>
+                        ${type === 'textarea' 
+                            ? `<textarea id="${elementId}" data-path="${fieldKey}" rows="3" onchange="handleServiceChange(event, '${fieldKey}', '${lang}', ${isArray})" style="padding: 0.5rem; font-size: 0.85rem;">${displayValue}</textarea>` 
+                            : `<input id="${elementId}" type="text" data-path="${fieldKey}" value="${displayValue}" onchange="handleServiceChange(event, '${fieldKey}', '${lang}', ${isArray})" style="padding: 0.5rem; font-size: 0.85rem;">`}
+                    </div>`;
+            };
+
+            return `
+                <article class="detail-card admin-editable-card" style="padding: 1.5rem; margin-bottom: 2rem; border-left: 4px solid #ff8c00; text-align: left; position: relative;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="card-column">
+                            ${getField('icon', 'Icon', card.icon || '✦')}
+                            ${getField('h3', 'Title', card.h3 || '')}
+                            ${getField('subtitle', 'Subtitle', card.subtitle || '')}
+                            ${getField('badge', 'Badge', card.badge || '')}
+                        </div>
+                        <div class="card-column">
+                            ${getField('summary', 'Summary', card.summary || '', 'textarea')}
+                            ${getField('description', 'Full Description', card.description || '', 'textarea')}
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                        ${getField('features', 'Features (one per line)', (card.features || []).join('\n'), 'textarea', true)}
+                        ${getField('priceRanges', 'Prices (one per line)', (card.priceRanges || []).join('\n'), 'textarea', true)}
+                    </div>
+                    <div class="admin-detail-card-actions" style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                        <button class="action-button delete" onclick="deleteService(${catIndex}, ${index})">Delete Service</button>
+                    </div>
+                </article>`;
+        }).join('');
     }
 
     function handleDetailCardClick(event, catIndex, serviceIndex) {
-        if (event.target.closest('.action-button')) return;
-        if (isEditModeActive) openServiceEditModal(catIndex, serviceIndex);
-    }
-
-    // --- 7. Secondary Modal Logic ---
-
-    function openServiceEditModal(catIndex, serviceIndex) {
-        const lang = 'en';
-        const service = serviceDetailsData[lang][catIndex].services[serviceIndex];
-        if (!service) return;
-
-        const modal = document.getElementById('serviceEditModal');
-        const backdrop = document.getElementById('serviceEditBackdrop');
-        const editContent = document.getElementById('serviceEditContent');
-        
-        document.getElementById('serviceEditTitle').textContent = `Edit Service: ${service.h3 || 'New Service'}`;
-        if (editContent) editContent.innerHTML = '';
-
-        const fields = [
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].icon`, label: 'Icon', value: service.icon },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].h3`, label: 'Title', value: service.h3 },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].subtitle`, label: 'Subtitle', value: service.subtitle },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].summary`, label: 'Summary', value: service.summary, type: 'textarea' },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].badge`, label: 'Badge', value: service.badge },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].description`, label: 'Description', value: service.description, type: 'textarea' },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].features`, label: 'Features', value: (service.features || []).join(', '), type: 'textarea', isArray: true },
-            { key: `serviceDetails.${lang}[${catIndex}].services[${serviceIndex}].priceRanges`, label: 'Price Ranges', value: (service.priceRanges || []).join('\n'), type: 'textarea', isArray: true }
-        ];
-
-        fields.forEach(f => {
-            const stagedChange = stagedChanges.get(f.key);
-            const displayValue = stagedChange ? (Array.isArray(stagedChange.currentValue) ? stagedChange.currentValue.join('\n') : stagedChange.currentValue) : f.value;
-            const elementId = f.key.replace(/[[\]\.]/g, '_');
-
-            if (editContent) {
-                editContent.innerHTML += `
-                    <div class="form-group ${stagedChange ? 'field-modified' : ''}">
-                        <label for="${elementId}">${f.label}</label>
-                        ${f.type === 'textarea' 
-                            ? `<textarea id="${elementId}" name="${f.key}" data-path="${f.key}" rows="4" onchange="handleServiceChange(event, '${f.key}', '${lang}', ${f.isArray || false})">${displayValue}</textarea>` 
-                            : `<input id="${elementId}" name="${f.key}" data-path="${f.key}" type="text" value="${displayValue}" onchange="handleServiceChange(event, '${f.key}', '${lang}', ${f.isArray || false})">`}
-                    </div>`;
-            }
-        });
-
-        modal.style.display = 'flex';
-        backdrop.style.display = 'block';
-        setTimeout(() => { modal.classList.add('active'); backdrop.classList.add('active'); }, 10);
-    }
-
-    function closeServiceEditModal() {
-        const modal = document.getElementById('serviceEditModal');
-        const backdrop = document.getElementById('serviceEditBackdrop');
-        modal.classList.remove('active');
-        backdrop.classList.remove('active');
-        setTimeout(() => { modal.style.display = 'none'; backdrop.style.display = 'none'; }, 400);
+        // No-op: Inline editing replaces click-to-modal logic
     }
 
     // --- 8. Data Modification Helpers ---
@@ -660,8 +636,9 @@
 
     function deleteService(catIndex, serviceIndex) {
         if (confirm('Delete service?')) {
-            Object.keys(serviceDetailsData).forEach(l => serviceDetailsData[l][catIndex].services.splice(serviceIndex, 1));
-            closeServiceEditModal(); openDetail(catIndex);
+            // EN LAW: Targeted deletion
+            serviceDetailsData['en'][catIndex].services.splice(serviceIndex, 1);
+            openDetail(catIndex); // Re-render the list
         }
     }
 
