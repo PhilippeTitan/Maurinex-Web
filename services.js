@@ -680,8 +680,18 @@
       backdropParent: null,
       backdropNext: null
     };
+    let lastRenderedLang = null;
+
     async function renderMobileDetailCards(lang) {
       console.log("[renderMobileDetailCards] START: Rendering for language '" + lang + "'");
+      
+      // GUARD: If already rendered for this lang, don't nuke and rebuild (prevents scroll reset)
+      const existing = document.querySelector('.mobile-detail-cards');
+      if (existing && lang === lastRenderedLang) {
+        console.log("[renderMobileDetailCards] Already rendered for " + lang + ", skipping rebuild.");
+        return;
+      }
+
       if (!window.matchMedia) {
         console.log("[renderMobileDetailCards] No window.matchMedia, exiting.");
         return;
@@ -757,6 +767,9 @@
       main.appendChild(mobileDetailContainer);
       mobileDetailContainer.offsetHeight;
       mobileDetailContainer.style.display = 'block';
+      
+      lastRenderedLang = lang; // Mark as rendered
+
       console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
       console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
     }
@@ -764,6 +777,7 @@
     function teardownMobileDetailCards() {
       const existing = document.querySelector('.mobile-detail-cards');
       if (existing) existing.remove();
+      lastRenderedLang = null; // Reset tracking
       if (window.detached.cards) {
         try {
           if (window.detached.cardsNext) window.detached.cardsParent.insertBefore(window.detached.cards, window.detached.cardsNext);
@@ -792,8 +806,13 @@
         window.detached.backdropNext = null;
       }
     }
+    let lastWidth = window.innerWidth;
     let resizeTimer;
     window.addEventListener('resize', () => {
+      const currentWidth = window.innerWidth;
+      if (currentWidth === lastWidth) return; // Ignore height-only resizes (like URL bar toggling)
+      lastWidth = currentWidth;
+
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         const currentLang = window.getSavedLang() || 'fr';
