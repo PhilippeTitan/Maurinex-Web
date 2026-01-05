@@ -376,7 +376,20 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "STREAMING BUNDLE",
-        "title": "STREAMING BUNDLE"
+        "title": "STREAMING BUNDLE",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "es": [
@@ -627,7 +640,20 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "ESTREAMIENTO BUNDO",
-        "title": ""
+        "title": "",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "fr": [
@@ -878,7 +904,20 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "STREAMING BUNDLE",
-        "title": ""
+        "title": "",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ]
   }
