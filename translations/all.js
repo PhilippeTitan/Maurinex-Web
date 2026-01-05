@@ -188,7 +188,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Video Editing Suite - Standard",
-            "subtitle": "",
+            "subtitle": "Clean cuts and standard delivery",
             "summary": "",
             "badge": "",
             "description": "",
@@ -259,7 +259,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de edición de vídeo - Estándar",
-            "subtitle": "",
+            "subtitle": "Cortes limpios y entrega estándar",
             "summary": "",
             "badge": "",
             "description": "",
@@ -330,7 +330,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de montage vidéo - Standard",
-            "subtitle": "",
+            "subtitle": "Coupes propres et livraison standard",
             "summary": "",
             "badge": "",
             "description": "",
