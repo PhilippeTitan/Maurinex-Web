@@ -226,7 +226,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "title": "Video Editing Bundle"
       }
     ],
     "es": [
@@ -327,7 +328,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "title": "Edición de vídeo Bundle"
       }
     ],
     "fr": [
@@ -428,7 +430,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "title": "Configuration vidéo"
       }
     ]
   }
