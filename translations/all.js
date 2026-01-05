@@ -401,7 +401,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Streaming Setup – Multi-Source",
-            "subtitle": "",
+            "subtitle": "Streaming systems with multiple inputs",
             "summary": "",
             "badge": "",
             "description": "",
@@ -685,7 +685,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Configuración de streaming – Multi-Fuente",
-            "subtitle": "",
+            "subtitle": "Sistemas de transmisión con múltiples entradas",
             "summary": "",
             "badge": "",
             "description": "",
@@ -969,7 +969,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Configuration de streaming – Multi-Source",
-            "subtitle": "",
+            "subtitle": "Systèmes de streaming avec entrées multiples",
             "summary": "",
             "badge": "",
             "description": "",
