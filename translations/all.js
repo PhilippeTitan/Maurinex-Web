@@ -379,7 +379,7 @@ window.MaurinexTranslations = {
         "title": "STREAMING BUNDLE",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎥",
             "h3": "Streaming Setup – Simple",
             "subtitle": "Single-stream, low-complexity configuration",
             "summary": "We assess your existing equipment and configure a simple, reliable streaming system that’s easy to operate.",
@@ -672,7 +672,7 @@ window.MaurinexTranslations = {
         "title": "",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎥",
             "h3": "Configuración de streaming – Simple",
             "subtitle": "Configuración sencilla de baja complejidad",
             "summary": "Evaluamos su equipo existente y configuramos un sistema de streaming simple y fiable que es fácil de operar.",
@@ -965,7 +965,7 @@ window.MaurinexTranslations = {
         "title": "",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎥",
             "h3": "Configuration de streaming – Simple",
             "subtitle": "Configuration à flux unique, faible complexité",
             "summary": "Nous évaluons votre équipement existant et configureons un système de streaming simple et fiable qui est facile à utiliser.",
