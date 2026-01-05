@@ -175,51 +175,6 @@ window.MaurinexTranslations = {
         "category_title": "Creative & Identity"
       },
       {
-        "icon": "💻",
-        "title": "Development & Infrastructure",
-        "subtitle": "Web & Technical Solutions",
-        "description": "Technical foundations and custom web builds for business and events.",
-        "services": [
-          {
-            "icon": "🌐",
-            "h3": "Web & Apps",
-            "subtitle": "Digital Solutions",
-            "badge": "Popular",
-            "description": "Custom development of pages, apps, and automated workflows.",
-            "features": [
-              "Landing & Event pages",
-              "Interactive apps",
-              "QR integration",
-              "Automation scripts"
-            ],
-            "priceRanges": [
-              "Landing page: $150–300",
-              "Dashboard/App: $400–600+",
-              "Automation: $30–50/hr"
-            ],
-            "summary": "Landing pages, event apps, QR integration."
-          },
-          {
-            "icon": "⚙️",
-            "h3": "Technical / On-Site",
-            "subtitle": "Hardware & Config",
-            "description": "On-site setup and technical management for hardware and AV equipment.",
-            "features": [
-              "Device configuration",
-              "Event tech management",
-              "AV setup",
-              "QA Diagnostics"
-            ],
-            "priceRanges": [
-              "Technical: $50–70/hr",
-              "Day Rate: $120–150"
-            ],
-            "summary": "Device setup, AV management, QA testing."
-          }
-        ],
-        "category_title": "Development & Infrastructure"
-      },
-      {
         "category_title": "STREAMING BUNDLE",
         "title": "STREAMING BUNDLE",
         "services": [
@@ -315,51 +270,6 @@ window.MaurinexTranslations = {
         "category_title": "Creativo e Identidad"
       },
       {
-        "icon": "💻",
-        "title": "Desarrollo e Infraestructura",
-        "subtitle": "Soluciones Web y Técnicas",
-        "description": "Bases técnicas y desarrollos web a medida para empresas y eventos.",
-        "services": [
-          {
-            "icon": "🌐",
-            "h3": "Web y Apps",
-            "subtitle": "Soluciones Digitales",
-            "badge": "Popular",
-            "description": "Desarrollo de páginas, apps y flujos de trabajo automatizados.",
-            "features": [
-              "Landing pages",
-              "Apps para eventos",
-              "Integración QR",
-              "Automatización"
-            ],
-            "priceRanges": [
-              "Landing page: $150–300",
-              "App evento: $400–600+",
-              "Automatización: $30–50/h"
-            ],
-            "summary": "Landing pages, apps para eventos, integración QR."
-          },
-          {
-            "icon": "⚙️",
-            "h3": "Técnico / In Situ",
-            "subtitle": "Hardware y Config",
-            "description": "Configuración y gestión técnica de equipos y sistemas AV.",
-            "features": [
-              "Config. de dispositivos",
-              "Gestión tech eventos",
-              "Montaje AV",
-              "Diagnósticos QA"
-            ],
-            "priceRanges": [
-              "Técnico: $50–70/h",
-              "Día completo: $120–150"
-            ],
-            "summary": "Configuración de equipos, gestión AV, pruebas QA."
-          }
-        ],
-        "category_title": "Development \" Infrastructure"
-      },
-      {
         "category_title": "ESTREAMIENTO BUNDO",
         "title": "ESTREAMIENTO BUNDO",
         "services": [
@@ -453,51 +363,6 @@ window.MaurinexTranslations = {
           }
         ],
         "category_title": "Création & Identité"
-      },
-      {
-        "icon": "💻",
-        "title": "Développement & Infrastructure",
-        "subtitle": "Solutions Web & Techniques",
-        "description": "Fondations techniques et développements web sur mesure.",
-        "services": [
-          {
-            "icon": "🌐",
-            "h3": "Web & Apps",
-            "subtitle": "Solutions Numériques",
-            "badge": "Populaire",
-            "description": "Développement de pages, d'applications et de workflows automatisés.",
-            "features": [
-              "Landing & Event pages",
-              "Apps interactives",
-              "Intégration QR",
-              "Automatisation"
-            ],
-            "priceRanges": [
-              "Landing page : 150–300 $",
-              "App événement : 400–600 $+",
-              "Automatisation : 30–50 $/h"
-            ],
-            "summary": "Landing pages, apps événements, intégration QR."
-          },
-          {
-            "icon": "⚙️",
-            "h3": "Technique / Sur Site",
-            "subtitle": "Hardware & Config",
-            "description": "Installation sur site et gestion technique des équipements AV.",
-            "features": [
-              "Configuration appareils",
-              "Gestion tech événement",
-              "Installation AV",
-              "Diagnostics QA"
-            ],
-            "priceRanges": [
-              "Technique : 50–70 $/h",
-              "Tarif Journée : 120–150 $"
-            ],
-            "summary": "Config appareils, gestion AV, tests QA."
-          }
-        ],
-        "category_title": "Développement et infrastructures"
       },
       {
         "category_title": "BUDGET DE STRUCTURE",
