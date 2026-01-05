@@ -212,7 +212,14 @@ window.MaurinexTranslations = {
             "summary": "Advanced editing with motion graphics and sound design for maximum audience retention.",
             "badge": "High Engagement",
             "description": "Designed for promotional videos and social media growth, this service uses fast-paced cutting, custom transitions, and visual effects to keep viewers engaged. We optimize the content for specific platforms (TikTok/Reels vs. YouTube) and include advanced sound design to make the visuals pop.",
-            "features": [],
+            "features": [
+              "Multi-cam syncing and editing",
+              "Advanced Motion Graphics & VFX",
+              "Dynamic sound design and SFX",
+              "Social media formatting (9:16 & 1:1 versions)",
+              "Burned-in captions/subtitles",
+              "Story-driven pacing and narrative flow"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -303,7 +310,14 @@ window.MaurinexTranslations = {
             "summary": "Edición avanzada con gráficos de movimiento y diseño de sonido para la máxima retención de audiencia.",
             "badge": "Alta participación",
             "description": "Diseñado para vídeos promocionales y crecimiento de redes sociales, este servicio utiliza corte rápido, transiciones personalizadas y efectos visuales para mantener a los espectadores comprometidos. Optimizamos el contenido para plataformas específicas (TikTok/Reels vs. YouTube) e incluimos un diseño de sonido avanzado para que las visuales aparezcan.",
-            "features": [],
+            "features": [
+              "Multi-cam sincronización y edición",
+              "Gráficos avanzados de movimiento & VFX",
+              "Diseño de sonido dinámico y SFX",
+              "Formato de los medios sociales (9:16 > 1:1 versiones)",
+              "Subtítulos y subtítulos quemados",
+              "Trayectoria y flujo narrativo"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -394,7 +408,14 @@ window.MaurinexTranslations = {
             "summary": "Édition avancée avec des graphiques de mouvement et la conception du son pour une rétention maximale du public.",
             "badge": "Engagement élevé",
             "description": "Conçu pour les vidéos promotionnelles et la croissance des médias sociaux, ce service utilise des coupes rapides, des transitions personnalisées et des effets visuels pour garder les téléspectateurs engagés. Nous optimisons le contenu pour des plateformes spécifiques (TikTok/Reels vs. YouTube) et incluons un design sonore avancé pour faire apparaître les visuels.",
-            "features": [],
+            "features": [
+              "Synchronisation et édition multicam",
+              "Graphisme de mouvement avancé & VFX",
+              "Conception sonore dynamique et SFX",
+              "Formatage des médias sociaux (9:16 & 1:1 versions)",
+              "Sous-titres ou sous-titres gravés",
+              "Paçage et flux narratif inspirés par l'histoire"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
