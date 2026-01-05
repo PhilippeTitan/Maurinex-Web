@@ -208,7 +208,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Video Editing Suite - Advanced",
-            "subtitle": "",
+            "subtitle": "High-impact social and promo content",
             "summary": "",
             "badge": "",
             "description": "",
@@ -299,7 +299,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Video Editing Suite - Advanced",
-            "subtitle": "",
+            "subtitle": "Contenido social y promo de alto impacto",
             "summary": "",
             "badge": "",
             "description": "",
@@ -390,7 +390,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de montage vidéo - Avancé",
-            "subtitle": "",
+            "subtitle": "Contenu social et promotionnel à impact élevé",
             "summary": "",
             "badge": "",
             "description": "",
