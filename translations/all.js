@@ -376,7 +376,7 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "STREAMING BUNDLE",
-        "title": "Services are based on the client’s existing equipment. No hardware is sold or included.",
+        "title": "STREAMING BUNDLE",
         "services": [
           {
             "icon": "🎥",
@@ -671,7 +671,7 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "ESTREAMIENTO BUNDO",
-        "title": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.",
+        "title": "ESTREAMIENTO BUNDO",
         "services": [
           {
             "icon": "🎥",
@@ -966,7 +966,7 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "STREAMING BUNDLE",
-        "title": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.",
+        "title": "STREAMING BUNDLE",
         "services": [
           {
             "icon": "🎥",
