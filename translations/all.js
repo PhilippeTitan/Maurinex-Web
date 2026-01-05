@@ -199,7 +199,10 @@ window.MaurinexTranslations = {
               "Standard text overlays (Names/Titles)",
               "Final delivery in 1080p/4K"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$30–50/hr",
+              "Project Base: $100+"
+            ],
             "_is_new": true
           }
         ]
@@ -276,7 +279,10 @@ window.MaurinexTranslations = {
               "Superposiciones de texto estándar (Names/Titles)",
               "Entrega final en 1080p/4K"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "30 a 50 horas",
+              "Base de proyectos: $100+"
+            ],
             "_is_new": true
           }
         ]
@@ -353,7 +359,10 @@ window.MaurinexTranslations = {
               "Superpositions de texte standard (noms/titres)",
               "Livraison finale en 1080p/4K"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "30 à 50 $/heure",
+              "Base du projet : 100 $ +"
+            ],
             "_is_new": true
           }
         ]
