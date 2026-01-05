@@ -393,7 +393,9 @@ window.MaurinexTranslations = {
               "Single-camera stream setup",
               "Local recording configuration"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$140 - $180"
+            ],
             "_is_new": true
           }
         ]
@@ -664,7 +666,9 @@ window.MaurinexTranslations = {
               "Configuración de flujo de cámara única",
               "Configuración de grabación local"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$140 - $180"
+            ],
             "_is_new": true
           }
         ]
@@ -935,7 +939,9 @@ window.MaurinexTranslations = {
               "Configuration du flux monocaméra",
               "Configuration d'enregistrement local"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "140 - 180 dollars"
+            ],
             "_is_new": true
           }
         ]
