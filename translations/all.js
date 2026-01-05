@@ -220,7 +220,10 @@ window.MaurinexTranslations = {
               "Burned-in captions/subtitles",
               "Story-driven pacing and narrative flow"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Base $200 (≤5 min) +$15 / 5 min additional",
+              "Custom VFX: Quote required"
+            ],
             "_is_new": true
           }
         ]
@@ -318,7 +321,10 @@ window.MaurinexTranslations = {
               "Subtítulos y subtítulos quemados",
               "Trayectoria y flujo narrativo"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Base $200 (≤5 min) +$15 / 5 min adicional",
+              "VFX personalizado: presupuesto requerido"
+            ],
             "_is_new": true
           }
         ]
@@ -416,7 +422,10 @@ window.MaurinexTranslations = {
               "Sous-titres ou sous-titres gravés",
               "Paçage et flux narratif inspirés par l'histoire"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Base 200 $ (=5 min) +15 $ / 5 min supplémentaire",
+              "VFX personnalisé: Citation requise"
+            ],
             "_is_new": true
           }
         ]
