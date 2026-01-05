@@ -405,7 +405,14 @@ window.MaurinexTranslations = {
             "summary": "For setups involving multiple cameras and/or microphones, we design and configure a structured, professional streaming workflow.",
             "badge": "Higher Complexity",
             "description": "This service is built for couples, co-hosts, or creators using more than one audio or video source. We analyze your current equipment, decide the optimal setup, and configure your streaming system to handle multiple inputs smoothly while remaining manageable during live sessions.",
-            "features": [],
+            "features": [
+              "Equipment assessment and setup strategy",
+              "Advanced OBS configuration",
+              "Multi-microphone audio routing and balancing",
+              "Multi-camera stream setup",
+              "Scene logic and switching workflow",
+              "Operational guidance and best practices"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -689,7 +696,14 @@ window.MaurinexTranslations = {
             "summary": "Para configuraciones con múltiples cámaras y/o micrófonos, diseñamos y configuramos un flujo de trabajo de streaming estructurado y profesional.",
             "badge": "Complejidad superior",
             "description": "Este servicio se construye para parejas, co-hosts o creadores usando más de una fuente de audio o vídeo. Analizamos su equipo actual, decidimos la configuración óptima y configuramos su sistema de streaming para manejar múltiples entradas sin problemas mientras se mantiene manejable durante sesiones en vivo.",
-            "features": [],
+            "features": [
+              "Estrategia de evaluación y configuración del equipo",
+              "Configuración avanzada de OBS",
+              "Multimicrofono de audio enrutamiento y equilibrio",
+              "Configuración de flujo multi-camera",
+              "Scene logic and switching workflow",
+              "Orientación operacional y mejores prácticas"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -973,7 +987,14 @@ window.MaurinexTranslations = {
             "summary": "Pour les configurations impliquant plusieurs caméras et/ou microphones, nous concevons et configureons un flux de travail structuré et professionnel.",
             "badge": "Complexité supérieure",
             "description": "Ce service est conçu pour les couples, les co-hôtes ou les créateurs utilisant plus d'une source audio ou vidéo. Nous analysons votre équipement actuel, décidons de la configuration optimale et configureons votre système de streaming pour gérer facilement plusieurs entrées tout en restant gérable pendant les sessions en direct.",
-            "features": [],
+            "features": [
+              "Évaluation de l'équipement et stratégie d'installation",
+              "Configuration OBS avancée",
+              "Routage audio multi-microphone et équilibre",
+              "Configuration du flux multicaméra",
+              "Scène logique et changement de flux de travail",
+              "Orientation opérationnelle et meilleures pratiques"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
