@@ -204,6 +204,17 @@ window.MaurinexTranslations = {
               "Project Base: $100+"
             ],
             "_is_new": true
+          },
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
           }
         ]
       }
@@ -284,6 +295,17 @@ window.MaurinexTranslations = {
               "Base de proyectos: $100+"
             ],
             "_is_new": true
+          },
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
           }
         ]
       }
@@ -363,6 +385,17 @@ window.MaurinexTranslations = {
               "30 à 50 $/heure",
               "Base du projet : 100 $ +"
             ],
+            "_is_new": true
+          },
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
             "_is_new": true
           }
         ]
