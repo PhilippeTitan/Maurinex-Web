@@ -418,7 +418,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "subtitle": "Streaming Service"
       }
     ],
     "es": [
@@ -711,7 +712,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "subtitle": "Servicio de racionalización"
       }
     ],
     "fr": [
@@ -1004,7 +1006,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "subtitle": "Service de streaming"
       }
     ]
   }
