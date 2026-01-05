@@ -192,7 +192,13 @@ window.MaurinexTranslations = {
             "summary": "Professional assembly of your footage into a polished, ready-to-use video.",
             "badge": "Clean cuts and standard delivery",
             "description": "This service is for clients who have the footage but need it organized into a cohesive story. We focus on clean transitions, audio balancing, and color correction to ensure a professional look without unnecessary complexity. Perfect for internal meetings, basic vlogs, or simple presentations.",
-            "features": [],
+            "features": [
+              "Footage organization and culling",
+              "Basic color grading",
+              "Audio noise reduction and leveling Royalty-free background music integration",
+              "Standard text overlays (Names/Titles)",
+              "Final delivery in 1080p/4K"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -263,7 +269,13 @@ window.MaurinexTranslations = {
             "summary": "Montaje profesional de sus imágenes en un video pulido y listo para usar.",
             "badge": "Cortes limpios y entrega estándar",
             "description": "Este servicio es para clientes que tienen las imágenes pero lo necesitan organizado en una historia cohesiva. Nos centramos en transiciones limpias, equilibrio de audio y corrección de color para asegurar un aspecto profesional sin complejidad innecesaria. Perfecto para reuniones internas, vlogs básicos o presentaciones simples.",
-            "features": [],
+            "features": [
+              "Footage organization and culling",
+              "Color básico",
+              "Reducción de ruido y nivelación de la integración de música de fondo libre de Royalty",
+              "Superposiciones de texto estándar (Names/Titles)",
+              "Entrega final en 1080p/4K"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -334,7 +346,13 @@ window.MaurinexTranslations = {
             "summary": "Montage professionnel de vos images dans une vidéo polie et prête à l'emploi.",
             "badge": "Coupes propres et livraison standard",
             "description": "Ce service s'adresse aux clients qui ont l'image mais qui en ont besoin pour une histoire cohésive. Nous nous concentrons sur les transitions propres, l'équilibrage audio et la correction de couleur pour assurer un look professionnel sans complexité inutile. Parfait pour les réunions internes, les vlogs de base ou les présentations simples.",
-            "features": [],
+            "features": [
+              "Organisation du pied et abattage",
+              "Classement de base des couleurs",
+              "Réduction du bruit audio et nivellement Intégration de musique de fond sans droits",
+              "Superpositions de texte standard (noms/titres)",
+              "Livraison finale en 1080p/4K"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
