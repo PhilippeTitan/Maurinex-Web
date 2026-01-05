@@ -380,7 +380,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Streaming Setup – Simple",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -644,7 +644,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Configuración de streaming – Simple",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -908,7 +908,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Configuration de streaming – Simple",
             "subtitle": "",
             "summary": "",
             "badge": "",
