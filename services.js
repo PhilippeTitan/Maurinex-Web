@@ -26,6 +26,7 @@
     if (!container) return;
     container.innerHTML = '';
     serviceDetails.forEach((category, index) => {
+      if (!category) return;
       const cardEl = document.createElement('div');
       cardEl.className = 'service-card';
       cardEl.dataset.index = index;
@@ -713,6 +714,7 @@
       }
       const cardsFlat = [];
       dets.forEach(section => {
+        if (!section) return;
         const iconFallback = section.icon || '';
         (Array.isArray(section.services) ? section.services : []).forEach(svc => {
           // CONTENT GUARD: Skip if no title or description
