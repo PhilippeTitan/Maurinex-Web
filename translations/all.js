@@ -211,7 +211,7 @@ window.MaurinexTranslations = {
             "subtitle": "High-impact social and promo content",
             "summary": "Advanced editing with motion graphics and sound design for maximum audience retention.",
             "badge": "High Engagement",
-            "description": "",
+            "description": "Designed for promotional videos and social media growth, this service uses fast-paced cutting, custom transitions, and visual effects to keep viewers engaged. We optimize the content for specific platforms (TikTok/Reels vs. YouTube) and include advanced sound design to make the visuals pop.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -302,7 +302,7 @@ window.MaurinexTranslations = {
             "subtitle": "Contenido social y promo de alto impacto",
             "summary": "Edición avanzada con gráficos de movimiento y diseño de sonido para la máxima retención de audiencia.",
             "badge": "Alta participación",
-            "description": "",
+            "description": "Diseñado para vídeos promocionales y crecimiento de redes sociales, este servicio utiliza corte rápido, transiciones personalizadas y efectos visuales para mantener a los espectadores comprometidos. Optimizamos el contenido para plataformas específicas (TikTok/Reels vs. YouTube) e incluimos un diseño de sonido avanzado para que las visuales aparezcan.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -393,7 +393,7 @@ window.MaurinexTranslations = {
             "subtitle": "Contenu social et promotionnel à impact élevé",
             "summary": "Édition avancée avec des graphiques de mouvement et la conception du son pour une rétention maximale du public.",
             "badge": "Engagement élevé",
-            "description": "",
+            "description": "Conçu pour les vidéos promotionnelles et la croissance des médias sociaux, ce service utilise des coupes rapides, des transitions personnalisées et des effets visuels pour garder les téléspectateurs engagés. Nous optimisons le contenu pour des plateformes spécifiques (TikTok/Reels vs. YouTube) et incluons un design sonore avancé pour faire apparaître les visuels.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
