@@ -419,7 +419,8 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Streaming Service"
+        "subtitle": "Streaming Service",
+        "description": "Hardware Inspection & Hardware Report "
       }
     ],
     "es": [
@@ -713,7 +714,8 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Servicio de racionalización"
+        "subtitle": "Servicio de racionalización",
+        "description": "Informe de inspección de hardware"
       }
     ],
     "fr": [
@@ -1007,7 +1009,8 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Service de streaming"
+        "subtitle": "Service de streaming",
+        "description": "Inspection du matériel et rapport sur le matériel"
       }
     ]
   }
