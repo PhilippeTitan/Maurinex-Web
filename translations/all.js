@@ -384,7 +384,7 @@ window.MaurinexTranslations = {
             "subtitle": "Single-stream, low-complexity configuration",
             "summary": "We assess your existing equipment and configure a simple, reliable streaming system that’s easy to operate.",
             "badge": "Low Complexity",
-            "description": "",
+            "description": "This service is designed for creators with a straightforward setup. We evaluate what you already own, decide the most efficient configuration, and set up your streaming software accordingly. The focus is stability, clarity, and ease of use — without overcomplicating your workflow.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -648,7 +648,7 @@ window.MaurinexTranslations = {
             "subtitle": "Configuración sencilla de baja complejidad",
             "summary": "Evaluamos su equipo existente y configuramos un sistema de streaming simple y fiable que es fácil de operar.",
             "badge": "Complejidad baja",
-            "description": "",
+            "description": "Este servicio está diseñado para creadores con una configuración directa. Evaluamos lo que ya posees, decidimos la configuración más eficiente y establecemos tu software de streaming en consecuencia. El enfoque es la estabilidad, la claridad y la facilidad de uso, sin sobrecomplicar su flujo de trabajo.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -912,7 +912,7 @@ window.MaurinexTranslations = {
             "subtitle": "Configuration à flux unique, faible complexité",
             "summary": "Nous évaluons votre équipement existant et configureons un système de streaming simple et fiable qui est facile à utiliser.",
             "badge": "Faible complexité",
-            "description": "",
+            "description": "Ce service est conçu pour les créateurs avec une configuration simple. Nous évaluons ce que vous possédez déjà, décidons de la configuration la plus efficace et configurez votre logiciel de streaming en conséquence. L'accent est mis sur la stabilité, la clarté et la facilité d'utilisation, sans surcharger votre workflow.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
