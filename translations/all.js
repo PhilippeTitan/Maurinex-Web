@@ -381,7 +381,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Streaming Setup – Simple",
-            "subtitle": "",
+            "subtitle": "Single-stream, low-complexity configuration",
             "summary": "",
             "badge": "",
             "description": "",
@@ -645,7 +645,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Configuración de streaming – Simple",
-            "subtitle": "",
+            "subtitle": "Configuración sencilla de baja complejidad",
             "summary": "",
             "badge": "",
             "description": "",
@@ -909,7 +909,7 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Configuration de streaming – Simple",
-            "subtitle": "",
+            "subtitle": "Configuration à flux unique, faible complexité",
             "summary": "",
             "badge": "",
             "description": "",
