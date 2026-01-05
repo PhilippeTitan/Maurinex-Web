@@ -336,45 +336,6 @@ window.MaurinexTranslations = {
         "category_title": "Event Support & Logistics"
       },
       {
-        "icon": "🚀",
-        "title": "Optional & Stretch Skills",
-        "subtitle": "Advanced Specialized Services",
-        "description": "Additional capabilities available on request for specific needs.",
-        "services": [
-          {
-            "icon": "📧",
-            "h3": "Marketing & Automation",
-            "subtitle": "Advanced Tools",
-            "description": "Scale your reach with automated marketing and specialized tools.",
-            "features": [
-              "Email campaigns",
-              "Advanced automation",
-              "Zapier/Make setup"
-            ],
-            "priceRanges": [
-              "Custom Quote"
-            ],
-            "summary": "Email marketing, automation, tool setup."
-          },
-          {
-            "icon": "🎥",
-            "h3": "Specialized Creative",
-            "subtitle": "Live & Visual",
-            "description": "Niche services for high-impact visual presence.",
-            "features": [
-              "Live streaming setup",
-              "Custom illustration",
-              "Infographics"
-            ],
-            "priceRanges": [
-              "On Demand"
-            ],
-            "summary": "Live streaming, illustration, infographics."
-          }
-        ],
-        "category_title": "Optional & Stretch Skills"
-      },
-      {
         "category_title": "STREAMING BUNDLE",
         "title": "STREAMING BUNDLE",
         "services": [
@@ -631,45 +592,6 @@ window.MaurinexTranslations = {
         "category_title": "Logística y Soporte de Eventos"
       },
       {
-        "icon": "🚀",
-        "title": "Habilidades Opcionales",
-        "subtitle": "Servicios Especializados Avanzados",
-        "description": "Capacidades adicionales disponibles bajo petición.",
-        "services": [
-          {
-            "icon": "📧",
-            "h3": "Marketing y Automatización",
-            "subtitle": "Herramientas Avanzadas",
-            "description": "Escala tu alcance con marketing automatizado.",
-            "features": [
-              "Campañas de email",
-              "Automatización avanzada",
-              "Configuración Zapier/Make"
-            ],
-            "priceRanges": [
-              "Presupuesto a medida"
-            ],
-            "summary": "Email marketing, automatización, herramientas."
-          },
-          {
-            "icon": "🎥",
-            "h3": "Creativo Especializado",
-            "subtitle": "Live y Visual",
-            "description": "Servicios de nicho para una presencia visual de alto impacto.",
-            "features": [
-              "Setup de streaming",
-              "Ilustración personalizada",
-              "Infografías"
-            ],
-            "priceRanges": [
-              "Bajo demanda"
-            ],
-            "summary": "Email marketing, streaming en vivo, automatización."
-          }
-        ],
-        "category_title": "Habilidades Opcionales"
-      },
-      {
         "category_title": "ESTREAMIENTO BUNDO",
         "title": "ESTREAMIENTO BUNDO",
         "services": [
@@ -924,45 +846,6 @@ window.MaurinexTranslations = {
           }
         ],
         "category_title": "Logistique & Support Événementiel"
-      },
-      {
-        "icon": "🚀",
-        "title": "Compétences Optionnelles",
-        "subtitle": "Services Spécialisés Avancés",
-        "description": "Capacités additionnelles disponibles sur demande.",
-        "services": [
-          {
-            "icon": "📧",
-            "h3": "Marketing & Automatisation",
-            "subtitle": "Outils Avancés",
-            "description": "Optimisez votre portée avec le marketing automatisé.",
-            "features": [
-              "Campagnes d'emailing",
-              "Automatisation avancée",
-              "Config Zapier/Make"
-            ],
-            "priceRanges": [
-              "Sur devis"
-            ],
-            "summary": "Email marketing, automation, outils."
-          },
-          {
-            "icon": "🎥",
-            "h3": "Création Spécialisée",
-            "subtitle": "Live & Visuel",
-            "description": "Services de niche pour une présence visuelle forte.",
-            "features": [
-              "Setup streaming live",
-              "Illustration sur mesure",
-              "Infographies"
-            ],
-            "priceRanges": [
-              "À la demande"
-            ],
-            "summary": "Email marketing, live streaming, automatisation."
-          }
-        ],
-        "category_title": "Compétences Optionnelles"
       },
       {
         "category_title": "BUDGET DE STRUCTURE",
