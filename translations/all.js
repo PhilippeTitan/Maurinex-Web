@@ -296,46 +296,6 @@ window.MaurinexTranslations = {
         "category_title": "Content & Social Management"
       },
       {
-        "icon": "🎪",
-        "title": "Event Support & Logistics",
-        "subtitle": "On-Site Event Execution",
-        "description": "Specialized support for live events and digital coordination.",
-        "services": [
-          {
-            "icon": "📍",
-            "h3": "Event Planning & Visuals",
-            "subtitle": "On-Site Logistics",
-            "description": "Managing visual placement and technical equipment during events.",
-            "features": [
-              "Visual management",
-              "Screen placement",
-              "AV support"
-            ],
-            "priceRanges": [
-              "Full Day: $120–170",
-              "Half Day: $70–100"
-            ],
-            "summary": "Visual management, screen placement, AV support."
-          },
-          {
-            "icon": "⚡",
-            "h3": "Live Coordination",
-            "subtitle": "Digital Event Management",
-            "description": "Real-time content updates and digital interaction management.",
-            "features": [
-              "Live content management",
-              "Digital coordination",
-              "QR & Form management"
-            ],
-            "priceRanges": [
-              "$50–80/hr"
-            ],
-            "summary": "Live content, digital coordination, event apps."
-          }
-        ],
-        "category_title": "Event Support & Logistics"
-      },
-      {
         "category_title": "STREAMING BUNDLE",
         "title": "STREAMING BUNDLE",
         "services": [
@@ -552,46 +512,6 @@ window.MaurinexTranslations = {
         "category_title": "Gestión de Contenidos"
       },
       {
-        "icon": "🎪",
-        "title": "Logística y Soporte de Eventos",
-        "subtitle": "Ejecución de Eventos en Vivo",
-        "description": "Soporte especializado para eventos en vivo y coordinación digital.",
-        "services": [
-          {
-            "icon": "📍",
-            "h3": "Planificación y Visuales",
-            "subtitle": "Logística In Situ",
-            "description": "Gestión de medios visuales y equipos técnicos durante el evento.",
-            "features": [
-              "Gestión visual",
-              "Colocación de pantallas",
-              "Soporte AV"
-            ],
-            "priceRanges": [
-              "Día completo: $120–170",
-              "Medio día: $70–100"
-            ],
-            "summary": "Gestión visual, colocación de pantallas, soporte AV."
-          },
-          {
-            "icon": "⚡",
-            "h3": "Coordinación en Vivo",
-            "subtitle": "Gestión Digital de Eventos",
-            "description": "Actualizaciones de contenido en tiempo real y gestión de interacción digital.",
-            "features": [
-              "Gestión de contenido live",
-              "Coordinación digital",
-              "Gestión de QR y Formularios"
-            ],
-            "priceRanges": [
-              "$50–80/h"
-            ],
-            "summary": "Contenido en vivo, coordinación digital, apps."
-          }
-        ],
-        "category_title": "Logística y Soporte de Eventos"
-      },
-      {
         "category_title": "ESTREAMIENTO BUNDO",
         "title": "ESTREAMIENTO BUNDO",
         "services": [
@@ -806,46 +726,6 @@ window.MaurinexTranslations = {
           }
         ],
         "category_title": "Gestion de Contenu"
-      },
-      {
-        "icon": "🎪",
-        "title": "Logistique & Support Événementiel",
-        "subtitle": "Exécution d'Événements en Direct",
-        "description": "Support spécialisé pour les événements live et coordination numérique.",
-        "services": [
-          {
-            "icon": "📍",
-            "h3": "Planification & Visuels",
-            "subtitle": "Logistique Sur Site",
-            "description": "Gestion des supports visuels et équipements techniques.",
-            "features": [
-              "Gestion visuelle",
-              "Placement écrans",
-              "Support AV"
-            ],
-            "priceRanges": [
-              "Journée : 120–170 $",
-              "Demi-journée : 70–100 $"
-            ],
-            "summary": "Gestion visuelle, placement écrans, support AV."
-          },
-          {
-            "icon": "⚡",
-            "h3": "Coordination Live",
-            "subtitle": "Gestion Événementielle Numérique",
-            "description": "Mises à jour de contenu en temps réel et gestion des interactions.",
-            "features": [
-              "Gestion contenu live",
-              "Coordination numérique",
-              "Gestion QR & Formulaires"
-            ],
-            "priceRanges": [
-              "50–80 $/h"
-            ],
-            "summary": "Contenu live, coordination digitale, apps."
-          }
-        ],
-        "category_title": "Logistique & Support Événementiel"
       },
       {
         "category_title": "BUDGET DE STRUCTURE",
