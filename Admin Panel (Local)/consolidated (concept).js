@@ -460,14 +460,14 @@
       if (!langServices) return;
 
       // Filter out staged deletions
-      const visibleCategories = langServices.filter(c => !c._staged_deleted);
+      const visibleCategories = langServices.filter(c => c && !c._staged_deleted);
 
       container.innerHTML = visibleCategories.map((category) => {
           const actualIdx = serviceDetailsData['en'].indexOf(category);
           return `
           <div class="service-card" data-index="${actualIdx}" onclick="handleCardActivation(${actualIdx})">
             <div class="service-category">${category.category_title || ''}</div>
-            ${(category.services || []).filter(s => !s._staged_deleted).map(s => {
+            ${(category.services || []).filter(s => s && !s._staged_deleted).map(s => {
                 if ((s.h3 && s.h3.trim() !== '') || (s.summary && s.summary.trim() !== '')) {
                     return `<div class="service-item"><div class="service-title">${s.h3 || ''}</div><p class="service-desc">${s.summary || ''}</p></div>`;
                 }
