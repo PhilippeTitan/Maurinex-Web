@@ -420,7 +420,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Streaming Service",
-        "description": "Hardware Inspection & Hardware Report "
+        "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
       }
     ],
     "es": [
@@ -715,7 +715,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Servicio de racionalización",
-        "description": "Informe de inspección de hardware"
+        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
       }
     ],
     "fr": [
@@ -1010,7 +1010,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Service de streaming",
-        "description": "Inspection du matériel et rapport sur le matériel"
+        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
       }
     ]
   }
