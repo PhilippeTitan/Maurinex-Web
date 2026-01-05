@@ -413,7 +413,9 @@ window.MaurinexTranslations = {
               "Scene logic and switching workflow",
               "Operational guidance and best practices"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$300 – $350"
+            ],
             "_is_new": true
           }
         ]
@@ -704,7 +706,9 @@ window.MaurinexTranslations = {
               "Scene logic and switching workflow",
               "Orientación operacional y mejores prácticas"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$300 – $350"
+            ],
             "_is_new": true
           }
         ]
@@ -995,7 +999,9 @@ window.MaurinexTranslations = {
               "Scène logique et changement de flux de travail",
               "Orientation opérationnelle et meilleures pratiques"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "300 $ – 350 $"
+            ],
             "_is_new": true
           }
         ]
