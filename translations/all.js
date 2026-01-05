@@ -404,7 +404,7 @@ window.MaurinexTranslations = {
             "subtitle": "Streaming systems with multiple inputs",
             "summary": "For setups involving multiple cameras and/or microphones, we design and configure a structured, professional streaming workflow.",
             "badge": "Higher Complexity",
-            "description": "",
+            "description": "This service is built for couples, co-hosts, or creators using more than one audio or video source. We analyze your current equipment, decide the optimal setup, and configure your streaming system to handle multiple inputs smoothly while remaining manageable during live sessions.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -688,7 +688,7 @@ window.MaurinexTranslations = {
             "subtitle": "Sistemas de transmisión con múltiples entradas",
             "summary": "Para configuraciones con múltiples cámaras y/o micrófonos, diseñamos y configuramos un flujo de trabajo de streaming estructurado y profesional.",
             "badge": "Complejidad superior",
-            "description": "",
+            "description": "Este servicio se construye para parejas, co-hosts o creadores usando más de una fuente de audio o vídeo. Analizamos su equipo actual, decidimos la configuración óptima y configuramos su sistema de streaming para manejar múltiples entradas sin problemas mientras se mantiene manejable durante sesiones en vivo.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -972,7 +972,7 @@ window.MaurinexTranslations = {
             "subtitle": "Systèmes de streaming avec entrées multiples",
             "summary": "Pour les configurations impliquant plusieurs caméras et/ou microphones, nous concevons et configureons un flux de travail structuré et professionnel.",
             "badge": "Complexité supérieure",
-            "description": "",
+            "description": "Ce service est conçu pour les couples, les co-hôtes ou les créateurs utilisant plus d'une source audio ou vidéo. Nous analysons votre équipement actuel, décidons de la configuration optimale et configureons votre système de streaming pour gérer facilement plusieurs entrées tout en restant gérable pendant les sessions en direct.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
