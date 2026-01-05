@@ -375,7 +375,8 @@ window.MaurinexTranslations = {
         "category_title": "Optional & Stretch Skills"
       },
       {
-        "category_title": "STREAMING BUNDLE - "
+        "category_title": "STREAMING BUNDLE - ",
+        "title": "STREAMING BUNDLE"
       }
     ],
     "es": [
@@ -625,7 +626,8 @@ window.MaurinexTranslations = {
         "category_title": "Habilidades Opcionales"
       },
       {
-        "category_title": ""
+        "category_title": "",
+        "title": ""
       }
     ],
     "fr": [
@@ -875,7 +877,8 @@ window.MaurinexTranslations = {
         "category_title": "Compétences Optionnelles"
       },
       {
-        "category_title": ""
+        "category_title": "",
+        "title": ""
       }
     ]
   }
