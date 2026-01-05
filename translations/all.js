@@ -965,7 +965,7 @@ window.MaurinexTranslations = {
         "category_title": "Compétences Optionnelles"
       },
       {
-        "category_title": "STREAMING BUNDLE",
+        "category_title": "BUDGET DE STRUCTURE",
         "title": "STREAMING BUNDLE",
         "services": [
           {
