@@ -400,7 +400,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Streaming Setup – Multi-Source",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -684,7 +684,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Configuración de streaming – Multi-Fuente",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -968,7 +968,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Configuration de streaming – Multi-Source",
             "subtitle": "",
             "summary": "",
             "badge": "",
