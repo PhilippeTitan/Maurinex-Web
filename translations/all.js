@@ -183,7 +183,20 @@ window.MaurinexTranslations = {
       null,
       null,
       {
-        "category_title": "Video Editing Bundle"
+        "category_title": "Video Editing Bundle",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "es": [
@@ -241,7 +254,20 @@ window.MaurinexTranslations = {
       null,
       null,
       {
-        "category_title": "Edición de vídeo Bundle"
+        "category_title": "Edición de vídeo Bundle",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "fr": [
@@ -299,7 +325,20 @@ window.MaurinexTranslations = {
       null,
       null,
       {
-        "category_title": "Package Montage Vidéo"
+        "category_title": "Package Montage Vidéo",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ]
   }
