@@ -176,6 +176,14 @@ window.MaurinexTranslations = {
         ],
         "subtitle": "Hardware Inspection & Hardware Report ",
         "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "category_title": "Video Editing Bundle"
       }
     ],
     "es": [
@@ -226,6 +234,14 @@ window.MaurinexTranslations = {
         ],
         "subtitle": "Informe de inspección de hardware",
         "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "category_title": "Edición de vídeo Bundle"
       }
     ],
     "fr": [
@@ -276,6 +292,14 @@ window.MaurinexTranslations = {
         ],
         "subtitle": "Inspection du matériel et rapport sur le matériel",
         "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "category_title": "Package Montage Vidéo"
       }
     ]
   }
