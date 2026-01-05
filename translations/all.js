@@ -187,7 +187,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Video Editing Suite - Standard",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -258,7 +258,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Suite de edición de vídeo - Estándar",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -329,7 +329,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Suite de montage vidéo - Standard",
             "subtitle": "",
             "summary": "",
             "badge": "",
