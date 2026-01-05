@@ -130,51 +130,6 @@ window.MaurinexTranslations = {
   "serviceDetails": {
     "en": [
       {
-        "icon": "🎬",
-        "title": "Creative & Identity",
-        "subtitle": "Production & Design Services",
-        "description": "Professional creative services for visual identity and digital production.",
-        "services": [
-          {
-            "icon": "🎥",
-            "h3": "Digital Production & Video",
-            "subtitle": "Video & Social Content",
-            "badge": "Popular",
-            "description": "Comprehensive video services from concept to delivery for social and events.",
-            "features": [
-              "Promotional videos",
-              "Event recaps",
-              "Social media templates",
-              "Audio editing"
-            ],
-            "priceRanges": [
-              "Editing/VFX: $30–50/hr",
-              "Storyboarding: $40–80",
-              "Templates: $40–60"
-            ],
-            "summary": "Video production, social templates, storyboarding."
-          },
-          {
-            "icon": "🎨",
-            "h3": "Graphic Design",
-            "subtitle": "Visual Identity",
-            "description": "Full branding and print design to establish a strong visual presence.",
-            "features": [
-              "Logo suites",
-              "Full branding packages",
-              "Flyers & posters",
-              "Product visuals"
-            ],
-            "priceRanges": [
-              "Flyers/Posters: $30–50",
-              "Branding: $120–150"
-            ],
-            "summary": "Logos, flyers, branding packages."
-          }
-        ],
-        "category_title": "Creative & Identity"
-      },
-      {
         "category_title": "STREAMING BUNDLE",
         "title": "STREAMING BUNDLE",
         "services": [
@@ -225,51 +180,6 @@ window.MaurinexTranslations = {
     ],
     "es": [
       {
-        "icon": "🎬",
-        "title": "Creativo e Identidad",
-        "subtitle": "Servicios de Producción y Diseño",
-        "description": "Servicios creativos profesionales para identidad visual y producción digital.",
-        "services": [
-          {
-            "icon": "🎥",
-            "h3": "Producción Digital y Video",
-            "subtitle": "Video y Contenido Social",
-            "badge": "Popular",
-            "description": "Servicios integrales de video desde el concepto hasta la entrega.",
-            "features": [
-              "Videos promocionales",
-              "Resúmenes de eventos",
-              "Plantillas para redes",
-              "Edición de audio"
-            ],
-            "priceRanges": [
-              "Edición/VFX: $30–50/h",
-              "Storyboarding: $40–80",
-              "Plantillas: $40–60"
-            ],
-            "summary": "Producción de video, plantillas sociales, guiones."
-          },
-          {
-            "icon": "🎨",
-            "h3": "Diseño Gráfico",
-            "subtitle": "Identidad Visual",
-            "description": "Diseño de marca completo y material impreso para una presencia visual sólida.",
-            "features": [
-              "Suites de logotipos",
-              "Paquetes de marca",
-              "Folletos y carteles",
-              "Visuales de producto"
-            ],
-            "priceRanges": [
-              "Folletos: $30–50",
-              "Branding: $120–150"
-            ],
-            "summary": "Logotipos, folletos, paquetes de marca."
-          }
-        ],
-        "category_title": "Creativo e Identidad"
-      },
-      {
         "category_title": "ESTREAMIENTO BUNDO",
         "title": "ESTREAMIENTO BUNDO",
         "services": [
@@ -319,51 +229,6 @@ window.MaurinexTranslations = {
       }
     ],
     "fr": [
-      {
-        "icon": "🎬",
-        "title": "Création & Identité",
-        "subtitle": "Services de Production & Design",
-        "description": "Services créatifs professionnels pour l'identité visuelle et la production numérique.",
-        "services": [
-          {
-            "icon": "🎥",
-            "h3": "Production Numérique & Vidéo",
-            "subtitle": "Vidéo & Contenu Social",
-            "badge": "Populaire",
-            "description": "Services vidéo complets, du concept à la livraison.",
-            "features": [
-              "Vidéos promotionnelles",
-              "Résumés d'événements",
-              "Templates sociaux",
-              "Montage audio"
-            ],
-            "priceRanges": [
-              "Montage/VFX : 30–50 $/h",
-              "Storyboarding : 40–80 $",
-              "Templates : 40–60 $"
-            ],
-            "summary": "Production vidéo, templates sociaux, storyboarding."
-          },
-          {
-            "icon": "🎨",
-            "h3": "Design Graphique",
-            "subtitle": "Identité Visuelle",
-            "description": "Branding complet et design imprimé pour une présence visuelle forte.",
-            "features": [
-              "Suites de logos",
-              "Packs identité visuelle",
-              "Flyers & affiches",
-              "Visuels produits"
-            ],
-            "priceRanges": [
-              "Flyers : 30–50 $",
-              "Branding : 120–150 $"
-            ],
-            "summary": "Logos, flyers, packs identité visuelle."
-          }
-        ],
-        "category_title": "Création & Identité"
-      },
       {
         "category_title": "BUDGET DE STRUCTURE",
         "title": "STREAMING BUNDLE",
