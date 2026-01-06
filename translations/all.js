@@ -237,7 +237,7 @@ window.MaurinexTranslations = {
             "subtitle": "Essential branding assets",
             "summary": "Primary visual elements to launch your brand with professional consistency.",
             "badge": "Popular",
-            "description": "",
+            "description": "This tier focuses on the absolute essentials. We design a versatile logo suite, select a professional color palette, and define your typography. It’s designed for new projects that need a high-quality visual starting point without the complexity of full-scale corporate guidelines.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -354,7 +354,7 @@ window.MaurinexTranslations = {
             "subtitle": "Activos esenciales de marcación",
             "summary": "Elementos visuales primarios para lanzar su marca con consistencia profesional.",
             "badge": "Popular",
-            "description": "",
+            "description": "Este nivel se centra en lo esencial absoluto. Diseñamos una suite de logotipo versátil, seleccionamos una paleta de colores profesional y definemos tu tipografía. Está diseñado para nuevos proyectos que necesitan un punto de partida visual de alta calidad sin la complejidad de las directrices corporativas a gran escala.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -471,7 +471,7 @@ window.MaurinexTranslations = {
             "subtitle": "Actifs de marque essentiels",
             "summary": "Eléments visuels primaires pour lancer votre marque avec une cohérence professionnelle.",
             "badge": "Populaire",
-            "description": "",
+            "description": "Ce niveau se concentre sur l'essentiel absolu. Nous concevons une suite de logos polyvalente, sélectionnons une palette de couleurs professionnelle et définissons votre typographie. Il est conçu pour de nouveaux projets qui ont besoin d'un point de départ visuel de haute qualité sans la complexité des lignes directrices d'entreprise à grande échelle.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
