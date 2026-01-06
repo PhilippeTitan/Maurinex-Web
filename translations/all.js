@@ -228,7 +228,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "IDENTITY SUITE ",
-        "title": "IDENTITY SUITE"
+        "title": "IDENTITY SUITE",
+        "subtitle": ""
       }
     ],
     "es": [
@@ -331,7 +332,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "SUITE DE IDENTIDAD",
-        "title": "SUITE DE IDENTIDAD"
+        "title": "SUITE DE IDENTIDAD",
+        "subtitle": ""
       }
     ],
     "fr": [
@@ -434,7 +436,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "IDENTITÉ",
-        "title": "IDENTITÉ"
+        "title": "IDENTITÉ",
+        "subtitle": ""
       }
     ]
   }
