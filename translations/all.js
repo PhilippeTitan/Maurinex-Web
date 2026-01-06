@@ -229,7 +229,20 @@ window.MaurinexTranslations = {
       {
         "category_title": "IDENTITY SUITE ",
         "title": "IDENTITY SUITE",
-        "subtitle": ""
+        "subtitle": "",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "es": [
@@ -333,7 +346,20 @@ window.MaurinexTranslations = {
       {
         "category_title": "SUITE DE IDENTIDAD",
         "title": "SUITE DE IDENTIDAD",
-        "subtitle": ""
+        "subtitle": "",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "fr": [
@@ -437,7 +463,20 @@ window.MaurinexTranslations = {
       {
         "category_title": "IDENTITÉ",
         "title": "IDENTITÉ",
-        "subtitle": ""
+        "subtitle": "",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ]
   }
