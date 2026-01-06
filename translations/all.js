@@ -258,7 +258,13 @@ window.MaurinexTranslations = {
             "summary": "An expanded library of assets and rules to maintain your brand across any medium.",
             "badge": "Full Scale",
             "description": "For brands ready to scale, this tier builds upon the core identity to create a complete visual ecosystem. We develop social media component libraries, print-ready marketing assets, and a detailed brand book to ensure any future designer maintains the Visual Architecture we’ve established.",
-            "features": [],
+            "features": [
+              "Everything in Core Identity",
+              "Detailed Brand Guidelines (PDF)",
+              "Social Media profile & post templates",
+              "Business card & Letterhead design",
+              "Pattern & Texture libraries"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -395,7 +401,13 @@ window.MaurinexTranslations = {
             "summary": "Una biblioteca ampliada de activos y reglas para mantener su marca a través de cualquier medio.",
             "badge": "Escala completa",
             "description": "Para las marcas listas para escalar, este tier se basa en la identidad central para crear un ecosistema visual completo. Desarrollamos bibliotecas de componentes de redes sociales, activos de marketing impresos y un libro de marca detallado para asegurar que cualquier diseñador futuro mantenga la Arquitectura Visual que hemos establecido.",
-            "features": [],
+            "features": [
+              "Todo en la identidad básica",
+              "Directrices de marca detalladas (PDF)",
+              "Perfil de redes sociales \" plantillas de correo",
+              "Tarjeta de empresa & Diseño de Letterhead",
+              "Bibliotecas de texto"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -532,7 +544,13 @@ window.MaurinexTranslations = {
             "summary": "Une bibliothèque élargie d'actifs et de règles pour maintenir votre marque sur n'importe quel support.",
             "badge": "Pleine échelle",
             "description": "Pour les marques prêtes à l'échelle, ce niveau s'appuie sur l'identité centrale pour créer un écosystème visuel complet. Nous développons des bibliothèques de composants de médias sociaux, des actifs de marketing prêts à imprimer et un livre de marque détaillé pour s'assurer que tout futur concepteur maintient l'architecture visuelle que nous avons établie.",
-            "features": [],
+            "features": [
+              "Tout dans l'identité fondamentale",
+              "Lignes directrices détaillées sur la marque (PDF)",
+              "Profil des médias sociaux & modèles de poste",
+              "Conception de la carte de visite et de l'en-tête",
+              "Librairies Pattern & Texture"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
