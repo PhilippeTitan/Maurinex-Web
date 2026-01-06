@@ -144,8 +144,7 @@ window.MaurinexTranslations = {
               "Equipment assessment and setup recommendation",
               "OBS installation and configuration",
               "Live platform connection (YouTube, Facebook, etc.)",
-              "Basic audio configuration",
-              "Single-camera stream setup",
+              "Basic camera/audio configuration",
               "Local recording configuration"
             ],
             "priceRanges": [
@@ -289,8 +288,7 @@ window.MaurinexTranslations = {
               "Recomendación de evaluación y configuración del equipo",
               "Instalación y configuración de OBS",
               "Conexión de plataforma en vivo (YouTube, Facebook, etc.)",
-              "Configuración de audio básica",
-              "Configuración de flujo de cámara única",
+              "Configuración básica de cámara/audio",
               "Configuración de grabación local"
             ],
             "priceRanges": [
@@ -434,8 +432,7 @@ window.MaurinexTranslations = {
               "Évaluation de l'équipement et recommandation d'installation",
               "Installation et configuration OBS",
               "Connexion en direct (YouTube, Facebook, etc.)",
-              "Configuration audio de base",
-              "Configuration du flux monocaméra",
+              "Configuration de base caméra/audio",
               "Configuration d'enregistrement local"
             ],
             "priceRanges": [
