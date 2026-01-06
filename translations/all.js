@@ -234,7 +234,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🎨",
             "h3": "Core Identity",
-            "subtitle": "",
+            "subtitle": "Essential branding assets",
             "summary": "",
             "badge": "",
             "description": "",
@@ -351,7 +351,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🎨",
             "h3": "Identidad básica",
-            "subtitle": "",
+            "subtitle": "Activos esenciales de marcación",
             "summary": "",
             "badge": "",
             "description": "",
@@ -468,7 +468,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🎨",
             "h3": "Identité de base",
-            "subtitle": "",
+            "subtitle": "Actifs de marque essentiels",
             "summary": "",
             "badge": "",
             "description": "",
