@@ -681,10 +681,9 @@
         renderTerminal(true);
 
         // --- STRUCTURAL SORTING LAW ---
-        // We must process items in an order that doesn't break array indices
-        // 1. Edits (no index shift)
-        // 2. Deletions (REVERSE index order to prevent shifting remaining items)
-        // 3. Additions (end of array)
+        // 1. Edits (no index shift) -> Safe to run first
+        // 2. Deletions (REVERSE index order) -> Must be done last to not break edit indices
+        // 3. Additions (end of array) -> Can be anywhere, but after deletes is safer for visual logic
         const sortedChanges = Array.from(stagedChanges.values()).sort((a, b) => {
             if (a.type === b.type) {
                 if (a.type === 'delete') {
@@ -695,8 +694,9 @@
                 }
                 return 0;
             }
-            if (a.type === 'delete') return -1; // Process deletes before adds for clarity
-            if (b.type === 'delete') return 1;
+            // Deletes go LAST (return 1 if a is delete)
+            if (a.type === 'delete') return 1; 
+            if (b.type === 'delete') return -1;
             return 0;
         });
 
