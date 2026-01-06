@@ -185,7 +185,7 @@ window.MaurinexTranslations = {
             "h3": "Video Editing Suite - Standard",
             "subtitle": "Clean cuts and standard delivery",
             "summary": "Professional assembly of your footage into a polished, ready-to-use video.",
-            "badge": "Clean cuts and standard delivery",
+            "badge": "Popular",
             "description": "This service is for clients who have the footage but need it organized into a cohesive story. We focus on clean transitions, audio balancing, and color correction to ensure a professional look without unnecessary complexity. Perfect for internal meetings, basic vlogs, or simple presentations.",
             "features": [
               "Footage organization and culling",
@@ -284,7 +284,7 @@ window.MaurinexTranslations = {
             "h3": "Suite de edición de vídeo - Estándar",
             "subtitle": "Cortes limpios y entrega estándar",
             "summary": "Montaje profesional de sus imágenes en un video pulido y listo para usar.",
-            "badge": "Cortes limpios y entrega estándar",
+            "badge": "Popular",
             "description": "Este servicio es para clientes que tienen las imágenes pero lo necesitan organizado en una historia cohesiva. Nos centramos en transiciones limpias, equilibrio de audio y corrección de color para asegurar un aspecto profesional sin complejidad innecesaria. Perfecto para reuniones internas, vlogs básicos o presentaciones simples.",
             "features": [
               "Footage organization and culling",
@@ -383,7 +383,7 @@ window.MaurinexTranslations = {
             "h3": "Suite de montage vidéo - Standard",
             "subtitle": "Coupes propres et livraison standard",
             "summary": "Montage professionnel de vos images dans une vidéo polie et prête à l'emploi.",
-            "badge": "Coupes propres et livraison standard",
+            "badge": "Populaire",
             "description": "Ce service s'adresse aux clients qui ont l'image mais qui en ont besoin pour une histoire cohésive. Nous nous concentrons sur les transitions propres, l'équilibrage audio et la correction de couleur pour assurer un look professionnel sans complexité inutile. Parfait pour les réunions internes, les vlogs de base ou les présentations simples.",
             "features": [
               "Organisation du pied et abattage",
