@@ -232,7 +232,7 @@ window.MaurinexTranslations = {
         "subtitle": "",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎨",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -349,7 +349,7 @@ window.MaurinexTranslations = {
         "subtitle": "",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎨",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -466,7 +466,7 @@ window.MaurinexTranslations = {
         "subtitle": "",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎨",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
