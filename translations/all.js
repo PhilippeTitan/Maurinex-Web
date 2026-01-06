@@ -227,7 +227,8 @@ window.MaurinexTranslations = {
         "description": "These services are designed to transform your raw footage into professional assets tailored to your specific audience. Whether you require the streamlined, high-clarity assembly of the Essential tier for presentations and internal use, or the high-energy, narrative-driven editing of the Dynamic tier for social media and brand promotion, we provide the technical architecture to make your message stick. Our workflow bridges the gap between simple capture and professional delivery, ensuring your content is optimized for both visual impact and platform compatibility."
       },
       {
-        "category_title": "IDENTITY SUITE "
+        "category_title": "IDENTITY SUITE ",
+        "title": "IDENTITY SUITE"
       }
     ],
     "es": [
@@ -329,7 +330,8 @@ window.MaurinexTranslations = {
         "description": "Estos servicios están diseñados para transformar sus imágenes crudas en activos profesionales adaptados a su audiencia específica. Ya sea que usted requiera la asamblea simplificada y de alta calidad del nivel esencial para presentaciones y uso interno, o la edición de alta energía y narrativa de la ficha dinámica para las redes sociales y la promoción de la marca, proporcionamos la arquitectura técnica para hacer su memoria de mensaje. Nuestro flujo de trabajo supera la brecha entre la simple captura y la entrega profesional, garantizando que su contenido esté optimizado tanto para el impacto visual como para la compatibilidad de la plataforma."
       },
       {
-        "category_title": "SUITE DE IDENTIDAD"
+        "category_title": "SUITE DE IDENTIDAD",
+        "title": "SUITE DE IDENTIDAD"
       }
     ],
     "fr": [
@@ -431,7 +433,8 @@ window.MaurinexTranslations = {
         "description": "Ces services sont conçus pour transformer vos images brutes en actifs professionnels adaptés à votre public spécifique. Que vous ayez besoin de l'assemblage simplifié et à haute clarté du niveau essentiel pour les présentations et l'utilisation interne, ou de l'édition narrative à haute énergie du niveau dynamique pour les médias sociaux et la promotion de la marque, nous fournissons l'architecture technique pour faire votre message coller. Notre workflow permet de combler l'écart entre la simple capture et la livraison professionnelle, garantissant que votre contenu est optimisé pour l'impact visuel et la compatibilité de la plateforme."
       },
       {
-        "category_title": "IDENTITÉ"
+        "category_title": "IDENTITÉ",
+        "title": "IDENTITÉ"
       }
     ]
   }
