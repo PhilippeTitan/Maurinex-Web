@@ -265,7 +265,9 @@ window.MaurinexTranslations = {
               "Business card & Letterhead design",
               "Pattern & Texture libraries"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Custom Quote (Starting at $300)"
+            ],
             "_is_new": true
           }
         ]
@@ -408,7 +410,9 @@ window.MaurinexTranslations = {
               "Tarjeta de empresa & Diseño de Letterhead",
               "Bibliotecas de texto"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Cita personalizada (comienzo de $300)"
+            ],
             "_is_new": true
           }
         ]
@@ -551,7 +555,9 @@ window.MaurinexTranslations = {
               "Conception de la carte de visite et de l'en-tête",
               "Librairies Pattern & Texture"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Devis personnalisé (à partir de 300 $)"
+            ],
             "_is_new": true
           }
         ]
