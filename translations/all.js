@@ -253,7 +253,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "Brand System",
+            "h3": "Brand Identity",
             "subtitle": "Comprehensive visual language",
             "summary": "An expanded library of assets and rules to maintain your brand across any medium.",
             "badge": "Full Scale",
@@ -398,7 +398,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "Sistema de Marcas",
+            "h3": "Identidad de la marca",
             "subtitle": "Idioma visual completo",
             "summary": "Una biblioteca ampliada de activos y reglas para mantener su marca a través de cualquier medio.",
             "badge": "Escala completa",
@@ -543,7 +543,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "Système de marque",
+            "h3": "Identité de la marque",
             "subtitle": "Langage visuel complet",
             "summary": "Une bibliothèque élargie d'actifs et de règles pour maintenir votre marque sur n'importe quel support.",
             "badge": "Pleine échelle",
