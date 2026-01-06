@@ -178,7 +178,7 @@ window.MaurinexTranslations = {
         "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
       },
       {
-        "category_title": "Video Editing Bundle",
+        "category_title": "Video Editing Bundle 1",
         "services": [
           {
             "icon": "✨",
@@ -277,7 +277,7 @@ window.MaurinexTranslations = {
         "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
       },
       {
-        "category_title": "Edición de vídeo Bundle",
+        "category_title": "Edición de vídeo Bundle 1",
         "services": [
           {
             "icon": "✨",
@@ -376,7 +376,7 @@ window.MaurinexTranslations = {
         "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
       },
       {
-        "category_title": "Package Montage Vidéo",
+        "category_title": "Ensemble de montage vidéo 1",
         "services": [
           {
             "icon": "✨",
