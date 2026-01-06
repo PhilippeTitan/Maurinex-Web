@@ -245,7 +245,10 @@ window.MaurinexTranslations = {
               "Typography selection & pairing",
               "Basic usage guide"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$35  - Logo",
+              "5$ per variant"
+            ],
             "_is_new": true
           }
         ]
@@ -368,7 +371,10 @@ window.MaurinexTranslations = {
               "Selección de tipografía \" emparejamiento",
               "Guía de uso básico"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$35 - Logo",
+              "5$ por variante"
+            ],
             "_is_new": true
           }
         ]
@@ -491,7 +497,10 @@ window.MaurinexTranslations = {
               "Sélection et appariement de la typographie",
               "Guide d'utilisation de base"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "35 $ - Logo",
+              "5$ par variante"
+            ],
             "_is_new": true
           }
         ]
