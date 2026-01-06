@@ -250,6 +250,17 @@ window.MaurinexTranslations = {
               "5$ per variant"
             ],
             "_is_new": true
+          },
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
           }
         ]
       }
@@ -376,6 +387,17 @@ window.MaurinexTranslations = {
               "5$ por variante"
             ],
             "_is_new": true
+          },
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
           }
         ]
       }
@@ -501,6 +523,17 @@ window.MaurinexTranslations = {
               "35 $ - Logo",
               "5$ par variante"
             ],
+            "_is_new": true
+          },
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
             "_is_new": true
           }
         ]
