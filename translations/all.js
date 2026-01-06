@@ -253,7 +253,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Brand System",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -390,7 +390,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Sistema de Marcas",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -527,7 +527,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "✨",
-            "h3": "New Service",
+            "h3": "Système de marque",
             "subtitle": "",
             "summary": "",
             "badge": "",
