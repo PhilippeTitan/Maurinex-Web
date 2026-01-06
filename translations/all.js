@@ -233,7 +233,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🎨",
-            "h3": "New Service",
+            "h3": "Core Identity",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -350,7 +350,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🎨",
-            "h3": "New Service",
+            "h3": "Identidad básica",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -467,7 +467,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🎨",
-            "h3": "New Service",
+            "h3": "Identité de base",
             "subtitle": "",
             "summary": "",
             "badge": "",
