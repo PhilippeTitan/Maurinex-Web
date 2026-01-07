@@ -330,7 +330,14 @@ window.MaurinexTranslations = {
             "summary": "Complete management of the technical and visual flow for live events.",
             "badge": "All-In-One",
             "description": "This tier is built for the high-pressure demands of live events. We handle the \"unseen\" side of tech—configuring device fleets and local networks—and then transition into the active phase as your technical director. We manage screen placements, live content switching, and real-time troubleshooting, ensuring the Visual Architecture we designed is delivered perfectly to the audience without technical interruptions. ",
-            "features": [],
+            "features": [
+              "Device fleet & Network configuration",
+              "Hardware environment setup & QA",
+              "On-site visual & technical directing",
+              "Live content switching & signal routing",
+              "Screen & Projector placement management",
+              "Emergency real-time tech support"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -539,7 +546,14 @@ window.MaurinexTranslations = {
             "summary": "Gestión completa del flujo técnico y visual para eventos en vivo.",
             "badge": "All-In-One",
             "description": "Este nivel está construido para las exigencias de alta presión de los eventos en vivo. Manejamos el lado \"desconocido\" de las flotas de dispositivos tecnológicos y las redes locales, y luego la transición a la fase activa como su director técnico. Gestionamos colocaciones de pantalla, conmutación de contenido en vivo y resolución de problemas en tiempo real, asegurando que la Arquitectura Visual que hemos diseñado se entregue perfectamente al público sin interrupciones técnicas.",
-            "features": [],
+            "features": [
+              "Configuración de la flota de dispositivos",
+              "Configuración del entorno de hardware \" QA",
+              "Dirección técnica y visual in situ",
+              "Interruptor de contenido en vivo \" routing de señal",
+              "Gestión del proyector",
+              "Apoyo tecnológico de emergencia en tiempo real"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -748,7 +762,14 @@ window.MaurinexTranslations = {
             "summary": "Gestion complète du flux technique et visuel pour les événements en direct.",
             "badge": "Tout-en-un",
             "description": "Ce niveau est construit pour les exigences de haute pression des événements en direct. Nous nous occupons du côté « invisible » de la technologie – configuration des flottes d'appareils et des réseaux locaux – et nous passons ensuite à la phase active en tant que directeur technique. Nous gérons les placements d'écran, le changement de contenu en direct et le dépannage en temps réel, assurant ainsi que l'architecture visuelle que nous avons conçue est parfaitement fournie au public sans interruption technique.",
-            "features": [],
+            "features": [
+              "Configuration du parc de périphériques et du réseau",
+              "Configuration de l'environnement matériel & QA",
+              "Réalisation visuelle et technique sur place",
+              "Commutation de contenu en direct & routage du signal",
+              "Gestion du placement de l'écran et du projecteur",
+              "Assistance technique en temps réel"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
