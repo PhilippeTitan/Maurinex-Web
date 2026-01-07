@@ -272,7 +272,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "WEB & APP PACKS"
+        "category_title": "WEB & APP PACKS",
+        "title": "WEB & APP PACKS"
       }
     ],
     "es": [
@@ -419,7 +420,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "WEB & APP PACKS"
+        "category_title": "WEB & APP PACKS",
+        "title": "WEB & APP PACKS"
       }
     ],
     "fr": [
@@ -566,7 +568,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "EMBALLAGES WEB & APP"
+        "category_title": "EMBALLAGES WEB & APP",
+        "title": "EMBALLAGES WEB & APP"
       }
     ]
   }
