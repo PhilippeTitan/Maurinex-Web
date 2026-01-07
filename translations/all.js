@@ -360,7 +360,14 @@ window.MaurinexTranslations = {
             "summary": "A deep-dive diagnostic and maintenance service for your computer and software ecosystem. ",
             "badge": "Full Maintenance",
             "description": "We perform hardware evaluations and system tuning to streamline your workflow and improve OS performance. Every session includes a custom PDF guide with shortcuts and troubleshooting commands.",
-            "features": [],
+            "features": [
+              "Hard/Software Diagnostic Evaluation",
+              "Full Maintenance & Clean-up",
+              "Workflow App Recommendations",
+              "OS Quality of Life Improvements",
+              "PDF Resource Guide (Key Binds/Sites/Commands)",
+              "Post-Maintenance Support"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -599,7 +606,14 @@ window.MaurinexTranslations = {
             "summary": "Un servicio de diagnóstico y mantenimiento profundo para su equipo y ecosistema de software.",
             "badge": "Mantenimiento completo",
             "description": "Realizamos evaluaciones de hardware y ajuste del sistema para simplificar su flujo de trabajo y mejorar el rendimiento del sistema operativo. Cada sesión incluye una guía PDF personalizada con atajos y comandos de solución de problemas.",
-            "features": [],
+            "features": [
+              "Evaluación diagnóstica de hardware / software",
+              "Mantenimiento completo y limpieza",
+              "Recomendaciones de las aplicaciones de flujo de trabajo",
+              "OS Calidad de las Mejoras de Vida",
+              "PDF Guía de recursos (Key Binds/Sites/Commands)",
+              "Post-Maintenance Apoyo"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -838,7 +852,14 @@ window.MaurinexTranslations = {
             "summary": "Un service de diagnostic et de maintenance profond pour votre écosystème informatique et logiciel.",
             "badge": "Entretien complet",
             "description": "Nous effectuons des évaluations matérielles et un réglage système pour rationaliser votre workflow et améliorer les performances de l'OS. Chaque session comprend un guide PDF personnalisé avec des raccourcis et des commandes de dépannage.",
-            "features": [],
+            "features": [
+              "Évaluation diagnostique du logiciel et du hard",
+              "Entretien complet et nettoyage",
+              "Recommandations relatives au flux de travail",
+              "Amélioration de la qualité de vie",
+              "PDF Guide des ressources (Binds/Sites/Commandes clés)",
+              "Après entretien Appui"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
