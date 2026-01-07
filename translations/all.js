@@ -313,7 +313,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "subtitle": "High-speed deployment & digital infrastructure"
       }
     ],
     "es": [
@@ -501,7 +502,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "subtitle": "Infraestructura digital de despliegue de alta velocidad"
       }
     ],
     "fr": [
@@ -689,7 +691,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "subtitle": "Déploiement à grande vitesse & infrastructure numérique"
       }
     ]
   }
