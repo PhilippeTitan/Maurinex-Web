@@ -316,6 +316,9 @@ window.MaurinexTranslations = {
         ],
         "subtitle": "High-speed deployment & digital infrastructure",
         "description": "This module provides a structured approach to your digital presence, ranging from high-performance static landing pages to comprehensive business kits. We bundle modern web design with custom application deployment (APK/iOS), ensuring your digital infrastructure is fast, scalable, and accessible. Whether you are launching a personal portfolio or a complex event-driven system, we architect the code to bridge the gap between web browsers and mobile devices. "
+      },
+      {
+        "category_title": " TECHNICAL & AV MODULE"
       }
     ],
     "es": [
@@ -506,6 +509,9 @@ window.MaurinexTranslations = {
         ],
         "subtitle": "Infraestructura digital de despliegue de alta velocidad",
         "description": "Este módulo proporciona un enfoque estructurado a su presencia digital, que va desde páginas de aterrizaje estática de alto rendimiento hasta kits de negocio completos. Agrupamos diseño web moderno con implementación de aplicaciones personalizadas (APK/iOS), garantizando que su infraestructura digital sea rápida, escalable y accesible. Ya sea que esté lanzando una cartera personal o un complejo sistema basado en eventos, arquitectamos el código para cerrar la brecha entre los navegadores web y los dispositivos móviles."
+      },
+      {
+        "category_title": "MODAL DE VA"
       }
     ],
     "fr": [
@@ -696,6 +702,9 @@ window.MaurinexTranslations = {
         ],
         "subtitle": "Déploiement à grande vitesse & infrastructure numérique",
         "description": "Ce module offre une approche structurée de votre présence numérique, allant des pages d'atterrissage statiques haute performance aux kits d'affaires complets. Nous livrons la conception Web moderne avec le déploiement d'applications personnalisées (APK/iOS), assurant que votre infrastructure numérique est rapide, évolutive et accessible. Que vous lanciez un portefeuille personnel ou un système complexe axé sur les événements, nous concevons le code pour combler l'écart entre les navigateurs Web et les appareils mobiles."
+      },
+      {
+        "category_title": "MODULE TECHNIQUE ET AV"
       }
     ]
   }
