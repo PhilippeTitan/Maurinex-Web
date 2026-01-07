@@ -351,7 +351,20 @@ window.MaurinexTranslations = {
         "category_title": "TECH SUPPORT & OPTIMIZATION",
         "title": "TECH SUPPORT & OPTIMIZATION",
         "subtitle": " Professional diagnostics & workflow optimization",
-        "description": " We perform deep-dive system evaluations to optimize hardware performance and implement \"Quality of Life\" improvements. We treat your workspace as a technical architecture to ensure maximum reliability."
+        "description": " We perform deep-dive system evaluations to optimize hardware performance and implement \"Quality of Life\" improvements. We treat your workspace as a technical architecture to ensure maximum reliability.",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "es": [
@@ -577,7 +590,20 @@ window.MaurinexTranslations = {
         "category_title": "TECH SUPPORT \" OPTIMIZATION",
         "title": "TECH SUPPORT \" OPTIMIZATION",
         "subtitle": "Optimización del flujo de trabajo de diagnóstico profesional",
-        "description": "Realizamos evaluaciones de sistemas profundos para optimizar el rendimiento del hardware e implementar mejoras \"Calidad de Vida\". Tratamos su espacio de trabajo como arquitectura técnica para garantizar la máxima fiabilidad."
+        "description": "Realizamos evaluaciones de sistemas profundos para optimizar el rendimiento del hardware e implementar mejoras \"Calidad de Vida\". Tratamos su espacio de trabajo como arquitectura técnica para garantizar la máxima fiabilidad.",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "fr": [
@@ -803,7 +829,20 @@ window.MaurinexTranslations = {
         "category_title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION",
         "title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION",
         "subtitle": "Diagnostic professionnel & optimisation du workflow",
-        "description": "Nous effectuons des évaluations de systèmes de plongée profonde pour optimiser les performances matérielles et mettre en œuvre des améliorations de la qualité de vie. Nous traitons votre espace de travail comme une architecture technique pour assurer une fiabilité maximale."
+        "description": "Nous effectuons des évaluations de systèmes de plongée profonde pour optimiser les performances matérielles et mettre en œuvre des améliorations de la qualité de vie. Nous traitons votre espace de travail comme une architecture technique pour assurer une fiabilité maximale.",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ]
   }
