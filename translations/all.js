@@ -348,7 +348,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "TECH SUPPORT & OPTIMIZATION"
+        "category_title": "TECH SUPPORT & OPTIMIZATION",
+        "title": "TECH SUPPORT & OPTIMIZATION"
       }
     ],
     "es": [
@@ -571,7 +572,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "TECH SUPPORT \" OPTIMIZATION"
+        "category_title": "TECH SUPPORT \" OPTIMIZATION",
+        "title": "TECH SUPPORT \" OPTIMIZATION"
       }
     ],
     "fr": [
@@ -794,7 +796,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION"
+        "category_title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION",
+        "title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION"
       }
     ]
   }
