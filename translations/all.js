@@ -281,7 +281,7 @@ window.MaurinexTranslations = {
             "subtitle": "Static web & simple deployment",
             "summary": "A streamlined digital presence for individuals and personal projects.",
             "badge": "Essential Pack",
-            "description": "",
+            "description": "This pack is built for speed and simplicity. We create a high-performance static landing page with a low-overhead backend for maximum stability. To ensure your project goes mobile, we include custom APK generation for Android and alternative deployment options for iOS environments. Ideal for personal portfolios or lightweight digital business cards. ",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -442,7 +442,7 @@ window.MaurinexTranslations = {
             "subtitle": "Despliegue estatico web sencillo",
             "summary": "Una presencia digital simplificada para individuos y proyectos personales.",
             "badge": "Paquete esencial",
-            "description": "",
+            "description": "Este paquete está construido para la velocidad y la sencillez. Creamos una página de aterrizaje estática de alto rendimiento con un backend de bajo rendimiento para la máxima estabilidad. Para asegurar que su proyecto vaya móvil, incluimos generación APK personalizada para Android y opciones de implementación alternativas para entornos iOS. Ideal para carteras personales o tarjetas de negocios digitales ligeras.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -603,7 +603,7 @@ window.MaurinexTranslations = {
             "subtitle": "Web statique & déploiement simple",
             "summary": "Une présence numérique simplifiée pour les individus et les projets personnels.",
             "badge": "Emballage essentiel",
-            "description": "",
+            "description": "Ce pack est construit pour la vitesse et la simplicité. Nous créons une page d'atterrissage statique haute performance avec un backend bas-overhead pour une stabilité maximale. Pour vous assurer que votre projet est mobile, nous incluons une génération APK personnalisée pour Android et des options de déploiement alternatives pour les environnements iOS. Idéal pour les portefeuilles personnels ou les cartes de visite numériques légères.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
