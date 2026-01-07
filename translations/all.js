@@ -296,7 +296,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "🚀 ",
-            "h3": "New Service",
+            "h3": "Starter 2: Business Kit",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -476,7 +476,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "🚀 ",
-            "h3": "New Service",
+            "h3": "Starter 2: Juego de Negocios",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -656,7 +656,7 @@ window.MaurinexTranslations = {
           },
           {
             "icon": "🚀 ",
-            "h3": "New Service",
+            "h3": "Démarreur 2: Kit d'affaires",
             "subtitle": "",
             "summary": "",
             "badge": "",
