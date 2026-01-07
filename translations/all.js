@@ -273,7 +273,20 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "WEB & APP PACKS",
-        "title": "WEB & APP PACKS"
+        "title": "WEB & APP PACKS",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "es": [
@@ -421,7 +434,20 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "WEB & APP PACKS",
-        "title": "WEB & APP PACKS"
+        "title": "WEB & APP PACKS",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "fr": [
@@ -569,7 +595,20 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "EMBALLAGES WEB & APP",
-        "title": "EMBALLAGES WEB & APP"
+        "title": "EMBALLAGES WEB & APP",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ]
   }
