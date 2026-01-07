@@ -359,7 +359,7 @@ window.MaurinexTranslations = {
             "subtitle": "Performance check & QoL upgrades",
             "summary": "A deep-dive diagnostic and maintenance service for your computer and software ecosystem. ",
             "badge": "Full Maintenance",
-            "description": "",
+            "description": "We perform hardware evaluations and system tuning to streamline your workflow and improve OS performance. Every session includes a custom PDF guide with shortcuts and troubleshooting commands.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -598,7 +598,7 @@ window.MaurinexTranslations = {
             "subtitle": "Verificación de rendimiento \" Actualizaciones de QoL",
             "summary": "Un servicio de diagnóstico y mantenimiento profundo para su equipo y ecosistema de software.",
             "badge": "Mantenimiento completo",
-            "description": "",
+            "description": "Realizamos evaluaciones de hardware y ajuste del sistema para simplificar su flujo de trabajo y mejorar el rendimiento del sistema operativo. Cada sesión incluye una guía PDF personalizada con atajos y comandos de solución de problemas.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -837,7 +837,7 @@ window.MaurinexTranslations = {
             "subtitle": "Vérification des performances et mises à jour QoL",
             "summary": "Un service de diagnostic et de maintenance profond pour votre écosystème informatique et logiciel.",
             "badge": "Entretien complet",
-            "description": "",
+            "description": "Nous effectuons des évaluations matérielles et un réglage système pour rationaliser votre workflow et améliorer les performances de l'OS. Chaque session comprend un guide PDF personnalisé avec des raccourcis et des commandes de dépannage.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
