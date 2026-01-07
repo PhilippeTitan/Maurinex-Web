@@ -277,7 +277,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "📦",
-            "h3": "New Service",
+            "h3": "Starter 1: Personal Launch",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -438,7 +438,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "📦",
-            "h3": "New Service",
+            "h3": "Inicio 1: Lanzamiento personal",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -599,7 +599,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "📦",
-            "h3": "New Service",
+            "h3": "Démarreur 1 : Lancement personnel",
             "subtitle": "",
             "summary": "",
             "badge": "",
