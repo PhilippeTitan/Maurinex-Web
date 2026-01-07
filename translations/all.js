@@ -368,7 +368,9 @@ window.MaurinexTranslations = {
               "PDF Resource Guide (Key Binds/Sites/Commands)",
               "Post-Maintenance Support"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$50 – $80 per session"
+            ],
             "_is_new": true
           }
         ]
@@ -614,7 +616,9 @@ window.MaurinexTranslations = {
               "PDF Guía de recursos (Key Binds/Sites/Commands)",
               "Post-Maintenance Apoyo"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$50 – $80 por sesión"
+            ],
             "_is_new": true
           }
         ]
@@ -860,7 +864,9 @@ window.MaurinexTranslations = {
               "PDF Guide des ressources (Binds/Sites/Commandes clés)",
               "Après entretien Appui"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "50 $ – 80 $ par session"
+            ],
             "_is_new": true
           }
         ]
