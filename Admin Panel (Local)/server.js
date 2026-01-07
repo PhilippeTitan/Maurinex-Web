@@ -4,6 +4,9 @@ const { exec } = require('child_process');
 const os = require('os');
 const path = require('path');
 const axios = require('axios');
+require('dotenv').config();
+const { GoogleGenerativeAI } = require('@google/generative-ai');
+const fs = require('fs');
 
 const app = express();
 app.use(cors());
@@ -637,6 +640,150 @@ app.post('/api/translations/cleanup-backups', (req, res) => {
     }
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ==========================================
+// AI AGENT INFRASTRUCTURE
+// ==========================================
+
+// Tool Implementations
+const toolFunctions = {
+  read_file: async ({ file_path }) => {
+    try {
+      const safePath = path.resolve(__dirname, '..', file_path);
+      if (!safePath.startsWith(path.resolve(__dirname, '..'))) return "Error: Access denied.";
+      if (!fs.existsSync(safePath)) return "Error: File not found.";
+      return fs.readFileSync(safePath, 'utf8');
+    } catch (e) { return `Error: ${e.message}`; }
+  },
+  write_file: async ({ file_path, content }) => {
+    try {
+      const safePath = path.resolve(__dirname, '..', file_path);
+      if (!safePath.startsWith(path.resolve(__dirname, '..'))) return "Error: Access denied.";
+      const dir = path.dirname(safePath);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(safePath, content, 'utf8');
+      return `Success: File written to ${file_path}`;
+    } catch (e) { return `Error: ${e.message}`; }
+  },
+  list_directory: async ({ dir_path }) => {
+    try {
+      const safePath = path.resolve(__dirname, '..', dir_path || '.');
+      if (!safePath.startsWith(path.resolve(__dirname, '..'))) return "Error: Access denied.";
+      return fs.readdirSync(safePath).join('\n');
+    } catch (e) { return `Error: ${e.message}`; }
+  }
+};
+
+// Tool Definitions (Schema)
+const toolsDef = [
+  {
+    functionDeclarations: [
+      {
+        name: "read_file",
+        description: "Reads the content of a file from the project",
+        parameters: {
+          type: "OBJECT",
+          properties: {
+            file_path: { type: "STRING", description: "Relative path to the file (e.g., 'index.html')" }
+          },
+          required: ["file_path"]
+        }
+      },
+      {
+        name: "write_file",
+        description: "Writes content to a file. CAUTION: Overwrites existing files.",
+        parameters: {
+          type: "OBJECT",
+          properties: {
+            file_path: { type: "STRING", description: "Relative path to the file" },
+            content: { type: "STRING", description: "The full content to write" }
+          },
+          required: ["file_path", "content"]
+        }
+      },
+      {
+        name: "list_directory",
+        description: "Lists files in a directory",
+        parameters: {
+          type: "OBJECT",
+          properties: {
+            dir_path: { type: "STRING", description: "Relative path to directory (default: root)" }
+          }
+        }
+      }
+    ]
+  }
+];
+
+// Initialize Gemini with Tools
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const model = genAI.getGenerativeModel({ 
+  model: "gemini-2.0-flash-exp",
+  tools: toolsDef
+});
+
+const SYSTEM_PROMPT = `
+You are the Maurinex Auto-Admin.
+PWD: ${path.resolve(__dirname, '..')}
+You can read/write files to help the user.
+Always check file content before editing.
+`;
+
+app.post('/api/chat', async (req, res) => {
+  try {
+    const { message, history } = req.body;
+    
+    // Start Chat
+    const chat = model.startChat({
+      history: history || [],
+      systemInstruction: SYSTEM_PROMPT
+    });
+
+    // 1. Send Message
+    let result = await chat.sendMessage(message);
+    let response = result.response;
+    let functionCalls = response.functionCalls();
+
+    // 2. Loop for multiple tool calls (Model might want to read, then write)
+    let maxLoops = 5; 
+    let finalReply = "";
+    
+    while (functionCalls && functionCalls.length > 0 && maxLoops > 0) {
+      maxLoops--;
+      const call = functionCalls[0];
+      const name = call.name;
+      const args = call.args;
+
+      console.log(`[AI] Calling Tool: ${name}`);
+
+      // Execute Tool
+      let toolOutput = "Error: Tool not found";
+      if (toolFunctions[name]) {
+        toolOutput = await toolFunctions[name](args);
+      }
+
+      // Send result back
+      result = await chat.sendMessage([
+        {
+          functionResponse: {
+            name: name,
+            response: { name: name, content: toolOutput }
+          }
+        }
+      ]);
+      
+      response = result.response;
+      functionCalls = response.functionCalls();
+    }
+
+    finalReply = response.text();
+    res.json({ reply: finalReply });
+
+  } catch (error) {
+    console.error('AI Error:', error);
+    res.status(500).json({ error: error.message });
   }
 });
 
