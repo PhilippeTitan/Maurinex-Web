@@ -276,7 +276,7 @@ window.MaurinexTranslations = {
         "title": "WEB & APP PACKS",
         "services": [
           {
-            "icon": "✨",
+            "icon": "📦",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -437,7 +437,7 @@ window.MaurinexTranslations = {
         "title": "WEB & APP PACKS",
         "services": [
           {
-            "icon": "✨",
+            "icon": "📦",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -598,7 +598,7 @@ window.MaurinexTranslations = {
         "title": "EMBALLAGES WEB & APP",
         "services": [
           {
-            "icon": "✨",
+            "icon": "📦",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
