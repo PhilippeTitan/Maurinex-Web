@@ -360,3 +360,119 @@ input:checked ~ .toggle-label { color: var(--success); }
     .matrix-gutter { display: none; }
     .archive { display: none; } /* Hide archive on mobile for focus */
 }
+
+/* List View Styles */
+.proposal-list-header {
+    display: grid;
+    grid-template-columns: 40px 1.5fr 1.5fr 3fr 80px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    border-radius: 8px 8px 0 0;
+    font-weight: bold;
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+.proposal-item {
+    display: grid;
+    grid-template-columns: 40px 1.5fr 1.5fr 3fr 80px;
+    background: rgba(30, 30, 30, 0.6);
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.2s;
+}
+
+.proposal-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.proposal-item.modified {
+    background: rgba(0, 123, 255, 0.1);
+    border-left: 3px solid #007bff;
+}
+
+.col-key {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #e4e4e7;
+    word-break: break-all;
+    padding-right: 10px;
+}
+
+.col-original {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    padding-right: 10px;
+    white-space: pre-wrap;
+}
+
+.col-translations {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.trans-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.trans-label {
+    font-size: 0.75rem;
+    color: #71717a;
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+.trans-input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 8px;
+    border-radius: 4px;
+    width: 100%;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.trans-input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.ai-polish-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-right: 15px;
+}
+
+.ai-polish-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.5);
+}
+
+.ai-polish-btn:active {
+    transform: scale(0.95);
+}
+
+.ai-polish-btn.loading {
+    background: #333;
+    cursor: not-allowed;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}

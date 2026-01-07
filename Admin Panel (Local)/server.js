@@ -672,6 +672,16 @@ const toolFunctions = {
     // It just returns a signal that the Frontend will catch to populate the Vault.
     return `PROPOSAL_STAGED:::${file_path}:::${description}:::${Buffer.from(code_content).toString('base64')}`;
   },
+  run_shell_command: async ({ command }) => {
+    try {
+      return new Promise((resolve) => {
+        exec(command, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+          if (err) resolve(`Error: ${stderr || err.message}`);
+          else resolve(stdout.trim() || "(No output)");
+        });
+      });
+    } catch (e) { return `Execution Error: ${e.message}`; }
+  },
   list_directory: async ({ dir_path }) => {
     try {
       const safePath = path.resolve(__dirname, '..', dir_path || '.');
@@ -722,6 +732,17 @@ const toolsDef = [
         }
       },
       {
+        name: "run_shell_command",
+        description: "Executes a shell command on the server (e.g. docker ps, npm install)",
+        parameters: {
+          type: "OBJECT",
+          properties: {
+            command: { type: "STRING", description: "The command to execute" }
+          },
+          required: ["command"]
+        }
+      },
+      {
         name: "list_directory",
         description: "Lists files in a directory",
         parameters: {
@@ -737,7 +758,7 @@ const toolsDef = [
 
 // Initialize Gemini with Tools
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ 
+const model = genAI.getGenerativeModel({
   model: "gemini-2.0-flash-exp",
   tools: toolsDef
 });
@@ -745,12 +766,12 @@ const model = genAI.getGenerativeModel({
 const SYSTEM_PROMPT = `
 You are the Maurinex Auto-Admin.
 PWD: ${path.resolve(__dirname, '..')}
-Your goal is to assist the user.
+You can read/write files and execute shell commands to manage the system.
 CRITICAL: When you want to modify a file, use the 'propose_edit' tool.
 Do NOT use 'write_file' unless the user is specifically asking for a "Force Write".
 Always read a file before proposing edits to ensure you have the full context.
+Use 'run_shell_command' to check docker status or run system tasks.
 `;
-
 app.post('/api/chat', async (req, res) => {
   try {
     const { message, history } = req.body;

@@ -9,34 +9,40 @@
 <body class="admin-body">
 
     <div id="proposal-review-container" class="container">
-        <!-- QUEUE NAVIGATION HUD -->
+        <!-- HEADER -->
         <header class="queue-hud">
             <div class="hud-progress">
-                <span class="progress-label">Queue Progress</span>
+                <span class="progress-label">BATCH REVIEW</span>
                 <div class="progress-bar-container">
                     <div id="queueProgressBar" class="progress-fill" style="width: 0%"></div>
                 </div>
-                <span id="queueCounterDisplay" class="progress-label">0 / 0</span>
+                <span id="queueCounterDisplay" style="color: #a1a1aa; font-size: 0.8rem; margin-left: 10px;">Loading...</span>
             </div>
             <div class="hud-actions">
-                <button class="action-button" style="background: rgba(255,255,255,0.05); padding: 0.5rem 1.25rem; font-size: 0.7rem;" onclick="bulkApprove()">Bulk Approve</button>
+                <button id="polish-btn" class="action-button ai-polish-btn" onclick="polishWithAI()">✨ AI Polish</button>
+                <button id="commit-approved-button" class="action-button primary">Commit Selected (<span id="selected-count">0</span>)</button>
+                <button id="cancel-review-button" class="action-button secondary" style="background: transparent; border: 1px solid rgba(255,255,255,0.2);">Discard</button>
             </div>
         </header>
-        
-        <main>
-            <div class="proposal-key-display">
-                <span id="activeKeyBreadcrumb" class="key-breadcrumb">---</span>
-            </div>
 
-            <div id="proposal-review-content">
-                <!-- Comparison Matrix will be rendered here -->
+        <!-- LIST VIEW -->
+        <main>
+            <div class="proposal-container" id="proposal-list-container">
+                <div class="proposal-list-header">
+                    <div class="col-check"><input type="checkbox" id="select-all" onclick="toggleSelectAll()"></div>
+                    <div class="col-key">KEY / CONTEXT</div>
+                    <div class="col-original">SOURCE (EN)</div>
+                    <div class="col-translations">TRANSLATIONS</div>
+                    <div class="col-status">STATUS</div>
+                </div>
+                <div id="proposal-list-body" class="proposal-list-body">
+                    <!-- Items rendered here by JS -->
+                </div>
             </div>
         </main>
 
-        <div class="modal-footer">
-            <button id="cancel-review-button" class="action-button delete">Abort Review</button>
-            <button id="commit-approved-button" class="action-button save">Commit & Next Item</button>
-        </div>
+        <!-- Toast Notification Container -->
+        <div id="hudToast" class="hud-toast"></div>
     </div>
 
     <script src="all.js"></script>

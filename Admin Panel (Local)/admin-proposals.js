@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    console.log('admin-proposals.js: SURGICAL_REVIEW sequence initiated.');
+    console.log('admin-proposals.js: BATCH_REVIEW sequence initiated.');
 
     const proposalQueueRaw = sessionStorage.getItem('translationProposalQueue');
     let proposalQueue = [];
 
-    // --- 1. Data Loading & Queue Management ---
+    // --- 1. Data Loading ---
     if (proposalQueueRaw) {
         try {
             proposalQueue = JSON.parse(proposalQueueRaw);
@@ -21,254 +21,240 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    let proposalData = proposalQueue[0];
-    const totalItems = proposalQueue.length;
-    const currentItemNum = 1; // Always 1 because we shift() after each commit
+    // Initialize Select State (all true by default)
+    proposalQueue.forEach(item => item.selected = true);
 
-    // --- 2. HUD Initialization ---
-    function updateHUD() {
-        const progressBar = document.getElementById('queueProgressBar');
-        const counter = document.getElementById('queueCounterDisplay');
-        const breadcrumb = document.getElementById('activeKeyBreadcrumb');
-
-        // Estimate progress (this is slightly simplified since we reload page)
-        // If we want real progress, we'd need a total count in session storage
-        const totalOriginal = parseInt(sessionStorage.getItem('proposalTotalCount') || totalItems);
-        if (!sessionStorage.getItem('proposalTotalCount')) {
-            sessionStorage.setItem('proposalTotalCount', totalItems);
-        }
-        
-        const completed = totalOriginal - proposalQueue.length;
-        const percent = ((completed + 1) / totalOriginal) * 100;
-
-        if (progressBar) progressBar.style.width = `${percent}%`;
-        if (counter) counter.innerText = `${completed + 1} / ${totalOriginal} Items`;
-        if (breadcrumb) {
-            breadcrumb.innerText = proposalData.key
-                .replace('translations.en.', 'SITE > ')
-                .replace('serviceDetails.en', 'SERVICES')
-                .replace(/\[(\d+)\]/g, ' ($1)')
-                .replace(/\./g, ' > ')
-                .toUpperCase();
-        }
-    }
-
-    // --- 3. Rendering Logic ---
-    function renderSurgicalReview(data) {
-        const container = document.getElementById('proposal-review-content');
+    // --- 2. Rendering Logic ---
+    function renderBulkList() {
+        const container = document.getElementById('proposal-list-body');
         if (!container) return;
-
-        const { key, old: oldValues, proposals, originalLang, original, isDeletion, isAddition, newObject } = data;
-
-        if (isDeletion) {
-            container.innerHTML = `
-                <div class="review-card" style="border-color: var(--danger); background: rgba(248, 113, 113, 0.05); text-align: center;">
-                    <div class="lang-badge" style="background: var(--danger);">REMOVAL ACTION</div>
-                    <h2 style="color: var(--danger); margin-bottom: 1rem;">DELETION REQUEST</h2>
-                    <p style="font-family: 'Fira Code', monospace; color: #71717a;">Target Key: ${key}</p>
-                    <div class="text-container" style="margin: 2rem 0; font-size: 1.2rem; color: #fff;">
-                        "${oldValues.en}" will be permanently removed from all languages.
-                    </div>
-                    <div class="card-actions" style="justify-content: center; border: none;">
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="approve-deletion" class="approve-checkbox" checked>
-                            <div class="switch-rail"><div class="switch-knob"></div></div>
-                            <span class="toggle-label">Confirm Permanent Deletion</span>
-                        </label>
-                    </div>
-                </div>`;
-            return;
-        }
-
-        if (isAddition) {
-            const itemName = newObject.category_title || newObject.h3 || "New Item";
-            container.innerHTML = `
-                <div class="review-card" style="border-color: var(--success); background: rgba(74, 222, 128, 0.05); text-align: center;">
-                    <div class="lang-badge" style="background: var(--success);">ADDITION ACTION</div>
-                    <h2 style="color: var(--success); margin-bottom: 1rem;">ADDITION REQUEST</h2>
-                    <p style="font-family: 'Fira Code', monospace; color: #71717a;">Target Key: ${key}</p>
-                    <div class="text-container" style="margin: 2rem 0; font-size: 1.2rem; color: #fff;">
-                        "${itemName}" will be physically created in all language buckets.
-                    </div>
-                    <div class="card-actions" style="justify-content: center; border: none;">
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="approve-addition" class="approve-checkbox" checked>
-                            <div class="switch-rail"><div class="switch-knob"></div></div>
-                            <span class="toggle-label">Confirm Infrastructure Addition</span>
-                        </label>
-                    </div>
-                </div>`;
-            return;
-        }
-
-        // Start Matrix
-        let html = `<div class="comparison-matrix">`;
-
-        // --- THE ARCHIVE (Old/Current Data) ---
-        html += `<div class="matrix-block archive">`;
-        ['en', 'fr', 'es'].forEach(lang => {
-            const val = oldValues[lang] || '(empty)';
-            html += `
-                <div class="review-card">
-                    <span class="lang-badge">${lang.toUpperCase()}</span>
-                    <h4>Archive State</h4>
-                    <div class="text-container">
-                        <textarea readonly>${val}</textarea>
-                    </div>
-                </div>`;
-        });
-        html += `</div>`;
-
-        // --- THE BRIDGE (Connecting Gutter) ---
-        html += `<div class="matrix-gutter">
-            <span class="bridge-arrow">➔</span>
-            <span class="bridge-arrow">➔</span>
-            <span class="bridge-arrow">➔</span>
-        </div>`;
-
-        // --- THE LABORATORY (Proposed/New Data) ---
-        html += `<div class="matrix-block laboratory">`;
-        ['en', 'fr', 'es'].forEach(lang => {
-            const isSource = lang === originalLang;
-            const newVal = isSource ? original : (proposals[lang] || '');
-            
-            html += `
-                <div class="review-card">
-                    <span class="lang-badge">${lang.toUpperCase()}</span>
-                    <h4>${isSource ? 'Verified Source' : 'Proposed Input'}</h4>
-                    <div class="text-container">
-                        <textarea class="proposed-text" data-lang="${lang}" ${isSource ? 'readonly' : ''}>${newVal}</textarea>
-                    </div>
-                    <div class="card-actions">
-                        ${!isSource ? `
-                            <label class="toggle-switch">
-                                <input type="checkbox" id="approve-${lang}" class="approve-checkbox" checked>
-                                <div class="switch-rail"><div class="switch-knob"></div></div>
-                                <span class="toggle-label">Accept suggestions</span>
-                            </label>
-                        ` : '<span class="toggle-label" style="color: var(--gold)">Reference Source</span>'}
-                    </div>
-                </div>`;
-        });
-        html += `</div>`; // Close Laboratory
-
-        html += `</div>`; // Close Matrix
-        container.innerHTML = html;
-    }
-
-    // --- 4. Global Actions ---
-    window.bulkApprove = () => {
-        document.querySelectorAll('.approve-checkbox').forEach(cb => cb.checked = true);
-    };
-
-    function showHudToast(message, icon = '✨') {
-        // Create toast if it doesn't exist
-        let toast = document.getElementById('hudToast');
-        if (!toast) {
-            toast = document.createElement('div');
-            toast.id = 'hudToast';
-            toast.className = 'hud-toast';
-            document.body.appendChild(toast);
-        }
-
-        toast.innerHTML = `
-            <div class="toast-icon">${icon}</div>
-            <div class="toast-text">${message}</div>
-        `;
-
-        toast.classList.add('active');
         
-        return new Promise(resolve => {
-            setTimeout(() => {
-                toast.classList.remove('active');
-                setTimeout(resolve, 400); // Wait for fade out
-            }, 2000);
-        });
-    }
-
-    const commitBtn = document.getElementById('commit-approved-button');
-    if (commitBtn) {
-        commitBtn.onclick = async () => {
-            commitBtn.disabled = true;
-            commitBtn.innerText = 'Syncing...';
-
-            const translationsToCommit = {};
+        container.innerHTML = proposalQueue.map((item, index) => {
+            const isDeletion = item.isDeletion;
+            const isAddition = item.isAddition;
             
-            if (proposalData.isDeletion) {
-                const confirmDelete = document.getElementById('approve-deletion');
-                if (confirmDelete && confirmDelete.checked) {
-                    // Send special signal to backend to remove indices
-                    ['en', 'fr', 'es'].forEach(l => translationsToCommit[l] = "__DELETE_SIGNAL__");
-                } else {
-                    // Skip if not confirmed
-                    proposalQueue.shift();
-                    sessionStorage.setItem('translationProposalQueue', JSON.stringify(proposalQueue));
-                    window.location.reload();
-                    return;
-                }
-            } else if (proposalData.isAddition) {
-                const confirmAdd = document.getElementById('approve-addition');
-                if (confirmAdd && confirmAdd.checked) {
-                    // Send the new object to all languages
-                    ['en', 'fr', 'es'].forEach(l => translationsToCommit[l] = proposalData.newObject);
-                } else {
-                    proposalQueue.shift();
-                    sessionStorage.setItem('translationProposalQueue', JSON.stringify(proposalQueue));
-                    window.location.reload();
-                    return;
-                }
+            let statusBadge = `<span class="badge pending">PENDING</span>`;
+            let rowClass = '';
+
+            if (isDeletion) {
+                statusBadge = `<span class="badge danger">DELETE</span>`;
+                rowClass = 'row-delete';
+            } else if (isAddition) {
+                statusBadge = `<span class="badge success">NEW</span>`;
+                rowClass = 'row-add';
+            }
+
+            // Generate inputs for translations
+            let translationInputs = '';
+            
+            if (isDeletion) {
+                translationInputs = `<div class="warning-text">Item will be removed from all languages.</div>`;
             } else {
-                const inputs = document.querySelectorAll('.proposed-text');
-                inputs.forEach(input => {
-                    const lang = input.dataset.lang;
-                    const checkbox = document.getElementById(`approve-${lang}`);
-                    if (lang === proposalData.originalLang || (checkbox && checkbox.checked)) {
-                        translationsToCommit[lang] = input.value;
-                    }
+                ['fr', 'es'].forEach(lang => {
+                    const val = item.proposals[lang] || '';
+                    translationInputs += `
+                        <div class="trans-group">
+                            <span class="trans-label">${lang.toUpperCase()}</span>
+                            <textarea id="input-${index}-${lang}" class="trans-input" rows="1" onchange="updateQueueItem(${index}, '${lang}', this.value)">${val}</textarea>
+                        </div>
+                    `;
                 });
             }
 
-            try {
-                const res = await fetch('/api/commitTranslation', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ key: proposalData.key, translations: translationsToCommit })
-                });
+            // Context Key
+            let prettyKey = item.key.split('.').pop();
+            if (item.key.includes('serviceDetails')) {
+                const match = item.key.match(/\\[(\\d+)\\]/);
+                if (match) prettyKey = `Service #${match[1]} > ${prettyKey}`;
+            }
 
-                if (!res.ok) throw new Error('Commit failed at endpoint.');
-                const result = await res.json();
+            return `
+                <div class="proposal-item ${rowClass}" id="row-${index}">
+                    <div class="col-check">
+                        <input type="checkbox" class="item-checkbox" data-index="${index}" ${item.selected ? 'checked' : ''} onchange="toggleItem(${index})">
+                    </div>
+                    <div class="col-key">
+                        <div style="font-weight:bold; color: #fff;">${prettyKey}</div>
+                        <div style="font-size: 0.7rem; opacity: 0.7;">${item.key}</div>
+                    </div>
+                    <div class="col-original">${item.original || '(empty)'}</div>
+                    <div class="col-translations">${translationInputs}</div>
+                    <div class="col-status">${statusBadge}</div>
+                </div>
+            `;
+        }).join('');
 
-                // Advanced Git Feedback
-                if (result.git && !result.git.ok) {
-                    // Don't block the queue, but warn the user
-                    console.error('[GIT ERROR]', result.git.error);
-                    await showHudToast('Local Save OK - Git Push FAILED', '⚠️');
+        updateCounter();
+    }
+
+    window.toggleItem = (index) => {
+        proposalQueue[index].selected = !proposalQueue[index].selected;
+        updateCounter();
+    };
+
+    window.toggleSelectAll = () => {
+        const master = document.getElementById('select-all');
+        const state = master.checked;
+        proposalQueue.forEach(item => item.selected = state);
+        renderBulkList(); // Re-render to update checkboxes
+    };
+
+    window.updateQueueItem = (index, lang, value) => {
+        proposalQueue[index].proposals[lang] = value;
+        const row = document.getElementById(`row-${index}`);
+        if (row) row.classList.add('modified');
+    };
+
+    function updateCounter() {
+        const count = proposalQueue.filter(i => i.selected).length;
+        document.getElementById('selected-count').innerText = count;
+        document.getElementById('queueCounterDisplay').innerText = `${proposalQueue.length} items total`;
+        
+        const btn = document.getElementById('commit-approved-button');
+        if (btn) btn.disabled = count === 0;
+    }
+
+    // --- 3. AI Polish Logic ---
+    window.polishWithAI = async () => {
+        const btn = document.getElementById('polish-btn');
+        btn.innerHTML = '✨ Polishing...';
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        await showHudToast('AI Analyst: Improving translations...', '🤖');
+
+        // Prepare batch for AI
+        // We send a simplified list: { id, original, current_translations }
+        const batch = proposalQueue.filter(i => !i.isDeletion && i.selected).map((item, idx) => ({
+            id: idx,
+            context: item.key,
+            english: item.original,
+            drafts: item.proposals
+        }));
+
+        if (batch.length === 0) {
+            alert("No items selected for polishing.");
+            resetBtn();
+            return;
+        }
+
+        try {
+            // We use the existing chat endpoint but with a specific prompt
+            const prompt = `
+                ACT AS A TRANSLATION ENGINE.
+                Review the following JSON batch of translation drafts.
+                Fix grammatical errors, improve tone (professional/tech), and fix context issues.
+                The languages are French (fr) and Spanish (es).
+                
+                INPUT DATA:
+                ${JSON.stringify(batch)}
+
+                OUTPUT FORMAT:
+                Return ONLY valid JSON array matching the input structure, but with corrected 'drafts'.
+                Do not add markdown formatting or explanations. Just the JSON.
+            `;
+
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: prompt, history: [] }) // No history needed for this atomic task
+            });
+
+            const data = await res.json();
+            
+            // Parse AI response (it might be wrapped in text)
+            let jsonStr = data.reply;
+            // Clean markdown code blocks if present
+            if (jsonStr.includes('```json')) {
+                jsonStr = jsonStr.split('```json')[1].split('```')[0].trim();
+            } else if (jsonStr.includes('```')) {
+                jsonStr = jsonStr.split('```')[1].split('```')[0].trim();
+            }
+
+            const polishedBatch = JSON.parse(jsonStr);
+
+            // Apply updates
+            let updateCount = 0;
+            polishedBatch.forEach(item => {
+                if (proposalQueue[item.id]) {
+                    proposalQueue[item.id].proposals = item.drafts;
+                    updateCount++;
                 }
+            });
 
-                // Advance Queue
-                proposalQueue.shift();
-                if (proposalQueue.length > 0) {
-                    sessionStorage.setItem('translationProposalQueue', JSON.stringify(proposalQueue));
-                    await showHudToast('Translation Saved', '✅');
-                    window.location.reload();
+            renderBulkList();
+            await showHudToast(`Polished ${updateCount} items!`, '✨');
+
+        } catch (e) {
+            console.error("AI Polish Failed", e);
+            alert("AI Polish failed. Check console.");
+        } finally {
+            resetBtn();
+        }
+
+        function resetBtn() {
+            btn.innerHTML = '✨ AI Polish';
+            btn.classList.remove('loading');
+            btn.disabled = false;
+        }
+    };
+
+    // --- 4. Bulk Commit Logic ---
+    const commitBtn = document.getElementById('commit-approved-button');
+    if (commitBtn) {
+        commitBtn.onclick = async () => {
+            const selectedItems = proposalQueue.filter(i => i.selected);
+            if (selectedItems.length === 0) return;
+
+            if (!confirm(`Commit ${selectedItems.length} changes to disk?`)) return;
+
+            commitBtn.innerText = 'Syncing...';
+            commitBtn.disabled = true;
+
+            let successCount = 0;
+            const errors = [];
+
+            // We process sequentially to ensure safety (file locking logic in backend is simple)
+            for (const item of selectedItems) {
+                const translationsToCommit = {};
+                
+                if (item.isDeletion) {
+                    ['en', 'fr', 'es'].forEach(l => translationsToCommit[l] = "__DELETE_SIGNAL__");
+                } else if (item.isAddition) {
+                    ['en', 'fr', 'es'].forEach(l => translationsToCommit[l] = item.newObject);
                 } else {
-                    sessionStorage.removeItem('translationProposalQueue');
-                    sessionStorage.removeItem('proposalTotalCount');
-                    await showHudToast('Sync Complete: All proposals committed', '🛰️');
-                    
-                    // Auto-cleanup by default
-                    try {
-                        await fetch('/api/translations/cleanup-backups', { method: 'POST' });
-                    } catch (e) {
-                        console.error('Auto-cleanup failed:', e);
-                    }
-
-                    window.location.href = '/?hard-refresh=' + Date.now();
+                    translationsToCommit['fr'] = item.proposals.fr;
+                    translationsToCommit['es'] = item.proposals.es;
+                    // Ensure EN is preserved/updated if needed (usually source is locked)
+                    translationsToCommit['en'] = item.original; 
                 }
-            } catch (err) {
-                await showHudToast(`Error: ${err.message}`, '❌');
-                commitBtn.disabled = false;
-                commitBtn.innerText = 'Commit & Next Item';
+
+                try {
+                    const res = await fetch('/api/commitTranslation', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ key: item.key, translations: translationsToCommit })
+                    });
+                    if (!res.ok) throw new Error(`Failed key: ${item.key}`);
+                    successCount++;
+                } catch (e) {
+                    errors.push(item.key);
+                    console.error(e);
+                }
+            }
+
+            if (errors.length > 0) {
+                alert(`Completed with errors.\nSuccess: ${successCount}\nFailed: ${errors.length}\nCheck console.`);
+            } else {
+                await showHudToast('All changes committed successfully!', '🚀');
+                
+                // Clear queue
+                sessionStorage.removeItem('translationProposalQueue');
+                
+                // Auto cleanup
+                try { await fetch('/api/translations/cleanup-backups', { method: 'POST' }); } catch(e){}
+
+                setTimeout(() => window.location.href = '/?hard-refresh=' + Date.now(), 1000);
             }
         };
     }
@@ -276,15 +262,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     const cancelBtn = document.getElementById('cancel-review-button');
     if (cancelBtn) {
         cancelBtn.onclick = () => {
-            if (confirm('Abort review? This clears the pending queue.')) {
+            if (confirm('Discard all pending changes?')) {
                 sessionStorage.removeItem('translationProposalQueue');
-                sessionStorage.removeItem('proposalTotalCount');
                 window.location.href = '/';
             }
         };
     }
 
-    // --- Initialization ---
-    updateHUD();
-    renderSurgicalReview(proposalData);
+    // --- Helper: HUD Toast ---
+    function showHudToast(message, icon = '✨') {
+        let toast = document.getElementById('hudToast');
+        if (!toast) return;
+        toast.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-text">${message}</div>`;
+        toast.classList.add('active');
+        return new Promise(r => setTimeout(() => { toast.classList.remove('active'); setTimeout(r, 300); }, 2000));
+    }
+
+    // Init
+    renderBulkList();
 });
