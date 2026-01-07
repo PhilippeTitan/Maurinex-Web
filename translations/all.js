@@ -295,7 +295,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🚀 ",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -475,7 +475,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🚀 ",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -655,7 +655,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🚀 ",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
