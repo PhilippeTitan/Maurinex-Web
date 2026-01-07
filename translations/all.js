@@ -301,7 +301,13 @@ window.MaurinexTranslations = {
             "summary": "An expanded digital suite designed for brands, established businesses, and live events.",
             "badge": " Popular",
             "description": "Built on the foundation of Starter 1, this bundle adds the \"Visual Architecture\" needed for serious growth. We implement expanded web logic for brand storytelling and event management. To ensure long-term success, we include a comprehensive PDF Documentation Guide, allowing your team to manage and scale the infrastructure we've built.",
-            "features": [],
+            "features": [
+              "(Everything in Starter 1)",
+              "Multi-Section Business Layout",
+              "Event-Specific Interactive Elements",
+              "Enhanced UI/UX Branding",
+              "Comprehensive PDF Operational Guide"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -481,7 +487,13 @@ window.MaurinexTranslations = {
             "summary": "Una suite digital ampliada diseñada para marcas, empresas establecidas y eventos en vivo.",
             "badge": "Popular",
             "description": "Construido sobre la base de Starter 1, este paquete añade la \"Arquitectura Visual\" necesaria para un crecimiento serio. Implementamos la lógica web ampliada para la narración de marca y gestión de eventos. Para asegurar el éxito a largo plazo, incluimos una guía completa de documentación en PDF, permitiendo a su equipo gestionar y escalar la infraestructura que hemos construido.",
-            "features": [],
+            "features": [
+              "(Todo en Starter 1)",
+              "Diseño de negocio multi-sección",
+              "Event-Specific Elementos Interactivos",
+              "Marcado UI/UX mejorado",
+              "PDF global Guía operacional"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
@@ -661,7 +673,13 @@ window.MaurinexTranslations = {
             "summary": "Une suite numérique élargie conçue pour les marques, les entreprises établies et les événements en direct.",
             "badge": "Populaire",
             "description": "Construit sur la base de Starter 1, ce paquet ajoute la « Architecture Visuelle » nécessaire à une croissance sérieuse. Nous implémentons une logique Web élargie pour la narration de la marque et la gestion des événements. Pour assurer le succès à long terme, nous avons inclus un guide de documentation PDF complet, permettant à votre équipe de gérer et d'étendre l'infrastructure que nous avons construite.",
-            "features": [],
+            "features": [
+              "(Tout ce qui commence 1)",
+              "Structure des activités multisections",
+              "Éléments interactifs spécifiques à l'événement",
+              "Amélioration de la marque de l'UI/UX",
+              "PDF complet Guide opérationnel"
+            ],
             "priceRanges": [],
             "_is_new": true
           }
