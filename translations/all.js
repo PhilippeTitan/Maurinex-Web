@@ -308,7 +308,9 @@ window.MaurinexTranslations = {
               "Enhanced UI/UX Branding",
               "Comprehensive PDF Operational Guide"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$350 – $500"
+            ],
             "_is_new": true
           }
         ]
@@ -494,7 +496,9 @@ window.MaurinexTranslations = {
               "Marcado UI/UX mejorado",
               "PDF global Guía operacional"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$350 – $500"
+            ],
             "_is_new": true
           }
         ]
@@ -680,7 +684,9 @@ window.MaurinexTranslations = {
               "Amélioration de la marque de l'UI/UX",
               "PDF complet Guide opérationnel"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "350 $ – 500 $"
+            ],
             "_is_new": true
           }
         ]
