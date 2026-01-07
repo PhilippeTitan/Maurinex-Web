@@ -325,7 +325,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "⚡",
-            "h3": "New Service",
+            "h3": "Event Tech & AV Pack",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -534,7 +534,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "⚡",
-            "h3": "New Service",
+            "h3": "Event Tech & AV Pack",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -743,7 +743,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "⚡",
-            "h3": "New Service",
+            "h3": "Technique d'événement & AV Boîte",
             "subtitle": "",
             "summary": "",
             "badge": "",
