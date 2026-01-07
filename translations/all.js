@@ -297,7 +297,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🚀 ",
             "h3": "Starter 2: Business Kit",
-            "subtitle": "",
+            "subtitle": "Advanced web & event systems",
             "summary": "",
             "badge": "",
             "description": "",
@@ -477,7 +477,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🚀 ",
             "h3": "Starter 2: Juego de Negocios",
-            "subtitle": "",
+            "subtitle": "Sistemas avanzados de eventos web",
             "summary": "",
             "badge": "",
             "description": "",
@@ -657,7 +657,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🚀 ",
             "h3": "Démarreur 2: Kit d'affaires",
-            "subtitle": "",
+            "subtitle": "Systèmes Web et événements avancés",
             "summary": "",
             "badge": "",
             "description": "",
