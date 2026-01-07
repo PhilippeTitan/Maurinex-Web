@@ -300,7 +300,7 @@ window.MaurinexTranslations = {
             "subtitle": "Advanced web & event systems",
             "summary": "An expanded digital suite designed for brands, established businesses, and live events.",
             "badge": " Popular",
-            "description": "",
+            "description": "Built on the foundation of Starter 1, this bundle adds the \"Visual Architecture\" needed for serious growth. We implement expanded web logic for brand storytelling and event management. To ensure long-term success, we include a comprehensive PDF Documentation Guide, allowing your team to manage and scale the infrastructure we've built.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -480,7 +480,7 @@ window.MaurinexTranslations = {
             "subtitle": "Sistemas avanzados de eventos web",
             "summary": "Una suite digital ampliada diseñada para marcas, empresas establecidas y eventos en vivo.",
             "badge": "Popular",
-            "description": "",
+            "description": "Construido sobre la base de Starter 1, este paquete añade la \"Arquitectura Visual\" necesaria para un crecimiento serio. Implementamos la lógica web ampliada para la narración de marca y gestión de eventos. Para asegurar el éxito a largo plazo, incluimos una guía completa de documentación en PDF, permitiendo a su equipo gestionar y escalar la infraestructura que hemos construido.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
@@ -660,7 +660,7 @@ window.MaurinexTranslations = {
             "subtitle": "Systèmes Web et événements avancés",
             "summary": "Une suite numérique élargie conçue pour les marques, les entreprises établies et les événements en direct.",
             "badge": "Populaire",
-            "description": "",
+            "description": "Construit sur la base de Starter 1, ce paquet ajoute la « Architecture Visuelle » nécessaire à une croissance sérieuse. Nous implémentons une logique Web élargie pour la narration de la marque et la gestion des événements. Pour assurer le succès à long terme, nous avons inclus un guide de documentation PDF complet, permettant à votre équipe de gérer et d'étendre l'infrastructure que nous avons construite.",
             "features": [],
             "priceRanges": [],
             "_is_new": true
