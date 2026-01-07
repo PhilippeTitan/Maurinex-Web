@@ -278,7 +278,7 @@ window.MaurinexTranslations = {
           {
             "icon": "📦",
             "h3": "Starter 1: Personal Launch",
-            "subtitle": "",
+            "subtitle": "Static web & simple deployment",
             "summary": "",
             "badge": "",
             "description": "",
@@ -439,7 +439,7 @@ window.MaurinexTranslations = {
           {
             "icon": "📦",
             "h3": "Inicio 1: Lanzamiento personal",
-            "subtitle": "",
+            "subtitle": "Despliegue estatico web sencillo",
             "summary": "",
             "badge": "",
             "description": "",
@@ -600,7 +600,7 @@ window.MaurinexTranslations = {
           {
             "icon": "📦",
             "h3": "Démarreur 1 : Lancement personnel",
-            "subtitle": "",
+            "subtitle": "Web statique & déploiement simple",
             "summary": "",
             "badge": "",
             "description": "",
