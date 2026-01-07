@@ -319,7 +319,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": " TECHNICAL & AV MODULE",
-        "title": " TECHNICAL & AV MODULE"
+        "title": " TECHNICAL & AV MODULE",
+        "subtitle": "End-to-end event infrastructure & execution"
       }
     ],
     "es": [
@@ -513,7 +514,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "MODAL DE VA",
-        "title": "MODAL DE VA"
+        "title": "MODAL DE VA",
+        "subtitle": "Ejecución de la infraestructura de eventos finales a finales"
       }
     ],
     "fr": [
@@ -707,7 +709,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "MODULE TECHNIQUE ET AV",
-        "title": "MODULE TECHNIQUE ET AV"
+        "title": "MODULE TECHNIQUE ET AV",
+        "subtitle": "Infrastructure et exécution d'événements de bout en bout"
       }
     ]
   }
