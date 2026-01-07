@@ -329,7 +329,7 @@ window.MaurinexTranslations = {
             "subtitle": "Setup, Networking & Live Directing",
             "summary": "Complete management of the technical and visual flow for live events.",
             "badge": "All-In-One",
-            "description": "This tier is built for the high-pressure demands of live events. We handle the \"unseen\" side of tech—configuring device fleets and local networks—and then transition into the active phase as your technical director. We manage screen placements, live content switching, and real-time troubleshooting, ensuring the Visual Architecture we designed is delivered perfectly to the audience without technical interruptions. ",
+            "description": " Built for high-pressure environments, this service manages the entire technical lifecycle of your event by architecting stable device networks and providing live technical direction for seamless visual execution and real-time troubleshooting.",
             "features": [
               "Device fleet & Network configuration",
               "Hardware environment setup & QA",
@@ -549,7 +549,7 @@ window.MaurinexTranslations = {
             "subtitle": "Configuración, Networking & Live Directing",
             "summary": "Gestión completa del flujo técnico y visual para eventos en vivo.",
             "badge": "All-In-One",
-            "description": "Este nivel está construido para las exigencias de alta presión de los eventos en vivo. Manejamos el lado \"desconocido\" de las flotas de dispositivos tecnológicos y las redes locales, y luego la transición a la fase activa como su director técnico. Gestionamos colocaciones de pantalla, conmutación de contenido en vivo y resolución de problemas en tiempo real, asegurando que la Arquitectura Visual que hemos diseñado se entregue perfectamente al público sin interrupciones técnicas.",
+            "description": "Construido para entornos de alta presión, este servicio gestiona todo el ciclo de vida técnico de su evento mediante la construcción de redes de dispositivos estables y la prestación de dirección técnica en vivo para la ejecución visual sin problemas y la solución de problemas en tiempo real.",
             "features": [
               "Configuración de la flota de dispositivos",
               "Configuración del entorno de hardware \" QA",
@@ -769,7 +769,7 @@ window.MaurinexTranslations = {
             "subtitle": "Configuration, mise en réseau et réalisation en direct",
             "summary": "Gestion complète du flux technique et visuel pour les événements en direct.",
             "badge": "Tout-en-un",
-            "description": "Ce niveau est construit pour les exigences de haute pression des événements en direct. Nous nous occupons du côté « invisible » de la technologie – configuration des flottes d'appareils et des réseaux locaux – et nous passons ensuite à la phase active en tant que directeur technique. Nous gérons les placements d'écran, le changement de contenu en direct et le dépannage en temps réel, assurant ainsi que l'architecture visuelle que nous avons conçue est parfaitement fournie au public sans interruption technique.",
+            "description": "Construit pour des environnements haute pression, ce service gère l'ensemble du cycle de vie technique de votre événement en architectant des réseaux d'appareils stables et en fournissant une direction technique en direct pour une exécution visuelle transparente et un dépannage en temps réel.",
             "features": [
               "Configuration du parc de périphériques et du réseau",
               "Configuration de l'environnement matériel & QA",
