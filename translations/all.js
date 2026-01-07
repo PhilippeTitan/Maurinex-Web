@@ -324,7 +324,7 @@ window.MaurinexTranslations = {
         "description": "This consolidated module handles the entire technical lifecycle of your event. We combine deep-level Technical Infrastructure—prepping the hardware and device networks—with professional Live AV Management to drive your visual output in real-time. By baking hardware configuration and live directing into a single architecture, we ensure a seamless transition from setup to showtime, providing total stability for your live environments.",
         "services": [
           {
-            "icon": "✨",
+            "icon": "⚡",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -533,7 +533,7 @@ window.MaurinexTranslations = {
         "description": "Este módulo consolidado maneja todo el ciclo de vida técnico de su evento. Combinamos infraestructura técnica de alto nivel —preparando las redes de hardware y dispositivos— con la gestión profesional de VA para impulsar su salida visual en tiempo real. Al hornear la configuración del hardware y dirigirnos en directo a una arquitectura única, garantizamos una transición perfecta de la configuración a la hora del espectáculo, proporcionando estabilidad total para sus entornos en vivo.",
         "services": [
           {
-            "icon": "✨",
+            "icon": "⚡",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
@@ -742,7 +742,7 @@ window.MaurinexTranslations = {
         "description": "Ce module consolidé gère l'ensemble du cycle de vie technique de votre événement. Nous combinons l'infrastructure technique de niveau élevé – la préparation du matériel et des réseaux d'appareils – avec la gestion professionnelle de l'AV en direct pour piloter votre sortie visuelle en temps réel. Grâce à la configuration du matériel de cuisson et à la mise en scène en direct en une seule architecture, nous garantissons une transition transparente de la configuration à l'heure d'exposition, offrant une stabilité totale à vos environnements en direct.",
         "services": [
           {
-            "icon": "✨",
+            "icon": "⚡",
             "h3": "New Service",
             "subtitle": "",
             "summary": "",
