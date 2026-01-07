@@ -667,6 +667,11 @@ const toolFunctions = {
       return `Success: File written to ${file_path}`;
     } catch (e) { return `Error: ${e.message}`; }
   },
+  propose_edit: async ({ file_path, description, code_content }) => {
+    // This tool is a "Frontend Trigger". The server doesn't write anything.
+    // It just returns a signal that the Frontend will catch to populate the Vault.
+    return `PROPOSAL_STAGED:::${file_path}:::${description}:::${Buffer.from(code_content).toString('base64')}`;
+  },
   list_directory: async ({ dir_path }) => {
     try {
       const safePath = path.resolve(__dirname, '..', dir_path || '.');
@@ -693,7 +698,7 @@ const toolsDef = [
       },
       {
         name: "write_file",
-        description: "Writes content to a file. CAUTION: Overwrites existing files.",
+        description: "IMMEDIATE WRITE. Use ONLY if user explicitly says 'Force Write'. Otherwise use propose_edit.",
         parameters: {
           type: "OBJECT",
           properties: {
@@ -701,6 +706,19 @@ const toolsDef = [
             content: { type: "STRING", description: "The full content to write" }
           },
           required: ["file_path", "content"]
+        }
+      },
+      {
+        name: "propose_edit",
+        description: "Propose a change to a file. This adds the change to the user's Pending Vault for review.",
+        parameters: {
+          type: "OBJECT",
+          properties: {
+            file_path: { type: "STRING", description: "Relative path to the file" },
+            description: { type: "STRING", description: "Short summary of change (e.g. 'Fix typo in H1')" },
+            code_content: { type: "STRING", description: "The FULL new content of the file" }
+          },
+          required: ["file_path", "description", "code_content"]
         }
       },
       {
@@ -727,8 +745,10 @@ const model = genAI.getGenerativeModel({
 const SYSTEM_PROMPT = `
 You are the Maurinex Auto-Admin.
 PWD: ${path.resolve(__dirname, '..')}
-You can read/write files to help the user.
-Always check file content before editing.
+Your goal is to assist the user.
+CRITICAL: When you want to modify a file, use the 'propose_edit' tool.
+Do NOT use 'write_file' unless the user is specifically asking for a "Force Write".
+Always read a file before proposing edits to ensure you have the full context.
 `;
 
 app.post('/api/chat', async (req, res) => {

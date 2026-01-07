@@ -96,85 +96,79 @@
         </div>
       </section>
 
-      <!-- TERMINAL TAB -->
+      <!-- TERMINAL TAB (AI COMMAND CENTER) -->
       <section id="terminalTab" class="tab-content terminal-layout">
-        <div class="terminal-wrapper">
+        <div class="terminal-wrapper ai-mode">
             <div id="terminalContent" class="terminal-content">
-              <!-- Terminal lines will be rendered here -->
+              <!-- AI Chat history will be rendered here -->
+              <div class="terminal-line system-msg">Maurinex AI Engine v2.0 [Online]</div>
+              <div class="terminal-line system-msg">Connected to Project Root. Type natural language commands.</div>
             </div>
             <div class="terminal-input-line">
-                <span class="terminal-prompt">$</span>
-                <input type="text" id="terminalInput" placeholder="Enter command (type 'help' for list)...">
+                <span class="terminal-prompt">AI@ADMIN:~$</span>
+                <input type="text" id="terminalInput" placeholder="Ask AI to check status, fix code, or translate..." autocomplete="off">
             </div>
         </div>
 
-        <!-- MANAGER SIDEBAR (CMD) -->
+        <!-- MANAGER SIDEBAR (AI SHORTCUTS) -->
         <aside class="manager-sidebar terminal-sidebar">
-          <h4 class="sidebar-title">Infrastructure Manager</h4>
+          <h4 class="sidebar-title">AI Quick Actions</h4>
           <div class="cmd-list">
             
-            <button class="command-btn" onclick="processCommand('docker-start')">
+            <button class="command-btn" onclick="sendAiCommand('Check Docker and Container status')">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">docker-desktop --start</span>
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">System Status</span>
               </div>
-              <span class="cmd-desc">Launch Docker GUI application</span>
+              <span class="cmd-desc">AI health check & report</span>
             </button>
 
-            <button class="command-btn" onclick="processCommand('libre-start')">
+            <button class="command-btn" onclick="sendAiCommand('Start the LibreTranslate engine')">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">docker start libretranslate</span>
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">Start Engine</span>
               </div>
-              <span class="cmd-desc">Start translation engine container</span>
+              <span class="cmd-desc">Launch translation container</span>
             </button>
 
-            <button class="command-btn" onclick="processCommand('libre-pause')">
+            <button class="command-btn" onclick="sendAiCommand('Pause the translation engine')">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">docker pause libretranslate</span>
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">Pause Engine</span>
               </div>
-              <span class="cmd-desc">Suspend engine execution</span>
+              <span class="cmd-desc">Suspend active container</span>
             </button>
 
-            <button class="command-btn" onclick="processCommand('libre-unpause')">
+            <button class="command-btn" onclick="sendAiCommand('Resume the translation engine')">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">docker unpause libretranslate</span>
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">Resume Engine</span>
               </div>
-              <span class="cmd-desc">Resume engine execution</span>
+              <span class="cmd-desc">Unpause container</span>
             </button>
 
-            <button class="command-btn" onclick="processCommand('status')">
+            <button class="command-btn" onclick="sendAiCommand('Verify if all translation keys are present in Spanish and French')">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">sys health-check --all</span>
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">Audit Translations</span>
               </div>
-              <span class="cmd-desc">Verify Docker & Container health</span>
+              <span class="cmd-desc">Deep scan for missing keys</span>
             </button>
 
-            <button class="command-btn" onclick="processCommand('sync-verify')">
+            <button class="command-btn" onclick="sendAiCommand('Backup the current all.js file')">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">translations verify-sync</span>
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">Backup Data</span>
               </div>
-              <span class="cmd-desc">Check for missing translation keys</span>
+              <span class="cmd-desc">Create timestamped snapshot</span>
             </button>
 
-            <button class="command-btn" onclick="processCommand('backup')">
+            <button class="command-btn danger" onclick="clearTerminal()">
               <div class="cmd-line">
-                <span class="cmd-prompt">$</span>
-                <span class="cmd-text">fs backup all.js</span>
+                <span class="cmd-prompt-error">✖</span>
+                <span class="cmd-text">Clear Console</span>
               </div>
-              <span class="cmd-desc">Create timestamped translation backup</span>
-            </button>
-
-            <button class="command-btn danger" onclick="processCommand('clear')">
-              <div class="cmd-line">
-                <span class="cmd-prompt-error">$</span>
-                <span class="cmd-text">clear</span>
-              </div>
-              <span class="cmd-desc">Wipe terminal history</span>
+              <span class="cmd-desc">Wipe AI chat history</span>
             </button>
 
           </div>

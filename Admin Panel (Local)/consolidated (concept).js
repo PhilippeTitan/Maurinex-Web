@@ -904,123 +904,130 @@
       window.location.href = '/admin-proposals.html';
     }
 
-    // --- 10. Utilities (Terminal, Metrics, etc.) ---
+    // --- 10. AI & Terminal Logic ---
+
+    // Chat History State
+    let aiChatHistory = [];
 
     function renderTerminal(forceScroll = false) {
       const term = document.getElementById('terminalContent');
       if (!term) return;
+      
+      // If empty (first load), show welcome msg
+      if (terminalLines.length === 0) {
+          term.innerHTML = `
+            <div class="terminal-line system-msg">Maurinex AI Engine v2.0 [Online]</div>
+            <div class="terminal-line system-msg">Connected to Project Root. Type natural language commands.</div>`;
+          return;
+      }
+
       const wasAtBottom = term.scrollHeight - term.scrollTop <= term.clientHeight + 50;
-      term.innerHTML = terminalLines.map(l => `<div class="terminal-line ${l.type}">${l.text}</div>`).join('');
+      
+      term.innerHTML = terminalLines.map(l => {
+          if (l.type === 'ai-response') {
+              // Simple markdown parsing for AI
+              let formatted = l.text
+                .replace(/\`\`\`([\s\S]*?)\`\`\`/g, '<pre class="code-block">$1</pre>')
+                .replace(/\`([^\`]+)\`/g, '<span class="code-inline">$1</span>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+              return `<div class="terminal-line ai-msg"><span class="ai-label">AI:</span> ${formatted}</div>`;
+          } else if (l.type === 'user-query') {
+              return `<div class="terminal-line user-msg"><span class="user-label">YOU:</span> ${l.text}</div>`;
+          } else {
+              return `<div class="terminal-line ${l.type}">${l.text}</div>`;
+          }
+      }).join('');
+
       if (wasAtBottom || forceScroll) term.scrollTop = term.scrollHeight;
     }
 
-    // Command Parser logic
-    async function processCommand(cmdText) {
-        const cmd = cmdText.trim().toLowerCase();
+    // Main AI Entry Point
+    async function sendAiCommand(text) {
+        const cmd = text.trim();
         if (!cmd) return;
 
-        terminalLines.push({ type: 'command', text: cmd });
+        // Add to UI
+        terminalLines.push({ type: 'user-query', text: cmd });
         renderTerminal(true);
 
-        switch (cmd) {
-            case 'help':
-                terminalLines.push({ type: 'info', text: 'Available commands:' });
-                terminalLines.push({ type: 'info', text: '  docker-start  - Launch Docker Desktop app' });
-                terminalLines.push({ type: 'info', text: '  libre-start   - Start LibreTranslate container' });
-                terminalLines.push({ type: 'info', text: '  libre-pause   - Suspend translation engine' });
-                terminalLines.push({ type: 'info', text: '  libre-unpause - Resume translation engine' });
-                terminalLines.push({ type: 'info', text: '  status        - Check infrastructure health' });
-                terminalLines.push({ type: 'info', text: '  sync-verify   - Check missing translation keys' });
-                terminalLines.push({ type: 'info', text: '  backup        - Create a timestamped backup of all.js' });
-                terminalLines.push({ type: 'info', text: '  clear         - Wipe terminal screen' });
-                break;
+        // Add to History
+        aiChatHistory.push({ role: 'user', parts: [{ text: cmd }] });
 
-            case 'clear':
-                terminalLines = [];
-                break;
+        // Show loading state
+        const loadingId = Date.now();
+        terminalLines.push({ type: 'info', text: 'AI is thinking...', id: loadingId });
+        renderTerminal(true);
 
-            case 'docker-start':
-                terminalLines.push({ type: 'info', text: 'Initializing Docker Desktop launch sequence...' });
-                try {
-                    const res = await fetch('/api/docker/start-app', { method: 'POST' });
-                    const data = await res.json();
-                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
-                break;
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: cmd, history: aiChatHistory.slice(0, -1) })
+            });
+            const data = await res.json();
 
-            case 'libre-start':
-                terminalLines.push({ type: 'info', text: 'Starting LibreTranslate container...' });
-                try {
-                    const res = await fetch('/api/container/start', { method: 'POST', body: JSON.stringify({ name: 'libretranslate' }), headers: {'Content-Type': 'application/json'} });
-                    const data = await res.json();
-                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
-                break;
+            // Remove loading line
+            terminalLines = terminalLines.filter(l => l.id !== loadingId);
 
-            case 'libre-pause':
-                terminalLines.push({ type: 'info', text: 'Suspending LibreTranslate execution...' });
-                try {
-                    const res = await fetch('/api/container/pause', { method: 'POST', body: JSON.stringify({ name: 'libretranslate' }), headers: {'Content-Type': 'application/json'} });
-                    const data = await res.json();
-                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
-                break;
+            if (data.error) {
+                terminalLines.push({ type: 'error', text: `AI Error: ${data.error}` });
+            } else {
+                // Check for Tool Outputs (Proposals)
+                if (data.toolUsed === 'propose_edit' && data.toolOutput.startsWith('PROPOSAL_STAGED:::')) {
+                    handleProposalSignal(data.toolOutput);
+                    terminalLines.push({ type: 'success', text: '✅ Proposal generated and staged in the Vault.' });
+                }
 
-            case 'libre-unpause':
-                terminalLines.push({ type: 'info', text: 'Resuming LibreTranslate execution...' });
-                try {
-                    const res = await fetch('/api/container/unpause', { method: 'POST', body: JSON.stringify({ name: 'libretranslate' }), headers: {'Content-Type': 'application/json'} });
-                    const data = await res.json();
-                    terminalLines.push({ type: data.ok ? 'success' : 'error', text: data.message });
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Server communication failed.' }); }
-                break;
-
-            case 'status':
-                terminalLines.push({ type: 'info', text: 'Fetching infrastructure metrics...' });
-                try {
-                    const res = await fetch('/api/metrics');
-                    const data = await res.json();
-                    terminalLines.push({ type: 'success', text: `Docker: ${data.dockerOk ? 'ONLINE' : 'OFFLINE'}` });
-                    let engineStatus = 'OFFLINE';
-                    if (data.container?.paused) engineStatus = 'SUSPENDED';
-                    else if (data.container?.running) engineStatus = 'RUNNING';
-                    terminalLines.push({ type: 'success', text: `LibreTranslate: ${engineStatus}` });
-                    terminalLines.push({ type: 'success', text: `Memory: ${data.memory?.usedPercent}% usage` });
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Metrics service unreachable.' }); }
-                break;
-
-            case 'sync-verify':
-                terminalLines.push({ type: 'info', text: 'Initiating Deep Scan of all.js...' });
-                try {
-                    const res = await fetch('/api/translations/sync-verify');
-                    const data = await res.json();
-                    if (data.ok) {
-                        const r = data.report;
-                        terminalLines.push({ type: 'info', text: `Scan Stats: ${r.coreTotal} Core Keys, ${r.serviceTotal} Service Categories.` });
-                        
-                        if (r.missing.fr.length === 0 && r.missing.es.length === 0) {
-                            terminalLines.push({ type: 'success', text: '[OK] All languages are 100% synchronized.' });
-                        } else {
-                            if (r.missing.fr.length > 0) terminalLines.push({ type: 'error', text: `[MISSING] FR: ${r.missing.fr.length} items. (e.g. ${r.missing.fr[0]})` });
-                            if (r.missing.es.length > 0) terminalLines.push({ type: 'error', text: `[MISSING] ES: ${r.missing.es.length} items. (e.g. ${r.missing.es[0]})` });
-                        }
-                    }
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Deep Scan failed.' }); }
-                break;
-
-            case 'backup':
-                terminalLines.push({ type: 'info', text: 'Creating atomic backup of all.js...' });
-                try {
-                    const res = await fetch('/api/translations/backup', { method: 'POST' });
-                    const data = await res.json();
-                    terminalLines.push({ type: 'success', text: `[SAVED] Created: ${data.filename}` });
-                } catch (e) { terminalLines.push({ type: 'error', text: 'Backup failed.' }); }
-                break;
-
-            default:
-                terminalLines.push({ type: 'error', text: `Unknown command: '${cmd}'. Type 'help' for options.` });
+                // Add AI Text Reply
+                if (data.reply) {
+                    terminalLines.push({ type: 'ai-response', text: data.reply });
+                    aiChatHistory.push({ role: 'model', parts: [{ text: data.reply }] });
+                }
+            }
+        } catch (err) {
+            terminalLines = terminalLines.filter(l => l.id !== loadingId);
+            terminalLines.push({ type: 'error', text: `Connection failed: ${err.message}` });
         }
         renderTerminal(true);
+    }
+
+    function handleProposalSignal(signalString) {
+        // Format: PROPOSAL_STAGED:::file_path:::description:::base64_content
+        const parts = signalString.split(':::');
+        if (parts.length < 4) return;
+
+        const filePath = parts[1];
+        const description = parts[2];
+        const content = atob(parts[3]); // Decode Base64
+
+        // Identify key from filepath (Heuristic)
+        // For all.js, we assume it's a structural update
+        let key = `FILE: ${filePath}`;
+        
+        // Add to Staging Vault
+        stagedChanges.set(key, {
+            key: key,
+            type: 'ai_proposal',
+            description: description,
+            originalValue: '(File on Disk)',
+            currentValue: 'AI Proposed Update', // Placeholder for vault list
+            fullContent: content, // Store full content for the review step
+            filePath: filePath
+        });
+
+        updateProposeButtonState();
+        renderVaultItems();
+        
+        // Notify user via Vault Button
+        const btn = document.getElementById('vaultToggleButton');
+        if (btn) btn.classList.add('pulse-highlight');
+        setTimeout(() => btn.classList.remove('pulse-highlight'), 2000);
+    }
+
+    function clearTerminal() {
+        terminalLines = [];
+        aiChatHistory = [];
+        renderTerminal();
     }
 
     // Attach listener to input
@@ -1031,7 +1038,7 @@
                 if (e.key === 'Enter') {
                     const cmd = input.value;
                     input.value = '';
-                    processCommand(cmd);
+                    sendAiCommand(cmd);
                 }
             });
         }
