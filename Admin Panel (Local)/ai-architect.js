@@ -34,31 +34,10 @@ async function sendMessage() {
     chatHistory.push({ role: 'user', parts: [{ text }] });
     userInput.value = '';
 
-    const typing = showTyping();
-
-    try {
-        const response = await fetch('/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: text, history: chatHistory.slice(0, -1) }) // Send history excluding the latest msg
-        });
-
-        const data = await response.json();
-        typing.remove();
-
-        if (data.error) {
-            addMessage(`Error: ${data.error}`, 'system');
-            return;
-        }
-
-        // Add AI response to UI & History
-        addMessage(data.reply, 'ai');
-        chatHistory.push({ role: 'model', parts: [{ text: data.reply }] });
-
-    } catch (err) {
-        typing.remove();
-        addMessage(`Connection failed: ${err.message}`, 'system');
-    }
+    // Static Response
+    setTimeout(() => {
+        addMessage("<b>AI Agent Disconnected.</b><br>Please use the terminal CLI to analyze your changes or request updates.", 'system');
+    }, 500);
 }
 
 // Listeners

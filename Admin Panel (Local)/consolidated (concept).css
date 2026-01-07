@@ -553,15 +553,81 @@
 
     .tab-content.terminal-layout.active { display: flex; gap: 0; align-items: stretch; }
     
-    .terminal-wrapper {
+    .terminal-main-container {
         flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 1.5rem;
+        height: 100%;
+    }
+
+    .terminal-header-bar {
+        padding: 0.75rem 1.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-label {
+        color: var(--gold);
+        font-weight: 800;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+    }
+
+    .summon-btn {
+        background: linear-gradient(135deg, #d4850f, #ff8c00);
+        color: #000;
+        border: none;
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 900;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 0 15px rgba(212, 133, 15, 0.3);
+    }
+
+    .summon-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(212, 133, 15, 0.5);
+    }
+
+    .agent-raw-stream {
+        background: #0a0a0c;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
         display: flex;
         flex-direction: column;
-        background: #050505;
-        border-radius: 1rem;
-        border: 1px solid rgba(255, 255, 255, 0.1);
         overflow: hidden;
-        position: relative;
+    }
+
+    .stream-header {
+        padding: 0.75rem 1rem;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.65rem;
+        color: #71717a;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .stream-content {
+        flex: 1;
+        padding: 1rem;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.7rem;
+        color: #4ade80;
+        opacity: 0.7;
+        overflow-y: auto;
+    }
+
+    .stream-line {
+        margin-bottom: 0.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        padding-bottom: 0.25rem;
     }
 
     .terminal-content {

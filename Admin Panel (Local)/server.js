@@ -645,185 +645,49 @@ app.post('/api/translations/cleanup-backups', (req, res) => {
 // AI AGENT INFRASTRUCTURE
 // ==========================================
 
-// Tool Implementations
-const toolFunctions = {
-  read_file: async ({ file_path }) => {
-    try {
-      const safePath = path.resolve(__dirname, '..', file_path);
-      if (!safePath.startsWith(path.resolve(__dirname, '..'))) return "Error: Access denied.";
-      if (!fs.existsSync(safePath)) return "Error: File not found.";
-      return fs.readFileSync(safePath, 'utf8');
-    } catch (e) { return `Error: ${e.message}`; }
-  },
-  write_file: async ({ file_path, content }) => {
-    try {
-      const safePath = path.resolve(__dirname, '..', file_path);
-      if (!safePath.startsWith(path.resolve(__dirname, '..'))) return "Error: Access denied.";
-      const dir = path.dirname(safePath);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(safePath, content, 'utf8');
-      return `Success: File written to ${file_path}`;
-    } catch (e) { return `Error: ${e.message}`; }
-  },
-  propose_edit: async ({ file_path, description, code_content }) => {
-    // This tool is a "Frontend Trigger". The server doesn't write anything.
-    // It just returns a signal that the Frontend will catch to populate the Vault.
-    return `PROPOSAL_STAGED:::${file_path}:::${description}:::${Buffer.from(code_content).toString('base64')}`;
-  },
-  run_shell_command: async ({ command }) => {
-    try {
-      return new Promise((resolve) => {
-        exec(command, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
-          if (err) resolve(`Error: ${stderr || err.message}`);
-          else resolve(stdout.trim() || "(No output)");
-        });
-      });
-    } catch (e) { return `Execution Error: ${e.message}`; }
-  },
-  list_directory: async ({ dir_path }) => {
-    try {
-      const safePath = path.resolve(__dirname, '..', dir_path || '.');
-      if (!safePath.startsWith(path.resolve(__dirname, '..'))) return "Error: Access denied.";
-      return fs.readdirSync(safePath).join('\n');
-    } catch (e) { return `Error: ${e.message}`; }
-  }
-};
+// Tool functions moved to watchdog
+const toolFunctions = {};
 
-// Tool Definitions (Schema)
-const toolsDef = [
-  {
-    functionDeclarations: [
-      {
-        name: "read_file",
-        description: "Reads the content of a file from the project",
-        parameters: {
-          type: "OBJECT",
-          properties: {
-            file_path: { type: "STRING", description: "Relative path to the file (e.g., 'index.html')" }
-          },
-          required: ["file_path"]
-        }
-      },
-      {
-        name: "write_file",
-        description: "IMMEDIATE WRITE. Use ONLY if user explicitly says 'Force Write'. Otherwise use propose_edit.",
-        parameters: {
-          type: "OBJECT",
-          properties: {
-            file_path: { type: "STRING", description: "Relative path to the file" },
-            content: { type: "STRING", description: "The full content to write" }
-          },
-          required: ["file_path", "content"]
-        }
-      },
-      {
-        name: "propose_edit",
-        description: "Propose a change to a file. This adds the change to the user's Pending Vault for review.",
-        parameters: {
-          type: "OBJECT",
-          properties: {
-            file_path: { type: "STRING", description: "Relative path to the file" },
-            description: { type: "STRING", description: "Short summary of change (e.g. 'Fix typo in H1')" },
-            code_content: { type: "STRING", description: "The FULL new content of the file" }
-          },
-          required: ["file_path", "description", "code_content"]
-        }
-      },
-      {
-        name: "run_shell_command",
-        description: "Executes a shell command on the server (e.g. docker ps, npm install)",
-        parameters: {
-          type: "OBJECT",
-          properties: {
-            command: { type: "STRING", description: "The command to execute" }
-          },
-          required: ["command"]
-        }
-      },
-      {
-        name: "list_directory",
-        description: "Lists files in a directory",
-        parameters: {
-          type: "OBJECT",
-          properties: {
-            dir_path: { type: "STRING", description: "Relative path to directory (default: root)" }
-          }
-        }
-      }
-    ]
-  }
-];
+// Tool defs moved to watchdog
+const toolsDef = [];
 
-// Initialize Gemini with Tools
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({
-  model: "gemini-2.0-flash-exp",
-  tools: toolsDef
+// ==========================================
+// THE SHADOW BRIDGE (DIRECT LINE TO AGENT)
+// ==========================================
+
+const SHADOW_INBOX = path.join(__dirname, 'shadow_inbox.json');
+const SHADOW_OUTBOX = path.join(__dirname, 'shadow_outbox.json');
+
+app.post('/api/terminal/agent', async (req, res) => {
+    const { command } = req.body;
+    
+    // Save the user's command for the VIP Agent (Me)
+    const request = {
+        command,
+        timestamp: new Date().toISOString(),
+        status: 'awaiting_agent'
+    };
+    
+    fs.writeFileSync(SHADOW_INBOX, JSON.stringify(request, null, 2));
+    
+    // Clear outbox so UI knows we are waiting
+    if (fs.existsSync(SHADOW_OUTBOX)) fs.unlinkSync(SHADOW_OUTBOX);
+    
+    console.log(`[SHADOW] Command transmitted to VIP Agent: ${command}`);
+    res.json({ status: 'transmitted' });
 });
 
-const SYSTEM_PROMPT = `
-You are the Maurinex Auto-Admin.
-PWD: ${path.resolve(__dirname, '..')}
-You can read/write files and execute shell commands to manage the system.
-CRITICAL: When you want to modify a file, use the 'propose_edit' tool.
-Do NOT use 'write_file' unless the user is specifically asking for a "Force Write".
-Always read a file before proposing edits to ensure you have the full context.
-Use 'run_shell_command' to check docker status or run system tasks.
-`;
-app.post('/api/chat', async (req, res) => {
-  try {
-    const { message, history } = req.body;
+app.post('/api/agent/summon', (req, res) => {
+    const summonCmd = path.join(__dirname, 'summon_agent.cmd');
+    console.log(`[SUMMON] Launching Agent: ${summonCmd}`);
     
-    // Start Chat
-    const chat = model.startChat({
-      history: history || [],
-      systemInstruction: SYSTEM_PROMPT
+    // We run it as a detached process
+    const { exec } = require('child_process');
+    exec(`start /b cmd /c "${summonCmd}"`, (err) => {
+        if (err) console.error('[SUMMON] Error:', err);
     });
-
-    // 1. Send Message
-    let result = await chat.sendMessage(message);
-    let response = result.response;
-    let functionCalls = response.functionCalls();
-
-    // 2. Loop for multiple tool calls (Model might want to read, then write)
-    let maxLoops = 5; 
-    let finalReply = "";
     
-    while (functionCalls && functionCalls.length > 0 && maxLoops > 0) {
-      maxLoops--;
-      const call = functionCalls[0];
-      const name = call.name;
-      const args = call.args;
-
-      console.log(`[AI] Calling Tool: ${name}`);
-
-      // Execute Tool
-      let toolOutput = "Error: Tool not found";
-      if (toolFunctions[name]) {
-        toolOutput = await toolFunctions[name](args);
-      }
-
-      // Send result back
-      result = await chat.sendMessage([
-        {
-          functionResponse: {
-            name: name,
-            response: { name: name, content: toolOutput }
-          }
-        }
-      ]);
-      
-      response = result.response;
-      functionCalls = response.functionCalls();
-    }
-
-    finalReply = response.text();
-    res.json({ reply: finalReply });
-
-  } catch (error) {
-    console.error('AI Error:', error);
-    res.status(500).json({ error: error.message });
-  }
+    res.json({ ok: true, status: 'summoning_initiated' });
 });
 
 const START_PORT = parseInt(process.env.PORT, 10) || 3000;

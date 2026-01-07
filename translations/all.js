@@ -137,15 +137,15 @@ window.MaurinexTranslations = {
             "icon": "🎥",
             "h3": "Streaming Setup – Simple",
             "subtitle": "Single-stream, low-complexity configuration",
-            "summary": "We assess your existing equipment and configure a simple, reliable streaming system that’s easy to operate.",
+            "summary": "Technical evaluation of existing hardware to architect a streamlined, high-reliability streaming pipeline.",
             "badge": "Low Complexity",
-            "description": "This service is designed for creators with a straightforward setup. We evaluate what you already own, decide the most efficient configuration, and set up your streaming software accordingly. The focus is stability, clarity, and ease of use — without overcomplicating your workflow.",
+            "description": "This service is designed for creators with a straightforward setup. We evaluate your existing hardware, architect the most efficient signal flow, and configure your streaming environment for maximum stability and ease of operation.",
             "features": [
-              "Equipment assessment and setup recommendation",
-              "OBS installation and configuration",
-              "Live platform connection (YouTube, Facebook, etc.)",
-              "Basic camera/audio configuration",
-              "Local recording configuration"
+              "Hardware evaluation and setup architecture",
+              "OBS installation and protocol configuration",
+              "Live platform uplink (YouTube, Facebook, etc.)",
+              "Basic camera/audio signal calibration",
+              "Local recording and backup configuration"
             ],
             "priceRanges": [
               "$140 - $180"
@@ -156,16 +156,16 @@ window.MaurinexTranslations = {
             "icon": "✨",
             "h3": "Streaming Setup – Multi-Source",
             "subtitle": "Streaming systems with multiple inputs",
-            "summary": "For setups involving multiple cameras and/or microphones, we design and configure a structured, professional streaming workflow.",
+            "summary": "Advanced multi-input signal routing and professional workflow orchestration for high-complexity live environments.",
             "badge": "Higher Complexity",
-            "description": "This service is built for couples, co-hosts, or creators using more than one audio or video source. We analyze your current equipment, decide the optimal setup, and configure your streaming system to handle multiple inputs smoothly while remaining manageable during live sessions.",
+            "description": "Designed for professional co-hosts or creators utilizing multiple audio/video streams. We analyze your technical ecosystem, design the optimal routing strategy, and configure your system to handle complex multi-source inputs with seamless reliability during live broadcasts.",
             "features": [
-              "Equipment assessment and setup strategy",
-              "Advanced OBS/Wirecast configuration",
-              "Multi-microphone/camera routing",
-              "File renaming/sorting/recording app",
-              "Scene logic and switching workflow",
-              "Operational guidance and best practices (PDF)"
+              "Infrastructure assessment and routing strategy",
+              "Advanced OBS/Wirecast environment configuration",
+              "Multi-microphone/camera signal orchestration",
+              "Automated file management and recording logic",
+              "Scene logic and switching architecture",
+              "Operational protocol and technical best practices (PDF)"
             ],
             "priceRanges": [
               "$300 – $350"
@@ -182,16 +182,17 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Video Editing Suite - Standard",
-            "subtitle": "Clean cuts and standard delivery",
-            "summary": "Professional assembly of your footage into a polished, ready-to-use video.",
+            "subtitle": "High-clarity assembly & professional delivery",
+            "summary": "Strategic post-production assembly, transforming raw data into polished, high-clarity visual narratives.",
             "badge": "Popular",
-            "description": "This service is for clients who have the footage but need it organized into a cohesive story. We focus on clean transitions, audio balancing, and color correction to ensure a professional look without unnecessary complexity. Perfect for internal meetings, basic vlogs, or simple presentations.",
+            "description": "Ideal for projects requiring structured storytelling and professional polish. We focus on seamless transitions, calibrated audio balancing, and precise color correction to deliver a refined visual product optimized for internal presentations or basic public distribution.",
             "features": [
-              "Footage organization and culling",
-              "Basic color grading",
-              "Audio noise reduction and leveling Royalty-free background music integration",
-              "Standard text overlays (Names/Titles)",
-              "Final delivery in 1080p/4K"
+              "Data organization and footage selection",
+              "Foundational color grading",
+              "Audio noise suppression and leveling",
+              "Royalty-free audio integration",
+              "Professional typographic overlays",
+              "High-resolution mastering (1080p/4K)"
             ],
             "priceRanges": [
               "$30–50/hr",
@@ -202,17 +203,17 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Video Editing Suite - Advanced",
-            "subtitle": "High-impact social and promo content",
-            "summary": "Advanced editing with motion graphics and sound design for maximum audience retention.",
+            "subtitle": "High-impact narrative & promo content",
+            "summary": "High-impact narrative editing with advanced motion graphics and dynamic audio engineering for optimized audience retention.",
             "badge": "High Engagement",
-            "description": "Designed for promotional videos and social media growth, this service uses fast-paced cutting, custom transitions, and visual effects to keep viewers engaged. We optimize the content for specific platforms (TikTok/Reels vs. YouTube) and include advanced sound design to make the visuals pop.",
+            "description": "Architected for high-energy promotion and social media scale. This tier utilizes fast-paced narrative cutting, custom visual effects, and advanced sound design to maximize engagement. Content is specifically optimized for platform-specific algorithms (TikTok/Reels/YouTube).",
             "features": [
-              "Multi-cam syncing and editing",
-              "Advanced Motion Graphics & VFX",
-              "Dynamic sound design and SFX",
-              "Social media formatting (9:16 & 1:1 versions)",
-              "Burned-in captions/subtitles",
-              "Story-driven pacing and narrative flow"
+              "Multi-camera synchronization and orchestration",
+              "Advanced Motion Graphics & VFX logic",
+              "Dynamic sound design and acoustic SFX",
+              "Multi-format deployment (9:16, 1:1, 16:9)",
+              "Integrated captions and dynamic subtitles",
+              "Pacing optimization for audience retention"
             ],
             "priceRanges": [
               "Base $200 (≤5 min) +$15 / 5 min additional",
@@ -223,7 +224,7 @@ window.MaurinexTranslations = {
         ],
         "title": "Video Editing Bundle",
         "subtitle": "Video production",
-        "description": "These services are designed to transform your raw footage into professional assets tailored to your specific audience. Whether you require the streamlined, high-clarity assembly of the Essential tier for presentations and internal use, or the high-energy, narrative-driven editing of the Dynamic tier for social media and brand promotion, we provide the technical architecture to make your message stick. Our workflow bridges the gap between simple capture and professional delivery, ensuring your content is optimized for both visual impact and platform compatibility."
+        "description": "Strategic video architecture designed to transform raw capture into professional-grade assets. Whether utilizing the Essential tier for high-clarity corporate assembly or the Dynamic tier for narrative-driven social growth, we provide the technical framework to ensure your message achieves maximum impact across all digital platforms."
       },
       {
         "category_title": "IDENTITY SUITE ",
@@ -233,16 +234,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🎨",
             "h3": "Core Identity",
-            "subtitle": "Essential branding assets",
-            "summary": "Primary visual elements to launch your brand with professional consistency.",
+            "subtitle": "Essential foundational assets",
+            "summary": "Foundational visual architecture designed to establish brand consistency across all professional touchpoints.",
             "badge": "Popular",
-            "description": "This tier focuses on the absolute essentials. We design a versatile logo suite, select a professional color palette, and define your typography. It’s designed for new projects that need a high-quality visual starting point without the complexity of full-scale corporate guidelines.",
+            "description": "Focuses on the critical visual pillars of your brand. We architect a versatile logo system, define a technical color palette, and select typography pairings that ensure immediate professional recognition for new projects and startups.",
             "features": [
-              "Primary & Secondary Logo versions",
-              "Monochrome & Icon variants",
-              "Brand color palette (HEX/RGB/CMYK)",
-              "Typography selection & pairing",
-              "Basic usage guide"
+              "Primary & Secondary Logo architecture",
+              "Monochrome and Icon-scale variants",
+              "Technical color palette (HEX/RGB/CMYK)",
+              "Typographic pairing and hierarchy",
+              "Core usage and style protocols"
             ],
             "priceRanges": [
               "$35  - Logo",
@@ -253,16 +254,16 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Brand Identity",
-            "subtitle": "Comprehensive visual language",
-            "summary": "An expanded library of assets and rules to maintain your brand across any medium.",
+            "subtitle": "Comprehensive visual ecosystem",
+            "summary": "Comprehensive visual ecosystem and systematic guidelines for scalable brand deployment across diverse media.",
             "badge": "Full Scale",
-            "description": "For brands ready to scale, this tier builds upon the core identity to create a complete visual ecosystem. We develop social media component libraries, print-ready marketing assets, and a detailed brand book to ensure any future designer maintains the Visual Architecture we’ve established.",
+            "description": "A complete visual framework for brands ready for large-scale operations. We develop deep-level component libraries, marketing asset blueprints, and detailed brand documentation to ensure long-term architectural consistency across all future design iterations.",
             "features": [
-              "Everything in Core Identity",
-              "Detailed Brand Guidelines (PDF)",
-              "Social Media profile & post templates",
-              "Business card & Letterhead design",
-              "Pattern & Texture libraries"
+              "Extended Core Identity suite",
+              "Comprehensive Brand Guidelines (PDF)",
+              "Social media component and post blueprints",
+              "Professional stationary and collateral design",
+              "Pattern and procedural texture libraries"
             ],
             "priceRanges": [
               "Custom Quote (Starting at $300)"
@@ -278,16 +279,16 @@ window.MaurinexTranslations = {
           {
             "icon": "📦",
             "h3": "Starter 1: Personal Launch",
-            "subtitle": "Static web & simple deployment",
-            "summary": "A streamlined digital presence for individuals and personal projects.",
+            "subtitle": "Static deployment & mobile bridging",
+            "summary": "High-performance digital presence architected for individual portfolios, featuring static deployment and custom mobile application bridging.",
             "badge": "Essential Pack",
-            "description": "This pack is built for speed and simplicity. We create a high-performance static landing page with a low-overhead backend for maximum stability. To ensure your project goes mobile, we include custom APK generation for Android and alternative deployment options for iOS environments. Ideal for personal portfolios or lightweight digital business cards. ",
+            "description": "Engineered for speed and low-latency performance. We develop a high-clarity static landing page with a lightweight backend for maximum uptime. To ensure mobile accessibility, we provide custom APK generation for Android and deployment orchestration for iOS environments. Ideal for professional portfolios and digital business cards.",
             "features": [
-              "Static Personal Landing Page",
-              "Mobile-Optimized Layout",
-              "APK Android App Generation",
-              "iOS Side-loading / Deployment Support",
-              "Lightweight Backend (Low overhead)"
+              "High-performance Static Landing Page",
+              "Mobile-responsive UI Architecture",
+              "Custom APK Android Application development",
+              "iOS Sideloading and Deployment orchestration",
+              "Optimized Lightweight Backend"
             ],
             "priceRanges": [
               "$250 – $300"
@@ -297,16 +298,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🚀 ",
             "h3": "Starter 2: Business Kit",
-            "subtitle": "Advanced web & event systems",
-            "summary": "An expanded digital suite designed for brands, established businesses, and live events.",
+            "subtitle": "Scalable web & event ecosystems",
+            "summary": "Scalable business infrastructure featuring advanced web logic, interactive event modules, and comprehensive operational documentation.",
             "badge": " Popular",
-            "description": "Built on the foundation of Starter 1, this bundle adds the \"Visual Architecture\" needed for serious growth. We implement expanded web logic for brand storytelling and event management. To ensure long-term success, we include a comprehensive PDF Documentation Guide, allowing your team to manage and scale the infrastructure we've built.",
+            "description": "Building on the Essential foundation, this bundle implements the deep Visual Architecture required for business growth. We integrate advanced web logic for corporate storytelling and event coordination. To ensure long-term self-sufficiency, we provide a technical PDF Operational Guide, enabling your team to maintain and scale the infrastructure.",
             "features": [
-              "(Everything in Starter 1)",
-              "Multi-Section Business Layout",
-              "Event-Specific Interactive Elements",
-              "Enhanced UI/UX Branding",
-              "Comprehensive PDF Operational Guide"
+              "Integrated Essential Pack features",
+              "Multi-modular Business UI Layout",
+              "Interactive Event Logic and Modules",
+              "Enhanced Brand UI/UX Engineering",
+              "Technical PDF Operational Documentation"
             ],
             "priceRanges": [
               "$350 – $500"
@@ -314,29 +315,29 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "High-speed deployment & digital infrastructure",
-        "description": "This module provides a structured approach to your digital presence, ranging from high-performance static landing pages to comprehensive business kits. We bundle modern web design with custom application deployment (APK/iOS), ensuring your digital infrastructure is fast, scalable, and accessible. Whether you are launching a personal portfolio or a complex event-driven system, we architect the code to bridge the gap between web browsers and mobile devices. "
+        "subtitle": "Digital infrastructure and high-speed deployment",
+        "description": "Structured digital architecture ranging from high-performance landing pages to scalable business ecosystems. We bundle modern web engineering with custom application deployment protocols (APK/iOS), ensuring your infrastructure is fast, scalable, and cross-platform. Whether deploying a personal brand or an event-driven system, we architect the code to bridge the gap between web and mobile hardware."
       },
       {
         "category_title": " TECHNICAL & AV MODULE",
         "title": " TECHNICAL & AV MODULE",
-        "subtitle": "End-to-end event infrastructure & execution",
-        "description": "This consolidated module handles the entire technical lifecycle of your event. We combine deep-level Technical Infrastructure—prepping the hardware and device networks—with professional Live AV Management to drive your visual output in real-time. By baking hardware configuration and live directing into a single architecture, we ensure a seamless transition from setup to showtime, providing total stability for your live environments.",
+        "subtitle": "End-to-end event infrastructure & show execution",
+        "description": "Consolidated lifecycle management for live events. We synchronize deep-level technical infrastructure—including hardware fleet and network orchestration—with professional Live AV Directing to control your visual output in real-time. By integrating technical setup and show execution into a single architecture, we provide maximum stability for your live production environments.",
         "services": [
           {
             "icon": "⚡",
             "h3": "Event Tech & AV Pack",
-            "subtitle": "Setup, Networking & Live Directing",
-            "summary": "Complete management of the technical and visual flow for live events.",
+            "subtitle": "Networking, Protocol & Live Directing",
+            "summary": "End-to-end technical lifecycle management, featuring robust device networking and live technical direction for seamless show execution.",
             "badge": "All-In-One",
-            "description": " Built for high-pressure environments, this service manages the entire technical lifecycle of your event by architecting stable device networks and providing live technical direction for seamless visual execution and real-time troubleshooting.",
+            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting.",
             "features": [
-              "Device fleet & Network configuration",
-              "Hardware environment setup & QA",
-              "On-site visual & technical directing",
-              "Live content switching & signal routing",
-              "Screen & Projector placement management",
-              "Emergency real-time tech support"
+              "Device fleet orchestration and network protocol",
+              "Hardware environment configuration and QA",
+              "On-site technical and visual direction",
+              "Live signal routing and content switching",
+              "Projection and screen placement architecture",
+              "Real-time technical failover support"
             ],
             "priceRanges": [
               "Custom Quote (Project-based)",
@@ -350,23 +351,23 @@ window.MaurinexTranslations = {
       {
         "category_title": "TECH SUPPORT & OPTIMIZATION",
         "title": "TECH SUPPORT & OPTIMIZATION",
-        "subtitle": " Professional diagnostics & workflow optimization",
-        "description": " We perform deep-dive system evaluations to optimize hardware performance and implement \"Quality of Life\" improvements. We treat your workspace as a technical architecture to ensure maximum reliability.",
+        "subtitle": "System architecture diagnostics & workflow tuning",
+        "description": "We perform deep-dive system evaluations to maximize hardware efficiency and implement strategic Quality of Life upgrades. We treat your professional workspace as a technical system to ensure peak operational reliability.",
         "services": [
           {
             "icon": "🛠️",
             "h3": "System Health & Optimization",
-            "subtitle": "Performance check & QoL upgrades",
-            "summary": "A deep-dive diagnostic and maintenance service for your computer and software ecosystem. ",
+            "subtitle": "Architectural audit & performance tuning",
+            "summary": "Proactive system architecture evaluation and OS optimization to maximize hardware performance and professional workflow reliability.",
             "badge": "Full Maintenance",
-            "description": "We perform hardware evaluations and system tuning to streamline your workflow and improve OS performance. Every session includes a custom PDF guide with shortcuts and troubleshooting commands.",
+            "description": "Comprehensive hardware assessment and OS tuning to remove workflow bottlenecks and improve system responsiveness. Each session includes a custom technical guide featuring keyboard protocols, troubleshooting commands, and optimization shortcuts.",
             "features": [
-              "Hard/Software Diagnostic Evaluation",
-              "Full Maintenance & Clean-up",
-              "Workflow App Recommendations",
-              "OS Quality of Life Improvements",
-              "PDF Resource Guide (Key Binds/Sites/Commands)",
-              "Post-Maintenance Support"
+              "Hardware/Software Architectural Audit",
+              "System maintenance and OS optimization",
+              "Strategic workflow application tuning",
+              "OS Quality of Life (QoL) implementation",
+              "Technical Resource Guide (PDF Protocol)",
+              "Post-deployment technical support"
             ],
             "priceRanges": [
               "$50 – $80 per session"
@@ -384,16 +385,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🎥",
             "h3": "Configuración de Streaming – Simple",
-            "subtitle": "Configuración sencilla de baja complejidad",
-            "summary": "Evaluamos su equipo existente y configuramos un sistema de streaming simple y fiable que es fácil de operar.",
+            "subtitle": "Configuración de un solo flujo y baja complejidad",
+            "summary": "Evaluación técnica del hardware existente para diseñar un flujo de streaming simplificado y de alta confiabilidad.",
             "badge": "Baja Complejidad",
-            "description": "Este servicio está diseñado para creadores con una configuración directa. Evaluamos lo que ya posee, decidimos la configuración más eficiente y establecemos su software de streaming en consecuencia. El enfoque es la estabilidad, la claridad y la facilidad de uso, sin complicar demasiado su flujo de trabajo.",
+            "description": "Este servicio está diseñado para creadores con una configuración directa. Evaluamos su hardware actual, diseñamos el flujo de señal más eficiente y configuramos su entorno de streaming para maximizar la estabilidad y la facilidad de operación.",
             "features": [
-              "Evaluación del equipo y recomendación de configuración",
-              "Instalación y configuración de OBS",
-              "Conexión con plataforma en vivo (YouTube, Facebook, etc.)",
-              "Configuración básica de cámara/audio",
-              "Configuración de grabación local"
+              "Evaluación de hardware y arquitectura de configuración",
+              "Instalación de OBS y configuración de protocolos",
+              "Enlace directo a plataformas (YouTube, Facebook, etc.)",
+              "Calibración básica de señal de cámara y audio",
+              "Configuración de grabación local y respaldo"
             ],
             "priceRanges": [
               "$140 - $180"
@@ -403,17 +404,17 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Configuración de Streaming – Multi-Fuente",
-            "subtitle": "Sistemas de transmisión con múltiples entradas",
-            "summary": "Para configuraciones con múltiples cámaras y/o micrófonos, diseñamos y configuramos un flujo de trabajo de streaming estructurado y profesional.",
+            "subtitle": "Sistemas de streaming con múltiples entradas",
+            "summary": "Enrutamiento avanzado de señales de múltiples entradas y orquestación de flujos de trabajo profesionales para entornos en vivo de alta complejidad.",
             "badge": "Alta Complejidad",
-            "description": "Este servicio se construye para parejas, co-hosts o creadores usando más de una fuente de audio o video. Analizamos su equipo actual, decidimos la configuración óptima y configuramos su sistema de streaming para manejar múltiples entradas sin problemas, manteniéndolo manejable durante sesiones en vivo.",
+            "description": "Diseñado para coanfitriones o creadores profesionales que utilizan múltiples flujos de audio y video. Analizamos su ecosistema técnico, diseñamos la estrategia de enrutamiento óptima y configuramos su sistema para manejar entradas complejas con una confiabilidad impecable durante transmisiones en vivo.",
             "features": [
-              "Evaluación del equipo y estrategia de configuración",
-              "Configuración avanzada OBS/Wirecast",
-              "Enrutamiento de múltiples micrófonos/cámaras",
-              "Organización de archivos y aplicación de grabación",
-              "Lógica de escenas y flujo de trabajo de conmutación",
-              "Orientación operativa y mejores prácticas (PDF)"
+              "Evaluación de infraestructura y estrategia de enrutamiento",
+              "Configuración avanzada de entornos OBS/Wirecast",
+              "Orquestación de señales de múltiples micrófonos y cámaras",
+              "Lógica de grabación y gestión de archivos automatizada",
+              "Arquitectura de conmutación y lógica de escenas",
+              "Protocolo operativo y mejores prácticas técnicas (PDF)"
             ],
             "priceRanges": [
               "$300 – $350"
@@ -430,17 +431,17 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de Edición de Video - Estándar",
-            "subtitle": "Cortes limpios y entrega estándar",
-            "summary": "Montaje profesional de sus imágenes en un video pulido y listo para usar.",
+            "subtitle": "Montaje de alta claridad y entrega profesional",
+            "summary": "Montaje estratégico de postproducción, transformando datos brutos en narrativas visuales refinadas y de alta claridad.",
             "badge": "Popular",
-            "description": "Este servicio es para clientes que tienen las imágenes pero necesitan organizarlas en una historia cohesiva. Nos centramos en transiciones limpias, equilibrio de audio y corrección de color para asegurar un aspecto profesional sin complejidad innecesaria. Perfecto para reuniones internas, vlogs básicos o presentaciones simples.",
+            "description": "Ideal para proyectos que requieren una narración estructurada y un acabado profesional. Nos centramos en transiciones fluidas, equilibrio de audio calibrado y corrección de color precisa para entregar un producto visual optimizado para presentaciones internas o distribución pública básica.",
             "features": [
-              "Organización y selección de metraje",
-              "Corrección de color básica",
-              "Reducción de ruido y nivelación de audio",
-              "Integración de música de fondo libre de regalías",
-              "Superposiciones de texto estándar (Nombres/Títulos)",
-              "Entrega final en 1080p/4K"
+              "Organización de datos y selección de metraje",
+              "Etalonaje de color fundacional",
+              "Supresión de ruido de audio y nivelación",
+              "Integración de audio libre de regalías",
+              "Superposiciones tipográficas profesionales",
+              "Masterización en alta resolución (1080p/4K)"
             ],
             "priceRanges": [
               "$30 – $50/hora",
@@ -451,20 +452,20 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de Edición de Video - Avanzada",
-            "subtitle": "Contenido social y promocional de alto impacto",
-            "summary": "Edición avanzada con gráficos en movimiento y diseño de sonido para máxima retención de audiencia.",
+            "subtitle": "Contenido promocional y narrativo de alto impacto",
+            "summary": "Edición narrativa de alto impacto con gráficos en movimiento avanzados e ingeniería de audio dinámica para optimizar la retención de la audiencia.",
             "badge": "Alta Participación",
-            "description": "Diseñado para videos promocionales y crecimiento en redes sociales, este servicio utiliza cortes rápidos, transiciones personalizadas y efectos visuales para mantener a los espectadores comprometidos. Optimizamos el contenido para plataformas específicas (TikTok/Reels vs. YouTube) e incluimos diseño de sonido avanzado para resaltar los visuales.",
+            "description": "Arquitectado para promoción de alta energía y escala en redes sociales. Este nivel utiliza cortes narrativos rápidos, efectos visuales personalizados y diseño de sonido avanzado para maximizar el compromiso. El contenido se optimiza específicamente para los algoritmos de plataformas (TikTok/Reels/YouTube).",
             "features": [
-              "Sincronización y edición multicámara",
-              "Gráficos en movimiento avanzados y VFX",
-              "Diseño de sonido dinámico y SFX",
-              "Formato para redes sociales (versiones 9:16 y 1:1)",
-              "Subtítulos integrados (Burned-in)",
-              "Ritmo y flujo narrativo impulsado por la historia"
+              "Sincronización y orquestación multicámara",
+              "Gráficos en movimiento avanzados y lógica de VFX",
+              "Diseño de sonido dinámico e ingeniería acústica de SFX",
+              "Implementación multiformato (9:16, 1:1, 16:9)",
+              "Subtítulos dinámicos integrados",
+              "Optimización del ritmo para la retención de audiencia"
             ],
             "priceRanges": [
-              "Base $200 (≤5 min) +$15 / 5 min adicional",
+              "Base $200 (≤5 min) +$15 / 5 min adicionales",
               "VFX personalizado: Presupuesto requerido"
             ],
             "_is_new": true
@@ -472,7 +473,7 @@ window.MaurinexTranslations = {
         ],
         "title": "PAQUETE DE EDICIÓN DE VIDEO",
         "subtitle": "Producción de video",
-        "description": "Estos servicios están diseñados para transformar sus imágenes crudas en activos profesionales adaptados a su audiencia específica. Ya sea que requiera el montaje simplificado y de alta claridad del nivel esencial para presentaciones y uso interno, o la edición de alta energía y narrativa del nivel dinámico para redes sociales y promoción de marca, proporcionamos la arquitectura técnica para que su mensaje perdure. Nuestro flujo de trabajo cierra la brecha entre la simple captura y la entrega profesional, garantizando que su contenido esté optimizado tanto para el impacto visual como para la compatibilidad con la plataforma."
+        "description": "Arquitectura de video estratégica diseñada para transformar capturas brutas en activos de nivel profesional. Ya sea utilizando el nivel Esencial para montaje corporativo de alta claridad o el nivel Dinámico para crecimiento narrativo en redes sociales, proporcionamos el marco técnico para asegurar que su mensaje logre el máximo impacto en todas las plataformas digitales."
       },
       {
         "category_title": "SUITE DE IDENTIDAD",
@@ -482,16 +483,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🎨",
             "h3": "Identidad Básica",
-            "subtitle": "Activos de marca esenciales",
-            "summary": "Elementos visuales primarios para lanzar su marca con consistencia profesional.",
+            "subtitle": "Activos fundacionales esenciales",
+            "summary": "Arquitectura visual fundacional diseñada para establecer consistencia de marca en todos los puntos de contacto profesionales.",
             "badge": "Popular",
-            "description": "Este nivel se centra en lo esencial absoluto. Diseñamos una suite de logotipos versátil, seleccionamos una paleta de colores profesional y definimos su tipografía. Está diseñado para nuevos proyectos que necesitan un punto de partida visual de alta calidad sin la complejidad de las directrices corporativas a gran escala.",
+            "description": "Se centra en los pilares visuales críticos de su marca. Arquitectamos un sistema de logotipos versátil, definimos una paleta de colores técnica y seleccionamos combinaciones tipográficas que aseguran un reconocimiento profesional inmediato para nuevos proyectos y startups.",
             "features": [
-              "Versiones Primaria y Secundaria del logotipo",
-              "Variantes monocromáticas e íconos",
-              "Paleta de colores de marca (HEX/RGB/CMYK)",
-              "Selección y combinación de tipografías",
-              "Guía de uso básico"
+              "Arquitectura de logotipo principal y secundario",
+              "Variantes monocromáticas y a escala de icono",
+              "Paleta de colores técnica (HEX/RGB/CMYK)",
+              "Jerarquía y emparejamiento tipográfico",
+              "Protocolos básicos de estilo y uso"
             ],
             "priceRanges": [
               "$35 - Logo",
@@ -502,16 +503,16 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Identidad de Marca",
-            "subtitle": "Lenguaje visual completo",
-            "summary": "Una biblioteca ampliada de activos y reglas para mantener su marca a través de cualquier medio.",
+            "subtitle": "Ecosistema visual integral",
+            "summary": "Ecosistema visual integral y directrices sistemáticas para un despliegue de marca escalable en diversos medios.",
             "badge": "Escala Completa",
-            "description": "Para las marcas listas para escalar, este nivel se basa en la identidad central para crear un ecosistema visual completo. Desarrollamos bibliotecas de componentes para redes sociales, activos de marketing listos para imprimir y un manual de marca detallado para asegurar que cualquier diseñador futuro mantenga la Arquitectura Visual que hemos establecido.",
+            "description": "Un marco visual completo para marcas listas para operaciones a gran escala. Desarrollamos bibliotecas de componentes de nivel profundo, planos de activos de marketing y documentación detallada de la marca para asegurar la consistencia arquitectónica a largo plazo en todas las futuras iteraciones de diseño.",
             "features": [
-              "Todo lo de Identidad Básica",
-              "Directrices de Marca Detalladas (PDF)",
-              "Plantillas para perfil y posts de redes sociales",
-              "Diseño de Tarjetas de Presentación y Membretes",
-              "Bibliotecas de Patrones y Texturas"
+              "Suite extendida de Identidad Básica",
+              "Directrices de marca integrales (PDF)",
+              "Planos de componentes y publicaciones para redes sociales",
+              "Diseño de papelería profesional y materiales colaterales",
+              "Bibliotecas de patrones y texturas procedimentales"
             ],
             "priceRanges": [
               "Presupuesto personalizado (desde $300)"
@@ -527,16 +528,16 @@ window.MaurinexTranslations = {
           {
             "icon": "📦",
             "h3": "Starter 1: Lanzamiento Personal",
-            "subtitle": "Web estática y despliegue simple",
-            "summary": "Una presencia digital simplificada para individuos y proyectos personales.",
+            "subtitle": "Despliegue estático y puente móvil",
+            "summary": "Presencia digital de alto rendimiento arquitectada para portafolios individuales, con despliegue estático y puente de aplicaciones móviles personalizadas.",
             "badge": "Pack Esencial",
-            "description": "Este paquete está construido para velocidad y simplicidad. Creamos una landing page estática de alto rendimiento con un backend ligero para máxima estabilidad. Para asegurar que su proyecto sea móvil, incluimos generación de APK personalizada para Android y opciones de despliegue alternativas para entornos iOS. Ideal para portafolios personales o tarjetas de presentación digitales ligeras.",
+            "description": "Diseñado para la velocidad y el rendimiento de baja latencia. Desarrollamos una landing page estática de alta claridad con un backend ligero para un tiempo de actividad máximo. Para asegurar la accesibilidad móvil, proporcionamos generación de APK personalizada para Android y orquestación de despliegue para entornos iOS. Ideal para portafolios profesionales y tarjetas de presentación digitales.",
             "features": [
-              "Landing Page Personal Estática",
-              "Diseño optimizado para móviles",
-              "Generación de App Android (APK)",
-              "Soporte de instalación lateral (Sideloading) / Despliegue iOS",
-              "Backend ligero (Bajo consumo)"
+              "Landing Page estática de alto rendimiento",
+              "Arquitectura de interfaz de usuario optimizada para móviles",
+              "Desarrollo de aplicaciones Android APK personalizadas",
+              "Sideloading de iOS y orquestación de despliegue",
+              "Backend ligero optimizado"
             ],
             "priceRanges": [
               "$250 – $300"
@@ -546,16 +547,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🚀 ",
             "h3": "Starter 2: Kit Empresarial",
-            "subtitle": "Sistemas web y eventos avanzados",
-            "summary": "Una suite digital ampliada diseñada para marcas, empresas establecidas y eventos en vivo.",
+            "subtitle": "Ecosistemas web y de eventos escalables",
+            "summary": "Infraestructura empresarial escalable con lógica web avanzada, módulos interactivos para eventos y documentación operativa integral.",
             "badge": "Popular",
-            "description": "Construido sobre la base del Starter 1, este paquete añade la \"Arquitectura Visual\" necesaria para un crecimiento serio. Implementamos lógica web ampliada para la narrativa de marca y gestión de eventos. Para asegurar el éxito a largo plazo, incluimos una guía completa de documentación en PDF, permitiendo a su equipo gestionar y escalar la infraestructura que hemos construido.",
+            "description": "Basándose en los fundamentos del Pack Esencial, este paquete implementa la Arquitectura Visual profunda requerida para el crecimiento empresarial. Integramos lógica web avanzada para la narrativa corporativa y la coordinación de eventos. Para asegurar la autosuficiencia a largo plazo, proporcionamos una Guía Operativa técnica en PDF, permitiendo a su equipo mantener y escalar la infraestructura.",
             "features": [
-              "(Todo lo del Starter 1)",
-              "Diseño de negocio multi-sección",
-              "Elementos interactivos específicos para eventos",
-              "Branding UI/UX mejorado",
-              "Guía Operacional PDF completa"
+              "Características integradas del Pack Esencial",
+              "Diseño de interfaz empresarial multimodular",
+              "Lógica y módulos interactivos para eventos",
+              "Ingeniería de marca UI/UX mejorada",
+              "Documentación operativa técnica en PDF"
             ],
             "priceRanges": [
               "$350 – $500"
@@ -563,29 +564,29 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Despliegue de alta velocidad e infraestructura digital",
-        "description": "Este módulo proporciona un enfoque estructurado a su presencia digital, desde landing pages estáticas de alto rendimiento hasta kits de negocio completos. Agrupamos diseño web moderno con implementación de aplicaciones personalizadas (APK/iOS), garantizando que su infraestructura digital sea rápida, escalable y accesible. Ya sea que esté lanzando un portafolio personal o un complejo sistema basado en eventos, diseñamos el código para cerrar la brecha entre los navegadores web y los dispositivos móviles."
+        "subtitle": "Infraestructura digital y despliegue de alta velocidad",
+        "description": "Arquitectura digital estructurada que va desde landing pages de alto rendimiento hasta ecosistemas empresariales escalables. Combinamos ingeniería web moderna con protocolos de despliegue de aplicaciones personalizados (APK/iOS), asegurando que su infraestructura sea rápida, escalable y multiplataforma. Ya sea desplegando una marca personal o un sistema complejo basado en eventos, diseñamos el código para cerrar la brecha entre la web y el hardware móvil."
       },
       {
         "category_title": "MÓDULO TÉCNICO Y AUDIOVISUAL",
         "title": "MÓDULO TÉCNICO Y AUDIOVISUAL",
-        "subtitle": "Infraestructura y ejecución integral de eventos",
-        "description": "Este módulo consolidado maneja todo el ciclo de vida técnico de su evento. Combinamos infraestructura técnica profunda —preparando el hardware y las redes de dispositivos— con la gestión profesional audiovisual en vivo para impulsar su salida visual en tiempo real. Al integrar la configuración del hardware y la dirección en vivo en una sola arquitectura, garantizamos una transición perfecta de la configuración al espectáculo, proporcionando estabilidad total para sus entornos en vivo.",
+        "subtitle": "Infraestructura de eventos de extremo a extremo y ejecución de espectáculos",
+        "description": "Gestión consolidada del ciclo de vida para eventos en vivo. Sincronizamos la infraestructura técnica profunda —incluyendo la orquestación de flotas de hardware y redes— con la dirección profesional audiovisual en vivo para controlar su salida visual en tiempo real. Al integrar la configuración técnica y la ejecución del espectáculo en una sola arquitectura, proporcionamos la máxima estabilidad para sus entornos de producción en vivo.",
         "services": [
           {
             "icon": "⚡",
             "h3": "Pack Técnico de Eventos y AV",
-            "subtitle": "Configuración, Redes y Dirección en Vivo",
-            "summary": "Gestión completa del flujo técnico y visual para eventos en vivo.",
+            "subtitle": "Redes, Protocolo y Dirección en Vivo",
+            "summary": "Gestión integral del ciclo de vida técnico, con redes de dispositivos robustas y dirección técnica en vivo para una ejecución de espectáculos impecable.",
             "badge": "Todo en Uno",
-            "description": "Construido para entornos de alta presión, este servicio gestiona todo el ciclo de vida técnico de su evento mediante la arquitectura de redes de dispositivos estables y la provisión de dirección técnica en vivo para una ejecución visual fluida y resolución de problemas en tiempo real.",
+            "description": "Arquitectado para entornos en vivo de alto riesgo. Este servicio gestiona todo el ciclo de vida técnico de su evento, desde la construcción de redes de dispositivos estables hasta la provisión de dirección técnica en tiempo real para el contenido visual y la resolución inmediata de problemas de infraestructura.",
             "features": [
-              "Configuración de flota de dispositivos y redes",
-              "Configuración de entorno de hardware y QA",
+              "Orquestación de flotas de dispositivos y protocolo de red",
+              "Configuración del entorno de hardware y control de calidad",
               "Dirección técnica y visual in situ",
-              "Conmutación de contenido en vivo y enrutamiento de señal",
-              "Gestión de ubicación de pantallas y proyectores",
-              "Soporte técnico de emergencia en tiempo real"
+              "Enrutamiento de señales en vivo y conmutación de contenidos",
+              "Arquitectura de proyección y colocación de pantallas",
+              "Soporte técnico de conmutación por error en tiempo real"
             ],
             "priceRanges": [
               "Presupuesto personalizado (basado en proyecto)",
@@ -599,23 +600,23 @@ window.MaurinexTranslations = {
       {
         "category_title": "SOPORTE TÉCNICO Y OPTIMIZACIÓN",
         "title": "SOPORTE TÉCNICO Y OPTIMIZACIÓN",
-        "subtitle": "Diagnóstico profesional y optimización de flujo de trabajo",
-        "description": "Realizamos evaluaciones profundas del sistema para optimizar el rendimiento del hardware e implementar mejoras de \"Calidad de Vida\". Tratamos su espacio de trabajo como una arquitectura técnica para garantizar la máxima fiabilidad.",
+        "subtitle": "Diagnóstico de arquitectura de sistemas y ajuste de flujo de trabajo",
+        "description": "Realizamos evaluaciones profundas del sistema para maximizar la eficiencia del hardware e implementar mejoras estratégicas de Calidad de Vida. Tratamos su espacio de trabajo profesional como un sistema técnico para asegurar la máxima confiabilidad operativa.",
         "services": [
           {
             "icon": "🛠️",
             "h3": "Salud y Optimización del Sistema",
-            "subtitle": "Verificación de rendimiento y Actualizaciones de Calidad de Vida",
-            "summary": "Un servicio de diagnóstico y mantenimiento profundo para su ecosistema de hardware y software.",
+            "subtitle": "Auditoría arquitectónica y ajuste de rendimiento",
+            "summary": "Evaluación proactiva de la arquitectura del sistema y optimización del SO para maximizar el rendimiento del hardware y la confiabilidad del flujo de trabajo profesional.",
             "badge": "Mantenimiento Completo",
-            "description": "Realizamos evaluaciones de hardware y ajuste del sistema para agilizar su flujo de trabajo y mejorar el rendimiento del sistema operativo. Cada sesión incluye una guía PDF personalizada con atajos y comandos de solución de problemas.",
+            "description": "Evaluación integral del hardware y ajuste del SO para eliminar cuellos de botella en el flujo de trabajo y mejorar la capacidad de respuesta del sistema. Cada sesión incluye una guía técnica personalizada con protocolos de teclado, comandos de resolución de problemas y atajos de optimización.",
             "features": [
-              "Evaluación diagnóstica de Hardware / Software",
-              "Mantenimiento completo y limpieza",
-              "Recomendaciones de aplicaciones de flujo de trabajo",
-              "Mejoras de Calidad de Vida del SO",
-              "Guía de Recursos PDF (Atajos/Sitios/Comandos)",
-              "Soporte Post-Mantenimiento"
+              "Auditoría arquitectónica de hardware/software",
+              "Mantenimiento del sistema y optimización del SO",
+              "Ajuste estratégico de aplicaciones de flujo de trabajo",
+              "Implementación de Calidad de Vida (QoL) del SO",
+              "Guía de recursos técnicos (Protocolo PDF)",
+              "Soporte técnico post-despliegue"
             ],
             "priceRanges": [
               "$50 – $80 por sesión"
@@ -633,16 +634,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🎥",
             "h3": "Configuration Streaming – Simple",
-            "subtitle": "Configuration à flux unique, faible complexité",
-            "summary": "Nous évaluons votre équipement existant et configurons un système de streaming simple et fiable, facile à utiliser.",
+            "subtitle": "Configuration à flux unique et faible complexité",
+            "summary": "Évaluation technique du matériel existant pour concevoir un flux de streaming simplifié et de haute fiabilité.",
             "badge": "Faible Complexité",
-            "description": "Ce service est conçu pour les créateurs avec une configuration simple. Nous évaluons ce que vous possédez déjà, décidons de la configuration la plus efficace et paramétrons votre logiciel de streaming en conséquence. L'accent est mis sur la stabilité, la clarté et la facilité d'utilisation, sans surcharger votre flux de travail.",
+            "description": "Ce service est conçu pour les créateurs disposant d'une installation directe. Nous évaluons votre matériel actuel, concevons le flux de signal le plus efficace et configurons votre environnement de streaming pour maximiser la stabilité et la facilité d'utilisation.",
             "features": [
-              "Évaluation de l'équipement et recommandation d'installation",
-              "Installation et configuration OBS",
-              "Connexion plateforme en direct (YouTube, Facebook, etc.)",
-              "Configuration de base caméra/audio",
-              "Configuration d'enregistrement local"
+              "Évaluation du matériel et architecture d'installation",
+              "Installation d'OBS et configuration des protocoles",
+              "Liaison directe vers les plateformes (YouTube, Facebook, etc.)",
+              "Calibrage de base des signaux caméra et audio",
+              "Configuration de l'enregistrement local et sauvegarde"
             ],
             "priceRanges": [
               "140 $ - 180 $"
@@ -653,16 +654,16 @@ window.MaurinexTranslations = {
             "icon": "✨",
             "h3": "Configuration Streaming – Multi-Sources",
             "subtitle": "Systèmes de streaming avec entrées multiples",
-            "summary": "Pour les configurations impliquant plusieurs caméras et/ou microphones, nous concevons et configurons un flux de travail de streaming structuré et professionnel.",
+            "summary": "Routage avancé des signaux multi-entrées et orchestration de flux de travail professionnels pour environnements live de haute complexité.",
             "badge": "Complexité Supérieure",
-            "description": "Ce service est conçu pour les couples, les co-hôtes ou les créateurs utilisant plus d'une source audio ou vidéo. Nous analysons votre équipement actuel, décidons de la configuration optimale et configurons votre système de streaming pour gérer plusieurs entrées de manière fluide, tout en restant gérable pendant les sessions en direct.",
+            "description": "Conçu pour les co-hôtes ou créateurs professionnels utilisant plusieurs flux audio et vidéo. Nous analysons votre écosystème technique, concevons la stratégie de routage optimale et configurons votre système pour gérer des entrées complexes avec une fiabilité parfaite lors des diffusions en direct.",
             "features": [
-              "Évaluation de l'équipement et stratégie d'installation",
-              "Configuration avancée OBS/Wirecast",
-              "Routage multi-microphones/caméras",
-              "Organisation de fichiers et app d'enregistrement",
-              "Logique de scènes et flux de travail de commutation",
-              "Guide opérationnel et bonnes pratiques (PDF)"
+              "Évaluation de l'infrastructure et stratégie de routage",
+              "Configuration avancée d'environnements OBS/Wirecast",
+              "Orchestration des signaux de multiples micros et caméras",
+              "Logique d'enregistrement et gestion de fichiers automatisée",
+              "Architecture de commutation et logique de scènes",
+              "Protocole opérationnel et meilleures pratiques techniques (PDF)"
             ],
             "priceRanges": [
               "300 $ – 350 $"
@@ -670,7 +671,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Inspection du matériel et rapport technique",
+        "subtitle": "Rapport d'inspection du matériel",
         "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n"
       },
       {
@@ -679,17 +680,17 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de Montage Vidéo - Standard",
-            "subtitle": "Coupes nettes et livraison standard",
-            "summary": "Montage professionnel de vos images en une vidéo soignée et prête à l'emploi.",
+            "subtitle": "Montage haute clarté et livraison professionnelle",
+            "summary": "Assemblage stratégique post-production, transformant les rushes bruts en récits visuels raffinés et de haute clarté.",
             "badge": "Populaire",
-            "description": "Ce service s'adresse aux clients qui ont les images mais ont besoin de les organiser en une histoire cohérente. Nous nous concentrons sur des transitions propres, l'équilibrage audio et la correction colorimétrique pour assurer un rendu professionnel sans complexité inutile. Parfait pour les réunions internes, les vlogs basiques ou les présentations simples.",
+            "description": "Idéal pour les projets nécessitant une narration structurée et une finition professionnelle. Nous nous concentrons sur des transitions fluides, un équilibrage audio calibré et une correction colorimétrique précise pour livrer un produit visuel optimisé pour les présentations internes ou la distribution publique de base.",
             "features": [
-              "Organisation et tri des rushes",
-              "Étalonnage couleur de base",
-              "Réduction de bruit audio et nivellement",
-              "Intégration de musique de fond libre de droits",
-              "Superpositions de texte standard (Noms/Titres)",
-              "Livraison finale en 1080p/4K"
+              "Organisation des données et sélection des rushes",
+              "Étalonnage colorimétrique fondamental",
+              "Suppression du bruit audio et nivellement",
+              "Intégration audio libre de droits",
+              "Superpositions typographiques professionnelles",
+              "Mastering en haute résolution (1080p/4K)"
             ],
             "priceRanges": [
               "30 $ - 50 $/heure",
@@ -700,28 +701,28 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Suite de Montage Vidéo - Avancé",
-            "subtitle": "Contenu social et promotionnel à fort impact",
-            "summary": "Montage avancé avec motion design et design sonore pour une rétention maximale de l'audience.",
+            "subtitle": "Contenu promotionnel et narratif à fort impact",
+            "summary": "Montage narratif à fort impact avec motion design avancé et ingénierie audio dynamique pour optimiser la rétention de l'audience.",
             "badge": "Fort Engagement",
-            "description": "Conçu pour les vidéos promotionnelles et la croissance sur les réseaux sociaux, ce service utilise un montage rythmé, des transitions personnalisées et des effets visuels pour garder les spectateurs engagés. Nous optimisons le contenu pour des plateformes spécifiques (TikTok/Reels vs. YouTube) et incluons un design sonore avancé pour donner vie aux visuels.",
+            "description": "Architecturé pour la promotion à haute énergie et l'échelle des réseaux sociaux. Ce niveau utilise des coupes narratives rapides, des effets visuels personnalisés et une conception sonore avancée pour maximiser l'engagement. Le contenu est spécifiquement optimisé pour les algorithmes des plateformes (TikTok/Reels/YouTube).",
             "features": [
-              "Synchronisation et montage multicam",
-              "Motion Design avancé & VFX",
-              "Design sonore dynamique et SFX",
-              "Formatage réseaux sociaux (versions 9:16 & 1:1)",
-              "Sous-titres incrustés",
-              "Rythme et narration guidés par l'histoire"
+              "Synchronisation et orchestration multi-caméras",
+              "Motion Design avancé et logique VFX",
+              "Conception sonore dynamique et ingénierie acoustique SFX",
+              "Déploiement multi-formats (9:16, 1:1, 16:9)",
+              "Sous-titres dynamiques intégrés",
+              "Optimisation du rythme pour la rétention d'audience"
             ],
             "priceRanges": [
               "Base 200 $ (≤5 min) +15 $ / 5 min supplémentaires",
-              "VFX personnalisé: Devis requis"
+              "VFX personnalisé : Devis requis"
             ],
             "_is_new": true
           }
         ],
         "title": "PACK MONTAGE VIDÉO",
         "subtitle": "Production vidéo",
-        "description": "Ces services sont conçus pour transformer vos images brutes en actifs professionnels adaptés à votre public spécifique. Que vous ayez besoin de l'assemblage simplifié et de haute clarté du niveau essentiel pour les présentations et l'usage interne, ou du montage narratif et dynamique du niveau avancé pour les réseaux sociaux et la promotion de marque, nous fournissons l'architecture technique pour que votre message marque les esprits. Notre flux de travail comble le fossé entre la simple capture et la livraison professionnelle, garantissant que votre contenu est optimisé à la fois pour l'impact visuel et la compatibilité plateforme."
+        "description": "Architecture vidéo stratégique conçue pour transformer les captures brutes en actifs de niveau professionnel. Que vous utilisiez le niveau Essentiel pour un assemblage d'entreprise haute clarté ou le niveau Dynamique pour une croissance narrative sur les réseaux sociaux, nous fournissons le cadre technique pour garantir que votre message atteigne un impact maximum sur toutes les plateformes numériques."
       },
       {
         "category_title": "SUITE IDENTITÉ",
@@ -731,16 +732,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🎨",
             "h3": "Identité Fondamentale",
-            "subtitle": "Actifs de marque essentiels",
-            "summary": "Éléments visuels primaires pour lancer votre marque avec une cohérence professionnelle.",
+            "subtitle": "Actifs fondamentaux essentiels",
+            "summary": "Architecture visuelle fondamentale conçue pour établir la cohérence de la marque sur tous les points de contact professionnels.",
             "badge": "Populaire",
-            "description": "Ce niveau se concentre sur l'essentiel absolu. Nous concevons une suite de logos polyvalente, sélectionnons une palette de couleurs professionnelle et définissons votre typographie. Il est conçu pour les nouveaux projets nécessitant un point de départ visuel de haute qualité sans la complexité des chartes graphiques d'entreprise à grande échelle.",
+            "description": "Se concentre sur les piliers visuels critiques de votre marque. Nous architecturons un système de logos polyvalent, définissons une palette de couleurs technique et sélectionnons des combinaisons typographiques qui garantissent une reconnaissance professionnelle immédiate pour les nouveaux projets et les startups.",
             "features": [
-              "Versions Primaire et Secondaire du logo",
-              "Variantes monochromes et icônes",
-              "Palette de couleurs de marque (HEX/RGB/CMYK)",
-              "Sélection et association de typographies",
-              "Guide d'utilisation de base"
+              "Architecture de logo principal et secondaire",
+              "Variantes monochromes et à l'échelle de l'icône",
+              "Palette de couleurs technique (HEX/RGB/CMYK)",
+              "Hiérarchie et appairage typographique",
+              "Protocoles de base de style et d'utilisation"
             ],
             "priceRanges": [
               "35 $ - Logo",
@@ -751,16 +752,16 @@ window.MaurinexTranslations = {
           {
             "icon": "✨",
             "h3": "Identité de Marque",
-            "subtitle": "Langage visuel complet",
-            "summary": "Une bibliothèque étendue d'actifs et de règles pour maintenir votre marque sur n'importe quel support.",
+            "subtitle": "Écosystème visuel complet",
+            "summary": "Écosystème visuel complet et directives systématiques pour un déploiement de marque évolutif sur divers supports.",
             "badge": "Pleine Échelle",
-            "description": "Pour les marques prêtes à grandir, ce niveau s'appuie sur l'identité fondamentale pour créer un écosystème visuel complet. Nous développons des bibliothèques de composants pour les réseaux sociaux, des actifs marketing prêts à l'impression et un livre de marque détaillé pour s'assurer que tout futur designer respecte l'Architecture Visuelle que nous avons établie.",
+            "description": "Un cadre visuel complet pour les marques prêtes pour des opérations à grande échelle. Nous développons des bibliothèques de composants de haut niveau, des plans d'actifs marketing et une documentation détaillée de la marque pour assurer une cohérence architecturale à long terme à travers toutes les futures itérations de design.",
             "features": [
-              "Tout le contenu de l'Identité Fondamentale",
-              "Charte Graphique détaillée (PDF)",
-              "Modèles de profils et posts réseaux sociaux",
-              "Design de Cartes de Visite et En-têtes",
-              "Bibliothèques de Motifs & Textures"
+              "Suite étendue d'Identité Fondamentale",
+              "Charte graphique complète (PDF)",
+              "Plans de composants et de publications pour les réseaux sociaux",
+              "Design de papeterie professionnelle et supports collatéraux",
+              "Bibliothèques de motifs et de textures procédurales"
             ],
             "priceRanges": [
               "Devis personnalisé (à partir de 300 $)"
@@ -776,16 +777,16 @@ window.MaurinexTranslations = {
           {
             "icon": "📦",
             "h3": "Starter 1 : Lancement Personnel",
-            "subtitle": "Web statique & déploiement simple",
-            "summary": "Une présence numérique simplifiée pour les individus et les projets personnels.",
+            "subtitle": "Déploiement statique et pont mobile",
+            "summary": "Présence numérique haute performance architecturée pour les portfolios individuels, avec déploiement statique et pont d'applications mobiles personnalisées.",
             "badge": "Pack Essentiel",
-            "description": "Ce pack est conçu pour la vitesse et la simplicité. Nous créons une page d'atterrissage statique haute performance avec un backend léger pour une stabilité maximale. Pour assurer votre présence mobile, nous incluons la génération d'APK personnalisée pour Android et des options de déploiement alternatives pour les environnements iOS. Idéal pour les portfolios personnels ou les cartes de visite numériques légères.",
+            "description": "Conçu pour la vitesse et la performance à faible latence. Nous développons une page d'atterrissage statique de haute clarté avec un backend léger pour un temps de fonctionnement maximal. Pour assurer l'accessibilité mobile, nous fournissons la génération d'APK personnalisée pour Android et l'orchestration du déploiement pour les environnements iOS. Idéal pour les portfolios professionnels et les cartes de visite numériques.",
             "features": [
-              "Page d'atterrissage personnelle statique",
-              "Mise en page optimisée pour mobile",
-              "Génération d'App Android (APK)",
-              "Support Sideloading / Déploiement iOS",
-              "Backend léger (Faible maintenance)"
+              "Page d'atterrissage statique haute performance",
+              "Architecture d'interface utilisateur optimisée pour mobile",
+              "Développement d'applications Android APK personnalisées",
+              "Sideloading iOS et orchestration du déploiement",
+              "Backend léger optimisé"
             ],
             "priceRanges": [
               "250 $ – 300 $"
@@ -795,16 +796,16 @@ window.MaurinexTranslations = {
           {
             "icon": "🚀 ",
             "h3": "Starter 2 : Kit Professionnel",
-            "subtitle": "Systèmes Web et événementiels avancés",
-            "summary": "Une suite numérique étendue conçue pour les marques, les entreprises établies et les événements en direct.",
+            "subtitle": "Écosystèmes Web et événementiels évolutifs",
+            "summary": "Infrastructure commerciale évolutive avec logique Web avancée, modules interactifs pour événements et documentation opérationnelle complète.",
             "badge": "Populaire",
-            "description": "Construit sur la base du Starter 1, ce pack ajoute l'\"Architecture Visuelle\" nécessaire à une croissance sérieuse. Nous implémentons une logique Web étendue pour la narration de marque et la gestion d'événements. Pour assurer le succès à long terme, nous incluons un guide de documentation PDF complet, permettant à votre équipe de gérer et d'étendre l'infrastructure que nous avons construite.",
+            "description": "S'appuyant sur les bases du Pack Essentiel, ce pack implémente l'Architecture Visuelle profonde requise pour la croissance de l'entreprise. Nous intégrons une logique Web avancée pour le récit d'entreprise et la coordination d'événements. Pour assurer l'autosuffisance à long terme, nous fournissons un guide opérationnel technique en PDF, permettant à votre équipe de maintenir et de faire évoluer l'infrastructure.",
             "features": [
-              "(Tout le contenu du Starter 1)",
-              "Structure commerciale multi-sections",
-              "Éléments interactifs spécifiques à l'événement",
-              "Branding UI/UX amélioré",
-              "Guide Opérationnel PDF complet"
+              "Caractéristiques intégrées du Pack Essentiel",
+              "Mise en page d'interface commerciale multi-modulaire",
+              "Logique et modules interactifs pour événements",
+              "Ingénierie de marque UI/UX améliorée",
+              "Documentation opérationnelle technique en PDF"
             ],
             "priceRanges": [
               "350 $ – 500 $"
@@ -812,29 +813,29 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Déploiement haute vitesse & infrastructure numérique",
-        "description": "Ce module offre une approche structurée de votre présence numérique, allant des pages d'atterrissage statiques haute performance aux kits professionnels complets. Nous associons le design Web moderne au déploiement d'applications personnalisées (APK/iOS), assurant que votre infrastructure numérique est rapide, évolutive et accessible. Que vous lanciez un portfolio personnel ou un système complexe axé sur l'événementiel, nous architecturons le code pour combler le fossé entre les navigateurs Web et les appareils mobiles."
+        "subtitle": "Infrastructure numérique et déploiement haute vitesse",
+        "description": "Architecture numérique structurée allant des pages d'atterrissage haute performance aux écosystèmes d'entreprise évolutifs. Nous associons l'ingénierie Web moderne à des protocoles de déploiement d'applications personnalisés (APK/iOS), garantissant que votre infrastructure est rapide, évolutive et multiplateforme. Que vous déployiez une marque personnelle ou un système complexe axé sur l'événementiel, nous architecturons le code pour combler le fossé entre le Web et le matériel mobile."
       },
       {
         "category_title": "MODULE TECHNIQUE & AUDIOVISUEL",
         "title": "MODULE TECHNIQUE & AUDIOVISUEL",
-        "subtitle": "Infrastructure et exécution événementielle de bout en bout",
-        "description": "Ce module consolidé gère l'ensemble du cycle de vie technique de votre événement. Nous combinons une infrastructure technique approfondie – la préparation du matériel et des réseaux d'appareils – avec la gestion professionnelle de l'AV en direct pour piloter votre sortie visuelle en temps réel. En intégrant la configuration du matériel et la régie en direct dans une seule architecture, nous garantissons une transition fluide de l'installation au show, offrant une stabilité totale à vos environnements live.",
+        "subtitle": "Infrastructure événementielle de bout en bout et exécution de spectacle",
+        "description": "Gestion consolidée du cycle de vie des événements en direct. Nous synchronisons l'infrastructure technique profonde — y compris l'orchestration du parc matériel et des réseaux — avec la régie live professionnelle pour contrôler votre sortie visuelle en temps réel. En intégrant l'installation technique et l'exécution du spectacle dans une seule architecture, nous offrons une stabilité maximale pour vos environnements de production en direct.",
         "services": [
           {
             "icon": "⚡",
             "h3": "Pack Technique Événementiel & AV",
-            "subtitle": "Configuration, Réseau & Régie Live",
-            "summary": "Gestion complète du flux technique et visuel pour les événements en direct.",
+            "subtitle": "Réseaux, Protocole & Régie Live",
+            "summary": "Gestion complète du cycle de vie technique, avec des réseaux d'appareils robustes et une direction technique en direct pour une exécution de spectacle impeccable.",
             "badge": "Tout-en-un",
-            "description": "Conçu pour les environnements sous haute pression, ce service gère l'ensemble du cycle de vie technique de votre événement en architecturant des réseaux d'appareils stables et en fournissant une direction technique en direct pour une exécution visuelle fluide et un dépannage en temps réel.",
+            "description": "Architecturée pour les environnements live à enjeux élevés. Ce service gère l'ensemble du cycle de vie technique de votre événement, de la construction de réseaux d'appareils stables à la direction technique en temps réel du contenu visuel et au dépannage immédiat de l'infrastructure.",
             "features": [
-              "Configuration du parc d'appareils et réseau",
-              "Configuration de l'environnement matériel & QA",
-              "Régie visuelle et technique sur site",
-              "Commutation de contenu live & routage du signal",
-              "Gestion du placement d'écrans et projecteurs",
-              "Support technique d'urgence en temps réel"
+              "Orchestration du parc d'appareils et protocole réseau",
+              "Configuration de l'environnement matériel et contrôle qualité",
+              "Direction technique et visuelle sur site",
+              "Routage des signaux live et commutation de contenu",
+              "Architecture de projection et placement d'écrans",
+              "Support technique de basculement en temps réel"
             ],
             "priceRanges": [
               "Devis personnalisé (basé sur le projet)",
@@ -848,26 +849,26 @@ window.MaurinexTranslations = {
       {
         "category_title": "SUPPORT TECHNIQUE & OPTIMISATION",
         "title": "SUPPORT TECHNIQUE & OPTIMISATION",
-        "subtitle": "Diagnostic professionnel & optimisation du flux de travail",
-        "description": "Nous effectuons des évaluations approfondies des systèmes pour optimiser les performances matérielles et mettre en œuvre des améliorations de \"Qualité de Vie\". Nous traitons votre espace de travail comme une architecture technique pour assurer une fiabilité maximale.",
+        "subtitle": "Diagnostics d'architecture système et réglage du flux de travail",
+        "description": "Nous effectuons des évaluations approfondies des systèmes pour optimiser l'efficacité du matériel et mettre en œuvre des améliorations stratégiques de la Qualité de Vie. Nous traitons votre espace de travail professionnel comme un système technique pour garantir une fiabilité opérationnelle maximale.",
         "services": [
           {
             "icon": "🛠️",
             "h3": "Santé et Optimisation du Système",
-            "subtitle": "Vérification des performances & Mises à jour QoL",
-            "summary": "Un service de diagnostic et de maintenance approfondi pour votre écosystème matériel et logiciel.",
+            "subtitle": "Audit architectural et optimisation des performances",
+            "summary": "Évaluation proactive de l'architecture système et optimisation de l'OS pour maximiser les performances matérielles et la fiabilité du flux de travail professionnel.",
             "badge": "Maintenance Complète",
-            "description": "Nous effectuons des évaluations matérielles et un réglage système pour rationaliser votre flux de travail et améliorer les performances de l'OS. Chaque session comprend un guide PDF personnalisé avec des raccourcis et des commandes de dépannage.",
+            "description": "Évaluation complète du matériel et réglage de l'OS pour éliminer les goulots d'étranglement du flux de travail et améliorer la réactivité du système. Chaque session comprend un guide technique personnalisé avec des protocoles clavier, des commandes de dépannage et des raccourcis d'optimisation.",
             "features": [
-              "Évaluation diagnostique Matériel / Logiciel",
-              "Maintenance complète et nettoyage",
-              "Recommandations d'applications de flux de travail",
-              "Améliorations de la Qualité de Vie (QoL) de l'OS",
-              "Guide de Ressources PDF (Raccourcis/Sites/Commandes)",
-              "Support Post-Maintenance"
+              "Audit architectural matériel/logiciel",
+              "Maintenance du système et optimisation de l'OS",
+              "Réglage stratégique des applications de flux de travail",
+              "Mise en œuvre de la Qualité de Vie (QoL) de l'OS",
+              "Guide de ressources techniques (Protocole PDF)",
+              "Support technique post-déploiement"
             ],
             "priceRanges": [
-              "$50 – $80 par session"
+              "50 $ – 80 $ par session"
             ],
             "_is_new": true
           }

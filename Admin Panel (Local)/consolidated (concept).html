@@ -96,79 +96,67 @@
         </div>
       </section>
 
-      <!-- TERMINAL TAB (AI COMMAND CENTER) -->
+      <!-- TERMINAL TAB (VIP AGENT UPLINK) -->
       <section id="terminalTab" class="tab-content terminal-layout">
-        <div class="terminal-wrapper ai-mode">
-            <div id="terminalContent" class="terminal-content">
-              <!-- AI Chat history will be rendered here -->
-              <div class="terminal-line system-msg">Maurinex AI Engine v2.0 [Online]</div>
-              <div class="terminal-line system-msg">Connected to Project Root. Type natural language commands.</div>
+        <div class="terminal-main-container">
+            <div class="terminal-wrapper ai-mode">
+                <div class="terminal-header-bar">
+                    <span class="header-label">VIP AGENT UPLINK</span>
+                    <button class="summon-btn" onclick="summonAgent()">召唤 CALL AGENT</button>
+                </div>
+                <div id="terminalContent" class="terminal-content">
+                  <div class="terminal-line system-msg">📡 UPLINK STATUS: WAITING FOR SUMMONS</div>
+                </div>
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">AGENT@VIP:~$</span>
+                    <input type="text" id="terminalInput" placeholder="Send command to the Agent..." autocomplete="off">
+                </div>
             </div>
-            <div class="terminal-input-line">
-                <span class="terminal-prompt">AI@ADMIN:~$</span>
-                <input type="text" id="terminalInput" placeholder="Ask AI to check status, fix code, or translate..." autocomplete="off">
+            
+            <!-- RAW STREAM WINDOW -->
+            <div class="agent-raw-stream">
+                <div class="stream-header">AGENT RAW STREAM (LOG)</div>
+                <div id="rawStreamContent" class="stream-content">
+                    <div class="stream-line">--- STREAM IDLE ---</div>
+                </div>
             </div>
         </div>
 
         <!-- MANAGER SIDEBAR (AI SHORTCUTS) -->
-        <aside class="manager-sidebar terminal-sidebar">
-          <h4 class="sidebar-title">AI Quick Actions</h4>
+        <aside class="manager-sidebar terminal-sidebar initial-hidden">
+          <h4 class="sidebar-title">AI Manager Active</h4>
           <div class="cmd-list">
             
-            <button class="command-btn" onclick="sendAiCommand('Check Docker and Container status')">
-              <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
-                <span class="cmd-text">System Status</span>
-              </div>
-              <span class="cmd-desc">AI health check & report</span>
-            </button>
-
-            <button class="command-btn" onclick="sendAiCommand('Start the LibreTranslate engine')">
-              <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
-                <span class="cmd-text">Start Engine</span>
-              </div>
-              <span class="cmd-desc">Launch translation container</span>
-            </button>
-
-            <button class="command-btn" onclick="sendAiCommand('Pause the translation engine')">
-              <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
-                <span class="cmd-text">Pause Engine</span>
-              </div>
-              <span class="cmd-desc">Suspend active container</span>
-            </button>
-
-            <button class="command-btn" onclick="sendAiCommand('Resume the translation engine')">
-              <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
-                <span class="cmd-text">Resume Engine</span>
-              </div>
-              <span class="cmd-desc">Unpause container</span>
-            </button>
-
-            <button class="command-btn" onclick="sendAiCommand('Verify if all translation keys are present in Spanish and French')">
+            <button class="command-btn" onclick="sendFromSidebar('Review the changes in translations/all.js and check for inconsistencies')">
               <div class="cmd-line">
                 <span class="cmd-prompt">🤖</span>
                 <span class="cmd-text">Audit Translations</span>
               </div>
-              <span class="cmd-desc">Deep scan for missing keys</span>
+              <span class="cmd-desc">AI deep scan of all.js</span>
             </button>
 
-            <button class="command-btn" onclick="sendAiCommand('Backup the current all.js file')">
+            <button class="command-btn" onclick="sendFromSidebar('Backup translations/all.js to a timestamped file.')">
               <div class="cmd-line">
                 <span class="cmd-prompt">🤖</span>
                 <span class="cmd-text">Backup Data</span>
               </div>
-              <span class="cmd-desc">Create timestamped snapshot</span>
+              <span class="cmd-desc">AI-assisted backup</span>
+            </button>
+
+            <button class="command-btn" onclick="sendFromSidebar('Refine the tone of the newly added service descriptions.')">
+              <div class="cmd-line">
+                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-text">Refine Tone</span>
+              </div>
+              <span class="cmd-desc">Polish linguistic flow</span>
             </button>
 
             <button class="command-btn danger" onclick="clearTerminal()">
               <div class="cmd-line">
                 <span class="cmd-prompt-error">✖</span>
-                <span class="cmd-text">Clear Console</span>
+                <span class="cmd-text">Exit / Clear</span>
               </div>
-              <span class="cmd-desc">Wipe AI chat history</span>
+              <span class="cmd-desc">End session & wipe history</span>
             </button>
 
           </div>

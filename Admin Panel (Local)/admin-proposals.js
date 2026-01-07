@@ -139,52 +139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         try {
-            // We use the existing chat endpoint but with a specific prompt
-            const prompt = `
-                ACT AS A TRANSLATION ENGINE.
-                Review the following JSON batch of translation drafts.
-                Fix grammatical errors, improve tone (professional/tech), and fix context issues.
-                The languages are French (fr) and Spanish (es).
-                
-                INPUT DATA:
-                ${JSON.stringify(batch)}
-
-                OUTPUT FORMAT:
-                Return ONLY valid JSON array matching the input structure, but with corrected 'drafts'.
-                Do not add markdown formatting or explanations. Just the JSON.
-            `;
-
-            const res = await fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: prompt, history: [] }) // No history needed for this atomic task
-            });
-
-            const data = await res.json();
-            
-            // Parse AI response (it might be wrapped in text)
-            let jsonStr = data.reply;
-            // Clean markdown code blocks if present
-            if (jsonStr.includes('```json')) {
-                jsonStr = jsonStr.split('```json')[1].split('```')[0].trim();
-            } else if (jsonStr.includes('```')) {
-                jsonStr = jsonStr.split('```')[1].split('```')[0].trim();
-            }
-
-            const polishedBatch = JSON.parse(jsonStr);
-
-            // Apply updates
-            let updateCount = 0;
-            polishedBatch.forEach(item => {
-                if (proposalQueue[item.id]) {
-                    proposalQueue[item.id].proposals = item.drafts;
-                    updateCount++;
-                }
-            });
-
-            renderBulkList();
-            await showHudToast(`Polished ${updateCount} items!`, '✨');
-
+            alert("AI Polish is currently disabled. Please review manually.");
         } catch (e) {
             console.error("AI Polish Failed", e);
             alert("AI Polish failed. Check console.");

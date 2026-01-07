@@ -942,91 +942,103 @@
     }
 
     // Main AI Entry Point
-    async function sendAiCommand(text) {
-        const cmd = text.trim();
-        if (!cmd) return;
-
-        // Add to UI
-        terminalLines.push({ type: 'user-query', text: cmd });
+    async function summonAgent() {
+        terminalLines.push({ type: 'info', text: 'Initiating summon sequence...' });
         renderTerminal(true);
-
-        // Add to History
-        aiChatHistory.push({ role: 'user', parts: [{ text: cmd }] });
-
-        // Show loading state
-        const loadingId = Date.now();
-        terminalLines.push({ type: 'info', text: 'AI is thinking...', id: loadingId });
-        renderTerminal(true);
-
+        
         try {
-            const res = await fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: cmd, history: aiChatHistory.slice(0, -1) })
-            });
+            const res = await fetch('/api/agent/summon', { method: 'POST' });
             const data = await res.json();
-
-            // Remove loading line
-            terminalLines = terminalLines.filter(l => l.id !== loadingId);
-
-            if (data.error) {
-                terminalLines.push({ type: 'error', text: `AI Error: ${data.error}` });
-            } else {
-                // Check for Tool Outputs (Proposals)
-                if (data.toolUsed === 'propose_edit' && data.toolOutput.startsWith('PROPOSAL_STAGED:::')) {
-                    handleProposalSignal(data.toolOutput);
-                    terminalLines.push({ type: 'success', text: '✅ Proposal generated and staged in the Vault.' });
-                }
-
-                // Add AI Text Reply
-                if (data.reply) {
-                    terminalLines.push({ type: 'ai-response', text: data.reply });
-                    aiChatHistory.push({ role: 'model', parts: [{ text: data.reply }] });
-                }
+            if (data.ok) {
+                terminalLines.push({ type: 'success', text: '✅ Summon command sent. Waiting for Agent to respond...' });
             }
-        } catch (err) {
-            terminalLines = terminalLines.filter(l => l.id !== loadingId);
-            terminalLines.push({ type: 'error', text: `Connection failed: ${err.message}` });
+        } catch (e) {
+            terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
         }
         renderTerminal(true);
     }
 
-    function handleProposalSignal(signalString) {
-        // Format: PROPOSAL_STAGED:::file_path:::description:::base64_content
-        const parts = signalString.split(':::');
-        if (parts.length < 4) return;
-
-        const filePath = parts[1];
-        const description = parts[2];
-        const content = atob(parts[3]); // Decode Base64
-
-        // Identify key from filepath (Heuristic)
-        // For all.js, we assume it's a structural update
-        let key = `FILE: ${filePath}`;
+    function updateRawStream(data) {
+        const stream = document.getElementById('rawStreamContent');
+        if (!stream) return;
         
-        // Add to Staging Vault
-        stagedChanges.set(key, {
-            key: key,
-            type: 'ai_proposal',
-            description: description,
-            originalValue: '(File on Disk)',
-            currentValue: 'AI Proposed Update', // Placeholder for vault list
-            fullContent: content, // Store full content for the review step
-            filePath: filePath
-        });
-
-        updateProposeButtonState();
-        renderVaultItems();
+        const line = document.createElement('div');
+        line.className = 'stream-line';
+        line.textContent = `[${new Date().toLocaleTimeString()}] RAW: ${JSON.stringify(data).substring(0, 100)}...`;
         
-        // Notify user via Vault Button
-        const btn = document.getElementById('vaultToggleButton');
-        if (btn) btn.classList.add('pulse-highlight');
-        setTimeout(() => btn.classList.remove('pulse-highlight'), 2000);
+        stream.appendChild(line);
+        stream.scrollTop = stream.scrollHeight;
+        
+        // Limit lines
+        if (stream.children.length > 50) stream.removeChild(stream.firstChild);
+    }
+
+    async function executeTerminalCommand(cmd) {
+        if (!cmd.trim()) return;
+        
+        terminalLines.push({ type: 'user', text: `<span class="prompt-arrow">➜</span> ${cmd}` });
+        renderTerminal(true);
+
+        const loadingId = Date.now();
+        terminalLines.push({ type: 'info', text: '📡 Transmitting...', id: loadingId });
+        renderTerminal(true);
+
+        try {
+            await fetch('/api/terminal/agent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ command: cmd })
+            });
+
+            // Poll for Agent Response
+            const pollInterval = setInterval(async () => {
+                const res = await fetch('/api/terminal/outbox');
+                const data = await res.json();
+                
+                // Update raw stream log
+                updateRawStream(data);
+
+                if (data.status === 'replied') {
+                    clearInterval(pollInterval);
+                    terminalLines = terminalLines.filter(l => l.id !== loadingId);
+                    
+                    if (data.reply) {
+                        const formatted = data.reply.replace(/\n/g, '<br>');
+                        terminalLines.push({ type: 'ai-response', text: formatted });
+                    }
+                    renderTerminal(true);
+                }
+            }, 2000);
+
+        } catch (err) {
+            terminalLines = terminalLines.filter(l => l.id !== loadingId);
+            terminalLines.push({ type: 'error', text: `Uplink Failed: ${err.message}` });
+            renderTerminal(true);
+        }
+    }
+
+    function sendFromSidebar(text) {
+        const input = document.getElementById('terminalInput');
+        if (!input) return;
+        
+        input.value = text;
+        input.focus();
+        
+        // If Gemini is active, we treat the sidebar as a prompt-feeder
+        if (isGeminiActive) {
+            executeTerminalCommand(text);
+            input.value = '';
+        } else {
+            // Just paste for manual review
+            input.classList.add('pulse-highlight');
+            setTimeout(() => input.classList.remove('pulse-highlight'), 500);
+        }
     }
 
     function clearTerminal() {
         terminalLines = [];
-        aiChatHistory = [];
+        isGeminiActive = false;
+        document.querySelector('.terminal-sidebar')?.classList.remove('active-ai');
         renderTerminal();
     }
 
@@ -1038,7 +1050,7 @@
                 if (e.key === 'Enter') {
                     const cmd = input.value;
                     input.value = '';
-                    sendAiCommand(cmd);
+                    executeTerminalCommand(cmd);
                 }
             });
         }

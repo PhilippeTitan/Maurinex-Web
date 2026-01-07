@@ -1,13 +1,13 @@
 #SingleInstance Force
 
-serverCmd := 'cmd.exe /k cd /d "C:\MAURINEX\Maurinex Web\Admin Panel (Local)" && node server.js'
+serverCmd := 'cmd.exe /k "title Maurinex SERVER && cd /d "C:\MAURINEX\Maurinex Web\Admin Panel (Local)" && node server.js"'
 
 ; =========================
-; START SERVER — Ctrl+Shift+O
+; START SYSTEM — Ctrl+Shift+O
 ; =========================
 ^+o::{
     Run serverCmd
-    Sleep 1200
+    Sleep 1500
     Run 'http://localhost:3000'
 }
 
