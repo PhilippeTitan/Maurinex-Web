@@ -355,7 +355,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🛠️",
-            "h3": "New Service",
+            "h3": "System Health & Optimization",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -594,7 +594,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "*",
-            "h3": "New Service",
+            "h3": "Optimización de la salud del sistema",
             "subtitle": "",
             "summary": "",
             "badge": "",
@@ -833,7 +833,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "C'est vrai",
-            "h3": "New Service",
+            "h3": "Santé et optimisation du système",
             "subtitle": "",
             "summary": "",
             "badge": "",
