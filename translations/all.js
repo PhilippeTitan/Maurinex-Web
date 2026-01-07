@@ -356,7 +356,7 @@ window.MaurinexTranslations = {
           {
             "icon": "🛠️",
             "h3": "System Health & Optimization",
-            "subtitle": "",
+            "subtitle": "Performance check & QoL upgrades",
             "summary": "",
             "badge": "",
             "description": "",
@@ -595,7 +595,7 @@ window.MaurinexTranslations = {
           {
             "icon": "*",
             "h3": "Optimización de la salud del sistema",
-            "subtitle": "",
+            "subtitle": "Verificación de rendimiento \" Actualizaciones de QoL",
             "summary": "",
             "badge": "",
             "description": "",
@@ -834,7 +834,7 @@ window.MaurinexTranslations = {
           {
             "icon": "C'est vrai",
             "h3": "Santé et optimisation du système",
-            "subtitle": "",
+            "subtitle": "Vérification des performances et mises à jour QoL",
             "summary": "",
             "badge": "",
             "description": "",
