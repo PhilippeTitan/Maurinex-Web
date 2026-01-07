@@ -338,7 +338,11 @@ window.MaurinexTranslations = {
               "Screen & Projector placement management",
               "Emergency real-time tech support"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Custom Quote (Project-based)",
+              "Day Rate: $180 – $250",
+              "Half Day: $100 – $130"
+            ],
             "_is_new": true
           }
         ]
@@ -554,7 +558,11 @@ window.MaurinexTranslations = {
               "Gestión del proyector",
               "Apoyo tecnológico de emergencia en tiempo real"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Cita personalizada (con base en el texto)",
+              "Tarifa del día: $180 – $250",
+              "Medio día: $100 – $130"
+            ],
             "_is_new": true
           }
         ]
@@ -770,7 +778,11 @@ window.MaurinexTranslations = {
               "Gestion du placement de l'écran et du projecteur",
               "Assistance technique en temps réel"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "Devis personnalisé (basé sur le projet)",
+              "Taux journalier : 180 $ – 250 $",
+              "Demi-journée : 100 $ – 130 $"
+            ],
             "_is_new": true
           }
         ]
