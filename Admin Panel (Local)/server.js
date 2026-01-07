@@ -200,8 +200,6 @@ app.post('/api/translate', async (req, res) => {
   }
 });
 
-const fs = require('fs');
-
 function setNestedValue(obj, path, value) {
     const parts = path.split('.');
     let current = obj;
