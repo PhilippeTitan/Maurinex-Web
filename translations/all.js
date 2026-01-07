@@ -321,7 +321,20 @@ window.MaurinexTranslations = {
         "category_title": " TECHNICAL & AV MODULE",
         "title": " TECHNICAL & AV MODULE",
         "subtitle": "End-to-end event infrastructure & execution",
-        "description": "This consolidated module handles the entire technical lifecycle of your event. We combine deep-level Technical Infrastructure—prepping the hardware and device networks—with professional Live AV Management to drive your visual output in real-time. By baking hardware configuration and live directing into a single architecture, we ensure a seamless transition from setup to showtime, providing total stability for your live environments."
+        "description": "This consolidated module handles the entire technical lifecycle of your event. We combine deep-level Technical Infrastructure—prepping the hardware and device networks—with professional Live AV Management to drive your visual output in real-time. By baking hardware configuration and live directing into a single architecture, we ensure a seamless transition from setup to showtime, providing total stability for your live environments.",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "es": [
@@ -517,7 +530,20 @@ window.MaurinexTranslations = {
         "category_title": "MODAL DE VA",
         "title": "MODAL DE VA",
         "subtitle": "Ejecución de la infraestructura de eventos finales a finales",
-        "description": "Este módulo consolidado maneja todo el ciclo de vida técnico de su evento. Combinamos infraestructura técnica de alto nivel —preparando las redes de hardware y dispositivos— con la gestión profesional de VA para impulsar su salida visual en tiempo real. Al hornear la configuración del hardware y dirigirnos en directo a una arquitectura única, garantizamos una transición perfecta de la configuración a la hora del espectáculo, proporcionando estabilidad total para sus entornos en vivo."
+        "description": "Este módulo consolidado maneja todo el ciclo de vida técnico de su evento. Combinamos infraestructura técnica de alto nivel —preparando las redes de hardware y dispositivos— con la gestión profesional de VA para impulsar su salida visual en tiempo real. Al hornear la configuración del hardware y dirigirnos en directo a una arquitectura única, garantizamos una transición perfecta de la configuración a la hora del espectáculo, proporcionando estabilidad total para sus entornos en vivo.",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ],
     "fr": [
@@ -713,7 +739,20 @@ window.MaurinexTranslations = {
         "category_title": "MODULE TECHNIQUE ET AV",
         "title": "MODULE TECHNIQUE ET AV",
         "subtitle": "Infrastructure et exécution d'événements de bout en bout",
-        "description": "Ce module consolidé gère l'ensemble du cycle de vie technique de votre événement. Nous combinons l'infrastructure technique de niveau élevé – la préparation du matériel et des réseaux d'appareils – avec la gestion professionnelle de l'AV en direct pour piloter votre sortie visuelle en temps réel. Grâce à la configuration du matériel de cuisson et à la mise en scène en direct en une seule architecture, nous garantissons une transition transparente de la configuration à l'heure d'exposition, offrant une stabilité totale à vos environnements en direct."
+        "description": "Ce module consolidé gère l'ensemble du cycle de vie technique de votre événement. Nous combinons l'infrastructure technique de niveau élevé – la préparation du matériel et des réseaux d'appareils – avec la gestion professionnelle de l'AV en direct pour piloter votre sortie visuelle en temps réel. Grâce à la configuration du matériel de cuisson et à la mise en scène en direct en une seule architecture, nous garantissons une transition transparente de la configuration à l'heure d'exposition, offrant une stabilité totale à vos environnements en direct.",
+        "services": [
+          {
+            "icon": "✨",
+            "h3": "New Service",
+            "subtitle": "",
+            "summary": "",
+            "badge": "",
+            "description": "",
+            "features": [],
+            "priceRanges": [],
+            "_is_new": true
+          }
+        ]
       }
     ]
   }
