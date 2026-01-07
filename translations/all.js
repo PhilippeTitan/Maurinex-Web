@@ -326,7 +326,7 @@ window.MaurinexTranslations = {
           {
             "icon": "⚡",
             "h3": "Event Tech & AV Pack",
-            "subtitle": "",
+            "subtitle": "Setup, Networking & Live Directing",
             "summary": "",
             "badge": "",
             "description": "",
@@ -535,7 +535,7 @@ window.MaurinexTranslations = {
           {
             "icon": "⚡",
             "h3": "Event Tech & AV Pack",
-            "subtitle": "",
+            "subtitle": "Configuración, Networking & Live Directing",
             "summary": "",
             "badge": "",
             "description": "",
@@ -744,7 +744,7 @@ window.MaurinexTranslations = {
           {
             "icon": "⚡",
             "h3": "Technique d'événement & AV Boîte",
-            "subtitle": "",
+            "subtitle": "Configuration, mise en réseau et réalisation en direct",
             "summary": "",
             "badge": "",
             "description": "",
