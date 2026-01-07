@@ -349,7 +349,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "TECH SUPPORT & OPTIMIZATION",
-        "title": "TECH SUPPORT & OPTIMIZATION"
+        "title": "TECH SUPPORT & OPTIMIZATION",
+        "subtitle": " Professional diagnostics & workflow optimization"
       }
     ],
     "es": [
@@ -573,7 +574,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "TECH SUPPORT \" OPTIMIZATION",
-        "title": "TECH SUPPORT \" OPTIMIZATION"
+        "title": "TECH SUPPORT \" OPTIMIZATION",
+        "subtitle": "Optimización del flujo de trabajo de diagnóstico profesional"
       }
     ],
     "fr": [
@@ -797,7 +799,8 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION",
-        "title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION"
+        "title": "SOUTIEN TECHNOLOGIQUE ET OPTIMISATION",
+        "subtitle": "Diagnostic professionnel & optimisation du workflow"
       }
     ]
   }
