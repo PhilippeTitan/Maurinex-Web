@@ -289,7 +289,9 @@ window.MaurinexTranslations = {
               "iOS Side-loading / Deployment Support",
               "Lightweight Backend (Low overhead)"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$250 – $300"
+            ],
             "_is_new": true
           }
         ]
@@ -456,7 +458,9 @@ window.MaurinexTranslations = {
               "iOS Ayuda de carga lateral / Despliegue",
               "Regreso ligero (Low overhead)"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "$250 – $300"
+            ],
             "_is_new": true
           }
         ]
@@ -623,7 +627,9 @@ window.MaurinexTranslations = {
               "Assistance au chargement latéral / déploiement iOS",
               "Moteur léger (faible frais généraux)"
             ],
-            "priceRanges": [],
+            "priceRanges": [
+              "250 $ – 300 $"
+            ],
             "_is_new": true
           }
         ]
