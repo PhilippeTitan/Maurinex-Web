@@ -677,14 +677,37 @@ app.post('/api/terminal/agent', async (req, res) => {
     res.json({ status: 'transmitted' });
 });
 
+app.get('/api/terminal/outbox', (req, res) => {
+    try {
+        if (fs.existsSync(SHADOW_OUTBOX)) {
+            let content = fs.readFileSync(SHADOW_OUTBOX, 'utf8');
+            // Remove BOM and any leading/trailing whitespace
+            content = content.replace(/^\uFEFF/, '').trim();
+            
+            if (!content) {
+                return res.json({ status: 'waiting', detail: 'outbox_empty' });
+            }
+            const data = JSON.parse(content);
+            res.json(data);
+        } else {
+            res.json({ status: 'waiting' });
+        }
+    } catch (e) {
+        console.error('[SERVER] Error reading outbox:', e.message);
+        res.json({ status: 'waiting', detail: 'read_error', error: e.message });
+    }
+});
+
 app.post('/api/agent/summon', (req, res) => {
-    const summonCmd = path.join(__dirname, 'summon_agent.cmd');
-    console.log(`[SUMMON] Launching Agent: ${summonCmd}`);
+    const summonScript = path.join(__dirname, 'summon_agent.ps1');
+    console.log(`[SUMMON] Launching Agent via PS: ${summonScript}`);
     
-    // We run it as a detached process
     const { exec } = require('child_process');
-    exec(`start /b cmd /c "${summonCmd}"`, (err) => {
-        if (err) console.error('[SUMMON] Error:', err);
+    // Using double-double quotes for PowerShell argument list escaping
+    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Normal"`;
+    
+    exec(psCmd, (err) => {
+        if (err) console.error('[SUMMON] PowerShell Execution Error:', err);
     });
     
     res.json({ ok: true, status: 'summoning_initiated' });
