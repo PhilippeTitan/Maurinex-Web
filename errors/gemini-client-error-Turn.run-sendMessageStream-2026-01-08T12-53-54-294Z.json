@@ -1,0 +1,161 @@
+{
+  "error": {
+    "message": "Requested entity was not found.",
+    "stack": "ModelNotFoundError: Requested entity was not found.\n    at classifyGoogleError (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/node_modules/@google/gemini-cli-core/dist/src/utils/googleQuotaErrors.js:74:16)\n    at retryWithBackoff (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/node_modules/@google/gemini-cli-core/dist/src/utils/retry.js:127:37)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async GeminiChat.makeApiCallAndProcessStream (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/node_modules/@google/gemini-cli-core/dist/src/core/geminiChat.js:364:32)\n    at async GeminiChat.streamWithRetries (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/node_modules/@google/gemini-cli-core/dist/src/core/geminiChat.js:225:40)\n    at async Turn.run (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/node_modules/@google/gemini-cli-core/dist/src/core/turn.js:61:30)\n    at async GeminiClient.sendMessageStream (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/node_modules/@google/gemini-cli-core/dist/src/core/client.js:404:26)\n    at async file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/dist/src/nonInteractiveCli.js:192:34\n    at async main (file:///C:/Users/drato/AppData/Roaming/npm/node_modules/@google/gemini-cli/dist/src/gemini.js:434:9)"
+  },
+  "context": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "This is the Gemini CLI. We are setting up the context for our chat.\nToday's date is Thursday, January 8, 2026 (formatted according to the user's locale).\nMy operating system is: win32\nThe project's temporary directory is: C:\\Users\\drato\\.gemini\\tmp\\75989d2e04b8078c0a8ebd4385eb776ff17fca8bcebc96dc45e1a68267e9f924\nI'm currently working in the directory: C:\\MAURINEX\\Maurinex Web\nHere is the folder structure of the current working directories:\n\nShowing up to 200 items (files + folders). Folders or files indicated with ... contain more items not shown, were ignored, or the display limit (200 items) was reached.\n\nC:\\MAURINEX\\Maurinex Web\\\n├───_redirects\n├───.env\n├───.gemini_commit_message.txt\n├───.gitignore\n├───.netlifyignore\n├───.package-lock.json\n├───about.css\n├───about.html\n├───about.js\n├───admin-proposals.css\n├───admin-proposals.html\n├───admin-proposals.js\n├───admin.css\n├───admin.html\n├───admin.js\n├───AGENT_MEMORY.md\n├───app.js\n├───apple-touch-icon.png\n├───Claudes UI analysis.txt\n├───contact.css\n├───contact.html\n├───CONTEXT.md\n├───deno.lock\n├───favicon-96x96.png\n├───favicon.ico\n├───favicon.svg\n├───gemini.cmd\n├───gemini.js\n├───index.css\n├───index.html\n├───netlify.log\n├───netlify.toml\n├───package (2).json\n├───package (3).json\n├───package (4).json\n├───package-lock.json\n├───package.json\n├───README.md\n├───requirements.txt\n├───runtime.txt\n├───server.js\n├───services.css\n├───services.html\n├───services.js\n├───setup-python.ps1\n├───site.webmanifest\n├───style.css\n├───styles.css\n├───web-app-manifest-192x192.png\n├───web-app-manifest-512x512.png\n├───.git\\...\n├───.netlify\\\n│   ├───state.json\n│   ├───blobs-serve\\\n│   ├───functions-internal\\\n│   └───v1\\\n│       └───functions\\\n├───Admin Panel (Local)\\\n│   ├───.env\n│   ├───Admin launcher.ahk\n│   ├───admin-proposals.css\n│   ├───admin-proposals.html\n│   ├───admin-proposals.js\n│   ├───admin.js\n│   ├───agent_bridge.ps1\n│   ├───ai-architect.html\n│   ├───ai-architect.js\n│   ├───Claudes UI analysis.txt\n│   ├───consolidated (concept).css\n│   ├───consolidated (concept).html\n│   ├───consolidated (concept).html.bak\n│   ├───consolidated (concept).js\n│   ├───main.js\n│   ├───package-lock.json\n│   ├───package.json\n│   ├───pre-build.js\n│   ├───README.md\n│   ├───server.js\n│   ├───shadow_inbox.json\n│   ├───shadow_outbox.json\n│   ├───styles.css\n│   ├───summon_agent.ps1\n│   ├───node_modules\\...\n│   └───tools\\\n│       └───count_braces.js\n├───assets\\\n│   └───img\\\n│       ├───download (5).jfif\n│       ├───download.jfif\n│       ├───ico.jpeg\n│       ├───Maurinex Logo.jpeg\n│       ├───Maurinex_Logo_optimized.jpeg\n│       ├───maurinex.b64.txt\n│       ├───placeholder.txt\n│       └───favicon\\\n│           └───favicon.ico\n├───LibreTranslate-main\\\n│   └───LibreTranslate-main\\\n│       ├───.dockerignore\n│       ├───.editorconfig\n│       ├───.gitattributes\n│       ├───.gitignore\n│       ├───.pre-commit-config.yaml\n│       ├───babel.cfg\n│       ├───CONTRIBUTING.md\n│       ├───docker-compose.cuda.yml\n│       ├───docker-compose.yml\n│       ├───k8s.yaml\n│       ├───LICENSE\n│       ├───main.py\n│       ├───manage.py\n│       ├───pyproject.toml\n│       ├───README.md\n│       ├───run.bat\n│       ├───run.sh\n│       ├───TRADEMARK.md\n│       ├───VERSION\n│       ├───wsgi.py\n│       ├───.github\\\n│       │   ├───dependabot.yaml\n│       │   ├───FUNDING.yml\n│       │   ├───issue-template.md\n│       │   └───workflows\\\n│       │       ├───issue-triage.yml\n│       │       ├───publish-docker.yml\n│       │       ├───publish-package.yml\n│       │       └───run-tests.yml\n│       ├───.well-known\\\n│       │   └───funding-manifest-urls\n│       ├───db\\\n│       ├───docker\\\n│       │   ├───arm.Dockerfile\n│       │   ├───cuda.Dockerfile\n│       │   ├───Dockerfile\n│       │   ├───root-with-sshd.Dockerfile\n│       │   └───user-with-api-key.Dockerfile\n│       ├───libretranslate\\\n│       │   ├───__init__.py\n│       │   ├───api_keys.py\n│       │   ├───app.py\n│       │   ├───cache.py\n│       │   ├───default_values.py\n│       │   ├───detect.py\n│       │   ├───flood.py\n│       │   ├───init.py\n│       │   ├───language.py\n│       │   ├───locales.py\n│       │   ├───main.py\n│       │   ├───manage.py\n│       │   ├───no_limiter.py\n│       │   ├───remove_translated_files.py\n│       │   ├───scheduler.py\n│       │   ├───secret.py\n│       │   ├───security.py\n│       │   ├───storage.py\n│       │   ├───suggestions.py\n│       │   ├───locales\\\n│       │   │   ├───.gitignore\n│       │   │   ├───ar\\\n│       │   │   ├───az\\\n│       │   │   ├───be\\\n│       │   │   ├───bg\\\n│       │   │   ├───bn\\\n│       │   │   ├───ca\\\n│       │   │   ├───ckb\\\n│       │   │   ├───cs\\\n│       │   │   ├───cv\\\n│       │   │   ├───da\\\n│       │   │   ├───de\\\n│       │   │   ├───el\\\n│       │   │   ├───eo\\\n│       │   │   ├───es\\\n│       │   │   ├───et\\\n│       │   │   ├───eu\\\n│       │   │   ├───ext\\\n│       │   │   ├───fa\\\n│       │   │   ├───fi\\\n│       │   │   ├───fil\\\n│       │   │   ├───fr\\\n│       │   │   └───...\n│       │   ├───static\\\n│       │   ├───templates\\\n│       │   └───tests\\\n│       └───scripts\\\n│           ├───compile_locales.py\n│           ├───entrypoint.sh\n│           ├───gunicorn_conf.py\n│           ├───healthcheck.py\n│           ├───install_models.py\n│           ├───print_args_env.py\n│           ├───suggestions-to-jsonl.py\n│           └───update_locales.py\n├───netlify\\\n│   └───functions\\\n│       ├───commitTranslation.js\n│       ├───login.js\n│       ├───translationProposal.js\n│       └───update-translations.js\n├───node_modules\\...\n└───translations\\\n    └───all.js\n\nReminder: Do not return an empty response when a tool call is required.\n\nMy setup is complete. I will provide my first command in the next turn."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "You are the Maurinex VIP Agent. Answer this message: 'How are you?'. Do not use the 'run_shell_command' or 'replace' tools. If you need to check files, use 'read_file'. Keep your response professional and direct. Do not yap about your tools."
+        }
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        {
+          "text": "I'll check the project context to provide a relevant response."
+        },
+        {
+          "functionCall": {
+            "name": "read_file",
+            "args": {
+              "file_path": "AGENT_MEMORY.md"
+            },
+            "id": "read_file-1767844868033-f7af0439e435a"
+          }
+        },
+        {
+          "functionCall": {
+            "name": "read_file",
+            "args": {
+              "file_path": "CONTEXT.md"
+            },
+            "id": "read_file-1767844868145-79ba50d1217fe"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "functionResponse": {
+            "id": "read_file-1767844868033-f7af0439e435a",
+            "name": "read_file",
+            "response": {
+              "output": "# Maurinex Agent Persistent Memory\n\n## Project State\n- **Current Architecture:** \"Shadow Bridge\" (Internal Terminal -> JSON Inbox -> VIP Agent -> JSON Outbox).\n- **Auto-Sync:** Active. The Agent operates in \"Listen Mode\" via PowerShell polling.\n- **Key Files:** \n    - `translations/all.js`: Refined tone applied.\n    - `server.js`: Shadow Bridge endpoints active.\n    - `consolidated (concept).js`: Terminal logic redirected to Agent Uplink.\n\n## Recent Milestones\n- Removed \"Agentic Infrastructure\" (Watchdog/Bridge folders) in favor of direct CLI interaction.\n- Implemented `gemini.cmd` wrapper for reliable Windows execution.\n- Refined and translated all Service Descriptions (Professional/Technical tone).\n\n## Next Objective\n- Implement \"Polish & Deploy\" autonomous review workflow.\n- Maintain persistence across server/agent restarts via this file.\n"
+            }
+          }
+        },
+        {
+          "functionResponse": {
+            "id": "read_file-1767844868145-79ba50d1217fe",
+            "name": "read_file",
+            "response": {
+              "output": "# Project Context — Maurinex Web\n\nLast updated: 2025-12-25\n\n## Purpose\nA small static multi-page site (index, services, about, contact) with a unified translation system managed through a dedicated admin panel. The site uses vanilla JS/CSS for the frontend and Netlify Functions for the backend, including a \"Translation Proposal Engine\" that uses an external translation API.\n\n## Workspace root\nc:\\MAURINEX\\Maurinex Web\n\n## Key files\n- `index.html`, `about.html`, `services.html`, `contact.html`: The main static pages of the site.\n- `app.js`: Core client-side JavaScript, including translation rendering logic.\n- `translations/all.js`: The single source of truth for all translations (English, Spanish, French) and service details. This file is managed by the admin panel.\n- `admin.html`, `admin.js`: The main admin panel for editing site content. It provides a UI to edit all translatable strings.\n- `admin-proposals.html`, `admin-proposals.js`: The UI for reviewing and approving translation proposals generated by the Translation Proposal Engine.\n- `netlify/functions/`:\n  - `login.js`: Handles admin login.\n  - `translationProposal.js`: Generates translation proposals using the LibreTranslate API.\n  - `commitTranslation.js`: Commits approved translations to the `translations/all.js` file in the GitHub repository.\n- `netlify.toml`, `_redirects`: Configuration files for Netlify, handling redirects for the API functions and static pages.\n\n## Recent notable changes: Translation Proposal Engine\nThe most significant recent change is the implementation of a full-stack \"Translation Proposal Engine\" to streamline the process of updating translations.\n\n### Workflow:\n1.  **Editing:** An administrator logs into the `/admin.html` panel. They can edit any English text field for the site's content.\n2.  **Proposal:** Upon saving a change to an English field, the `admin.js` script sends the new text to the `/api/translationProposal` Netlify function.\n3.  **Generation:** The `translationProposal` function fetches the current translations from GitHub, gets new translation proposals from the LibreTranslate API for French and Spanish, and returns the old and new text for all languages to the frontend.\n4.  **Review:** The user is redirected to `/admin-proposals.html`, where they can see a diff of the changes and the generated proposals. They can approve or reject the proposals for French and Spanish.\n5.  **Commit:** Upon approval, the `admin-proposals.js` script sends the approved translations to the `/api/commitTranslation` Netlify function.\n6.  **Saving:** The `commitTranslation` function updates the `translations/all.js` file in the GitHub repository, which triggers a new Netlify build to deploy the changes.\n\nThis new system provides a streamlined and semi-automated way to manage translations, ensuring consistency and reducing manual work.\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        {
+          "text": "I am functioning at optimal capacity. My systems are synchronized with the Maurinex \"Shadow Bridge\" architecture, and I am currently in listen mode, ready to assist with the next phase of the \"Polish & Deploy\" workflow or any architectural refinements you require. How can I assist you today?"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "INTENT PROTOCOL: If the user is just chatting, giving feedback, or asking for a general explanation, respond directly. ONLY read files or use tools if the task explicitly requires checking project state or changing code. TASK: Hi"
+        }
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        {
+          "text": "Hello. I am the Maurinex VIP Agent, ready to assist with your development tasks and codebase management. How can I help you today?"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "INTENT PROTOCOL: If the user is just chatting, giving feedback, or asking for a general explanation, respond directly. ONLY read files or use tools if the task explicitly requires checking project state or changing code. TASK: how are you?"
+        }
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        {
+          "text": "I am functioning at full capacity and ready to assist you with the Maurinex Web project. How can I help you today?"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "INTENT PROTOCOL: If the user is just chatting, giving feedback, or asking for a general explanation, respond directly. ONLY read files or use tools if the task explicitly requires checking project state or changing code. TASK: yo"
+        }
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        {
+          "text": "Hello. How can I help you today with the Maurinex project?"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "INTENT PROTOCOL: If the user is just chatting, giving feedback, or asking for a general explanation, respond directly. ONLY read files or use tools if the task explicitly requires checking project state or changing code. TASK: VIP_COMMIT_REQUEST: Polish these translations and commit them to all.js. \n            ITEMS: [{key:serviceDetails.en.0.category_title,old:{en:STREAMING BUNDLE,fr:PACK STREAMING,es:PAQUETE DE STREAMING},proposals:{fr:Ã‰CLAIRAGE Essai 1,es:BUNDO DE ESTUDIO Prueba 1},original:STREAMING BUNDLE Test 1,originalLang:en,isArray:false,warnings:[],selected:true}]"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "INTENT PROTOCOL: If the user is just chatting, respond directly. ONLY read files or use tools if necessary. TASK: VIP_COMMIT_REQUEST: Polish these translations and commit them to all.js. \n            ITEMS: [{key:serviceDetails.en.0.description,old:{en:Services are based on the clientâ€™s existing equipment. No hardware is sold or included.\\n,fr:Les services sont basÃ©s sur l'Ã©quipement existant du client. Aucun matÃ©riel n'est vendu ou inclus.\\n,es:Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\\n},proposals:{fr:Les services sont basÃ©s sur l'Ã©quipement existant du client. Aucun matÃ©riel n'est vendu ou inclus.\\nTester pour voir si le Gemini peut gÃ©rer la traduction sans problÃ¨me.,es:Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\\nPrueba para ver si el Gemini puede manejar la traducciÃ³n sin problema.},original:Services are based on the clientâ€™s existing equipment. No hardware is sold or included.\\nTest to to see if the Gemini can handle the translation no problem.,originalLang:en,isArray:false,warnings:[],selected:true}]"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "CONTEXT: Maurinex VIP Agent. TASK: hi. INSTRUCTIONS: If the user is just chatting, respond directly. ONLY read files or use tools if necessary. To modify a file, output 'APPLY_FILE: [path]' followed by a code block. OUTPUT: Plain text."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "CONTEXT: Maurinex VIP Agent. TASK: hi. INSTRUCTIONS: If the user is just chatting, respond directly. ONLY read files or use tools if necessary. To modify a file, output 'APPLY_FILE: [path]' followed by a code block. OUTPUT: Plain text."
+        }
+      ]
+    }
+  ]
+}

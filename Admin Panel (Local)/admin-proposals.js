@@ -124,7 +124,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         await showHudToast('AI Analyst: Improving translations...', '🤖');
 
         // Prepare batch for AI
-        // We send a simplified list: { id, original, current_translations }
         const batch = proposalQueue.filter(i => !i.isDeletion && i.selected).map((item, idx) => ({
             id: idx,
             context: item.key,
@@ -139,17 +138,89 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         try {
-            alert("AI Polish is currently disabled. Please review manually.");
+            const prompt = `POLISH_REQUEST: Please review these translations. Fix grammar/tone.
+            DATA: ${JSON.stringify(batch)}
+            OUTPUT: Return ONLY the polished JSON array.`;
+
+            await fetch('/api/terminal/agent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ command: prompt })
+            });
+
+            // Poll
+            const pollInterval = setInterval(async () => {
+                const res = await fetch('/api/terminal/outbox');
+                const data = await res.json();
+
+                if (data.status === 'replied') {
+                    clearInterval(pollInterval);
+                    
+                    let jsonStr = data.reply;
+                    if (jsonStr.includes('```json')) jsonStr = jsonStr.split('```json')[1].split('```')[0].trim();
+                    else if (jsonStr.includes('```')) jsonStr = jsonStr.split('```')[1].split('```')[0].trim();
+
+                    const polishedBatch = JSON.parse(jsonStr);
+                    polishedBatch.forEach(item => {
+                        if (proposalQueue[item.id]) proposalQueue[item.id].proposals = item.drafts;
+                    });
+
+                    renderBulkList();
+                    await showHudToast('Polished!', '✨');
+                    resetBtn();
+                }
+            }, 2000);
+
         } catch (e) {
             console.error("AI Polish Failed", e);
-            alert("AI Polish failed. Check console.");
-        } finally {
+            alert("AI Polish failed.");
             resetBtn();
         }
 
         function resetBtn() {
             btn.innerHTML = '✨ AI Polish';
             btn.classList.remove('loading');
+            btn.disabled = false;
+        }
+    };
+
+    window.polishAndApproveWithAI = async () => {
+        const btn = document.getElementById('polish-approve-btn');
+        if (!confirm("AI VIP will Polish, Approve, and Commit these changes directly. Proceed?")) return;
+
+        btn.innerHTML = '💎 VIP Processing...';
+        btn.disabled = true;
+
+        const batch = proposalQueue.filter(i => i.selected);
+
+        try {
+            const prompt = `VIP_COMMIT_REQUEST: Use your tools to read translations/all.js. 
+            Surgically apply ONLY the following changes. 
+            Leave all other keys, prices, and existing translations untouched.
+            CHANGE ITEMS: ${JSON.stringify(batch)}`;
+
+            await fetch('/api/terminal/agent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ command: prompt })
+            });
+
+            // Poll for completion
+            const pollInterval = setInterval(async () => {
+                const res = await fetch('/api/terminal/outbox');
+                const data = await res.json();
+
+                if (data.status === 'replied') {
+                    clearInterval(pollInterval);
+                    await showHudToast('VIP Commit Complete!', '🚀');
+                    sessionStorage.removeItem('translationProposalQueue');
+                    setTimeout(() => window.location.href = '/?hard-refresh=' + Date.now(), 1000);
+                }
+            }, 2000);
+
+        } catch (e) {
+            alert("VIP Commit Failed.");
+            btn.innerHTML = '💎 Polish & Approve (VIP)';
             btn.disabled = false;
         }
     };
