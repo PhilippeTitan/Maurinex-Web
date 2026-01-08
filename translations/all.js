@@ -82,7 +82,7 @@ window.MaurinexTranslations = {
       "services.4.category": "Habilidades Opcionales",
       "services.4.item0.title": "Herramientas Especializadas",
       "services.4.item0.desc": "Email marketing, streaming en vivo, automatización.",
-      "about.lead": "Maurinex es un socio integral para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación logística de eventos, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/video hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas landing pages, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando proyectos complejos para nuestros clientes."
+      "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients."
     },
     "fr": {
       "nav.home": "Accueil",
@@ -174,7 +174,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Hardware Inspection & Hardware Report ",
-        "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
+        "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\nHi! How is the encoding now?\n"
       },
       {
         "category_title": "Video Editing Bundle ",
@@ -423,7 +423,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Informe de inspección de hardware",
-        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n"
+        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n¡Hola! ¿Cómo está la codificación ahora?\n?"
       },
       {
         "category_title": "PAQUETE DE EDICIÓN DE VIDEO",
@@ -619,7 +619,7 @@ window.MaurinexTranslations = {
               "Soporte técnico post-despliegue"
             ],
             "priceRanges": [
-              "$50 – $80 por sesión"
+              "$50 – $80 per session"
             ],
             "_is_new": true
           }
@@ -672,7 +672,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Rapport d'inspection du matériel",
-        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n"
+        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\nBonjour ! Comment est l'encodage maintenant ?\n?"
       },
       {
         "category_title": "PACK MONTAGE VIDÉO",
@@ -733,7 +733,7 @@ window.MaurinexTranslations = {
             "icon": "🎨",
             "h3": "Identité Fondamentale",
             "subtitle": "Actifs fondamentaux essentiels",
-            "summary": "Architecture visuelle fondamentale conçue pour établir la cohérence de la marque sur tous les points de contact professionnels.",
+            "summary": "Architecture visuelle fondamentale conçue pour établir la cohérence de la marque sur tous les points de contacto professionnels.",
             "badge": "Populaire",
             "description": "Se concentre sur les piliers visuels critiques de votre marque. Nous architecturons un système de logos polyvalent, définissons une palette de couleurs technique et sélectionnons des combinaisons typographiques qui garantissent une reconnaissance professionnelle immédiate pour les nouveaux projets et les startups.",
             "features": [

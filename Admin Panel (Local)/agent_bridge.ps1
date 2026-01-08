@@ -1,18 +1,22 @@
-# Maurinex VIP Agent Bridge (v5.3 - UTF-8 Shielded)
+# Maurinex VIP Agent Bridge (v5.5 - Surgical Logic Engine)
 $Host.UI.RawUI.WindowTitle = "MAURINEX VIP AGENT BRIDGE"
 $ProjectRoot = "C:\MAURINEX\Maurinex Web"
 Set-Location $ProjectRoot
 
-# FORCE UTF-8 FOR EVERYTHING (The "Anti-Mangle" Shield)
+# FORCE UTF-8
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $False
 
+# Model Management
+$AvailableModels = @("gemini-3-flash-preview", "gemini-3-flash", "gemini-3-pro", "gemini-2.5-flash", "gemini-2.5-pro")
+$CurrentModelIndex = 0
+$ForceNewSession = $false
+
 Write-Host "---------------------------------------" -ForegroundColor Magenta
 Write-Host "   MAURINEX VIP AGENT BRIDGE ACTIVE    " -ForegroundColor Magenta
 Write-Host "---------------------------------------" -ForegroundColor Magenta
-Write-Host "[MODE] UTF-8 Shielded / Intent Restricted" -ForegroundColor Green
-Write-Host "Monitoring Shadow Bridge..." -ForegroundColor Gray
+Write-Host "[MODE] Surgical Precision / Strict Scope" -ForegroundColor Green
 
 $Inbox = Join-Path $PSScriptRoot "shadow_inbox.json"
 $Outbox = Join-Path $PSScriptRoot "shadow_outbox.json"
@@ -28,8 +32,7 @@ function Write-Outbox($replyText) {
     Move-Item -Path $TempFile -Destination $Outbox -Force
 }
 
-# Initial Handshake
-Write-Outbox "VIP UPLINK: READY. Encoding Shield active."
+Write-Outbox "VIP UPLINK: READY. Surgical Mode Engaged."
 
 while($true) {
     if (Test-Path $Inbox) {
@@ -46,43 +49,59 @@ while($true) {
 
                 Write-Host "VIP Agent is thinking..." -ForegroundColor Yellow
                 
-                # STRICTER INSTRUCTIONS: Surgical Editing Only
-                $Instruction = "CONTEXT: Maurinex VIP Agent. TASK: $UserCmd. 
+                # SURGICAL PROTOCOL
+                $Instruction = "You are a Surgical Logic Engine.
+                TASK: $UserCmd. 
                 
-                STRICT RULES:
-                1. You are a SURGICAL EDITOR. 
-                2. ONLY modify the specific keys/items mentioned in the task. 
-                3. DO NOT 'improve' or 'polish' any other part of the file. 
-                4. Keep prices, technical identifiers, and existing translations for other keys EXACTLY as they are.
-                5. If modifying a file, output the FULL file content in a code block starting with 'VIP_MODIFICATION_REQ: [path]'. 
-                6. Double-check that you haven't accidentally changed language strings (e.g. Spanish to English) in unrelated sections."
+                MANDATORY RULES:
+                1. Read translations/all.js to understand the current file structure.
+                2. Apply ONLY the changes requested in the task.
+                3. IDENTITY PRESERVATION: Do not change a single character (not even whitespace or commas) in any section NOT mentioned in the task.
+                4. LANGUAGE LOCK: 
+                   - 'en' keys -> must be English.
+                   - 'fr' keys -> must be French.
+                   - 'es' keys -> must be Spanish.
+                   NEVER place English text in an 'es' or 'fr' key.
+                5. MODIFICATION: Output the FULL file content in one code block starting with 'VIP_MODIFICATION_REQ: translations/all.js'.
+                6. Any 'helpful' changes to unrelated keys are strictly forbidden."
                 
-                # Execute CLI with UTF-8 Capture
-                $AiOutputArray = & gemini --resume latest "$Instruction"
-                $FullText = $AiOutputArray -join "`n"
+                $Attempts = 0
+                $Success = $false
+                while ($Attempts -lt $AvailableModels.Count -and $Success -eq $false) {
+                    $ModelName = $AvailableModels[$CurrentModelIndex]
+                    
+                    $AiOutputArray = if ($ForceNewSession) { & gemini -m $ModelName "$Instruction" } else { & gemini -m $ModelName --resume latest "$Instruction" }
+                    $FullText = $AiOutputArray -join "`n"
 
-                # --- CODE EXTRACTION LOGIC ---
-                $WasApplied = $false
-                $Pattern = 'VIP_MODIFICATION_REQ:\s*([^\n\r]+)\s*\r?\n+```[a-z]*\s*([\s\S]+?)```'
-                if ($FullText -match $Pattern) {
-                    $FilePath = $Matches[1].Trim()
-                    $NewCode = $Matches[2].Trim()
-                    Write-Host ("SYSTEM: Applying requested change to: " + $FilePath) -ForegroundColor Cyan
-                    try {
-                        [System.IO.File]::WriteAllText($FilePath, $NewCode, $Utf8NoBom)
-                        $WasApplied = $true
-                        Write-Host "SYSTEM: File updated successfully." -ForegroundColor Green
-                    } catch {
-                        Write-Host ("ERROR: Failed to write: " + $_.Exception.Message) -ForegroundColor Red
+                    if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
+                        $CurrentModelIndex = ($CurrentModelIndex + 1) % $AvailableModels.Count
+                        $Attempts++; $ForceNewSession = $true
+                        Write-Host "Falling back..." -ForegroundColor Cyan
+                    } else {
+                        $Success = $true; $ForceNewSession = $false
+                        
+                        $WasApplied = $false
+                        $Pattern = 'VIP_MODIFICATION_REQ:\s*([^\n\r]+)\s*\r?\n+```[a-z]*\s*([\s\S]+?)```'
+                        if ($FullText -match $Pattern) {
+                            $FilePath = $Matches[1].Trim()
+                            $NewCode = $Matches[2].Trim()
+                            Write-Host ("SYSTEM: Applying surgical update to: " + $FilePath) -ForegroundColor Cyan
+                            try {
+                                [System.IO.File]::WriteAllText($FilePath, $NewCode, $Utf8NoBom)
+                                $WasApplied = $true
+                                Write-Host "SYSTEM: Update successful." -ForegroundColor Green
+                            } catch {
+                                Write-Host ("ERROR: Write failed: " + $_.Exception.Message) -ForegroundColor Red
+                            }
+                        }
+
+                        $CleanedLines = $AiOutputArray | Where-Object { $_ -notmatch "Loaded cached credentials|Resuming session|I will now|I will begin" }
+                        $ReplyText = $CleanedLines -join "`n"
+                        if ($WasApplied) { $ReplyText = $ReplyText + "`n`n(System: Surgical update applied.)" }
+                        Write-Outbox $ReplyText.Trim()
+                        Write-Host "DONE: Response beamed to UI." -ForegroundColor Green
                     }
                 }
-
-                $CleanedLines = $AiOutputArray | Where-Object { $_ -notmatch "Loaded cached credentials|Resuming session|I will now|I will begin" }
-                $ReplyText = $CleanedLines -join "`n"
-                if ($WasApplied) { $ReplyText = $ReplyText + "`n`n(System: File modifications applied successfully.)" }
-                
-                Write-Outbox $ReplyText.Trim()
-                Write-Host "DONE: Response beamed to UI." -ForegroundColor Green
                 if (Test-Path $Inbox) { Remove-Item $Inbox -Force }
             }
         } catch {
