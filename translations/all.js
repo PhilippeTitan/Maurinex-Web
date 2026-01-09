@@ -132,9 +132,10 @@ window.MaurinexTranslations = {
       {
         "category_title": "STREAMING BUNDLE",
         "title": "STREAMING BUNDLE",
+        "icon": "📡",
         "services": [
           {
-            "icon": "🎥",
+            "icon": "🎙️",
             "h3": "Streaming Setup – Simple",
             "subtitle": "Single-stream, low-complexity configuration",
             "summary": "Technical evaluation of existing hardware to architect a streamlined, high-reliability streaming pipeline.",
@@ -153,7 +154,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🎚️",
             "h3": "Streaming Setup – Multi-Source",
             "subtitle": "Streaming systems with multiple inputs",
             "summary": "Advanced multi-input signal routing and professional workflow orchestration for high-complexity live environments.",
@@ -178,9 +179,10 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "Video Editing Bundle ",
+        "icon": "🎬",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎞️",
             "h3": "Video Editing Suite - Standard",
             "subtitle": "High-clarity assembly & professional delivery",
             "summary": "Strategic post-production assembly, transforming raw data into polished, high-clarity visual narratives.",
@@ -201,7 +203,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🎇",
             "h3": "Video Editing Suite - Advanced",
             "subtitle": "High-impact narrative & promo content",
             "summary": "High-impact narrative editing with advanced motion graphics and dynamic audio engineering for optimized audience retention.",
@@ -229,10 +231,11 @@ window.MaurinexTranslations = {
       {
         "category_title": "IDENTITY SUITE ",
         "title": "IDENTITY SUITE",
+        "icon": "💎",
         "subtitle": "",
         "services": [
           {
-            "icon": "🎨",
+            "icon": "🖋️",
             "h3": "Core Identity",
             "subtitle": "Essential foundational assets",
             "summary": "Foundational visual architecture designed to establish brand consistency across all professional touchpoints.",
@@ -252,7 +255,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🔱",
             "h3": "Brand Identity",
             "subtitle": "Comprehensive visual ecosystem",
             "summary": "Comprehensive visual ecosystem and systematic guidelines for scalable brand deployment across diverse media.",
@@ -275,9 +278,10 @@ window.MaurinexTranslations = {
       {
         "category_title": "WEB & APP PACKS",
         "title": "WEB & APP PACKS",
+        "icon": "🌐",
         "services": [
           {
-            "icon": "📦",
+            "icon": "🚀",
             "h3": "Starter 1: Personal Launch",
             "subtitle": "Static deployment & mobile bridging",
             "summary": "High-performance digital presence architected for individual portfolios, featuring static deployment and custom mobile application bridging.",
@@ -296,7 +300,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "🚀 ",
+            "icon": "🏢",
             "h3": "Starter 2: Business Kit",
             "subtitle": "Scalable web & event ecosystems",
             "summary": "Scalable business infrastructure featuring advanced web logic, interactive event modules, and comprehensive operational documentation.",
@@ -321,11 +325,12 @@ window.MaurinexTranslations = {
       {
         "category_title": " TECHNICAL & AV MODULE",
         "title": " TECHNICAL & AV MODULE",
+        "icon": "⚡",
         "subtitle": "End-to-end event infrastructure & show execution",
         "description": "Consolidated lifecycle management for live events. We synchronize deep-level technical infrastructure—including hardware fleet and network orchestration—with professional Live AV Directing to control your visual output in real-time. By integrating technical setup and show execution into a single architecture, we provide maximum stability for your live production environments.",
         "services": [
           {
-            "icon": "⚡",
+            "icon": "🎛️",
             "h3": "Event Tech & AV Pack",
             "subtitle": "Networking, Protocol & Live Directing",
             "summary": "End-to-end technical lifecycle management, featuring robust device networking and live technical direction for seamless show execution.",
@@ -351,11 +356,12 @@ window.MaurinexTranslations = {
       {
         "category_title": "TECH SUPPORT & OPTIMIZATION",
         "title": "TECH SUPPORT & OPTIMIZATION",
+        "icon": "⚙️",
         "subtitle": "System architecture diagnostics & workflow tuning",
         "description": "We perform deep-dive system evaluations to maximize hardware efficiency and implement strategic Quality of Life upgrades. We treat your professional workspace as a technical system to ensure peak operational reliability.",
         "services": [
           {
-            "icon": "🛠️",
+            "icon": "🧪",
             "h3": "System Health & Optimization",
             "subtitle": "Architectural audit & performance tuning",
             "summary": "Proactive system architecture evaluation and OS optimization to maximize hardware performance and professional workflow reliability.",
@@ -381,9 +387,10 @@ window.MaurinexTranslations = {
       {
         "category_title": "PAQUETE DE STREAMING",
         "title": "PAQUETE DE STREAMING",
+        "icon": "📡",
         "services": [
           {
-            "icon": "🎥",
+            "icon": "🎙️",
             "h3": "Configuración de Streaming – Simple",
             "subtitle": "Configuración de un solo flujo y baja complejidad",
             "summary": "Evaluación técnica del hardware existente para diseñar un flujo de streaming simplificado y de alta confiabilidad.",
@@ -402,7 +409,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🎚️",
             "h3": "Configuración de Streaming – Multi-Fuente",
             "subtitle": "Sistemas de streaming con múltiples entradas",
             "summary": "Enrutamiento avanzado de señales de múltiples entradas y orquestación de flujos de trabajo profesionales para entornos en vivo de alta complejidad.",
@@ -427,9 +434,10 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "PAQUETE DE EDICIÓN DE VIDEO",
+        "icon": "🎬",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎞️",
             "h3": "Suite de Edición de Video - Estándar",
             "subtitle": "Montaje de alta claridad y entrega profesional",
             "summary": "Montaje estratégico de postproducción, transformando datos brutos en narrativas visuales refinadas y de alta claridad.",
@@ -450,7 +458,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🎇",
             "h3": "Suite de Edición de Video - Avanzada",
             "subtitle": "Contenido promocional y narrativo de alto impacto",
             "summary": "Edición narrativa de alto impacto con gráficos en movimiento avanzados e ingeniería de audio dinámica para optimizar la retención de la audiencia.",
@@ -478,10 +486,11 @@ window.MaurinexTranslations = {
       {
         "category_title": "SUITE DE IDENTIDAD",
         "title": "SUITE DE IDENTIDAD",
+        "icon": "💎",
         "subtitle": "",
         "services": [
           {
-            "icon": "🎨",
+            "icon": "🖋️",
             "h3": "Identidad Básica",
             "subtitle": "Activos fundacionales esenciales",
             "summary": "Arquitectura visual fundacional diseñada para establecer consistencia de marca en todos los puntos de contacto profesionales.",
@@ -501,7 +510,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🔱",
             "h3": "Identidad de Marca",
             "subtitle": "Ecosistema visual integral",
             "summary": "Ecosistema visual integral y directrices sistemáticas para un despliegue de marca escalable en diversos medios.",
@@ -524,9 +533,10 @@ window.MaurinexTranslations = {
       {
         "category_title": "PACKS WEB Y APP",
         "title": "PACKS WEB Y APP",
+        "icon": "🌐",
         "services": [
           {
-            "icon": "📦",
+            "icon": "🚀",
             "h3": "Starter 1: Lanzamiento Personal",
             "subtitle": "Despliegue estático y puente móvil",
             "summary": "Presencia digital de alto rendimiento arquitectada para portafolios individuales, con despliegue estático y puente de aplicaciones móviles personalizadas.",
@@ -545,7 +555,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "🚀 ",
+            "icon": "🏢",
             "h3": "Starter 2: Kit Empresarial",
             "subtitle": "Ecosistemas web y de eventos escalables",
             "summary": "Infraestructura empresarial escalable con lógica web avanzada, módulos interactivos para eventos y documentación operativa integral.",
@@ -570,11 +580,12 @@ window.MaurinexTranslations = {
       {
         "category_title": "MÓDULO TÉCNICO Y AUDIOVISUAL",
         "title": "MÓDULO TÉCNICO Y AUDIOVISUAL",
+        "icon": "⚡",
         "subtitle": "Infraestructura de eventos de extremo a extremo y ejecución de espectáculos",
         "description": "Gestión consolidada del ciclo de vida para eventos en vivo. Sincronizamos la infraestructura técnica profunda —incluyendo la orquestación de flotas de hardware y redes— con la dirección profesional audiovisual en vivo para controlar su salida visual en tiempo real. Al integrar la configuración técnica y la ejecución del espectáculo en una sola arquitectura, proporcionamos la máxima estabilidad para sus entornos de producción en vivo.",
         "services": [
           {
-            "icon": "⚡",
+            "icon": "🎛️",
             "h3": "Pack Técnico de Eventos y AV",
             "subtitle": "Redes, Protocolo y Dirección en Vivo",
             "summary": "Gestión integral del ciclo de vida técnico, con redes de dispositivos robustas y dirección técnica en vivo para una ejecución de espectáculos impecable.",
@@ -600,11 +611,12 @@ window.MaurinexTranslations = {
       {
         "category_title": "SOPORTE TÉCNICO Y OPTIMIZACIÓN",
         "title": "SOPORTE TÉCNICO Y OPTIMIZACIÓN",
+        "icon": "⚙️",
         "subtitle": "Diagnóstico de arquitectura de sistemas y ajuste de flujo de trabajo",
         "description": "Realizamos evaluaciones profundas del sistema para maximizar la eficiencia del hardware e implementar mejoras estratégicas de Calidad de Vida. Tratamos su espacio de trabajo profesional como un sistema técnico para asegurar la máxima confiabilidad operativa.",
         "services": [
           {
-            "icon": "🛠️",
+            "icon": "🧪",
             "h3": "Salud y Optimización del Sistema",
             "subtitle": "Auditoría arquitectónica y ajuste de rendimiento",
             "summary": "Evaluación proactiva de la arquitectura del sistema y optimización del SO para maximizar el rendimiento del hardware y la confiabilidad del flujo de trabajo profesional.",
@@ -630,9 +642,10 @@ window.MaurinexTranslations = {
       {
         "category_title": "PACK STREAMING",
         "title": "PACK STREAMING",
+        "icon": "📡",
         "services": [
           {
-            "icon": "🎥",
+            "icon": "🎙️",
             "h3": "Configuration Streaming – Simple",
             "subtitle": "Configuration à flux unique et faible complexité",
             "summary": "Évaluation technique du matériel existant pour concevoir un flux de streaming simplifié et de haute fiabilité.",
@@ -651,7 +664,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🎚️",
             "h3": "Configuration Streaming – Multi-Sources",
             "subtitle": "Systèmes de streaming avec entrées multiples",
             "summary": "Routage avancé des signaux multi-entrées et orchestration de flux de travail professionnels pour environnements live de haute complexité.",
@@ -676,9 +689,10 @@ window.MaurinexTranslations = {
       },
       {
         "category_title": "PACK MONTAGE VIDÉO",
+        "icon": "🎬",
         "services": [
           {
-            "icon": "✨",
+            "icon": "🎞️",
             "h3": "Suite de Montage Vidéo - Standard",
             "subtitle": "Montage haute clarté et livraison professionnelle",
             "summary": "Assemblage stratégique post-production, transformant les rushes bruts en récits visuels raffinés et de haute clarté.",
@@ -699,7 +713,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🎇",
             "h3": "Suite de Montage Vidéo - Avancé",
             "subtitle": "Contenu promotionnel et narratif à fort impact",
             "summary": "Montage narratif à fort impact avec motion design avancé et ingénierie audio dynamique pour optimiser la rétention de l'audience.",
@@ -727,10 +741,11 @@ window.MaurinexTranslations = {
       {
         "category_title": "SUITE IDENTITÉ",
         "title": "SUITE IDENTITÉ",
+        "icon": "💎",
         "subtitle": "",
         "services": [
           {
-            "icon": "🎨",
+            "icon": "🖋️",
             "h3": "Identité Fondamentale",
             "subtitle": "Actifs fondamentaux essentiels",
             "summary": "Architecture visuelle fondamentale conçue pour établir la cohérence de la marque sur tous les points de contacto professionnels.",
@@ -750,7 +765,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "✨",
+            "icon": "🔱",
             "h3": "Identité de Marque",
             "subtitle": "Écosystème visuel complet",
             "summary": "Écosystème visuel complet et directives systématiques pour un déploiement de marque évolutif sur divers supports.",
@@ -773,9 +788,10 @@ window.MaurinexTranslations = {
       {
         "category_title": "PACKS WEB & APP",
         "title": "PACKS WEB & APP",
+        "icon": "🌐",
         "services": [
           {
-            "icon": "📦",
+            "icon": "🚀",
             "h3": "Starter 1 : Lancement Personnel",
             "subtitle": "Déploiement statique et pont mobile",
             "summary": "Présence numérique haute performance architecturée pour les portfolios individuels, avec déploiement statique et pont d'applications mobiles personnalisées.",
@@ -794,7 +810,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           },
           {
-            "icon": "🚀 ",
+            "icon": "🏢",
             "h3": "Starter 2 : Kit Professionnel",
             "subtitle": "Écosystèmes Web et événementiels évolutifs",
             "summary": "Infrastructure commerciale évolutive avec logique Web avancée, modules interactifs pour événements et documentation opérationnelle complète.",
@@ -819,11 +835,12 @@ window.MaurinexTranslations = {
       {
         "category_title": "MODULE TECHNIQUE & AUDIOVISUEL",
         "title": "MODULE TECHNIQUE & AUDIOVISUEL",
+        "icon": "⚡",
         "subtitle": "Infrastructure événementielle de bout en bout et exécution de spectacle",
         "description": "Gestion consolidée du cycle de vie des événements en direct. Nous synchronisons l'infrastructure technique profonde — y compris l'orchestration du parc matériel et des réseaux — avec la régie live professionnelle pour contrôler votre sortie visuelle en temps réel. En intégrant l'installation technique et l'exécution du spectacle dans une seule architecture, nous offrons une stabilité maximale pour vos environnements de production en direct.",
         "services": [
           {
-            "icon": "⚡",
+            "icon": "🎛️",
             "h3": "Pack Technique Événementiel & AV",
             "subtitle": "Réseaux, Protocole & Régie Live",
             "summary": "Gestion complète du cycle de vie technique, avec des réseaux d'appareils robustes et une direction technique en direct pour une exécution de spectacle impeccable.",
@@ -849,11 +866,12 @@ window.MaurinexTranslations = {
       {
         "category_title": "SUPPORT TECHNIQUE & OPTIMISATION",
         "title": "SUPPORT TECHNIQUE & OPTIMISATION",
+        "icon": "⚙️",
         "subtitle": "Diagnostics d'architecture système et réglage du flux de travail",
         "description": "Nous effectuons des évaluations approfondies des systèmes pour optimiser l'efficacité du matériel et mettre en œuvre des améliorations stratégiques de la Qualité de Vie. Nous traitons votre espace de travail professionnel comme un système technique pour garantir une fiabilité opérationnelle maximale.",
         "services": [
           {
-            "icon": "🛠️",
+            "icon": "🧪",
             "h3": "Santé et Optimisation du Système",
             "subtitle": "Audit architectural et optimisation des performances",
             "summary": "Évaluation proactive de l'architecture système et optimisation de l'OS pour maximiser les performances matérielles et la fiabilité du flux de travail professionnel.",
