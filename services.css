@@ -305,6 +305,7 @@
         background-clip: text;
         -webkit-text-fill-color: transparent;
         text-shadow: none;
+        outline: none; /* Removed the white focus rectangle */
       }
 
       .detail-hero-subtitle {
