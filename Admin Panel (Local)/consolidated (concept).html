@@ -31,8 +31,11 @@
         
         <div class="tab-actions">
             <div id="pendingChangesContainer" class="pending-vault-wrapper">
+                <button id="headerSummonBtn" class="action-button tab-action-btn summon-inactive" onclick="summonAgent()">
+                    [+] Call Agent
+                </button>
                 <button id="vaultToggleButton" class="action-button tab-action-btn" onclick="toggleHistoryVault()">
-                    🕒 <span id="changeCounter">0</span> Changes
+                    (H) <span id="changeCounter">0</span> Changes
                 </button>
                 <div id="historyVaultDropdown" class="history-vault-dropdown">
                     <div class="vault-header">
@@ -102,10 +105,10 @@
             <div class="terminal-wrapper ai-mode">
                 <div class="terminal-header-bar">
                     <span class="header-label">VIP AGENT UPLINK</span>
-                    <button class="summon-btn" onclick="summonAgent()">召唤 CALL AGENT</button>
+                    <button class="summon-btn" onclick="summonAgent()">[SUMMON] CALL AGENT</button>
                 </div>
                 <div id="terminalContent" class="terminal-content">
-                  <div class="terminal-line system-msg">📡 UPLINK STATUS: WAITING FOR SUMMONS</div>
+                  <div class="terminal-line system-msg">[UPLINK STATUS] WAITING FOR SUMMONS</div>
                 </div>
                 <div class="terminal-input-line">
                     <span class="terminal-prompt">AGENT@VIP:~$</span>
@@ -124,28 +127,70 @@
 
         <!-- MANAGER SIDEBAR (AI SHORTCUTS) -->
         <aside class="manager-sidebar terminal-sidebar initial-hidden">
-          <h4 class="sidebar-title">AI Manager Active</h4>
+          <h4 class="sidebar-title">System Control</h4>
           <div class="cmd-list">
-            
-            <button class="command-btn" onclick="sendFromSidebar('Review the changes in translations/all.js and check for inconsistencies')">
+            <button class="command-btn" onclick='sendFromSidebar("start \"\" \"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\"", "direct")'>
               <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-prompt">(#)</span>
+                <span class="cmd-text">Start Docker</span>
+              </div>
+              <span class="cmd-desc">Launch Docker Desktop app</span>
+            </button>
+
+            <button class="command-btn" onclick="sendFromSidebar('docker start libretranslate', 'direct')">
+              <div class="cmd-line">
+                <span class="cmd-prompt">(#)</span>
+                <span class="cmd-text">Start Libre</span>
+              </div>
+              <span class="cmd-desc">Launch translation container</span>
+            </button>
+
+            <button class="command-btn" onclick="checkAndResumeLibre()">
+              <div class="cmd-line">
+                <span class="cmd-prompt">(#)</span>
+                <span class="cmd-text">Libre Status</span>
+              </div>
+              <span class="cmd-desc">Check & Auto-Resume</span>
+            </button>
+
+            <button class="command-btn" onclick="sendFromSidebar('docker stop libretranslate', 'direct')">
+              <div class="cmd-line">
+                <span class="cmd-prompt">(#)</span>
+                <span class="cmd-text">Stop Libre</span>
+              </div>
+              <span class="cmd-desc">Shutdown container</span>
+            </button>
+
+            <button class="command-btn" onclick='sendFromSidebar("taskkill /IM \"Docker Desktop.exe\" /F", "direct")'>
+              <div class="cmd-line">
+                <span class="cmd-prompt">(#)</span>
+                <span class="cmd-text">Kill Docker</span>
+              </div>
+              <span class="cmd-desc">Force close Docker Desktop</span>
+            </button>
+          </div>
+
+          <h4 class="sidebar-title">AI Actions</h4>
+          <div class="cmd-list">
+            <button class="command-btn" onclick="sendFromSidebar('Review the changes in translations/all.js and check for inconsistencies', 'agent')">
+              <div class="cmd-line">
+                <span class="cmd-prompt">(A)</span>
                 <span class="cmd-text">Audit Translations</span>
               </div>
               <span class="cmd-desc">AI deep scan of all.js</span>
             </button>
 
-            <button class="command-btn" onclick="sendFromSidebar('Backup translations/all.js to a timestamped file.')">
+            <button class="command-btn" onclick="sendFromSidebar('Backup translations/all.js to a timestamped file.', 'agent')">
               <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-prompt">(A)</span>
                 <span class="cmd-text">Backup Data</span>
               </div>
               <span class="cmd-desc">AI-assisted backup</span>
             </button>
 
-            <button class="command-btn" onclick="sendFromSidebar('Refine the tone of the newly added service descriptions.')">
+            <button class="command-btn" onclick="sendFromSidebar('Refine the tone of the newly added service descriptions.', 'agent')">
               <div class="cmd-line">
-                <span class="cmd-prompt">🤖</span>
+                <span class="cmd-prompt">(A)</span>
                 <span class="cmd-text">Refine Tone</span>
               </div>
               <span class="cmd-desc">Polish linguistic flow</span>
@@ -153,12 +198,11 @@
 
             <button class="command-btn danger" onclick="clearTerminal()">
               <div class="cmd-line">
-                <span class="cmd-prompt-error">✖</span>
-                <span class="cmd-text">Exit / Clear</span>
+                <span class="cmd-prompt-error">(X)</span>
+                <span class="cmd-text">Clear Console</span>
               </div>
-              <span class="cmd-desc">End session & wipe history</span>
+              <span class="cmd-desc">Wipe lines only</span>
             </button>
-
           </div>
         </aside>
       </section>
@@ -222,7 +266,6 @@
       <!-- SERVICES TAB (Carousel) -->
       <section id="servicesTab" class="tab-content active">
         <div class="services-carousel-wrapper">
-          <h2 class="services-carousel-title">Services Overview</h2>
           
           <div id="simpleCardsContainer" class="cards-container">
             <!-- 3D Carousel Cards will be rendered here -->

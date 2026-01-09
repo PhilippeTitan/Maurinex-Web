@@ -916,8 +916,8 @@
       // If empty (first load), show welcome msg
       if (terminalLines.length === 0) {
           term.innerHTML = `
-            <div class="terminal-line system-msg">Maurinex AI Engine v2.0 [Online]</div>
-            <div class="terminal-line system-msg">Connected to Project Root. Type natural language commands.</div>`;
+            <div class="terminal-line system-msg">📡 UPLINK STATUS: WAITING FOR SUMMONS</div>
+            <div class="terminal-line system-msg">Click "CALL AGENT" to establish connection.</div>`;
           return;
       }
 
@@ -925,14 +925,25 @@
       
       term.innerHTML = terminalLines.map(l => {
           if (l.type === 'ai-response') {
-              // Simple markdown parsing for AI
+              // Advanced markdown-lite for AI long-form responses
               let formatted = l.text
-                .replace(/\`\`\`([\s\S]*?)\`\`\`/g, '<pre class="code-block">$1</pre>')
-                .replace(/\`([^\`]+)\`/g, '<span class="code-inline">$1</span>')
+                .replace(/\r\n/g, '<br>')
+                .replace(/\n/g, '<br>')
+                // Code blocks with syntax hinting
+                .replace(/```[a-z]*<br>([\s\S]*?)<br>```/g, '<pre class="terminal-code-block">$1</pre>')
+                .replace(/```([\s\S]*?)```/g, '<pre class="terminal-code-block">$1</pre>')
+                // Inline code
+                .replace(/`([^`]+)`/g, '<code class="terminal-code-inline">$1</code>')
+                // Bold
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-              return `<div class="terminal-line ai-msg"><span class="ai-label">AI:</span> ${formatted}</div>`;
-          } else if (l.type === 'user-query') {
-              return `<div class="terminal-line user-msg"><span class="user-label">YOU:</span> ${l.text}</div>`;
+              
+              return `<div class="terminal-line ai-msg"><span class="ai-label">AI:</span> <div class="ai-text-content">${formatted}</div></div>`;
+          } else if (l.type === 'user') {
+              return `<div class="terminal-line user-msg">${l.text}</div>`;
+          } else if (l.type === 'error') {
+              return `<div class="terminal-line error-msg">❌ ${l.text}</div>`;
+          } else if (l.type === 'success') {
+              return `<div class="terminal-line success-msg">✅ ${l.text}</div>`;
           } else {
               return `<div class="terminal-line ${l.type}">${l.text}</div>`;
           }
@@ -942,7 +953,44 @@
     }
 
     // Main AI Entry Point
+    async function checkAndResumeLibre() {
+        terminalLines.push({ type: 'info', text: '⚙️ Analyzing LibreTranslate health...' });
+        renderTerminal(true);
+
+        try {
+            const res = await fetch('/api/metrics');
+            const data = await res.json();
+            const container = data.container;
+
+            if (container && container.exists) {
+                if (container.paused) {
+                    terminalLines.push({ type: 'info', text: '⚠️ Container is SUSPENDED. Sending thaws signal...' });
+                    renderTerminal(true);
+                    await executeTerminalCommand('docker unpause libretranslate', 'direct');
+                } else if (container.running) {
+                    terminalLines.push({ type: 'success', text: '✅ LibreTranslate is ONLINE and healthy.' });
+                } else {
+                    terminalLines.push({ type: 'info', text: '❌ Container is STOPPED. Initiating cold start...' });
+                    renderTerminal(true);
+                    await executeTerminalCommand('docker start libretranslate', 'direct');
+                }
+            } else {
+                terminalLines.push({ type: 'error', text: '❌ LibreTranslate container not found.' });
+            }
+        } catch (e) {
+            terminalLines.push({ type: 'error', text: 'Health check failed: ' + e.message });
+        }
+        renderTerminal(true);
+    }
+
     async function summonAgent() {
+        const btn = document.getElementById('headerSummonBtn');
+        if (btn) {
+            btn.classList.remove('summon-inactive');
+            btn.classList.add('summon-starting');
+            btn.innerText = 'Agent Starting...';
+        }
+
         terminalLines.push({ type: 'info', text: 'Initiating summon sequence...' });
         renderTerminal(true);
         
@@ -954,6 +1002,11 @@
             }
         } catch (e) {
             terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
+            if (btn) {
+                btn.classList.remove('summon-starting');
+                btn.classList.add('summon-inactive');
+                btn.innerText = 'Call Agent';
+            }
         }
         renderTerminal(true);
     }
@@ -962,6 +1015,19 @@
         const stream = document.getElementById('rawStreamContent');
         if (!stream) return;
         
+        // Update header button if handshake detected
+        const headerBtn = document.getElementById('headerSummonBtn');
+        if (data.status === 'replied' && headerBtn && !headerBtn.disabled) {
+            headerBtn.classList.remove('summon-starting', 'summon-inactive');
+            headerBtn.classList.add('summon-active');
+            headerBtn.innerText = 'Agent Online';
+            headerBtn.disabled = true;
+            
+            // Also enable the sidebar if it was hidden
+            document.querySelector('.terminal-sidebar')?.classList.add('active-ai');
+            isGeminiActive = true;
+        }
+
         const line = document.createElement('div');
         line.className = 'stream-line';
         line.textContent = `[${new Date().toLocaleTimeString()}] RAW: ${JSON.stringify(data).substring(0, 100)}...`;
@@ -973,42 +1039,61 @@
         if (stream.children.length > 50) stream.removeChild(stream.firstChild);
     }
 
-    async function executeTerminalCommand(cmd) {
+    async function executeTerminalCommand(cmd, type = 'agent') {
         if (!cmd.trim()) return;
         
         terminalLines.push({ type: 'user', text: `<span class="prompt-arrow">➜</span> ${cmd}` });
         renderTerminal(true);
 
         const loadingId = Date.now();
-        terminalLines.push({ type: 'info', text: '📡 Transmitting...', id: loadingId });
+        const loadingText = type === 'agent' ? '📡 Transmitting...' : '⚙️ Executing...';
+        terminalLines.push({ type: 'info', text: loadingText, id: loadingId });
         renderTerminal(true);
 
         try {
-            await fetch('/api/terminal/agent', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ command: cmd })
-            });
+            if (type === 'agent') {
+                await fetch('/api/terminal/agent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command: cmd })
+                });
 
-            // Poll for Agent Response
-            const pollInterval = setInterval(async () => {
-                const res = await fetch('/api/terminal/outbox');
+                // Poll for Agent Response
+                const pollInterval = setInterval(async () => {
+                    const res = await fetch('/api/terminal/outbox');
+                    const data = await res.json();
+                    
+                    updateRawStream(data);
+
+                    if (data.status === 'replied') {
+                        clearInterval(pollInterval);
+                        terminalLines = terminalLines.filter(l => l.id !== loadingId);
+                        if (data.reply) {
+                            const formatted = data.reply.replace(/\n/g, '<br>');
+                            terminalLines.push({ type: 'ai-response', text: formatted });
+                        }
+                        renderTerminal(true);
+                    }
+                }, 2000);
+            } else {
+                // Direct System Command
+                const res = await fetch('/api/terminal/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command: cmd })
+                });
                 const data = await res.json();
                 
-                // Update raw stream log
-                updateRawStream(data);
-
-                if (data.status === 'replied') {
-                    clearInterval(pollInterval);
-                    terminalLines = terminalLines.filter(l => l.id !== loadingId);
-                    
-                    if (data.reply) {
-                        const formatted = data.reply.replace(/\n/g, '<br>');
-                        terminalLines.push({ type: 'ai-response', text: formatted });
-                    }
-                    renderTerminal(true);
+                terminalLines = terminalLines.filter(l => l.id !== loadingId);
+                
+                if (data.stdout) {
+                    terminalLines.push({ type: 'ai-response', text: data.stdout.replace(/\n/g, '<br>') });
                 }
-            }, 2000);
+                if (data.stderr || data.error) {
+                    terminalLines.push({ type: 'error', text: data.stderr || data.error });
+                }
+                renderTerminal(true);
+            }
 
         } catch (err) {
             terminalLines = terminalLines.filter(l => l.id !== loadingId);
@@ -1017,19 +1102,22 @@
         }
     }
 
-    function sendFromSidebar(text) {
+    function sendFromSidebar(text, type = 'agent') {
         const input = document.getElementById('terminalInput');
         if (!input) return;
         
+        if (type === 'direct') {
+            executeTerminalCommand(text, 'direct');
+            return;
+        }
+
         input.value = text;
         input.focus();
         
-        // If Gemini is active, we treat the sidebar as a prompt-feeder
         if (isGeminiActive) {
-            executeTerminalCommand(text);
+            executeTerminalCommand(text, 'agent');
             input.value = '';
         } else {
-            // Just paste for manual review
             input.classList.add('pulse-highlight');
             setTimeout(() => input.classList.remove('pulse-highlight'), 500);
         }
@@ -1037,8 +1125,7 @@
 
     function clearTerminal() {
         terminalLines = [];
-        isGeminiActive = false;
-        document.querySelector('.terminal-sidebar')?.classList.remove('active-ai');
+        // Removed isGeminiActive = false to keep connection
         renderTerminal();
     }
 

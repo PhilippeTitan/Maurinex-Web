@@ -41,7 +41,7 @@ async function getContainerInfo(name) {
   // Fetch Running state, StartedAt, ID, and Paused state
   const inspect = await runCmd(`docker inspect --format "{{.State.Running}}||{{.State.StartedAt}}||{{.Id}}||{{.State.Paused}}" ${name}`);
   if (!inspect.err && inspect.stdout) {
-    const parts = inspect.stdout.trim().split('||');
+    const parts = inspect.stdout.replace(/\r/g, '').trim().split('||');
     return {
       exists: true,
       running: parts[0] === 'true',
@@ -650,6 +650,45 @@ const toolFunctions = {};
 
 // Tool defs moved to watchdog
 const toolsDef = [];
+
+// ==========================================
+// TERMINAL BRIDGE (REAL SHELL)
+// ==========================================
+
+const { spawn } = require('child_process');
+
+app.post('/api/terminal/run', async (req, res) => {
+    const { command } = req.body;
+    if (!command) return res.status(400).json({ error: 'No command provided' });
+
+    console.log(`[TERMINAL] Executing: \${command}`);
+    
+    const rootDir = path.join(__dirname, '..');
+    
+    // Windows specific spawn logic
+    const child = spawn('cmd.exe', ['/c', command], { 
+        cwd: rootDir
+    });
+
+    let stdout = '';
+    let stderr = '';
+
+    child.stdout.on('data', (data) => { stdout += data.toString(); });
+    child.stderr.on('data', (data) => { stderr += data.toString(); });
+
+    child.on('close', (code) => {
+        res.json({
+            stdout,
+            stderr,
+            code,
+            error: code !== 0 && !stdout ? stderr || 'Command failed' : null
+        });
+    });
+
+    child.on('error', (err) => {
+        res.status(500).json({ error: err.message });
+    });
+});
 
 // ==========================================
 // THE SHADOW BRIDGE (DIRECT LINE TO AGENT)

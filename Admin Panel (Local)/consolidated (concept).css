@@ -595,6 +595,23 @@
         box-shadow: 0 0 20px rgba(212, 133, 15, 0.5);
     }
 
+    /* Header Summon Button States */
+    .tab-action-btn.summon-inactive {
+        background: linear-gradient(135deg, #ef4444, #991b1b) !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+    }
+    .tab-action-btn.summon-starting {
+        background: linear-gradient(135deg, #f59e0b, #92400e) !important;
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important;
+        cursor: wait !important;
+    }
+    .tab-action-btn.summon-active {
+        background: linear-gradient(135deg, #10b981, #065f46) !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+        cursor: default !important;
+        opacity: 1 !important; /* Ensure it doesn't look washed out when disabled */
+    }
+
     .agent-raw-stream {
         background: #0a0a0c;
         border: 1px solid rgba(255, 255, 255, 0.05);
@@ -623,6 +640,56 @@
         opacity: 0.7;
         overflow-y: auto;
     }
+
+    .terminal-line.ai-msg {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .ai-label {
+        color: var(--gold);
+        font-weight: 900;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+        text-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .ai-text-content {
+        flex: 1;
+        color: #e4e4e7;
+        line-height: 1.6;
+    }
+
+    .terminal-code-block {
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin: 1rem 0;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.8rem;
+        color: #4ade80;
+        overflow-x: auto;
+        white-space: pre-wrap;
+    }
+
+    .terminal-code-inline {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.1rem 0.4rem;
+        border-radius: 4px;
+        font-family: 'Fira Code', monospace;
+        color: var(--gold);
+    }
+
+    .terminal-line.user-msg {
+        color: #60a5fa;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .terminal-line.error-msg { color: #f87171; }
+    .terminal-line.success-msg { color: #4ade80; }
 
     .stream-line {
         margin-bottom: 0.25rem;
@@ -1588,8 +1655,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: scale(0.85) translateY(17%);
-      transform-origin: center top;
+      transform: scale(0.85) translateY(5%);
+      transform-origin: center center;
       width: 100%;
       max-width: 1000px;
       margin: 0 auto;
