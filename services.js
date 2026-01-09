@@ -203,50 +203,40 @@
       enablePanelFocus();
       return;
     }
-    const heroIcon = detailPanel.querySelector('.detail-hero-icon');
-    if (heroIcon) {
-      heroIcon.textContent = data.icon;
-    } else {
-      const heroIconEl = document.createElement('div');
-      heroIconEl.className = 'detail-hero-icon';
-      heroIconEl.textContent = data.icon;
-      detailPanel.querySelector('.detail-hero').insertBefore(heroIconEl, detailPanel.querySelector('.detail-hero h2'));
-    }
-    const heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
-    if (heroSubtitle) {
-      heroSubtitle.textContent = data.subtitle;
-    } else {
-      const subtitleEl = document.createElement('div');
-      subtitleEl.className = 'detail-hero-subtitle';
-      subtitleEl.textContent = data.subtitle;
-      detailPanel.querySelector('.detail-hero').appendChild(subtitleEl);
-    }
-    const heroDescription = detailPanel.querySelector('.detail-hero-description');
-    if (heroDescription) {
-      heroDescription.textContent = data.description;
-    } else {
-      const descEl = document.createElement('div');
-      descEl.className = 'detail-hero-description';
-      descEl.textContent = data.description;
-      detailPanel.querySelector('.detail-hero').appendChild(descEl);
-    }
-    detailTitle.textContent = data.title;
+
+    // --- POPULATE NEW SIDEBAR STRUCTURE ---
+    const heroIcon = document.getElementById('detailHeroIcon');
+    if (heroIcon) heroIcon.textContent = data.icon;
+
+    const heroTitle = document.getElementById('detailTitle');
+    if (heroTitle) heroTitle.textContent = data.title;
+
+    const heroSubtitle = document.getElementById('detailHeroSubtitle');
+    if (heroSubtitle) heroSubtitle.textContent = data.subtitle;
+
+    const heroDesc = document.getElementById('detailHeroDescription');
+    if (heroDesc) heroDesc.textContent = data.description;
+
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
+    
     try {
       initDetailCarousel();
     } catch (e) {}
+    
     detailPanel.setAttribute('aria-hidden', 'false');
     openDetailIndex = index;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'true');
     detailPanel.scrollTop = 0;
+    
     const contentArea = detailPanel.querySelector('#detailContent');
     if (contentArea) contentArea.scrollTop = 0;
+    
     enablePanelFocus();
     previouslyFocused.el = document.activeElement;
-    if (detailTitle) {
-      detailTitle.focus();
+    if (heroTitle) {
+      heroTitle.focus();
     }
   }
 
