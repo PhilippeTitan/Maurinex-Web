@@ -1072,25 +1072,23 @@
         renderTerminal(true);
 
         const loadingId = Date.now();
-        const loadingText = type === 'agent' ? '📡 Transmitting...' : '⚙️ Executing...';
+        const loadingText = type === 'agent' ? '📡 Transmitting...' : (type === 'elevated' ? '🛡️ Awaiting Admin...' : '⚙️ Executing...');
         terminalLines.push({ type: 'info', text: loadingText, id: loadingId });
         renderTerminal(true);
 
         try {
             if (type === 'agent') {
+                // ... (Agent logic remains the same)
                 await fetch('/api/terminal/agent', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ command: cmd })
                 });
 
-                // Poll for Agent Response
                 const pollInterval = setInterval(async () => {
                     const res = await fetch('/api/terminal/outbox');
                     const data = await res.json();
-                    
                     updateRawStream(data);
-
                     if (data.status === 'replied') {
                         clearInterval(pollInterval);
                         terminalLines = terminalLines.filter(l => l.id !== loadingId);
@@ -1101,6 +1099,21 @@
                         renderTerminal(true);
                     }
                 }, 2000);
+            } else if (type === 'elevated') {
+                // Trigger UAC Prompt
+                const res = await fetch('/api/terminal/elevated', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ command: cmd })
+                });
+                const data = await res.json();
+                terminalLines = terminalLines.filter(l => l.id !== loadingId);
+                if (data.ok) {
+                    terminalLines.push({ type: 'success', text: '🛡️ Admin request sent. Please accept the UAC prompt on your taskbar.' });
+                } else {
+                    terminalLines.push({ type: 'error', text: 'Elevation failed: ' + data.error });
+                }
+                renderTerminal(true);
             } else {
                 // Direct System Command
                 const res = await fetch('/api/terminal/run', {
@@ -1109,18 +1122,11 @@
                     body: JSON.stringify({ command: cmd })
                 });
                 const data = await res.json();
-                
                 terminalLines = terminalLines.filter(l => l.id !== loadingId);
-                
-                if (data.stdout) {
-                    terminalLines.push({ type: 'ai-response', text: data.stdout.replace(/\n/g, '<br>') });
-                }
-                if (data.stderr || data.error) {
-                    terminalLines.push({ type: 'error', text: data.stderr || data.error });
-                }
+                if (data.stdout) terminalLines.push({ type: 'ai-response', text: data.stdout.replace(/\n/g, '<br>') });
+                if (data.stderr || data.error) terminalLines.push({ type: 'error', text: data.stderr || data.error });
                 renderTerminal(true);
             }
-
         } catch (err) {
             terminalLines = terminalLines.filter(l => l.id !== loadingId);
             terminalLines.push({ type: 'error', text: `Uplink Failed: ${err.message}` });
@@ -1132,8 +1138,8 @@
         const input = document.getElementById('terminalInput');
         if (!input) return;
         
-        if (type === 'direct') {
-            executeTerminalCommand(text, 'direct');
+        if (type === 'direct' || type === 'elevated') {
+            executeTerminalCommand(text, type);
             return;
         }
 

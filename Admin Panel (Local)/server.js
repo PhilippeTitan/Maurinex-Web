@@ -661,32 +661,33 @@ app.post('/api/terminal/run', async (req, res) => {
     const { command } = req.body;
     if (!command) return res.status(400).json({ error: 'No command provided' });
 
-    console.log(`[TERMINAL] Executing: \${command}`);
-    
+    console.log(`[TERMINAL] Executing: ${command}`);
     const rootDir = path.join(__dirname, '..');
     
     // Windows specific spawn logic
-    const child = spawn('cmd.exe', ['/c', command], { 
-        cwd: rootDir
-    });
-
-    let stdout = '';
-    let stderr = '';
-
+    const child = spawn('cmd.exe', ['/c', command], { cwd: rootDir });
+    let stdout = ''; let stderr = '';
     child.stdout.on('data', (data) => { stdout += data.toString(); });
     child.stderr.on('data', (data) => { stderr += data.toString(); });
-
     child.on('close', (code) => {
-        res.json({
-            stdout,
-            stderr,
-            code,
-            error: code !== 0 && !stdout ? stderr || 'Command failed' : null
-        });
+        res.json({ stdout, stderr, code, error: code !== 0 && !stdout ? stderr || 'Command failed' : null });
     });
+});
 
-    child.on('error', (err) => {
-        res.status(500).json({ error: err.message });
+app.post('/api/terminal/elevated', async (req, res) => {
+    const { command, args } = req.body;
+    if (!command) return res.status(400).json({ error: 'No path/command provided' });
+
+    console.log(`[ELEVATED] Requesting Admin for: ${command}`);
+    
+    // Construct PS command: omit -ArgumentList if empty
+    const argPart = args ? `-ArgumentList '${args}' ` : '';
+    const psCmd = `powershell -Command "Start-Process '${command}' ${argPart}-Verb RunAs"`;
+    
+    const { exec } = require('child_process');
+    exec(psCmd, (err, stdout, stderr) => {
+        if (err) return res.status(500).json({ error: stderr || err.message });
+        res.json({ ok: true, status: 'uac_prompt_triggered' });
     });
 });
 
@@ -739,11 +740,11 @@ app.get('/api/terminal/outbox', (req, res) => {
 
 app.post('/api/agent/summon', (req, res) => {
     const summonScript = path.join(__dirname, 'summon_agent.ps1');
-    console.log(`[SUMMON] Launching Agent via PS: ${summonScript}`);
+    console.log(`[SUMMON] Launching Agent via PS (Hidden): ${summonScript}`);
     
     const { exec } = require('child_process');
-    // Using double-double quotes for PowerShell argument list escaping
-    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Normal"`;
+    // Set WindowStyle to Hidden
+    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Hidden"`;
     
     exec(psCmd, (err) => {
         if (err) console.error('[SUMMON] PowerShell Execution Error:', err);

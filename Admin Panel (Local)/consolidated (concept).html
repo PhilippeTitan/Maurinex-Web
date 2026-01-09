@@ -129,12 +129,12 @@
         <aside class="manager-sidebar terminal-sidebar initial-hidden">
           <h4 class="sidebar-title">System Control</h4>
           <div class="cmd-list">
-            <button class="command-btn" onclick='sendFromSidebar("start \"\" \"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\"", "direct")'>
+            <button class="command-btn" onclick='sendFromSidebar("C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe", "elevated")'>
               <div class="cmd-line">
                 <span class="cmd-prompt">(#)</span>
                 <span class="cmd-text">Start Docker</span>
               </div>
-              <span class="cmd-desc">Launch Docker Desktop app</span>
+              <span class="cmd-desc">Launch Docker (Admin)</span>
             </button>
 
             <button class="command-btn" onclick="sendFromSidebar('docker start libretranslate', 'direct')">
