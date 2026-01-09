@@ -575,6 +575,12 @@
   function detailCarouselKeydown(e) {
     const panel = document.getElementById('detailPanel');
     if (!panel || !panel.classList.contains('active')) return;
+
+    // NEW: Disable card switching if focus is inside the scrollable body
+    if (document.activeElement && document.activeElement.closest('.detail-body')) {
+        return; 
+    }
+
     const activeSlide = document.querySelector('#detailContent .detail-card.d-active');
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && activeSlide && activeSlide.classList.contains('has-nested')) {
       e.preventDefault();
@@ -844,12 +850,23 @@
       // Ignore on mobile
       if (document.body.classList.contains('is-mobile')) return;
 
+      // NEW: Prioritize internal scrolling for the .detail-body
+      const scrollableBody = e.target.closest('.detail-body');
+      if (scrollableBody) {
+          const isAtTop = scrollableBody.scrollTop === 0;
+          const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
+          
+          // Allow internal scrolling unless we are at the very edges and trying to go further
+          if (e.deltaY < 0 && !isAtTop) return;
+          if (e.deltaY > 0 && !isAtBottom) return;
+      }
+
       // Ignore if an input-like element is focused
       if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
         return;
       }
 
-      // Prevent page scrolling
+      // Prevent page scrolling for actual card navigation
       e.preventDefault();
 
       // Debounce the scroll event
