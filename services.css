@@ -576,26 +576,24 @@
     /* --- NEW 3D DETAIL CAROUSEL CSS --- */
     
     #detailContent {
-      /* Ensures the container fills space so vertical centering works */
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      perspective: 1000px; /* distinct 3D depth */
+      perspective: 1000px;
       overflow: hidden; 
     }
 
     #detailContent .detail-cards {
       position: relative;
       width: 100%;
-      height: 520px; /* Fixed height to allow absolute centering */
+      height: 520px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-style: preserve-3d; /* Key for 3D effect */
+      transform-style: preserve-3d;
     }
 
-    /* The individual card */
     #detailContent .detail-card {
       position: absolute;
       left: 50%;
@@ -603,7 +601,7 @@
       transform: translate(-50%, -50%) scale(0.8);
       width: 95%; 
       max-width: 500px; 
-      height: 480px; /* FIXED UNIFORM HEIGHT */
+      height: 480px; 
       margin: 0;
       opacity: 0;
       z-index: 0;
@@ -614,12 +612,13 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      /* RESTORED VISUALS */
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
       padding: 1.75rem 1.75rem 1.75rem 3.25rem;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       border-left: 3px solid #ff8c00;
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     #detailContent .detail-card::before {
@@ -640,6 +639,9 @@
       border-bottom: 1px solid rgba(212, 133, 15, 0.1);
       margin-bottom: 1rem;
       width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .detail-body {
