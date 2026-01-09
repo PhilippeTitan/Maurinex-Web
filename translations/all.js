@@ -82,7 +82,7 @@ window.MaurinexTranslations = {
       "services.4.category": "Habilidades Opcionales",
       "services.4.item0.title": "Herramientas Especializadas",
       "services.4.item0.desc": "Email marketing, streaming en vivo, automatización.",
-      "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients."
+      "about.lead": "Maurinex es un socio integral para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación logística de eventos, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/video hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas landing pages, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando proyectos complejos para nuestros clientes."
     },
     "fr": {
       "nav.home": "Accueil",
@@ -175,7 +175,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Hardware Inspection & Hardware Report ",
-        "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\nHi! How is the encoding now?\n"
+        "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
       },
       {
         "category_title": "Video Editing Bundle ",
@@ -430,7 +430,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Informe de inspección de hardware",
-        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n¡Hola! ¿Cómo está la codificación ahora?\n?"
+        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
       },
       {
         "category_title": "PAQUETE DE EDICIÓN DE VIDEO",
@@ -590,14 +590,14 @@ window.MaurinexTranslations = {
             "subtitle": "Redes, Protocolo y Dirección en Vivo",
             "summary": "Gestión integral del ciclo de vida técnico, con redes de dispositivos robustas y dirección técnica en vivo para una ejecución de espectáculos impecable.",
             "badge": "Todo en Uno",
-            "description": "Arquitectado para entornos en vivo de alto riesgo. Este servicio gestiona todo el ciclo de vida técnico de su evento, desde la construcción de redes de dispositivos estables hasta la provisión de dirección técnica en tiempo real para el contenido visual y la resolución inmediata de problemas de infraestructura.",
+            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting.",
             "features": [
-              "Orquestación de flotas de dispositivos y protocolo de red",
-              "Configuración del entorno de hardware y control de calidad",
-              "Dirección técnica y visual in situ",
-              "Enrutamiento de señales en vivo y conmutación de contenidos",
-              "Arquitectura de proyección y colocación de pantallas",
-              "Soporte técnico de conmutación por error en tiempo real"
+              "Orchestration of device fleets and network protocol",
+              "Configuration of hardware environment and Quality Assurance",
+              "On-site technical and visual direction",
+              "Live signal routing and content switching",
+              "Projection and screen placement architecture",
+              "Real-time technical failover support"
             ],
             "priceRanges": [
               "Presupuesto personalizado (basado en proyecto)",
@@ -609,8 +609,8 @@ window.MaurinexTranslations = {
         ]
       },
       {
-        "category_title": "SOPORTE TÉCNICO Y OPTIMIZACIÓN",
-        "title": "SOPORTE TÉCNICO Y OPTIMIZACIÓN",
+        "category_title": "SOPORTE TÉCNICO Y OPTIMISATION",
+        "title": "SOPORTE TÉCNICO Y OPTIMISATION",
         "icon": "⚙️",
         "subtitle": "Diagnóstico de arquitectura de sistemas y ajuste de flujo de trabajo",
         "description": "Realizamos evaluaciones profundas del sistema para maximizar la eficiencia del hardware e implementar mejoras estratégicas de Calidad de Vida. Tratamos su espacio de trabajo profesional como un sistema técnico para asegurar la máxima confiabilidad operativa.",
@@ -685,7 +685,7 @@ window.MaurinexTranslations = {
           }
         ],
         "subtitle": "Rapport d'inspection du matériel",
-        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\nBonjour ! Comment est l'encodage maintenant ?\n?"
+        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
       },
       {
         "category_title": "PACK MONTAGE VIDÉO",
@@ -697,7 +697,7 @@ window.MaurinexTranslations = {
             "subtitle": "Montage haute clarté et livraison professionnelle",
             "summary": "Assemblage stratégique post-production, transformant les rushes bruts en récits visuels raffinés et de haute clarté.",
             "badge": "Populaire",
-            "description": "Idéal pour les projets nécessitant une narration structurée et une finition professionnelle. Nous nous concentrons sur des transitions fluides, un équilibrage audio calibré et une correction colorimétrique précise pour livrer un produit visuel optimisé pour les présentations internes ou la distribution publique de base.",
+            "description": "Idéal pour les projets nécessitant une narration structurée et une finition professionnelle. Nous nous concentrons sur des transitions fluides, un équilibrage audio calibré et une correction colorimétrique précise pour livrer un product visuel optimisé pour les présentations internes ou la distribution publique de base.",
             "features": [
               "Organisation des données et sélection des rushes",
               "Étalonnage colorimétrique fondamental",
@@ -768,7 +768,7 @@ window.MaurinexTranslations = {
             "icon": "🔱",
             "h3": "Identité de Marque",
             "subtitle": "Écosystème visuel complet",
-            "summary": "Écosystème visuel complet et directives systématiques pour un déploiement de marque évolutif sur divers supports.",
+            "summary": "Écosystème visuel complet et directives systématiques pour un despliegue de marque évolutif sur divers supports.",
             "badge": "Pleine Échelle",
             "description": "Un cadre visuel complet pour les marques prêtes pour des opérations à grande échelle. Nous développons des bibliothèques de composants de haut niveau, des plans d'actifs marketing et une documentation détaillée de la marque pour assurer une cohérence architecturale à long terme à travers toutes les futures itérations de design.",
             "features": [
@@ -883,7 +883,7 @@ window.MaurinexTranslations = {
               "Réglage stratégique des applications de flux de travail",
               "Mise en œuvre de la Qualité de Vie (QoL) de l'OS",
               "Guide de ressources techniques (Protocole PDF)",
-              "Support technique post-déploiement"
+              "Support technique post-deployment"
             ],
             "priceRanges": [
               "50 $ – 80 $ par session"
@@ -894,4 +894,4 @@ window.MaurinexTranslations = {
       }
     ]
   }
-};
+}
