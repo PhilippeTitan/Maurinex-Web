@@ -850,15 +850,28 @@
       // Ignore on mobile
       if (document.body.classList.contains('is-mobile')) return;
 
-      // NEW: Prioritize internal scrolling for the .detail-body
+      // NEW: Trap scroll events inside the .detail-body
+      // If we are over the scrollable area, we allow the natural scroll 
+      // but we EXPLICITLY prevent it from falling through to card navigation.
       const scrollableBody = e.target.closest('.detail-body');
       if (scrollableBody) {
-          const isAtTop = scrollableBody.scrollTop === 0;
-          const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
+          // Check if the content is actually long enough to scroll
+          const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
           
-          // Allow internal scrolling unless we are at the very edges and trying to go further
-          if (e.deltaY < 0 && !isAtTop) return;
-          if (e.deltaY > 0 && !isAtBottom) return;
+          if (hasScrollableContent) {
+              const isAtTop = scrollableBody.scrollTop === 0;
+              const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
+
+              // If we are not at an edge, just let it scroll naturally
+              if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
+                  return; 
+              }
+              
+              // If we ARE at an edge (top or bottom), we STILL return but we stop the event 
+              // so it doesn't bubble up or trigger the card switch below.
+              e.preventDefault(); 
+              return; 
+          }
       }
 
       // Ignore if an input-like element is focused
