@@ -73,8 +73,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: scale(0.85) translateY(17%);
-      transform-origin: center top;
+      transform: scale(0.85);
+      transform-origin: center center;
       width: 100%;
       max-width: 1000px;
     }
@@ -249,7 +249,6 @@
         transform: translate(-50%, -50%) scale(0.95);
         width: 90%;
         max-width: 1100px;
-        /* slightly smaller modal height to gain vertical breathing room */
         height: 80vh;
         align-items: center;
         border-left: none;
@@ -272,7 +271,6 @@
       .detail-hero {
         background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(255, 140, 52, 0.03));
         border-right: 2px solid rgba(212, 133, 15, 0.3);
-        /* tighter padding on desktop to save vertical space */
         padding: 1.25rem 1rem;
         display: flex;
         flex-direction: column;
@@ -305,7 +303,7 @@
         background-clip: text;
         -webkit-text-fill-color: transparent;
         text-shadow: none;
-        outline: none; /* Removed the white focus rectangle */
+        outline: none;
       }
 
       .detail-hero-subtitle {
@@ -322,13 +320,11 @@
         font-size: 0.95rem;
       }
 
-      /* densify right column on large screens so more items are visible without scrolling */
       .detail-cards {
         grid-template-columns: 1fr 1fr;
         gap: 0.3rem;
       }
 
-      /* center detail content vertically within the whole detail panel */
       #detailContent {
         display: flex;
         align-items: center;
@@ -340,39 +336,16 @@
         align-items: center;
       }
 
-      /* ensure header and content align center in the grid */
       .detail-header { align-self: center; }
       #detailContent { align-self: center; }
 
-      /* reduce interior padding and allow more vertical space for content */
       #detailContent {
         padding: 0.6rem 0.8rem;
-        /* max-height: calc(80vh - 3.5rem); */
-        /* overflow-y: auto; */
       }
-
-      /* replacement compact card styles per spec */
-      .detail-card {
-        /* top/right/bottom/left â€” keep left larger for decorative dot */
-        padding: 0.5rem 0.6rem 0.5rem 1.6rem;
-        margin-bottom: 0.45rem;
-        box-sizing: border-box;
-      }
-
-      /* Smaller headings and denser body text */
-      .detail-card h3 { font-size: 0.82rem; margin-bottom: 0.18rem; }
-      .detail-subtitle { font-size: 0.65rem; }
-      .detail-card p { font-size: 0.72rem; line-height: 1.35; }
 
       /* Compact icons */
       .detail-icon { width: 32px; height: 32px; font-size: 1rem; }
       .detail-hero-icon { width: 32px; height: 32px; font-size: 1rem; margin-bottom: 0.5rem; }
-
-      /* Tighter spacing for features and price boxes */
-      .detail-badge { padding: 0.28rem 0.5rem; font-size: 0.62rem; }
-      .detail-tag { padding: 0.25rem 0.45rem; font-size: 0.6rem; }
-      .price-box { padding: 0.5rem; }
-      .price-box .price-range { font-size: 0.72rem; }
 
       .detail-footer {
         position: absolute;
@@ -425,8 +398,6 @@
       opacity: 1; 
       pointer-events: auto; 
     }
-
-
 
     body.is-mobile .detail-panel {
       left: 50%;
@@ -614,7 +585,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 1.75rem 1.75rem 1.75rem 3.25rem;
+      /* padding: 1.75rem 1.75rem 1.75rem 3.25rem; */
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       border-left: 3px solid #ff8c00;
       word-break: break-word;
@@ -635,9 +606,9 @@
 
     .detail-card-header {
       flex-shrink: 0;
-      padding-bottom: 1rem;
+      padding: 1.75rem 1.75rem 1rem 3.25rem; /* Padding added here instead of the card */
       border-bottom: 1px solid rgba(212, 133, 15, 0.1);
-      margin-bottom: 1rem;
+      margin-bottom: 0;
       width: 100%;
       display: flex;
       align-items: center;
@@ -647,7 +618,7 @@
     .detail-body {
       flex: 1;
       overflow-y: auto;
-      padding-right: 0.5rem;
+      padding: 1rem 1.75rem 1.75rem 3.25rem; /* Internal body padding */
       width: 100%;
       text-align: left;
     }
@@ -664,7 +635,6 @@
     /* 2. Previous Card: Behind and Left */
     #detailContent .detail-card.d-prev {
       transform: translate(-60%, -50%) translateZ(-100px) scale(0.9) rotateY(5deg);
-      /* make previous card visually invisible instead of only blurred */
       opacity: 0;
       z-index: 2;
       pointer-events: none;
@@ -673,7 +643,6 @@
     /* 3. Next Card: Behind and Right */
     #detailContent .detail-card.d-next {
       transform: translate(-40%, -50%) translateZ(-100px) scale(0.9) rotateY(-5deg);
-      /* make next card visually invisible instead of only blurred */
       opacity: 0;
       z-index: 2;
       pointer-events: none;
@@ -698,7 +667,6 @@
       pointer-events: auto;
     }
 
-    /* Ensure footer is a positioned container so indicators can be placed above the button */
     .external-price-display {
       margin-bottom: 1.5rem;
       padding: 0.75rem 2rem;
@@ -713,7 +681,7 @@
       box-shadow: 0 0 25px rgba(212, 133, 15, 0.3);
       text-transform: uppercase;
       animation: priceFadeIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-      white-space: normal; /* Allow wrapping */
+      white-space: normal;
       text-align: center;
       display: none;
       max-width: 90%;
@@ -732,8 +700,6 @@
       align-items: center;
     }
 
-    .detail-close-bottom {
-
     .detail-carousel-indicators .dot {
       width: 8px;
       height: 8px;
@@ -747,7 +713,6 @@
       box-shadow: 0 0 8px rgba(255,215,0,0.9);
     }
 
-    /* Nested carousel used for per-card slides (replaces scroll-viewport) */
     .nested-carousel {
       position: relative;
       width: 100%;
@@ -805,44 +770,7 @@
       bottom: 0.6rem;
     }
 
-    .detail-card {
-      /* Keep basic card style but override position/margin with the new block above */
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      /* keep internal spacing for the decorative dot to avoid gutter overflow */
-      padding: 1.75rem 1.75rem 1.75rem 3.25rem;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      border-left: 3px solid transparent;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .detail-card::before {
-      content: '';
-      position: absolute;
-      /* place the decorative dot inside the card padding to avoid negative offsets */
-      left: 1rem;
-      top: 1.75rem;
-      width: 1.25rem;
-      height: 1.25rem;
-      background: linear-gradient(135deg, #ffd700, #ff8c00);
-      border-radius: 50%;
-      box-shadow: 0 0 0 5px rgba(255, 215, 0, 0.2);
-    }
-    
-    .detail-card:hover { 
-      border-left-color: #ff8c00;
-      transform: translateX(4px);
-      box-shadow: 0 12px 40px rgba(212, 133, 15, 0.2);
-    }
-    
-    .detail-card .detail-card-header { 
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    
+    /* RESTORED ELEMENT STYLES FROM BACKUP */
     .detail-icon {
       width: 40px;
       height: 40px;
@@ -866,6 +794,7 @@
       font-weight: 700;
       text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
       margin: 0 0 0.25rem 0;
+      text-align: left;
     }
     
     .detail-subtitle {
@@ -873,6 +802,7 @@
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1px;
+      text-align: left;
     }
     
     .detail-card h4 { 
@@ -943,59 +873,6 @@
       margin-top: 0.3rem;
     }
 
-    /* Nested slides styling (replaces page-bubble) */
-    .nested-slide {
-      background: rgba(0,0,0,0.40);
-      border: 1px solid rgba(212,133,15,0.12);
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 12px;
-      transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
-    }
-    .nested-slide h4 { margin-top: 0; }
-    .nested-carousel .nested-slide:last-child { margin-bottom: 0; }
-
-    .detail-footer {
-      position: static;
-      display: flex;
-      justify-content: center;
-      padding: 1rem 0.75rem;
-      background: transparent;
-      border-top: 1px solid rgba(212,133,15,0.04);
-      margin-top: 0.6rem;
-    }
-
-    .detail-close-bottom {
-      width: 100%;
-      max-width: 680px;
-      background: transparent;
-      border: 1.5px solid rgba(212,133,15,0.18);
-      color: #ffd700;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      box-shadow: 0 0 18px rgba(212,133,15,0.12);
-      transition: box-shadow 0.18s ease, transform 0.12s ease;
-      -webkit-backdrop-filter: blur(4px);
-      backdrop-filter: blur(4px);
-      display: block;
-      font-size: 1rem;
-    }
-    
-    .detail-close-bottom:hover {
-      box-shadow: 0 6px 30px rgba(212,133,15,0.22), 0 0 28px rgba(212,133,15,0.12);
-      transform: translateY(-2px);
-    }
-
-    .detail-header {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
     @media (max-width: 768px) {
       h1 {
         font-size: 2rem;
@@ -1025,419 +902,84 @@
       
       .detail-card {
         margin-left: 0;
-        /* keep a bit more internal left padding for the decorative dot */
-        padding-left: 3rem;
+        padding-left: 1.5rem;
         box-sizing: border-box;
+        height: auto !important; /* Mobile cards stay auto height */
       }
 
       .detail-card::before {
-        left: 1rem;
+        left: 0.5rem;
+      }
+      
+      .detail-card-header {
+          padding: 1rem;
+      }
+      
+      .detail-body {
+          padding: 1rem;
       }
     }
 
     @media (max-width: 700px) {
-  /* Allow header overflow and vertical scroll on small screens */
-  body { overflow-x: hidden; overflow-y: auto; }
-
-  nav {
-    justify-content: space-between;
-    position: relative;
-    gap: 0;
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-  }
-  
-  .brand {
-    position: static;
-    padding-left: 0;
-  }
-  
-  .lang-selector {
-    position: absolute;
-    right: 1rem;
-    top: auto;
-    bottom: -32px;
-  }
-  
-  /* Mobile Language Switcher Text */
-  .lang-dropdown button span {
-    color: #000;
-  }
-  
-  .menu-hex {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: auto;
-    bottom: -32px;
-    transform: translateX(-50%);
-    z-index: 1255;
-  }
-  
-  .site-nav {
-    display: none !important;
-  }
-
-  .lang-dropdown {
-    left: auto;
-    right: 0;
-    transform: translateX(0) translateY(-10px);
-  }
-  /* Ensure desktop carousel is hidden on mobile so only mobile cards show */
-  .cards-container { display: none !important; }
-  /* Blank mobile stage removed â€” keep only desktop carousel hidden below */
-  /* Mobile compact inline cards - Option 3 */
-  #detailContent { perspective: none !important; }
-
-  /* Hide desktop detail carousel container on mobile â€” mobile cards are primary */
-  #detailContent .detail-cards { 
-    display: none !important;
-  }
-
-  #detailContent .detail-card { 
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    
-    /* Compact inline styling */
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 0.8rem 1rem !important;
-    margin-bottom: 0.8rem !important;
-    border-left: 3px solid #ff8c00;
-    box-sizing: border-box !important;
-  }
-
-  /* Remove decorative dot on mobile */
-  #detailContent .detail-card::before {
-    display: none !important;
-  }
-
-  /* Compact header layout */
-  .detail-card .detail-card-header {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 0.6rem !important;
-    margin-bottom: 0.6rem !important;
-    flex-wrap: wrap !important;
-  }
-
-  .detail-icon {
-    width: 32px !important;
-    height: 32px !important;
-    font-size: 1rem !important;
-    border-radius: 8px !important;
-    flex-shrink: 0 !important;
-  }
-
-  .detail-title-section {
-    flex: 1 !important;
-    min-width: 0 !important;
-  }
-
-  .detail-card h3 {
-    font-size: 0.9rem !important;
-    margin-bottom: 0.1rem !important;
-    font-weight: 700 !important;
-  }
-
-  .detail-subtitle {
-    font-size: 0.65rem !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-  }
-
-  .detail-badge {
-    padding: 0.2rem 0.5rem !important;
-    border-radius: 10px !important;
-    font-size: 0.6rem !important;
-    font-weight: 700 !important;
-    align-self: flex-start !important;
-    margin-left: auto !important;
-  }
-
-  /* Compact description */
-  .detail-card p {
-    color: #d4af37 !important;
-    font-size: 0.8rem !important;
-    line-height: 1.4 !important;
-    margin: 0 0 0.6rem 0 !important;
-  }
-
-  /* Inline row for features and price */
-  .detail-features {
-    display: flex !important;
-    gap: 0.3rem !important;
-    flex-wrap: wrap !important;
-    margin-bottom: 0.6rem !important;
-  }
-
-  .detail-tag {
-    background: rgba(255, 215, 0, 0.1) !important;
-    border: 1px solid rgba(212, 133, 15, 0.3) !important;
-    padding: 0.2rem 0.4rem !important;
-    border-radius: 10px !important;
-    color: #ffd700 !important;
-    font-size: 0.65rem !important;
-  }
-
-  /* Compact price box */
-  .price-box {
-    margin-top: 0.6rem !important;
-    background: rgba(255, 140, 52, 0.08) !important;
-    border-radius: 6px !important;
-    padding: 0.5rem !important;
-    border: 1px solid rgba(255, 140, 52, 0.16) !important;
-    color: #ffd700 !important;
-  }
-
-  .price-box .price-range {
-    color: #ff8c00 !important;
-    font-size: 0.75rem !important;
-    font-weight: 700 !important;
-    display: block !important;
-    margin-bottom: 0.3rem !important;
-  }
-
-  .price-box .price-range:last-child {
-    margin-bottom: 0 !important;
-  }
-
-  /* Flatten nested carousel content */
-  .nested-carousel {
-    position: static !important;
-    height: auto !important;
-    overflow: visible !important;
-    margin-top: 0.6rem !important;
-  }
-
-  .nested-carousel .nested-slide {
-    position: static !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    width: 100% !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    padding: 0 !important;
-    max-width: none !important;
-    background: transparent !important;
-    border: none !important;
-    margin-bottom: 0.6rem !important;
-  }
-
-  .nested-carousel .nested-slide h4 {
-    color: #ffa500 !important;
-    font-size: 0.85rem !important;
-    margin: 0.8rem 0 0.3rem 0 !important;
-  }
-
-  .nested-carousel .nested-slide p {
-    font-size: 0.75rem !important;
-    color: #d4af37 !important;
-  }
-
-  /* Hide nested carousel indicators */
-  .nested-carousel .nested-carousel-indicators {
-    display: none !important;
-  }
-
-  /* Remove all carousel class states on mobile */
-  #detailContent .detail-card.d-active,
-  #detailContent .detail-card.d-prev,
-  #detailContent .detail-card.d-next,
-  #detailContent .detail-card.d-hidden {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-
-  /* Hide main carousel indicators */
-  .detail-carousel-indicators {
-    display: none !important;
-  }
-  /* Allow full vertical scrolling and prevent horizontal pan on mobile */
-  html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
-  body.is-mobile { touch-action: pan-y !important; overscroll-behavior-y: contain; }
-  .cards-container { touch-action: pan-y !important; }
-  
-  .lang-dropdown {
-    left: auto;
-    right: 0;
-    transform: translateX(0) translateY(-10px);
-  }
-
-
-    body.is-mobile .detail-panel:not(.active),
-    body.is-mobile .detail-backdrop:not(.active) {
-      display: none !important;
+      body { overflow-x: hidden; overflow-y: auto; }
+      nav { justify-content: space-between; position: relative; gap: 0; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .brand { position: static; padding-left: 0; }
+      .lang-selector { position: absolute; right: 1rem; top: auto; bottom: -32px; }
+      .lang-dropdown button span { color: #000; }
+      .menu-hex { display: block !important; position: absolute; left: 50%; top: auto; bottom: -32px; transform: translateX(-50%); z-index: 1255; }
+      .site-nav { display: none !important; }
+      .lang-dropdown { left: auto; right: 0; transform: translateX(0) translateY(-10px); }
+      .cards-container { display: none !important; }
+      #detailContent { perspective: none !important; }
+      #detailContent .detail-cards { display: none !important; }
+      #detailContent .detail-card { position: relative !important; left: auto !important; top: auto !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; width: 100% !important; max-width: none !important; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 0.8rem 1rem !important; margin-bottom: 0.8rem !important; border-left: 3px solid #ff8c00; box-sizing: border-box !important; }
+      #detailContent .detail-card::before { display: none !important; }
+      .detail-card .detail-card-header { display: flex !important; align-items: flex-start !important; gap: 0.6rem !important; margin-bottom: 0.6rem !important; flex-wrap: wrap !important; padding: 0 !important; border-bottom: none !important; }
+      .detail-icon { width: 32px !important; height: 32px !important; font-size: 1rem !important; border-radius: 8px !important; flex-shrink: 0 !important; }
+      .detail-title-section { flex: 1 !important; min-width: 0 !important; }
+      .detail-card h3 { font-size: 0.9rem !important; margin-bottom: 0.1rem !important; font-weight: 700 !important; }
+      .detail-subtitle { font-size: 0.65rem !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; }
+      .detail-badge { padding: 0.2rem 0.5rem !important; border-radius: 10px !important; font-size: 0.6rem !important; font-weight: 700 !important; align-self: flex-start !important; margin-left: auto !important; }
+      .detail-card p { color: #d4af37 !important; font-size: 0.8rem !important; line-height: 1.4 !important; margin: 0 0 0.6rem 0 !important; }
+      .detail-features { display: flex !important; gap: 0.3rem !important; flex-wrap: wrap !important; margin-bottom: 0.6rem !important; }
+      .detail-tag { background: rgba(255, 215, 0, 0.1) !important; border: 1px solid rgba(212, 133, 15, 0.3) !important; padding: 0.2rem 0.4rem !important; border-radius: 10px !important; color: #ffd700 !important; font-size: 0.65rem !important; }
+      .price-box { margin-top: 0.6rem !important; background: rgba(255, 140, 52, 0.08) !important; border-radius: 6px !important; padding: 0.5rem !important; border: 1px solid rgba(255, 140, 52, 0.16) !important; color: #ffd700 !important; }
+      .price-box .price-range { color: #ff8c00 !important; font-size: 0.75rem !important; font-weight: 700 !important; display: block !important; margin-bottom: 0.3rem !important; }
+      .price-box .price-range:last-child { margin-bottom: 0 !important; }
+      .nested-carousel { position: static !important; height: auto !important; overflow: visible !important; margin-top: 0.6rem !important; }
+      .nested-carousel .nested-slide { position: static !important; left: auto !important; top: auto !important; transform: none !important; width: 100% !important; opacity: 1 !important; pointer-events: auto !important; padding: 0 !important; max-width: none !important; background: transparent !important; border: none !important; margin-bottom: 0.6rem !important; }
+      .nested-carousel .nested-slide h4 { color: #ffa500 !important; font-size: 0.85rem !important; margin: 0.8rem 0 0.3rem 0 !important; }
+      .nested-carousel .nested-slide p { font-size: 0.75rem !important; color: #d4af37 !important; }
+      .nested-carousel .nested-carousel-indicators { display: none !important; }
+      #detailContent .detail-card.d-active, #detailContent .detail-card.d-prev, #detailContent .detail-card.d-next, #detailContent .detail-card.d-hidden { transform: none !important; opacity: 1 !important; }
+      .detail-carousel-indicators { display: none !important; }
+      html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
+      body.is-mobile { touch-action: pan-y !important; overscroll-behavior-y: contain; background: #050505; }
+      .cards-container { touch-action: pan-y !important; }
+      .lang-dropdown { left: auto; right: 0; transform: translateX(0) translateY(-10px); }
+      body.is-mobile .detail-panel:not(.active), body.is-mobile .detail-backdrop:not(.active) { display: none !important; }
     }
-}
-  
-  /* Mobile detail cards styling - Option 3 Compact Inline */
-  .mobile-detail-cards {
-    width: 100%;
-    padding: 1rem;
-  }
-
-  .mobile-detail-cards .detail-card {
-    position: relative !important;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    width: 100% !important;
-    max-width: none !important;
     
-    /* Compact inline styling */
-    background: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 12px !important;
-    padding: 0.8rem 1rem !important;
-    margin-bottom: 0.8rem !important;
-    border-left: 3px solid #ff8c00 !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Remove decorative dot on mobile */
-  .mobile-detail-cards .detail-card::before {
-    display: none !important;
-  }
-
-  /* Compact header layout */
-  .mobile-detail-cards .detail-card-header {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 0.6rem !important;
-    margin-bottom: 0.6rem !important;
-    flex-wrap: wrap !important;
-  }
-
-  .mobile-detail-cards .detail-icon {
-    width: 32px !important;
-    height: 32px !important;
-    font-size: 1rem !important;
-    border-radius: 8px !important;
-    flex-shrink: 0 !important;
-  }
-
-  .mobile-detail-cards .detail-title-section {
-    flex: 1 !important;
-    min-width: 0 !important;
-  }
-
-  .mobile-detail-cards .detail-card h3 {
-    font-size: 0.9rem !important;
-    margin-bottom: 0.1rem !important;
-    font-weight: 700 !important;
-    color: #ffd700 !important;
-  }
-
-  .mobile-detail-cards .detail-subtitle {
-    font-size: 0.65rem !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-    color: #ff8c00 !important;
-  }
-
-  .mobile-detail-cards .detail-badge {
-    padding: 0.2rem 0.5rem !important;
-    border-radius: 10px !important;
-    font-size: 0.6rem !important;
-    font-weight: 700 !important;
-    align-self: flex-start !important;
-    margin-left: auto !important;
-  }
-
-  /* Compact description */
-  .mobile-detail-cards .detail-card p {
-    color: #d4af37 !important;
-    font-size: 0.8rem !important;
-    line-height: 1.4 !important;
-    margin: 0 0 0.6rem 0 !important;
-  }
-
-  /* Inline row for features */
-  .mobile-detail-cards .detail-features {
-    display: flex !important;
-    gap: 0.3rem !important;
-    flex-wrap: wrap !important;
-    margin-bottom: 0.6rem !important;
-  }
-
-  .mobile-detail-cards .detail-tag {
-    background: rgba(255, 215, 0, 0.1) !important;
-    border: 1px solid rgba(212, 133, 15, 0.3) !important;
-    padding: 0.2rem 0.4rem !important;
-    border-radius: 10px !important;
-    color: #ffd700 !important;
-    font-size: 0.65rem !important;
-  }
-
-  /* Compact price box */
-  .mobile-detail-cards .price-box {
-    margin-top: 0.6rem !important;
-    background: rgba(255, 140, 52, 0.08) !important;
-    border-radius: 6px !important;
-    padding: 0.5rem !important;
-    border: 1px solid rgba(255, 140, 52, 0.16) !important;
-  }
-
-  .mobile-detail-cards .price-box .price-range {
-    color: #ff8c00 !important;
-    font-size: 0.75rem !important;
-    font-weight: 700 !important;
-    display: block !important;
-    margin-bottom: 0.3rem !important;
-  }
-
-  .mobile-detail-cards .price-box .price-range:last-child {
-    margin-bottom: 0 !important;
-  }
-
-  /* Flatten nested carousel content */
-  .mobile-detail-cards .nested-carousel {
-    position: static !important;
-    height: auto !important;
-    overflow: visible !important;
-    margin-top: 0.6rem !important;
-  }
-
-  .mobile-detail-cards .nested-slide {
-    position: static !important;
-    transform: none !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    margin-bottom: 0.6rem !important;
-    width: 100% !important;
-  }
-
-  .mobile-detail-cards .nested-slide h4 {
-    color: #ffa500 !important;
-    font-size: 0.85rem !important;
-    margin: 0.8rem 0 0.3rem 0 !important;
-  }
-
-  .mobile-detail-cards .nested-slide p {
-    font-size: 0.75rem !important;
-    color: #d4af37 !important;
-  }
-
-  /* Hide nested carousel indicators */
-  .mobile-detail-cards .nested-carousel-indicators {
-    display: none !important;
-  }
-  
-    /* Shared header normalization: keeps brand and hex controls vertically aligned */
+    .mobile-detail-cards { width: 100%; padding: 1rem; }
+    .mobile-detail-cards .detail-card { position: relative !important; left: auto !important; top: auto !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; width: 100% !important; max-width: none !important; background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 12px !important; padding: 0.8rem 1rem !important; margin-bottom: 0.8rem !important; border-left: 3px solid #ff8c00 !important; box-sizing: border-box !important; }
+    .mobile-detail-cards .detail-card::before { display: none !important; }
+    .mobile-detail-cards .detail-card-header { display: flex !important; align-items: flex-start !important; gap: 0.6rem !important; margin-bottom: 0.6rem !important; flex-wrap: wrap !important; }
+    .mobile-detail-cards .detail-icon { width: 32px !important; height: 32px !important; font-size: 1rem !important; border-radius: 8px !important; flex-shrink: 0 !important; }
+    .mobile-detail-cards .detail-title-section { flex: 1 !important; min-width: 0 !important; }
+    .mobile-detail-cards .detail-card h3 { font-size: 0.9rem !important; margin-bottom: 0.1rem !important; font-weight: 700 !important; color: #ffd700 !important; }
+    .mobile-detail-cards .detail-subtitle { font-size: 0.65rem !important; text-transform: uppercase !important; letter-spacing: 0.5px !important; color: #ff8c00 !important; }
+    .mobile-detail-cards .detail-badge { padding: 0.2rem 0.5rem !important; border-radius: 10px !important; font-size: 0.6rem !important; font-weight: 700 !important; align-self: flex-start !important; margin-left: auto !important; }
+    .mobile-detail-cards .detail-card p { color: #d4af37 !important; font-size: 0.8rem !important; line-height: 1.4 !important; margin: 0 0 0.6rem 0 !important; }
+    .mobile-detail-cards .detail-features { display: flex !important; gap: 0.3rem !important; flex-wrap: wrap !important; margin-bottom: 0.6rem !important; }
+    .mobile-detail-cards .detail-tag { background: rgba(255, 215, 0, 0.1) !important; border: 1px solid rgba(212, 133, 15, 0.3) !important; padding: 0.2rem 0.4rem !important; border-radius: 10px !important; color: #ffd700 !important; font-size: 0.65rem !important; }
+    .mobile-detail-cards .price-box { margin-top: 0.6rem !important; background: rgba(255, 140, 52, 0.08) !important; border-radius: 6px !important; padding: 0.5rem !important; border: 1px solid rgba(255, 140, 52, 0.16) !important; }
+    .mobile-detail-cards .price-box .price-range { color: #ff8c00 !important; font-size: 0.75rem !important; font-weight: 700 !important; display: block !important; margin-bottom: 0.3rem !important; }
+    .mobile-detail-cards .price-box .price-range:last-child { margin-bottom: 0 !important; }
+    .mobile-detail-cards .nested-carousel { position: static !important; height: auto !important; overflow: visible !important; margin-top: 0.6rem !important; }
+    .mobile-detail-cards .nested-slide { position: static !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; padding: 0 !important; background: transparent !important; border: none !important; margin-bottom: 0.6rem !important; width: 100% !important; }
+    .mobile-detail-cards .nested-slide h4 { color: #ffa500 !important; font-size: 0.85rem !important; margin: 0.8rem 0 0.3rem 0 !important; }
+    .mobile-detail-cards .nested-slide p { font-size: 0.75rem !important; color: #d4af37 !important; }
+    .mobile-detail-cards .nested-carousel-indicators { display: none !important; }
     .brand { left: 1rem; top: 0.6rem; }
     .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
     .lang-selector { right: 1rem; top: 1rem; }
