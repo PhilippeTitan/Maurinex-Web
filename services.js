@@ -26,6 +26,7 @@
     if (!container) return;
     container.innerHTML = '';
     serviceDetails.forEach((category, index) => {
+      if (!category) return;
       const cardEl = document.createElement('div');
       cardEl.className = 'service-card';
       cardEl.dataset.index = index;
@@ -375,10 +376,15 @@
         header.appendChild(b);
       }
       art.appendChild(header);
+
+      // START DETAIL BODY WRAPPER
+      const detailBody = document.createElement('div');
+      detailBody.className = 'detail-body';
+
       if (card.description) {
         const p = document.createElement('p');
         p.textContent = card.description;
-        art.appendChild(p);
+        detailBody.appendChild(p);
       }
       if (card.features && card.features.length) {
         const fwrap = document.createElement('div');
@@ -389,7 +395,7 @@
           s.textContent = f;
           fwrap.appendChild(s);
         });
-        art.appendChild(fwrap);
+        detailBody.appendChild(fwrap);
       }
       if (card.pages && card.pages.length) {
         const nested = document.createElement('div');
@@ -449,7 +455,7 @@
           inds.appendChild(d);
         }
         nested.appendChild(inds);
-        art.appendChild(nested);
+        detailBody.appendChild(nested);
         const pagesCount = Math.max(1, sections.length);
         art.dataset.nestedCount = pagesCount;
         art.dataset.nestedIndex = 0;
@@ -464,8 +470,10 @@
           el.textContent = r;
           pb.appendChild(el);
         });
-        art.appendChild(pb);
+        detailBody.appendChild(pb);
       }
+      
+      art.appendChild(detailBody);
       wrap.appendChild(art);
     });
     return wrap.outerHTML;
@@ -567,6 +575,12 @@
   function detailCarouselKeydown(e) {
     const panel = document.getElementById('detailPanel');
     if (!panel || !panel.classList.contains('active')) return;
+
+    // NEW: Disable card switching if focus is inside the scrollable body
+    if (document.activeElement && document.activeElement.closest('.detail-body')) {
+        return; 
+    }
+
     const activeSlide = document.querySelector('#detailContent .detail-card.d-active');
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && activeSlide && activeSlide.classList.contains('has-nested')) {
       e.preventDefault();
@@ -713,6 +727,7 @@
       }
       const cardsFlat = [];
       dets.forEach(section => {
+        if (!section) return;
         const iconFallback = section.icon || '';
         (Array.isArray(section.services) ? section.services : []).forEach(svc => {
           // CONTENT GUARD: Skip if no title or description
@@ -835,12 +850,36 @@
       // Ignore on mobile
       if (document.body.classList.contains('is-mobile')) return;
 
+      // NEW: Trap scroll events inside the .detail-body
+      // If we are over the scrollable area, we allow the natural scroll 
+      // but we EXPLICITLY prevent it from falling through to card navigation.
+      const scrollableBody = e.target.closest('.detail-body');
+      if (scrollableBody) {
+          // Check if the content is actually long enough to scroll
+          const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
+          
+          if (hasScrollableContent) {
+              const isAtTop = scrollableBody.scrollTop === 0;
+              const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
+
+              // If we are not at an edge, just let it scroll naturally
+              if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
+                  return; 
+              }
+              
+              // If we ARE at an edge (top or bottom), we STILL return but we stop the event 
+              // so it doesn't bubble up or trigger the card switch below.
+              e.preventDefault(); 
+              return; 
+          }
+      }
+
       // Ignore if an input-like element is focused
       if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
         return;
       }
 
-      // Prevent page scrolling
+      // Prevent page scrolling for actual card navigation
       e.preventDefault();
 
       // Debounce the scroll event
