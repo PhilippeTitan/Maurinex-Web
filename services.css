@@ -523,6 +523,10 @@
       transform: translateY(-2px);
     }
 
+    body.is-mobile .external-price-display {
+      display: none !important;
+    }
+
     .detail-close {
       position: sticky;
       top: 0.5rem;

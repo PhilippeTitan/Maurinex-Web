@@ -461,8 +461,23 @@
         art.dataset.nestedIndex = 0;
         if (pagesCount > 1) art.classList.add('has-nested');
       }
+      // PRICE LOGIC: Store for external display (Desktop)
       if (card.priceRanges && card.priceRanges.length) {
         art.dataset.prices = JSON.stringify(card.priceRanges);
+        
+        // NEW: If mobile, also render it inside the card body
+        const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+        if (isMobile) {
+            const pb = document.createElement('div');
+            pb.className = 'price-box';
+            card.priceRanges.forEach(r => {
+                const el = document.createElement('div');
+                el.className = 'price-range';
+                el.textContent = r;
+                pb.appendChild(el);
+            });
+            detailBody.appendChild(pb);
+        }
       }
       
       art.appendChild(detailBody);
