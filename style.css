@@ -1,5 +1,22 @@
 /* Global Base Styles */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* --- GLOBAL GOLDEN SCROLLBAR --- */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffd700, #d4850f);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8c00;
+}
+
 html, body { height: 100%; }
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -203,7 +220,7 @@ footer {
   inset: -100%;
   background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
   animation: langRotate 3s linear infinite;
-  opacity: 0.6;
+  opacity: 1;
   z-index: 1;
   pointer-events: none;
 }
@@ -332,7 +349,7 @@ body.is-mobile .menu-hex { display: block; }
   inset: -100%;
   background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
   animation: langRotate 3s linear infinite; /* Added animation */
-  opacity: 0.6;
+  opacity: 1;
   z-index: 1;
   pointer-events:none;
 }
@@ -447,16 +464,34 @@ body.is-mobile .menu-hex { display: block; }
   .site-nav a{margin:0 0.8rem; font-size:1rem;} 
 }
 
+/* Global blurred image background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("assets/img/download (5).jfif"); 
+  background-repeat: no-repeat;
+  background-position: center 55%;
+  background-size: cover;
+  background-attachment: fixed;
+  filter: blur(12px) saturate(0.9);
+  transform: scale(1.12); /* Zoom effect for desktop */
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Mobile Styles */
 @media (max-width: 700px) {
   body::before {
     display: block;
-    background-image: url("assets/img/Maurinex Logo.jpeg");
+    background-image: url("assets/img/download (5).jfif");
     background-repeat: no-repeat;
     background-position: center 55%;
     background-size: cover;
     background-attachment: scroll;
     filter: blur(12px) saturate(0.9);
+    transform: none; /* No zoom on mobile */
     opacity: 0.28;
     pointer-events: none;
   }
@@ -510,19 +545,3 @@ body.is-mobile .menu-hex { display: block; }
   body.is-mobile {
     background: #050505;
   }
-
-/* Global blurred image background (from contact page) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("assets/img/download.jfif"); /* Only JFIF fallback now */
-  background-repeat: no-repeat;
-  background-position: center 55%;
-  background-size: cover;
-  background-attachment: scroll;
-  filter: blur(12px) saturate(0.9); /* Slightly more blur/saturate */
-  opacity: 0.28; /* Adjust opacity as needed */
-  pointer-events: none;
-  z-index: 0;
-}
