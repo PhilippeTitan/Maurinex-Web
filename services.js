@@ -203,68 +203,47 @@
       enablePanelFocus();
       return;
     }
-    const heroIcon = detailPanel.querySelector('.detail-hero-icon');
-    if (heroIcon) {
-      heroIcon.textContent = data.icon;
-    } else {
-      const heroIconEl = document.createElement('div');
-      heroIconEl.className = 'detail-hero-icon';
-      heroIconEl.textContent = data.icon;
-      detailPanel.querySelector('.detail-hero').insertBefore(heroIconEl, detailPanel.querySelector('.detail-hero h2'));
-    }
+    const heroContainer = detailPanel.querySelector('.detail-hero');
+    const heroTitle = document.getElementById('detailTitle');
     const heroActions = detailPanel.querySelector('.hero-actions');
 
-        const heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
+    // 1. Handle Icon
+    let heroIcon = detailPanel.querySelector('.detail-hero-icon');
+    if (!heroIcon) {
+      heroIcon = document.createElement('div');
+      heroIcon.className = 'detail-hero-icon';
+      heroContainer.prepend(heroIcon);
+    }
+    heroIcon.textContent = data.icon;
 
-        if (heroSubtitle) {
+    // 2. Ensure Title is in the right place
+    if (heroTitle) {
+      heroContainer.appendChild(heroTitle);
+    }
 
-          heroSubtitle.textContent = data.subtitle;
+    // 3. Handle Subtitle
+    let heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
+    if (!heroSubtitle) {
+      heroSubtitle = document.createElement('div');
+      heroSubtitle.className = 'detail-hero-subtitle';
+    }
+    heroSubtitle.textContent = data.subtitle;
+    heroContainer.appendChild(heroSubtitle);
 
-        } else {
+    // 4. Handle Description
+    let heroDesc = detailPanel.querySelector('.detail-hero-description');
+    if (!heroDesc) {
+      heroDesc = document.createElement('div');
+      heroDesc.className = 'detail-hero-description';
+    }
+    heroDesc.textContent = data.description;
+    heroContainer.appendChild(heroDesc);
 
-          const subEl = document.createElement('div');
+    // 5. Force Actions to the bottom
+    if (heroActions) {
+      heroContainer.appendChild(heroActions);
+    }
 
-          subEl.className = 'detail-hero-subtitle';
-
-          subEl.textContent = data.subtitle;
-
-          detailPanel.querySelector('.detail-hero').appendChild(subEl);
-
-        }
-
-    
-
-        const heroDesc = detailPanel.querySelector('.detail-hero-description');
-
-        if (heroDesc) {
-
-          heroDesc.textContent = data.description;
-
-        } else {
-
-          const descEl = document.createElement('div');
-
-          descEl.className = 'detail-hero-description';
-
-          descEl.textContent = data.description;
-
-          detailPanel.querySelector('.detail-hero').appendChild(descEl);
-
-        }
-
-    
-
-        // FINAL HIERARCHY FIX: Always re-append actions last to ensure they stay at the bottom
-
-        if (heroActions) {
-
-            detailPanel.querySelector('.detail-hero').appendChild(heroActions);
-
-        }
-
-    
-
-        detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
