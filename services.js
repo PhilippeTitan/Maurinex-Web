@@ -462,15 +462,7 @@
         if (pagesCount > 1) art.classList.add('has-nested');
       }
       if (card.priceRanges && card.priceRanges.length) {
-        const pb = document.createElement('div');
-        pb.className = 'price-box';
-        card.priceRanges.forEach(r => {
-          const el = document.createElement('div');
-          el.className = 'price-range';
-          el.textContent = r;
-          pb.appendChild(el);
-        });
-        detailBody.appendChild(pb);
+        art.dataset.prices = JSON.stringify(card.priceRanges);
       }
       
       art.appendChild(detailBody);
@@ -496,6 +488,19 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
+        
+        // NEW: Update External Price Display
+        const externalPrice = document.getElementById('externalPriceDisplay');
+        if (externalPrice) {
+            const pricesRaw = slide.dataset.prices;
+            if (pricesRaw) {
+                const priceList = JSON.parse(pricesRaw);
+                externalPrice.innerHTML = priceList.join(' | ');
+                externalPrice.style.display = 'block';
+            } else {
+                externalPrice.style.display = 'none';
+            }
+        }
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
       } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {

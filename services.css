@@ -677,18 +677,38 @@
     }
 
     /* Ensure footer is a positioned container so indicators can be placed above the button */
-    .detail-footer { position: relative; z-index: 1200; }
-
-    /* Place the indicators visually on top of the close button */
-    .detail-carousel-indicators {
-      /* sit slightly above the footer/button */
-      bottom: 3.2rem; 
-      z-index: 2200;
-      pointer-events: auto;
+    .external-price-display {
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, rgba(212, 133, 15, 0.15), rgba(0, 0, 0, 0.4));
+      border: 1px solid var(--gold);
+      border-radius: 99px;
+      color: var(--gold);
+      font-weight: 800;
+      font-family: 'Fira Code', monospace;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      box-shadow: 0 0 20px rgba(212, 133, 15, 0.2);
+      text-transform: uppercase;
+      animation: priceFadeIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      white-space: nowrap;
+      display: none; /* Managed by JS */
     }
 
-    /* Make sure the close button sits below indicators */
-    .detail-close-bottom { position: relative; z-index: 2000; }
+    @keyframes priceFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-footer { 
+      position: relative; 
+      z-index: 1200; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .detail-close-bottom {
 
     .detail-carousel-indicators .dot {
       width: 8px;
