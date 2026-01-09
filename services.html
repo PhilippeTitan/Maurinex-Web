@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>Services – Maurinex Web</title>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <title>Services — Maurinex Web</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"                            />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -14,13 +14,6 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="services.css">
-  <style id="normalize-header">
-    /* Shared header normalization: keeps brand and hex controls vertically aligned */
-    .brand { left: 1rem; top: 1rem; }
-    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
-    .lang-selector { right: 1rem; top: 1rem; }
-    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
-  </style>
 </head>
 <body>
   <nav class="site-header">
@@ -53,15 +46,21 @@
   </main>
 
   <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <!-- LEFT SIDEBAR -->
     <div class="detail-header">
-      <div class="detail-hero"><h2 id="detailTitle" tabindex="-1">Details</h2></div>
+      <div class="detail-hero">
+        <h2 id="detailTitle" tabindex="-1">Details</h2>
+        <div class="hero-actions">
+          <div id="externalPriceDisplay" class="external-price-display"></div>
+          <button class="detail-close-bottom" id="detailCloseBottom" aria-label="Backspace (close details)">Backspace</button>
+        </div>
+      </div>
     </div>
+    
+    <!-- MAIN CONTENT AREA -->
     <div id="detailContent"></div>
-    <div class="detail-footer">
-      <div id="externalPriceDisplay" class="external-price-display"></div>
-      <button class="detail-close-bottom" id="detailCloseBottom" aria-label="Backspace (close details)">Backspace</button>
-    </div>
   </aside>
+  
   <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
   
   <script src="translations/all.js"></script>

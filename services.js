@@ -212,25 +212,59 @@
       heroIconEl.textContent = data.icon;
       detailPanel.querySelector('.detail-hero').insertBefore(heroIconEl, detailPanel.querySelector('.detail-hero h2'));
     }
-    const heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
-    if (heroSubtitle) {
-      heroSubtitle.textContent = data.subtitle;
-    } else {
-      const subtitleEl = document.createElement('div');
-      subtitleEl.className = 'detail-hero-subtitle';
-      subtitleEl.textContent = data.subtitle;
-      detailPanel.querySelector('.detail-hero').appendChild(subtitleEl);
-    }
-    const heroDescription = detailPanel.querySelector('.detail-hero-description');
-    if (heroDescription) {
-      heroDescription.textContent = data.description;
-    } else {
-      const descEl = document.createElement('div');
-      descEl.className = 'detail-hero-description';
-      descEl.textContent = data.description;
-      detailPanel.querySelector('.detail-hero').appendChild(descEl);
-    }
-    detailTitle.textContent = data.title;
+    const heroActions = detailPanel.querySelector('.hero-actions');
+
+        const heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
+
+        if (heroSubtitle) {
+
+          heroSubtitle.textContent = data.subtitle;
+
+        } else {
+
+          const subEl = document.createElement('div');
+
+          subEl.className = 'detail-hero-subtitle';
+
+          subEl.textContent = data.subtitle;
+
+          detailPanel.querySelector('.detail-hero').appendChild(subEl);
+
+        }
+
+    
+
+        const heroDesc = detailPanel.querySelector('.detail-hero-description');
+
+        if (heroDesc) {
+
+          heroDesc.textContent = data.description;
+
+        } else {
+
+          const descEl = document.createElement('div');
+
+          descEl.className = 'detail-hero-description';
+
+          descEl.textContent = data.description;
+
+          detailPanel.querySelector('.detail-hero').appendChild(descEl);
+
+        }
+
+    
+
+        // FINAL HIERARCHY FIX: Always re-append actions last to ensure they stay at the bottom
+
+        if (heroActions) {
+
+            detailPanel.querySelector('.detail-hero').appendChild(heroActions);
+
+        }
+
+    
+
+        detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
