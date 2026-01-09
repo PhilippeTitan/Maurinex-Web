@@ -376,10 +376,15 @@
         header.appendChild(b);
       }
       art.appendChild(header);
+
+      // START DETAIL BODY WRAPPER
+      const detailBody = document.createElement('div');
+      detailBody.className = 'detail-body';
+
       if (card.description) {
         const p = document.createElement('p');
         p.textContent = card.description;
-        art.appendChild(p);
+        detailBody.appendChild(p);
       }
       if (card.features && card.features.length) {
         const fwrap = document.createElement('div');
@@ -390,7 +395,7 @@
           s.textContent = f;
           fwrap.appendChild(s);
         });
-        art.appendChild(fwrap);
+        detailBody.appendChild(fwrap);
       }
       if (card.pages && card.pages.length) {
         const nested = document.createElement('div');
@@ -450,7 +455,7 @@
           inds.appendChild(d);
         }
         nested.appendChild(inds);
-        art.appendChild(nested);
+        detailBody.appendChild(nested);
         const pagesCount = Math.max(1, sections.length);
         art.dataset.nestedCount = pagesCount;
         art.dataset.nestedIndex = 0;
@@ -465,8 +470,10 @@
           el.textContent = r;
           pb.appendChild(el);
         });
-        art.appendChild(pb);
+        detailBody.appendChild(pb);
       }
+      
+      art.appendChild(detailBody);
       wrap.appendChild(art);
     });
     return wrap.outerHTML;

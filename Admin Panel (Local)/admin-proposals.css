@@ -10,6 +10,22 @@
     --danger: #f87171;
 }
 
+/* --- GLOBAL GOLDEN SCROLLBAR --- */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffd700, #d4850f);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8c00;
+}
+
 body.admin-body {
     margin: 0;
     padding: 0;

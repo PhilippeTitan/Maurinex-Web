@@ -556,6 +556,23 @@
       text-shadow: 0 4px 12px rgba(0,0,0,0.55);
     }
 
+    /* --- GLOBAL GOLDEN SCROLLBAR --- */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ffd700, #d4850f);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(212, 133, 15, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff8c00;
+    }
+
     /* --- NEW 3D DETAIL CAROUSEL CSS --- */
     
     #detailContent {
@@ -585,15 +602,32 @@
       top: 50%;
       /* Initial state centered */
       transform: translate(-50%, -50%) scale(0.8);
-      width: 90%; 
-      max-width: 480px; /* Stop them from being too wide */
+      width: 95%; 
+      max-width: 500px; 
+      height: 480px; /* FIXED UNIFORM HEIGHT */
       margin: 0;
       opacity: 0;
       z-index: 0;
       pointer-events: none;
       transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
       box-sizing: border-box;
-      background: rgba(12, 8, 6, 0.95); /* Slightly darker for legibility */
+      background: rgba(12, 8, 6, 0.95);
+      display: flex;
+      flex-direction: column; /* Allow vertical stacking */
+      overflow: hidden; /* Hide outer spill */
+    }
+
+    .detail-card-header {
+      flex-shrink: 0; /* Keep header size fixed */
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(212, 133, 15, 0.1);
+      margin-bottom: 1rem;
+    }
+
+    .detail-body {
+      flex: 1;
+      overflow-y: auto; /* Internal scrolling enabled */
+      padding-right: 0.5rem; /* Space for scrollbar */
     }
 
     /* 1. Active Card: Front and Center */

@@ -636,22 +636,32 @@
 
             return `
                 <article class="detail-card admin-editable-card" style="padding: 1.5rem; margin-bottom: 2rem; border-left: 4px solid #ff8c00; text-align: left; position: relative;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="detail-card-header" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
                         <div class="card-column">
                             ${getField('icon', 'Icon', card.icon || '✦')}
                             ${getField('h3', 'Title', card.h3 || '')}
+                        </div>
+                        <div class="card-column">
                             ${getField('subtitle', 'Subtitle', card.subtitle || '')}
                             ${getField('badge', 'Badge', card.badge || '')}
                         </div>
-                        <div class="card-column">
-                            ${getField('summary', 'Summary', card.summary || '', 'textarea')}
-                            ${getField('description', 'Full Description', card.description || '', 'textarea')}
+                    </div>
+                    
+                    <div class="detail-body">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="card-column">
+                                ${getField('summary', 'Summary', card.summary || '', 'textarea')}
+                            </div>
+                            <div class="card-column">
+                                ${getField('description', 'Full Description', card.description || '', 'textarea')}
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                            ${getField('features', 'Features (one per line)', (card.features || []).join('\n'), 'textarea', true)}
+                            ${getField('priceRanges', 'Prices (one per line)', (card.priceRanges || []).join('\n'), 'textarea', true)}
                         </div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
-                        ${getField('features', 'Features (one per line)', (card.features || []).join('\n'), 'textarea', true)}
-                        ${getField('priceRanges', 'Prices (one per line)', (card.priceRanges || []).join('\n'), 'textarea', true)}
-                    </div>
+
                     <div class="admin-detail-card-actions" style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
                         <button class="action-button delete" onclick="deleteService(${catIndex}, ${actualIndex})">Delete Service</button>
                     </div>
