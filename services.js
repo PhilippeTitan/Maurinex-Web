@@ -203,47 +203,34 @@
       enablePanelFocus();
       return;
     }
-    const heroContainer = detailPanel.querySelector('.detail-hero');
-    const heroTitle = document.getElementById('detailTitle');
-    const heroActions = detailPanel.querySelector('.hero-actions');
-
-    // 1. Handle Icon
-    let heroIcon = detailPanel.querySelector('.detail-hero-icon');
-    if (!heroIcon) {
-      heroIcon = document.createElement('div');
-      heroIcon.className = 'detail-hero-icon';
-      heroContainer.prepend(heroIcon);
+    const heroIcon = detailPanel.querySelector('.detail-hero-icon');
+    if (heroIcon) {
+      heroIcon.textContent = data.icon;
+    } else {
+      const heroIconEl = document.createElement('div');
+      heroIconEl.className = 'detail-hero-icon';
+      heroIconEl.textContent = data.icon;
+      detailPanel.querySelector('.detail-hero').insertBefore(heroIconEl, detailPanel.querySelector('.detail-hero h2'));
     }
-    heroIcon.textContent = data.icon;
-
-    // 2. Ensure Title is in the right place
-    if (heroTitle) {
-      heroContainer.appendChild(heroTitle);
+    const heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
+    if (heroSubtitle) {
+      heroSubtitle.textContent = data.subtitle;
+    } else {
+      const subtitleEl = document.createElement('div');
+      subtitleEl.className = 'detail-hero-subtitle';
+      subtitleEl.textContent = data.subtitle;
+      detailPanel.querySelector('.detail-hero').appendChild(subtitleEl);
     }
-
-    // 3. Handle Subtitle
-    let heroSubtitle = detailPanel.querySelector('.detail-hero-subtitle');
-    if (!heroSubtitle) {
-      heroSubtitle = document.createElement('div');
-      heroSubtitle.className = 'detail-hero-subtitle';
+    const heroDescription = detailPanel.querySelector('.detail-hero-description');
+    if (heroDescription) {
+      heroDescription.textContent = data.description;
+    } else {
+      const descEl = document.createElement('div');
+      descEl.className = 'detail-hero-description';
+      descEl.textContent = data.description;
+      detailPanel.querySelector('.detail-hero').appendChild(descEl);
     }
-    heroSubtitle.textContent = data.subtitle;
-    heroContainer.appendChild(heroSubtitle);
-
-    // 4. Handle Description
-    let heroDesc = detailPanel.querySelector('.detail-hero-description');
-    if (!heroDesc) {
-      heroDesc = document.createElement('div');
-      heroDesc.className = 'detail-hero-description';
-    }
-    heroDesc.textContent = data.description;
-    heroContainer.appendChild(heroDesc);
-
-    // 5. Force Actions to the bottom
-    if (heroActions) {
-      heroContainer.appendChild(heroActions);
-    }
-
+    detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
@@ -389,15 +376,10 @@
         header.appendChild(b);
       }
       art.appendChild(header);
-
-      // START DETAIL BODY WRAPPER
-      const detailBody = document.createElement('div');
-      detailBody.className = 'detail-body';
-
       if (card.description) {
         const p = document.createElement('p');
         p.textContent = card.description;
-        detailBody.appendChild(p);
+        art.appendChild(p);
       }
       if (card.features && card.features.length) {
         const fwrap = document.createElement('div');
@@ -408,7 +390,7 @@
           s.textContent = f;
           fwrap.appendChild(s);
         });
-        detailBody.appendChild(fwrap);
+        art.appendChild(fwrap);
       }
       if (card.pages && card.pages.length) {
         const nested = document.createElement('div');
@@ -468,32 +450,23 @@
           inds.appendChild(d);
         }
         nested.appendChild(inds);
-        detailBody.appendChild(nested);
+        art.appendChild(nested);
         const pagesCount = Math.max(1, sections.length);
         art.dataset.nestedCount = pagesCount;
         art.dataset.nestedIndex = 0;
         if (pagesCount > 1) art.classList.add('has-nested');
       }
-      // PRICE LOGIC: Store for external display (Desktop)
       if (card.priceRanges && card.priceRanges.length) {
-        art.dataset.prices = JSON.stringify(card.priceRanges);
-        
-        // NEW: If mobile, also render it inside the card body
-        const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
-        if (isMobile) {
-            const pb = document.createElement('div');
-            pb.className = 'price-box';
-            card.priceRanges.forEach(r => {
-                const el = document.createElement('div');
-                el.className = 'price-range';
-                el.textContent = r;
-                pb.appendChild(el);
-            });
-            detailBody.appendChild(pb);
-        }
+        const pb = document.createElement('div');
+        pb.className = 'price-box';
+        card.priceRanges.forEach(r => {
+          const el = document.createElement('div');
+          el.className = 'price-range';
+          el.textContent = r;
+          pb.appendChild(el);
+        });
+        art.appendChild(pb);
       }
-      
-      art.appendChild(detailBody);
       wrap.appendChild(art);
     });
     return wrap.outerHTML;
@@ -516,19 +489,6 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
-        
-        // NEW: Update External Price Display
-        const externalPrice = document.getElementById('externalPriceDisplay');
-        if (externalPrice) {
-            const pricesRaw = slide.dataset.prices;
-            if (pricesRaw) {
-                const priceList = JSON.parse(pricesRaw);
-                externalPrice.innerHTML = priceList.join(' | ');
-                externalPrice.style.display = 'block';
-            } else {
-                externalPrice.style.display = 'none';
-            }
-        }
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
       } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {
@@ -608,12 +568,6 @@
   function detailCarouselKeydown(e) {
     const panel = document.getElementById('detailPanel');
     if (!panel || !panel.classList.contains('active')) return;
-
-    // NEW: Disable card switching if focus is inside the scrollable body
-    if (document.activeElement && document.activeElement.closest('.detail-body')) {
-        return; 
-    }
-
     const activeSlide = document.querySelector('#detailContent .detail-card.d-active');
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && activeSlide && activeSlide.classList.contains('has-nested')) {
       e.preventDefault();
@@ -883,36 +837,12 @@
       // Ignore on mobile
       if (document.body.classList.contains('is-mobile')) return;
 
-      // NEW: Trap scroll events inside the .detail-body
-      // If we are over the scrollable area, we allow the natural scroll 
-      // but we EXPLICITLY prevent it from falling through to card navigation.
-      const scrollableBody = e.target.closest('.detail-body');
-      if (scrollableBody) {
-          // Check if the content is actually long enough to scroll
-          const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
-          
-          if (hasScrollableContent) {
-              const isAtTop = scrollableBody.scrollTop === 0;
-              const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
-
-              // If we are not at an edge, just let it scroll naturally
-              if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
-                  return; 
-              }
-              
-              // If we ARE at an edge (top or bottom), we STILL return but we stop the event 
-              // so it doesn't bubble up or trigger the card switch below.
-              e.preventDefault(); 
-              return; 
-          }
-      }
-
       // Ignore if an input-like element is focused
       if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
         return;
       }
 
-      // Prevent page scrolling for actual card navigation
+      // Prevent page scrolling
       e.preventDefault();
 
       // Debounce the scroll event
