@@ -1655,7 +1655,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: scale(0.85) translateY(5%);
+      transform: scale(0.85) translateY(15%);
       transform-origin: center center;
       width: 100%;
       max-width: 1000px;
@@ -1736,6 +1736,17 @@
       font-weight: 700;
       text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
       flex-shrink: 0;
+    }
+
+    .service-card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 0 10px rgba(212, 133, 15, 0.3));
+        transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .service-card-icon {
+        transform: scale(1.1) rotate(5deg);
     }
 
     #servicesTab .service-item {

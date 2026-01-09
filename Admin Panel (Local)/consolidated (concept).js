@@ -241,6 +241,12 @@
       updateHistoryUI(key);
       updateProposeButtonState();
       renderVaultItems();
+
+      // UI Polish: Update Icon Preview in Title if changed
+      if (key.endsWith('.icon')) {
+          const preview = document.getElementById('titleIconPreview');
+          if (preview) preview.textContent = newValueStr;
+      }
     }
 
     function navigateHistory(key, direction) {
@@ -466,6 +472,7 @@
           const actualIdx = serviceDetailsData['en'].indexOf(category);
           return `
           <div class="service-card" data-index="${actualIdx}" onclick="handleCardActivation(${actualIdx})">
+            <div class="service-card-icon" style="font-size: 2rem; margin-bottom: 1rem;">${category.icon || '✦'}</div>
             <div class="service-category">${category.category_title || ''}</div>
             ${(category.services || []).filter(s => s && !s._staged_deleted).map(s => {
                 if ((s.h3 && s.h3.trim() !== '') || (s.summary && s.summary.trim() !== '')) {
@@ -508,11 +515,20 @@
         const category = serviceDetailsData[lang]?.[index];
         if (!category || category._staged_deleted) return;
 
-        openDetailIndex = index;
-        const detailTitleEl = document.getElementById('detailViewTitle');
-        if (detailTitleEl) detailTitleEl.textContent = `Editing: ${category.category_title || category.title}`;
+                openDetailIndex = index;
+
+                const detailTitleEl = document.getElementById('detailViewTitle');
+
+                if (detailTitleEl) {
+
+                    const icon = stagedChanges.get(`serviceDetails.${lang}.${index}.icon`)?.currentValue || category.icon || '✦';
+
+                    detailTitleEl.innerHTML = `<span id="titleIconPreview" style="margin-right: 10px;">${icon}</span> Editing: ${category.category_title || category.title}`;
+
+                }
 
         let fields = [
+            { key: `serviceDetails.${lang}.${index}.icon`, label: 'Category Icon (Emoji)', value: category.icon },
             { key: `serviceDetails.${lang}.${index}.category_title`, label: 'Card Title', value: category.category_title },
             { key: `serviceDetails.${lang}.${index}.title`, label: 'Detail Panel Title', value: category.title },
             { key: `serviceDetails.${lang}.${index}.subtitle`, label: 'Detail Panel Subtitle', value: category.subtitle, type: 'textarea' },
