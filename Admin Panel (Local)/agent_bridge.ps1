@@ -96,7 +96,6 @@ while($true) {
                     } else {
                         $Success = $true; $ForceNewSession = $false
                         
-                        $WasApplied = $false
                         $Pattern = 'VIP_MODIFICATION_REQ:\s*([^\n\r]+)\s*\r?\n+```[a-z]*\s*([\s\S]+?)```'
                         if ($FullText -match $Pattern) {
                             $FilePath = $Matches[1].Trim()
@@ -104,7 +103,6 @@ while($true) {
                             Write-Host ("SYSTEM: Applying surgical update to: " + $FilePath) -ForegroundColor Cyan
                             try {
                                 [System.IO.File]::WriteAllText($FilePath, $NewCode, $Utf8NoBom)
-                                $WasApplied = $true
                                 Write-Host "SYSTEM: Update successful." -ForegroundColor Green
                             } catch {
                                 Write-Host ("ERROR: Write failed: " + $_.Exception.Message) -ForegroundColor Red
