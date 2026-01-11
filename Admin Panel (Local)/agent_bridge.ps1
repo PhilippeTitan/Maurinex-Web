@@ -9,14 +9,14 @@ Set-Location $ProjectRoot
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $False
 
 # Model Management
-$AvailableModels = @("gemini-3-flash-preview", "gemini-3-flash", "gemini-3-pro", "gemini-2.5-flash", "gemini-2.5-pro")
+$AvailableModels = @("gemini-2.0-flash-exp", "gemini-1.5-flash", "gemini-1.5-pro-latest")
 $CurrentModelIndex = 0
 $ForceNewSession = $false
 
 Write-Host "---------------------------------------" -ForegroundColor Magenta
 Write-Host "   MAURINEX VIP AGENT BRIDGE ACTIVE    " -ForegroundColor Magenta
 Write-Host "---------------------------------------" -ForegroundColor Magenta
-Write-Host "[MODE] Surgical Precision / Strict Scope" -ForegroundColor Green
+Write-Host "[MODE] Persona: Senior CLI Engineer" -ForegroundColor Green
 
 $Inbox = Join-Path $PSScriptRoot "shadow_inbox.json"
 $Outbox = Join-Path $PSScriptRoot "shadow_outbox.json"
@@ -32,7 +32,7 @@ function Write-Outbox($replyText) {
     Move-Item -Path $TempFile -Destination $Outbox -Force
 }
 
-Write-Outbox "VIP UPLINK: READY. Surgical Mode Engaged."
+Write-Outbox "VIP UPLINK: READY. Waiting for input..."
 
 while($true) {
     if (Test-Path $Inbox) {
@@ -44,26 +44,59 @@ while($true) {
                 $UserCmd = $Data.command
                 Write-Host ("TASK: " + $UserCmd) -ForegroundColor Cyan
                 
+                # --- SYSTEM PING HANDLER (Instant Reply) ---
+                if ($UserCmd -eq "__SYSTEM_PING__") {
+                    Write-Host "PING RECEIVED. Replying PONG." -ForegroundColor Green
+                    Write-Outbox "__SYSTEM_PONG__"
+                    
+                    # Reset inbox
+                    $Data.status = "processed"
+                    [System.IO.File]::WriteAllText($Inbox, ($Data | ConvertTo-Json), $Utf8NoBom)
+                    if (Test-Path $Inbox) { Remove-Item $Inbox -Force }
+                    continue
+                }
+
                 $Data.status = "processing"
                 [System.IO.File]::WriteAllText($Inbox, ($Data | ConvertTo-Json), $Utf8NoBom)
 
                 Write-Host "VIP Agent is thinking..." -ForegroundColor Yellow
                 
-                # SURGICAL PROTOCOL
-                $Instruction = "You are a Surgical Logic Engine.
-                TASK: $UserCmd. 
-                
-                MANDATORY RULES:
-                1. Read translations/all.js to understand the current file structure.
-                2. Apply ONLY the changes requested in the task.
-                3. IDENTITY PRESERVATION: Do not change a single character (not even whitespace or commas) in any section NOT mentioned in the task.
-                4. LANGUAGE LOCK: 
-                   - 'en' keys -> must be English.
-                   - 'fr' keys -> must be French.
-                   - 'es' keys -> must be Spanish.
-                   NEVER place English text in an 'es' or 'fr' key.
-                5. MODIFICATION: Output the FULL file content in one code block starting with 'VIP_MODIFICATION_REQ: translations/all.js'.
-                6. Any 'helpful' changes to unrelated keys are strictly forbidden."
+                # PERSONA: SENIOR CLI ENGINEER
+                $Instruction = @"
+                You are the Maurinex VIP Agent.
+                PERSONA: Senior Software Engineer (CLI Style).
+                USER INPUT: '$UserCmd'
+
+                --- PROTOCOL ---
+                1. CLASSIFY: Is this a REQUEST FOR INFO (Chat) or a REQUEST TO MODIFY CODE (Action)?
+
+                --- PATH A: CHAT ---
+                - Style: Professional, concise, Markdown-formatted.
+                - Structure: Direct answer -> Brief context (if needed).
+                - Example: 'The server is running on port 3000. usage: `npm start`.'
+
+                --- PATH B: ACTION (Modifying translations/all.js) ---
+                - Context: You are editing 'translations/all.js'.
+                - MANDATORY OUTPUT FORMAT:
+                  1. Brief Plan: 'Applying update to [Section Name]...'
+                  2. The Code Block:
+                     VIP_MODIFICATION_REQ: translations/all.js
+                     ```javascript
+                     // ... FULL VALID FILE CONTENT (NO PLACEHOLDERS) ...
+                     ```
+                  3. Change Summary:
+                     '**Changes Applied:**'
+                     '- [DIFF] key: "Old Value" -> "New Value"'
+                     '- [ADD] key: "New Entry Details"'
+                     '- [DEL] key: "Deleted Entry Details"'
+
+                - RULES:
+                   * PRESERVE INTEGITY: If you output code, it MUST be the full file.
+                   * LANGUAGE LOCK: 'en'=English, 'fr'=French, 'es'=Spanish.
+                   * PRECISION: The Change Summary must reflect EXACTLY what changed in the code block.
+
+                Execute now.
+                "@
                 
                 $Attempts = 0
                 $Success = $false
@@ -97,7 +130,7 @@ while($true) {
 
                         $CleanedLines = $AiOutputArray | Where-Object { $_ -notmatch "Loaded cached credentials|Resuming session|I will now|I will begin" }
                         $ReplyText = $CleanedLines -join "`n"
-                        if ($WasApplied) { $ReplyText = $ReplyText + "`n`n(System: Surgical update applied.)" }
+                        
                         Write-Outbox $ReplyText.Trim()
                         Write-Host "DONE: Response beamed to UI." -ForegroundColor Green
                     }

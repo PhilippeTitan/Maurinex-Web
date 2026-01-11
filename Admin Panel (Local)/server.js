@@ -738,13 +738,30 @@ app.get('/api/terminal/outbox', (req, res) => {
     }
 });
 
-app.post('/api/agent/summon', (req, res) => {
+async function isAgentRunning() {
+    return new Promise((resolve) => {
+        const cmd = `powershell -Command "Get-Process | Where-Object {$_.MainWindowTitle -like '*MAURINEX VIP AGENT BRIDGE*'} | Select-Object -First 1 -ExpandProperty Id"`;
+        exec(cmd, (err, stdout) => {
+            resolve(!!(stdout && stdout.trim()));
+        });
+    });
+}
+
+app.get('/api/agent/status', async (req, res) => {
+    const active = await isAgentRunning();
+    res.json({ active });
+});
+
+app.post('/api/agent/summon', async (req, res) => {
+    if (await isAgentRunning()) {
+        return res.json({ ok: true, status: 'already_active', message: 'Agent bridge is already running.' });
+    }
+
     const summonScript = path.join(__dirname, 'summon_agent.ps1');
     console.log(`[SUMMON] Launching Agent via PS (Hidden): ${summonScript}`);
     
     const { exec } = require('child_process');
-    // Set WindowStyle to Hidden
-    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Hidden"`;
+    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Normal"`;
     
     exec(psCmd, (err) => {
         if (err) console.error('[SUMMON] PowerShell Execution Error:', err);

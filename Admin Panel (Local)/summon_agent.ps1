@@ -7,6 +7,6 @@ Set-Location -Path $ProjectRoot
 
 Write-Host "[SUMMON] Launching VIP Bridge..." -ForegroundColor Magenta
 
-# Launch the Bridge script in a new persistent window (Hidden)
+# Launch the Bridge script in a new persistent window (Normal)
 $BridgeScript = Join-Path $PSScriptRoot "agent_bridge.ps1"
-Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-File", "`"$BridgeScript`"" -WindowStyle Hidden
+Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-File", "`"$BridgeScript`"" -WindowStyle Normal

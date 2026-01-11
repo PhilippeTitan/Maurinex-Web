@@ -30,6 +30,39 @@
         initApp();
     });
 
+    async function checkAgentStatus() {
+        try {
+            const res = await fetch('/api/agent/status');
+            const data = await res.json();
+            const btn = document.getElementById('headerSummonBtn');
+            const sidebar = document.querySelector('.terminal-sidebar');
+            
+            if (data.active) {
+                if (btn) {
+                    btn.classList.remove('summon-starting', 'summon-inactive');
+                    btn.classList.add('summon-active');
+                    btn.innerText = 'Agent Online';
+                    btn.disabled = true;
+                }
+                if (sidebar) sidebar.classList.add('active-ai');
+                isGeminiActive = true;
+            } else {
+                // Only reset if we aren't currently waiting for it to start
+                if (btn && !btn.classList.contains('summon-starting')) {
+                    btn.classList.remove('summon-active', 'summon-starting');
+                    btn.classList.add('summon-inactive');
+                    btn.innerText = '[+] Call Agent';
+                    btn.disabled = false;
+                }
+                // We don't hide the sidebar automatically to avoid annoyance, 
+                // but we flag the state
+                isGeminiActive = false;
+            }
+        } catch (e) {
+            console.error('Agent heartbeat failed', e);
+        }
+    }
+
     async function initApp() {
         const urlParams = new URLSearchParams(window.location.search);
         const isHardRefresh = urlParams.has('hard-refresh');
@@ -64,10 +97,12 @@
 
         renderTerminal();
         updateMetricsUI();
+        checkAgentStatus(); // Initial check
         setupTabs();
-        setupDeviceClass(); // Initialize device responsiveness helper
+        setupDeviceClass(); 
         
         setInterval(updateMetricsUI, 5000);
+        setInterval(checkAgentStatus, 5000); // Poll agent status
         document.addEventListener('keydown', handleGlobalKeyboard);
     }
 
@@ -335,15 +370,90 @@
             } else {
                 const oldVal = (change.originalValue && String(change.originalValue).trim() !== "") ? change.originalValue : '(empty)';
                 const newVal = Array.isArray(change.currentValue) ? change.currentValue.join(' | ') : change.currentValue;
-                deltaHtml = `<span class="delta-old">${oldVal}</span> <span class="delta-arrow">➔</span> <span class="delta-new">${newVal}</span>`;
+                deltaHtml = `<span class="delta-old">${oldVal.substring(0, 15)}${oldVal.length>15?'...':''}</span> <span class="delta-arrow">➔</span> <span class="delta-new">${newVal.substring(0, 15)}${newVal.length>15?'...':''}</span>`;
             }
 
             return `
-                <div class="vault-item">
-                    <span class="vault-item-key">${prettyKey}</span>
-                    <div class="vault-item-delta">${deltaHtml}</div>
+                <div class="vault-item" onclick="jumpToChange('${change.key}')" title="Click to jump to this field">
+                    <div style="flex: 1;">
+                        <span class="vault-item-key">${prettyKey}</span>
+                        <div class="vault-item-delta">${deltaHtml}</div>
+                    </div>
+                    <button class="vault-undo-btn" onclick="event.stopPropagation(); undoChange('${change.key}')" title="Undo this change">↺</button>
                 </div>`;
         }).join('');
+    }
+
+    function undoChange(key) {
+        if (!stagedChanges.has(key)) return;
+        
+        stagedChanges.delete(key);
+        
+        // Refresh UI components to reflect revert
+        updateProposeButtonState();
+        renderVaultItems();
+        
+        // If we are currently looking at this field, refresh the editor
+        if (document.getElementById('servicesTab').classList.contains('active')) {
+            renderServicesEditor();
+            if (detailPanel.classList.contains('active') && openDetailIndex !== null) {
+                // Re-render modal to show reverted state
+                openDetail(openDetailIndex);
+            }
+        } else if (document.getElementById('controlWorkspace')?.classList.contains('active')) {
+            // Find which section we are in and re-render
+            const visibleSection = document.getElementById('activeSectionTitle').innerText.split(' ')[0].toLowerCase();
+            renderSectionEditor(visibleSection);
+        }
+    }
+
+    function jumpToChange(key) {
+        const vault = document.getElementById('historyVaultDropdown');
+        if (vault) vault.classList.remove('active');
+
+        // Logic to determine destination
+        if (key.startsWith('serviceDetails')) {
+            // Switch to services tab
+            document.querySelector('[data-tab="services"]').click();
+            
+            // Parse Index: serviceDetails.en[0]...
+            const match = key.match(/\[(\d+)\]/);
+            if (match) {
+                const catIndex = parseInt(match[1]);
+                openDetail(catIndex);
+                
+                // Wait for modal render then scroll
+                setTimeout(() => {
+                    const elId = key.replace(/[\[\].]/g, '_');
+                    const target = document.getElementById(elId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        target.parentElement.classList.add('pulse-highlight');
+                        setTimeout(() => target.parentElement.classList.remove('pulse-highlight'), 1000);
+                    }
+                }, 300);
+            }
+        } else if (key.startsWith('translations')) {
+            // Switch to control tab
+            document.querySelector('[data-tab="control"]').click();
+            
+            // Map key to section
+            let section = 'home';
+            if (key.includes('about.')) section = 'about';
+            if (key.includes('contact.')) section = 'contact';
+            
+            focusControlSection(section);
+            
+            setTimeout(() => {
+                const elId = key.replace(/[\[\].]/g, '_');
+                const target = document.getElementById(elId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    target.parentElement.classList.add('pulse-highlight');
+                    setTimeout(() => target.parentElement.classList.remove('pulse-highlight'), 1000);
+                }
+            }, 300);
+        }
     }
 
     async function discardAllChanges() {
@@ -1011,30 +1121,83 @@
 
     async function summonAgent() {
         const btn = document.getElementById('headerSummonBtn');
+        
+        // 1. Check if already running first
+        const statusRes = await fetch('/api/agent/status');
+        const statusData = await statusRes.json();
+        
         if (btn) {
             btn.classList.remove('summon-inactive');
             btn.classList.add('summon-starting');
-            btn.innerText = 'Agent Starting...';
+            btn.innerText = 'Handshaking...';
         }
 
-        terminalLines.push({ type: 'info', text: 'Initiating summon sequence...' });
-        renderTerminal(true);
-        
-        try {
-            const res = await fetch('/api/agent/summon', { method: 'POST' });
-            const data = await res.json();
-            if (data.ok) {
-                terminalLines.push({ type: 'success', text: '✅ Summon command sent. Waiting for Agent to respond...' });
-            }
-        } catch (e) {
-            terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
-            if (btn) {
-                btn.classList.remove('summon-starting');
-                btn.classList.add('summon-inactive');
-                btn.innerText = 'Call Agent';
+        if (statusData.active) {
+            terminalLines.push({ type: 'info', text: '📡 Process detected. Verifying logic loop...' });
+            renderTerminal(true);
+            // Fall through to handshake logic below
+        } else {
+            terminalLines.push({ type: 'info', text: 'Initiating summon sequence (Cold Start)...' });
+            renderTerminal(true);
+            try {
+                await fetch('/api/agent/summon', { method: 'POST' });
+            } catch (e) {
+                terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
+                return; // Stop if summon fails
             }
         }
-        renderTerminal(true);
+
+        // 2. Perform Active Handshake (Ping)
+        // Wait small delay for process to spin up if cold start
+        setTimeout(async () => {
+             // Send PING via the standard agent channel
+             // We manually inject this into the shadow inbox via our API
+             await fetch('/api/terminal/agent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ command: '__SYSTEM_PING__' })
+            });
+            
+            // The polling loop (executeTerminalCommand logic) isn't running for this specific call,
+            // so we start a temporary poller just for the handshake
+            let attempts = 0;
+            const handshakeInterval = setInterval(async () => {
+                attempts++;
+                if (attempts > 20) { // Timeout after 20s
+                    clearInterval(handshakeInterval);
+                    terminalLines.push({ type: 'error', text: '❌ Handshake Timeout. Agent Unresponsive.' });
+                    renderTerminal(true);
+                    if (btn) {
+                        btn.classList.remove('summon-starting');
+                        btn.classList.add('summon-inactive');
+                        btn.innerText = 'Call Agent';
+                    }
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/api/terminal/outbox');
+                    const data = await res.json();
+                    
+                    if (data.status === 'replied' && data.reply.includes('__SYSTEM_PONG__')) {
+                        clearInterval(handshakeInterval);
+                        terminalLines.push({ type: 'success', text: '✅ Uplink Secure: Handshake Verified.' });
+                        renderTerminal(true);
+                        
+                        // Force status active
+                        if (btn) {
+                            btn.classList.remove('summon-starting', 'summon-inactive');
+                            btn.classList.add('summon-active');
+                            btn.innerText = 'Agent Online';
+                            btn.disabled = true;
+                        }
+                        document.querySelector('.terminal-sidebar')?.classList.add('active-ai');
+                        isGeminiActive = true;
+                    }
+                } catch(e) {}
+            }, 1000);
+
+        }, 2000);
     }
 
     function updateRawStream(data) {
