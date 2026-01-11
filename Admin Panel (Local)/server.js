@@ -12,8 +12,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Unique ID for this server instance
+const bootId = Date.now().toString();
+
 // Serve static files from the current directory
 app.use(express.static(__dirname));
+
+app.get('/api/system/info', (req, res) => {
+  res.json({ bootId });
+});
 
 // Serve the main HTML file
 app.get('/', (req, res) => {
@@ -801,6 +808,8 @@ app.get('/api/terminal/outbox', (req, res) => {
     }
 });
 
+let backendIsSummoning = false;
+
 async function isAgentRunning() {
     return new Promise((resolve) => {
         const cmd = `powershell -Command "Get-Process | Where-Object {$_.MainWindowTitle -like '*MAURINEX VIP AGENT BRIDGE*'} | Select-Object -First 1 -ExpandProperty Id"`;
@@ -816,9 +825,17 @@ app.get('/api/agent/status', async (req, res) => {
 });
 
 app.post('/api/agent/summon', async (req, res) => {
+    if (backendIsSummoning) {
+        return res.json({ ok: true, status: 'summon_in_progress', message: 'Agent is already starting...' });
+    }
+
     if (await isAgentRunning()) {
         return res.json({ ok: true, status: 'already_active', message: 'Agent bridge is already running.' });
     }
+
+    backendIsSummoning = true;
+    // Auto-reset lock after 10 seconds (fail-safe)
+    setTimeout(() => { backendIsSummoning = false; }, 10000);
 
     const summonScript = path.join(__dirname, 'summon_agent.ps1');
     console.log(`[SUMMON] Launching Agent via PS (Hidden): ${summonScript}`);
@@ -827,7 +844,10 @@ app.post('/api/agent/summon', async (req, res) => {
     const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Hidden"`;
     
     exec(psCmd, (err) => {
-        if (err) console.error('[SUMMON] PowerShell Execution Error:', err);
+        if (err) {
+            console.error('[SUMMON] PowerShell Execution Error:', err);
+            backendIsSummoning = false;
+        }
     });
     
     res.json({ ok: true, status: 'summoning_initiated' });

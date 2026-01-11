@@ -27,6 +27,24 @@
     // Agent State
     let isSummoning = false;
 
+    async function syncSystemBoot() {
+        try {
+            const res = await fetch('/api/system/info');
+            const data = await res.json();
+            const lastBoot = localStorage.getItem('lastBootId');
+            
+            if (data.bootId && data.bootId !== lastBoot) {
+                // Server has restarted! Clear terminal logs.
+                terminalLines = [];
+                localStorage.removeItem('terminalHistory');
+                localStorage.setItem('lastBootId', data.bootId);
+                console.log('[SYSTEM] Backend restart detected. Terminal cleared.');
+            }
+        } catch (e) {
+            console.warn('[SYSTEM] Failed to sync boot ID');
+        }
+    }
+
     function saveStagedChanges() {
         const serializable = Array.from(stagedChanges.entries());
         localStorage.setItem('adminStagedChanges', JSON.stringify(serializable));
@@ -98,9 +116,8 @@
         const urlParams = new URLSearchParams(window.location.search);
         const isHardRefresh = urlParams.has('hard-refresh');
 
-        loadTerminalHistory(); // Restore logs
-
-        // Fetch fresh data from server immediately on load
+        await syncSystemBoot(); // Check for backend restart
+        loadTerminalHistory(); // Restore logs if valid
         await refreshDataFromDisk(isHardRefresh);
         
         loadStagedChanges(); // Restore work-in-progress
