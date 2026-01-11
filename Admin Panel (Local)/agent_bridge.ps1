@@ -195,17 +195,35 @@ while($true) {
                     } else {
                         $Success = $true; $ForceNewSession = $false
                         
-                        $Pattern = 'VIP_MODIFICATION_REQ:\s*([^\n\r]+)\s*\r?\n+```[a-z]*\s*([\s\S]+?)```'
-                        if ($FullText -match $Pattern) {
-                            $FilePath = $Matches[1].Trim()
-                            $NewCode = $Matches[2].Trim()
-                            Write-Host ("SYSTEM: Applying surgical update to: " + $FilePath) -ForegroundColor Cyan
+                        # --- NEW: JSON PATCH LOGIC ---
+                        $PatchPattern = 'VIP_PATCH_REQ:\s*\r?\n+```json\s*([\s\S]+?)```'
+                        
+                        if ($FullText -match $PatchPattern) {
+                            $JsonContent = $Matches[1].Trim()
+                            Write-Host "SYSTEM: Detect Patch Request. Payload size: $($JsonContent.Length) chars." -ForegroundColor Cyan
+                            
                             try {
-                                [System.IO.File]::WriteAllText($FilePath, $NewCode, $Utf8NoBom)
-                                Write-Host "SYSTEM: Update successful." -ForegroundColor Green
+                                # Validate JSON in PowerShell before sending
+                                $Payload = $JsonContent | ConvertFrom-Json
+                                
+                                # Send to Backend API
+                                $Body = @{ patches = $Payload } | ConvertTo-Json -Depth 10
+                                $Uri = "http://localhost:3000/api/patch-translations"
+                                
+                                $ApiResponse = Invoke-RestMethod -Uri $Uri -Method Post -Body $Body -ContentType "application/json"
+                                
+                                if ($ApiResponse.success) {
+                                    Write-Host "SYSTEM: Patch applied successfully via Server API." -ForegroundColor Green
+                                    Write-Host ("GIT: " + $ApiResponse.git.output) -ForegroundColor DarkGray
+                                } else {
+                                    Write-Host ("ERROR: Server rejected patch: " + $ApiResponse.error) -ForegroundColor Red
+                                }
                             } catch {
-                                Write-Host ("ERROR: Write failed: " + $_.Exception.Message) -ForegroundColor Red
+                                Write-Host ("ERROR: Patch processing failed: " + $_.Exception.Message) -ForegroundColor Red
                             }
+                        } else {
+                            # Fallback or Chat - No patch found
+                            # Write-Host "DEBUG: No patch block found." -ForegroundColor DarkGray
                         }
 
                         $CleanedLines = $AiOutputArray | Where-Object { $_ -notmatch "Loaded cached credentials|Resuming session|I will now|I will begin" }

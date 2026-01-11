@@ -313,7 +313,70 @@ async function gitPushChanges() {
 
 }
 
+// --- NEW: Bulk Patch Endpoint for AI Agent ---
+app.post('/api/patch-translations', async (req, res) => {
+  try {
+    console.log('---[/api/patch-translations] Received bulk patch---');
+    const { patches } = req.body; // Expects { "key": "value", "key2": "val2" }
 
+    if (!patches || Object.keys(patches).length === 0) {
+      return res.status(400).json({ error: 'No patches provided' });
+    }
+
+    const allJsPath = path.join(__dirname, '..', 'translations', 'all.js');
+    let allJsContent = fs.readFileSync(allJsPath, 'utf8');
+
+    const objectStartString = 'window.MaurinexTranslations = ';
+    const startIndex = allJsContent.indexOf(objectStartString);
+    const lastBraceIndex = allJsContent.lastIndexOf('}');
+    
+    if (startIndex === -1 || lastBraceIndex === -1) {
+      return res.status(500).json({ error: 'Could not parse all.js' });
+    }
+
+    const objectString = allJsContent.substring(startIndex + objectStartString.length, lastBraceIndex + 1);
+    let translationsObject = JSON.parse(objectString);
+
+    // Apply all patches
+    let applyCount = 0;
+    Object.entries(patches).forEach(([fullKey, value]) => {
+        // Special handling for legacy "translations.en.key" vs "serviceDetails..."
+        // The setNestedValue function handles dot notation perfectly.
+        setNestedValue(translationsObject, fullKey, value);
+        applyCount++;
+    });
+
+    const updatedTranslationsString = JSON.stringify(translationsObject, null, 2);
+    const newAllJsContent = `window.MaurinexTranslations = ${updatedTranslationsString};`;
+    
+    const backupPath = allJsPath + '.bak';
+    const tempPath = allJsPath + '.tmp';
+
+    try {
+        if (fs.existsSync(allJsPath)) fs.copyFileSync(allJsPath, backupPath);
+        fs.writeFileSync(tempPath, newAllJsContent, 'utf8');
+        fs.renameSync(tempPath, allJsPath);
+        
+        // AUTO PUSH TO GITHUB
+        const gitStatus = await gitPushChanges();
+        
+        res.json({ 
+            success: true, 
+            message: `Successfully applied ${applyCount} patches.`,
+            git: gitStatus
+        });
+    } catch (writeError) {
+        if (fs.existsSync(backupPath)) fs.copyFileSync(backupPath, allJsPath);
+        res.status(500).json({ error: 'Failed to save changes' });
+    } finally {
+        if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath);
+    }
+
+  } catch (error) {
+    console.error('Error in /api/patch-translations:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
 
 app.post('/api/commitTranslation', async (req, res) => {
 
