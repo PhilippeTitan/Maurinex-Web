@@ -429,7 +429,7 @@
             "_is_new": true
           }
         ],
-        "subtitle": "Informe de inspecci�n de hardware\nLe chat dans larbre.",
+        "subtitle": "Informe de inspección de hardware\nLe chat dans larbre.",
         "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
       },
       {
