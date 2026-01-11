@@ -83,11 +83,12 @@ while($true) {
                 
                                 $Attempts = 0
                 $Success = $false
-                while ($Attempts -lt $AvailableModels.Count -and $Success -eq $false) {
-                    $ModelName = $AvailableModels[$CurrentModelIndex]
-                    $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.ps1"
+                while ($Attempts -lt 1 -and $Success -eq $false) {
+                    # REMOVED MODEL LOOP: We rely on Global CLI default
+                    $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.cmd"
                     
-                    $AiOutputArray = if ($ForceNewSession) { & $GeminiGlobal -m $ModelName "$Instruction" } else { & $GeminiGlobal -m $ModelName --resume latest "$Instruction" }
+                    # Call without -m flag to use default/auto config
+                    $AiOutputArray = if ($ForceNewSession) { & $GeminiGlobal "$Instruction" } else { & $GeminiGlobal --resume latest "$Instruction" }
                     $FullText = $AiOutputArray -join "`n"
 
                     if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
