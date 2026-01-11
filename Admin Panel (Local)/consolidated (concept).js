@@ -86,7 +86,10 @@
             const btn = document.getElementById('headerSummonBtn');
             const sidebar = document.querySelector('.terminal-sidebar');
             
-            if (data.active) {
+            // Check if terminal history shows a previous successful handshake in this session
+            const hasSuccessfulHandshake = terminalLines.some(l => l.text && l.text.includes('Handshake Verified'));
+
+            if (data.active && hasSuccessfulHandshake) {
                 if (btn) {
                     btn.classList.remove('summon-starting', 'summon-inactive');
                     btn.classList.add('summon-active');
@@ -95,6 +98,15 @@
                 }
                 if (sidebar) sidebar.classList.add('active-ai');
                 isGeminiActive = true;
+            } else if (data.active && !hasSuccessfulHandshake) {
+                // Process exists but we haven't handshaked in this browser session yet
+                if (btn && !btn.classList.contains('summon-starting')) {
+                    btn.classList.remove('summon-active');
+                    btn.classList.add('summon-inactive');
+                    btn.innerText = '[!] Reconnect Agent';
+                    btn.disabled = false;
+                }
+                isGeminiActive = false;
             } else {
                 // Only reset if we aren't currently waiting for it to start
                 if (btn && !btn.classList.contains('summon-starting')) {
@@ -103,8 +115,6 @@
                     btn.innerText = '[+] Call Agent';
                     btn.disabled = false;
                 }
-                // We don't hide the sidebar automatically to avoid annoyance, 
-                // but we flag the state
                 isGeminiActive = false;
             }
         } catch (e) {
