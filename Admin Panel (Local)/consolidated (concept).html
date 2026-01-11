@@ -116,7 +116,7 @@
                     <button class="ctrl-mini-btn" onclick="sendFromSidebar('docker start libretranslate', 'direct')" title="Start Libre">🚀 Start Libre</button>
                     <button class="ctrl-mini-btn" onclick="checkAndResumeLibre()" title="Libre Status">🔍 Status</button>
                     <button class="ctrl-mini-btn" onclick="sendFromSidebar('docker stop libretranslate', 'direct')" title="Stop Libre">🛑 Stop Libre</button>
-                    <button class="ctrl-mini-btn" onclick='sendFromSidebar("taskkill /IM \"Docker Desktop.exe\" /F", "direct")' title="Kill Docker">💀 Kill Docker</button>
+                    <button class="ctrl-mini-btn" onclick="showKillPrompt()" title="Kill Instance">💀 Kill Instance</button>
                 </div>
 
                 <div class="terminal-input-line">
@@ -134,6 +134,19 @@
             </div>
         </div>
       </section>
+
+      <!-- Kill Instance Prompt -->
+      <div id="killPromptBackdrop" class="modal-backdrop" onclick="hideKillPrompt()"></div>
+      <div id="killPromptModal" class="kill-prompt-modal">
+          <div class="kill-prompt-header">Terminate Instance</div>
+          <p style="margin-bottom: 1.5rem; color: #a1a1aa; font-size: 0.9rem;">Select which systems to forcefully shut down:</p>
+          <div class="kill-options">
+              <button class="kill-opt-btn" onclick="killSelection('docker')">🐳 Kill Docker</button>
+              <button class="kill-opt-btn" onclick="killSelection('ai')">🤖 Kill AI Agent</button>
+              <button class="kill-opt-btn both" onclick="killSelection('both')">🔥 Kill Both</button>
+          </div>
+          <button class="kill-cancel-link" onclick="hideKillPrompt()">Cancel</button>
+      </div>
 
       <!-- METRICS TAB -->
       <section id="metricsTab" class="tab-content">

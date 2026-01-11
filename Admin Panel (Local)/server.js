@@ -853,6 +853,14 @@ app.post('/api/agent/summon', async (req, res) => {
     res.json({ ok: true, status: 'summoning_initiated' });
 });
 
+app.post('/api/agent/kill', async (req, res) => {
+    const cmd = `powershell -Command "Get-Process | Where-Object {$_.MainWindowTitle -like '*MAURINEX VIP AGENT BRIDGE*'} | Stop-Process -Force"`;
+    exec(cmd, (err) => {
+        // We don't strictly check for error because if the process isn't there, it 'fails' but the outcome is the same
+        res.json({ ok: true, message: 'Agent termination signal sent.' });
+    });
+});
+
 const START_PORT = parseInt(process.env.PORT, 10) || 3000;
 
 function tryListen(port, maxAttempts = 10) {

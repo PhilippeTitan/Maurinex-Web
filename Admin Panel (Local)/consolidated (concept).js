@@ -1219,13 +1219,16 @@
         if (statusData.active) {
             terminalLines.push({ type: 'info', text: '📡 Process detected. Verifying logic loop...' });
             renderTerminal(true);
+            updateRawStream({ activity: "Existing process detected. Verifying..." });
         } else {
             terminalLines.push({ type: 'info', text: 'Initiating summon sequence (Cold Start)...' });
             renderTerminal(true);
+            updateRawStream({ activity: "Cold Start: Summoning Agent..." });
             try {
                 await fetch('/api/agent/summon', { method: 'POST' });
             } catch (e) {
                 terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
+                updateRawStream({ activity: "ERROR: Summon command failed." });
                 isSummoning = false;
                 if (btn) btn.disabled = false;
                 return; // Stop if summon fails
@@ -1237,6 +1240,7 @@
         setTimeout(async () => {
              // Send PING via the standard agent channel
              // We manually inject this into the shadow inbox via our API
+             updateRawStream({ activity: "Sending Handshake Ping..." });
              await fetch('/api/terminal/agent', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1291,6 +1295,9 @@
         }, 2000);
     }
 
+    let thinkingStartTime = null;
+    let thinkingInterval = null;
+
     function updateRawStream(data) {
         const stream = document.getElementById('rawStreamContent');
         if (!stream) return;
@@ -1305,9 +1312,42 @@
             isGeminiActive = true;
         }
 
+        const time = new Date().toLocaleTimeString();
+
+        // 1. Handle "Thinking" state with timer
+        if (data.activity && data.activity.includes("thinking")) {
+            if (!thinkingStartTime) {
+                thinkingStartTime = Date.now();
+                const line = document.createElement('div');
+                line.className = 'stream-line thinking-line';
+                line.id = 'activeThinkingLine';
+                line.innerHTML = `<span style="color: #71717a;">[${time}]</span> <span style="color: #ffd700;">➜</span> VIP Agent is thinking... <span class="thinking-timer" style="color: var(--gold); font-weight: 800;">[0s]</span>`;
+                stream.appendChild(line);
+                
+                thinkingInterval = setInterval(() => {
+                    const elapsed = Math.floor((Date.now() - thinkingStartTime) / 1000);
+                    const timerEl = document.querySelector('#activeThinkingLine .thinking-timer');
+                    if (timerEl) timerEl.innerText = `[${elapsed}s]`;
+                }, 1000);
+            }
+            stream.scrollTop = stream.scrollHeight;
+            return;
+        }
+
+        // 2. Clear thinking state if a new different activity or reply arrives
+        if (thinkingStartTime && (data.status === 'replied' || (data.activity && !data.activity.includes("thinking")))) {
+            clearInterval(thinkingInterval);
+            const timerEl = document.querySelector('#activeThinkingLine .thinking-timer');
+            if (timerEl) timerEl.style.opacity = "0.5"; // Dim the final time
+            
+            thinkingStartTime = null;
+            thinkingInterval = null;
+            const activeLine = document.getElementById('activeThinkingLine');
+            if (activeLine) activeLine.id = ''; // Unset ID so next thinking starts fresh
+        }
+
         const line = document.createElement('div');
         line.className = 'stream-line';
-        const time = new Date().toLocaleTimeString();
 
         if (data.activity) {
             line.innerHTML = `<span style="color: #71717a;">[${time}]</span> <span style="color: #4ade80;">➜</span> ${data.activity}`;
@@ -1525,3 +1565,46 @@
     };
 
     function destroyDetailCarousel() { }
+
+    // --- 11. KILL INSTANCE LOGIC ---
+    function showKillPrompt() {
+        document.getElementById('killPromptBackdrop').classList.add('active');
+        document.getElementById('killPromptModal').classList.add('active');
+    }
+
+    function hideKillPrompt() {
+        document.getElementById('killPromptBackdrop').classList.remove('active');
+        document.getElementById('killPromptModal').classList.remove('active');
+    }
+
+    async function killSelection(choice) {
+        hideKillPrompt();
+        
+        const commands = {
+            docker: { endpoint: '/api/terminal/run', body: { command: 'taskkill /IM "Docker Desktop.exe" /F' }, label: 'DOCKER' },
+            ai: { endpoint: '/api/agent/kill', body: {}, label: 'AI AGENT' }
+        };
+
+        const processKill = async (type) => {
+            const cmd = commands[type];
+            terminalLines.push({ type: 'info', text: `💀 Terminating ${cmd.label} Instance...` });
+            renderTerminal(true);
+            try {
+                await fetch(cmd.endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(cmd.body)
+                });
+                terminalLines.push({ type: 'success', text: `✅ ${cmd.label} terminated.` });
+            } catch (e) {
+                terminalLines.push({ type: 'error', text: `Failed to kill ${cmd.label}.` });
+            }
+            renderTerminal(true);
+        };
+
+        if (choice === 'docker' || choice === 'both') await processKill('docker');
+        if (choice === 'ai' || choice === 'both') await processKill('ai');
+        
+        // Refresh status after kill
+        setTimeout(checkAgentStatus, 2000);
+    }
