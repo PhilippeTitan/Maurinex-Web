@@ -19,15 +19,21 @@ Write-Host "[MODE] Persona: Senior CLI Engineer" -ForegroundColor Green
 $Inbox = Join-Path $PSScriptRoot "shadow_inbox.json"
 $Outbox = Join-Path $PSScriptRoot "shadow_outbox.json"
 
-function Write-Outbox($replyText) {
+function Write-Outbox($replyText, $status = "replied", $activity = $null) {
     $Output = @{
-        status = "replied"
+        status = $status
         reply = $replyText
+        activity = $activity
         timestamp = (Get-Date).ToString("o")
     } | ConvertTo-Json
     $TempFile = $Outbox + ".tmp"
     [System.IO.File]::WriteAllText($TempFile, $Output, $Utf8NoBom)
     Move-Item -Path $TempFile -Destination $Outbox -Force
+}
+
+function Write-Activity($msg) {
+    Write-Host "[ACTIVITY] $msg" -ForegroundColor Cyan
+    Write-Outbox "" "activity" $msg
 }
 
 Write-Outbox "VIP UPLINK: READY. Waiting for input..."
@@ -40,11 +46,11 @@ while($true) {
             
             if ($Data.status -eq "awaiting_agent") {
                 $UserCmd = $Data.command
-                Write-Host ("TASK: " + $UserCmd) -ForegroundColor Cyan
+                Write-Activity "Processing Task: $UserCmd"
                 
                 # --- SYSTEM PING HANDLER (Instant Reply) ---
                 if ($UserCmd -eq "__SYSTEM_PING__") {
-                    Write-Host "PING RECEIVED. Replying PONG." -ForegroundColor Green
+                    Write-Activity "Replying PONG."
                     Write-Outbox "__SYSTEM_PONG__"
                     
                     # Reset inbox
@@ -57,7 +63,7 @@ while($true) {
                 $Data.status = "processing"
                 [System.IO.File]::WriteAllText($Inbox, ($Data | ConvertTo-Json), $Utf8NoBom)
 
-                Write-Host "VIP Agent is thinking..." -ForegroundColor Yellow
+                Write-Activity "VIP Agent is thinking..."
                 
                 # PERSONA: SENIOR CLI ENGINEER
                 $InstructionPath = Join-Path $PSScriptRoot "agent_instruction.txt"
@@ -72,7 +78,7 @@ while($true) {
                 # DETECT HEAVY TASK (Force fresh session for reliability)
                 $IsHeavyTask = ($UserCmd -match "VIP_COMMIT_REQUEST")
                 if ($IsHeavyTask) {
-                    Write-Host "HEAVY TASK DETECTED: Forcing fresh session context." -ForegroundColor Magenta
+                    Write-Activity "Heavy task detected. Starting fresh session."
                 }
 
                 # WRITE INSTRUCTION TO FILE FOR PIPING (Avoids CLI Arg limits)
@@ -83,50 +89,45 @@ while($true) {
                 
                 # PIPING EXECUTION:
                 if ($IsHeavyTask -or $ForceNewSession) {
-                    # No resume (Fresh context)
                     $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo
                 } else {
-                    # Resume session
                     $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --resume latest
                 }
                 
                 $FullText = $AiOutputArray -join "`n"
                 
                 # --- DEBUG: VIEW RAW RESPONSE ---
-                Write-Host "--- [DEBUG] RAW AI RESPONSE START ---" -ForegroundColor DarkGray
-                Write-Host $FullText -ForegroundColor DarkGray
-                Write-Host "--- [DEBUG] RAW AI RESPONSE END ---" -ForegroundColor DarkGray
+                # Write-Host "--- [DEBUG] RAW AI RESPONSE --- " -ForegroundColor DarkGray
 
                 if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
-                    Write-Host "Falling back..." -ForegroundColor Cyan
+                    Write-Activity "API Error detected. Model failed."
                 } else {
                     # --- NEW: JSON PATCH LOGIC ---
                     $PatchPattern = 'VIP_PATCH_REQ:\s*\r?\n+```json\s*([\s\S]+?)```'
                     
                     if ($FullText -match $PatchPattern) {
+                        Write-Activity "Parsing JSON Patch..."
                         $JsonContent = $Matches[1].Trim()
-                        Write-Host "SYSTEM: Detect Patch Request. Payload size: $($JsonContent.Length) chars." -ForegroundColor Cyan
                         
                         try {
                             # Validate JSON in PowerShell before sending
                             $Payload = $JsonContent | ConvertFrom-Json
                             
+                            Write-Activity "Applying patch to server..."
                             # Send to Backend API with FORCED UTF-8
                             $Body = @{ patches = $Payload } | ConvertTo-Json -Depth 10
                             $Uri = "http://localhost:3000/api/patch-translations"
                             
-                            # Standard trick to force UTF-8 in Invoke-RestMethod (PS 5.1)
                             $BodyBytes = [System.Text.Encoding]::UTF8.GetBytes($Body)
                             $ApiResponse = Invoke-RestMethod -Uri $Uri -Method Post -Body $BodyBytes -ContentType "application/json; charset=utf-8"
                             
                             if ($ApiResponse.success) {
-                                Write-Host "SYSTEM: Patch applied successfully via Server API." -ForegroundColor Green
-                                Write-Host ("GIT: " + $ApiResponse.git.output) -ForegroundColor DarkGray
+                                Write-Activity "Patch applied. Git push initiated."
                             } else {
-                                Write-Host ("ERROR: Server rejected patch: " + $ApiResponse.error) -ForegroundColor Red
+                                Write-Activity "ERROR: Server rejected patch."
                             }
                         } catch {
-                            Write-Host ("ERROR: Patch processing failed: " + $_.Exception.Message) -ForegroundColor Red
+                            Write-Activity "ERROR: Patch processing failed."
                         }
                     }
 
@@ -134,7 +135,7 @@ while($true) {
                     $ReplyText = $CleanedLines -join "`n"
                     
                     Write-Outbox $ReplyText.Trim()
-                    Write-Host "DONE: Response beamed to UI." -ForegroundColor Green
+                    Write-Activity "Response sent to UI."
                 }
                 if (Test-Path $Inbox) { Remove-Item $Inbox -Force }
             }

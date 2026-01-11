@@ -109,6 +109,16 @@
                 <div id="terminalContent" class="terminal-content">
                   <div class="terminal-line system-msg">[UPLINK STATUS] WAITING FOR SUMMONS</div>
                 </div>
+
+                <!-- COMPACT SYSTEM CONTROLS -->
+                <div class="terminal-controls-bar">
+                    <button class="ctrl-mini-btn" onclick='sendFromSidebar("C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe", "elevated")' title="Start Docker">🐳 Start Docker</button>
+                    <button class="ctrl-mini-btn" onclick="sendFromSidebar('docker start libretranslate', 'direct')" title="Start Libre">🚀 Start Libre</button>
+                    <button class="ctrl-mini-btn" onclick="checkAndResumeLibre()" title="Libre Status">🔍 Status</button>
+                    <button class="ctrl-mini-btn" onclick="sendFromSidebar('docker stop libretranslate', 'direct')" title="Stop Libre">🛑 Stop Libre</button>
+                    <button class="ctrl-mini-btn" onclick='sendFromSidebar("taskkill /IM \"Docker Desktop.exe\" /F", "direct")' title="Kill Docker">💀 Kill Docker</button>
+                </div>
+
                 <div class="terminal-input-line">
                     <span class="terminal-prompt">AGENT@VIP:~$</span>
                     <input type="text" id="terminalInput" placeholder="Send command to the Agent..." autocomplete="off">
@@ -123,52 +133,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- MANAGER SIDEBAR (AI SHORTCUTS) -->
-        <aside class="manager-sidebar terminal-sidebar initial-hidden">
-          <h4 class="sidebar-title">System Control</h4>
-          <div class="cmd-list">
-            <button class="command-btn" onclick='sendFromSidebar("C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe", "elevated")'>
-              <div class="cmd-line">
-                <span class="cmd-prompt">(#)</span>
-                <span class="cmd-text">Start Docker</span>
-              </div>
-              <span class="cmd-desc">Launch Docker (Admin)</span>
-            </button>
-
-            <button class="command-btn" onclick="sendFromSidebar('docker start libretranslate', 'direct')">
-              <div class="cmd-line">
-                <span class="cmd-prompt">(#)</span>
-                <span class="cmd-text">Start Libre</span>
-              </div>
-              <span class="cmd-desc">Launch translation container</span>
-            </button>
-
-            <button class="command-btn" onclick="checkAndResumeLibre()">
-              <div class="cmd-line">
-                <span class="cmd-prompt">(#)</span>
-                <span class="cmd-text">Libre Status</span>
-              </div>
-              <span class="cmd-desc">Check & Auto-Resume</span>
-            </button>
-
-            <button class="command-btn" onclick="sendFromSidebar('docker stop libretranslate', 'direct')">
-              <div class="cmd-line">
-                <span class="cmd-prompt">(#)</span>
-                <span class="cmd-text">Stop Libre</span>
-              </div>
-              <span class="cmd-desc">Shutdown container</span>
-            </button>
-
-            <button class="command-btn" onclick='sendFromSidebar("taskkill /IM \"Docker Desktop.exe\" /F", "direct")'>
-              <div class="cmd-line">
-                <span class="cmd-prompt">(#)</span>
-                <span class="cmd-text">Kill Docker</span>
-              </div>
-              <span class="cmd-desc">Force close Docker Desktop</span>
-            </button>
-          </div>
-        </aside>
       </section>
 
       <!-- METRICS TAB -->

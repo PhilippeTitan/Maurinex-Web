@@ -1277,26 +1277,33 @@
         
         // Update header button if handshake detected
         const headerBtn = document.getElementById('headerSummonBtn');
-        if (data.status === 'replied' && headerBtn && !headerBtn.disabled) {
+        if (data.status === 'replied' && data.reply.includes('__SYSTEM_PONG__') && headerBtn && !headerBtn.disabled) {
             headerBtn.classList.remove('summon-starting', 'summon-inactive');
             headerBtn.classList.add('summon-active');
             headerBtn.innerText = 'Agent Online';
             headerBtn.disabled = true;
-            
-            // Also enable the sidebar if it was hidden
-            document.querySelector('.terminal-sidebar')?.classList.add('active-ai');
             isGeminiActive = true;
         }
 
         const line = document.createElement('div');
         line.className = 'stream-line';
-        line.textContent = `[${new Date().toLocaleTimeString()}] RAW: ${JSON.stringify(data).substring(0, 100)}...`;
+        const time = new Date().toLocaleTimeString();
+
+        if (data.activity) {
+            line.innerHTML = `<span style="color: #71717a;">[${time}]</span> <span style="color: #4ade80;">➜</span> ${data.activity}`;
+        } else if (data.status === 'activity' && data.activity) {
+             line.innerHTML = `<span style="color: #71717a;">[${time}]</span> <span style="color: #4ade80;">➜</span> ${data.activity}`;
+        } else if (data.status !== 'waiting') {
+            line.innerHTML = `<span style="color: #71717a;">[${time}]</span> <span style="color: #60a5fa;">SYS:</span> ${data.status}`;
+        } else {
+            return; // Skip "waiting" spam
+        }
         
         stream.appendChild(line);
         stream.scrollTop = stream.scrollHeight;
         
         // Limit lines
-        if (stream.children.length > 50) stream.removeChild(stream.firstChild);
+        if (stream.children.length > 100) stream.removeChild(stream.firstChild);
     }
 
     async function executeTerminalCommand(cmd, type = 'agent') {
