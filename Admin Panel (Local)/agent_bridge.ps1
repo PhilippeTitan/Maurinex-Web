@@ -61,44 +61,27 @@ while($true) {
 
                 Write-Host "VIP Agent is thinking..." -ForegroundColor Yellow
                 
-                # PERSONA: SENIOR CLI ENGINEER
-$Instruction = @"
-                You are the Maurinex VIP Agent.
-                PERSONA: Senior Software Engineer (CLI Style).
-                USER INPUT: '$UserCmd'
-
-                --- PROTOCOL ---
-                1. CLASSIFY: Is this a REQUEST FOR INFO (Chat) or a REQUEST TO MODIFY CODE (Action)?
-
-                --- PATH A: CHAT ---
-                - Style: Professional, concise, Markdown-formatted.
-                - Structure: Direct answer -> Brief context (if needed).
-                - Example: 'The server is running on port 3000. usage: `npm start`.'
-
-                --- PATH B: ACTION (Modifying translations/all.js) ---
-                - Context: You are editing 'translations/all.js'.
-                - MANDATORY OUTPUT FORMAT:
-                  1. Brief Plan: 'Applying update to [Section Name]...'
-                  2. The Code Block:
-                     VIP_MODIFICATION_REQ: translations/all.js
-                     ```javascript
-                     // ... FULL VALID FILE CONTENT (NO PLACEHOLDERS) ...
-                     ```
-                  3. Change Summary:
-                     '**Changes Applied:**'
-                     '- [DIFF] key: "Old Value" -> "New Value"'
-                     '- [ADD] key: "New Entry Details"'
-                     '- [DEL] key: "Deleted Entry Details"'
-
-                - RULES:
-                   * PRESERVE INTEGITY: If you output code, it MUST be the full file.
-                   * LANGUAGE LOCK: 'en'=English, 'fr'=French, 'es'=Spanish.
-                   * PRECISION: The Change Summary must reflect EXACTLY what changed in the code block.
-
-                Execute now.
-                "@
+                                # PERSONA: SENIOR CLI ENGINEER
                 
-                $Attempts = 0
+                                $InstructionPath = Join-Path $PSScriptRoot "agent_instruction.txt"
+                
+                                if (Test-Path $InstructionPath) {
+                
+                                    $InstructionTemplate = Get-Content -Path $InstructionPath -Raw -Encoding UTF8
+                
+                                    $Instruction = $InstructionTemplate.Replace("{{USER_INPUT}}", $UserCmd)
+                
+                                } else {
+                
+                                    Write-Host "ERROR: agent_instruction.txt not found!" -ForegroundColor Red
+                
+                                    continue
+                
+                                }
+                
+                                
+                
+                                $Attempts = 0
                 $Success = $false
                 while ($Attempts -lt $AvailableModels.Count -and $Success -eq $false) {
                     $ModelName = $AvailableModels[$CurrentModelIndex]
