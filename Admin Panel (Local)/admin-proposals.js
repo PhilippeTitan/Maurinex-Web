@@ -147,6 +147,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     clearInterval(pollInterval);
                     await showHudToast('VIP Commit Complete!', '🚀');
                     sessionStorage.removeItem('translationProposalQueue');
+                    localStorage.removeItem('adminStagedChanges'); // Clear persistent edits on success
                     setTimeout(() => window.location.href = '/?hard-refresh=' + Date.now(), 1000);
                 }
             }, 2000);
@@ -207,8 +208,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             } else {
                 await showHudToast('All changes committed successfully!', '🚀');
                 
-                // Clear queue
+                // Clear queue and persistent edits
                 sessionStorage.removeItem('translationProposalQueue');
+                localStorage.removeItem('adminStagedChanges');
                 
                 // Auto cleanup
                 try { await fetch('/api/translations/cleanup-backups', { method: 'POST' }); } catch(e){}
@@ -221,10 +223,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const cancelBtn = document.getElementById('cancel-review-button');
     if (cancelBtn) {
         cancelBtn.onclick = () => {
-            if (confirm('Discard all pending changes?')) {
-                sessionStorage.removeItem('translationProposalQueue');
-                window.location.href = '/';
-            }
+            // Simplified: Just go back. edits are safe in localStorage on the main page.
+            window.location.href = '/';
         };
     }
 

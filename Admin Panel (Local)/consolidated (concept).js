@@ -13,7 +13,7 @@
     
     // --- State Variables ---
     let isEditModeActive = false;
-    const stagedChanges = new Map();
+    let stagedChanges = new Map(); // Changed to let to allow reassignment on load
 
     // Carousel state
     let currentIndex = 0;
@@ -26,6 +26,34 @@
     
     // Agent State
     let isSummoning = false;
+
+    function saveStagedChanges() {
+        const serializable = Array.from(stagedChanges.entries());
+        localStorage.setItem('adminStagedChanges', JSON.stringify(serializable));
+        updateProposeButtonState();
+    }
+
+    function loadStagedChanges() {
+        const stored = localStorage.getItem('adminStagedChanges');
+        if (stored) {
+            try {
+                const entries = JSON.parse(stored);
+                stagedChanges = new Map(entries);
+                if (stagedChanges.size > 0) {
+                    isEditModeActive = true;
+                    // Auto-enable edit mode UI
+                    const servicesTabEl = document.getElementById('servicesTab');
+                    const fabContainer = document.getElementById('fab-container');
+                    if (servicesTabEl) servicesTabEl.classList.add('in-edit-mode');
+                    if (fabContainer) fabContainer.classList.add('active');
+                    updateProposeButtonState();
+                    renderVaultItems();
+                }
+            } catch (e) {
+                console.error('Failed to load staged changes', e);
+            }
+        }
+    }
 
     // --- 1. Initialization ---
 
@@ -70,8 +98,12 @@
         const urlParams = new URLSearchParams(window.location.search);
         const isHardRefresh = urlParams.has('hard-refresh');
 
+        loadTerminalHistory(); // Restore logs
+
         // Fetch fresh data from server immediately on load
         await refreshDataFromDisk(isHardRefresh);
+        
+        loadStagedChanges(); // Restore work-in-progress
 
         detailPanel = document.getElementById('detailContent');
         detailContent = document.getElementById('detail-view-content');
@@ -279,6 +311,7 @@
       updateHistoryUI(key);
       updateProposeButtonState();
       renderVaultItems();
+      saveStagedChanges(); // Persist
 
       // UI Polish: Update Icon Preview in Title if changed
       if (key.endsWith('.icon')) {
@@ -391,6 +424,7 @@
         if (!stagedChanges.has(key)) return;
         
         stagedChanges.delete(key);
+        saveStagedChanges(); // Persist removal
         
         // Refresh UI components to reflect revert
         updateProposeButtonState();
@@ -463,6 +497,7 @@
         if (!confirm('Discard all pending changes? This cannot be undone.')) return;
         
         stagedChanges.clear();
+        localStorage.removeItem('adminStagedChanges'); // Wipe persistence
         
         // LAW: Full reset from disk to wipe structural additions/removals
         await refreshDataFromDisk(true);
@@ -967,6 +1002,7 @@
             currentValue: 'New Service Added'
         });
 
+        saveStagedChanges(); // Persist
         updateProposeButtonState();
         renderVaultItems();
         openDetail(catIndex);
@@ -988,6 +1024,7 @@
                 originalValue: cat.category_title,
                 currentValue: 'REMOVED'
             });
+            saveStagedChanges(); // Persist
             closeDetail(); 
             renderServicesEditor();
             updateProposeButtonState();
@@ -1011,6 +1048,7 @@
                 originalValue: svc.h3,
                 currentValue: 'REMOVED'
             });
+            saveStagedChanges(); // Persist
             openDetail(catIndex);
             updateProposeButtonState();
             renderVaultItems();
@@ -1048,9 +1086,31 @@
     // Chat History State
     let aiChatHistory = [];
 
+    function saveTerminalHistory() {
+        // Keep last 50 lines to avoid bloat
+        const history = terminalLines.slice(-50);
+        localStorage.setItem('terminalHistory', JSON.stringify(history));
+    }
+
+    function loadTerminalHistory() {
+        const stored = localStorage.getItem('terminalHistory');
+        if (stored) {
+            try {
+                terminalLines = JSON.parse(stored);
+                // Ensure legacy logs don't break rendering
+                if (!Array.isArray(terminalLines)) terminalLines = [];
+            } catch (e) {
+                console.warn('Failed to load terminal history', e);
+                terminalLines = [];
+            }
+        }
+    }
+
     function renderTerminal(forceScroll = false) {
       const term = document.getElementById('terminalContent');
       if (!term) return;
+      
+      saveTerminalHistory(); // Auto-save on render
       
       // If empty (first load), show welcome msg
       if (terminalLines.length === 0) {
@@ -1331,6 +1391,7 @@
 
     function clearTerminal() {
         terminalLines = [];
+        localStorage.removeItem('terminalHistory');
         // Removed isGeminiActive = false to keep connection
         renderTerminal();
     }
