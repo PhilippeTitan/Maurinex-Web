@@ -7,7 +7,7 @@ window.MaurinexTranslations = {
       "nav.contact": "Contact",
       "h1.title": "About Us",
       "h1.top": "Welcome",
-      "main.lead": "",
+      "main.lead": "Services That Reflect",
       "detail.title.creative": "Creative & Identity — Details",
       "detail.title.dev": "Development & Infrastructure — Details",
       "detail.title.content": "Content & Social Management — Details",
@@ -49,7 +49,7 @@ window.MaurinexTranslations = {
       "nav.contact": "Contacto",
       "h1.title": "Sobre Nosotros",
       "h1.top": "Bienvenido",
-      "main.lead": "",
+      "main.lead": "Servicios que reflejan",
       "detail.title.creative": "Creatividad e Identidad — Detalles",
       "detail.title.dev": "Desarrollo e Infraestructura — Detalles",
       "detail.title.content": "Gestión de Contenidos — Detalles",
@@ -91,7 +91,7 @@ window.MaurinexTranslations = {
       "nav.contact": "Contact",
       "h1.title": "À propos",
       "h1.top": "Bienvenue",
-      "main.lead": "",
+      "main.lead": "Services qui reflètent",
       "detail.title.creative": "Création & Identité — Détails",
       "detail.title.dev": "Développement & Infrastructure — Détails",
       "detail.title.content": "Gestion de Contenu — Détails",
@@ -894,4 +894,4 @@ window.MaurinexTranslations = {
       }
     ]
   }
-}
+};
