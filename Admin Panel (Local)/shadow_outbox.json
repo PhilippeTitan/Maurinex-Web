@@ -1,5 +1,0 @@
-{
-    "reply":  "It looks like you\u0027ve started the bridge test. Did the handshake succeed this time with the \"No Model Flag\" configuration? \n\nIf the bridge is working, you should see **\"✅ Uplink Secure\"** in your Admin Panel terminal. If it\u0027s still giving an error, please let me know or share the new error log",
-    "status":  "replied",
-    "timestamp":  "2026-01-11T14:14:18.5176942-05:00"
-}

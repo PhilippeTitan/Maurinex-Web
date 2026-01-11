@@ -125,7 +125,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const batch = proposalQueue.filter(i => i.selected);
 
         try {
-            const prompt = `VIP_COMMIT_REQUEST: Use your tools to read translations/all.js. 
+            const prompt = `VIP_COMMIT_REQUEST: You must read 'translations/all.js' to get the current content. 
+            Then, DO NOT use any file editing tools (like 'replace' or 'write_file'). 
+            Instead, generate the FULL updated file content in a code block starting with 'VIP_MODIFICATION_REQ: translations/all.js'.
             Surgically apply ONLY the following changes. 
             Leave all other keys, prices, and existing translations untouched.
             CHANGE ITEMS: ${JSON.stringify(batch)}`;

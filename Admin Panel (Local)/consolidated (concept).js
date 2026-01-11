@@ -23,6 +23,9 @@
     // Detail Panel state
     let openDetailIndex = null;
     let detailPanel, detailContent, detailTitle, detailBackdrop;
+    
+    // Agent State
+    let isSummoning = false;
 
     // --- 1. Initialization ---
 
@@ -1120,7 +1123,11 @@
     }
 
     async function summonAgent() {
+        if (isSummoning) return;
+        isSummoning = true;
+
         const btn = document.getElementById('headerSummonBtn');
+        if (btn) btn.disabled = true;
         
         // 1. Check if already running first
         const statusRes = await fetch('/api/agent/status');
@@ -1135,7 +1142,6 @@
         if (statusData.active) {
             terminalLines.push({ type: 'info', text: '📡 Process detected. Verifying logic loop...' });
             renderTerminal(true);
-            // Fall through to handshake logic below
         } else {
             terminalLines.push({ type: 'info', text: 'Initiating summon sequence (Cold Start)...' });
             renderTerminal(true);
@@ -1143,6 +1149,8 @@
                 await fetch('/api/agent/summon', { method: 'POST' });
             } catch (e) {
                 terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
+                isSummoning = false;
+                if (btn) btn.disabled = false;
                 return; // Stop if summon fails
             }
         }
@@ -1171,7 +1179,9 @@
                         btn.classList.remove('summon-starting');
                         btn.classList.add('summon-inactive');
                         btn.innerText = 'Call Agent';
+                        btn.disabled = false;
                     }
+                    isSummoning = false;
                     return;
                 }
 
@@ -1193,6 +1203,7 @@
                         }
                         document.querySelector('.terminal-sidebar')?.classList.add('active-ai');
                         isGeminiActive = true;
+                        isSummoning = false;
                     }
                 } catch(e) {}
             }, 1000);

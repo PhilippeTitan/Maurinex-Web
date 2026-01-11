@@ -90,6 +90,11 @@ while($true) {
                     # Call without -m flag to use default/auto config
                     $AiOutputArray = if ($ForceNewSession) { & $GeminiGlobal "$Instruction" } else { & $GeminiGlobal --resume latest "$Instruction" }
                     $FullText = $AiOutputArray -join "`n"
+                    
+                    # --- DEBUG: VIEW RAW RESPONSE ---
+                    Write-Host "--- [DEBUG] RAW AI RESPONSE START ---" -ForegroundColor DarkGray
+                    Write-Host $FullText -ForegroundColor DarkGray
+                    Write-Host "--- [DEBUG] RAW AI RESPONSE END ---" -ForegroundColor DarkGray
 
                     if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
                         $CurrentModelIndex = ($CurrentModelIndex + 1) % $AvailableModels.Count
