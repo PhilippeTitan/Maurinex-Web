@@ -1,4 +1,4 @@
-window.MaurinexTranslations = {
+﻿window.MaurinexTranslations = {
   "translations": {
     "en": {
       "nav.home": "Home",
@@ -684,7 +684,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Inspection du mat�riel et rapport sur le mat�riel\nLe chat dans larbre.",
+        "subtitle": "Inspection du matériel et rapport sur le matériel\nLe chat dans larbre.",
         "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
       },
       {

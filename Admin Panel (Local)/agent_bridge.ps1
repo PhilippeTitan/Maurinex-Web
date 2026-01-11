@@ -105,15 +105,7 @@ while($true) {
                 
                                                 
                 
-                                                                # WRITE INSTRUCTION TO FILE FOR PIPING (Avoids CLI Arg limits)
-                
-                                                
-                
-                                                                $TaskInputFile = Join-Path $PSScriptRoot "task_input.txt"
-                
-                                                
-                
-                                                                [System.IO.File]::WriteAllText($TaskInputFile, $Instruction, $Utf8NoBom)
+                                                                                # WRITE INSTRUCTION TO FILE FOR PIPING (Avoids CLI Arg limits)
                 
                                                 
                 
@@ -121,121 +113,527 @@ while($true) {
                 
                                                 
                 
-                                                                $Attempts = 0
+                                                                                $TaskInputFile = Join-Path $PSScriptRoot "task_input.txt"
                 
                                                 
                 
-                                                                $Success = $false
+                                                
                 
                                                 
                 
-                                                                while ($Attempts -lt 1 -and $Success -eq $false) {
+                                                                                [System.IO.File]::WriteAllText($TaskInputFile, $Instruction, $Utf8NoBom)
                 
                                                 
                 
-                                                                    # REMOVED MODEL LOOP: We rely on Global CLI default
+                                                
                 
                                                 
                 
-                                                                    $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.cmd"
+                                                                
                 
                                                 
                 
-                                                                    
+                                                
                 
                                                 
                 
-                                                                    # PIPING EXECUTION:
+                                                                                $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.cmd"
                 
                                                 
                 
-                                                                    if ($IsHeavyTask -or $ForceNewSession) {
+                                                
                 
                                                 
                 
-                                                                        # No resume (Fresh context)
+                                                                                
                 
                                                 
                 
-                                                                        $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo
+                                                
                 
                                                 
                 
-                                                                    } else {
+                                                                                # PIPING EXECUTION:
                 
                                                 
                 
-                                                                        # Resume session
+                                                
                 
                                                 
                 
-                                                                        $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --resume latest
+                                                                                if ($IsHeavyTask -or $ForceNewSession) {
                 
                                                 
                 
-                                                                    }
+                                                
                 
                                                 
                 
-                                                                    
+                                                                                    # No resume (Fresh context)
                 
                                                 
                 
-                                                                    $FullText = $AiOutputArray -join "`n"
-                    
-                    # --- DEBUG: VIEW RAW RESPONSE ---
-                    Write-Host "--- [DEBUG] RAW AI RESPONSE START ---" -ForegroundColor DarkGray
-                    Write-Host $FullText -ForegroundColor DarkGray
-                    Write-Host "--- [DEBUG] RAW AI RESPONSE END ---" -ForegroundColor DarkGray
-
-                    if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
-                        $CurrentModelIndex = ($CurrentModelIndex + 1) % $AvailableModels.Count
-                        $Attempts++; $ForceNewSession = $true
-                        Write-Host "Falling back..." -ForegroundColor Cyan
-                    } else {
-                        $Success = $true; $ForceNewSession = $false
-                        
-                        # --- NEW: JSON PATCH LOGIC ---
-                        $PatchPattern = 'VIP_PATCH_REQ:\s*\r?\n+```json\s*([\s\S]+?)```'
-                        
-                        if ($FullText -match $PatchPattern) {
-                            $JsonContent = $Matches[1].Trim()
-                            Write-Host "SYSTEM: Detect Patch Request. Payload size: $($JsonContent.Length) chars." -ForegroundColor Cyan
-                            
-                            try {
-                                # Validate JSON in PowerShell before sending
-                                $Payload = $JsonContent | ConvertFrom-Json
-                                
-                                # Send to Backend API
-                                $Body = @{ patches = $Payload } | ConvertTo-Json -Depth 10
-                                $Uri = "http://localhost:3000/api/patch-translations"
-                                
-                                $ApiResponse = Invoke-RestMethod -Uri $Uri -Method Post -Body $Body -ContentType "application/json"
-                                
-                                if ($ApiResponse.success) {
-                                    Write-Host "SYSTEM: Patch applied successfully via Server API." -ForegroundColor Green
-                                    Write-Host ("GIT: " + $ApiResponse.git.output) -ForegroundColor DarkGray
-                                } else {
-                                    Write-Host ("ERROR: Server rejected patch: " + $ApiResponse.error) -ForegroundColor Red
-                                }
-                            } catch {
-                                Write-Host ("ERROR: Patch processing failed: " + $_.Exception.Message) -ForegroundColor Red
-                            }
-                        } else {
-                            # Fallback or Chat - No patch found
-                            # Write-Host "DEBUG: No patch block found." -ForegroundColor DarkGray
-                        }
-
-                        $CleanedLines = $AiOutputArray | Where-Object { $_ -notmatch "Loaded cached credentials|Resuming session|I will now|I will begin" }
-                        $ReplyText = $CleanedLines -join "`n"
-                        
-                        Write-Outbox $ReplyText.Trim()
-                        Write-Host "DONE: Response beamed to UI." -ForegroundColor Green
-                    }
-                }
-                if (Test-Path $Inbox) { Remove-Item $Inbox -Force }
-            }
-        } catch {
+                                                
+                
+                                                
+                
+                                                                                    $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                } else {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    # Resume session
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --resume latest
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                $FullText = $AiOutputArray -join "`n"
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                # --- DEBUG: VIEW RAW RESPONSE ---
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                Write-Host "--- [DEBUG] RAW AI RESPONSE START ---" -ForegroundColor DarkGray
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                Write-Host $FullText -ForegroundColor DarkGray
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                Write-Host "--- [DEBUG] RAW AI RESPONSE END ---" -ForegroundColor DarkGray
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    Write-Host "Falling back..." -ForegroundColor Cyan
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    # Since we only have one model path now, we just proceed
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                } else {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    $Success = $true; $ForceNewSession = $false
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    # --- NEW: JSON PATCH LOGIC ---
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    $PatchPattern = 'VIP_PATCH_REQ:\s*\r?\n+```json\s*([\s\S]+?)```'
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    if ($FullText -match $PatchPattern) {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                        $JsonContent = $Matches[1].Trim()
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                        Write-Host "SYSTEM: Detect Patch Request. Payload size: $($JsonContent.Length) chars." -ForegroundColor Cyan
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                        
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                        try {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            # Validate JSON in PowerShell before sending
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            $Payload = $JsonContent | ConvertFrom-Json
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            # Send to Backend API with FORCED UTF-8
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            $Body = @{ patches = $Payload } | ConvertTo-Json -Depth 10
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            $Uri = "http://localhost:3000/api/patch-translations"
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            # Standard trick to force UTF-8 in Invoke-RestMethod (PS 5.1)
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            $BodyBytes = [System.Text.Encoding]::UTF8.GetBytes($Body)
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            $ApiResponse = Invoke-RestMethod -Uri $Uri -Method Post -Body $BodyBytes -ContentType "application/json; charset=utf-8"
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            if ($ApiResponse.success) {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                                Write-Host "SYSTEM: Patch applied successfully via Server API." -ForegroundColor Green
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                                Write-Host ("GIT: " + $ApiResponse.git.output) -ForegroundColor DarkGray
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            } else {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                                Write-Host ("ERROR: Server rejected patch: " + $ApiResponse.error) -ForegroundColor Red
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                        } catch {
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                            Write-Host ("ERROR: Patch processing failed: " + $_.Exception.Message) -ForegroundColor Red
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                        }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    $CleanedLines = $AiOutputArray | Where-Object { $_ -notmatch "Loaded cached credentials|Resuming session|I will now|I will begin" }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    $ReplyText = $CleanedLines -join "`n"
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    Write-Outbox $ReplyText.Trim()
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                    Write-Host "DONE: Response beamed to UI." -ForegroundColor Green
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                                if (Test-Path $Inbox) { Remove-Item $Inbox -Force }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                            }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                        } catch {
             Write-Host ("ERROR: bridge loop: " + $_.Exception.Message) -ForegroundColor Red
         }
     }
