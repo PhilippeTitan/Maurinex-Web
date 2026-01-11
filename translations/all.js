@@ -362,7 +362,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🧪",
-            "h3": "System Health & Optimization",
+            "h3": "System Health & Optimization. The cat is in the tree.",
             "subtitle": "Architectural audit & performance tuning",
             "summary": "Proactive system architecture evaluation and OS optimization to maximize hardware performance and professional workflow reliability.",
             "badge": "Full Maintenance",
@@ -617,7 +617,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🧪",
-            "h3": "Salud y Optimización del Sistema",
+            "h3": "Optimización de la salud del sistema. El gato está en el árbol.",
             "subtitle": "Auditoría arquitectónica y ajuste de rendimiento",
             "summary": "Evaluación proactiva de la arquitectura del sistema y optimización del SO para maximizar el rendimiento del hardware y la confiabilidad del flujo de trabajo profesional.",
             "badge": "Mantenimiento Completo",
@@ -756,7 +756,7 @@ window.MaurinexTranslations = {
               "Variantes monochromes et à l'échelle de l'icône",
               "Palette de couleurs technique (HEX/RGB/CMYK)",
               "Hiérarchie et appairage typographique",
-              "Protocoles de base de style et d'utilisation"
+              "Protocolos de base de style et d'utilisation"
             ],
             "priceRanges": [
               "35 $ - Logo",
@@ -820,7 +820,7 @@ window.MaurinexTranslations = {
               "Caractéristiques intégrées du Pack Essentiel",
               "Mise en page d'interface commerciale multi-modulaire",
               "Logique et modules interactifs pour événements",
-              "Ingénierie de marque UI/UX améliorée",
+              "Ingeniería de marque UI/UX améliorée",
               "Documentation opérationnelle technique en PDF"
             ],
             "priceRanges": [
@@ -872,7 +872,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🧪",
-            "h3": "Santé et Optimisation du Système",
+            "h3": "Santé et optimisation du système. Le chat est dans l'arbre.",
             "subtitle": "Audit architectural et optimisation des performances",
             "summary": "Évaluation proactive de l'architecture système et optimisation de l'OS pour maximiser les performances matérielles et la fiabilité du flux de travail professionnel.",
             "badge": "Maintenance Complète",

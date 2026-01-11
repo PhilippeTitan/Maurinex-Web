@@ -61,35 +61,127 @@ while($true) {
 
                 Write-Host "VIP Agent is thinking..." -ForegroundColor Yellow
                 
-                                # PERSONA: SENIOR CLI ENGINEER
+                                                # PERSONA: SENIOR CLI ENGINEER
                 
-                                $InstructionPath = Join-Path $PSScriptRoot "agent_instruction.txt"
+                                                $InstructionPath = Join-Path $PSScriptRoot "agent_instruction.txt"
                 
-                                if (Test-Path $InstructionPath) {
+                                                if (Test-Path $InstructionPath) {
                 
-                                    $InstructionTemplate = Get-Content -Path $InstructionPath -Raw -Encoding UTF8
+                                                    $InstructionTemplate = Get-Content -Path $InstructionPath -Raw -Encoding UTF8
                 
-                                    $Instruction = $InstructionTemplate.Replace("{{USER_INPUT}}", $UserCmd)
+                                                    $Instruction = $InstructionTemplate.Replace("{{USER_INPUT}}", $UserCmd)
                 
-                                } else {
+                                                } else {
                 
-                                    Write-Host "ERROR: agent_instruction.txt not found!" -ForegroundColor Red
+                                                    Write-Host "ERROR: agent_instruction.txt not found!" -ForegroundColor Red
                 
-                                    continue
+                                                    continue
                 
-                                }
+                                                }
                 
-                                
+                                                
                 
-                                $Attempts = 0
-                $Success = $false
-                while ($Attempts -lt 1 -and $Success -eq $false) {
-                    # REMOVED MODEL LOOP: We rely on Global CLI default
-                    $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.cmd"
-                    
-                    # Call without -m flag to use default/auto config
-                    $AiOutputArray = if ($ForceNewSession) { & $GeminiGlobal "$Instruction" } else { & $GeminiGlobal --resume latest "$Instruction" }
-                    $FullText = $AiOutputArray -join "`n"
+                                                                # DETECT HEAVY TASK (Force fresh session for reliability)
+                
+                                                
+                
+                                                                $IsHeavyTask = ($UserCmd -match "VIP_COMMIT_REQUEST")
+                
+                                                
+                
+                                                                if ($IsHeavyTask) {
+                
+                                                
+                
+                                                                    Write-Host "HEAVY TASK DETECTED: Forcing fresh session context." -ForegroundColor Magenta
+                
+                                                
+                
+                                                                }
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                # WRITE INSTRUCTION TO FILE FOR PIPING (Avoids CLI Arg limits)
+                
+                                                
+                
+                                                                $TaskInputFile = Join-Path $PSScriptRoot "task_input.txt"
+                
+                                                
+                
+                                                                [System.IO.File]::WriteAllText($TaskInputFile, $Instruction, $Utf8NoBom)
+                
+                                                
+                
+                                                
+                
+                                                
+                
+                                                                $Attempts = 0
+                
+                                                
+                
+                                                                $Success = $false
+                
+                                                
+                
+                                                                while ($Attempts -lt 1 -and $Success -eq $false) {
+                
+                                                
+                
+                                                                    # REMOVED MODEL LOOP: We rely on Global CLI default
+                
+                                                
+                
+                                                                    $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.cmd"
+                
+                                                
+                
+                                                                    
+                
+                                                
+                
+                                                                    # PIPING EXECUTION:
+                
+                                                
+                
+                                                                    if ($IsHeavyTask -or $ForceNewSession) {
+                
+                                                
+                
+                                                                        # No resume (Fresh context)
+                
+                                                
+                
+                                                                        $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo
+                
+                                                
+                
+                                                                    } else {
+                
+                                                
+                
+                                                                        # Resume session
+                
+                                                
+                
+                                                                        $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --resume latest
+                
+                                                
+                
+                                                                    }
+                
+                                                
+                
+                                                                    
+                
+                                                
+                
+                                                                    $FullText = $AiOutputArray -join "`n"
                     
                     # --- DEBUG: VIEW RAW RESPONSE ---
                     Write-Host "--- [DEBUG] RAW AI RESPONSE START ---" -ForegroundColor DarkGray
