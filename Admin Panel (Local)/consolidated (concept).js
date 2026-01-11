@@ -1254,6 +1254,9 @@
                         terminalLines.push({ type: 'success', text: '✅ Uplink Secure: Handshake Verified.' });
                         renderTerminal(true);
                         
+                        // Log to raw stream
+                        updateRawStream({ activity: "Uplink Secure: Connection established." });
+                        
                         // Force status active
                         if (btn) {
                             btn.classList.remove('summon-starting', 'summon-inactive');

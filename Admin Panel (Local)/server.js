@@ -824,7 +824,7 @@ app.post('/api/agent/summon', async (req, res) => {
     console.log(`[SUMMON] Launching Agent via PS (Hidden): ${summonScript}`);
     
     const { exec } = require('child_process');
-    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Normal"`;
+    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Hidden"`;
     
     exec(psCmd, (err) => {
         if (err) console.error('[SUMMON] PowerShell Execution Error:', err);
