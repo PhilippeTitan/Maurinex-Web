@@ -62,7 +62,7 @@ while($true) {
                 Write-Host "VIP Agent is thinking..." -ForegroundColor Yellow
                 
                 # PERSONA: SENIOR CLI ENGINEER
-                $Instruction = @"
+$Instruction = @"
                 You are the Maurinex VIP Agent.
                 PERSONA: Senior Software Engineer (CLI Style).
                 USER INPUT: '$UserCmd'
