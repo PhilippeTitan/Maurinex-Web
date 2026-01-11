@@ -9,7 +9,7 @@ Set-Location $ProjectRoot
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $False
 
 # Model Management
-$AvailableModels = @("gemini-3-pro-preview", "gemini-3-flash-preview", "gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite")
+$AvailableModels = @("Auto (Gemini 3)", "Auto (Gemini 2.5)", "gemini-3-pro-preview", "gemini-3-flash-preview", "gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.5-flash-lite")
 $CurrentModelIndex = 0
 $ForceNewSession = $false
 
@@ -85,8 +85,9 @@ while($true) {
                 $Success = $false
                 while ($Attempts -lt $AvailableModels.Count -and $Success -eq $false) {
                     $ModelName = $AvailableModels[$CurrentModelIndex]
+                    $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.ps1"
                     
-                    $AiOutputArray = if ($ForceNewSession) { & gemini -m $ModelName "$Instruction" } else { & gemini -m $ModelName --resume latest "$Instruction" }
+                    $AiOutputArray = if ($ForceNewSession) { & $GeminiGlobal -m $ModelName "$Instruction" } else { & $GeminiGlobal -m $ModelName --resume latest "$Instruction" }
                     $FullText = $AiOutputArray -join "`n"
 
                     if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
