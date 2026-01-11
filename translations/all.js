@@ -174,7 +174,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Hardware Inspection & Hardware Report ",
+        "subtitle": "Hardware Inspection & Hardware Report \nLe chat dans larbre.",
         "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
       },
       {
@@ -429,7 +429,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Informe de inspección de hardware",
+        "subtitle": "Informe de inspecci�n de hardware\nLe chat dans larbre.",
         "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
       },
       {
@@ -684,7 +684,7 @@ window.MaurinexTranslations = {
             "_is_new": true
           }
         ],
-        "subtitle": "Rapport d'inspection du matériel",
+        "subtitle": "Inspection du mat�riel et rapport sur le mat�riel\nLe chat dans larbre.",
         "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
       },
       {
