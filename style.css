@@ -190,12 +190,15 @@ footer {
   letter-spacing:1px; 
 }
 
-/* Language Selector - Premium Hexagon with Animated Glow */
+/* Language Selector - Floating Bottom Left with Fan-out Animation */
 .lang-selector { 
-  position: absolute; 
-  right: 5.5rem; 
-  top: 0.6rem;
-  z-index: 1260; 
+  position: fixed; 
+  left: 2rem; 
+  bottom: 2rem;
+  z-index: 2500; /* Above everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .lang-selector button#langToggle {
@@ -208,9 +211,9 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  z-index: 3;
+  z-index: 10; /* Above the fanned buttons */
 }
 
 .lang-selector button#langToggle::before {
@@ -245,51 +248,62 @@ footer {
   pointer-events: none;
 }
 
-.lang-selector button#langToggle:hover::before { animation-duration: 1s; opacity: 1; }
-.lang-selector button#langToggle:hover::after { inset: 6px; }
-@keyframes langRotate { to { transform: rotate(360deg); } }
+.lang-selector button#langToggle:hover { transform: scale(1.1); }
+.lang-selector button#langToggle:active { transform: scale(0.95); }
 
 .lang-dropdown { 
   position: absolute; 
-  top: 70px; 
-  left: 50%; 
-  transform: translateX(-50%) translateY(-10px); 
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 64px;
   background: transparent; 
   border: none; 
-  display:flex; 
-  flex-direction:column; 
-  gap:8px; 
-  opacity:0; 
-  pointer-events:none; 
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
-  z-index:1250; 
-  box-shadow:none; 
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+  opacity: 0; 
+  pointer-events: none; 
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  z-index: 5; 
 }
 
 .lang-dropdown.open { 
-  opacity:1; 
-  transform: translateX(-50%) translateY(0); 
-  pointer-events:auto; 
+  opacity: 1; 
+  pointer-events: auto; 
 }
 
 .lang-dropdown button { 
-  position:relative; 
-  width:56px; 
-  height:64px; 
-  background:transparent; 
-  border:none; 
-  display:flex; 
-  align-items:center; 
-  justify-content:center; 
-  color:#000; 
-  font-weight:800; 
-  font-size:1rem; 
-  letter-spacing:1px; 
-  cursor:pointer; 
-  transition: all 0.3s ease; 
+  position: absolute; 
+  width: 48px; 
+  height: 54px; 
+  background: transparent; 
+  border: none; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  color: #000; 
+  font-weight: 800; 
+  font-size: 0.8rem; 
+  letter-spacing: 1px; 
+  cursor: pointer; 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
-  padding:0; 
-  text-align:center; 
+  padding: 0; 
+  text-align: center;
+  transform: translate(0, 0) scale(0.5);
+}
+
+/* Fan-out positions when open */
+.lang-dropdown.open button:nth-child(1) {
+  transform: translate(70px, -10px) scale(1);
+}
+.lang-dropdown.open button:nth-child(2) {
+  transform: translate(50px, -65px) scale(1);
+}
+.lang-dropdown.open button:nth-child(3) {
+  /* Only if we have a 3rd lang option */
+  transform: translate(-10px, -70px) scale(1);
 }
 
 .lang-dropdown button span { 
@@ -300,21 +314,21 @@ footer {
 }
 
 .lang-dropdown button::before { 
-  content:''; 
-  position:absolute; 
-  inset:0; 
-  background: linear-gradient(135deg,#ffd700,#ff8c00); 
+  content: ''; 
+  position: absolute; 
+  inset: 0; 
+  background: linear-gradient(135deg, #ffd700, #ff8c00); 
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
   transition: all 0.3s ease; 
-  z-index:0; 
+  z-index: 0; 
 }
 
 .lang-dropdown button:hover::before { 
-  transform: scale(1.05); 
-  filter: brightness(1.2) drop-shadow(0 0 20px rgba(255,215,0,0.6)); 
+  transform: scale(1.1); 
+  filter: brightness(1.2) drop-shadow(0 0 15px rgba(255,215,0,0.6)); 
 }
 
-.lang-dropdown button:hover { transform: scale(1.05); }
+@keyframes langRotate { to { transform: rotate(360deg); } }
 
 /* Mobile Menu Hexagon */
 .menu-hex { 
@@ -628,12 +642,6 @@ body::before {
     z-index: -1 !important;
     -webkit-backdrop-filter: blur(8px) !important;
     backdrop-filter: blur(8px) !important;
-  }
-
-  .lang-dropdown {
-    left: auto !important;
-    right: 0 !important;
-    transform: translateX(0) translateY(-10px) !important;
   }
 }
 
