@@ -523,9 +523,12 @@ body::before {
     transform: none; /* No zoom on mobile */
     opacity: 0.28;
     pointer-events: none;
+    background-color: #050505; /* Solid fallback */
   }
   
-  body { background: #050505; }
+  body { 
+    background: #050505 !important; 
+  }
   
   nav {
     display: flex !important;
@@ -533,10 +536,10 @@ body::before {
     align-items: center !important;
     justify-content: center !important;
     padding: 0 1rem !important;
-    background: rgba(0,0,0,1) !important; /* Solid black for the top bar */
+    background: #000 !important; /* Solid black, no transparency */
     border-bottom: 1px solid rgba(212, 133, 15, 0.4) !important;
     height: 60px !important;
-    position: fixed !important; /* Fixed to the top */
+    position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
@@ -559,14 +562,14 @@ body::before {
     gap: 8px !important;
     justify-content: center !important;
     width: 100% !important;
-    padding: 15px 10px 30px 10px !important; /* Bottom padding for gradient space */
+    padding: 15px 10px 30px 10px !important;
     /* Hanging Logic */
     position: fixed !important;
     top: 60px !important;
     left: 0 !important;
     right: 0 !important;
     /* Fading backdrop effect */
-    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.6) 60%, transparent 100%) !important;
+    background: linear-gradient(to bottom, #050505 0%, rgba(5, 5, 5, 0.8) 50%, transparent 100%) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
     pointer-events: none !important;
