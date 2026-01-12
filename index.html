@@ -81,12 +81,27 @@
         const localDropdown = document.getElementById('menuDropdown');
 
         if (localToggle && localDropdown) {
+          // Force override global functions from app.js
+          window.openMenu = function() {
+            localDropdown.classList.add('open');
+            localDropdown.setAttribute('aria-hidden','false');
+            localToggle.setAttribute('aria-expanded','true');
+            console.log("[Index Local] Global Override: Open");
+          };
+
+          window.closeMenu = function() {
+            localDropdown.classList.remove('open');
+            localDropdown.setAttribute('aria-hidden','true');
+            localToggle.setAttribute('aria-expanded','false');
+            console.log("[Index Local] Global Override: Close");
+          };
+
           // Re-attach listener specifically for index structure
           localToggle.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
-            const isOpen = localDropdown.classList.toggle('open');
-            localToggle.setAttribute('aria-expanded', isOpen);
-            console.log("[Index Local] Menu " + (isOpen ? "Opened" : "Closed"));
+            if (localDropdown.classList.contains('open')) window.closeMenu();
+            else window.openMenu();
           });
 
           // Close when clicking links
@@ -99,8 +114,7 @@
           // Close when clicking outside
           document.addEventListener('click', (e) => {
             if (localDropdown.classList.contains('open') && !localDropdown.contains(e.target) && e.target !== localToggle) {
-              localDropdown.classList.remove('open');
-              localToggle.setAttribute('aria-expanded', 'false');
+              window.closeMenu();
             }
           });
         }

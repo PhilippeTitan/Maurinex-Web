@@ -48,10 +48,13 @@ main p[data-i18n="main.lead"] {
   /* Large Central Hexagon */
   .page-index .menu-hex {
     display: block !important;
-    position: relative;
-    margin: 0 auto 1.5rem auto;
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 auto 1.5rem auto !important;
     z-index: 1255;
-    width: 100px; /* Force container size */
+    width: 100px;
   }
 
   .page-index .menu-hex button {
@@ -65,11 +68,10 @@ main p[data-i18n="main.lead"] {
 
   /* Dropdown positioning under slogan */
   .page-index .menu-dropdown {
-    position: relative;
-    top: 1.5rem;
-    left: auto;
-    transform: translateY(-10px);
-    margin: 0 auto;
+    position: relative !important;
+    top: 1.5rem !important;
+    left: auto !important;
+    margin: 0 auto !important;
     background: rgba(10, 10, 10, 0.8);
     border: 1px solid rgba(212, 133, 15, 0.3);
     backdrop-filter: blur(15px);
@@ -78,12 +80,13 @@ main p[data-i18n="main.lead"] {
     opacity: 0;
     pointer-events: none;
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    display: flex; /* Ensure it stays flex even when closed */
+    display: flex !important;
     flex-direction: column;
+    transform: translateY(-10px) !important; /* Reset translateX from global */
   }
 
   .page-index .menu-dropdown.open {
-    transform: translateY(0);
+    transform: translateY(0) !important;
     opacity: 1;
     pointer-events: auto;
   }
