@@ -534,50 +534,101 @@ body::before {
   body { background: #050505; }
   
   nav {
-    flex-direction: column; /* Stack logo and nav for better space */
-    gap: 1rem;
-    padding: 1rem 0.5rem;
-    height: auto;
-    position: sticky;
-    top: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 1.2rem 0.5rem !important;
+    background: rgba(0,0,0,0.8) !important;
+    border-bottom: 1px solid rgba(212, 133, 15, 0.3) !important;
+    height: auto !important;
+    position: sticky !important;
+    top: 0 !important;
+    gap: 1.5rem !important;
   }
   
   .brand {
-    position: static;
-    transform: none;
+    position: relative !important;
+    left: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-bottom: 0.5rem !important;
   }
   
   .site-nav { 
     display: flex !important; 
-    gap: 0.4rem;
-    justify-content: center;
-    width: 100%;
+    flex-direction: row !important;
+    gap: 10px !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 0 5px !important;
   }
 
   .site-nav a {
-    font-size: 0.75rem; /* Compact for mobile */
-    margin: 0 0.2rem;
-    padding: 0.4rem 0.6rem;
-    white-space: nowrap;
-    border: 1px solid rgba(212, 133, 15, 0.2);
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.03);
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    color: #ffd700 !important;
+    text-decoration: none !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    padding: 0.8rem 0.6rem !important;
+    min-width: 85px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    text-transform: uppercase !important;
+    overflow: hidden !important;
+    z-index: 1 !important;
+    text-align: center !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+
+  /* The Halo Effect for Nav Links */
+  .site-nav a::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: -50% !important;
+    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700) !important;
+    animation: langRotate 4s linear infinite !important;
+    z-index: -2 !important;
+    opacity: 0.5 !important;
+  }
+
+  .site-nav a::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 1.5px !important;
+    background: rgba(10, 10, 10, 0.95) !important;
+    border-radius: 7px !important;
+    z-index: -1 !important;
+    backdrop-filter: blur(8px) !important;
+  }
+
+  /* Hide current page link on mobile */
+  body.page-index .site-nav a[href="index.html"],
+  body.page-about .site-nav a[href="about.html"],
+  body.page-services .site-nav a[href="services.html"],
+  body.page-contact .site-nav a[href="contact.html"] {
+    display: none !important;
   }
   
   .lang-selector {
-    position: absolute;
-    right: 0.5rem;
-    top: 0.5rem;
-    transform: scale(0.7); /* Smaller lang selector to save space */
+    position: absolute !important;
+    right: 0.2rem !important;
+    top: 0.2rem !important;
+    transform: scale(0.65) !important;
   }
   
   .menu-hex { display: none !important; }
   .menu-dropdown { display: none !important; }
   
   .lang-dropdown {
-    left: auto;
-    right: 0;
-    transform: translateX(0) translateY(-10px);
+    left: auto !important;
+    right: 0 !important;
+    transform: translateX(0) translateY(-10px) !important;
   }
 }
 
