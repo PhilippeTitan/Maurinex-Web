@@ -957,11 +957,6 @@
         font-size: 2rem;
       }
       
-      nav a {
-        margin: 0 0.8rem;
-        font-size: 1rem;
-      }
-      
       .service-card {
         padding: 2rem;
         height: 500px;
@@ -973,10 +968,6 @@
       
       .cards-container {
         min-height: 500px;
-      }
-      
-      body.is-mobile .site-nav { 
-        display: none !important; 
       }
       
       .detail-card {
@@ -995,50 +986,6 @@
   /* Allow header overflow and vertical scroll on small screens */
   body { overflow-x: hidden; overflow-y: auto; }
 
-  nav {
-    justify-content: space-between;
-    position: relative;
-    gap: 0;
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-  }
-  
-  .brand {
-    position: static;
-    padding-left: 0;
-  }
-  
-  .lang-selector {
-    position: absolute;
-    right: 1rem;
-    top: auto;
-    bottom: -32px;
-  }
-  
-  /* Mobile Language Switcher Text */
-  .lang-dropdown button span {
-    color: #000;
-  }
-  
-  .menu-hex {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: auto;
-    bottom: -32px;
-    transform: translateX(-50%);
-    z-index: 1255;
-  }
-  
-  .site-nav {
-    display: none !important;
-  }
-
-  .lang-dropdown {
-    left: auto;
-    right: 0;
-    transform: translateX(0) translateY(-10px);
-  }
   /* Ensure desktop carousel is hidden on mobile so only mobile cards show */
   .cards-container { display: none !important; }
   /* Blank mobile stage removed â€” keep only desktop carousel hidden below */
@@ -1222,13 +1169,6 @@
   body.is-mobile { touch-action: pan-y !important; overscroll-behavior-y: contain; }
   .cards-container { touch-action: pan-y !important; }
   
-  .lang-dropdown {
-    left: auto;
-    right: 0;
-    transform: translateX(0) translateY(-10px);
-  }
-
-
     body.is-mobile .detail-panel:not(.active),
     body.is-mobile .detail-backdrop:not(.active) {
       display: none !important;
