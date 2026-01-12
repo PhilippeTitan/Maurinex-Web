@@ -75,37 +75,58 @@
     (function(){
       document.addEventListener('DOMContentLoaded', () => {
         const isMobile = window.matchMedia('(max-width: 700px)').matches;
+        console.log("[Index Debug] Page Load. isMobile:", isMobile);
         if (!isMobile) return;
 
         const localToggle = document.getElementById('menuToggle');
         const localDropdown = document.getElementById('menuDropdown');
 
+        console.log("[Index Debug] Elements found:", { toggle: !!localToggle, dropdown: !!localDropdown });
+
         if (localToggle && localDropdown) {
           // Force override global functions from app.js
           window.openMenu = function() {
+            console.log("[Index Debug] openMenu triggered");
             localDropdown.style.display = 'flex';
+            
+            const rect = localDropdown.getBoundingClientRect();
+            console.log("[Index Debug] Dropdown coords (pre-open):", rect);
+
             requestAnimationFrame(() => {
               localDropdown.classList.add('open');
               localDropdown.setAttribute('aria-hidden','false');
               localToggle.setAttribute('aria-expanded','true');
+              
+              setTimeout(() => {
+                const postRect = localDropdown.getBoundingClientRect();
+                const style = window.getComputedStyle(localDropdown);
+                console.log("[Index Debug] Dropdown coords (post-open):", postRect);
+                console.log("[Index Debug] Dropdown style:", { 
+                  opacity: style.opacity, 
+                  visibility: style.visibility, 
+                  display: style.display,
+                  zIndex: style.zIndex 
+                });
+              }, 100);
             });
-            console.log("[Index Local] Global Override: Open");
           };
 
           window.closeMenu = function() {
+            console.log("[Index Debug] closeMenu triggered");
             localDropdown.classList.remove('open');
             localToggle.setAttribute('aria-expanded','false');
             setTimeout(() => {
               if (!localDropdown.classList.contains('open')) {
                 localDropdown.style.display = 'none';
                 localDropdown.setAttribute('aria-hidden','true');
+                console.log("[Index Debug] Dropdown hidden after transition");
               }
             }, 400);
-            console.log("[Index Local] Global Override: Close");
           };
 
           // Re-attach listener specifically for index structure
           localToggle.addEventListener('click', (e) => {
+            console.log("[Index Debug] Hexagon Clicked!");
             e.preventDefault();
             e.stopPropagation();
             if (localDropdown.classList.contains('open')) window.closeMenu();

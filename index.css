@@ -71,23 +71,25 @@ main p[data-i18n="main.lead"] {
     font-size: 2.2rem;
   }
 
-  /* Dropdown positioning under slogan - FIXED */
+  /* Dropdown positioning under slogan - 3 SEPARATE BOXES */
   .page-index .menu-dropdown {
     position: relative !important;
-    top: 0 !important; /* Changed from 1.5rem */
+    top: 0 !important;
     left: 50% !important;
-    transform: translateX(-50%) !important; /* Center it */
+    transform: translateX(-50%) !important;
     margin: 1rem auto 0 auto !important;
-    background: rgba(10, 10, 10, 0.95) !important;
-    border: 1px solid rgba(212, 133, 15, 0.4) !important;
-    backdrop-filter: blur(15px) !important;
-    width: 85%;
-    max-width: 300px;
+    background: transparent !important; /* Container is now invisible */
+    border: none !important;
+    backdrop-filter: none !important;
+    width: 95%;
+    max-width: 400px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex !important;
-    flex-direction: column;
+    flex-direction: row !important; /* Horizontal layout */
+    justify-content: center;
+    gap: 8px; /* Space between the separate boxes */
     z-index: 9999 !important;
     visibility: hidden;
   }
@@ -96,31 +98,38 @@ main p[data-i18n="main.lead"] {
     opacity: 1 !important;
     pointer-events: auto !important;
     visibility: visible !important;
-    transform: translateX(-50%) scale(1) !important; /* Removed translateY */
+    transform: translateX(-50%) translateY(10px) !important;
   }
 
   .page-index .menu-dropdown button {
-    display: block !important;
-    background: transparent;
-    border: none;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 15, 15, 0.9) !important;
+    border: 1px solid rgba(212, 133, 15, 0.5) !important;
+    backdrop-filter: blur(10px);
     color: #ffd700;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 1rem;
-    width: 100%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.8rem 0.5rem;
+    flex: 1; /* Equal width for the 3 boxes */
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    border-bottom: 1px solid rgba(212, 133, 15, 0.1);
+    letter-spacing: 1px;
+    border-radius: 8px;
     text-align: center;
-  }
-
-  .page-index .menu-dropdown button:last-child {
-    border-bottom: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   }
 
   .page-index .menu-dropdown button:active {
-    background: rgba(255, 215, 0, 0.1);
+    background: rgba(212, 133, 15, 0.2) !important;
+    transform: scale(0.95);
+  }
+
+  /* Remove global bottom border from individual boxes */
+  .page-index .menu-dropdown button {
+    border-bottom: 1px solid rgba(212, 133, 15, 0.5) !important;
   }
 
   body::before {
