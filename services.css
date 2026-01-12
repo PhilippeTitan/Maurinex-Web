@@ -1000,7 +1000,7 @@
     display: none !important;
   }
 
-  #detailContent .detail-card { 
+  body.is-mobile #detailContent .detail-card { 
     position: relative !important;
     left: auto !important;
     top: auto !important;
@@ -1021,12 +1021,12 @@
   }
 
   /* Remove decorative dot on mobile */
-  #detailContent .detail-card::before {
+  body.is-mobile #detailContent .detail-card::before {
     display: none !important;
   }
 
   /* Compact header layout */
-  .detail-card .detail-card-header {
+  body.is-mobile .detail-card .detail-card-header {
     display: flex !important;
     align-items: flex-start !important;
     gap: 0.6rem !important;
@@ -1034,7 +1034,7 @@
     flex-wrap: wrap !important;
   }
 
-  .detail-icon {
+  body.is-mobile .detail-icon {
     width: 32px !important;
     height: 32px !important;
     font-size: 1rem !important;
@@ -1042,24 +1042,24 @@
     flex-shrink: 0 !important;
   }
 
-  .detail-title-section {
+  body.is-mobile .detail-title-section {
     flex: 1 !important;
     min-width: 0 !important;
   }
 
-  .detail-card h3 {
+  body.is-mobile .detail-card h3 {
     font-size: 0.9rem !important;
     margin-bottom: 0.1rem !important;
     font-weight: 700 !important;
   }
 
-  .detail-subtitle {
+  body.is-mobile .detail-subtitle {
     font-size: 0.65rem !important;
     text-transform: uppercase !important;
     letter-spacing: 0.5px !important;
   }
 
-  .detail-badge {
+  body.is-mobile .detail-badge {
     padding: 0.2rem 0.5rem !important;
     border-radius: 10px !important;
     font-size: 0.6rem !important;
@@ -1069,21 +1069,21 @@
   }
 
   /* Compact description */
-  .detail-card p {
+  body.is-mobile .detail-card p {
     color: #d4af37 !important;
     font-size: 0.8rem !important;    line-height: 1.4 !important;
     margin: 0 0 0.6rem 0 !important;
   }
 
   /* Inline row for features and price */
-  .detail-features {
+  body.is-mobile .detail-features {
     display: flex !important;
     gap: 0.3rem !important;
     flex-wrap: wrap !important;
     margin-bottom: 0.6rem !important;
   }
 
-  .detail-tag {
+  body.is-mobile .detail-tag {
     background: rgba(255, 215, 0, 0.1) !important;
     border: 1px solid rgba(212, 133, 15, 0.3) !important;
     padding: 0.2rem 0.4rem !important;
@@ -1093,7 +1093,7 @@
   }
 
   /* Compact price box */
-  .price-box {
+  body.is-mobile .price-box {
     margin-top: 0.6rem !important;
     background: rgba(255, 140, 52, 0.08) !important;
     border-radius: 6px !important;
