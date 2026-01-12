@@ -38,16 +38,6 @@
     if (leadElement && translations && translations['about.lead']) {
       translateLeadWithFlash(leadElement, translations['about.lead']);
     }
-    // Mobile menu dropdown also needs translations applied after app.js populated it
-    const menuDropdown = document.getElementById('menuDropdown');
-    if (menuDropdown) {
-        menuDropdown.querySelectorAll('a[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations && translations[key]) {
-                window.translateWithFlash(el, translations[key]); // Use generic flash for nav
-            }
-        });
-    }
   };
 
   document.addEventListener('DOMContentLoaded', ()=>{

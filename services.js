@@ -19,8 +19,8 @@
   let detailCardsContainer = null;
   let detailTouchStartX = 0;
 
-  function renderServiceCards() {
-    const lang = window.getSavedLang() || 'fr';
+  function renderServiceCards(forcedLang) {
+    const lang = forcedLang || window.getSavedLang() || 'fr';
     const serviceDetails = (window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails[lang]) || [];
     const container = document.querySelector('.cards-container');
     if (!container) return;
@@ -51,6 +51,7 @@
     });
     initServiceCarousel();
   }
+  window.renderServiceCards = renderServiceCards;
 
   function initServiceCarousel() {
     // First, replace the static cards with interactive clones to attach listeners
@@ -650,7 +651,8 @@
   }
   window.renderDetailCardsFromData = renderDetailCardsFromData;
   window.applyPageSpecificTranslations = async (lang, translations) => {
-    renderServiceCards();
+    // Force specific language for render
+    window.renderServiceCards(lang);
     const detailPanel = document.getElementById('detailPanel');
     if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex !== null) {
       console.log("[applyPageSpecificTranslations] Refreshing detail panel for language '" + lang + "'");
@@ -681,6 +683,7 @@
       console.log("[applyPageSpecificTranslations] Not mobile view or renderMobileDetailCards not available. isMobileView: " + isMobileView);
     }
   };
+
   (function() {
     let mobileDetailContainer = null;
     window.detached = {

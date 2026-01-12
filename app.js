@@ -265,7 +265,8 @@
 
     function getCurrentPageFileName() {
       const path = window.location.pathname.split('/').pop();
-      return path || 'index.html'; // Default to index.html if path is empty
+      if (!path || path === '/' || path === 'index.html') return 'index.html';
+      return path;
     }
 
     function populateMenuDropdown() {
@@ -273,13 +274,25 @@
       menuDropdown.innerHTML = ''; // Clear existing content
 
       menuItems.forEach(item => {
+        // Strict check: if on index, hide index. If on about.html, hide about.html
         if (item.href !== currentPage) {
           const link = document.createElement('a');
           link.setAttribute('href', item.href);
+          link.setAttribute('data-i18n', `nav.${item.text.toLowerCase()}`);
           link.textContent = item.text;
           menuDropdown.appendChild(link);
         }
       });
+
+      // After populating, if a language is already set, translate the new links
+      const currentLang = getSavedLang() || 'en';
+      const translations = window.MaurinexTranslations.translations[currentLang];
+      if (translations) {
+        menuDropdown.querySelectorAll('a[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[key]) el.textContent = translations[key];
+        });
+      }
     }
 
     function openMenu(){
