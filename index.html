@@ -83,16 +83,24 @@
         if (localToggle && localDropdown) {
           // Force override global functions from app.js
           window.openMenu = function() {
-            localDropdown.classList.add('open');
-            localDropdown.setAttribute('aria-hidden','false');
-            localToggle.setAttribute('aria-expanded','true');
+            localDropdown.style.display = 'flex';
+            requestAnimationFrame(() => {
+              localDropdown.classList.add('open');
+              localDropdown.setAttribute('aria-hidden','false');
+              localToggle.setAttribute('aria-expanded','true');
+            });
             console.log("[Index Local] Global Override: Open");
           };
 
           window.closeMenu = function() {
             localDropdown.classList.remove('open');
-            localDropdown.setAttribute('aria-hidden','true');
             localToggle.setAttribute('aria-expanded','false');
+            setTimeout(() => {
+              if (!localDropdown.classList.contains('open')) {
+                localDropdown.style.display = 'none';
+                localDropdown.setAttribute('aria-hidden','true');
+              }
+            }, 400);
             console.log("[Index Local] Global Override: Close");
           };
 
