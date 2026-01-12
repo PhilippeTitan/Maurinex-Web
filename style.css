@@ -493,12 +493,6 @@ body.is-mobile .menu-hex { display: block; }
   transition: transform 520ms cubic-bezier(0.22,0.9,0.2,1), opacity 520ms cubic-bezier(0.22,0.9,0.2,1); 
 }
 
-/* Responsive Typography */
-@media (max-width:768px) { 
-  h1{font-size:2rem;} 
-  .site-nav a{margin:0 0.8rem; font-size:1rem;} 
-}
-
 /* Global blurred image background */
 body::before {
   content: '';
@@ -515,11 +509,6 @@ body::before {
   pointer-events: none;
   z-index: 0;
 }
-
-  /* Shared header normalization */
-.brand { left: 1rem; top: 1rem; }
-.lang-selector { right: 1rem; top: 1rem; }
-.brand, .lang-selector { position: absolute; z-index: 1250; }
 
 /* Mobile Styles */
 @media (max-width: 700px) {
@@ -541,13 +530,13 @@ body::before {
   nav {
     display: flex !important;
     flex-direction: column !important;
-    padding: 1.2rem 0.5rem !important;
-    background: rgba(0,0,0,0.8) !important;
+    padding: 1rem 0.5rem !important;
+    background: rgba(0,0,0,0.85) !important;
     border-bottom: 1px solid rgba(212, 133, 15, 0.3) !important;
     height: auto !important;
     position: sticky !important;
     top: 0 !important;
-    gap: 1.5rem !important;
+    gap: 1.2rem !important;
   }
   
   .brand {
@@ -556,16 +545,17 @@ body::before {
     display: flex !important;
     justify-content: center !important;
     width: 100% !important;
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 0.2rem !important;
   }
   
   .site-nav { 
     display: flex !important; 
     flex-direction: row !important;
-    gap: 10px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
     justify-content: center !important;
     width: 100% !important;
-    padding: 0 5px !important;
+    padding: 0 10px !important;
   }
 
   .site-nav a {
@@ -576,11 +566,11 @@ body::before {
     background: transparent !important;
     color: #ffd700 !important;
     text-decoration: none !important;
-    font-size: 0.8rem !important;
+    font-size: 0.75rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.5px !important;
-    padding: 0.8rem 0.6rem !important;
-    min-width: 85px !important;
+    padding: 0.7rem 0.5rem !important;
+    min-width: 80px !important;
     border-radius: 8px !important;
     transition: all 0.2s ease !important;
     text-transform: uppercase !important;
@@ -589,6 +579,8 @@ body::before {
     text-align: center !important;
     border: none !important;
     margin: 0 !important;
+    flex: 1 1 auto !important;
+    max-width: 110px !important;
   }
 
   /* The Halo Effect for Nav Links */
@@ -624,7 +616,7 @@ body::before {
     position: absolute !important;
     right: 0.2rem !important;
     top: 0.2rem !important;
-    transform: scale(0.65) !important;
+    transform: scale(0.6) !important;
   }
   
   .menu-hex { display: none !important; }
