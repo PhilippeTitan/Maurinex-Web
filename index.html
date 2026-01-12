@@ -85,26 +85,31 @@
 
         // --- KINETIC ROTATION ENGINE ---
         let currentAngle = 0;
-        let baseSpeed = 1.38; // 15% faster than original (~360deg / 2.6s / 60fps)
+        const baseSpeed = 1.38; // 15% faster base
         let currentSpeed = baseSpeed;
         let targetSpeed = baseSpeed;
         let lastActivity = Date.now();
         let isHalted = false;
 
         function updateRotation() {
-          // Smoothly interpolate speed (Acceleration / Deceleration)
+          // 1. Interpolate Speed (Friction/Acceleration)
           const friction = 0.05; 
           currentSpeed += (targetSpeed - currentSpeed) * friction;
-
           currentAngle += currentSpeed;
+
+          // 2. Magnetic Alignment (Fall in place)
+          // When target is 0 and we're slow enough, pull towards the nearest upright position (multiple of 360)
+          if (targetSpeed === 0 && Math.abs(currentSpeed) < 0.2) {
+            const targetRest = Math.round(currentAngle / 360) * 360;
+            currentAngle += (targetRest - currentAngle) * 0.08; // Gentle pull
+          }
           
-          // Apply rotations (Inner goes CCW)
+          // 3. Apply rotations
           if (heroHalo) heroHalo.style.transform = `rotate(${currentAngle}deg)`;
           if (heroInner) heroInner.style.transform = `rotate(${-currentAngle}deg)`;
 
-          // Auto-resume check (5s inactivity)
+          // 4. Auto-resume check (5s inactivity)
           if (isHalted && Date.now() - lastActivity > 5000) {
-            console.log("[Kinetic] Auto-resuming spin...");
             targetSpeed = baseSpeed;
             isHalted = false;
           }
@@ -118,20 +123,17 @@
             e.preventDefault();
             e.stopPropagation();
             
-            // 1. Trigger Gradual Halt
-            console.log("[Kinetic] Initiating halt...");
+            // 1. Kinetic Interaction
             targetSpeed = 0;
             isHalted = true;
-            lastActivity = Date.now(); // Reset timer
+            lastActivity = Date.now(); 
 
-            // 2. Standard Toggle Logic
+            // 2. Dropdown Toggle (Reliant on CSS class)
             const isOpen = heroDropdown.classList.toggle('open');
             heroToggle.setAttribute('aria-expanded', isOpen);
-            heroDropdown.style.visibility = isOpen ? 'visible' : 'hidden';
-            heroDropdown.style.opacity = isOpen ? '1' : '0';
+            console.log("[Index] heroToggle activated. Menu Open:", isOpen);
           };
 
-          // Use both click and touchend for maximum phone compatibility
           heroToggle.addEventListener('click', toggleAction);
           
           // Close when clicking links
@@ -145,12 +147,7 @@
           document.addEventListener('click', (e) => {
             if (heroDropdown.classList.contains('open') && !heroDropdown.contains(e.target) && e.target !== heroToggle) {
               heroDropdown.classList.remove('open');
-              heroDropdown.style.visibility = 'hidden';
-              heroDropdown.style.opacity = '0';
               heroToggle.setAttribute('aria-expanded', 'false');
-              
-              // Optional: resume spin immediately when closing, or wait for 5s?
-              // Let's stick to the 5s rule.
             }
           });
         }
