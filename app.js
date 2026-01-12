@@ -110,6 +110,9 @@
           try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
           console.log(`[app.js] Finished calling applyPageSpecificTranslations for ${lang}`);
   
+          // Refresh Navigation to ensure translated text and filtered items
+          if (window.populateNavigation) window.populateNavigation();
+
           try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
         }
 
@@ -249,58 +252,63 @@
       document.addEventListener('DOMContentLoaded', liveAnimateIn);
       window.liveAnimateIn = liveAnimateIn; // Expose globally
     })();
-// --- Mobile Menu Logic ---
+// --- Navigation Logic ---
 (function(){
+  const navItems = [
+    { href: 'index.html', key: 'nav.home' },
+    { href: 'services.html', key: 'nav.services' },
+    { href: 'about.html', key: 'nav.about' },
+    { href: 'contact.html', key: 'nav.contact' }
+  ];
+
+  function getCurrentPageFileName() {
+    let path = window.location.pathname.split('/').pop();
+    if (!path || path === '/' || path === 'index.html') return 'index.html';
+    return path;
+  }
+
+  function populateNavigation() {
+    const currentPage = getCurrentPageFileName();
+    const currentLang = window.getSavedLang() || 'en';
+    const translations = window.MaurinexTranslations.translations[currentLang];
+    
+    // Update Global Nav & Mobile Menu
+    const containers = [
+      document.querySelector('.site-nav'),
+      document.getElementById('menuDropdown')
+    ];
+
+    containers.forEach(container => {
+      if (!container) return;
+      container.innerHTML = ''; // Clear existing
+
+      navItems.forEach(item => {
+        // Skip current page
+        if (item.href === currentPage) return;
+
+        const link = document.createElement('a');
+        link.setAttribute('href', item.href);
+        link.setAttribute('data-i18n', item.key);
+        link.textContent = (translations && translations[item.key]) || item.key;
+        container.appendChild(link);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', populateNavigation);
+  window.populateNavigation = populateNavigation; // Expose globally
+
+  // Add to mobile menu system
   document.addEventListener('DOMContentLoaded', function() {
     const menuToggle = document.getElementById('menuToggle');
     const menuDropdown = document.getElementById('menuDropdown');
     if(!menuToggle || !menuDropdown) return;
-
-    const menuItems = [
-      { href: 'index.html', text: 'Home' },
-      { href: 'services.html', text: 'Services' },
-      { href: 'about.html', text: 'About' },
-      { href: 'contact.html', text: 'Contact' }
-    ];
-
-    function getCurrentPageFileName() {
-      const path = window.location.pathname.split('/').pop();
-      if (!path || path === '/' || path === 'index.html') return 'index.html';
-      return path;
-    }
-
-    function populateMenuDropdown() {
-      const currentPage = getCurrentPageFileName();
-      menuDropdown.innerHTML = ''; // Clear existing content
-
-      menuItems.forEach(item => {
-        // Strict check: if on index, hide index. If on about.html, hide about.html
-        if (item.href !== currentPage) {
-          const link = document.createElement('a');
-          link.setAttribute('href', item.href);
-          link.setAttribute('data-i18n', `nav.${item.text.toLowerCase()}`);
-          link.textContent = item.text;
-          menuDropdown.appendChild(link);
-        }
-      });
-
-      // After populating, if a language is already set, translate the new links
-      const currentLang = getSavedLang() || 'en';
-      const translations = window.MaurinexTranslations.translations[currentLang];
-      if (translations) {
-        menuDropdown.querySelectorAll('a[data-i18n]').forEach(el => {
-          const key = el.getAttribute('data-i18n');
-          if (translations[key]) el.textContent = translations[key];
-        });
-      }
-    }
 
     function openMenu(){
       menuDropdown.classList.add('open');
       menuDropdown.setAttribute('aria-hidden','false');
       if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
       menuToggle.setAttribute('aria-expanded','true');
-      // focus first link
       const first = menuDropdown.querySelector('a'); if(first) first.focus();
     }
     function closeMenu(){
@@ -312,19 +320,14 @@
     }
 
     menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
-
     menuDropdown.addEventListener('click', (e)=>{
       const a = e.target.closest('a[href]');
       if(!a) return;
       const href = a.getAttribute('href');
       if(href) location.href = href;
     });
-
     document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
     document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
-
-    populateMenuDropdown(); // Initial population
-    window.populateMenuDropdown = populateMenuDropdown; // Expose globally
   });
 })();
 
@@ -336,13 +339,17 @@
       document.body.classList.toggle('is-mobile', isMobile);
       
       // Auto-tag body with current page class for CSS sync
-      let path = window.location.pathname.split('/').pop() || 'index.html';
-      if (path === '' || path === '/') path = 'index.html';
+      let path = window.location.pathname.split('/').pop();
+      if (!path || path === '/' || path === 'index.html') path = 'index.html';
+      
       const pageName = path.replace('.html', '');
       // Remove existing page-* classes to avoid conflicts
-      document.body.classList.forEach(cls => { if(cls.startsWith('page-')) document.body.classList.remove(cls); });
+      const classesToRemove = [];
+      document.body.classList.forEach(cls => { if(cls.startsWith('page-')) classesToRemove.push(cls); });
+      classesToRemove.forEach(cls => document.body.classList.remove(cls));
+      
       document.body.classList.add('page-' + pageName);
-      console.log("[app.js] Page identified:", pageName, "from path:", path);
+      console.log("[app.js] Page identified:", pageName, "from path:", window.location.pathname);
     }
   }
   // Immediately check if DOMContentLoaded has already fired
