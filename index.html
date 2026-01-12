@@ -34,7 +34,6 @@
         <a href="about.html" data-i18n="nav.about">About</a>
         <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </div>
-    <!-- Removed menu-hex from global nav for local index logic -->
       <div class="lang-selector" id="langSelector">
         <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
         <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
@@ -47,148 +46,13 @@
   </nav>
 
   <main>
-    <!-- Local Index Mobile Menu - RENAMED IDs -->
-    <div class="menu-hex" id="heroHex" aria-hidden="false">
-      <button id="heroToggle" aria-haspopup="true" aria-expanded="false">
-        <div id="heroHalo"></div>
-        <div class="inner-shape" id="heroInner"></div>
-        <span>M</span>
-      </button>
-    </div>
-
     <h1>
       <span class="h1-brand">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
     </h1>
     <p data-i18n="main.lead"></p>
-
-    <!-- Local Index Mobile Dropdown - RENAMED ID -->
-    <div id="heroDropdown" class="menu-dropdown" aria-hidden="true">
-      <button data-href="services.html">Services</button>
-      <button data-href="about.html">About</button>
-      <button data-href="contact.html">Contact</button>
-    </div>
   </main>
 
   <script src="translations/all.js"></script>
   <script src="app.js"></script>
-  <script>
-    // Local Index Menu Logic: Handles the large centerpiece M button
-    (function(){
-      document.addEventListener('DOMContentLoaded', () => {
-        const isMobile = window.matchMedia('(max-width: 700px)').matches;
-        if (!isMobile) return;
-
-        const heroToggle = document.getElementById('heroToggle');
-        const heroDropdown = document.getElementById('heroDropdown');
-        const heroHalo = document.getElementById('heroHalo');
-        const heroInner = document.getElementById('heroInner');
-
-        // --- KINETIC ROTATION ENGINE ---
-        let currentAngle = 0;
-        const baseSpeed = 1.38; 
-        let currentSpeed = baseSpeed;
-        let targetSpeed = baseSpeed;
-        let lastActivity = Date.now();
-        let isHalted = false;
-
-        function updateRotation() {
-          // 1. Smooth Speed Interpolation
-          // Slightly slower friction for a more "expensive" weighted feel
-          const friction = 0.04; 
-          currentSpeed += (targetSpeed - currentSpeed) * friction;
-          currentAngle += currentSpeed;
-
-          // 2. Ultra-Smooth Magnetic Alignment
-          // Only align if we are close to stopping and target is 0
-          if (targetSpeed === 0 && Math.abs(currentSpeed) < 0.25) {
-            const nearestFullRotation = Math.round(currentAngle / 360) * 360;
-            const diff = nearestFullRotation - currentAngle;
-            
-            // Glide into place with diminishing pull
-            currentAngle += diff * 0.06;
-            
-            // Kill residual speed to prevent oscillation
-            currentSpeed *= 0.9; 
-          }
-          
-          // 3. Apply rotations
-          if (heroHalo) heroHalo.style.transform = `rotate(${currentAngle}deg)`;
-          if (heroInner) heroInner.style.transform = `rotate(${-currentAngle}deg)`;
-
-          // 4. Auto-resume check (5s inactivity)
-          if (isHalted && Date.now() - lastActivity > 5000) {
-            targetSpeed = baseSpeed;
-            isHalted = false;
-          }
-
-          requestAnimationFrame(updateRotation);
-        }
-        requestAnimationFrame(updateRotation);
-
-        if (heroToggle && heroDropdown) {
-          const toggleAction = (e) => {
-            if (e) { e.preventDefault(); e.stopPropagation(); }
-            
-            const isOpen = !heroDropdown.classList.contains('open');
-            console.log("[Index] Toggling Menu. New State:", isOpen);
-
-            if (isOpen) {
-              // OPENING
-              targetSpeed = 0;
-              isHalted = true;
-              lastActivity = Date.now(); 
-              
-              heroDropdown.style.display = 'flex';
-              heroDropdown.style.visibility = 'visible';
-              // Trigger reflow for transition
-              heroDropdown.offsetHeight; 
-              heroDropdown.classList.add('open');
-              heroDropdown.style.opacity = '1';
-            } else {
-              // CLOSING
-              heroDropdown.classList.remove('open');
-              heroDropdown.style.opacity = '0';
-              setTimeout(() => {
-                if (!heroDropdown.classList.contains('open')) {
-                  heroDropdown.style.visibility = 'hidden';
-                  heroDropdown.style.display = 'none';
-                }
-              }, 400);
-            }
-            heroToggle.setAttribute('aria-expanded', isOpen);
-          };
-
-          // Attach to both for instant mobile response
-          heroToggle.addEventListener('click', toggleAction);
-          heroToggle.addEventListener('touchend', (e) => {
-            // Prevent double-trigger if browser sends both touch and click
-            toggleAction(e);
-          });
-          
-          // Close when clicking links
-          heroDropdown.querySelectorAll('button[data-href]').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              location.href = btn.getAttribute('data-href');
-            });
-          });
-
-          // Close when clicking outside
-          document.addEventListener('click', (e) => {
-            if (heroDropdown.classList.contains('open') && !heroDropdown.contains(e.target) && e.target !== heroToggle) {
-              // Reuse standard closing logic
-              heroDropdown.classList.remove('open');
-              heroDropdown.style.opacity = '0';
-              setTimeout(() => {
-                heroDropdown.style.visibility = 'hidden';
-                heroDropdown.style.display = 'none';
-              }, 400);
-              heroToggle.setAttribute('aria-expanded', 'false');
-            }
-          });
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
