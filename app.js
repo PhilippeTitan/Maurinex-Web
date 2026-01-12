@@ -328,12 +328,20 @@
   });
 })();
 
-// --- Device Class Helper (Common) ---
+// --- Device Class & Page Tracking Helper (Common) ---
 (function(){
   function updateDeviceClass(){
     const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
+      
+      // Auto-tag body with current page class for CSS sync
+      const path = window.location.pathname.split('/').pop() || 'index.html';
+      const pageName = path.replace('.html', '');
+      // Remove existing page-* classes to avoid conflicts
+      document.body.classList.forEach(cls => { if(cls.startsWith('page-')) document.body.classList.remove(cls); });
+      document.body.classList.add('page-' + pageName);
+      console.log("[app.js] Page identified:", pageName);
     }
   }
   // Immediately check if DOMContentLoaded has already fired
