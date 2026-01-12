@@ -28,7 +28,7 @@ main p[data-i18n="main.lead"] {
 }
 
 @media (max-width: 700px) {
-  /* Index-specific header tweaks: we keep the bar but might adjust transparency */
+  /* Index-specific header tweaks */
   .page-index nav.site-header {
     background: rgba(0,0,0,0.4);
     backdrop-filter: blur(10px);
@@ -36,13 +36,18 @@ main p[data-i18n="main.lead"] {
 
   /* Hero Layout Adjustments */
   .page-index main {
-    padding-top: 4rem; /* More space for the top bar */
+    padding-top: 4rem;
     justify-content: flex-start;
   }
 
   .page-index .h1-brand {
     font-size: 3.2rem;
     margin-top: 1rem;
+  }
+
+  /* Slogan styling */
+  .page-index main p[data-i18n="main.lead"] {
+    margin-bottom: 2rem; /* Add space below for the dropdown */
   }
 
   /* Large Central Hexagon */
@@ -66,24 +71,24 @@ main p[data-i18n="main.lead"] {
     font-size: 2.2rem;
   }
 
-  /* Dropdown positioning under slogan */
+  /* Dropdown positioning under slogan - FIXED */
   .page-index .menu-dropdown {
     position: relative !important;
-    top: 1.5rem !important;
-    left: auto !important;
-    margin: 0 auto !important;
-    background: rgba(10, 10, 10, 0.9) !important;
+    top: 0 !important; /* Changed from 1.5rem */
+    left: 50% !important;
+    transform: translateX(-50%) !important; /* Center it */
+    margin: 1rem auto 0 auto !important;
+    background: rgba(10, 10, 10, 0.95) !important;
     border: 1px solid rgba(212, 133, 15, 0.4) !important;
     backdrop-filter: blur(15px) !important;
     width: 85%;
     max-width: 300px;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex !important;
     flex-direction: column;
-    transform: translateY(0) !important;
-    z-index: 9999 !important; /* Extremely high to ensure visibility */
+    z-index: 9999 !important;
     visibility: hidden;
   }
 
@@ -91,7 +96,7 @@ main p[data-i18n="main.lead"] {
     opacity: 1 !important;
     pointer-events: auto !important;
     visibility: visible !important;
-    transform: translateY(10px) !important;
+    transform: translateX(-50%) scale(1) !important; /* Removed translateY */
   }
 
   .page-index .menu-dropdown button {
@@ -107,21 +112,26 @@ main p[data-i18n="main.lead"] {
     text-transform: uppercase;
     letter-spacing: 1.5px;
     border-bottom: 1px solid rgba(212, 133, 15, 0.1);
+    text-align: center;
   }
 
   .page-index .menu-dropdown button:last-child {
     border-bottom: none;
   }
 
+  .page-index .menu-dropdown button:active {
+    background: rgba(255, 215, 0, 0.1);
+  }
+
   body::before {
     display: block;
-    background-image: url("assets/img/download (5).jfif"); /* Mobile Image */
+    background-image: url("assets/img/download (5).jfif");
     background-repeat: no-repeat;
     background-position: center 55%;
-    background-size: cover; /* Mobile Size - fill screen */
+    background-size: cover;
     background-attachment: scroll;
     filter: blur(12px) saturate(0.9);
-    transform: none; /* No zoom on mobile */
+    transform: none;
     opacity: 0.28;
     pointer-events: none;
   }
