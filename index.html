@@ -25,7 +25,7 @@
   </style>
 
 </head>
-<body>
+<body class="page-index">
   <nav class="site-header">
     <div class="brand"><span class="logo">Maurinex</span></div>
     <div class="site-nav">
@@ -34,15 +34,7 @@
         <a href="about.html" data-i18n="nav.about">About</a>
         <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </div>
-    <!-- Centered mobile menu hexagon -->
-    <div class="menu-hex" id="menuHex" aria-hidden="false">
-      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
-      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
-        <button data-href="index.html">Home</button>
-        <button data-href="about.html">About</button>
-        <button data-href="contact.html">Contact</button>
-      </div>
-    </div>
+    <!-- Removed menu-hex from global nav for local index logic -->
       <div class="lang-selector" id="langSelector">
         <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
         <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
@@ -55,11 +47,22 @@
   </nav>
 
   <main>
+    <!-- Local Index Mobile Menu -->
+    <div class="menu-hex" id="menuHex" aria-hidden="false">
+      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
+    </div>
+
     <h1>
-      <span class="h1-top" data-i18n="h1.top">Welcome</span>
       <span class="h1-brand">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
     </h1>
     <p data-i18n="main.lead"></p>
+
+    <!-- Local Index Mobile Dropdown -->
+    <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
+      <button data-href="index.html">Home</button>
+      <button data-href="about.html">About</button>
+      <button data-href="contact.html">Contact</button>
+    </div>
   </main>
 
 
@@ -67,5 +70,31 @@
 
   <script src="translations/all.js"></script>
   <script src="app.js"></script>
+  <script>
+    // Local Index Menu Logic: Prevents app.js from clearing our customized buttons
+    (function(){
+      document.addEventListener('DOMContentLoaded', () => {
+        const isMobile = window.matchMedia('(max-width: 700px)').matches;
+        if (!isMobile) return;
+
+        // Override populateMenuDropdown for this page instance
+        window.populateMenuDropdown = function() {
+          console.log("[Index Local] populateMenuDropdown bypassed to preserve custom structure.");
+          // We keep our hardcoded buttons in the HTML but ensure they work
+          const menuDropdown = document.getElementById('menuDropdown');
+          if (menuDropdown) {
+            menuDropdown.querySelectorAll('button[data-href]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                location.href = btn.getAttribute('data-href');
+              });
+            });
+          }
+        };
+        
+        // Re-call if already populated
+        window.populateMenuDropdown();
+      });
+    })();
+  </script>
 </body>
 </html>
