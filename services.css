@@ -334,7 +334,10 @@
 
       /* remove grid layout that conflicts with carousel */
       .detail-cards {
-        position: relative;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
         width: 100%;
         height: 520px;
         display: flex;
