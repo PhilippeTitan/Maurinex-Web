@@ -336,12 +336,13 @@
       document.body.classList.toggle('is-mobile', isMobile);
       
       // Auto-tag body with current page class for CSS sync
-      const path = window.location.pathname.split('/').pop() || 'index.html';
+      let path = window.location.pathname.split('/').pop() || 'index.html';
+      if (path === '' || path === '/') path = 'index.html';
       const pageName = path.replace('.html', '');
       // Remove existing page-* classes to avoid conflicts
       document.body.classList.forEach(cls => { if(cls.startsWith('page-')) document.body.classList.remove(cls); });
       document.body.classList.add('page-' + pageName);
-      console.log("[app.js] Page identified:", pageName);
+      console.log("[app.js] Page identified:", pageName, "from path:", path);
     }
   }
   // Immediately check if DOMContentLoaded has already fired

@@ -636,10 +636,10 @@ body::before {
 }
 
 /* Hide current page link globally (Desktop & Mobile) */
-body.page-index .site-nav a[href="index.html"],
-body.page-about .site-nav a[href="about.html"],
-body.page-services .site-nav a[href="services.html"],
-body.page-contact .site-nav a[href="contact.html"] {
+body.page-index .site-nav a[href$="index.html"],
+body.page-services .site-nav a[href$="services.html"],
+body.page-about .site-nav a[href$="about.html"],
+body.page-contact .site-nav a[href$="contact.html"] {
   display: none !important;
 }
 
