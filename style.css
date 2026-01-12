@@ -27,8 +27,7 @@ body {
   flex-direction: column;
   position: relative;
   /* overflow: hidden; */ /* Removed to allow scrolling */
-  opacity: 0; /* Initially hidden for fade-in effect */
-  transition: opacity 0.8s ease-out; /* Smooth transition for fade-in */
+  opacity: 1; /* Always visible */
 }
 
 body.page-loaded {
