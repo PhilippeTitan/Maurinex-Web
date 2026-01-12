@@ -47,9 +47,9 @@
   </nav>
 
   <main>
-    <!-- Local Index Mobile Menu -->
-    <div class="menu-hex" id="menuHex" aria-hidden="false">
-      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
+    <!-- Local Index Mobile Menu - RENAMED IDs -->
+    <div class="menu-hex" id="heroHex" aria-hidden="false">
+      <button id="heroToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
     </div>
 
     <h1>
@@ -57,16 +57,13 @@
     </h1>
     <p data-i18n="main.lead"></p>
 
-    <!-- Local Index Mobile Dropdown -->
-    <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
+    <!-- Local Index Mobile Dropdown - RENAMED ID -->
+    <div id="heroDropdown" class="menu-dropdown" aria-hidden="true">
       <button data-href="index.html">Home</button>
       <button data-href="about.html">About</button>
       <button data-href="contact.html">Contact</button>
     </div>
   </main>
-
-
-
 
   <script src="translations/all.js"></script>
   <script src="app.js"></script>
@@ -75,66 +72,27 @@
     (function(){
       document.addEventListener('DOMContentLoaded', () => {
         const isMobile = window.matchMedia('(max-width: 700px)').matches;
-        console.log("[Index Debug] Page Load. isMobile:", isMobile);
         if (!isMobile) return;
 
-        const localToggle = document.getElementById('menuToggle');
-        const localDropdown = document.getElementById('menuDropdown');
+        const heroToggle = document.getElementById('heroToggle');
+        const heroDropdown = document.getElementById('heroDropdown');
 
-        console.log("[Index Debug] Elements found:", { toggle: !!localToggle, dropdown: !!localDropdown });
-
-        if (localToggle && localDropdown) {
-          // Force override global functions from app.js
-          window.openMenu = function() {
-            console.log("[Index Debug] openMenu triggered");
-            localDropdown.style.display = 'flex';
-            
-            const rect = localDropdown.getBoundingClientRect();
-            console.log("[Index Debug] Dropdown coords (pre-open):", rect);
-
-            requestAnimationFrame(() => {
-              localDropdown.classList.add('open');
-              localDropdown.setAttribute('aria-hidden','false');
-              localToggle.setAttribute('aria-expanded','true');
-              
-              setTimeout(() => {
-                const postRect = localDropdown.getBoundingClientRect();
-                const style = window.getComputedStyle(localDropdown);
-                console.log("[Index Debug] Dropdown coords (post-open):", postRect);
-                console.log("[Index Debug] Dropdown style:", { 
-                  opacity: style.opacity, 
-                  visibility: style.visibility, 
-                  display: style.display,
-                  zIndex: style.zIndex 
-                });
-              }, 100);
-            });
-          };
-
-          window.closeMenu = function() {
-            console.log("[Index Debug] closeMenu triggered");
-            localDropdown.classList.remove('open');
-            localToggle.setAttribute('aria-expanded','false');
-            setTimeout(() => {
-              if (!localDropdown.classList.contains('open')) {
-                localDropdown.style.display = 'none';
-                localDropdown.setAttribute('aria-hidden','true');
-                console.log("[Index Debug] Dropdown hidden after transition");
-              }
-            }, 400);
-          };
-
-          // Re-attach listener specifically for index structure
-          localToggle.addEventListener('click', (e) => {
-            console.log("[Index Debug] Hexagon Clicked!");
+        if (heroToggle && heroDropdown) {
+          const toggleAction = (e) => {
             e.preventDefault();
             e.stopPropagation();
-            if (localDropdown.classList.contains('open')) window.closeMenu();
-            else window.openMenu();
-          });
+            const isOpen = heroDropdown.classList.toggle('open');
+            heroToggle.setAttribute('aria-expanded', isOpen);
+            heroDropdown.style.visibility = isOpen ? 'visible' : 'hidden';
+            heroDropdown.style.opacity = isOpen ? '1' : '0';
+            console.log("[Index] Hero Menu Toggled:", isOpen);
+          };
 
+          // Use both click and touchend for maximum phone compatibility
+          heroToggle.addEventListener('click', toggleAction);
+          
           // Close when clicking links
-          localDropdown.querySelectorAll('button[data-href]').forEach(btn => {
+          heroDropdown.querySelectorAll('button[data-href]').forEach(btn => {
             btn.addEventListener('click', () => {
               location.href = btn.getAttribute('data-href');
             });
@@ -142,16 +100,14 @@
 
           // Close when clicking outside
           document.addEventListener('click', (e) => {
-            if (localDropdown.classList.contains('open') && !localDropdown.contains(e.target) && e.target !== localToggle) {
-              window.closeMenu();
+            if (heroDropdown.classList.contains('open') && !heroDropdown.contains(e.target) && e.target !== heroToggle) {
+              heroDropdown.classList.remove('open');
+              heroDropdown.style.visibility = 'hidden';
+              heroDropdown.style.opacity = '0';
+              heroToggle.setAttribute('aria-expanded', 'false');
             }
           });
         }
-
-        // Override populateMenuDropdown to prevent app.js from touching our local layout
-        window.populateMenuDropdown = function() {
-          console.log("[Index Local] populateMenuDropdown logic localized.");
-        };
       });
     })();
   </script>

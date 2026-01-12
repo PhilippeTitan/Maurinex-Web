@@ -50,8 +50,8 @@ main p[data-i18n="main.lead"] {
     margin-bottom: 2rem; /* Add space below for the dropdown */
   }
 
-  /* Large Central Hexagon */
-  .page-index .menu-hex {
+  /* Large Central Hexagon - USING NEW IDs */
+  .page-index #heroHex {
     display: block !important;
     position: relative !important;
     left: auto !important;
@@ -62,26 +62,26 @@ main p[data-i18n="main.lead"] {
     width: 100px;
   }
 
-  .page-index .menu-hex button {
+  .page-index #heroToggle {
     width: 100px;
     height: 115px;
   }
 
-  .page-index .menu-hex button span {
+  .page-index #heroToggle span {
     font-size: 2.2rem;
   }
 
   /* Dropdown positioning under slogan - CENTERED LIKE MENU BOX */
-  .page-index .menu-dropdown {
+  .page-index #heroDropdown {
     position: relative !important;
     top: 0 !important;
     left: auto !important;
-    transform: none !important; /* Reset to match Menu Box logic */
+    transform: none !important; 
     margin: 1.5rem auto 0 auto !important;
     background: transparent !important;
     border: none !important;
     backdrop-filter: none !important;
-    width: fit-content !important; /* Shrink to content for better centering */
+    width: fit-content !important;
     max-width: 90%;
     opacity: 0;
     pointer-events: none;
@@ -94,14 +94,14 @@ main p[data-i18n="main.lead"] {
     visibility: hidden;
   }
 
-  .page-index .menu-dropdown.open {
+  .page-index #heroDropdown.open {
     opacity: 1 !important;
     pointer-events: auto !important;
     visibility: visible !important;
     transform: translateY(10px) !important;
   }
 
-  .page-index .menu-dropdown button {
+  .page-index #heroDropdown button {
     display: flex !important;
     align-items: center;
     justify-content: center;
@@ -111,7 +111,7 @@ main p[data-i18n="main.lead"] {
     color: #ffd700;
     font-size: 0.85rem;
     font-weight: 700;
-    padding: 0.8rem 1.2rem; /* Wider buttons for a better look */
+    padding: 0.8rem 1.2rem;
     min-width: 80px;
     cursor: pointer;
     text-transform: uppercase;
@@ -122,13 +122,13 @@ main p[data-i18n="main.lead"] {
     box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   }
 
-  .page-index .menu-dropdown button:active {
+  .page-index #heroDropdown button:active {
     background: rgba(212, 133, 15, 0.2) !important;
     transform: scale(0.95);
   }
 
   /* Remove global bottom border from individual boxes */
-  .page-index .menu-dropdown button {
+  .page-index #heroDropdown button {
     border-bottom: 1px solid rgba(212, 133, 15, 0.5) !important;
   }
 
