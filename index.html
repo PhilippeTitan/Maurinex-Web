@@ -85,23 +85,30 @@
 
         // --- KINETIC ROTATION ENGINE ---
         let currentAngle = 0;
-        const baseSpeed = 1.38; // 15% faster base
+        const baseSpeed = 1.38; 
         let currentSpeed = baseSpeed;
         let targetSpeed = baseSpeed;
         let lastActivity = Date.now();
         let isHalted = false;
 
         function updateRotation() {
-          // 1. Interpolate Speed (Friction/Acceleration)
-          const friction = 0.05; 
+          // 1. Smooth Speed Interpolation
+          // Slightly slower friction for a more "expensive" weighted feel
+          const friction = 0.04; 
           currentSpeed += (targetSpeed - currentSpeed) * friction;
           currentAngle += currentSpeed;
 
-          // 2. Magnetic Alignment (Fall in place)
-          // When target is 0 and we're slow enough, pull towards the nearest upright position (multiple of 360)
-          if (targetSpeed === 0 && Math.abs(currentSpeed) < 0.2) {
-            const targetRest = Math.round(currentAngle / 360) * 360;
-            currentAngle += (targetRest - currentAngle) * 0.08; // Gentle pull
+          // 2. Ultra-Smooth Magnetic Alignment
+          // Only align if we are close to stopping and target is 0
+          if (targetSpeed === 0 && Math.abs(currentSpeed) < 0.25) {
+            const nearestFullRotation = Math.round(currentAngle / 360) * 360;
+            const diff = nearestFullRotation - currentAngle;
+            
+            // Glide into place with diminishing pull
+            currentAngle += diff * 0.06;
+            
+            // Kill residual speed to prevent oscillation
+            currentSpeed *= 0.9; 
           }
           
           // 3. Apply rotations
@@ -120,25 +127,48 @@
 
         if (heroToggle && heroDropdown) {
           const toggleAction = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
+            if (e) { e.preventDefault(); e.stopPropagation(); }
             
-            // 1. Kinetic Interaction
-            targetSpeed = 0;
-            isHalted = true;
-            lastActivity = Date.now(); 
+            const isOpen = !heroDropdown.classList.contains('open');
+            console.log("[Index] Toggling Menu. New State:", isOpen);
 
-            // 2. Dropdown Toggle (Reliant on CSS class)
-            const isOpen = heroDropdown.classList.toggle('open');
+            if (isOpen) {
+              // OPENING
+              targetSpeed = 0;
+              isHalted = true;
+              lastActivity = Date.now(); 
+              
+              heroDropdown.style.display = 'flex';
+              heroDropdown.style.visibility = 'visible';
+              // Trigger reflow for transition
+              heroDropdown.offsetHeight; 
+              heroDropdown.classList.add('open');
+              heroDropdown.style.opacity = '1';
+            } else {
+              // CLOSING
+              heroDropdown.classList.remove('open');
+              heroDropdown.style.opacity = '0';
+              setTimeout(() => {
+                if (!heroDropdown.classList.contains('open')) {
+                  heroDropdown.style.visibility = 'hidden';
+                  heroDropdown.style.display = 'none';
+                }
+              }, 400);
+            }
             heroToggle.setAttribute('aria-expanded', isOpen);
-            console.log("[Index] heroToggle activated. Menu Open:", isOpen);
           };
 
+          // Attach to both for instant mobile response
           heroToggle.addEventListener('click', toggleAction);
+          heroToggle.addEventListener('touchend', (e) => {
+            // Prevent double-trigger if browser sends both touch and click
+            toggleAction(e);
+          });
           
           // Close when clicking links
           heroDropdown.querySelectorAll('button[data-href]').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
               location.href = btn.getAttribute('data-href');
             });
           });
@@ -146,7 +176,13 @@
           // Close when clicking outside
           document.addEventListener('click', (e) => {
             if (heroDropdown.classList.contains('open') && !heroDropdown.contains(e.target) && e.target !== heroToggle) {
+              // Reuse standard closing logic
               heroDropdown.classList.remove('open');
+              heroDropdown.style.opacity = '0';
+              setTimeout(() => {
+                heroDropdown.style.visibility = 'hidden';
+                heroDropdown.style.display = 'none';
+              }, 400);
               heroToggle.setAttribute('aria-expanded', 'false');
             }
           });
