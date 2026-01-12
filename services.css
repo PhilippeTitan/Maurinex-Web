@@ -988,11 +988,11 @@
 
   /* Ensure desktop carousel is hidden on mobile so only mobile cards show */
   .cards-container { display: none !important; }
-  /* Blank mobile stage removed â€” keep only desktop carousel hidden below */
+  /* Blank mobile stage removed — keep only desktop carousel hidden below */
   /* Mobile compact inline cards - Option 3 */
   #detailContent { perspective: none !important; }
 
-  /* Hide desktop detail carousel container on mobile â€” mobile cards are primary */
+  /* Hide desktop detail carousel container on mobile — mobile cards are primary */
   #detailContent .detail-cards { 
     display: none !important;
   }
@@ -1049,6 +1049,125 @@
     margin-bottom: 0.1rem !important;
     font-weight: 700 !important;
   }
+
+  .detail-subtitle {
+    font-size: 0.65rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .detail-badge {
+    padding: 0.2rem 0.5rem !important;
+    border-radius: 10px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    align-self: flex-start !important;
+    margin-left: auto !important;
+  }
+
+  /* Compact description */
+  .detail-card p {
+    color: #d4af37 !important;
+    font-size: 0.8rem !important;    line-height: 1.4 !important;
+    margin: 0 0 0.6rem 0 !important;
+  }
+
+  /* Inline row for features and price */
+  .detail-features {
+    display: flex !important;
+    gap: 0.3rem !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .detail-tag {
+    background: rgba(255, 215, 0, 0.1) !important;
+    border: 1px solid rgba(212, 133, 15, 0.3) !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 10px !important;
+    color: #ffd700 !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* Compact price box */
+  .price-box {
+    margin-top: 0.6rem !important;
+    background: rgba(255, 140, 52, 0.08) !important;
+    border-radius: 6px !important;
+    padding: 0.5rem !important;
+    border: 1px solid rgba(255, 140, 52, 0.16) !important;
+    color: #ffd700 !important;
+  }
+
+  .price-box .price-range {
+    color: #ff8c00 !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    display: block !important;
+    margin-bottom: 0.3rem !important;
+  }
+
+  .price-box .price-range:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Flatten nested carousel content */
+  .nested-carousel {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin-top: 0.6rem !important;
+  }
+
+  .nested-carousel .nested-slide {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .nested-carousel .nested-slide h4 {
+    color: #ffa500 !important;
+    font-size: 0.85rem !important;
+    margin: 0.8rem 0 0.3rem 0 !important;
+  }
+
+  .nested-carousel .nested-slide p {
+    font-size: 0.75rem !important;
+    color: #d4af37 !important;
+  }
+
+  /* Hide nested carousel indicators */
+  .nested-carousel .nested-carousel-indicators {
+    display: none !important;
+  }
+
+  /* Remove all carousel class states on mobile */
+  #detailContent .detail-card.d-active,
+  #detailContent .detail-card.d-prev,
+  #detailContent .detail-card.d-next,
+  #detailContent .detail-card.d-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Hide main carousel indicators */
+  .detail-carousel-indicators {
+    display: none !important;
+  }
+  /* Allow full vertical scrolling and prevent horizontal pan on mobile */
+  html, body { height: auto !important; overflow-x: hidden !important; overflow-y: auto !important; }
+  body.is-mobile { touch-action: pan-y !important; overscroll-behavior-y: contain; }
+  .cards-container { touch-action: pan-y !important; }
+}
 
   .detail-subtitle {
     font-size: 0.65rem !important;
