@@ -36,18 +36,13 @@ main p[data-i18n="main.lead"] {
 
   /* Hero Layout Adjustments */
   .page-index main {
-    padding-top: 4rem;
+    padding-top: 15vh; /* Push everything lower towards the vertical center */
     justify-content: flex-start;
   }
 
   .page-index .h1-brand {
     font-size: 3.2rem;
     margin-top: 1rem;
-  }
-
-  /* Slogan styling */
-  .page-index main p[data-i18n="main.lead"] {
-    margin-bottom: 2rem; /* Add space below for the dropdown */
   }
 
   /* Large Central Hexagon - USING NEW IDs */
@@ -59,16 +54,16 @@ main p[data-i18n="main.lead"] {
     transform: none !important;
     margin: 0 auto 1.5rem auto !important;
     z-index: 1255;
-    width: 100px;
+    width: 120px; /* Bigger Hexagon */
   }
 
   .page-index #heroToggle {
-    width: 100px;
-    height: 115px;
+    width: 120px;
+    height: 138px;
   }
 
   .page-index #heroToggle span {
-    font-size: 2.2rem;
+    font-size: 2.8rem; /* Bigger M */
   }
 
   /* Dropdown positioning under slogan - CENTERED LIKE MENU BOX */
@@ -77,19 +72,19 @@ main p[data-i18n="main.lead"] {
     top: 0 !important;
     left: auto !important;
     transform: none !important; 
-    margin: 1.5rem auto 0 auto !important;
+    margin: 2rem auto 0 auto !important;
     background: transparent !important;
     border: none !important;
     backdrop-filter: none !important;
     width: fit-content !important;
-    max-width: 90%;
+    max-width: 95%;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex !important;
     flex-direction: row !important;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     z-index: 9999 !important;
     visibility: hidden;
   }
@@ -98,7 +93,7 @@ main p[data-i18n="main.lead"] {
     opacity: 1 !important;
     pointer-events: auto !important;
     visibility: visible !important;
-    transform: translateY(10px) !important;
+    transform: translateY(15px) !important;
   }
 
   .page-index #heroDropdown button {
@@ -109,17 +104,17 @@ main p[data-i18n="main.lead"] {
     border: 1px solid rgba(212, 133, 15, 0.5) !important;
     backdrop-filter: blur(10px);
     color: #ffd700;
-    font-size: 0.85rem;
+    font-size: 1rem; /* Bigger Font */
     font-weight: 700;
-    padding: 0.8rem 1.2rem;
-    min-width: 80px;
+    padding: 1.2rem 1.5rem; /* Bigger Buttons */
+    min-width: 100px;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    border-radius: 8px;
+    letter-spacing: 1.5px;
+    border-radius: 12px;
     text-align: center;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
   }
 
   .page-index #heroDropdown button:active {
