@@ -437,6 +437,7 @@ body.is-mobile .menu-hex { display: block; }
   background: rgba(10, 10, 10, 0.95);
   border-radius: 7px;
   z-index: -1;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -569,8 +570,8 @@ body::before {
     right: 0 !important;
     /* Fading backdrop effect */
     background: linear-gradient(to bottom, #050505 0%, rgba(5, 5, 5, 0.8) 50%, transparent 100%) !important;
-    backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
+    backdrop-filter: blur(12px) !important;
     pointer-events: none !important;
     z-index: 1999 !important;
   }
@@ -625,6 +626,7 @@ body::before {
     background: rgba(10, 10, 10, 0.95) !important;
     border-radius: 7px !important;
     z-index: -1 !important;
+    -webkit-backdrop-filter: blur(8px) !important;
     backdrop-filter: blur(8px) !important;
   }
 
