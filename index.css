@@ -28,35 +28,30 @@ main p[data-i18n="main.lead"] {
 }
 
 @media (max-width: 700px) {
-  /* Hide global nav components on Index Mobile */
+  /* Index-specific header tweaks: we keep the bar but might adjust transparency */
   .page-index nav.site-header {
-    border-bottom: none;
-    background: transparent;
-    backdrop-filter: none;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
   }
-  .page-index .brand { display: none; }
 
   /* Hero Layout Adjustments */
   .page-index main {
-    padding-top: 2rem;
+    padding-top: 4rem; /* More space for the top bar */
     justify-content: flex-start;
   }
 
   .page-index .h1-brand {
-    font-size: 3rem;
-    margin-top: 1.5rem;
+    font-size: 3.2rem;
+    margin-top: 1rem;
   }
 
   /* Large Central Hexagon */
   .page-index .menu-hex {
     display: block !important;
     position: relative;
-    left: auto;
-    top: auto;
-    bottom: auto;
-    transform: none;
-    margin-bottom: 1rem;
+    margin: 0 auto 1.5rem auto;
     z-index: 1255;
+    width: 100px; /* Force container size */
   }
 
   .page-index .menu-hex button {
@@ -65,34 +60,32 @@ main p[data-i18n="main.lead"] {
   }
 
   .page-index .menu-hex button span {
-    font-size: 2rem;
-  }
-
-  .page-index .menu-hex button::after {
-    inset: 6px;
-  }
-
-  .page-index .menu-hex button:hover::after {
-    inset: 8px;
+    font-size: 2.2rem;
   }
 
   /* Dropdown positioning under slogan */
   .page-index .menu-dropdown {
     position: relative;
-    top: 2rem;
+    top: 1.5rem;
     left: auto;
-    transform: none;
+    transform: translateY(-10px);
     margin: 0 auto;
-    background: rgba(10, 10, 10, 0.6);
-    border: 1px solid rgba(212, 133, 15, 0.2);
-    backdrop-filter: blur(10px);
-    width: 90%;
-    max-width: 320px;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(212, 133, 15, 0.3);
+    backdrop-filter: blur(15px);
+    width: 85%;
+    max-width: 300px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; /* Ensure it stays flex even when closed */
+    flex-direction: column;
   }
 
   .page-index .menu-dropdown.open {
-    transform: none;
+    transform: translateY(0);
     opacity: 1;
+    pointer-events: auto;
   }
 
   .page-index .menu-dropdown button {
@@ -102,11 +95,11 @@ main p[data-i18n="main.lead"] {
     color: #ffd700;
     font-size: 1.1rem;
     font-weight: 600;
-    padding: 0.8rem;
+    padding: 1rem;
     width: 100%;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     border-bottom: 1px solid rgba(212, 133, 15, 0.1);
   }
 
