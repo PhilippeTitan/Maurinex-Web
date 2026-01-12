@@ -14,15 +14,8 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact.css">
-      <style id="normalize-header">
-      /* Shared header normalization: keeps brand and hex controls vertically aligned */
-      .brand { left: 1rem; top: 1rem; }
-      .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
-      .lang-selector { right: 1rem; top: 1rem; }
-      .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
-    </style>
-  </head>
-  <body class="page-contact">
+</head>
+<body class="page-contact">
   <nav class="site-header">
     <div class="brand"><span class="logo">Maurinex</span></div>
     <div class="site-nav">
@@ -30,15 +23,6 @@
       <a href="services.html" data-i18n="nav.services">Services</a>
       <a href="about.html" data-i18n="nav.about">About</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    </div>
-    <!-- Centered mobile menu hexagon -->
-    <div class="menu-hex" id="menuHex" aria-hidden="false">
-      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
-      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
-        <button data-href="index.html">Home</button>
-        <button data-href="services.html">Services</button>
-        <button data-href="about.html">About</button>
-      </div>
     </div>
     <div class="lang-selector" id="langSelector">
       <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
@@ -48,7 +32,6 @@
         <button data-lang="es"><span>ES</span></button>
       </div>
     </div>
-
   </nav>
 
   <main>

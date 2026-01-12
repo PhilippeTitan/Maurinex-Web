@@ -15,15 +15,6 @@
 <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="index.css">
 
-
-  <style id="normalize-header">
-    /* Shared header normalization: keeps brand and hex controls vertically aligned */
-    .brand { left: 1rem; top: 1rem; }
-    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
-    .lang-selector { right: 1rem; top: 1rem; }
-    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
-  </style>
-
 </head>
 <body class="page-index">
   <nav class="site-header">
@@ -34,15 +25,14 @@
         <a href="about.html" data-i18n="nav.about">About</a>
         <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </div>
-      <div class="lang-selector" id="langSelector">
-        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-          <button data-lang="fr"><span>FR</span></button>
-          <button data-lang="en"><span>EN</span></button>
-          <button data-lang="es"><span>ES</span></button>
-        </div>
+    <div class="lang-selector" id="langSelector">
+      <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+      <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+        <button data-lang="fr"><span>FR</span></button>
+        <button data-lang="en"><span>EN</span></button>
+        <button data-lang="es"><span>ES</span></button>
       </div>
-
+    </div>
   </nav>
 
   <main>

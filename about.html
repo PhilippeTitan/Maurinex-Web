@@ -14,31 +14,6 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="about.css">
-  
-
-  
-
-  
-
-  <script>
-    // warm translations into sessionStorage early to reduce flicker on navigation
-    (function(){
-      try{
-        const saved = (function(){ try{ return localStorage.getItem('siteLang'); }catch(e){return null;} })() || (function(){ const m=document.cookie.match(/(?:^|; )siteLang=([^;]+)/); return m?m[1]:null; })();
-        if(!saved) return;
-        const key = 'translations_' + saved;
-        if(sessionStorage.getItem(key)) return;
-        fetch('translations/' + saved + '.json').then(r=>{ if(!r.ok) throw new Error('no'); return r.json(); }).then(j=>{ try{ sessionStorage.setItem(key, JSON.stringify(j)); }catch(e){} }).catch(()=>{});
-      }catch(e){}
-    })();
-  </script>
-  <style id="normalize-header">
-    /* Shared header normalization: keeps brand and hex controls vertically aligned */
-    .brand { left: 1rem; top: 1rem; }
-    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
-    .lang-selector { right: 1rem; top: 1rem; }
-    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
-  </style>
 </head>
 <body class="page-about">
   <nav class="site-header">
@@ -50,14 +25,13 @@
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </div>
     
-    <div class="menu-hex" id="menuHex" aria-hidden="false">
-      <button id="menuToggle" aria-haspopup="true" aria-expanded="false"><span>M</span></button>
-      <div id="menuDropdown" class="menu-dropdown" aria-hidden="true"></div>
-    </div>
-    
     <div class="lang-selector" id="langSelector">
       <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-      <div id="langDropdown" class="lang-dropdown" aria-hidden="true"></div>
+      <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+        <button data-lang="fr"><span>FR</span></button>
+        <button data-lang="en"><span>EN</span></button>
+        <button data-lang="es"><span>ES</span></button>
+      </div>
     </div>
   </nav>
 

@@ -516,7 +516,12 @@ body::before {
   z-index: 0;
 }
 
-  /* Mobile Styles */
+  /* Shared header normalization */
+.brand { left: 1rem; top: 1rem; }
+.lang-selector { right: 1rem; top: 1rem; }
+.brand, .lang-selector { position: absolute; z-index: 1250; }
+
+/* Mobile Styles */
 @media (max-width: 700px) {
   body::before {
     display: block;
