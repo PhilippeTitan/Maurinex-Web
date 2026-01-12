@@ -628,29 +628,19 @@ body::before {
     backdrop-filter: blur(8px) !important;
   }
 
-  /* Hide current page link on mobile */
-  body.page-index .site-nav a[href="index.html"],
-  body.page-about .site-nav a[href="about.html"],
-  body.page-services .site-nav a[href="services.html"],
-  body.page-contact .site-nav a[href="contact.html"] {
-    display: none !important;
-  }
-  
-  .lang-selector {
-    position: absolute !important;
-    right: 0.8rem !important;
-    top: 50% !important;
-    transform: translateY(-50%) scale(0.8) !important;
-  }
-  
-  .menu-hex { display: none !important; }
-  .menu-dropdown { display: none !important; }
-  
   .lang-dropdown {
     left: auto !important;
     right: 0 !important;
     transform: translateX(0) translateY(-10px) !important;
   }
+}
+
+/* Hide current page link globally (Desktop & Mobile) */
+body.page-index .site-nav a[href="index.html"],
+body.page-about .site-nav a[href="about.html"],
+body.page-services .site-nav a[href="services.html"],
+body.page-contact .site-nav a[href="contact.html"] {
+  display: none !important;
 }
 
   /* Mobile background consistency */
