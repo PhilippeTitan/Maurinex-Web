@@ -133,23 +133,22 @@ main p[data-i18n="main.lead"] {
     100% { left: 150%; }
   }
 
-  /* Ensure standard halo still rotates */
-  .page-index #heroToggle::after {
-    content: '';
+  /* The Rotating Golden Halo */
+  .page-index #heroHalo {
     position: absolute;
     inset: 0;
     background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
-    animation: langRotate 3s linear infinite;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     z-index: 1;
+    pointer-events: none;
+    /* Rotation handled by JS */
   }
 
-  /* The Inner Dark Box - NOW ROTATING CCW & CLEAN */
-  .page-index #heroToggle .inner-shape {
+  /* The Inner Dark Box with Hexagon Illusion - NOW CLEANED */
+  .page-index #heroInner {
     position: absolute;
     inset: 4px;
     background: rgba(10, 10, 10, 0.98);
-    /* Clean background with subtle central glow */
     background-image: radial-gradient(circle at center, rgba(212, 133, 15, 0.15) 0%, transparent 70%);
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     z-index: 2;
@@ -157,9 +156,12 @@ main p[data-i18n="main.lead"] {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* SYNCED CCW ROTATION */
-    animation: langRotateCCW 3s linear infinite;
+    pointer-events: none;
+    /* Rotation handled by JS */
   }
+
+  /* Remove old pseudo-element logic */
+  .page-index #heroToggle::after { display: none; }
 
   /* KEYFRAMES */
   @keyframes langRotateCCW {

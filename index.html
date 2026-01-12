@@ -50,7 +50,8 @@
     <!-- Local Index Mobile Menu - RENAMED IDs -->
     <div class="menu-hex" id="heroHex" aria-hidden="false">
       <button id="heroToggle" aria-haspopup="true" aria-expanded="false">
-        <div class="inner-shape"></div>
+        <div id="heroHalo"></div>
+        <div class="inner-shape" id="heroInner"></div>
         <span>M</span>
       </button>
     </div>
@@ -79,16 +80,55 @@
 
         const heroToggle = document.getElementById('heroToggle');
         const heroDropdown = document.getElementById('heroDropdown');
+        const heroHalo = document.getElementById('heroHalo');
+        const heroInner = document.getElementById('heroInner');
+
+        // --- KINETIC ROTATION ENGINE ---
+        let currentAngle = 0;
+        let baseSpeed = 1.38; // 15% faster than original (~360deg / 2.6s / 60fps)
+        let currentSpeed = baseSpeed;
+        let targetSpeed = baseSpeed;
+        let lastActivity = Date.now();
+        let isHalted = false;
+
+        function updateRotation() {
+          // Smoothly interpolate speed (Acceleration / Deceleration)
+          const friction = 0.05; 
+          currentSpeed += (targetSpeed - currentSpeed) * friction;
+
+          currentAngle += currentSpeed;
+          
+          // Apply rotations (Inner goes CCW)
+          if (heroHalo) heroHalo.style.transform = `rotate(${currentAngle}deg)`;
+          if (heroInner) heroInner.style.transform = `rotate(${-currentAngle}deg)`;
+
+          // Auto-resume check (5s inactivity)
+          if (isHalted && Date.now() - lastActivity > 5000) {
+            console.log("[Kinetic] Auto-resuming spin...");
+            targetSpeed = baseSpeed;
+            isHalted = false;
+          }
+
+          requestAnimationFrame(updateRotation);
+        }
+        requestAnimationFrame(updateRotation);
 
         if (heroToggle && heroDropdown) {
           const toggleAction = (e) => {
             e.preventDefault();
             e.stopPropagation();
+            
+            // 1. Trigger Gradual Halt
+            console.log("[Kinetic] Initiating halt...");
+            targetSpeed = 0;
+            isHalted = true;
+            lastActivity = Date.now(); // Reset timer
+
+            // 2. Standard Toggle Logic
             const isOpen = heroDropdown.classList.toggle('open');
             heroToggle.setAttribute('aria-expanded', isOpen);
             heroDropdown.style.visibility = isOpen ? 'visible' : 'hidden';
             heroDropdown.style.opacity = isOpen ? '1' : '0';
-            console.log("[Index] Hero Menu Toggled:", isOpen);
           };
 
           // Use both click and touchend for maximum phone compatibility
@@ -108,6 +148,9 @@
               heroDropdown.style.visibility = 'hidden';
               heroDropdown.style.opacity = '0';
               heroToggle.setAttribute('aria-expanded', 'false');
+              
+              // Optional: resume spin immediately when closing, or wait for 5s?
+              // Let's stick to the 5s rule.
             }
           });
         }
