@@ -912,6 +912,26 @@
     document.addEventListener('wheel', handleWheel, { passive: false });
   })();
 
+  // --- Late Script Loader / Initial Render ---
+  // Ensure we render immediately if the script loads late, 
+  // or wait for DOMContentLoaded if it loads early.
+  function initialRender() {
+    const currentLang = window.getSavedLang() || 'fr';
+    console.log("[services.js] Triggering initial render for:", currentLang);
+    
+    // 1. Render the main carousel cards
+    renderServiceCards(currentLang);
+    
+    // 2. Render mobile detail list if needed
+    if (window.renderMobileDetailCards) {
+      window.renderMobileDetailCards(currentLang);
+    }
+  }
 
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialRender);
+  } else {
+    initialRender();
+  }
 
 })();
