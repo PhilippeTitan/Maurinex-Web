@@ -53,14 +53,14 @@ main p[data-i18n="main.lead"] {
     transform: none !important;
     margin: 0 auto 1.5rem auto !important;
     z-index: 1255;
-    width: 100px; /* Reduced from 120px */
+    width: 105px; /* Increased by 5 */
     /* Spring Entrance */
     animation: heroSpringIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
   }
 
   .page-index #heroToggle {
-    width: 100px;
-    height: 115px;
+    width: 105px;
+    height: 120px;
     position: relative;
     background: transparent;
     border: none;
@@ -86,7 +86,7 @@ main p[data-i18n="main.lead"] {
   .page-index #heroToggle span {
     position: relative;
     z-index: 10; /* Above everything */
-    font-size: 2.2rem; /* Reduced from 2.8rem */
+    font-size: 2.4rem; /* Slightly larger to match 105px */
     color: #ffd700;
     text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
     pointer-events: none;
