@@ -1,4 +1,4 @@
-﻿window.MaurinexTranslations = {
+window.MaurinexTranslations = {
   "translations": {
     "en": {
       "nav.home": "Home",
@@ -357,7 +357,7 @@
         "category_title": "TECH SUPPORT & OPTIMIZATION",
         "title": "TECH SUPPORT & OPTIMIZATION",
         "icon": "⚙️",
-        "subtitle": "System architecture diagnostics & workflow tuning",
+        "subtitle": "System architecture diagnostics & workflow tuning.",
         "description": "We perform deep-dive system evaluations to maximize hardware efficiency and implement strategic Quality of Life upgrades. We treat your professional workspace as a technical system to ensure peak operational reliability.",
         "services": [
           {
@@ -612,7 +612,7 @@
         "category_title": "SOPORTE TÉCNICO Y OPTIMISATION",
         "title": "SOPORTE TÉCNICO Y OPTIMISATION",
         "icon": "⚙️",
-        "subtitle": "Diagnóstico de arquitectura de sistemas y ajuste de flujo de trabajo",
+        "subtitle": "Sistema de diagnóstico de arquitectura \" afinación de flujo de trabajo.",
         "description": "Realizamos evaluaciones profundas del sistema para maximizar la eficiencia del hardware e implementar mejoras estratégicas de Calidad de Vida. Tratamos su espacio de trabajo profesional como un sistema técnico para asegurar la máxima confiabilidad operativa.",
         "services": [
           {
@@ -867,7 +867,7 @@
         "category_title": "SUPPORT TECHNIQUE & OPTIMISATION",
         "title": "SUPPORT TECHNIQUE & OPTIMISATION",
         "icon": "⚙️",
-        "subtitle": "Diagnostics d'architecture système et réglage du flux de travail",
+        "subtitle": "Diagnostic de l'architecture du système et réglage du flux de travail.",
         "description": "Nous effectuons des évaluations approfondies des systèmes pour optimiser l'efficacité du matériel et mettre en œuvre des améliorations stratégiques de la Qualité de Vie. Nous traitons votre espace de travail professionnel comme un système technique pour garantir une fiabilité opérationnelle maximale.",
         "services": [
           {
