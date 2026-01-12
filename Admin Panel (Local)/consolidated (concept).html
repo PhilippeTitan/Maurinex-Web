@@ -34,6 +34,9 @@
                 <button id="headerSummonBtn" class="action-button tab-action-btn summon-inactive" onclick="summonAgent()">
                     [+] Call Agent
                 </button>
+                <button id="headerKillServerBtn" class="action-button tab-action-btn kill-server-btn" onclick="killSelection('server')">
+                    [x] Kill Server
+                </button>
                 <button id="vaultToggleButton" class="action-button tab-action-btn" onclick="toggleHistoryVault()">
                     (H) <span id="changeCounter">0</span> Changes
                 </button>
@@ -140,11 +143,11 @@
       <div id="killPromptModal" class="kill-prompt-modal">
           <div class="kill-prompt-header">Terminate Instance</div>
           <p style="margin-bottom: 1.5rem; color: #a1a1aa; font-size: 0.9rem;">Select which systems to forcefully shut down:</p>
-          <div class="kill-options">
-              <button class="kill-opt-btn" onclick="killSelection('docker')">🐳 Kill Docker</button>
-              <button class="kill-opt-btn" onclick="killSelection('ai')">🤖 Kill AI Agent</button>
-              <button class="kill-opt-btn both" onclick="killSelection('both')">🔥 Kill Both</button>
-          </div>
+      <div class="kill-options">
+          <button class="kill-opt-btn" onclick="killSelection('docker')">🐳 Kill Docker</button>
+          <button class="kill-opt-btn" onclick="killSelection('ai')">🤖 Kill AI Agent</button>
+          <button class="kill-opt-btn both" onclick="killSelection('all')">🔥 Kill All</button>
+      </div>
           <button class="kill-cancel-link" onclick="hideKillPrompt()">Cancel</button>
       </div>
 

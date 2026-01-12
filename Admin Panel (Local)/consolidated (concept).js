@@ -27,6 +27,16 @@
     // Agent State
     let isSummoning = false;
 
+    function pushTerminalLog(type, text) {
+        // Prevent duplicate consecutive messages
+        if (terminalLines.length > 0) {
+            const lastLine = terminalLines[terminalLines.length - 1];
+            if (lastLine.type === type && lastLine.text === text) return;
+        }
+        terminalLines.push({ type, text, timestamp: Date.now() });
+        renderTerminal(true);
+    }
+
     async function syncSystemBoot() {
         try {
             const res = await fetch('/api/system/info');
@@ -122,6 +132,51 @@
         }
     }
 
+    let lastProcessedLogTime = null;
+
+    async function syncSystemLogs() {
+        try {
+            const res = await fetch('/api/system/logs');
+            const data = await res.json();
+            
+            // Merge and sort all logs by timestamp
+            const allLogs = [
+                ...data.server.map(l => ({ ...l, type: 'server' })),
+                ...data.manager.map(l => ({ ...l, type: 'manager' }))
+            ].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+            allLogs.forEach(log => {
+                if (!lastProcessedLogTime || new Date(log.timestamp) > new Date(lastProcessedLogTime)) {
+                    displaySystemLog(log);
+                    lastProcessedLogTime = log.timestamp;
+                }
+            });
+        } catch (e) {
+            // Silence errors during shutdown
+        }
+    }
+
+    function displaySystemLog(log) {
+        const stream = document.getElementById('rawStreamContent');
+        if (!stream) return;
+
+        const line = document.createElement('div');
+        line.className = 'stream-line';
+        const time = new Date(log.timestamp).toLocaleTimeString();
+        
+        let color = '#a1a1aa';
+        let label = 'SYS';
+        
+        if (log.source === 'server') { color = '#60a5fa'; label = 'SRV'; }
+        if (log.source === 'manager') { color = '#facc15'; label = 'MGR'; }
+
+        line.innerHTML = `<span style="color: #71717a;">[${time}]</span> <span style="color: ${color}; font-weight: bold;">${label}:</span> ${log.text}`;
+        
+        stream.appendChild(line);
+        stream.scrollTop = stream.scrollHeight;
+        if (stream.children.length > 100) stream.removeChild(stream.firstChild);
+    }
+
     async function initApp() {
         const urlParams = new URLSearchParams(window.location.search);
         const isHardRefresh = urlParams.has('hard-refresh');
@@ -165,13 +220,13 @@
         
         setInterval(updateMetricsUI, 5000);
         setInterval(checkAgentStatus, 5000); // Poll agent status
+        setInterval(syncSystemLogs, 2000); // Poll server/manager logs
         document.addEventListener('keydown', handleGlobalKeyboard);
     }
 
     async function refreshDataFromDisk(showLogs = false) {
         if (showLogs) {
-            terminalLines.push({ type: 'info', text: '[SYSTEM] Initiating deep re-analysis of all.js...' });
-            renderTerminal(true);
+            pushTerminalLog('info', '[SYSTEM] Initiating deep re-analysis of all.js...');
         }
 
         try {
@@ -190,15 +245,13 @@
             }];
             
             if (showLogs) {
-                terminalLines.push({ type: 'success', text: '[SUCCESS] Re-analysis complete. UI synchronized with disk state.' });
-                renderTerminal(true);
+                pushTerminalLog('success', '[SUCCESS] Re-analysis complete. UI synchronized with disk state.');
             }
             console.log('[SYSTEM] Translation data refreshed. EN LAW ENFORCED.');
         } catch (e) {
             console.warn('[SYSTEM] Data refresh failed. Falling back to local data.', e);
             if (showLogs) {
-                terminalLines.push({ type: 'error', text: '[CRITICAL] Re-analysis failed. Check server status.' });
-                renderTerminal(true);
+                pushTerminalLog('error', '[CRITICAL] Re-analysis failed. Check server status.');
             }
             if (window.MaurinexTranslations) {
                 serviceDetailsData = { en: window.MaurinexTranslations.serviceDetails.en };
@@ -1210,7 +1263,7 @@
     }
 
     async function summonAgent() {
-        if (isSummoning) return;
+        if (isSummoning || isGeminiActive) return;
         isSummoning = true;
 
         const btn = document.getElementById('headerSummonBtn');
@@ -1227,17 +1280,15 @@
         }
 
         if (statusData.active) {
-            terminalLines.push({ type: 'info', text: '📡 Process detected. Verifying logic loop...' });
-            renderTerminal(true);
+            pushTerminalLog('info', '📡 Process detected. Verifying logic loop...');
             updateRawStream({ activity: "Existing process detected. Verifying..." });
         } else {
-            terminalLines.push({ type: 'info', text: 'Initiating summon sequence (Cold Start)...' });
-            renderTerminal(true);
+            pushTerminalLog('info', 'Initiating summon sequence (Cold Start)...');
             updateRawStream({ activity: "Cold Start: Summoning Agent..." });
             try {
                 await fetch('/api/agent/summon', { method: 'POST' });
             } catch (e) {
-                terminalLines.push({ type: 'error', text: 'Summon failed: ' + e.message });
+                pushTerminalLog('error', 'Summon failed: ' + e.message);
                 updateRawStream({ activity: "ERROR: Summon command failed." });
                 isSummoning = false;
                 if (btn) btn.disabled = false;
@@ -1264,8 +1315,7 @@
                 attempts++;
                 if (attempts > 20) { // Timeout after 20s
                     clearInterval(handshakeInterval);
-                    terminalLines.push({ type: 'error', text: '❌ Handshake Timeout. Agent Unresponsive.' });
-                    renderTerminal(true);
+                    pushTerminalLog('error', 'Handshake Timeout. Agent Unresponsive.');
                     if (btn) {
                         btn.classList.remove('summon-starting');
                         btn.classList.add('summon-inactive');
@@ -1282,8 +1332,7 @@
                     
                     if (data.status === 'replied' && data.reply.includes('__SYSTEM_PONG__')) {
                         clearInterval(handshakeInterval);
-                        terminalLines.push({ type: 'success', text: '✅ Uplink Secure: Handshake Verified.' });
-                        renderTerminal(true);
+                        pushTerminalLog('success', 'Uplink Secure: Handshake Verified.');
                         
                         // Log to raw stream
                         updateRawStream({ activity: "Uplink Secure: Connection established." });
@@ -1592,29 +1641,37 @@
         
         const commands = {
             docker: { endpoint: '/api/terminal/run', body: { command: 'taskkill /IM "Docker Desktop.exe" /F' }, label: 'DOCKER' },
-            ai: { endpoint: '/api/agent/kill', body: {}, label: 'AI AGENT' }
+            ai: { endpoint: '/api/agent/kill', body: {}, label: 'AI AGENT' },
+            server: { endpoint: '/api/server/kill', body: {}, label: 'NODE SERVER' }
         };
 
         const processKill = async (type) => {
             const cmd = commands[type];
-            terminalLines.push({ type: 'info', text: `💀 Terminating ${cmd.label} Instance...` });
-            renderTerminal(true);
+            pushTerminalLog('info', `💀 Terminating ${cmd.label} Instance...`);
             try {
                 await fetch(cmd.endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(cmd.body)
                 });
-                terminalLines.push({ type: 'success', text: `✅ ${cmd.label} terminated.` });
+                pushTerminalLog('success', `${cmd.label} terminated.`);
             } catch (e) {
-                terminalLines.push({ type: 'error', text: `Failed to kill ${cmd.label}.` });
+                // If it's the server, the fetch will fail because it's shutting down, 
+                // which is actually a sign of success.
+                if (type === 'server') {
+                    pushTerminalLog('success', 'NODE SERVER shutting down. Connection will be lost.');
+                } else {
+                    pushTerminalLog('error', `Failed to kill ${cmd.label}.`);
+                }
             }
-            renderTerminal(true);
         };
 
-        if (choice === 'docker' || choice === 'both') await processKill('docker');
-        if (choice === 'ai' || choice === 'both') await processKill('ai');
+        if (choice === 'docker' || choice === 'all') await processKill('docker');
+        if (choice === 'ai' || choice === 'all') await processKill('ai');
+        if (choice === 'server' || choice === 'all') await processKill('server');
         
-        // Refresh status after kill
-        setTimeout(checkAgentStatus, 2000);
+        // Refresh status after kill (unless we killed the server)
+        if (choice !== 'server' && choice !== 'all') {
+            setTimeout(checkAgentStatus, 2000);
+        }
     }

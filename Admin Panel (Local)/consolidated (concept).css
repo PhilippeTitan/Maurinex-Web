@@ -1042,6 +1042,20 @@
     }
 
     /* --- MODAL BACKDROP --- */
+    .kill-server-btn {
+        background: linear-gradient(135deg, #454545, #2a2a2a) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #a1a1aa !important;
+        box-shadow: none !important;
+    }
+
+    .kill-server-btn:hover {
+        background: linear-gradient(135deg, #ef4444, #991b1b) !important;
+        color: #fff !important;
+        border-color: #f87171 !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+    }
+
     /* --- KILL PROMPT MODAL --- */
     .kill-prompt-modal {
         position: fixed;

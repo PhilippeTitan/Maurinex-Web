@@ -6,11 +6,20 @@ $Host.UI.RawUI.WindowTitle = "MAURINEX AGENT MANAGER"
 $ProjectRoot = "C:\MAURINEX\Maurinex Web"
 Set-Location -Path $ProjectRoot
 
+$LogFile = Join-Path $PSScriptRoot "manager_activity.log"
+
+function Log($msg) {
+    $time = (Get-Date).ToString("HH:mm:ss")
+    "[$time] $msg" | Out-File -FilePath $LogFile -Append -Encoding UTF8
+}
+
+Log "Starting Manager..."
+
 # 1. Launch the Bridge script (Hidden)
 $BridgeScript = Join-Path $PSScriptRoot "agent_bridge.ps1"
-$BridgeProc = Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-File", "`"$BridgeScript`"" -WindowStyle Hidden -PassThru
+$BridgeProc = Start-Process powershell -ArgumentList "-ExecutionPolicy", "Bypass", "-File", "`"$BridgeScript`"" -WindowStyle Hidden -PassThru
 
-Write-Host "[MANAGER] Monitoring Backend (localhost:3000)..."
+Log "Monitoring Backend (localhost:3000)..."
 
 # 2. Monitor loop
 while($true) {
@@ -22,13 +31,20 @@ while($true) {
         
         if (-not $wait) {
             # Server is down or unreachable
-            Write-Host "[MANAGER] Backend lost. Initiating cleanup..." -ForegroundColor Red
+            Log "Backend lost. Initiating cleanup..."
             
-            # Kill the specific bridge process we started
+            # A. Kill the specific tracked process
             Stop-Process -Id $BridgeProc.Id -Force -ErrorAction SilentlyContinue
             
-            # Kill any other ghost instances by window title just in case
-            Get-Process | Where-Object {$_.MainWindowTitle -like '*MAURINEX VIP AGENT BRIDGE*'} | Stop-Process -Force -ErrorAction SilentlyContinue
+            # B. Wait for OS to register the kill
+            Start-Sleep -Seconds 2
+            
+            # C. Deep Cleanup: Find any powershell process running our specific bridge script
+            Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" | Where-Object { 
+                $_.CommandLine -like "*agent_bridge.ps1*" 
+            } | ForEach-Object { 
+                Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue 
+            }
             
             exit
         } else {
@@ -36,8 +52,7 @@ while($true) {
         }
         $tcp.Close()
     } catch {
-        # Error in check usually means server is gone
-        Write-Host "[MANAGER] Connection Error. Shutting down..." -ForegroundColor Red
+        Log "Connection Interrupted. Shutting down..."
         Stop-Process -Id $BridgeProc.Id -Force -ErrorAction SilentlyContinue
         exit
     }

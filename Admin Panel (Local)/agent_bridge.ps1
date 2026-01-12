@@ -38,7 +38,24 @@ function Write-Activity($msg) {
 
 Write-Outbox "VIP UPLINK: READY. Waiting for input..."
 
+$HeartbeatFile = Join-Path $PSScriptRoot "heartbeat.json"
+
 while($true) {
+    # 1. Life-Link check: Is the server still there?
+    # If we can't ping port 3000, we've been orphaned.
+    try {
+        $tcp = New-Object System.Net.Sockets.TcpClient
+        $connection = $tcp.BeginConnect("localhost", 3000, $null, $null)
+        $wait = $connection.AsyncWaitHandle.WaitOne(500, $false)
+        if (-not $wait) { exit } # Server lost, self-destruct
+        $tcp.EndConnect($connection)
+        $tcp.Close()
+    } catch { exit }
+
+    # 2. Pulse heartbeat
+    $Heartbeat = @{ timestamp = (Get-Date).ToString("o") } | ConvertTo-Json
+    [System.IO.File]::WriteAllText($HeartbeatFile, $Heartbeat, $Utf8NoBom)
+
     if (Test-Path $Inbox) {
         try {
             $rawContent = Get-Content $Inbox -Raw -Encoding UTF8

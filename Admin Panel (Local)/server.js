@@ -12,6 +12,49 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// --- LOG AGGREGATOR ---
+const systemLogs = [];
+const originalLog = console.log;
+const originalError = console.error;
+
+function pushLog(source, text, level = 'info') {
+    systemLogs.push({
+        source,
+        text,
+        level,
+        timestamp: new Date().toISOString()
+    });
+    if (systemLogs.length > 100) systemLogs.shift();
+}
+
+console.log = (...args) => {
+    pushLog('server', args.map(String).join(' '), 'info');
+    originalLog(...args);
+};
+console.error = (...args) => {
+    pushLog('server', args.map(String).join(' '), 'error');
+    originalError(...args);
+};
+
+app.get('/api/system/logs', (req, res) => {
+    // Collect Manager logs if file exists
+    const managerLogPath = path.join(__dirname, 'manager_activity.log');
+    let managerLogs = [];
+    if (fs.existsSync(managerLogPath)) {
+        try {
+            const lines = fs.readFileSync(managerLogPath, 'utf8').split('\n').filter(Boolean);
+            managerLogs = lines.map(l => ({ source: 'manager', text: l, timestamp: new Date().toISOString() }));
+            // Clear the file after reading to avoid duplicate processing in the UI
+            fs.writeFileSync(managerLogPath, '', 'utf8');
+        } catch (e) {}
+    }
+    
+    res.json({
+        server: systemLogs,
+        manager: managerLogs
+    });
+});
+
 // Unique ID for this server instance
 const bootId = Date.now().toString();
 
@@ -811,12 +854,18 @@ app.get('/api/terminal/outbox', (req, res) => {
 let backendIsSummoning = false;
 
 async function isAgentRunning() {
-    return new Promise((resolve) => {
-        const cmd = `powershell -Command "Get-Process | Where-Object {$_.MainWindowTitle -like '*MAURINEX VIP AGENT BRIDGE*'} | Select-Object -First 1 -ExpandProperty Id"`;
-        exec(cmd, (err, stdout) => {
-            resolve(!!(stdout && stdout.trim()));
-        });
-    });
+    const heartbeatPath = path.join(__dirname, 'heartbeat.json');
+    if (!fs.existsSync(heartbeatPath)) return false;
+
+    try {
+        const stats = fs.statSync(heartbeatPath);
+        const lastUpdate = stats.mtimeMs;
+        const now = Date.now();
+        // Fresh if updated in the last 15 seconds
+        return (now - lastUpdate) < 15000;
+    } catch (e) {
+        return false;
+    }
 }
 
 app.get('/api/agent/status', async (req, res) => {
@@ -841,7 +890,7 @@ app.post('/api/agent/summon', async (req, res) => {
     console.log(`[SUMMON] Launching Agent via PS (Hidden): ${summonScript}`);
     
     const { exec } = require('child_process');
-    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-NoExit', '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Hidden"`;
+    const psCmd = `powershell -Command "Start-Process powershell -ArgumentList '-ExecutionPolicy', 'Bypass', '-File', '\"\"${summonScript}\"\"' -WindowStyle Hidden"`;
     
     exec(psCmd, (err) => {
         if (err) {
@@ -859,6 +908,14 @@ app.post('/api/agent/kill', async (req, res) => {
         // We don't strictly check for error because if the process isn't there, it 'fails' but the outcome is the same
         res.json({ ok: true, message: 'Agent termination signal sent.' });
     });
+});
+
+app.post('/api/server/kill', (req, res) => {
+    res.json({ ok: true, message: 'Server shutting down...' });
+    console.log('[SYSTEM] Shutdown requested via UI. Exiting in 1s...');
+    setTimeout(() => {
+        process.exit(0);
+    }, 1000);
 });
 
 const START_PORT = parseInt(process.env.PORT, 10) || 3000;
