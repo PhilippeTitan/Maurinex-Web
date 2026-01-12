@@ -362,7 +362,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🧪",
-            "h3": "System Health & Optimization. The cat is in the tree.",
+            "h3": "System Health & Optimization",
             "subtitle": "Architectural audit & performance tuning",
             "summary": "Proactive system architecture evaluation and OS optimization to maximize hardware performance and professional workflow reliability.",
             "badge": "Full Maintenance",
@@ -617,7 +617,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🧪",
-            "h3": "Optimización de la salud del sistema. El gato está en el árbol.",
+            "h3": "Optimización de la salud del sistema",
             "subtitle": "Auditoría arquitectónica y ajuste de rendimiento",
             "summary": "Evaluación proactiva de la arquitectura del sistema y optimización del SO para maximizar el rendimiento del hardware y la confiabilidad del flujo de trabajo profesional.",
             "badge": "Mantenimiento Completo",
@@ -872,7 +872,7 @@ window.MaurinexTranslations = {
         "services": [
           {
             "icon": "🧪",
-            "h3": "Santé et optimisation du système. Le chat est dans l'arbre.",
+            "h3": "Santé et optimisation du système",
             "subtitle": "Audit architectural et optimisation des performances",
             "summary": "Évaluation proactive de l'architecture système et optimisation de l'OS pour maximiser les performances matérielles et la fiabilité du flux de travail professionnel.",
             "badge": "Maintenance Complète",
