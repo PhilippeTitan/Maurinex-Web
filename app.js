@@ -355,6 +355,32 @@
   window.updateDeviceClass = updateDeviceClass; // Expose globally
 })();
 
+// Ensure the current page's nav link is hidden (fallback if CSS doesn't apply)
+(function(){
+  function hideCurrentNavLink(){
+    try{
+      const nav = document.querySelector('.site-nav');
+      if(!nav) return;
+      let path = window.location.pathname.split('/').pop();
+      if(!path || path === '/') path = 'index.html';
+      nav.querySelectorAll('a[href]').forEach(a=>{
+        const href = a.getAttribute('href').split('/').pop();
+        if(!href) return;
+        if(href === path || (path === 'index.html' && (href === '' || href === 'index.html'))){
+          a.style.display = 'none';
+        } else {
+          a.style.display = '';
+        }
+      });
+    }catch(e){ console.warn('hideCurrentNavLink failed', e); }
+  }
+
+  document.addEventListener('DOMContentLoaded', hideCurrentNavLink);
+  window.addEventListener('popstate', hideCurrentNavLink);
+  // Re-run when device/page class logic updates
+  window.addEventListener('resize', hideCurrentNavLink);
+  window.hideCurrentNavLink = hideCurrentNavLink;
+})();
 // --- Admin Panel Easter Egg ---
 (function() {
     document.addEventListener('DOMContentLoaded', () => {
