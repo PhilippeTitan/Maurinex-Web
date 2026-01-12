@@ -72,7 +72,7 @@ main p[data-i18n="main.lead"] {
     top: 0 !important;
     left: auto !important;
     transform: none !important; 
-    margin: 2rem auto 0 auto !important;
+    margin: 1.5rem auto 0 auto !important; /* Balanced spacing */
     background: transparent !important;
     border: none !important;
     backdrop-filter: none !important;
@@ -84,7 +84,7 @@ main p[data-i18n="main.lead"] {
     display: flex !important;
     flex-direction: row !important;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     z-index: 9999 !important;
     visibility: hidden;
   }
@@ -101,24 +101,24 @@ main p[data-i18n="main.lead"] {
     display: flex !important;
     align-items: center;
     justify-content: center;
-    background: transparent !important; /* Background now handled by ::after */
-    border: none !important;
+    background: transparent !important;
     color: #ffd700;
-    font-size: 0.9rem;
+    font-size: 0.95rem; /* Slightly larger than standard */
     font-weight: 700;
-    padding: 1.2rem 1rem;
+    padding: 1.1rem 1.3rem; /* Slightly larger than standard */
     min-width: 95px;
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: 1px;
-    border-radius: 12px;
+    border-radius: 10px;
     text-align: center;
     transition: all 0.2s ease;
-    overflow: hidden; /* Clip the halo */
+    overflow: hidden;
     z-index: 1;
+    border: none !important;
   }
 
-  /* The Rotating Halo (Background) */
+  /* Index specific Halo */
   .page-index #heroDropdown button::before {
     content: '';
     position: absolute;
@@ -129,13 +129,12 @@ main p[data-i18n="main.lead"] {
     opacity: 0.6;
   }
 
-  /* The Inner Dark Box */
   .page-index #heroDropdown button::after {
     content: '';
     position: absolute;
-    inset: 2px; /* Border thickness */
-    background: rgba(15, 15, 15, 0.95);
-    border-radius: 10px;
+    inset: 2px;
+    background: rgba(10, 10, 10, 0.95);
+    border-radius: 8px;
     z-index: -1;
     backdrop-filter: blur(10px);
   }

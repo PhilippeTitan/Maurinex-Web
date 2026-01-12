@@ -377,19 +377,19 @@ body.is-mobile .menu-hex { display: block; }
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 1.2rem;
-  padding: 0.8rem 1rem;
-  background: rgba(0, 0, 0, 0.8);
-  border-radius: 8px;
-  min-width: 280px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  gap: 8px; /* Compact gap */
+  padding: 0.5rem;
+  background: transparent; /* Container invisible, tiles have their own bg */
+  border: none;
+  width: fit-content;
+  max-width: 95%;
   position: absolute;
   left: 50%;
   transform: translateX(-50%) translateY(-10px);
   top: 74px;
   opacity: 0;
   pointer-events: none;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* Matched lang-dropdown */
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   z-index: 1250;
 }
 
@@ -400,19 +400,54 @@ body.is-mobile .menu-hex { display: block; }
 }
 
 .menu-dropdown a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   color: #ffd700;
   text-decoration: none;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
+  font-size: 0.8rem; /* Smaller font to handle long translations */
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 0.7rem 0.8rem; /* Compact padding */
+  min-width: 85px; /* Smaller min-width */
+  border-radius: 8px;
   transition: all 0.2s ease;
+  text-transform: uppercase;
+  overflow: hidden;
+  z-index: 1;
+  text-align: center;
 }
 
-.menu-dropdown a:hover {
-  background: rgba(255, 215, 0, 0.1);
+/* Global Halo for Menu Tiles */
+.menu-dropdown a::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+  animation: langRotate 4s linear infinite;
+  z-index: -2;
+  opacity: 0.5;
+}
+
+.menu-dropdown a::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px; /* Slightly thinner border for small version */
+  background: rgba(10, 10, 10, 0.95);
+  border-radius: 7px;
+  z-index: -1;
+  backdrop-filter: blur(8px);
+}
+
+.menu-dropdown a:hover, .menu-dropdown a:active {
   color: #ffb347;
+  transform: scale(0.96);
+}
+
+.menu-dropdown a:active::after {
+  background: rgba(30, 30, 30, 0.95);
 }
 
 .menu-dropdown button { display: none; }
