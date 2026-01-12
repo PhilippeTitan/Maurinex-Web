@@ -97,34 +97,55 @@ main p[data-i18n="main.lead"] {
   }
 
   .page-index #heroDropdown button {
+    position: relative !important;
     display: flex !important;
     align-items: center;
     justify-content: center;
-    background: rgba(15, 15, 15, 0.9) !important;
-    border: 1px solid rgba(212, 133, 15, 0.5) !important;
-    backdrop-filter: blur(10px);
+    background: transparent !important; /* Background now handled by ::after */
+    border: none !important;
     color: #ffd700;
-    font-size: 1rem; /* Bigger Font */
+    font-size: 0.9rem;
     font-weight: 700;
-    padding: 1.2rem 1.5rem; /* Bigger Buttons */
-    min-width: 100px;
+    padding: 1.2rem 1rem;
+    min-width: 95px;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     border-radius: 12px;
     text-align: center;
     transition: all 0.2s ease;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    overflow: hidden; /* Clip the halo */
+    z-index: 1;
+  }
+
+  /* The Rotating Halo (Background) */
+  .page-index #heroDropdown button::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+    animation: langRotate 4s linear infinite;
+    z-index: -2;
+    opacity: 0.6;
+  }
+
+  /* The Inner Dark Box */
+  .page-index #heroDropdown button::after {
+    content: '';
+    position: absolute;
+    inset: 2px; /* Border thickness */
+    background: rgba(15, 15, 15, 0.95);
+    border-radius: 10px;
+    z-index: -1;
+    backdrop-filter: blur(10px);
   }
 
   .page-index #heroDropdown button:active {
-    background: rgba(212, 133, 15, 0.2) !important;
     transform: scale(0.95);
   }
 
-  /* Remove global bottom border from individual boxes */
-  .page-index #heroDropdown button {
-    border-bottom: 1px solid rgba(212, 133, 15, 0.5) !important;
+  .page-index #heroDropdown button:active::after {
+    background: rgba(40, 40, 40, 0.95);
   }
 
   body::before {
