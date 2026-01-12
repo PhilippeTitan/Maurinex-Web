@@ -1451,9 +1451,4 @@
   .mobile-detail-cards .nested-carousel-indicators {
     display: none !important;
   }
-  
-    /* Shared header normalization: keeps brand and hex controls vertically aligned */
-    .brand { left: 1rem; top: 0.6rem; }
-    .menu-hex { left: 50%; top: 1rem; transform: translateX(-50%); }
-    .lang-selector { right: 1rem; top: 1rem; }
-    .brand, .menu-hex, .lang-selector { position: absolute; z-index: 1250; }
+}
