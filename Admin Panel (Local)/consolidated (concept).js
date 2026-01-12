@@ -1010,13 +1010,20 @@
                 // Call translate for each target language
                 for (const target of availableLangs) {
                     try {
-                        const res = await fetch('/api/translate', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ text: textToTranslate, source: 'en', target: target })
-                        });
-                        const data = await res.json();
-                        suggestions[target] = data.translatedText || "";
+                        // Skip translation for technical fields (email, WhatsApp number)
+                        const isTechnicalField = key.includes('contact.email') || key.includes('contact.whatsapp');
+                        
+                        if (isTechnicalField && !key.endsWith('_label')) {
+                            suggestions[target] = textToTranslate;
+                        } else {
+                            const res = await fetch('/api/translate', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ text: textToTranslate, source: 'en', target: target })
+                            });
+                            const data = await res.json();
+                            suggestions[target] = data.translatedText || "";
+                        }
                     } catch (err) {
                         console.error(`Translation failed for ${target}:`, err);
                         suggestions[target] = "[Translation Error]";

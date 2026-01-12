@@ -73,6 +73,16 @@
           document.querySelectorAll('[data-i18n]').forEach(el=>{
               const key = el.getAttribute('data-i18n');
               if (!(translations && translations[key])) return;
+              
+              // Custom logic for contact links
+              if (key === 'contact.email' && el.tagName === 'A') {
+                  el.href = `mailto:${translations[key]}`;
+              } else if (key === 'contact.whatsapp' && el.tagName === 'A') {
+                  // Clean number for WhatsApp URL (remove spaces/+)
+                  const cleanNum = translations[key].replace(/\s+/g, '').replace(/^\+/, '');
+                  el.href = `https://wa.me/${cleanNum}`;
+              }
+
               try{ window.translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
             });
             // ensure brand accents remain wrapped after language changes
