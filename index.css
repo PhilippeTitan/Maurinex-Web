@@ -54,16 +54,105 @@ main p[data-i18n="main.lead"] {
     transform: none !important;
     margin: 0 auto 1.5rem auto !important;
     z-index: 1255;
-    width: 120px; /* Bigger Hexagon */
+    width: 120px;
+    /* Spring Entrance */
+    animation: heroSpringIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
   }
 
   .page-index #heroToggle {
     width: 120px;
     height: 138px;
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    /* Breathing Pulse */
+    animation: heroBreath 4s ease-in-out infinite;
+    overflow: hidden; /* For the light sweep */
+  }
+
+  /* Magnetic Bloom Effect */
+  .page-index #heroHex::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    background: var(--gold);
+    filter: blur(40px);
+    opacity: 0.15;
+    z-index: -3;
+    border-radius: 50%;
+    animation: bloomPulse 4s ease-in-out infinite;
   }
 
   .page-index #heroToggle span {
-    font-size: 2.8rem; /* Bigger M */
+    position: relative;
+    z-index: 5;
+    font-size: 2.8rem;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  }
+
+  /* Light Sweep Glint */
+  .page-index #heroToggle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.2) 50%,
+      transparent
+    );
+    transform: skewX(-25deg);
+    z-index: 4;
+    animation: lightSweep 6s infinite;
+  }
+
+  /* KEYFRAMES */
+  @keyframes heroSpringIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes heroBreath {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.04); filter: brightness(1.2); }
+  }
+
+  @keyframes bloomPulse {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.2); }
+  }
+
+  @keyframes lightSweep {
+    0% { left: -150%; }
+    20% { left: 150%; }
+    100% { left: 150%; }
+  }
+
+  /* Ensure standard halo still rotates */
+  .page-index #heroToggle::after {
+    /* Reuse the halo logic but adjust for the larger size */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+    animation: langRotate 3s linear infinite;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    z-index: 1;
+  }
+
+  /* The Inner Dark Box for the Hexagon */
+  .page-index #heroToggle .inner-shape {
+    position: absolute;
+    inset: 5px;
+    background: rgba(10, 10, 10, 0.95);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    z-index: 2;
+    backdrop-filter: blur(10px);
   }
 
   /* Dropdown positioning under slogan - CENTERED LIKE MENU BOX */
