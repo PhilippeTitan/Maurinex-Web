@@ -1336,8 +1336,6 @@
     body.is-mobile .detail-backdrop:not(.active) {
       display: none !important;
     }
-}
-  
   /* Mobile detail cards styling - Option 3 Compact Inline */
   .mobile-detail-cards {
     width: 100%;
@@ -1495,4 +1493,4 @@
   .mobile-detail-cards .nested-carousel-indicators {
     display: none !important;
   }
-}
+
