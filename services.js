@@ -252,24 +252,18 @@
 
     // --- DEBUG: Log Positions after panel is active ---
     setTimeout(() => {
-      const rect = detailPanel.getBoundingClientRect();
-      console.log("[DEBUG] openDetail - detailPanel location:", {
-        top: rect.top,
-        left: rect.left,
-        width: rect.width,
-        height: rect.height,
-        opacity: getComputedStyle(detailPanel).opacity
-      });
-      
-      const firstDot = document.querySelector('.detail-carousel-indicators .dot');
-      if (firstDot) {
-        const dotRect = firstDot.getBoundingClientRect();
-        console.log("[DEBUG] openDetail - first dot location:", {
-          top: dotRect.top,
-          left: dotRect.left,
-          width: dotRect.width,
-          height: dotRect.height
+      const container = document.querySelector('.detail-carousel-indicators');
+      if (container) {
+        const rect = container.getBoundingClientRect();
+        const activeDot = container.querySelector('.dot.active');
+        const dotRect = activeDot ? activeDot.getBoundingClientRect() : null;
+        
+        console.log("[DEBUG] INDICATORS SPAWNED:", {
+          container: { top: rect.top, left: rect.left, width: rect.width },
+          activeDot: dotRect ? { top: dotRect.top, left: dotRect.left } : "NOT FOUND"
         });
+      } else {
+        console.log("[DEBUG] INDICATORS CONTAINER NOT FOUND IN DOM");
       }
     }, 600); // Wait for transition
   }
@@ -668,7 +662,19 @@
 
   function updateIndicators(idx) {
     const dots = document.querySelectorAll('.detail-carousel-indicators .dot');
-    dots.forEach(d => d.classList.toggle('active', Number(d.dataset.index) === idx));
+    dots.forEach(d => {
+      const isActive = Number(d.dataset.index) === idx;
+      d.classList.toggle('active', isActive);
+      
+      if (isActive) {
+        const dotRect = d.getBoundingClientRect();
+        const parentRect = d.parentElement.getBoundingClientRect();
+        console.log("[DEBUG] INDICATORS UPDATED:", {
+          container: { top: parentRect.top, left: parentRect.left, width: parentRect.width },
+          activeDot: { index: idx, top: dotRect.top, left: dotRect.left }
+        });
+      }
+    });
   }
   if (detailCloseBottom) {
     detailCloseBottom.addEventListener('click', closeDetail);
