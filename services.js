@@ -354,6 +354,14 @@
     cardsData.forEach(card => {
       const art = document.createElement('article');
       art.className = 'detail-card';
+      
+      // Store price info in dataset for the floating box to grab
+      if (card.priceRanges && card.priceRanges.length) {
+        art.dataset.price = card.priceRanges.map(r => `<div class="price-range">${r}</div>`).join('');
+      } else {
+        art.dataset.price = '';
+      }
+
       const header = document.createElement('div');
       header.className = 'detail-card-header';
       const icon = document.createElement('div');
@@ -462,17 +470,6 @@
         art.dataset.nestedIndex = 0;
         if (pagesCount > 1) art.classList.add('has-nested');
       }
-      if (card.priceRanges && card.priceRanges.length) {
-        const pb = document.createElement('div');
-        pb.className = 'price-box';
-        card.priceRanges.forEach(r => {
-          const el = document.createElement('div');
-          el.className = 'price-range';
-          el.textContent = r;
-          pb.appendChild(el);
-        });
-        detailBody.appendChild(pb);
-      }
       
       art.appendChild(detailBody);
       wrap.appendChild(art);
@@ -497,6 +494,8 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
+        // UPDATE FLOATING PRICE
+        updateFloatingPrice(slide.dataset.price);
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
       } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {
@@ -511,6 +510,23 @@
       }
     });
     updateIndicators(detailCarouselIndex);
+  }
+
+  function updateFloatingPrice(priceHtml) {
+    let floatBox = document.getElementById('floatingPriceBox');
+    if (!floatBox) {
+      floatBox = document.createElement('div');
+      floatBox.id = 'floatingPriceBox';
+      floatBox.className = 'floating-price-box';
+      const panel = document.querySelector('.detail-panel');
+      if (panel) panel.appendChild(floatBox);
+    }
+    if (priceHtml && priceHtml.trim() !== '') {
+      floatBox.innerHTML = priceHtml;
+      floatBox.classList.add('visible');
+    } else {
+      floatBox.classList.remove('visible');
+    }
   }
 
   function showDetailSlide(i, source = 'key') {

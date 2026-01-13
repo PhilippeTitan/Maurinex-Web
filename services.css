@@ -365,20 +365,18 @@
         box-sizing: border-box;
       }
 
-      /* Smaller headings and denser body text */
-      .detail-card h3 { font-size: 0.82rem; margin-bottom: 0.18rem; }
-      .detail-subtitle { font-size: 0.65rem; }
-      .detail-card p { font-size: 0.72rem; line-height: 1.35; }
+      /* Larger headings and denser body text */
+      .detail-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+      .detail-subtitle { font-size: 0.85rem; }
+      .detail-card p { font-size: 0.95rem; line-height: 1.5; }
 
       /* Compact icons */
-      .detail-icon { width: 32px; height: 32px; font-size: 1rem; }
-      .detail-hero-icon { width: 32px; height: 32px; font-size: 1rem; margin-bottom: 0.5rem; }
+      .detail-icon { width: 44px; height: 44px; font-size: 1.4rem; }
+      .detail-hero-icon { width: 44px; height: 44px; font-size: 1.4rem; margin-bottom: 0.5rem; }
 
-      /* Tighter spacing for features and price boxes */
-      .detail-badge { padding: 0.28rem 0.5rem; font-size: 0.62rem; }
-      .detail-tag { padding: 0.25rem 0.45rem; font-size: 0.6rem; }
-      .price-box { padding: 0.5rem; }
-      .price-box .price-range { font-size: 0.72rem; }
+      /* Tighter spacing for features */
+      .detail-badge { padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+      .detail-tag { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
 
       .detail-footer {
         position: absolute;
@@ -388,6 +386,38 @@
         background: transparent;
         border: none;
         margin: 0;
+      }
+
+      /* Floating Price Box Styling */
+      .floating-price-box {
+        position: absolute;
+        bottom: 2rem;
+        right: 2rem;
+        background: rgba(20, 15, 10, 0.9);
+        border: 2px solid #ff8c00;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        color: #ffd700;
+        font-weight: 800;
+        font-size: 1.2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        z-index: 2500;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        pointer-events: none;
+        text-align: center;
+        min-width: 140px;
+      }
+
+      .floating-price-box.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .floating-price-box .price-range {
+        display: block;
+        margin-top: 0.2rem;
       }
 
       .detail-close-bottom {
@@ -874,35 +904,6 @@
       border-radius: 14px;
       color: #ffd700;
       font-size: 0.68rem;
-    }
-
-    .price-box { 
-      margin-top: 0.28rem;
-      background: rgba(255, 140, 52, 0.08);
-      border-radius: 8px;
-      padding: 0.5rem;
-      border: 1px solid rgba(255, 140, 52, 0.16);
-      color: #ffd700;
-    }
-    
-    .price-box strong {
-      color: #ff8c00;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: block;
-      margin-bottom: 0.35rem;
-    }
-    
-    .price-box .price-range { 
-      color: #ffd700;
-      font-weight: 700;
-      font-size: 1.05rem;
-      display: block;
-      background: transparent;
-      padding: 0.28rem 0;
-      border-radius: 0;
-      margin-top: 0.3rem;
     }
 
     /* Nested slides styling (replaces page-bubble) */
