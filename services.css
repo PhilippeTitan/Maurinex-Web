@@ -367,17 +367,17 @@
       }
 
       /* Larger headings and denser body text */
-      .detail-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #fff !important; }
-      .detail-subtitle { font-size: 0.85rem; color: #ffcc33 !important; }
-      .detail-card p { font-size: 0.95rem; line-height: 1.5; color: #eee !important; }
+      .detail-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #ffd700 !important; text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); }
+      .detail-subtitle { font-size: 0.85rem; color: #ff8c00 !important; }
+      .detail-card p { font-size: 0.95rem; line-height: 1.5; color: #d4af37 !important; }
 
       /* Compact icons */
-      .detail-icon { width: 44px; height: 44px; font-size: 1.4rem; color: #fff; }
-      .detail-hero-icon { width: 44px; height: 44px; font-size: 1.4rem; margin-bottom: 0.5rem; color: #fff; }
+      .detail-icon { width: 44px; height: 44px; font-size: 1.4rem; color: #ffd700; }
+      .detail-hero-icon { width: 44px; height: 44px; font-size: 1.4rem; margin-bottom: 0.5rem; color: #ffd700; }
 
       /* Tighter spacing for features */
-      .detail-badge { padding: 0.4rem 0.8rem; font-size: 0.75rem; color: #000; font-weight: 900; }
-      .detail-tag { padding: 0.4rem 0.7rem; font-size: 0.75rem; color: #fff !important; background: rgba(255, 215, 0, 0.25) !important; border: 1px solid #ffd700 !important; }
+      .detail-badge { padding: 0.4rem 0.8rem; font-size: 0.75rem; color: #000; font-weight: 900; background: linear-gradient(135deg, #ffd700, #ff8c00); }
+      .detail-tag { padding: 0.4rem 0.7rem; font-size: 0.75rem; color: #ffd700 !important; background: rgba(255, 215, 0, 0.1) !important; border: 1px solid rgba(212, 133, 15, 0.3) !important; }
 
       .detail-footer {
         position: absolute;
@@ -918,7 +918,7 @@
       border-radius: 12px;
       padding: 1rem;
       margin-bottom: 12px;
-      transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 180ms ease;
+      transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
       box-shadow: 0 8px 20px rgba(0,0,0,0.28);
     }
     .nested-slide h4 { margin-top: 0; }
