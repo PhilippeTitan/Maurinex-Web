@@ -140,39 +140,36 @@
     
     .service-category {
       font-size: 1.8rem;
-      color: #ffd700;
+      color: #ffd700; /* Vibrant Gold */
       margin-bottom: 1.5rem;
       text-transform: uppercase;
       letter-spacing: 3px;
       font-weight: 700;
-      text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
       flex-shrink: 0;
     }
     
     .service-item {
       margin-bottom: 1.5rem;
       padding: 1.2rem;
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.4);
       border-left: 3px solid #ff8c00;
       border-radius: 8px;
       flex-shrink: 0;
     }
     
-    .service-item:last-child {
-      margin-bottom: 0;
-    }
-    
     .service-title {
       font-size: 1.2rem;
-      color: #ffa500;
+      color: #ffb347; /* Bright Orange */
       margin-bottom: 0.6rem;
       text-transform: uppercase;
       letter-spacing: 2px;
       font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
     
     .service-desc {
-      color: #d4af37;
+      color: #e8d48a; /* Brightened Gold */
       line-height: 1.6;
       font-size: 1rem;
     }
@@ -366,18 +363,52 @@
         box-sizing: border-box;
       }
 
-      /* Larger headings and denser body text */
-      .detail-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #ffd700 !important; text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); }
-      .detail-subtitle { font-size: 0.85rem; color: #ff8c00 !important; }
-      .detail-card p { font-size: 0.95rem; line-height: 1.5; color: #d4af37 !important; }
+      /* Larger headings and denser body text - Restored from Backup with Scaling */
+      .detail-card h3 { 
+        font-size: 1.4rem; 
+        margin-bottom: 0.4rem; 
+        color: #ffd700 !important; 
+        text-shadow: 0 2px 12px rgba(255, 215, 0, 0.45); 
+        font-weight: 800;
+      }
+      .detail-subtitle { 
+        font-size: 0.95rem; 
+        color: #ffb347 !important; 
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      .detail-card p { 
+        font-size: 1.1rem !important; 
+        line-height: 1.6 !important; 
+        color: #e8d48a !important; 
+        margin: 0 0 1.2rem 0 !important;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      }
 
       /* Compact icons */
-      .detail-icon { width: 44px; height: 44px; font-size: 1.4rem; color: #ffd700; }
-      .detail-hero-icon { width: 44px; height: 44px; font-size: 1.4rem; margin-bottom: 0.5rem; color: #ffd700; }
+      .detail-icon { width: 48px; height: 48px; font-size: 1.6rem; color: #ffd700; }
+      .detail-hero-icon { width: 48px; height: 48px; font-size: 1.6rem; margin-bottom: 0.5rem; color: #ffd700; }
 
-      /* Tighter spacing for features */
-      .detail-badge { padding: 0.4rem 0.8rem; font-size: 0.75rem; color: #000; font-weight: 900; background: linear-gradient(135deg, #ffd700, #ff8c00); }
-      .detail-tag { padding: 0.4rem 0.7rem; font-size: 0.75rem; color: #ffd700 !important; background: rgba(255, 215, 0, 0.1) !important; border: 1px solid rgba(212, 133, 15, 0.3) !important; }
+      /* Larger spacing for features */
+      .detail-badge { 
+        padding: 0.5rem 1rem; 
+        font-size: 0.85rem; 
+        color: #000; 
+        font-weight: 900; 
+        background: linear-gradient(135deg, #ffd700, #ff8c00); 
+        box-shadow: 0 4px 15px rgba(255,215,0,0.4); 
+        border-radius: 14px;
+      }
+      .detail-tag { 
+        padding: 0.5rem 0.8rem; 
+        font-size: 0.85rem; 
+        color: #fff !important; 
+        background: rgba(255, 215, 0, 0.25) !important; 
+        border: 1.5px solid #ffd700 !important; 
+        font-weight: 700; 
+        border-radius: 12px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      }
 
       .detail-footer {
         position: absolute;
@@ -389,26 +420,27 @@
         margin: 0;
       }
 
-      /* Floating Price Box Styling */
+      /* Floating Price Box Styling - High Visibility */
       .floating-price-box {
         position: absolute;
         bottom: 2rem;
         right: 2rem;
-        background: rgba(25, 20, 15, 0.95);
+        background: rgba(15, 10, 5, 0.98);
         border: 2px solid #ffd700;
         border-radius: 12px;
-        padding: 1rem 1.5rem;
-        color: #fff; /* Brighter price */
+        padding: 1.2rem 1.8rem;
+        color: #fff; /* Pure white for max visibility */
         font-weight: 900;
-        font-size: 1.4rem;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 215, 0, 0.2);
+        font-size: 1.5rem;
+        box-shadow: 0 12px 48px rgba(0,0,0,0.9), 0 0 25px rgba(255, 215, 0, 0.3);
         z-index: 2500;
         opacity: 0;
         transform: translateY(20px);
         transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
         pointer-events: none;
         text-align: center;
-        min-width: 160px;
+        min-width: 180px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
       }
 
       .floating-price-box.visible {
@@ -684,19 +716,19 @@
 
     /* 2. Previous Card: Behind and Left */
     #detailContent .detail-card.d-prev {
-      transform: translateX(-60%) translateZ(-100px) scale(0.9) rotateY(5deg);
-      opacity: 0.4;
-      filter: blur(3px);
-      z-index: 2;
+      transform: translateX(-55%) translateZ(-150px) scale(0.88) rotateY(12deg);
+      opacity: 0.35;
+      filter: blur(4px);
+      z-index: 5;
       pointer-events: none;
     }
 
     /* 3. Next Card: Behind and Right */
     #detailContent .detail-card.d-next {
-      transform: translateX(40%) translateZ(-100px) scale(0.9) rotateY(-5deg);
-      opacity: 0.4;
-      filter: blur(3px);
-      z-index: 2;
+      transform: translateX(55%) translateZ(-150px) scale(0.88) rotateY(-12deg);
+      opacity: 0.35;
+      filter: blur(4px);
+      z-index: 5;
       pointer-events: none;
     }
 
