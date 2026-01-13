@@ -620,6 +620,7 @@
 
   function createIndicators(count) {
     destroyIndicators();
+    if (count <= 1) return; // No need for single slide
     const wrap = document.createElement('div');
     wrap.className = 'detail-carousel-indicators';
     for (let i = 0; i < count; i++) {
@@ -627,10 +628,13 @@
       d.className = 'dot';
       if (i === 0) d.classList.add('active');
       d.dataset.index = i;
-      d.addEventListener('click', () => showDetailSlide(i));
+      d.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showDetailSlide(i);
+      });
       wrap.appendChild(d);
     }
-    const panel = document.querySelector('.detail-panel');
+    const panel = document.getElementById('detailPanel');
     if (panel) panel.appendChild(wrap);
   }
 
