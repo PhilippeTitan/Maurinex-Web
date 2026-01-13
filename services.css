@@ -759,14 +759,14 @@
       transform: scale(1.2);
     }
 
-    /* Main Indicators Container */
+    /* Main Indicators Container - Anchored to Content Area */
     .detail-carousel-indicators {
       display: flex !important;
       position: absolute !important;
-      bottom: 1rem !important;
+      bottom: 2rem !important; /* Adjusted for #detailContent bottom */
       left: 50% !important;
       transform: translateX(-50%) !important;
-      gap: 0.35rem !important;
+      gap: 0.8rem !important;
       z-index: 3000 !important;
       pointer-events: auto !important;
     }

@@ -651,8 +651,13 @@
       });
       wrap.appendChild(d);
     }
-    const panel = document.getElementById('detailPanel');
-    if (panel) panel.appendChild(wrap);
+    const content = document.getElementById('detailContent');
+    if (content) {
+      content.appendChild(wrap);
+      console.log("[DEBUG] createIndicators: Appended to #detailContent", wrap.getBoundingClientRect());
+    } else {
+      console.error("[DEBUG] createIndicators: #detailContent not found!");
+    }
   }
 
   function destroyIndicators() {
