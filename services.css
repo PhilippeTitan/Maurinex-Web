@@ -595,25 +595,21 @@
     #detailContent .detail-cards {
       position: relative;
       width: 100%;
-      min-height: 480px; /* Match card height */
-      height: 100%; /* Fill parent */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d; /* Key for 3D effect */
+      height: 100%;
+      min-height: 500px;
+      display: grid; /* Use grid for absolute centering */
+      place-items: center;
+      transform-style: preserve-3d;
       margin: 0 auto;
     }
 
     /* The individual card */
     #detailContent .detail-card {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      /* Initial state centered */
-      transform: translate(-50%, -50%) scale(0.8);
+      grid-area: 1 / 1; /* Stack all cards in the same spot */
+      position: relative; /* Relative within the grid cell */
       width: 90%; 
       max-width: 480px; 
-      height: 460px; /* Adjusted height to fit better */
+      height: 460px;
       margin: 0;
       opacity: 0;
       z-index: 0;
@@ -622,12 +618,12 @@
       box-sizing: border-box;
       background: rgba(12, 8, 6, 0.95);
       display: flex;
-      flex-direction: column; /* Allow vertical stacking */
-      overflow: hidden; /* Hide outer spill */
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .detail-card-header {
-      flex-shrink: 0; /* Keep header size fixed */
+      flex-shrink: 0;
       padding-bottom: 1rem;
       border-bottom: 1px solid rgba(212, 133, 15, 0.1);
       margin-bottom: 1rem;
@@ -635,15 +631,15 @@
 
     .detail-body {
       flex: 1;
-      overflow-y: auto; /* Internal scrolling enabled */
+      overflow-y: auto;
       overflow-x: hidden;
       max-height: 100%;
-      padding-right: 0.5rem; /* Space for scrollbar */
+      padding-right: 0.5rem;
     }
 
     /* 1. Active Card: Front and Center */
     #detailContent .detail-card.d-active {
-      transform: translate(-50%, -50%) translateZ(0) scale(1);
+      transform: translateZ(0) scale(1);
       opacity: 1;
       z-index: 10;
       pointer-events: auto;
@@ -652,8 +648,7 @@
 
     /* 2. Previous Card: Behind and Left */
     #detailContent .detail-card.d-prev {
-      transform: translate(-70%, -50%) translateZ(-100px) scale(0.9) rotateY(5deg);
-      /* make previous card visually invisible instead of only blurred */
+      transform: translateX(-20%) translateZ(-150px) scale(0.85) rotateY(10deg);
       opacity: 0;
       z-index: 2;
       pointer-events: none;
@@ -661,8 +656,7 @@
 
     /* 3. Next Card: Behind and Right */
     #detailContent .detail-card.d-next {
-      transform: translate(-30%, -50%) translateZ(-100px) scale(0.9) rotateY(-5deg);
-      /* make next card visually invisible instead of only blurred */
+      transform: translateX(20%) translateZ(-150px) scale(0.85) rotateY(-10deg);
       opacity: 0;
       z-index: 2;
       pointer-events: none;
