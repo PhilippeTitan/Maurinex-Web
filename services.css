@@ -596,31 +596,31 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 500px;
       display: grid; 
       place-items: center;
       transform-style: preserve-3d;
       margin: 0 auto;
-      padding-top: 40px; /* Bring it down slightly */
+      padding: 0; /* Remove top padding to sit tight */
     }
 
-    /* The individual card */
+    /* The individual card - Larger and Snug */
     #detailContent .detail-card {
       grid-area: 1 / 1; 
       position: relative;
-      width: 90%; 
-      max-width: 480px; 
-      height: 460px;
+      width: 98%; 
+      max-width: 580px; 
+      height: 100%; /* Fill the vertical space */
       margin: 0;
       opacity: 0;
       z-index: 0;
       pointer-events: none;
-      transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); /* Smoother transition */
+      transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
       box-sizing: border-box;
       background: rgba(12, 8, 6, 0.95);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      border-radius: 0; /* Square edges for snug fit if preferred, or keep 20px */
     }
 
     .detail-card-header {
