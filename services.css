@@ -589,6 +589,7 @@
       justify-content: center;
       perspective: 1000px; /* distinct 3D depth */
       overflow: hidden; 
+      position: relative; /* Establish positioning context */
     }
 
     #detailContent .detail-cards {
@@ -599,6 +600,7 @@
       align-items: center;
       justify-content: center;
       transform-style: preserve-3d; /* Key for 3D effect */
+      margin: 0 auto;
     }
 
     /* The individual card */
@@ -608,9 +610,9 @@
       top: 50%;
       /* Initial state centered */
       transform: translate(-50%, -50%) scale(0.8);
-      width: 95%; 
-      max-width: 500px; 
-      height: 480px; /* FIXED UNIFORM HEIGHT */
+      width: 90%; 
+      max-width: 480px; 
+      height: 460px; /* Adjusted height to fit better */
       margin: 0;
       opacity: 0;
       z-index: 0;
@@ -633,6 +635,8 @@
     .detail-body {
       flex: 1;
       overflow-y: auto; /* Internal scrolling enabled */
+      overflow-x: hidden;
+      max-height: 100%;
       padding-right: 0.5rem; /* Space for scrollbar */
     }
 
@@ -647,7 +651,7 @@
 
     /* 2. Previous Card: Behind and Left */
     #detailContent .detail-card.d-prev {
-      transform: translate(-60%, -50%) translateZ(-100px) scale(0.9) rotateY(5deg);
+      transform: translate(-70%, -50%) translateZ(-100px) scale(0.9) rotateY(5deg);
       /* make previous card visually invisible instead of only blurred */
       opacity: 0;
       z-index: 2;
@@ -656,7 +660,7 @@
 
     /* 3. Next Card: Behind and Right */
     #detailContent .detail-card.d-next {
-      transform: translate(-40%, -50%) translateZ(-100px) scale(0.9) rotateY(-5deg);
+      transform: translate(-30%, -50%) translateZ(-100px) scale(0.9) rotateY(-5deg);
       /* make next card visually invisible instead of only blurred */
       opacity: 0;
       z-index: 2;
@@ -713,7 +717,7 @@
     .nested-carousel {
       position: relative;
       width: 100%;
-      height: 260px;
+      height: 240px; /* Reduced from 260px */
       overflow: hidden;
       margin-top: 0.6rem;
       transform-style: preserve-3d;
@@ -730,7 +734,7 @@
       transition: all 360ms cubic-bezier(0.2,0.85,0.2,1);
       box-sizing: border-box;
       padding: 0.75rem;
-      max-width: 560px;
+      max-width: 100%; /* Changed from 560px */
     }
 
     .nested-carousel .nested-slide.d-active {
