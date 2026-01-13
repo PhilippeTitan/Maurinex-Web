@@ -249,6 +249,29 @@
     if (detailTitle) {
       detailTitle.focus();
     }
+
+    // --- DEBUG: Log Positions after panel is active ---
+    setTimeout(() => {
+      const rect = detailPanel.getBoundingClientRect();
+      console.log("[DEBUG] openDetail - detailPanel location:", {
+        top: rect.top,
+        left: rect.left,
+        width: rect.width,
+        height: rect.height,
+        opacity: getComputedStyle(detailPanel).opacity
+      });
+      
+      const firstDot = document.querySelector('.detail-carousel-indicators .dot');
+      if (firstDot) {
+        const dotRect = firstDot.getBoundingClientRect();
+        console.log("[DEBUG] openDetail - first dot location:", {
+          top: dotRect.top,
+          left: dotRect.left,
+          width: dotRect.width,
+          height: dotRect.height
+        });
+      }
+    }, 600); // Wait for transition
   }
 
   function closeDetail() {
@@ -946,33 +969,6 @@
     if (window.renderMobileDetailCards) {
       window.renderMobileDetailCards(currentLang);
     }
-
-    // --- Debugging Logs ---
-    setTimeout(() => {
-      const panel = document.getElementById('detailPanel');
-      if (panel) {
-        const rect = panel.getBoundingClientRect();
-        console.log("[DEBUG] detailPanel location:", {
-          top: rect.top,
-          left: rect.left,
-          width: rect.width,
-          height: rect.height,
-          display: getComputedStyle(panel).display,
-          visibility: getComputedStyle(panel).visibility
-        });
-      }
-      
-      const firstDot = document.querySelector('.detail-carousel-indicators .dot');
-      if (firstDot) {
-        const dotRect = firstDot.getBoundingClientRect();
-        console.log("[DEBUG] first dot location:", {
-          top: dotRect.top,
-          left: dotRect.left,
-          width: dotRect.width,
-          height: dotRect.height
-        });
-      }
-    }, 500); // Small delay to ensure render is complete
   }
 
   if (document.readyState === 'loading') {
