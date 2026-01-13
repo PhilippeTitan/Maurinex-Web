@@ -470,6 +470,7 @@ body.is-mobile .menu-hex { display: block; }
 .word { 
   display:inline-block; 
   opacity:1; 
+  color: inherit !important; 
 }
 
 .word { 
