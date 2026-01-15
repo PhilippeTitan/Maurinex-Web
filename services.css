@@ -389,173 +389,39 @@
       }
       .tablet-next-btn:active { transform: scale(0.98); }
 
-      /* Floating Price Trigger (Desktop/Tablet) */
-      .floating-price-trigger {
+      /* Price Position - Floating on Tablet Drawer */
+      .floating-price-box {
         position: absolute;
-        bottom: 6.5rem; /* Tablet default */
+        bottom: 6.5rem; /* Floating above the footer buttons */
         right: 1.5rem;
-        background: rgba(12, 8, 6, 0.95);
-        border: 2px solid #ffd700;
-        border-radius: 30px;
-        padding: 0.7rem 1.5rem;
-        color: #ffd700;
-        font-weight: 800;
-        font-size: 1rem;
-        text-transform: uppercase;
-        cursor: pointer;
-        z-index: 2000; /* Above cards */
-        display: none;
-        align-items: center;
-        gap: 0.8rem;
-        box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 215, 0, 0.2);
-        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
-
-      .floating-price-trigger.visible { display: flex; animation: priceBtnSlide 0.5s ease forwards; }
-
-      @media (min-width: 1025px) {
-        .floating-price-trigger { bottom: 2.5rem; right: 2.5rem; }
-      }
-
-      /* Integrated Button (Mobile Only) */
-      .price-trigger-btn {
-        display: none; /* Hidden on Desktop/Tablet */
-        position: relative;
-        margin: 1.2rem auto 0.5rem auto;
-        background: rgba(12, 8, 6, 0.95);
-        border: 2px solid #ffd700;
-        border-radius: 30px;
-        padding: 0.6rem 1.2rem;
-        color: #ffd700;
-        font-weight: 800;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        width: fit-content;
-        justify-content: center;
-        align-items: center;
-        gap: 0.6rem;
-      }
-
-      @media (max-width: 600px) {
-        .price-trigger-btn { display: flex; }
-        .floating-price-trigger { display: none !important; }
-      }
-
-      @keyframes priceBtnSlide {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      /* --- PRICING MODAL (CENTERED SHEET) --- */
-      .price-modal {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.9);
-        width: 90%;
-        max-width: 480px;
-        background: rgba(15, 12, 10, 0.98);
-        border: 2px solid #ffd700;
-        border-radius: 20px;
-        padding: 2rem;
-        z-index: 3500;
-        opacity: 0;
-        pointer-events: none;
-        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-        box-shadow: 0 40px 100px rgba(0,0,0,0.9);
-      }
-
-      .price-modal.active {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-        pointer-events: auto;
-      }
-
-      .price-modal-header {
+        width: auto;
+        min-width: 150px;
         text-align: center;
-        margin-bottom: 2rem;
-        border-bottom: 1px solid rgba(212, 133, 15, 0.2);
-        padding-bottom: 1.5rem;
-      }
-
-      .price-modal-label {
-        color: #ff8c00;
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 0.5rem;
-      }
-
-      .price-modal h2 {
-        font-size: 1.5rem;
-        color: #fff;
-        margin: 0;
-        background: linear-gradient(90deg, #ffd700, #ff8c00);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .price-card {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(212, 133, 15, 0.15);
+        background: rgba(12, 8, 6, 0.98);
+        border: 2px solid #ffd700;
         border-radius: 12px;
-        padding: 1.2rem;
-        margin-bottom: 1rem;
-        transition: transform 0.2s ease;
-      }
-
-      .price-card:hover { transform: scale(1.02); border-color: #ffd700; }
-
-      .price-card-type {
-        font-size: 0.7rem;
-        color: #ffb347;
-        text-transform: uppercase;
-        font-weight: 700;
-        margin-bottom: 0.4rem;
-      }
-
-      .price-card-val {
-        font-size: 1.8rem;
-        font-weight: 900;
-        color: #ffd700;
-        margin-bottom: 0.2rem;
-      }
-
-      .price-card-suffix { font-size: 0.9rem; color: #e8d48a; opacity: 0.8; }
-
-      .price-modal-footer {
-        margin-top: 2rem;
-        display: flex;
-        justify-content: center;
-      }
-
-      .price-modal-close {
-        background: transparent;
-        border: 1.5px solid rgba(212, 133, 15, 0.4);
-        color: #ffd700;
-        padding: 0.8rem 2rem;
-        border-radius: 10px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: all 0.3s;
-      }
-
-      .price-modal-close:hover { background: rgba(255, 215, 0, 0.1); border-color: #ffd700; }
-
-      .price-modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.7);
-        backdrop-filter: blur(5px);
-        z-index: 3400;
+        padding: 0.8rem 1.2rem;
+        margin: 0;
+        z-index: 100; /* Ensure it stays above the stacked cards */
+        box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 215, 0, 0.25);
+        /* Visibility handled by JS class .visible */
         opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
         pointer-events: none;
-        transition: opacity 0.4s ease;
       }
 
-      .price-modal-backdrop.active { opacity: 1; pointer-events: auto; }
+      .floating-price-box.visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+
+      .floating-price-box .price-range {
+        color: #ffd700;
+        font-weight: 900;
+        font-size: 1.3rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
     }
 
     /* Desktop & Landscape Tablet Layout (Universal Centered Modal) */
