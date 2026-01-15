@@ -703,8 +703,8 @@
       /* Tablet Drawer: Pinned to bottom right of the content area (above footer) */
       @media (min-width: 601px) and (max-width: 1024px) {
         .floating-price-trigger {
-          bottom: 7.5rem; /* Raised to sit exactly on the bottom-right of the active card area */
-          right: 2.5rem;
+          bottom: 8.5rem; /* Raised to clear the footer buttons on iPad 6th Gen */
+          right: 1.5rem;
         }
       }
       
