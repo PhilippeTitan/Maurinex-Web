@@ -893,6 +893,14 @@
       // Ignore on mobile
       if (window.matchMedia('(max-width: 600px)').matches) return;
 
+      const isDetailActive = detailPanel && detailPanel.classList.contains('active');
+      const isTablet = window.matchMedia('(min-width: 601px) and (max-width: 1024px)').matches;
+
+      // TABLET DRAWER LOCK: Disable card-switching via scroll on tablets
+      if (isTablet && isDetailActive) {
+        return; // Allow natural browser scrolling inside .detail-body
+      }
+
       // NEW: Trap scroll events inside the .detail-body
       // If we are over the scrollable area, we allow the natural scroll 
       // but we EXPLICITLY prevent it from falling through to card navigation.
