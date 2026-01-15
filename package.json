@@ -5,7 +5,8 @@
   "main": "about.js",
   "scripts": {
     "start": "node server.js",
-    "sitemap": "node generate-sitemap.js"
+    "sitemap": "node generate-sitemap.js",
+    "build": "npm run sitemap"
   },
   "repository": {
     "type": "git",
