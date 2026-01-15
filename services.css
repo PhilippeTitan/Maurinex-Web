@@ -727,9 +727,10 @@
       grid-area: 1 / 1; 
       position: relative;
       width: 88%; 
-      max-width: clamp(380px, 45vw, 500px); /* Slightly narrower */
+      max-width: clamp(380px, 45vw, 500px); 
       height: auto; 
-      max-height: 82%; /* Strict height limit to avoid touching header/footer */
+      /* STRICTER CAP: 80% or 580px, whichever is smaller */
+      max-height: min(80%, 580px); 
       margin: 0;
       opacity: 0;
       z-index: 0;
@@ -742,6 +743,20 @@
       overflow: hidden;
       border-radius: 16px; 
       box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    }
+
+    /* Short Screen Guard (iPad Landscape / Small Laptops) */
+    @media (max-height: 800px) {
+      #detailContent .detail-card {
+        max-height: 75% !important; /* Even stricter on short screens */
+      }
+      .detail-card-header {
+        padding-bottom: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+      }
+      .detail-card p {
+        margin-bottom: 0.8rem !important;
+      }
     }
 
     .detail-card-header {
