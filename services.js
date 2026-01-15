@@ -140,7 +140,7 @@
     if (!container) return;
     let touchStartX = 0;
     let touchEndX = 0;
-    if (!document.body.classList.contains('is-mobile')) {
+    if (true) {
       container.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
       }, {
@@ -155,7 +155,7 @@
     }
 
     function handleSwipe() {
-      if (document.body.classList.contains('is-mobile')) return;
+      if (window.matchMedia('(max-width: 600px)').matches) return;
       if (touchEndX < touchStartX - 50) nextCard();
       if (touchEndX > touchStartX + 50) prevCard();
     }
@@ -298,7 +298,7 @@
     const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
     detailCarouselCount = slides.length;
     detailCarouselIndex = 0;
-    if (document.body.classList.contains('is-mobile')) {
+    if (window.matchMedia('(max-width: 600px)').matches) {
       slides.forEach(s => {
         s.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
         s.style.position = '';
@@ -735,7 +735,7 @@
         }
       }
     }
-    const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
+    const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches || window.matchMedia('(max-width: 600px)').matches;
     if (isMobileView && window.renderMobileDetailCards) {
       console.log("[applyPageSpecificTranslations] Mobile view detected, calling renderMobileDetailCards with '" + lang + "'");
       window.renderMobileDetailCards(lang);
@@ -860,7 +860,7 @@
 
     function handleWheel(e) {
       // Ignore on mobile
-      if (document.body.classList.contains('is-mobile')) return;
+      if (window.matchMedia('(max-width: 600px)').matches) return;
 
       // NEW: Trap scroll events inside the .detail-body
       // If we are over the scrollable area, we allow the natural scroll 
