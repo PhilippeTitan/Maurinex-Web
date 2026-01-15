@@ -395,28 +395,34 @@
 
       /* replacement compact card styles per spec */
       .detail-card {
-        /* top/right/bottom/left â€” keep left larger for decorative dot */
-        padding: 0.5rem 0.6rem 0.5rem 1.6rem;
+        /* top/right/bottom/left — keep left larger for decorative dot */
+        /* Fluid padding: tighter on tablets, spacious on desktops */
+        padding: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2vw, 1.75rem) clamp(2.5rem, 4vw, 3.25rem);
         margin-bottom: 0.45rem;
         box-sizing: border-box;
       }
 
+      .detail-card::before {
+        left: clamp(0.8rem, 1.5vw, 1.25rem);
+        top: clamp(1rem, 2vw, 1.75rem);
+      }
+
       /* Larger headings and denser body text - Restored from Backup with Scaling */
       .detail-card h3 { 
-        font-size: 1.4rem; 
+        font-size: clamp(1.1rem, 1.5vw, 1.4rem); 
         margin-bottom: 0.4rem; 
         color: #ffd700 !important; 
         text-shadow: 0 2px 12px rgba(255, 215, 0, 0.45); 
         font-weight: 800;
       }
       .detail-subtitle { 
-        font-size: 0.95rem; 
+        font-size: clamp(0.8rem, 1vw, 0.95rem); 
         color: #ffb347 !important; 
         letter-spacing: 1.2px;
         text-transform: uppercase;
       }
       .detail-card p { 
-        font-size: 1.1rem !important; 
+        font-size: clamp(0.9rem, 1.1vw, 1.1rem) !important; 
         line-height: 1.6 !important; 
         color: #e8d48a !important; 
         margin: 0 0 1.2rem 0 !important;
@@ -424,13 +430,24 @@
       }
 
       /* Compact icons */
-      .detail-icon { width: 48px; height: 48px; font-size: 1.6rem; color: #ffd700; }
-      .detail-hero-icon { width: 48px; height: 48px; font-size: 1.6rem; margin-bottom: 0.5rem; color: #ffd700; }
+      .detail-icon { 
+        width: clamp(36px, 4vw, 48px); 
+        height: clamp(36px, 4vw, 48px); 
+        font-size: clamp(1.2rem, 1.5vw, 1.6rem); 
+        color: #ffd700; 
+      }
+      .detail-hero-icon { 
+        width: clamp(40px, 5vw, 48px); 
+        height: clamp(40px, 5vw, 48px); 
+        font-size: clamp(1.4rem, 2vw, 1.6rem); 
+        margin-bottom: 0.5rem; 
+        color: #ffd700; 
+      }
 
       /* Larger spacing for features */
       .detail-badge { 
-        padding: 0.5rem 1rem; 
-        font-size: 0.85rem; 
+        padding: 0.4rem 0.8rem; 
+        font-size: clamp(0.7rem, 0.9vw, 0.85rem); 
         color: #000; 
         font-weight: 900; 
         background: linear-gradient(135deg, #ffd700, #ff8c00); 
@@ -438,8 +455,8 @@
         border-radius: 14px;
       }
       .detail-tag { 
-        padding: 0.5rem 0.8rem; 
-        font-size: 0.85rem; 
+        padding: 0.4rem 0.6rem; 
+        font-size: clamp(0.7rem, 0.9vw, 0.85rem); 
         color: #ffd700 !important; /* Restored Golden */
         background: rgba(255, 215, 0, 0.25) !important; 
         border: 1.5px solid #ffd700 !important; 
