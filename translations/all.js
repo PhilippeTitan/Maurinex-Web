@@ -237,7 +237,7 @@ window.MaurinexTranslations = {
         "category_title": "IDENTITY SUITE ",
         "title": "IDENTITY SUITE",
         "icon": "💎",
-        "subtitle": "",
+        "subtitle": "Essential branding assets",
         "services": [
           {
             "icon": "🖋️",
@@ -492,7 +492,7 @@ window.MaurinexTranslations = {
         "category_title": "SUITE DE IDENTIDAD",
         "title": "SUITE DE IDENTIDAD",
         "icon": "💎",
-        "subtitle": "",
+        "subtitle": "Activos esenciales de marcación",
         "services": [
           {
             "icon": "🖋️",
@@ -747,7 +747,7 @@ window.MaurinexTranslations = {
         "category_title": "SUITE IDENTITÉ",
         "title": "SUITE IDENTITÉ",
         "icon": "💎",
-        "subtitle": "",
+        "subtitle": "Actifs de marque essentiels",
         "services": [
           {
             "icon": "🖋️",
