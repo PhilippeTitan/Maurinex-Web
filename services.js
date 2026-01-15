@@ -756,129 +756,76 @@
     async function renderMobileDetailCards(lang) {
       console.log("[renderMobileDetailCards] START: Rendering for language '" + lang + "'");
       
-      // GUARD: If already rendered for this lang, don't nuke and rebuild (prevents scroll reset)
+      // STRICT WIDTH CHECK: Ignore body class to avoid touch-laptop false positives
+      const isMobile = window.matchMedia('(max-width: 600px)').matches;
+      console.log("[renderMobileDetailCards] isMobile (width-based): " + isMobile);
+
+      if (!isMobile) {
+        console.log("[renderMobileDetailCards] Desktop detected. Cleaning up mobile view.");
+        // Remove mobile container if present
+        const existingMobile = document.querySelector('.mobile-detail-cards');
+        if (existingMobile) existingMobile.remove();
+        
+        // Force desktop carousel re-render to ensure it's active
+        window.renderServiceCards(lang);
+        return;
+      }
+
+      // If we are here, we are in Mobile Mode
+      // Check if already rendered to avoid thrashing
       const existing = document.querySelector('.mobile-detail-cards');
       if (existing && lang === lastRenderedLang) {
         console.log("[renderMobileDetailCards] Already rendered for " + lang + ", skipping rebuild.");
         return;
       }
 
-      if (!window.matchMedia) {
-        console.log("[renderMobileDetailCards] No window.matchMedia, exiting.");
-        return;
-      }
-      const isMobile = window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
-      console.log("[renderMobileDetailCards] isMobile: " + isMobile);
-      if (!isMobile) {
-        console.log("[renderMobileDetailCards] Not mobile, tearing down mobile cards.");
-        window.teardownMobileDetailCards();
-        // Force re-render of desktop carousel to ensure it is active and fresh
-        window.renderServiceCards(lang);
-        return;
-      }
-      document.querySelectorAll('.mobile-detail-cards').forEach(cardEl => {
-        cardEl.remove();
-      });
+      // Teardown existing mobile cards to rebuild
+      if (existing) existing.remove();
+
       const dets = window.MaurinexTranslations.serviceDetails[lang];
       if (!Array.isArray(dets) || dets.length === 0) {
         console.log("[renderMobileDetailCards] No details available for '" + lang + "', exiting.");
         return;
       }
+      
+      // Flatten data for mobile list
       const cardsFlat = [];
       dets.forEach(section => {
         if (!section) return;
         const iconFallback = section.icon || '';
         (Array.isArray(section.services) ? section.services : []).forEach(svc => {
-          // CONTENT GUARD: Skip if no title or description
           if (!svc.h3 && !svc.summary && !svc.description && !svc.title) return;
-
           const card = Object.assign({}, svc);
           if (!card.icon) card.icon = iconFallback;
           if (!card.h3) card.h3 = card.title || card.name || '';
           cardsFlat.push(card);
         });
       });
-      if (!cardsFlat.length) {
-        console.log("[renderMobileDetailCards] No flattened cards to render for '" + lang + "', exiting.");
-        return;
-      }
-      const cardsContainer = document.querySelector('.cards-container');
-      if (cardsContainer && !window.detached.cards) {
-        console.log("[renderMobileDetailCards] Detaching desktop cards container.");
-        window.detached.cards = cardsContainer;
-        window.detached.cardsParent = cardsContainer.parentNode;
-        window.detached.cardsNext = cardsContainer.nextSibling;
-        window.detached.cardsParent.removeChild(cardsContainer);
-      }
-      const panel = document.querySelector('aside.detail-panel');
-      if (panel && !window.detached.panel) {
-        console.log("[renderMobileDetailCards] Detaching desktop detail panel.");
-        window.detached.panel = panel;
-        window.detached.panelParent = panel.parentNode;
-        window.detached.panelNext = panel.nextSibling;
-        window.detached.panelParent.removeChild(panel);
-      }
-      const backdrop = document.getElementById('detailBackdrop');
-      if (backdrop && !window.detached.backdrop) {
-        console.log("[renderMobileDetailCards] Detaching desktop backdrop.");
-        window.detached.backdrop = backdrop;
-        window.detached.backdropParent = backdrop.parentNode;
-        window.detached.backdropNext = backdrop.nextSibling;
-        window.detached.backdropParent.removeChild(backdrop);
-      }
+
+      // Render new mobile container
       const mobileDetailContainer = document.createElement('div');
       mobileDetailContainer.className = 'mobile-detail-cards';
       mobileDetailContainer.style.padding = '1rem';
-      mobileDetailContainer.style.display = 'none';
+      
       try {
         mobileDetailContainer.innerHTML = window.renderDetailCardsFromData(cardsFlat);
-        console.log("[renderMobileDetailCards] HTML rendered to mobileDetailContainer for '" + lang + "'. First card title: " + (mobileDetailContainer.querySelector('.detail-card h3')?.textContent || 'N/A'));
       } catch (e) {
         mobileDetailContainer.textContent = 'Services unavailable.';
-        console.error("[renderMobileDetailCards] Error rendering mobile cards for '" + lang + "':", e);
+        console.error("[renderMobileDetailCards] Error rendering mobile cards:", e);
       }
+
       const main = document.querySelector('main') || document.body;
       main.appendChild(mobileDetailContainer);
-      mobileDetailContainer.offsetHeight;
-      mobileDetailContainer.style.display = 'block';
       
-      lastRenderedLang = lang; // Mark as rendered
-
-      console.log("[renderMobileDetailCards] mobileDetailContainer appended to main for '" + lang + "'.");
-      console.log("[renderMobileDetailCards] END: Rendered for language '" + lang + "'");
+      lastRenderedLang = lang;
+      console.log("[renderMobileDetailCards] END: Rendered mobile view for language '" + lang + "'");
     }
 
+    // Deprecated but kept empty for safety if called externally
     function teardownMobileDetailCards() {
       const existing = document.querySelector('.mobile-detail-cards');
       if (existing) existing.remove();
-      lastRenderedLang = null; // Reset tracking
-      if (window.detached.cards) {
-        try {
-          if (window.detached.cardsNext) window.detached.cardsParent.insertBefore(window.detached.cards, window.detached.cardsNext);
-          else window.detached.cardsParent.appendChild(window.detached.cards);
-        } catch (e) {}
-        window.detached.cards = null;
-        window.detached.cardsParent = null;
-        window.detached.cardsNext = null;
-      }
-      if (window.detached.panel) {
-        try {
-          if (window.detached.panelNext) window.detached.panelParent.insertBefore(window.detached.panel, window.detached.panelNext);
-          else window.detached.panelParent.appendChild(window.detached.panel);
-        } catch (e) {}
-        window.detached.panel = null;
-        window.detached.panelParent = null;
-        window.detached.panelNext = null;
-      }
-      if (window.detached.backdrop) {
-        try {
-          if (window.detached.backdropNext) window.detached.backdropParent.insertBefore(window.detached.backdrop, window.detached.backdropNext);
-          else window.detached.backdropParent.appendChild(window.detached.backdrop);
-        } catch (e) {}
-        window.detached.backdrop = null;
-        window.detached.backdropParent = null;
-        window.detached.backdropNext = null;
-      }
+      lastRenderedLang = null;
     }
     let lastWidth = window.innerWidth;
     let resizeTimer;
