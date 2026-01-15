@@ -289,35 +289,52 @@
         overflow-y: auto;
         overflow-x: hidden;
         padding: 1.5rem;
-        display: block; /* No grid, just block flow */
+        display: flex; /* Container for the stack */
+        flex-direction: column;
       }
 
       .detail-cards {
-        display: block !important; /* Kill Grid */
+        display: grid !important; /* Stack cards on top of each other */
+        place-items: start center;
         width: 100%;
         height: auto;
+        min-height: 100%;
         padding: 0;
         perspective: none !important;
       }
 
-      /* Hide inactive cards completely */
+      /* Stack logic: All cards occupy slot 1,1 */
       .detail-card {
-        display: none; 
-      }
-      
-      .detail-card.d-active {
-        display: flex;
+        grid-area: 1 / 1;
+        display: flex !important; /* Always flex, but controlled by opacity */
         width: 100%;
         max-width: 100%;
         height: auto;
-        max-height: none !important; /* Allow full scroll */
+        max-height: none !important;
         position: relative;
-        transform: none !important; /* Kill 3D */
-        opacity: 1 !important;
+        transform: translateY(10px) !important; /* Slight slide offset */
+        opacity: 0 !important;
+        filter: blur(12px);
+        pointer-events: none;
+        transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
         background: transparent;
         box-shadow: none;
         border: none;
         padding: 0;
+      }
+      
+      .detail-card.d-active {
+        opacity: 1 !important;
+        filter: blur(0);
+        transform: translateY(0) !important;
+        pointer-events: auto;
+        z-index: 10;
+      }
+
+      /* Hide others strictly */
+      .detail-card.d-prev, .detail-card.d-next, .detail-card.d-hidden {
+        display: flex !important; 
+        opacity: 0 !important;
       }
 
       /* Adjust internal card styling for the drawer */
