@@ -726,10 +726,10 @@
     #detailContent .detail-card {
       grid-area: 1 / 1; 
       position: relative;
-      width: 92%; 
-      max-width: clamp(400px, 50vw, 520px); /* adaptive width */
+      width: 88%; 
+      max-width: clamp(380px, 45vw, 500px); /* Slightly narrower */
       height: auto; 
-      max-height: 95%; /* Use more available height */
+      max-height: 82%; /* Strict height limit to avoid touching header/footer */
       margin: 0;
       opacity: 0;
       z-index: 0;
