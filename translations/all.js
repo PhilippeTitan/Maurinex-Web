@@ -278,7 +278,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "description": "This tier focuses on the absolute essentials of your brand. We design a versatile logo suite, select a professional color palette, and define your typography. It’s designed for new projects that need a high-quality visual starting point without the complexity of a full-scale corporate guideline."
       },
       {
         "category_title": "WEB & APP PACKS",
@@ -533,7 +534,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "description": "Este nivel se centra en los elementos esenciales absolutos de tu marca. Diseñamos una suite de logotipo versátil, seleccionamos una paleta de colores profesional y definemos tu tipografía. Está diseñado para nuevos proyectos que necesitan un punto de partida visual de alta calidad sin la complejidad de una guía corporativa a gran escala."
       },
       {
         "category_title": "PACKS WEB Y APP",
@@ -788,7 +790,8 @@ window.MaurinexTranslations = {
             ],
             "_is_new": true
           }
-        ]
+        ],
+        "description": "Ce niveau se concentre sur l'essentiel absolu de votre marque. Nous concevons une suite de logos polyvalente, sélectionnons une palette de couleurs professionnelle et définissons votre typographie. Il est conçu pour de nouveaux projets qui nécessitent un point de départ visuel de haute qualité sans la complexité d'une ligne directrice d'entreprise à grande échelle."
       },
       {
         "category_title": "PACKS WEB & APP",
