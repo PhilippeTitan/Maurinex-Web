@@ -235,6 +235,9 @@
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
+    // Lock Body Scroll
+    document.body.style.overflow = 'hidden';
+    
     try {
       initDetailCarousel();
     } catch (e) {}
@@ -272,6 +275,9 @@
     if (!detailPanel) return;
     if (detailBackdrop) detailBackdrop.classList.remove('active');
     detailPanel.classList.remove('active');
+    // Unlock Body Scroll
+    document.body.style.overflow = '';
+
     const onTransitionEnd = (e) => {
       if (e.target !== detailPanel) return;
       detailPanel.removeEventListener('transitionend', onTransitionEnd);

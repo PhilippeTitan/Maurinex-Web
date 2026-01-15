@@ -237,8 +237,8 @@
       overflow-y: auto;
     }
 
-    /* Desktop Split Screen Layout */
-    @media (min-width: 901px) {
+    /* Desktop & Landscape Tablet Layout (Universal Centered Modal) */
+    @media (min-width: 601px) {
       .detail-panel {
         left: 50%;
         right: auto;
@@ -246,19 +246,59 @@
         transform: translate(-50%, -50%) scale(0.95);
         width: 90%;
         max-width: 1100px;
-        /* slightly smaller modal height to gain vertical breathing room */
         height: 80vh;
+        /* Default to Split View */
+        display: grid;
+        grid-template-columns: 380px 1fr;
         align-items: center;
+        
         border-left: none;
         border: 2px solid rgba(212, 133, 15, 0.5);
         border-radius: 20px;
         padding: 0;
-        display: grid;
-        grid-template-columns: 380px 1fr;
         overflow: hidden;
         -webkit-backdrop-filter: blur(20px);
         backdrop-filter: blur(20px);
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Intermediate Tablet: Stack the Modal Internals */
+      @media (max-width: 900px) {
+        .detail-panel {
+          grid-template-columns: 1fr; /* Single column stack */
+          grid-template-rows: auto 1fr; /* Hero auto height, Content fills rest */
+        }
+        
+        .detail-hero {
+          border-right: none;
+          border-bottom: 2px solid rgba(212, 133, 15, 0.3);
+          flex-direction: row; /* Horizontal Hero on Tablet */
+          justify-content: flex-start;
+          gap: 1.5rem;
+          padding: 1rem 2rem;
+          text-align: left;
+        }
+
+        .detail-hero-icon {
+          width: 50px; 
+          height: 50px; 
+          font-size: 1.8rem; 
+          margin-bottom: 0; 
+        }
+
+        .detail-hero h2 {
+          font-size: 1.25rem;
+          margin-bottom: 0;
+        }
+        
+        .detail-hero-subtitle { margin-bottom: 0.2rem; font-size: 0.85rem; }
+        .detail-hero-description { display: none; /* Hide long desc in hero on tablet to save space */ }
+        
+        /* Adjust footer position for stacked layout */
+        .detail-footer {
+          top: 1.2rem;
+          right: 1.2rem;
+        }
       }
 
       .detail-panel.active {
