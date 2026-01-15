@@ -312,6 +312,7 @@
     };
     detailPanel.addEventListener('transitionend', onTransitionEnd);
   }
+  window.closeDetail = closeDetail; // Expose for resize handler
 
   function initDetailCarousel() {
     destroyDetailCarousel();
@@ -800,6 +801,14 @@
       }
 
       // If we are here, we are in Mobile Mode
+      
+      // FORCE CLOSE PANEL if active (prevents stuck overlay)
+      const panel = document.getElementById('detailPanel');
+      if (panel && panel.classList.contains('active')) {
+        console.log("[renderMobileDetailCards] Closing stuck detail panel on mobile switch.");
+        window.closeDetail(); // Use the exposed global function if available
+      }
+
       // Check if already rendered to avoid thrashing
       const existing = document.querySelector('.mobile-detail-cards');
       if (existing && lang === lastRenderedLang) {
