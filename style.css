@@ -1,6 +1,19 @@
 /* Global Base Styles */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Utility to hide elements visually but keep them accessible for SEO/Screen Readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --- GLOBAL GOLDEN SCROLLBAR --- */
 ::-webkit-scrollbar {
   width: 5px;
