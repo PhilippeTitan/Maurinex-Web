@@ -772,6 +772,8 @@
       if (!isMobile) {
         console.log("[renderMobileDetailCards] Not mobile, tearing down mobile cards.");
         window.teardownMobileDetailCards();
+        // Force re-render of desktop carousel to ensure it is active and fresh
+        window.renderServiceCards(lang);
         return;
       }
       document.querySelectorAll('.mobile-detail-cards').forEach(cardEl => {
