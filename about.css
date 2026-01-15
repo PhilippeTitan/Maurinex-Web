@@ -43,7 +43,7 @@
   -webkit-text-stroke: 0.4px rgba(0,0,0,0.12);
 }
 
-@media (max-width:700px) {
+@media (max-width: 600px) {
   .about-copy {
     max-width: 864px;
     width: calc(100% - 2.4rem);

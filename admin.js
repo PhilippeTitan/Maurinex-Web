@@ -731,7 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Device Class Helper ---
     function setupDeviceClass() {
         const update = () => {
-            const isMobile = window.matchMedia('(max-width: 700px)').matches;
+            const isMobile = window.matchMedia('(max-width: 600px)').matches;
             document.body.classList.toggle('is-mobile', isMobile);
             renderAdminUI();
         };

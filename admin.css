@@ -588,7 +588,7 @@
 }
 
 /* Mobile Responsive Styles */
-@media (max-width: 700px) {
+@media (max-width: 600px) {
     .admin-body {
         padding: 0.5rem;
     }

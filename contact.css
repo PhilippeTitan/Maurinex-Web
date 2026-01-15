@@ -6,5 +6,5 @@
 .contact-info .contact-label { color:#ffd700; min-width:86px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
 .contact-info a { color: #ffd700; text-decoration: none; font-weight:700; }
 .contact-info a:hover { text-decoration: underline; color:#ffb347; }
-main h1 { font-size:3.4rem; }
+main h1 { font-size: clamp(2.4rem, 10vw, 3.4rem); }
 main p[data-i18n="main.lead"] { font-size:1.05rem; color:#e8d48a; margin-top:0.6rem; }

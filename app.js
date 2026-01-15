@@ -60,7 +60,7 @@
         async function applyLang(lang){
           console.log(`[app.js] applyLang started for ${lang}`);
   
-          const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+          const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
           const isInitialLoadAfterLangChange = sessionStorage.getItem('reloadingForLangChange');
   
           // If this is a reload due to a previous language change on mobile, clear the flag and proceed with applying translations
@@ -334,7 +334,7 @@
 // --- Device Class & Page Tracking Helper (Common) ---
 (function(){
   function updateDeviceClass(){
-    const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
+    const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
       

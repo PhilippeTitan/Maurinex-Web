@@ -729,7 +729,7 @@
         }
       }
     }
-    const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+    const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
     if (isMobileView && window.renderMobileDetailCards) {
       console.log("[applyPageSpecificTranslations] Mobile view detected, calling renderMobileDetailCards with '" + lang + "'");
       window.renderMobileDetailCards(lang);
@@ -767,7 +767,7 @@
         console.log("[renderMobileDetailCards] No window.matchMedia, exiting.");
         return;
       }
-      const isMobile = window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+      const isMobile = window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
       console.log("[renderMobileDetailCards] isMobile: " + isMobile);
       if (!isMobile) {
         console.log("[renderMobileDetailCards] Not mobile, tearing down mobile cards.");
