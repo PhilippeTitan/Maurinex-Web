@@ -244,22 +244,32 @@
       .detail-panel {
         left: auto;
         right: 0;
-        top: 0;
-        transform: translateX(100%);
-        width: clamp(450px, 60vw, 700px); /* Flex Width */
-        height: 100vh;
-        border-radius: 0;
+        top: 50%; /* Center Vertically */
+        height: 92vh; /* Give some breathing room top/bottom */
+        transform: translate(100%, -50%);
+        width: clamp(450px, 65vw, 750px); /* Flex Width */
+        border-radius: 24px 0 0 24px; /* Stylish inner curves */
         border: none;
-        border-left: 2px solid #d4850f;
+        border-left: 3px solid #d4850f;
         display: flex;
         flex-direction: column;
-        background: rgba(12, 8, 6, 0.98); /* Solid bg for readability */
+        background: rgba(12, 8, 6, 0.98); 
         padding: 0;
+        box-shadow: -20px 0 60px rgba(0,0,0,0.8);
       }
 
       .detail-panel.active {
-        transform: translateX(0);
+        transform: translate(0, -50%);
         opacity: 1;
+      }
+
+      /* Orientation Specific: Portrait Tablet needs more height limit */
+      @media (orientation: portrait) {
+        .detail-panel {
+          height: 85vh;
+          width: 90vw; /* Take more width since screen is narrow */
+          max-width: 700px;
+        }
       }
 
       /* Stack Layout Internal */
