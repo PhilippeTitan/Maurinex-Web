@@ -557,6 +557,8 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
+        // UPDATE FLOATING TRIGGER (Desktop/Tablet)
+        updateFloatingTrigger(slide);
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
       } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {
@@ -571,6 +573,38 @@
       }
     });
     updateIndicators(detailCarouselIndex);
+  }
+
+  function updateFloatingTrigger(activeSlide) {
+    const isMobile = window.matchMedia('(max-width: 600px)').matches;
+    let fBtn = document.getElementById('floatingPriceTrigger');
+    
+    if (!fBtn) {
+      fBtn = document.createElement('button');
+      fBtn.id = 'floatingPriceTrigger';
+      fBtn.className = 'floating-price-trigger';
+      fBtn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
+      const panel = document.querySelector('.detail-panel');
+      if (panel) panel.appendChild(fBtn);
+    }
+
+    if (isMobile) {
+      fBtn.classList.remove('visible');
+      return;
+    }
+
+    const priceData = activeSlide.dataset.price;
+    const serviceName = activeSlide.querySelector('h3')?.textContent || 'Service';
+
+    if (priceData && priceData.trim() !== '') {
+      fBtn.classList.add('visible');
+      fBtn.onclick = (e) => {
+        e.stopPropagation();
+        openPriceModal(serviceName, priceData);
+      };
+    } else {
+      fBtn.classList.remove('visible');
+    }
   }
 
   function openPriceModal(title, rawHtml) {

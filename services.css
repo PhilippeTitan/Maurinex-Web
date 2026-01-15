@@ -389,54 +389,61 @@
       }
       .tablet-next-btn:active { transform: scale(0.98); }
 
-      /* The New Pricing Trigger Button (Integrated in Card) */
-      .price-trigger-btn {
+      /* Floating Price Trigger (Desktop/Tablet) */
+      .floating-price-trigger {
         position: absolute;
-        bottom: 1.5rem;
+        bottom: 6.5rem; /* Tablet default */
         right: 1.5rem;
         background: rgba(12, 8, 6, 0.95);
         border: 2px solid #ffd700;
-        border-radius: 30px; /* Pill shape */
+        border-radius: 30px;
+        padding: 0.7rem 1.5rem;
+        color: #ffd700;
+        font-weight: 800;
+        font-size: 1rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        z-index: 2000; /* Above cards */
+        display: none;
+        align-items: center;
+        gap: 0.8rem;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 215, 0, 0.2);
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .floating-price-trigger.visible { display: flex; animation: priceBtnSlide 0.5s ease forwards; }
+
+      @media (min-width: 1025px) {
+        .floating-price-trigger { bottom: 2.5rem; right: 2.5rem; }
+      }
+
+      /* Integrated Button (Mobile Only) */
+      .price-trigger-btn {
+        display: none; /* Hidden on Desktop/Tablet */
+        position: relative;
+        margin: 1.2rem auto 0.5rem auto;
+        background: rgba(12, 8, 6, 0.95);
+        border: 2px solid #ffd700;
+        border-radius: 30px;
         padding: 0.6rem 1.2rem;
         color: #ffd700;
         font-weight: 800;
         font-size: 0.9rem;
-        letter-spacing: 1px;
         text-transform: uppercase;
-        cursor: pointer;
-        z-index: 100;
-        display: flex; 
+        width: fit-content;
+        justify-content: center;
         align-items: center;
         gap: 0.6rem;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 15px rgba(255, 215, 0, 0.15);
-        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
-      .price-trigger-btn:hover {
-        transform: translateY(-2px) scale(1.03);
-        background: #ffd700;
-        color: #000;
-        box-shadow: 0 12px 35px rgba(255, 215, 0, 0.25);
-      }
-
-      /* Mobile Adjustment: Integrated into card flow */
       @media (max-width: 600px) {
-        .price-trigger-btn {
-          position: relative;
-          bottom: auto;
-          right: auto;
-          margin: 1.2rem auto 0.5rem auto;
-          width: fit-content;
-          justify-content: center;
-        }
+        .price-trigger-btn { display: flex; }
+        .floating-price-trigger { display: none !important; }
       }
 
-      /* Tablet Adjustment: Account for the Footer Buttons space */
-      @media (min-width: 601px) and (max-width: 1024px) {
-        .price-trigger-btn {
-          bottom: 1rem;
-          right: 1.5rem;
-        }
+      @keyframes priceBtnSlide {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
       /* --- PRICING MODAL (CENTERED SHEET) --- */
