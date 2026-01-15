@@ -233,22 +233,7 @@
     }
     const detailFooter = detailPanel.querySelector('.detail-footer');
     
-    // TABLET FOOTER RESTRUCTURE (Action Zone)
-    let rightActions = document.getElementById('footerRightActions');
-    if (!rightActions && detailFooter) {
-      rightActions = document.createElement('div');
-      rightActions.id = 'footerRightActions';
-      rightActions.className = 'footer-right-actions';
-      
-      // Move Backspace button into the right actions zone
-      if (detailCloseBottom) {
-        detailFooter.removeChild(detailCloseBottom);
-        rightActions.appendChild(detailCloseBottom);
-      }
-      detailFooter.appendChild(rightActions);
-    }
-
-    // Tablet Navigation Button Injection
+    // Tablet Navigation Button Injection (Restored from 13f066e)
     let tabletNextBtn = document.getElementById('tabletNextBtn');
     if (!tabletNextBtn && detailFooter) {
       tabletNextBtn = document.createElement('button');
@@ -260,15 +245,11 @@
         e.preventDefault();
         nextDetailSlide();
       };
-      // Insert at start of footer (left column)
-      detailFooter.insertBefore(tabletNextBtn, rightActions);
-    }
-
-    // Ensure Floating Price Trigger is inside the Right Actions Zone for Tablets
-    const fPriceBtn = document.getElementById('floatingPriceTrigger');
-    if (fPriceBtn && rightActions && window.matchMedia('(min-width: 601px) and (max-width: 1024px)').matches) {
-      if (fPriceBtn.parentNode !== rightActions) {
-        rightActions.insertBefore(fPriceBtn, detailCloseBottom);
+      // Insert before the Close button
+      if (detailCloseBottom) {
+        detailFooter.insertBefore(tabletNextBtn, detailCloseBottom);
+      } else {
+        detailFooter.appendChild(tabletNextBtn);
       }
     }
 

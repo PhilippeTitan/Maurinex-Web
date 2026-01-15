@@ -350,55 +350,86 @@
       .detail-card::before { display: none; } /* Remove decorative dot */
       .detail-card-header { padding-bottom: 0.5rem; margin-bottom: 1rem; }
       
-      /* Tablet Footer: Action Zone (Stacked buttons on the right) */
+      /* Footer & Nav (Restored from 13f066e) */
       .detail-footer {
         position: static;
-        padding: 1.2rem 1.5rem;
+        padding: 1.5rem;
         border-top: 1px solid rgba(212, 133, 15, 0.2);
-        display: grid;
-        grid-template-columns: 1fr 1fr; /* Two columns */
-        align-items: end;
+        display: flex;
+        justify-content: space-between;
         background: rgba(0,0,0,0.2);
         gap: 1rem;
       }
 
-      /* Navigation button on the left */
-      .tablet-next-btn {
-        grid-column: 1;
-        height: 50px;
-        margin: 0;
-      }
-
-      /* Stack Pricing & Backspace on the right */
-      .footer-right-actions {
-        grid-column: 2;
-        display: flex;
-        flex-direction: column;
-        gap: 0.8rem;
-        align-items: stretch;
-      }
-
       .detail-close-bottom {
-        width: 100%;
-        height: 44px;
-        margin: 0;
-        font-size: 0.85rem;
+        width: auto;
+        flex: 1;
+        border-radius: 8px;
+        padding: 0.8rem;
+        font-size: 0.9rem;
+        height: auto;
       }
 
-      /* Pricing Trigger integrated into Action Zone */
-      .floating-price-trigger {
-        position: static !important; /* No longer floating wildly */
-        width: 100%;
-        height: 44px;
-        font-size: 0.85rem;
-        padding: 0 1rem;
+      /* The New Tablet Next Button */
+      .tablet-next-btn {
+        display: flex;
+        align-items: center;
         justify-content: center;
-        transform: none !important;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        color: #000;
+        border: none;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        flex: 1;
+        box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        height: auto;
+      }
+      .tablet-next-btn:active { transform: scale(0.98); }
+
+      /* Price Position - Floating on Tablet Drawer (Restored from 13f066e) */
+      .floating-price-trigger {
+        position: absolute !important;
+        bottom: 6.5rem; 
+        right: 1.5rem;
+        width: auto;
+        min-width: 150px;
+        text-align: center;
+        background: rgba(12, 8, 6, 0.98);
+        border: 2px solid #ffd700;
+        border-radius: 30px;
+        padding: 0.7rem 1.5rem;
         margin: 0;
+        z-index: 2000;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255, 215, 0, 0.25);
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        pointer-events: none;
+        display: none;
+        align-items: center;
+        gap: 0.8rem;
+        color: #ffd700;
+        font-weight: 800;
+        font-size: 1rem;
+        text-transform: uppercase;
       }
 
       .floating-price-trigger.visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
         display: flex;
+      }
+
+      .floating-price-trigger .price-range {
+        color: #ffd700;
+        font-weight: 900;
+        font-size: 1.3rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
       }
     }
 
