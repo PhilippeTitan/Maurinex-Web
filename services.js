@@ -231,6 +231,28 @@
       descEl.textContent = data.description;
       detailPanel.querySelector('.detail-hero').appendChild(descEl);
     }
+    const detailFooter = detailPanel.querySelector('.detail-footer');
+    
+    // Tablet Navigation Button Injection
+    let tabletNextBtn = document.getElementById('tabletNextBtn');
+    if (!tabletNextBtn && detailFooter) {
+      tabletNextBtn = document.createElement('button');
+      tabletNextBtn.id = 'tabletNextBtn';
+      tabletNextBtn.className = 'tablet-next-btn';
+      tabletNextBtn.innerHTML = 'Next <span>&rarr;</span>';
+      tabletNextBtn.setAttribute('aria-label', 'Next Service');
+      tabletNextBtn.onclick = (e) => {
+        e.preventDefault();
+        nextDetailSlide();
+      };
+      // Insert before the Close button
+      if (detailCloseBottom) {
+        detailFooter.insertBefore(tabletNextBtn, detailCloseBottom);
+      } else {
+        detailFooter.appendChild(tabletNextBtn);
+      }
+    }
+
     detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     detailPanel.classList.add('active');

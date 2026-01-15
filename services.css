@@ -237,8 +237,154 @@
       overflow-y: auto;
     }
 
+    .tablet-next-btn { display: none; }
+
+    /* --- TABLET SIDE DRAWER (601px - 1024px) --- */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .detail-panel {
+        left: auto;
+        right: 0;
+        top: 0;
+        transform: translateX(100%);
+        width: clamp(450px, 60vw, 700px); /* Flex Width */
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+        border-left: 2px solid #d4850f;
+        display: flex;
+        flex-direction: column;
+        background: rgba(12, 8, 6, 0.98); /* Solid bg for readability */
+        padding: 0;
+      }
+
+      .detail-panel.active {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      /* Stack Layout Internal */
+      .detail-hero {
+        flex-shrink: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(212, 133, 15, 0.2);
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 1rem;
+        flex-direction: row;
+      }
+
+      .detail-hero-icon {
+        width: 48px; height: 48px; font-size: 1.6rem; margin: 0;
+      }
+      
+      .detail-hero h2 { font-size: 1.25rem; margin: 0; }
+      .detail-hero-subtitle { font-size: 0.85rem; margin: 0; opacity: 0.8; }
+      .detail-hero-description { display: none; }
+
+      /* The Content Area */
+      #detailContent {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 1.5rem;
+        display: block; /* No grid, just block flow */
+      }
+
+      .detail-cards {
+        display: block !important; /* Kill Grid */
+        width: 100%;
+        height: auto;
+        padding: 0;
+        perspective: none !important;
+      }
+
+      /* Hide inactive cards completely */
+      .detail-card {
+        display: none; 
+      }
+      
+      .detail-card.d-active {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: none !important; /* Allow full scroll */
+        position: relative;
+        transform: none !important; /* Kill 3D */
+        opacity: 1 !important;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+
+      /* Adjust internal card styling for the drawer */
+      .detail-card::before { display: none; } /* Remove decorative dot */
+      .detail-card-header { padding-bottom: 0.5rem; margin-bottom: 1rem; }
+      
+      /* Footer & Nav */
+      .detail-footer {
+        position: static; /* Part of the flex column */
+        padding: 1.5rem;
+        border-top: 1px solid rgba(212, 133, 15, 0.2);
+        display: flex;
+        justify-content: space-between; /* Space out buttons */
+        background: rgba(0,0,0,0.2);
+        gap: 1rem;
+      }
+
+      .detail-close-bottom {
+        width: auto;
+        flex: 1;
+        border-radius: 8px;
+        padding: 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      /* The New Tablet Next Button */
+      .tablet-next-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #ffd700, #ff8c00);
+        color: #000;
+        border: none;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        flex: 1;
+        box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      }
+      .tablet-next-btn:active { transform: scale(0.98); }
+
+      /* Price Position - Above Footer */
+      .floating-price-box {
+        position: static;
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 140, 52, 0.1);
+        border: none;
+        border-top: 1px solid rgba(212, 133, 15, 0.2);
+        border-radius: 0;
+        padding: 1rem;
+        margin: 0;
+        transform: none !important;
+        opacity: 1 !important;
+        box-shadow: none;
+      }
+      
+      /* Hide unnecessary elements */
+      .detail-carousel-indicators { display: none; }
+    }
+
     /* Desktop & Landscape Tablet Layout (Universal Centered Modal) */
-    @media (min-width: 601px) {
+    @media (min-width: 1025px) {
       .detail-panel {
         left: 50%;
         right: auto;
