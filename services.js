@@ -518,6 +518,23 @@
       }
       
       art.appendChild(detailBody);
+
+      // INTEGRATED PRICING BUTTON (Global Logic)
+      if (card.priceRanges && card.priceRanges.length) {
+        const pBtn = document.createElement('button');
+        pBtn.className = 'price-trigger-btn';
+        // HTML-encoded data for the modal
+        const pricePayload = card.priceRanges.map(r => `<div class="price-range">${r}</div>`).join('');
+        const safeTitle = (card.h3 || 'Service').replace(/'/g, "\\'");
+        
+        pBtn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
+        pBtn.onclick = (e) => {
+          e.stopPropagation();
+          openPriceModal(card.h3 || 'Service', pricePayload);
+        };
+        art.appendChild(pBtn);
+      }
+
       wrap.appendChild(art);
     });
     return wrap.outerHTML;
@@ -540,8 +557,6 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
-        // UPDATE PRICING ARCHITECTURE (Phase 1)
-        updatePricingUI(slide);
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
       } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {
@@ -556,30 +571,6 @@
       }
     });
     updateIndicators(detailCarouselIndex);
-  }
-
-  function updatePricingUI(activeSlide) {
-    const triggerBtn = document.getElementById('priceTriggerBtn') || createPriceTrigger();
-    const priceData = activeSlide.dataset.price; // This is the HTML string from renderDetailCardsFromData
-    const serviceName = activeSlide.querySelector('h3')?.textContent || 'Service';
-
-    if (priceData && priceData.trim() !== '') {
-      triggerBtn.classList.add('visible');
-      // Store current data for the modal to use
-      triggerBtn.onclick = () => openPriceModal(serviceName, priceData);
-    } else {
-      triggerBtn.classList.remove('visible');
-    }
-  }
-
-  function createPriceTrigger() {
-    const btn = document.createElement('button');
-    btn.id = 'priceTriggerBtn';
-    btn.className = 'price-trigger-btn';
-    btn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
-    const panel = document.querySelector('.detail-panel');
-    if (panel) panel.appendChild(btn);
-    return btn;
   }
 
   function openPriceModal(title, rawHtml) {
@@ -653,11 +644,6 @@
     if (closeBtn) closeBtn.onclick = closePriceModal;
     if (backdrop) backdrop.onclick = closePriceModal;
   });
-
-  // Re-map the old function name to the new one for compatibility
-  function updateFloatingPrice(priceHtml) {
-    // This is now handled by updatePricingUI which is called from updateDetailVisuals
-  }
 
   function showDetailSlide(i, source = 'key') {
     detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
