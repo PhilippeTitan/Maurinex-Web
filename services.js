@@ -540,8 +540,8 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
-        // UPDATE FLOATING PRICE
-        updateFloatingPrice(slide.dataset.price);
+        // UPDATE PRICING ARCHITECTURE (Phase 1)
+        updatePricingUI(slide);
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
       } else if (index === (detailCarouselIndex + 1) % detailCarouselCount) {
@@ -558,21 +558,105 @@
     updateIndicators(detailCarouselIndex);
   }
 
-  function updateFloatingPrice(priceHtml) {
-    let floatBox = document.getElementById('floatingPriceBox');
-    if (!floatBox) {
-      floatBox = document.createElement('div');
-      floatBox.id = 'floatingPriceBox';
-      floatBox.className = 'floating-price-box';
-      const panel = document.querySelector('.detail-panel');
-      if (panel) panel.appendChild(floatBox);
-    }
-    if (priceHtml && priceHtml.trim() !== '') {
-      floatBox.innerHTML = priceHtml;
-      floatBox.classList.add('visible');
+  function updatePricingUI(activeSlide) {
+    const triggerBtn = document.getElementById('priceTriggerBtn') || createPriceTrigger();
+    const priceData = activeSlide.dataset.price; // This is the HTML string from renderDetailCardsFromData
+    const serviceName = activeSlide.querySelector('h3')?.textContent || 'Service';
+
+    if (priceData && priceData.trim() !== '') {
+      triggerBtn.classList.add('visible');
+      // Store current data for the modal to use
+      triggerBtn.onclick = () => openPriceModal(serviceName, priceData);
     } else {
-      floatBox.classList.remove('visible');
+      triggerBtn.classList.remove('visible');
     }
+  }
+
+  function createPriceTrigger() {
+    const btn = document.createElement('button');
+    btn.id = 'priceTriggerBtn';
+    btn.className = 'price-trigger-btn';
+    btn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
+    const panel = document.querySelector('.detail-panel');
+    if (panel) panel.appendChild(btn);
+    return btn;
+  }
+
+  function openPriceModal(title, rawHtml) {
+    const modal = document.getElementById('priceModal');
+    const backdrop = document.getElementById('priceModalBackdrop');
+    const content = document.getElementById('priceModalContent');
+    const modalTitle = document.getElementById('priceModalTitle');
+
+    if (!modal || !content) return;
+
+    modalTitle.textContent = title;
+    content.innerHTML = parsePriceArchitecture(rawHtml);
+    
+    modal.classList.add('active');
+    backdrop.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closePriceModal() {
+    const modal = document.getElementById('priceModal');
+    const backdrop = document.getElementById('priceModalBackdrop');
+    if (!modal) return;
+    modal.classList.remove('active');
+    backdrop.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  // PHASE 1: Smart Parser to categorize existing string data
+  function parsePriceArchitecture(html) {
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    const ranges = Array.from(temp.querySelectorAll('.price-range')).map(el => el.textContent.trim());
+    
+    if (!ranges.length) return '<p>Pricing available upon request.</p>';
+
+    return ranges.map(range => {
+      let type = 'Standard Rate';
+      let suffix = '';
+      let value = range;
+
+      // Logic to categorize strings
+      if (range.toLowerCase().includes('/hr') || range.toLowerCase().includes('hour')) {
+        type = 'Hourly Architecture';
+        suffix = 'per professional hour';
+        value = range.split('/')[0].trim();
+      } else if (range.toLowerCase().includes('project') || range.toLowerCase().includes('base')) {
+        type = 'Project Ecosystem';
+        suffix = 'starting infrastructure cost';
+      } else if (range.toLowerCase().includes('day')) {
+        type = 'Full Day Directing';
+        suffix = 'per 8-hour session';
+      } else if (range.toLowerCase().includes('half')) {
+        type = 'Half Day Session';
+        suffix = 'per 4-hour session';
+      }
+
+      return `
+        <div class="price-card">
+          <div class="price-card-type">${type}</div>
+          <div class="price-card-val">${value}</div>
+          <div class="price-card-suffix">${suffix}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Attachment for close events
+  document.addEventListener('DOMContentLoaded', () => {
+    const closeBtn = document.getElementById('priceModalClose');
+    const backdrop = document.getElementById('priceModalBackdrop');
+    if (closeBtn) closeBtn.onclick = closePriceModal;
+    if (backdrop) backdrop.onclick = closePriceModal;
+  });
+
+  // Re-map the old function name to the new one for compatibility
+  function updateFloatingPrice(priceHtml) {
+    // This is now handled by updatePricingUI which is called from updateDetailVisuals
   }
 
   function showDetailSlide(i, source = 'key') {
