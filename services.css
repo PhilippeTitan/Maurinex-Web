@@ -493,6 +493,40 @@
       .price-trigger-btn { bottom: 2.5rem; right: 2.5rem; }
     }
 
+    /* --- MOBILE INLINE PRICING PILL --- */
+    .inline-price-trigger {
+      display: none; /* Hidden on Large Screens */
+      width: 100%;
+      background: rgba(212, 133, 15, 0.1);
+      border: 1.5px solid #ffd700;
+      color: #ffd700;
+      padding: 0.8rem;
+      border-radius: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.15);
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 600px) {
+      .inline-price-trigger {
+        display: flex;
+        animation: pillPulse 2s infinite;
+      }
+    }
+
+    @keyframes pillPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+    }
+
     /* Desktop & Landscape Tablet Layout (Universal Centered Modal) */
     @media (min-width: 1025px) {
       .detail-panel {

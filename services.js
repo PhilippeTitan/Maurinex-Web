@@ -522,6 +522,22 @@
       }
       
       art.appendChild(detailBody);
+
+      // PHASE 1: Inline Pricing Button (Shown only on Mobile via CSS)
+      if (card.priceRanges && card.priceRanges.length) {
+        const priceBtn = document.createElement('button');
+        priceBtn.className = 'inline-price-trigger';
+        priceBtn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
+        const priceData = card.priceRanges.map(r => `<div class="price-range">${r}</div>`).join('');
+        const serviceName = card.h3 || 'Service';
+        priceBtn.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (window.openPriceModal) window.openPriceModal(serviceName, priceData);
+        };
+        art.appendChild(priceBtn);
+      }
+
       wrap.appendChild(art);
     });
     return wrap.outerHTML;
