@@ -563,14 +563,34 @@
   }
 
   function updatePricingUI(activeSlide) {
-    const triggerBtn = document.getElementById('priceTriggerBtn') || createPriceTrigger();
-    const priceData = activeSlide.dataset.price; // This is the HTML string from renderDetailCardsFromData
-    const serviceName = activeSlide.querySelector('h3')?.textContent || 'Service';
+    const isMobile = window.matchMedia('(max-width: 600px)').matches;
+    const isTablet = window.matchMedia('(min-width: 601px) and (max-width: 1024px)').matches;
+    let triggerBtn = document.getElementById('priceTriggerBtn') || createPriceTrigger();
+    
+    // Pricing modal system is strictly for Desktop/Tablet (601px+)
+    if (isMobile) {
+      triggerBtn.classList.remove('visible');
+      return;
+    }
+
+    const priceData = activeSlide?.dataset?.price; 
+    const serviceName = activeSlide?.querySelector('h3')?.textContent || 'Service';
 
     if (priceData && priceData.trim() !== '') {
+      // Find the first value for the button preview
+      const temp = document.createElement('div');
+      temp.innerHTML = priceData;
+      const firstVal = temp.querySelector('.price-range')?.textContent?.split('-')[0]?.trim() || '';
+      
+      triggerBtn.innerHTML = `<span>Pricing & Terms: ${firstVal}+</span> <span>&rsaquo;</span>`;
       triggerBtn.classList.add('visible');
-      // Store current data for the modal to use
-      triggerBtn.onclick = () => openPriceModal(serviceName, priceData);
+      
+      // DEKSTOP & TABLET CLICK LOGIC
+      triggerBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openPriceModal(serviceName, priceData);
+      };
     } else {
       triggerBtn.classList.remove('visible');
     }
