@@ -3,9 +3,8 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start; /* Ensure content stacks from top */
-  min-height: auto; /* Let height be determined by content */
   padding-top: 10rem; /* Space from sticky header */
-  padding-bottom: 8rem; /* Ensure enough scrollable area for content */
+  padding-bottom: 8rem; /* Ensure enough scrollable area */
   position: relative;
 }
 
@@ -16,11 +15,10 @@ main h1 {
   z-index: 2;
 }
 
-/* Base styles for the fading text blocks */
+/* Base styles for the text blocks */
 .scroll-fade-section {
   width: 90%;
   max-width: 800px;
-  min-height: auto; /* Let height be determined by content */
   margin: 5rem auto; /* Vertical spacing between sections */
   text-align: center;
 }
@@ -28,22 +26,5 @@ main h1 {
 .fade-text {
   font-size: clamp(1.2rem, 3vw, 1.8rem);
   line-height: 1.4;
-  /* Opacity and transition properties are now removed to make them visible by default */
-}
-
-#section-lead .fade-text {
-  opacity: 1; /* Initially visible */
-}
-
-#section-about .fade-text {
-  opacity: 0; /* Initially hidden */
-}
-
-/* Classes controlled by JavaScript */
-.fade-out {
-  opacity: 0 !important;
-}
-
-.fade-in {
-  opacity: 1 !important;
+  /* All opacity and transition properties removed for immediate visibility */
 }
