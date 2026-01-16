@@ -204,21 +204,22 @@ footer {
   letter-spacing:1px; 
 }
 
-/* Language Selector - Floating Bottom Left with Fan-out Animation */
+/* Language Selector - Top Right 'Hanging' Style */
 .lang-selector { 
-  position: fixed; 
-  left: 2rem; 
-  bottom: 2rem;
+  position: absolute; 
+  right: 1.5rem; 
+  top: 1rem;
   z-index: 2500; /* Above everything */
   display: flex;
+  flex-direction: column; /* Vertical stack for straight drop */
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .lang-selector button#langToggle {
   position: relative;
-  width: 56px;
-  height: 64px;
+  width: 48px; /* Slightly more compact for header */
+  height: 54px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -227,7 +228,7 @@ footer {
   justify-content: center;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  z-index: 10; /* Above the fanned buttons */
+  z-index: 10;
 }
 
 .lang-selector button#langToggle::before {
@@ -244,7 +245,7 @@ footer {
 .lang-selector button#langToggle::after {
   content: '';
   position: absolute;
-  inset: 4px;
+  inset: 3px;
   background: rgba(10, 10, 10, 0.95);
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   transition: all 0.3s ease;
@@ -256,41 +257,40 @@ footer {
   z-index: 10;
   color: #ff8c00;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.85rem;
   letter-spacing: 1px;
   text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
   pointer-events: none;
 }
 
 .lang-selector button#langToggle:hover { transform: scale(1.1); }
-.lang-selector button#langToggle:active { transform: scale(0.95); }
 
 .lang-dropdown { 
-  position: absolute; 
-  left: 0;
-  bottom: 0;
-  width: 56px;
-  height: 64px;
-  background: transparent; 
-  border: none; 
+  position: relative; /* Stacks below the toggle */
+  margin-top: 0.5rem;
+  width: 48px;
+  height: auto;
   display: flex; 
+  flex-direction: column;
+  gap: 0.5rem;
   align-items: center;
-  justify-content: center;
   opacity: 0; 
   pointer-events: none; 
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  transform: translateY(-10px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
   z-index: 5; 
 }
 
 .lang-dropdown.open { 
   opacity: 1; 
   pointer-events: auto; 
+  transform: translateY(0);
 }
 
 .lang-dropdown button { 
-  position: absolute; 
-  width: 48px; 
-  height: 54px; 
+  position: relative; 
+  width: 40px; 
+  height: 46px; 
   background: transparent; 
   border: none; 
   display: flex; 
@@ -298,26 +298,11 @@ footer {
   justify-content: center; 
   color: #000; 
   font-weight: 800; 
-  font-size: 0.8rem; 
-  letter-spacing: 1px; 
+  font-size: 0.75rem; 
   cursor: pointer; 
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  transition: all 0.3s ease; 
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
   padding: 0; 
-  text-align: center;
-  transform: translate(0, 0) scale(0.5);
-}
-
-/* Fan-out positions when open */
-.lang-dropdown.open button:nth-child(1) {
-  transform: translate(70px, -10px) scale(1);
-}
-.lang-dropdown.open button:nth-child(2) {
-  transform: translate(50px, -65px) scale(1);
-}
-.lang-dropdown.open button:nth-child(3) {
-  /* Only if we have a 3rd lang option */
-  transform: translate(-10px, -70px) scale(1);
 }
 
 .lang-dropdown button span { 
@@ -337,10 +322,8 @@ footer {
   z-index: 0; 
 }
 
-.lang-dropdown button:hover::before { 
-  transform: scale(1.1); 
-  filter: brightness(1.2) drop-shadow(0 0 15px rgba(255,215,0,0.6)); 
-}
+.lang-dropdown button:hover { transform: scale(1.15); }
+.lang-dropdown button:hover::before { filter: brightness(1.2); }
 
 @keyframes langRotate { to { transform: rotate(360deg); } }
 
