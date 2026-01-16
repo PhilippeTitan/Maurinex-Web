@@ -575,7 +575,7 @@
       if (panel) panel.appendChild(triggerBtn);
     }
 
-    // STRICT WIDTH CHECK: Pricing modal system is for 601px+ only
+    // Pricing modal system is strictly for Desktop/Tablet (601px+)
     if (isMobile) {
       triggerBtn.classList.remove('visible');
       return;
@@ -585,6 +585,12 @@
     const serviceName = activeSlide.querySelector('h3')?.textContent || 'Service';
 
     if (priceData && priceData.trim() !== '') {
+      // Find the first value for the button preview
+      const temp = document.createElement('div');
+      temp.innerHTML = priceData;
+      const firstVal = temp.querySelector('.price-range')?.textContent?.split('-')[0]?.trim() || '';
+      
+      triggerBtn.innerHTML = `<span>Pricing & Terms: ${firstVal}+</span> <span>&rsaquo;</span>`;
       triggerBtn.classList.add('visible');
       triggerBtn.onclick = (e) => {
         e.stopPropagation();
