@@ -187,8 +187,25 @@
       });
 
       // Initial render of dropdown
-      const initialLang = getSavedLang() || 'fr';
-      applyLang(initialLang); // Apply initial language
+      const initialLang = window.getSavedLang() || 'fr';
+      if (window.MaurinexTranslations) { // Ensure translations are loaded before applying
+        applyLang(initialLang); 
+      } else {
+        // Fallback or retry if translations not immediately available
+        const retryCount = 0;
+        const maxRetries = 10;
+        const checkTranslations = setInterval(() => {
+          if (window.MaurinexTranslations) {
+            applyLang(initialLang);
+            renderLangDropdown(initialLang);
+            clearInterval(checkTranslations);
+          } else if (retryCount > maxRetries) {
+            console.error("Translations not loaded after multiple retries.");
+            clearInterval(checkTranslations);
+          }
+          retryCount++;
+        }, 100);
+      }
       renderLangDropdown(initialLang); // Render dropdown based on initial language
     }
   });
