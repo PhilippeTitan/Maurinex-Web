@@ -263,6 +263,10 @@
     try {
       initDetailCarousel();
     } catch (e) {}
+    
+    // Ensure Pricing Trigger is active and correctly parented
+    updatePricingUI(document.querySelector('.detail-card.d-active'));
+
     detailPanel.setAttribute('aria-hidden', 'false');
     openDetailIndex = index;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'true');
