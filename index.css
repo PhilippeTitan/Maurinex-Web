@@ -3,7 +3,7 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center; /* Vertically center content */
-  min-height: calc(100vh - 140px); /* Adjust to push content lower */
+  min-height: calc(100vh - 60px); /* Revert to previous size */
   padding-top: 0; /* Let flexbox handle vertical spacing */
   padding-bottom: 0; 
   position: relative;
@@ -15,6 +15,7 @@ main {
   align-items: center;
   justify-content: center;
   margin-bottom: 5rem; /* Space between initial view and #section-about */
+  margin-top: 50px; /* Push the entire block lower */
 }
 
 main h1 {
