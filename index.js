@@ -31,7 +31,6 @@ window.applyPageSpecificTranslations = (lang, translations) => {
   }
   if (homeAboutText) {
     homeAboutText.textContent = (translations && translations['about.lead']) || 'About Us';
-    console.log("About Us text content:", homeAboutText.textContent); // Diagnostic log
   }
 
   // Trigger redraw for brand logo if it depends on translations
