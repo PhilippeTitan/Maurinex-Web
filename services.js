@@ -544,7 +544,7 @@
       slide.classList.remove('d-active', 'd-prev', 'd-next', 'd-hidden');
       if (index === detailCarouselIndex) {
         slide.classList.add('d-active');
-        // UPDATE PRICING SYSTEM (Desktop/Tablet Only)
+        // UPDATE PRICING ARCHITECTURE (Phase 1)
         updatePricingUI(slide);
       } else if (index === (detailCarouselIndex - 1 + detailCarouselCount) % detailCarouselCount) {
         slide.classList.add('d-prev');
@@ -563,42 +563,27 @@
   }
 
   function updatePricingUI(activeSlide) {
-    const isMobile = window.matchMedia('(max-width: 600px)').matches;
-    let triggerBtn = document.getElementById('priceTriggerBtn');
-    
-    if (!triggerBtn) {
-      triggerBtn = document.createElement('button');
-      triggerBtn.id = 'priceTriggerBtn';
-      triggerBtn.className = 'price-trigger-btn';
-      triggerBtn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
-      const panel = document.querySelector('.detail-panel');
-      if (panel) panel.appendChild(triggerBtn);
-    }
-
-    // Pricing modal system is strictly for Desktop/Tablet (601px+)
-    if (isMobile) {
-      triggerBtn.classList.remove('visible');
-      return;
-    }
-
-    const priceData = activeSlide.dataset.price;
+    const triggerBtn = document.getElementById('priceTriggerBtn') || createPriceTrigger();
+    const priceData = activeSlide.dataset.price; // This is the HTML string from renderDetailCardsFromData
     const serviceName = activeSlide.querySelector('h3')?.textContent || 'Service';
 
     if (priceData && priceData.trim() !== '') {
-      // Find the first value for the button preview
-      const temp = document.createElement('div');
-      temp.innerHTML = priceData;
-      const firstVal = temp.querySelector('.price-range')?.textContent?.split('-')[0]?.trim() || '';
-      
-      triggerBtn.innerHTML = `<span>Pricing & Terms: ${firstVal}+</span> <span>&rsaquo;</span>`;
       triggerBtn.classList.add('visible');
-      triggerBtn.onclick = (e) => {
-        e.stopPropagation();
-        openPriceModal(serviceName, priceData);
-      };
+      // Store current data for the modal to use
+      triggerBtn.onclick = () => openPriceModal(serviceName, priceData);
     } else {
       triggerBtn.classList.remove('visible');
     }
+  }
+
+  function createPriceTrigger() {
+    const btn = document.createElement('button');
+    btn.id = 'priceTriggerBtn';
+    btn.className = 'price-trigger-btn';
+    btn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
+    const panel = document.querySelector('.detail-panel');
+    if (panel) panel.appendChild(btn);
+    return btn;
   }
 
   function openPriceModal(title, rawHtml) {
@@ -626,6 +611,7 @@
     modal.setAttribute('aria-hidden', 'true');
   }
 
+  // PHASE 1: Smart Parser to categorize existing string data
   function parsePriceArchitecture(html) {
     const temp = document.createElement('div');
     temp.innerHTML = html;
@@ -638,6 +624,7 @@
       let suffix = '';
       let value = range;
 
+      // Logic to categorize strings
       if (range.toLowerCase().includes('/hr') || range.toLowerCase().includes('hour')) {
         type = 'Hourly Architecture';
         suffix = 'per professional hour';
@@ -671,8 +658,9 @@
     if (backdrop) backdrop.onclick = closePriceModal;
   });
 
+  // Re-map the old function name to the new one for compatibility
   function updateFloatingPrice(priceHtml) {
-    // Deprecated in favor of updatePricingUI
+    // This is now handled by updatePricingUI which is called from updateDetailVisuals
   }
 
   function showDetailSlide(i, source = 'key') {
