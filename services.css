@@ -267,8 +267,17 @@
       @media (orientation: portrait) {
         .detail-panel {
           height: 85vh;
-          width: 90vw; /* Take more width since screen is narrow */
+          width: 95vw; /* Take more width since screen is narrow */
           max-width: 700px;
+        }
+
+        /* CENTER CARDS VERTICALLY IN PORTRAIT */
+        #detailContent .detail-cards {
+          height: auto !important;
+          margin: auto 0 !important; /* The "Flex Auto" centering logic */
+          padding-top: 0 !important;
+          padding-bottom: 2rem !important; /* Small buffer for navigation */
+          align-items: center !important;
         }
       }
 
