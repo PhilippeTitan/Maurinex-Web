@@ -307,8 +307,8 @@ footer {
 
 .lang-dropdown button { 
   position: relative; 
-  width: 40px; 
-  height: 46px; 
+  width: 48px; /* ENLARGED */
+  height: 54px; 
   background: transparent; 
   border: none; 
   display: flex; 
@@ -316,7 +316,7 @@ footer {
   justify-content: center; 
   color: #000; 
   font-weight: 800; 
-  font-size: 0.75rem; 
+  font-size: 0.85rem; 
   cursor: pointer; 
   transition: all 0.3s ease; 
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); 
@@ -609,6 +609,8 @@ body::before {
   /* Add space to the top of all pages to clear the fixed header */
   main {
     padding-top: 140px !important;
+    justify-content: flex-start !important; /* FIX SCROLLING */
+    padding-bottom: 4rem !important; /* ADD BUFFER AT BOTTOM */
   }
 
   .site-nav a {
