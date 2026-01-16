@@ -305,12 +305,12 @@
 
       .detail-cards {
         display: grid !important; /* Stack cards on top of each other */
-        place-items: center; /* Initial center */
-        align-items: start; /* Lift to top */
-        padding-top: 2rem; /* Give space from hero */
+        align-items: start; /* FORCE TOP ALIGNMENT */
+        justify-items: center; /* CENTER HORIZONTALLY */
+        padding-top: 4.5rem; /* SIGNIFICANT LIFT */
         width: 100%;
-        height: 100%; /* Fill the container completely */
-        padding-bottom: 6rem; /* Ensure cards don't touch the footer */
+        height: 100%; 
+        padding-bottom: 8rem; /* INCREASED BUFFER */
         perspective: none !important;
       }
 
