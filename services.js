@@ -997,69 +997,47 @@
       if (window.matchMedia('(max-width: 600px)').matches) return;
 
       const isDetailActive = detailPanel && detailPanel.classList.contains('active');
-      const isTablet = window.matchMedia('(min-width: 601px) and (max-width: 1024px)').matches;
 
-      // TABLET DRAWER LOCK: Disable card-switching via scroll on tablets
-      if (isTablet && isDetailActive) {
-        return; // Allow natural browser scrolling inside .detail-body
-      }
+      // --- STRICT PANEL LOCK ---
+      // If the panel is open, we "FREEZE" everything except the internal text scroll.
+      if (isDetailActive) {
+          const scrollableBody = e.target.closest('.detail-body');
+          if (scrollableBody) {
+              const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
+              if (hasScrollableContent) {
+                  const isAtTop = scrollableBody.scrollTop === 0;
+                  const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
 
-      // NEW: Trap scroll events inside the .detail-body
-      // If we are over the scrollable area, we allow the natural scroll 
-      // but we EXPLICITLY prevent it from falling through to card navigation.
-      const scrollableBody = e.target.closest('.detail-body');
-      if (scrollableBody) {
-          // Check if the content is actually long enough to scroll
-          const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
-          
-          if (hasScrollableContent) {
-              const isAtTop = scrollableBody.scrollTop === 0;
-              const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
-
-              // If we are not at an edge, just let it scroll naturally
-              if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
-                  return; 
+                  // Let it scroll text naturally if not at an edge
+                  if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
+                      return; 
+                  }
               }
-              
-              // If we ARE at an edge (top or bottom), we STILL return but we stop the event 
-              // so it doesn't bubble up or trigger the card switch below.
-              e.preventDefault(); 
-              return; 
           }
+          // If we are NOT over text, or we hit the end of the text, FREEZE THE WHEEL
+          e.preventDefault(); 
+          return;
       }
 
-      // Ignore if an input-like element is focused
+      // --- MAIN CAROUSEL NAVIGATION (Only if panel is closed) ---
       if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
         return;
       }
 
-      // Prevent page scrolling for actual card navigation
+      // Prevent whole-page scrolling during carousel navigation
       e.preventDefault();
 
-      // Debounce the scroll event
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
-      }
+      if (scrollTimeout) clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
-        const isDetailActive = detailPanel && detailPanel.classList.contains('active');
+        // Final safety check: don't navigate categories if panel opened during timeout
+        if (detailPanel && detailPanel.classList.contains('active')) return;
 
-        if (e.deltaY > 0) { // Scrolling down/right
-          if (isDetailActive) {
-            nextDetailSlide('wheel');
-          } else {
-            nextCard('wheel');
-          }
-        } else { // Scrolling up/left
-          if (isDetailActive) {
-            prevDetailSlide('wheel');
-          } else {
-            prevCard('wheel');
-          }
-        }
-      }, 50); // 50 > 1000ms debounce time cause too much lag
+        if (e.deltaY > 0) nextCard('wheel');
+        else prevCard('wheel');
+      }, 50); 
     }
 
-    // Attach listener to the whole document to capture events even when detail panel is active
+    // Attach listener to the whole document with passive:false to allow preventDefault()
     document.addEventListener('wheel', handleWheel, { passive: false });
   })();
 
