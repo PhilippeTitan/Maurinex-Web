@@ -204,9 +204,9 @@ footer {
   letter-spacing:1px; 
 }
 
-/* Language Selector - Top Right 'Hanging' Style */
+/* Language Selector - Top Right 'Hanging' Style (Sticky) */
 .lang-selector { 
-  position: absolute; 
+  position: fixed; /* STAY VISIBLE ON SCROLL */
   right: 1.5rem; 
   top: 1rem;
   z-index: 2500; /* Above everything */
