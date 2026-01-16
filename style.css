@@ -1,6 +1,18 @@
 /* Global Base Styles */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* REMOVE BLUE FOCUS AURA */
+:focus {
+  outline: none !important;
+}
+
+/* Premium Focus Ring for Keyboard Navigation Only */
+:focus-visible {
+  outline: 2px solid #ffd700 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
 /* Utility to hide elements visually but keep them accessible for SEO/Screen Readers */
 .visually-hidden {
   position: absolute;
@@ -602,11 +614,11 @@ body::before {
     background: transparent !important;
     color: #ffd700 !important;
     text-decoration: none !important;
-    font-size: 0.7rem !important;
+    font-size: 0.85rem !important; /* INCREASED FONT */
     font-weight: 700 !important;
     letter-spacing: 0.5px !important;
-    padding: 0.7rem 0.4rem !important;
-    min-width: 75px !important;
+    padding: 0.85rem 0.6rem !important; /* INCREASED PADDING */
+    min-width: 85px !important; /* INCREASED WIDTH */
     border-radius: 8px !important;
     transition: all 0.2s ease !important;
     text-transform: uppercase !important;
@@ -616,7 +628,7 @@ body::before {
     border: none !important;
     margin: 0 !important;
     flex: 0 1 auto !important;
-    max-width: 100px !important;
+    max-width: 110px !important;
     box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
   }
 
