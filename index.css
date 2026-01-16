@@ -1,17 +1,16 @@
 main {
-  /* Default flex centering is fine for these */
-  /* padding-top is managed by style.css -> main { padding-top: ... } */
-  padding-bottom: 8rem; /* Ensure enough scrollable area */
-  position: relative; /* For absolute positioning of text blocks */
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* Ensure content starts from the top */
-  padding-top: 10rem; /* Give space below the main H1 */
+  justify-content: center; /* Vertically center content initially */
+  min-height: calc(100vh - 100px); /* Account for header/footer space */
+  padding-top: 0; /* Let flex handle vertical spacing */
+  padding-bottom: 8rem; /* Ensure enough scrollable area */
+  position: relative;
 }
 
 main h1 {
-  margin-bottom: 0; /* No margin here, as sections handle spacing */
+  margin-bottom: 2rem; /* Add some space between H1 and first section */
   position: relative;
   z-index: 2;
 }
