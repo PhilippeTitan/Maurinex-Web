@@ -2,14 +2,23 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* Ensure content stacks from top */
-  padding-top: 10rem; /* Space from sticky header */
-  padding-bottom: 8rem; /* Ensure enough scrollable area */
+  justify-content: center; /* Vertically center content */
+  min-height: calc(100vh - 60px); /* Account for fixed header height (approx 60px) */
+  padding-top: 0; /* Let flexbox handle vertical spacing */
+  padding-bottom: 0; 
   position: relative;
 }
 
+#initial-view-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5rem; /* Space between initial view and #section-about */
+}
+
 main h1 {
-  margin-top: 0; /* No explicit top margin, let padding-top on main handle it */
+  margin-top: 0; /* Reset top margin, as container centers */
   margin-bottom: 2rem; 
   position: relative;
   z-index: 2;
@@ -19,7 +28,7 @@ main h1 {
 .scroll-fade-section {
   width: 90%;
   max-width: 800px;
-  margin: 5rem auto; /* Vertical spacing between sections */
+  margin: 0 auto; /* Remove margin, controlled by initial-view-content or padding-bottom */
   text-align: center;
 }
 
