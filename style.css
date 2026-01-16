@@ -6,11 +6,17 @@
   outline: none !important;
 }
 
-/* Premium Focus Ring for Keyboard Navigation Only */
+/* Premium Focus Ring - ONLY for Keyboard Users (Tab) */
 :focus-visible {
   outline: 2px solid #ffd700 !important;
   outline-offset: 3px;
   box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+/* Prevent accidental text selection during carousel interaction */
+.service-card, .detail-card, .nav-btn, .price-trigger-btn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Utility to hide elements visually but keep them accessible for SEO/Screen Readers */
