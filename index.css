@@ -20,19 +20,14 @@ main h1 {
 .scroll-fade-section {
   width: 90%;
   max-width: 800px;
-  min-height: 100vh; /* Each section takes full viewport height */
-  display: flex; /* For vertical centering of content within section */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center; /* Vertically center content within its section */
-  margin: 0 auto; /* Remove vertical margin, use min-height */
+  margin: 5rem auto; /* Vertical spacing between sections */
   text-align: center;
 }
 
 .fade-text {
   font-size: clamp(1.2rem, 3vw, 1.8rem);
   line-height: 1.4;
-  transition: opacity 0.8s ease-in-out; /* Smooth fade transition */
+  /* Removed opacity and transition for immediate visibility */
 }
 
 #section-lead .fade-text {
