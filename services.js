@@ -528,13 +528,7 @@
         const priceBtn = document.createElement('button');
         priceBtn.className = 'inline-price-trigger';
         priceBtn.innerHTML = '<span>Pricing & Terms</span> <span>&rsaquo;</span>';
-        const priceData = card.priceRanges.map(r => `<div class="price-range">${r}</div>`).join('');
-        const serviceName = card.h3 || 'Service';
-        priceBtn.onclick = (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (window.openPriceModal) window.openPriceModal(serviceName, priceData);
-        };
+        priceBtn.setAttribute('onclick', 'window.handleInlinePriceClick(this)');
         art.appendChild(priceBtn);
       }
 
@@ -632,6 +626,7 @@
     backdrop.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
   }
+  window.openPriceModal = openPriceModal; // EXPOSE GLOBALLY
 
   function closePriceModal() {
     const modal = document.getElementById('priceModal');
@@ -641,6 +636,15 @@
     backdrop.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
   }
+  window.closePriceModal = closePriceModal; // EXPOSE GLOBALLY
+
+  // Helper for Inline Mobile Clicks
+  window.handleInlinePriceClick = function(btn) {
+    const card = btn.closest('.detail-card');
+    const priceData = card?.dataset?.price;
+    const title = card?.querySelector('h3')?.textContent || 'Service';
+    if (priceData) window.openPriceModal(title, priceData);
+  };
 
   // PHASE 1: Smart Parser to categorize existing string data
   function parsePriceArchitecture(html) {
