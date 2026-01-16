@@ -577,12 +577,7 @@
     const serviceName = activeSlide?.querySelector('h3')?.textContent || 'Service';
 
     if (priceData && priceData.trim() !== '') {
-      // Find the first value for the button preview
-      const temp = document.createElement('div');
-      temp.innerHTML = priceData;
-      const firstVal = temp.querySelector('.price-range')?.textContent?.split('-')[0]?.trim() || '';
-      
-      triggerBtn.innerHTML = `<span>Pricing & Terms: ${firstVal}+</span> <span>&rsaquo;</span>`;
+      triggerBtn.innerHTML = `<span>Pricing & Terms</span> <span>&rsaquo;</span>`;
       triggerBtn.classList.add('visible');
       
       // DEKSTOP & TABLET CLICK LOGIC
