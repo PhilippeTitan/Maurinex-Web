@@ -49,7 +49,9 @@ main h1 {
   box-shadow: 0 18px 48px rgba(0,0,0,0.55);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  text-align: left; /* Override default center from .scroll-fade-section */
+  width: fit-content; /* Shrink-wrap the content */
+  margin: 5rem auto; /* Center the block and provide vertical spacing */
+  text-align: left; /* Keep text aligned left within its new width */
 }
 
 #section-about .accent-bar { 
