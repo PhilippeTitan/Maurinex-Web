@@ -68,7 +68,8 @@ main h1 {
   font-size: 1.05rem; /* Specific font size for about text */
   line-height: 1.78;
   letter-spacing: 0.2px;
-  margin: 0;
+  margin: 0 auto; /* Center the text block */
+  max-width: 70ch; /* Control line length (approx 10-12 words) */
   font-weight: 400;
   filter: blur(8px); /* Start blurred */
   opacity: 0;        /* Start invisible */
