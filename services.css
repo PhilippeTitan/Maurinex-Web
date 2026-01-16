@@ -1010,15 +1010,14 @@
       padding: clamp(0.5rem, 2vh, 2rem) 0; /* Shrink padding on short screens */
     }
 
-    /* The individual card - Flex height */
+    /* The individual card - Uniform Fixed Height */
     #detailContent .detail-card {
       grid-area: 1 / 1; 
       position: relative;
       width: 88%; 
       max-width: clamp(380px, 45vw, 500px); 
-      height: auto; 
-      /* STRICTER CAP: 80% or 580px, whichever is smaller */
-      max-height: min(80%, 580px); 
+      /* ENFORCE UNIFORM HEIGHT */
+      height: 580px !important; 
       margin: 0;
       opacity: 0;
       z-index: 0;
@@ -1036,7 +1035,7 @@
     /* Short Screen Guard (iPad Landscape / Small Laptops) */
     @media (max-height: 800px) {
       #detailContent .detail-card {
-        max-height: 75% !important; /* Even stricter on short screens */
+        height: 75vh !important; /* Scale to screen height while staying uniform */
       }
       .detail-card-header {
         padding-bottom: 0.5rem !important;
