@@ -485,7 +485,7 @@
     .price-modal-close { background: transparent; border: 1.5px solid rgba(212, 133, 15, 0.4); color: #ffd700; padding: 0.8rem 2rem; border-radius: 10px; font-weight: 800; cursor: pointer; transition: all 0.3s; }
     .price-modal-close:hover { background: rgba(255, 215, 0, 0.1); border-color: #ffd700; }
 
-    .price-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 4400; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; display: none; }
+    .price-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); z-index: 4400; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; display: none; }
     .price-modal-backdrop.active { display: block; opacity: 1; pointer-events: auto; }
 
     /* Desktop Adjustments */
@@ -836,7 +836,7 @@
           .price-modal-close { background: transparent; border: 1.5px solid rgba(212, 133, 15, 0.4); color: #ffd700; padding: 0.8rem 2rem; border-radius: 10px; font-weight: 800; cursor: pointer; transition: all 0.3s; }
           .price-modal-close:hover { background: rgba(255, 215, 0, 0.1); border-color: #ffd700; }
       
-          .price-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 3400; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+          .price-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.7); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); z-index: 3400; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
           .price-modal-backdrop.active { opacity: 1; pointer-events: auto; }
       
           @keyframes priceBtnSlide { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
