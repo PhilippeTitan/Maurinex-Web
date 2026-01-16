@@ -1016,8 +1016,8 @@
       position: relative;
       width: 88%; 
       max-width: clamp(380px, 45vw, 500px); 
-      /* REDUCED UNIFORM HEIGHT */
-      height: 520px !important; 
+      /* TIGHTER UNIFORM HEIGHT */
+      height: 480px !important; 
       margin: 0;
       opacity: 0;
       z-index: 0;
@@ -1035,7 +1035,7 @@
     /* Short Screen Guard (iPad Landscape / Small Laptops) */
     @media (max-height: 800px) {
       #detailContent .detail-card {
-        height: 70vh !important; /* Scaled down further for short displays */
+        height: 62vh !important; /* Optimized for short displays */
       }
       .detail-card-header {
         padding-bottom: 0.5rem !important;
