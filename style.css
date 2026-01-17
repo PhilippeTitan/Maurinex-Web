@@ -205,9 +205,9 @@ h1 {
 
 .h1-brand { 
   display:block; 
-  font-size: clamp(2.2rem, 10vw, 3.6rem); 
+  font-size: clamp(2rem, 8.5vw, 3.2rem); 
   margin-top:0.2rem; 
-  letter-spacing: clamp(1px, 1vw, 4px); 
+  letter-spacing: clamp(1px, 0.8vw, 3px); 
 }
 
 .accent-letter {
