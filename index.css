@@ -22,7 +22,7 @@ main {
 
 main h1 {
   margin-top: 0; /* Reset top margin */
-  margin-bottom: 2rem; 
+  margin-bottom: 1rem; /* Reduced space to bring text closer */
   position: relative;
   z-index: 2;
 }
