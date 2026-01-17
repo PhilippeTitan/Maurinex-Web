@@ -60,7 +60,7 @@
         async function applyLang(lang){
           console.log(`[app.js] applyLang started for ${lang}`);
   
-          const isMobileView = window.matchMedia && window.matchMedia('(max-width:700px)').matches || document.body.classList.contains('is-mobile');
+          const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
           const isInitialLoadAfterLangChange = sessionStorage.getItem('reloadingForLangChange');
   
           // If this is a reload due to a previous language change on mobile, clear the flag and proceed with applying translations
@@ -85,6 +85,21 @@
 
               try{ window.translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
             });
+
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+              const key = el.getAttribute('data-i18n-placeholder');
+              if (translations && translations[key]) {
+                  el.placeholder = translations[key];
+              }
+          });
+
+          document.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{
+              const key = el.getAttribute('data-i18n-aria-label');
+              if (translations && translations[key]) {
+                  el.setAttribute('aria-label', translations[key]);
+              }
+          });
+
             // ensure brand accents remain wrapped after language changes
             const brand = document.querySelector('.h1-brand');
             if (brand && !brand.querySelector('.accent-letter')){
@@ -110,6 +125,9 @@
           try{ window.applyPageSpecificTranslations(lang, translations); }catch(e){ console.warn("Error in applyPageSpecificTranslations hook:", e); }
           console.log(`[app.js] Finished calling applyPageSpecificTranslations for ${lang}`);
   
+          // Refresh Navigation to ensure translated text and filtered items
+          if (window.populateNavigation) window.populateNavigation();
+
           try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
         }
 
@@ -184,8 +202,25 @@
       });
 
       // Initial render of dropdown
-      const initialLang = getSavedLang() || 'fr';
-      applyLang(initialLang); // Apply initial language
+      const initialLang = window.getSavedLang() || 'fr';
+      if (window.MaurinexTranslations) { // Ensure translations are loaded before applying
+        applyLang(initialLang); 
+      } else {
+        // Fallback or retry if translations not immediately available
+        const retryCount = 0;
+        const maxRetries = 10;
+        const checkTranslations = setInterval(() => {
+          if (window.MaurinexTranslations) {
+            applyLang(initialLang);
+            renderLangDropdown(initialLang);
+            clearInterval(checkTranslations);
+          } else if (retryCount > maxRetries) {
+            console.error("Translations not loaded after multiple retries.");
+            clearInterval(checkTranslations);
+          }
+          retryCount++;
+        }, 100);
+      }
       renderLangDropdown(initialLang); // Render dropdown based on initial language
     }
   });
@@ -249,45 +284,66 @@
       document.addEventListener('DOMContentLoaded', liveAnimateIn);
       window.liveAnimateIn = liveAnimateIn; // Expose globally
     })();
-// --- Mobile Menu Logic ---
+// --- Navigation Logic ---
 (function(){
+  const navItems = [
+    { href: '/', key: 'nav.home' },
+    { href: '/services/', key: 'nav.services' },
+    { href: '/social-assistance/', key: 'nav.about' },
+    { href: '/contact/', key: 'nav.contact' }
+  ];
+
+  function getCurrentPath() {
+    let path = window.location.pathname;
+    if (path.endsWith('index.html')) path = path.replace('index.html', '');
+    if (!path.endsWith('/')) path += '/';
+    return path;
+  }
+
+  function populateNavigation() {
+    if (document.body.classList.contains('page-login')) return; // Skip for login page to keep custom back button
+    
+    const currentPath = getCurrentPath();
+    const currentLang = window.getSavedLang() || 'en';
+    const translations = window.MaurinexTranslations.translations[currentLang];
+    
+    // Update Global Nav & Mobile Menu
+    const containers = [
+      document.querySelector('.site-nav'),
+      document.getElementById('menuDropdown')
+    ];
+
+    containers.forEach(container => {
+      if (!container) return;
+      container.innerHTML = ''; // Clear existing
+
+      navItems.forEach(item => {
+        // Skip current page
+        if (item.href === currentPath) return;
+
+        const link = document.createElement('a');
+        link.setAttribute('href', item.href);
+        link.setAttribute('data-i18n', item.key);
+        link.textContent = (translations && translations[item.key]) || item.key;
+        container.appendChild(link);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', populateNavigation);
+  window.populateNavigation = populateNavigation; // Expose globally
+
+  // Add to mobile menu system
   document.addEventListener('DOMContentLoaded', function() {
     const menuToggle = document.getElementById('menuToggle');
     const menuDropdown = document.getElementById('menuDropdown');
     if(!menuToggle || !menuDropdown) return;
-
-    const menuItems = [
-      { href: 'index.html', text: 'Home' },
-      { href: 'services.html', text: 'Services' },
-      { href: 'about.html', text: 'About' },
-      { href: 'contact.html', text: 'Contact' }
-    ];
-
-    function getCurrentPageFileName() {
-      const path = window.location.pathname.split('/').pop();
-      return path || 'index.html'; // Default to index.html if path is empty
-    }
-
-    function populateMenuDropdown() {
-      const currentPage = getCurrentPageFileName();
-      menuDropdown.innerHTML = ''; // Clear existing content
-
-      menuItems.forEach(item => {
-        if (item.href !== currentPage) {
-          const link = document.createElement('a');
-          link.setAttribute('href', item.href);
-          link.textContent = item.text;
-          menuDropdown.appendChild(link);
-        }
-      });
-    }
 
     function openMenu(){
       menuDropdown.classList.add('open');
       menuDropdown.setAttribute('aria-hidden','false');
       if ('inert' in HTMLElement.prototype) menuDropdown.inert = false;
       menuToggle.setAttribute('aria-expanded','true');
-      // focus first link
       const first = menuDropdown.querySelector('a'); if(first) first.focus();
     }
     function closeMenu(){
@@ -299,28 +355,36 @@
     }
 
     menuToggle.addEventListener('click', ()=>{ if(menuDropdown.classList.contains('open')) closeMenu(); else openMenu(); });
-
     menuDropdown.addEventListener('click', (e)=>{
       const a = e.target.closest('a[href]');
       if(!a) return;
       const href = a.getAttribute('href');
       if(href) location.href = href;
     });
-
     document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
     document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
-
-    populateMenuDropdown(); // Initial population
-    window.populateMenuDropdown = populateMenuDropdown; // Expose globally
   });
 })();
 
-// --- Device Class Helper (Common) ---
+// --- Device Class & Page Tracking Helper (Common) ---
 (function(){
   function updateDeviceClass(){
-    const isMobile = window.matchMedia('(max-width:700px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
+    const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
+      
+      // Auto-tag body with current page class for CSS sync
+      let path = window.location.pathname.split('/').pop();
+      if (!path || path === '/' || path === 'index.html') path = 'index.html';
+      
+      const pageName = path.replace('.html', '');
+      // Remove existing page-* classes to avoid conflicts
+      const classesToRemove = [];
+      document.body.classList.forEach(cls => { if(cls.startsWith('page-')) classesToRemove.push(cls); });
+      classesToRemove.forEach(cls => document.body.classList.remove(cls));
+      
+      document.body.classList.add('page-' + pageName);
+      console.log("[app.js] Page identified:", pageName, "from path:", window.location.pathname);
     }
   }
   // Immediately check if DOMContentLoaded has already fired
@@ -333,6 +397,39 @@
   window.updateDeviceClass = updateDeviceClass; // Expose globally
 })();
 
+// Ensure the current page's nav link is hidden (fallback if CSS doesn't apply)
+(function(){
+  function hideCurrentNavLink(){
+    if (document.body.classList.contains('page-login')) return; // Skip for login page
+    try{
+      const nav = document.querySelector('.site-nav');
+      if(!nav) return;
+      
+      let path = window.location.pathname;
+      if (path.endsWith('index.html')) path = path.replace('index.html', '');
+      if (!path.endsWith('/')) path += '/';
+
+      nav.querySelectorAll('a[href]').forEach(a=>{
+        let href = a.getAttribute('href');
+        if (href.startsWith('.')) {
+           // Resolve relative to current path for comparison if needed
+           // But since we use root-relative now, it should be simple
+        }
+        if(href === path){
+          a.style.display = 'none';
+        } else {
+          a.style.display = '';
+        }
+      });
+    }catch(e){ console.warn('hideCurrentNavLink failed', e); }
+  }
+
+  document.addEventListener('DOMContentLoaded', hideCurrentNavLink);
+  window.addEventListener('popstate', hideCurrentNavLink);
+  // Re-run when device/page class logic updates
+  window.addEventListener('resize', hideCurrentNavLink);
+  window.hideCurrentNavLink = hideCurrentNavLink;
+})();
 // --- Admin Panel Easter Egg ---
 (function() {
     document.addEventListener('DOMContentLoaded', () => {

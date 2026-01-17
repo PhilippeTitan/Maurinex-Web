@@ -13,13 +13,13 @@ const IGNORED_FILES = [
 ];
 
 // Priority map (optional, defaults to 0.8)
-const PRIORITIES = {
-    'index.html': '1.0',
-  'services.html': '0.8',
-  'Social Assistance/social-assistance.html': '0.8',
-  'Social Assistance/Hoster/hoster.html': '0.7',
-  'Social Assistance/Streamer/streamer.html': '0.7',
-  'contact.html': '0.8',
+const pages = {
+  '': '1.0',
+  'services/': '0.8',
+  'social-assistance/': '0.8',
+  'social-assistance/Hoster/': '0.7',
+  'social-assistance/Streamer/': '0.7',
+  'contact/': '0.8',
 };
 
 function generateSitemap() {
