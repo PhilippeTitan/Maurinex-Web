@@ -20,3 +20,22 @@ document.addEventListener('DOMContentLoaded', () => {
 function viewHosterGrid(hosterId) {
   window.location.href = `Streamer/index.html?hoster=${hosterId}`;
 }
+
+// Role Selection Handler
+window.selectRole = (role) => {
+  console.log('Role selected:', role);
+  
+  // Visual feedback
+  const pill = document.querySelector(`.role-pill.${role}`);
+  if (pill) {
+    pill.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      pill.style.transform = '';
+      if (role === 'hoster') {
+        window.location.href = 'Hoster/';
+      } else if (role === 'streamer') {
+        window.location.href = 'Streamer/';
+      }
+    }, 150);
+  }
+};
