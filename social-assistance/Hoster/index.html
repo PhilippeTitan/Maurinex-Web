@@ -39,7 +39,7 @@
                 <h2>📡 My Hosted Channels</h2>
             </div>
 
-            <div class="channels-grid">
+            <div class="channels-grid" id="mainChannelsGrid">
                 <!-- Example of an active channel managed by the user -->
                 <div class="channel-card glass" onclick="openHosterConfig('Elite Gaming TV', '🎮', '@hostUser', ['Gaming', 'eSports'])">
                     <div class="status-badge live">LIVE</div>
@@ -177,7 +177,7 @@
         <div class="step-card"><h4>2. Availability</h4><p>Set your initial grid windows.</p></div>
       </div>
       <div class="onboarding-actions">
-        <button class="primary-gold-btn" onclick="alert('Verification sequence starting...')">Start Verification</button>
+        <button class="primary-gold-btn" onclick="createNewVirginChannel()">Start Verification</button>
       </div>
     </div>
   </div>

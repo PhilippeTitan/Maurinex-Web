@@ -16,6 +16,41 @@ window.toggleOnboarding = (show) => {
     else el.classList.remove('active');
 };
 
+window.createNewVirginChannel = () => {
+    const grid = document.getElementById('mainChannelsGrid');
+    const newCard = document.createElement('div');
+    newCard.className = 'channel-card glass';
+    
+    // Virgin State Data
+    const name = "Untitled Channel";
+    const icon = "📡";
+    const owner = "@hostUser";
+    const accepted = ["All Content"];
+
+    newCard.onclick = () => openHosterConfig(name, icon, owner, accepted);
+    
+    newCard.innerHTML = `
+        <div class="status-badge offline">OFFLINE</div>
+        <div class="channel-card-header">
+            <div class="channel-icon">${icon}</div>
+            <div class="channel-name">${name}</div>
+        </div>
+        <div class="channel-platforms">
+            <span class="platform-tag" style="color: #71717a;">No Platforms Linked</span>
+        </div>
+        <div class="channel-stats">
+            <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
+            <div class="stat"><div class="stat-value">Pending</div><div class="stat-label">Uplink</div></div>
+        </div>
+    `;
+
+    // Insert at beginning, before the "Add Channel" button
+    grid.insertBefore(newCard, grid.firstChild);
+    
+    window.toggleOnboarding(false);
+    console.log('Virgin channel spawned and ready for configuration.');
+};
+
 // --- HOSTER CONFIGURATION ---
 window.openHosterConfig = (name, icon, owner, acceptedContent) => {
   document.getElementById('cfgName').textContent = name;
