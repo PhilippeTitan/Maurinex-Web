@@ -3,9 +3,9 @@ window.MaurinexTranslations = {
     "en": {
       "nav.home": "Home",
       "nav.services": "Services",
-      "nav.about": "About",
+      "nav.about": "Social Assistance",
       "nav.contact": "Contact",
-      "about.title": "About Us",
+      "about.title": "Social Assistance",
       "contact.title": "Contact Us",
       "h1.top": " __________________________",
       "main.lead": "Services That Reflect",
@@ -126,9 +126,8 @@ window.MaurinexTranslations = {
     "fr": {
       "nav.home": "Accueil",
       "nav.services": "Services",
-      "nav.about": "À propos",
-      "nav.contact": "Contact",
-      "about.title": "À propos",
+      "nav.about": "Assistance Sociale",
+      "about.title": "Assistance Sociale",
       "contact.title": "Contactez-nous",
       "h1.top": "__________________________",
       "main.lead": "Des services qui reflètent",

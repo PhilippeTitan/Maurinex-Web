@@ -15,9 +15,9 @@ const IGNORED_FILES = [
 // Priority map (optional, defaults to 0.8)
 const PRIORITIES = {
     'index.html': '1.0',
-    'services.html': '0.8',
-    'about.html': '0.8',
-    'contact.html': '0.8'
+  'services.html': '0.8',
+  'social-assistance.html': '0.8',
+  'contact.html': '0.8',
 };
 
 function generateSitemap() {
