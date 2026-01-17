@@ -7,7 +7,7 @@ main {
 }
 
 #first-viewport-spacer {
-  height: 62vh; /* Occupies a full screen height in normal flow */
+  height: 100vh; /* Occupies a full screen height in normal flow */
   width: 100%;
 }
 
