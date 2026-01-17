@@ -4,16 +4,8 @@ const path = require('path');
 const BASE_URL = 'https://maurinex.netlify.app';
 const OUTPUT_FILE = 'sitemap.xml';
 
-// Files to exclude from the public sitemap
-const IGNORED_FILES = [
-    'admin.html',
-    'admin-proposals.html',
-    'google9c50fc491fabb589.html',
-    '404.html'
-];
-
-// Priority map (optional, defaults to 0.8)
-const pages = {
+// Priority map for clean URLs
+const PRIORITIES = {
   '': '1.0',
   'services/': '0.8',
   'social-assistance/': '0.8',
@@ -23,25 +15,16 @@ const pages = {
 };
 
 function generateSitemap() {
-    console.log('🔍 Scanning for HTML files...');
+    console.log('🔍 Generating sitemap for Clean URL structure...');
     
-    const files = fs.readdirSync(__dirname);
-    const htmlFiles = files.filter(file => 
-        file.endsWith('.html') && 
-        !IGNORED_FILES.includes(file)
-    );
-
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 
-    htmlFiles.forEach(file => {
-        const priority = PRIORITIES[file] || '0.6';
-        
-        // Handle "index.html" as the root URL
-        const urlPath = file === 'index.html' ? '' : `/${file.replace('.html', '')}`;
-        const fullUrl = `${BASE_URL}${urlPath}`;
+    Object.keys(PRIORITIES).forEach(pagePath => {
+        const priority = PRIORITIES[pagePath];
+        const fullUrl = `${BASE_URL}/${pagePath}`;
 
         xml += `
   <url>
@@ -51,7 +34,7 @@ function generateSitemap() {
     <priority>${priority}</priority>
   </url>`;
         
-        console.log(`✅ Added: ${file} -> ${fullUrl}`);
+        console.log(`✅ Added: ${fullUrl} (priority: ${priority})`);
     });
 
     xml += `
