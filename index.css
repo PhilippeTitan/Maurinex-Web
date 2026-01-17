@@ -52,7 +52,7 @@ main h1 {
   width: fit-content;
   max-width: 90%;
   margin: 0 auto;
-  margin-top: 50vh; /* Space from initial view */
+  margin-top: 20vh; /* Reduced to bring it higher */
   margin-bottom: 4rem; /* Bottom spacing */
   text-align: left;
 }
