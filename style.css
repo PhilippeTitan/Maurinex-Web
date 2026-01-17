@@ -48,7 +48,13 @@
   background: #ff8c00;
 }
 
-html, body { height: 100%; }
+html { 
+  overflow-x: hidden; 
+  overflow-y: scroll; /* Force HTML to be the scroll container */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+  -ms-overflow-style: none; /* Hide scrollbar for IE/Edge */
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%); /* Restore normal background */
@@ -59,6 +65,7 @@ body {
   position: relative;
   opacity: 1; /* BODY IS ALWAYS VISIBLE */
   transition: none; /* Remove fade transition */
+  overflow-y: hidden; /* Prevent body from creating its own scrollbar */
 }
 
 body.page-loaded {
