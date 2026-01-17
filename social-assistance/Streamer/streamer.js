@@ -62,6 +62,11 @@ window.closeRequestSetup = () => {
     document.body.style.overflow = '';
 };
 
+window.backToStep1 = () => {
+    document.getElementById('requestSetupModal').classList.remove('active');
+    document.getElementById('hostDetailModal').classList.add('active');
+};
+
 function generateDetailedScheduler() {
   const grid = document.getElementById('schedulerGrid');
   if (!grid) return;
