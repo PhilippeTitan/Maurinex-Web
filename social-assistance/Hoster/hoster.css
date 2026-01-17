@@ -260,6 +260,31 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  align-items: center;
+}
+
+.grid-add-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(212, 133, 15, 0.05);
+  border: 2px dashed rgba(212, 133, 15, 0.3);
+  color: #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.grid-add-btn:hover {
+  background: rgba(212, 133, 15, 0.15);
+  border-style: solid;
+  border-color: #ffd700;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(212, 133, 15, 0.3);
 }
 
 .platform-pfp-frame {
