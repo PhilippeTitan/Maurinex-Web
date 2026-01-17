@@ -175,12 +175,19 @@
             <!-- Right: Booking -->
             <div class="modal-main">
                 <div class="booking-section">
-                    <h3>📅 Select Time Slot</h3>
-                    <p class="section-desc">Choose an available time window for your stream</p>
-                    <div class="calendar-grid" id="fullScheduler"></div>
+                    <h3>📅 Channel Scheduler</h3>
+                    <p class="section-desc">Select an available mission window below.</p>
+                    
+                    <div class="detailed-scheduler-container">
+                        <div class="scheduler-day-row" id="schedulerContent">
+                            <!-- Populated by JS: Days and their specific time windows -->
+                        </div>
+                    </div>
+
                     <div class="patch-legend">
                         <span class="leg-item"><i class="v"></i> Available</span>
                         <span class="leg-item"><i class="x"></i> Rented</span>
+                        <span class="leg-item"><i class="p"></i> Private / Blocked</span>
                     </div>
                 </div>
 

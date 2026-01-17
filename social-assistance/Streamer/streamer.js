@@ -40,7 +40,7 @@ window.openModal = (name, icon, platforms, followers, price, owner, acceptedCont
     list.appendChild(li);
   });
 
-  generateCalendar();
+  generateDetailedScheduler();
   document.getElementById('hostDetailModal').classList.add('active');
   document.body.style.overflow = 'hidden';
 };
@@ -50,25 +50,54 @@ window.closeModal = () => {
   document.body.style.overflow = '';
 };
 
-function generateCalendar() {
-  const grid = document.getElementById('fullScheduler');
-  if (!grid) return;
-  grid.innerHTML = '';
+function generateDetailedScheduler() {
+  const container = document.getElementById('schedulerContent');
+  if (!container) return;
+  container.innerHTML = '';
   
-  for (let i = 0; i < 21; i++) {
-    const cell = document.createElement('div');
-    const isBooked = Math.random() > 0.7;
-    cell.className = `calendar-day ${isBooked ? 'booked' : 'available'}`;
-    cell.innerText = isBooked ? '×' : '✓';
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  
+  days.forEach(day => {
+    const dayCol = document.createElement('div');
+    dayCol.className = 'day-column';
     
-    if (!isBooked) {
-      cell.onclick = () => {
-        document.querySelectorAll('.calendar-day').forEach(c => c.style.borderColor = '');
-        cell.style.borderColor = '#ffd700';
-      };
-    }
-    grid.appendChild(cell);
-  }
+    dayCol.innerHTML = `
+      <div class="day-header">${day}</div>
+      <div class="windows-list"></div>
+    `;
+    
+    const list = dayCol.querySelector('.windows-list');
+    
+    // Generate some mock windows for each day
+    // We'll simulate some being available, some rented, some private
+    const mockWindows = [
+      { time: '09:00 - 11:00', status: 'available' },
+      { time: '12:00 - 15:00', status: Math.random() > 0.5 ? 'rented' : 'private' },
+      { time: '16:00 - 18:00', status: Math.random() > 0.3 ? 'available' : 'rented' },
+      { time: '20:00 - 22:00', status: 'available' }
+    ];
+
+    mockWindows.forEach(win => {
+      const winEl = document.createElement('div');
+      winEl.className = `time-window ${win.status}`;
+      winEl.innerHTML = `
+        <span class="window-time">${win.time}</span>
+        <span class="window-status">${win.status}</span>
+      `;
+      
+      if (win.status === 'available') {
+        winEl.onclick = () => {
+          document.querySelectorAll('.time-window').forEach(w => w.style.borderColor = '');
+          winEl.style.borderColor = '#ffd700';
+          console.log(`Selected ${day} @ ${win.time}`);
+        };
+      }
+      
+      list.appendChild(winEl);
+    });
+
+    container.appendChild(dayCol);
+  });
 }
 
 window.commitPatch = () => {
