@@ -392,7 +392,16 @@
   gap: 1px;
   background: rgba(255, 255, 255, 0.05);
   flex: 1;
-  overflow-y: auto; /* Internal scroll only if really needed */
+  overflow-y: auto;
+}
+
+/* Static View: No hover effects */
+.calendar-grid-body.static-view .time-slot-box {
+  cursor: default;
+}
+.calendar-grid-body.static-view .time-slot-box:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .calendar-day-column {
@@ -402,6 +411,22 @@
   gap: 0.25rem;
   padding: 0.5rem 0.25rem;
 }
+
+/* Modal Sizes */
+.compact-modal { max-width: 850px; padding: 2.5rem; }
+
+.primary-gold-btn {
+  width: 100%;
+  padding: 1.2rem;
+  background: #ffd700;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.primary-gold-btn:hover { background: #fff; transform: translateY(-2px); }
 
 .time-slot-box {
   background: rgba(255, 255, 255, 0.02);
@@ -414,12 +439,12 @@
   gap: 0.1rem;
   cursor: pointer;
   transition: 0.2s;
+  min-height: 45px;
 }
 
 .slot-time { font-size: 0.55rem; font-weight: 800; color: #a1a1aa; }
 .slot-status { font-size: 0.4rem; font-weight: 900; text-transform: uppercase; opacity: 0.5; }
 
-/* Status Styles */
 .time-slot-box.available { border-color: rgba(34, 197, 94, 0.2); }
 .time-slot-box.available .slot-time { color: #22c55e; }
 .time-slot-box.available:hover { background: rgba(34, 197, 94, 0.1); border-color: #22c55e; transform: scale(1.05); }

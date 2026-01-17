@@ -1,27 +1,23 @@
-/* Streamer Portal - Dashboard & Modal Logic */
+// Streamer Portal - 3-Stage Booking Flow Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Streamer Cockpit Revamp Initialized.');
+  console.log('Streamer Cockpit 3-Stage Flow Initialized.');
 });
 
-// View Switching
-window.switchView = (viewId) => {
-  document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-
-  document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
-  const target = document.getElementById(`${viewId}View`);
-  if (target) target.classList.add('active');
+// Modal Controls
+window.closeModal = (id) => {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
 };
 
-// Modal Logic
-window.openModal = (name, icon, platforms, followers, price, owner, acceptedContent) => {
+// --- STAGE 0: STATIC DISCOVERY ---
+window.openChannelInfo = (name, icon, platforms, followers, price, owner, acceptedContent) => {
   document.getElementById('modalName').textContent = name;
   document.getElementById('modalIcon').textContent = icon;
   document.getElementById('modalPrice').textContent = price;
   document.getElementById('modalOwner').textContent = owner;
   
-  // Render Platform Tags in Modal
+  // Render Platform Tags
   const platContainer = document.getElementById('modalPlatforms');
   platContainer.innerHTML = '';
   platforms.forEach(p => {
@@ -40,35 +36,42 @@ window.openModal = (name, icon, platforms, followers, price, owner, acceptedCont
     list.appendChild(li);
   });
 
-  generateDetailedScheduler();
+  generateScheduler('staticSchedulerGrid', false);
   document.getElementById('hostDetailModal').classList.add('active');
   document.body.style.overflow = 'hidden';
 };
 
-window.closeModal = () => {
-  document.getElementById('hostDetailModal').classList.remove('active');
-  document.body.style.overflow = '';
-};
-
-// Step 2 Flow
-window.openRequestSetup = () => {
-    // Hide details, open setup
+// --- STAGE 1: INTERACTIVE SELECTION ---
+window.startRequestFlow = () => {
+    const targetName = document.getElementById('modalName').textContent;
+    document.getElementById('requestTargetName').textContent = targetName;
+    
+    // Close static info, open interactive step 1
     document.getElementById('hostDetailModal').classList.remove('active');
-    document.getElementById('requestSetupModal').classList.add('active');
+    document.getElementById('requestStep1Modal').classList.add('active');
+    
+    generateScheduler('interactiveSchedulerGrid', true);
 };
 
-window.closeRequestSetup = () => {
-    document.getElementById('requestSetupModal').classList.remove('active');
-    document.body.style.overflow = '';
+window.goToStep2 = () => {
+    document.getElementById('requestStep1Modal').classList.remove('active');
+    document.getElementById('requestStep2Modal').classList.add('active');
 };
 
+// --- STAGE 2: CONFIGURATION ---
 window.backToStep1 = () => {
-    document.getElementById('requestSetupModal').classList.remove('active');
-    document.getElementById('hostDetailModal').classList.add('active');
+    document.getElementById('requestStep2Modal').classList.remove('active');
+    document.getElementById('requestStep1Modal').classList.add('active');
 };
 
-function generateDetailedScheduler() {
-  const grid = document.getElementById('schedulerGrid');
+window.submitMissionRequest = () => {
+  alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for payment uplink.');
+  closeModal('requestStep2Modal');
+};
+
+// Unified Scheduler Generator
+function generateScheduler(containerId, isInteractive) {
+  const grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
   
@@ -78,11 +81,10 @@ function generateDetailedScheduler() {
     const col = document.createElement('div');
     col.className = 'calendar-day-column';
     
-    // Simulate hoster-defined slots for each day
-    const slotsCount = Math.floor(Math.random() * 5) + 3; // 3 to 8 slots
+    const slotsCount = 6; // Standardize for visual consistency
     
     for (let i = 0; i < slotsCount; i++) {
-      const startTime = 9 + i;
+      const startTime = 10 + i;
       const endTime = startTime + 1;
       const timeStr = `${startTime}:00 - ${endTime}:00`;
       
@@ -96,22 +98,21 @@ function generateDetailedScheduler() {
         <span class="slot-status">${status}</span>
       `;
       
-      if (status === 'available') {
+      if (isInteractive && status === 'available') {
         slot.onclick = () => {
-          document.querySelectorAll('.time-slot-box').forEach(s => s.style.borderColor = '');
-          slot.style.borderColor = '#ffd700';
-          console.log(`Mission Window Selected: ${day} ${timeStr}`);
+          slot.classList.toggle('selected');
+          if(slot.classList.contains('selected')) {
+              slot.style.borderColor = '#ffd700';
+              slot.style.background = 'rgba(212, 133, 15, 0.15)';
+          } else {
+              slot.style.borderColor = '';
+              slot.style.background = '';
+          }
         };
       }
       
       col.appendChild(slot);
     }
-    
     grid.appendChild(col);
   });
 }
-
-window.submitMissionRequest = () => {
-  alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for payment uplink.');
-  closeRequestSetup();
-};
