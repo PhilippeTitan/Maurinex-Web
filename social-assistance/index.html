@@ -28,37 +28,75 @@
   </nav>
 
   <main>
-    <!-- Description Modal (Transparent Card) -->
+    <!-- 1. Intro Card (The Brief) -->
     <section class="intro-card">
       <div class="accent-bar"></div>
-      <h1>Social Assistance Hub</h1>
-      <p class="intro-text">
-        Welcome to the collaborative streaming network. We connect established channel owners with content creators.
-        Whether you have the infrastructure or the content, we manage the technical bridge to get you live.
+      <h1 data-i18n="social.hub_title">Social Assistance Hub</h1>
+      <p class="intro-text" data-i18n="social.hub_lead">
+        The collaborative streaming network. We bridge established audience owners with high-quality content creators. 
+        Rent airtime, broadcast your vision, and let <span class="text-gold">SERVER</span> handle the technical patch.
       </p>
     </section>
 
-    <!-- The Two Paths (Hoster / Streamer) -->
-    <section class="role-selector">
-      
-      <!-- Hoster Pill -->
-      <button class="role-pill hoster" onclick="selectRole('hoster')">
-        <div class="role-icon">📡</div>
-        <div class="role-content">
-          <h2>Hoster</h2>
-          <p>I have the setup & audience.<br>Rent my time.</p>
+    <!-- 2. Marketplace Section -->
+    <section class="marketplace-container">
+      <div class="marketplace-header">
+        <h2 data-i18n="social.marketplace_title">Stream Marketplace</h2>
+        <div class="marketplace-filters">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Gaming</button>
+          <button class="filter-btn">Talk Shows</button>
         </div>
-      </button>
+      </div>
 
-      <!-- Streamer Pill -->
-      <button class="role-pill streamer" onclick="selectRole('streamer')">
-        <div class="role-icon">🎙️</div>
-        <div class="role-content">
-          <h2>Streamer</h2>
-          <p>I have the content.<br>Get me live.</p>
+      <div class="marketplace-grid">
+        
+        <!-- Hoster Card 1 (Live Example) -->
+        <div class="hoster-card glass">
+          <div class="card-status live">
+            <span class="pulse-dot"></span> <span class="status-label">LIVE NOW</span>
+          </div>
+          <div class="hoster-icon">🎮</div>
+          <div class="hoster-info">
+            <h3>Elite Gaming TV</h3>
+            <p class="hoster-meta">Twitch • 12.4k Subs</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$25 <small>/ hr</small></span>
+            <button class="view-grid-btn" onclick="window.location.href='Streamer/'">View Grid</button>
+          </div>
         </div>
-      </button>
 
+        <!-- Hoster Card 2 (Offline Example) -->
+        <div class="hoster-card glass">
+          <div class="card-status offline">
+            <span class="status-label">OFFLINE</span>
+          </div>
+          <div class="hoster-icon">🎙️</div>
+          <div class="hoster-info">
+            <h3>Talk Studio</h3>
+            <p class="hoster-meta">YouTube • 50k Subs</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$40 <small>/ hr</small></span>
+            <button class="view-grid-btn inactive">View Grid</button>
+          </div>
+        </div>
+
+        <!-- "Become a Hoster" CTA -->
+        <button class="add-hoster-card" onclick="window.location.href='Hoster/'">
+          <div class="add-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+          <div class="add-text">
+            <h3 data-i18n="social.become_hoster">Become a Hoster</h3>
+            <p data-i18n="social.monetize_lead">Monetize your audience airtime</p>
+          </div>
+        </button>
+
+      </div>
     </section>
   </main>
   
