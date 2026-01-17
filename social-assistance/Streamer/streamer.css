@@ -93,75 +93,105 @@
   color: #ef4444 !important;
 }
 
-/* Discovery Grid */
+/* 1. Compact Grid */
 .channels-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(6, 1fr); /* 6 BOXES PER ROW */
+  gap: 1rem;
+  width: 100%;
 }
 
 .channel-card {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.25rem;
+  border-radius: 12px;
+  padding: 1rem;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0; /* Prevent overflow */
 }
 
 .channel-card:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: rgba(212, 133, 15, 0.4);
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
 .status-badge {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.55rem;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.45rem;
   font-weight: 900;
   text-transform: uppercase;
 }
-.status-badge.live { background: #ef4444; color: #fff; }
-.status-badge.ready { background: #22c55e; color: #fff; }
-.status-badge.offline { background: #3f3f46; color: #a1a1aa; }
 
 .channel-icon {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(212, 133, 15, 0.2);
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
 }
 
-.channel-name { font-size: 1rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
+.channel-name { 
+  font-size: 0.8rem; 
+  font-weight: 800; 
+  margin-bottom: 0.4rem; 
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
 
-.channel-platforms { display: flex; gap: 0.3rem; margin-bottom: 1rem; flex-wrap: wrap; }
-.platform-tag { padding: 0.1rem 0.4rem; background: rgba(255, 255, 255, 0.05); border-radius: 4px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; }
-.platform-tag.youtube { color: #ff0000; }
-.platform-tag.tiktok { color: #ff0050; }
-.platform-tag.twitch { color: #9146ff; }
+.channel-platforms { 
+  display: flex; 
+  gap: 0.2rem; 
+  margin-bottom: 0.75rem; 
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+
+.platform-tag { 
+  padding: 0.1rem 0.3rem; 
+  background: rgba(255, 255, 255, 0.05); 
+  border-radius: 3px; 
+  font-size: 0.5rem; 
+  font-weight: 800; 
+  text-transform: uppercase; 
+}
 
 .channel-stats {
   display: flex;
   justify-content: space-between;
-  padding-top: 0.75rem;
+  width: 100%;
+  padding-top: 0.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
-.stat-value { font-size: 0.8rem; font-weight: 900; color: #ffd700; }
-.stat-label { font-size: 0.55rem; color: #71717a; text-transform: uppercase; }
+.stat-value { font-size: 0.7rem; font-weight: 900; color: #ffd700; }
+.stat-label { font-size: 0.5rem; color: #71717a; text-transform: uppercase; }
 
-/* 2. Modal (Wide Dashboard Style) */
+/* Desktop Max Width Tweak */
+.dashboard-content { padding: 3rem 2rem; max-width: 1600px; margin: 0 auto; }
+
+/* Responsive Grid Adjustments */
+@media (max-width: 1200px) { .channels-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 900px) { .channels-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .channels-grid { grid-template-columns: 1fr; } }
 .modal-overlay {
   display: none;
   position: fixed;
