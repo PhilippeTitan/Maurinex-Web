@@ -610,7 +610,7 @@ body::before {
   main {
     /* padding-top: 140px !important; */ /* Removed to fix Home page overlap */
     justify-content: flex-start !important;
-    padding-bottom: 4rem !important;
+    padding-bottom: 8rem !important; /* Increased buffer for mobile scrolling */
   }
 
   .site-nav a {
