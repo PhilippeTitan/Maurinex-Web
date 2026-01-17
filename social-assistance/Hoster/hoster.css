@@ -101,7 +101,8 @@
 .rate-field { display: flex; align-items: center; gap: 0.4rem; flex: 1; }
 .rate-divider { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; color: #71717a; }
 
-.unit-label { font-size: 0.8rem; font-weight: 900; color: #ffd700; }
+.unit-label, .unit-select { font-size: 0.8rem; font-weight: 900; color: #ffd700; background: transparent; border: none; outline: none; cursor: pointer; }
+.unit-select { padding-right: 0.5rem; }
 
 .price-input, .time-input {
   width: 100%;
