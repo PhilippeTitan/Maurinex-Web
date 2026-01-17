@@ -172,53 +172,81 @@
                 </div>
             </div>
 
-            <!-- Right: Booking -->
+            <!-- Right: Booking Area (Scheduler Only) -->
             <div class="modal-main">
                 <div class="booking-section">
                     <h3>📅 Channel Scheduler</h3>
-                    <p class="section-desc">Select a specific time window for your mission.</p>
-                    
+                    <p class="section-desc">Select the time window(s) you would like to request.</p>
                     <div class="calendar-wrapper">
                         <div class="calendar-grid-header">
                             <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
                         </div>
-                        <div class="calendar-grid-body" id="schedulerGrid">
-                            <!-- Populated by JS: 7 columns of time-slot boxes -->
-                        </div>
+                        <div class="calendar-grid-body" id="schedulerGrid"></div>
                     </div>
-
                     <div class="patch-legend">
                         <span class="leg-item"><i class="v"></i> Available</span>
                         <span class="leg-item"><i class="x"></i> Rented</span>
-                        <span class="leg-item"><i class="p"></i> Private / Blocked</span>
+                        <span class="leg-item"><i class="p"></i> Private</span>
                     </div>
                 </div>
 
-                <div class="booking-section">
-                    <h3>🎥 Stream Details</h3>
-                    <form class="booking-form" onsubmit="event.preventDefault(); commitPatch();">
-                        <div class="input-row">
-                            <input type="text" class="form-input" placeholder="Stream Title" required>
-                            <select class="form-input" required>
-                                <option value="" disabled selected>Kind of Content</option>
-                                <option>Gaming</option>
-                                <option>Talk Show</option>
-                                <option>Music / Art</option>
-                                <option>Educational</option>
-                            </select>
-                        </div>
-                        <textarea class="form-input" rows="3" placeholder="What will the stream be about? (Brief description)" required></textarea>
-                        <input type="text" class="form-input" placeholder="Your Ingest URL (RTMP/Source link)" required>
-                        
-                        <div class="socials-optional">
-                            <span class="optional-label">Socials / Portfolio (Optional)</span>
-                            <input type="text" class="form-input" placeholder="Your Channel / Page info for credibility">
-                        </div>
-
-                        <button type="submit" class="submit-btn">COMMIT & ESTABLISH UPLINK</button>
-                    </form>
-                </div>
+                <!-- Rebranded Action Button -->
+                <button class="buy-time-btn" onclick="openRequestSetup()">
+                    BUY TIME & REQUEST UPLINK
+                </button>
             </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- Request Setup Modal (Step 2) -->
+  <div id="requestSetupModal" class="modal-overlay">
+    <div class="modal-card setup-card glass">
+        <button class="modal-close" onclick="closeRequestSetup()">×</button>
+        
+        <div class="setup-layout">
+            <header class="setup-header">
+                <span class="step-indicator">Step 2 of 2</span>
+                <h2>Configure Request</h2>
+                <p>Tell the hoster about your mission to establish credibility.</p>
+            </header>
+
+            <form class="request-form" onsubmit="event.preventDefault(); submitMissionRequest();">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Stream Title</label>
+                        <input type="text" placeholder="e.g., Midnight Gaming Sessions" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Kind of Content</label>
+                        <select required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option>Gaming</option>
+                            <option>Talk Show</option>
+                            <option>Educational</option>
+                            <option>Music/Art</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Mission Description</label>
+                    <textarea rows="4" placeholder="Briefly explain what the stream will be about..." required></textarea>
+                </div>
+
+                <div class="socials-box">
+                    <header class="socials-header">
+                        <label>Your Channels / Socials (Optional)</label>
+                        <span class="note">Helps Hosters trust your content</span>
+                    </header>
+                    <input type="text" placeholder="e.g., @username / channel-link">
+                </div>
+
+                <div class="setup-footer">
+                    <button type="submit" class="submit-request-btn">SUBMIT MISSION REQUEST</button>
+                    <p class="terms-note">Note: This is a request. The hoster will review and accept before payment.</p>
+                </div>
+            </form>
         </div>
     </div>
   </div>

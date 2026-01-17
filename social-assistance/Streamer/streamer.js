@@ -1,4 +1,4 @@
-// Streamer Portal - Dashboard & Modal Logic
+/* Streamer Portal - Dashboard & Modal Logic */
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Streamer Cockpit Revamp Initialized.');
@@ -50,6 +50,18 @@ window.closeModal = () => {
   document.body.style.overflow = '';
 };
 
+// Step 2 Flow
+window.openRequestSetup = () => {
+    // Hide details, open setup
+    document.getElementById('hostDetailModal').classList.remove('active');
+    document.getElementById('requestSetupModal').classList.add('active');
+};
+
+window.closeRequestSetup = () => {
+    document.getElementById('requestSetupModal').classList.remove('active');
+    document.body.style.overflow = '';
+};
+
 function generateDetailedScheduler() {
   const grid = document.getElementById('schedulerGrid');
   if (!grid) return;
@@ -62,7 +74,6 @@ function generateDetailedScheduler() {
     col.className = 'calendar-day-column';
     
     // Simulate hoster-defined slots for each day
-    // Some days might have more boxes than others
     const slotsCount = Math.floor(Math.random() * 5) + 3; // 3 to 8 slots
     
     for (let i = 0; i < slotsCount; i++) {
@@ -95,7 +106,7 @@ function generateDetailedScheduler() {
   });
 }
 
-window.commitPatch = () => {
-  alert('Mission Authorization code sent to Hoster. Connecting via SERVER bridge...');
-  closeModal();
+window.submitMissionRequest = () => {
+  alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for payment uplink.');
+  closeRequestSetup();
 };
