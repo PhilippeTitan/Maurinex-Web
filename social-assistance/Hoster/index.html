@@ -40,25 +40,8 @@
             </div>
 
             <div class="channels-grid" id="mainChannelsGrid">
-                <!-- Example of an active channel managed by the user -->
-                <div class="channel-card glass" onclick="openHosterConfig('Elite Gaming TV', '🎮', '@hostUser', ['Gaming', 'eSports'])">
-                    <div class="status-badge live">LIVE</div>
-                    <div class="channel-card-header">
-                        <div class="channel-icon">🎮</div>
-                        <div class="channel-name">Elite Gaming TV</div>
-                    </div>
-                    <div class="channel-platforms">
-                        <span class="platform-tag youtube">YouTube</span>
-                        <span class="platform-tag twitch">Twitch</span>
-                    </div>
-                    <div class="channel-stats">
-                        <div class="stat"><div class="stat-value">12.4K</div><div class="stat-label">Subs</div></div>
-                        <div class="stat"><div class="stat-value">Active</div><div class="stat-label">Uplink</div></div>
-                    </div>
-                </div>
-
                 <!-- "Become a Hoster" / Add Channel CTA -->
-                <button class="add-channel-card glass" onclick="toggleOnboarding(true)">
+                <button class="add-channel-card glass" onclick="createNewVirginChannel()">
                     <div class="add-icon">+</div>
                     <div class="add-text">
                         <h3>Host New Channel</h3>

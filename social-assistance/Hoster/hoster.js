@@ -47,8 +47,10 @@ window.createNewVirginChannel = () => {
     // Insert at beginning, before the "Add Channel" button
     grid.insertBefore(newCard, grid.firstChild);
     
-    window.toggleOnboarding(false);
-    console.log('Virgin channel spawned and ready for configuration.');
+    // Auto-open config for the fresh channel
+    openHosterConfig(name, icon, owner, accepted);
+    
+    console.log('Virgin channel spawned and config opened.');
 };
 
 // --- HOSTER CONFIGURATION ---
