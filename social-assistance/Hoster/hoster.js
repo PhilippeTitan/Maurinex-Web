@@ -105,10 +105,6 @@ function fetchSimulatedPfp(url) {
     
     const addBtn = grid.querySelector('.grid-add-btn');
     grid.insertBefore(frame, addBtn);
-    
-    // Remove the "empty" placeholder if it exists
-    const empty = grid.querySelector('.empty');
-    if(empty) empty.remove();
 }
 
 let currentTargetDayColumn = null;
