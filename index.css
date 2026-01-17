@@ -1,9 +1,14 @@
 main {
   /* Removed flexbox centering for content */
   min-height: 100vh; /* Ensure main has enough height for absolute child */
-  padding-top: 100vh; /* Pushes subsequent content below the first viewport */
+  padding-top: 0; /* No longer needed, spacer handles the pushing */
   padding-bottom: 0; 
   position: relative; /* Crucial for absolute positioning of children */
+}
+
+#first-viewport-spacer {
+  height: 100vh; /* Occupies a full screen height in normal flow */
+  width: 100%;
 }
 
 main h1 {
