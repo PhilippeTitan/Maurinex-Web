@@ -62,9 +62,12 @@
             <!-- Left: Channel Protocol -->
             <div class="modal-sidebar">
                 <div class="modal-sidebar-header">
-                    <div class="modal-channel-icon" id="cfgIcon">🎮</div>
+                    <div class="icon-edit-wrapper">
+                        <div class="modal-channel-icon" id="cfgIcon">📡</div>
+                        <button class="icon-edit-badge" onclick="changeChannelIcon()" title="Change Emoji">✎</button>
+                    </div>
                     <div class="modal-sidebar-title-group">
-                        <h2 id="cfgName">Channel Name</h2>
+                        <input type="text" id="cfgNameInput" class="cfg-name-input" value="Channel Name">
                         <p class="text-gold">Technical Protocol</p>
                     </div>
                 </div>

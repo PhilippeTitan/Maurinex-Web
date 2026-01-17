@@ -66,6 +66,25 @@
 .channel-platforms { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; }
 .platform-tag { padding: 0.15rem 0.5rem; background: rgba(255, 255, 255, 0.05); border-radius: 4px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; color: #ff0000; }
 
+.mini-platform-pfp {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 133, 15, 0.3);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-platform-pfp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.5);
+}
+
 .channel-stats { display: flex; justify-content: space-between; width: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto; } /* Push stats to bottom */
 .stat-value { font-size: 0.9rem; font-weight: 900; color: #ffd700; }
 .stat-label { font-size: 0.6rem; color: #71717a; text-transform: uppercase; }
@@ -101,9 +120,57 @@
   width: 100%;
 }
 
-.modal-channel-icon { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0; }
-.modal-channel-name { font-size: 1.6rem; font-weight: 900; margin: 0; }
+.icon-edit-wrapper {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
 
+.icon-edit-badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #ffd700;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #000;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  transition: 0.3s;
+  z-index: 5;
+}
+
+.icon-edit-badge:hover {
+  transform: scale(1.2);
+  background: #fff;
+}
+
+.modal-channel-icon { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+
+.cfg-name-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 900;
+  width: 100%;
+  outline: none;
+  padding: 0.2rem 0;
+  transition: border-color 0.3s;
+}
+
+.cfg-name-input:focus {
+  border-color: #ffd700;
+}
+
+.modal-sidebar-title-group { flex: 1; }
 .modal-sidebar-title-group p { font-size: 0.75rem; margin-top: 0.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
 .host-owner-id {

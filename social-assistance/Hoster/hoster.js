@@ -36,7 +36,7 @@ window.createNewVirginChannel = () => {
 
 // --- HOSTER CONFIGURATION ---
 window.openHosterConfig = (name, icon, owner, acceptedContent) => {
-  document.getElementById('cfgName').textContent = name;
+  document.getElementById('cfgNameInput').value = name;
   document.getElementById('cfgIcon').textContent = icon;
   
   // Render Tags
@@ -49,6 +49,13 @@ window.openHosterConfig = (name, icon, owner, acceptedContent) => {
   generateEditableScheduler();
   document.getElementById('hostConfigModal').classList.add('active');
   document.body.style.overflow = 'hidden';
+};
+
+window.changeChannelIcon = () => {
+    const newEmoji = prompt("Enter a new emoji icon for your channel:", "📡");
+    if (newEmoji) {
+        document.getElementById('cfgIcon').textContent = newEmoji;
+    }
 };
 
 function createTagElement(text) {
@@ -195,12 +202,20 @@ function finalizeNewChannel() {
     const newCard = document.createElement('div');
     newCard.className = 'channel-card glass';
     
-    const name = document.getElementById('cfgName').textContent;
+    const name = document.getElementById('cfgNameInput').value;
     const icon = document.getElementById('cfgIcon').textContent;
     const owner = "@hostUser";
-    const accepted = ["Custom Set"];
+    
+    // Get currently linked platforms to show on card
+    const linkedPfps = document.querySelectorAll('#linkedPlatformsGrid .platform-pfp-frame:not(.empty)');
+    let platformHtml = "";
+    linkedPfps.forEach(frame => {
+        platformHtml += `<div class="mini-platform-pfp">${frame.innerHTML}</div>`;
+    });
 
-    newCard.onclick = () => openHosterConfig(name, icon, owner, accepted);
+    if(platformHtml === "") platformHtml = `<span class="platform-tag" style="color: #71717a;">No Platforms Linked</span>`;
+
+    newCard.onclick = () => openHosterConfig(name, icon, owner, ["Custom Set"]);
     
     newCard.innerHTML = `
         <div class="status-badge offline">OFFLINE</div>
@@ -209,7 +224,7 @@ function finalizeNewChannel() {
             <div class="channel-name">${name}</div>
         </div>
         <div class="channel-platforms">
-            <span class="platform-tag" style="color: #71717a;">Platforms Linked</span>
+            ${platformHtml}
         </div>
         <div class="channel-stats">
             <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
