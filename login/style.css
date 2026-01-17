@@ -12,6 +12,31 @@ body { /* Only override what's necessary for alignment, global style.css handles
   min-height: 100vh; /* Ensure body takes full height for centering */
 }
 
+/* Nav Back Pill - Specific to Login Page Header */
+.nav-back-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.nav-back-pill:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  transform: translateX(-2px);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
 /* Main container */
 .auth-container {
   position: relative;
