@@ -60,6 +60,52 @@ window.handleTagKey = (event) => {
     }
 };
 
+// --- LINKED PLATFORMS LOGIC ---
+window.togglePlatformInput = () => {
+    const box = document.getElementById('platformInputBox');
+    box.classList.toggle('active');
+    if(box.classList.contains('active')) {
+        document.getElementById('newPlatformUrl').focus();
+    }
+};
+
+window.handlePlatformKey = (event) => {
+    if(event.key === 'Enter') {
+        const input = document.getElementById('newPlatformUrl');
+        if(input.value.trim() !== "") {
+            fetchSimulatedPfp(input.value.trim());
+            input.value = "";
+            window.togglePlatformInput();
+        }
+    }
+};
+
+function fetchSimulatedPfp(url) {
+    const grid = document.getElementById('linkedPlatformsGrid');
+    
+    // Create new PFP frame
+    const frame = document.createElement('div');
+    frame.className = 'platform-pfp-frame';
+    
+    // Determine platform icon for simulation
+    let icon = '🔗';
+    if(url.includes('youtube')) icon = '🎬';
+    if(url.includes('tiktok')) icon = '📱';
+    if(url.includes('twitch')) icon = '🎮';
+
+    frame.innerHTML = `<span class="pfp-placeholder" style="color: #ffd700; opacity: 1;">${icon}</span>`;
+    frame.title = url; // Show link on hover
+    
+    // Add remove on right-click for management
+    frame.oncontextmenu = (e) => { e.preventDefault(); frame.remove(); };
+
+    grid.appendChild(frame);
+    
+    // Remove the "empty" placeholder if it exists
+    const empty = grid.querySelector('.empty');
+    if(empty) empty.remove();
+}
+
 let currentTargetDayColumn = null;
 
 function generateEditableScheduler() {

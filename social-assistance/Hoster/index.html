@@ -99,10 +99,22 @@
                     </div>
                 </div>
 
-                <div class="uplink-specs-box">
-                    <span class="spec-label">Server Specs</span>
-                    <div class="spec-row"><span>Ingest</span><strong>1080p / 60fps</strong></div>
-                    <div class="spec-row"><span>Bitrate</span><strong>8 Mbps</strong></div>
+                <div class="linked-platforms-box">
+                    <div class="section-header-row">
+                        <span class="spec-label">Linked Platforms</span>
+                        <button type="button" class="inline-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>
+                    </div>
+                    
+                    <div class="platform-link-input" id="platformInputBox">
+                        <input type="text" id="newPlatformUrl" placeholder="Paste Channel URL (YT/TikTok)..." onkeydown="handlePlatformKey(event)">
+                    </div>
+
+                    <div class="platforms-display-grid" id="linkedPlatformsGrid">
+                        <!-- Linked channel icons will appear here -->
+                        <div class="platform-pfp-frame empty">
+                            <span class="pfp-placeholder">?</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="price-config">
