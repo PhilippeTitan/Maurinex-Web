@@ -82,6 +82,7 @@ function generateScheduler(containerId, isInteractive) {
     col.className = 'calendar-day-column';
     
     const slotsCount = 6; // Standardize for visual consistency
+    let availableCount = 0;
     
     for (let i = 0; i < slotsCount; i++) {
       const startTime = 10 + i;
@@ -91,6 +92,10 @@ function generateScheduler(containerId, isInteractive) {
       const rand = Math.random();
       const status = rand > 0.6 ? 'available' : (rand > 0.3 ? 'rented' : 'private');
       
+      // Stage 1 (Interactive) logic: Only show available slots
+      if (isInteractive && status !== 'available') continue;
+      
+      availableCount++;
       const slot = document.createElement('div');
       slot.className = `time-slot-box ${status}`;
       slot.innerHTML = `
@@ -113,6 +118,14 @@ function generateScheduler(containerId, isInteractive) {
       
       col.appendChild(slot);
     }
+
+    if (isInteractive && availableCount === 0) {
+      const none = document.createElement('div');
+      none.className = 'none-label';
+      none.textContent = 'None';
+      col.appendChild(none);
+    }
+
     grid.appendChild(col);
   });
 }

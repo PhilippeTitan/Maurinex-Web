@@ -454,6 +454,16 @@
 
 .time-slot-box.private { opacity: 0.3; cursor: not-allowed; }
 
+.none-label {
+  font-size: 0.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #71717a;
+  text-align: center;
+  padding: 1rem 0;
+  opacity: 0.5;
+}
+
 .patch-legend { display: flex; gap: 1rem; margin-top: 1rem; justify-content: center; }
 .leg-item { font-size: 0.6rem; font-weight: 800; color: #52525b; display: flex; align-items: center; gap: 0.3rem; }
 .leg-item i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
