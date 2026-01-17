@@ -41,11 +41,22 @@ function createTagElement(text) {
     tagBox.appendChild(div);
 }
 
-window.addAcceptedTag = () => {
-    const input = document.getElementById('newTagInput');
-    if(input.value.trim() !== "") {
-        createTagElement(input.value.trim());
-        input.value = "";
+window.toggleTagInput = () => {
+    const container = document.getElementById('tagAdderCompact');
+    container.classList.toggle('active');
+    if(container.classList.contains('active')) {
+        document.getElementById('newTagInput').focus();
+    }
+};
+
+window.handleTagKey = (event) => {
+    if(event.key === 'Enter') {
+        const input = document.getElementById('newTagInput');
+        if(input.value.trim() !== "") {
+            createTagElement(input.value.trim());
+            input.value = "";
+            window.toggleTagInput(); // Hide after add
+        }
     }
 };
 

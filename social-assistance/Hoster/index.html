@@ -89,13 +89,13 @@
                 <div class="config-form-group">
                     <div class="accepted-content-wrapper">
                         <div class="info-icon-grey" data-tooltip="Contents Accepted">i</div>
+                        <button type="button" class="inline-add-btn" onclick="toggleTagInput()" title="Add Category">+</button>
                         <div class="tag-input-area" id="cfgAcceptedTags">
                             <!-- Tags with [x] to remove -->
                         </div>
                     </div>
-                    <div class="tag-adder">
-                        <input type="text" placeholder="Add category..." id="newTagInput">
-                        <button onclick="addAcceptedTag()">+</button>
+                    <div class="tag-adder-compact" id="tagAdderCompact">
+                        <input type="text" placeholder="Type category and press Enter..." id="newTagInput" onkeydown="handleTagKey(event)">
                     </div>
                 </div>
 
