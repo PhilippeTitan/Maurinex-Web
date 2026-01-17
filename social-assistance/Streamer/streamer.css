@@ -1,4 +1,4 @@
-/* Streamer Cockpit - Compact Grid & Modal Design */
+/* Streamer Cockpit - Compact & Modal Design */
 
 .dashboard-layout {
   background: #050505;
@@ -6,10 +6,11 @@
   min-height: 100vh;
 }
 
+/* Header & Nav */
 .dashboard-header {
-  padding: 1rem 2rem;
-  background: rgba(10, 10, 10, 0.8);
+  background: rgba(255, 255, 255, 0.03);
   border-bottom: 1px solid rgba(212, 133, 15, 0.2);
+  padding: 1.2rem 2.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -19,234 +20,180 @@
   z-index: 100;
 }
 
-.header-left { display: flex; align-items: center; gap: 3rem; }
-.portal-title { font-size: 1.2rem; font-weight: 900; text-transform: uppercase; font-style: italic; color: #ffd700; }
-
-.pill-nav { display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.03); padding: 0.3rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.05); }
-.nav-pill { background: transparent; border: none; padding: 0.4rem 0.8rem; border-radius: 50px; color: #71717a; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
-.nav-pill.active { background: rgba(212, 133, 15, 0.15); color: #ffd700; border: 1px solid rgba(212, 133, 15, 0.3); }
-
-.dashboard-content {
-  padding: 3rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+.portal-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-style: italic;
+  color: #ffd700;
+  text-shadow: 0 0 15px rgba(212, 133, 15, 0.3);
 }
 
+.pill-nav { display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.03); padding: 0.3rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.05); }
+.nav-pill { background: transparent; border: none; padding: 0.4rem 1.2rem; border-radius: 50px; color: #71717a; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+.nav-pill.active { background: rgba(212, 133, 15, 0.15); color: #ffd700; border: 1px solid rgba(212, 133, 15, 0.3); }
+
+.account-pill-mini { display: flex; align-items: center; gap: 0.75rem; background: rgba(255, 255, 255, 0.03); padding: 0.4rem 1rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.05); }
+.user-id { font-size: 0.7rem; font-weight: 800; color: #a1a1aa; }
+.user-avatar { width: 24px; height: 24px; border-radius: 50%; background: #ffd700; color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+
+.dashboard-content { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
 .view-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
 .view-header h2 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; color: #71717a; }
 
 /* 1. Compact Grid */
-.hosts-grid {
+.channels-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* SMALLER BOXES */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.5rem;
 }
 
-.host-box-compact {
+.channel-card {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.host-box-compact:hover {
+.channel-card:hover {
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(212, 133, 15, 0.3);
+  border-color: rgba(212, 133, 15, 0.4);
   transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
 }
 
-.host-status-mini {
+.status-badge {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-size: 0.5rem;
-  font-weight: 900;
+  top: 0.75rem;
+  right: 0.75rem;
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
+  font-size: 0.55rem;
+  font-weight: 900;
+  text-transform: uppercase;
 }
-.host-status-mini.live { background: #ef4444; color: #fff; }
-.host-status-mini.ready { background: #22c55e; color: #fff; }
-.host-status-mini.offline { background: #3f3f46; color: #a1a1aa; }
+.status-badge.live { background: #ef4444; color: #fff; }
+.status-badge.ready { background: #22c55e; color: #fff; }
+.status-badge.offline { background: #3f3f46; color: #a1a1aa; }
 
-.host-pfp-small {
+.channel-icon {
   width: 50px;
   height: 50px;
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 14px;
+  border: 1px solid rgba(212, 133, 15, 0.2);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   margin-bottom: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.host-info-compact h3 {
-  font-size: 1rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-}
+.channel-name { font-size: 1rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
 
-.platform-subs-mini { display: flex; gap: 0.3rem; justify-content: center; margin-bottom: 1.25rem; }
-.sub-pill { font-size: 0.55rem; font-weight: 900; padding: 0.1rem 0.4rem; border-radius: 3px; background: rgba(255, 255, 255, 0.05); }
-.sub-pill.tiktok { color: #ff0050; }
-.sub-pill.youtube { color: #ff0000; }
-.sub-pill.twitch { color: #9146ff; }
+.channel-platforms { display: flex; gap: 0.3rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.platform-tag { padding: 0.1rem 0.4rem; background: rgba(255, 255, 255, 0.05); border-radius: 4px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; }
+.platform-tag.youtube { color: #ff0000; }
+.platform-tag.tiktok { color: #ff0050; }
+.platform-tag.twitch { color: #9146ff; }
 
-.expand-btn {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  padding: 0.5rem;
-  border-radius: 10px;
-  font-size: 0.7rem;
-  font-weight: 800;
+.channel-stats {
   display: flex;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.stat-value { font-size: 0.8rem; font-weight: 900; color: #ffd700; }
+.stat-label { font-size: 0.55rem; color: #71717a; text-transform: uppercase; }
+
+/* 2. Modal (Wide Dashboard Style) */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  transition: 0.2s;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
 }
 
-.expand-btn svg { transform: rotate(180deg); transition: transform 0.3s; }
-.expand-btn:hover { background: #ffd700; color: #000; border-color: #ffd700; }
-.expand-btn:hover svg { transform: rotate(180deg) translateX(3px); }
+.modal-overlay.active { display: flex; }
 
-/* 2. Detailed Modal (Center Screen) */
-.detail-modal-card {
+.modal-card {
   background: #0a0a0a;
   border: 1px solid rgba(212, 133, 15, 0.3);
-  border-radius: 32px;
-  width: 95%;
-  max-width: 1000px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 1100px;
   max-height: 90vh;
-  position: relative;
   overflow-y: auto;
-  padding: 3rem;
+  position: relative;
   box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
 }
 
-.modal-close-top {
+.modal-close {
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
-  background: none;
+  background: rgba(255, 255, 255, 0.05);
   border: none;
-  color: #71717a;
-  font-size: 2rem;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.detail-modal-layout {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 4rem;
-}
-
-.detail-modal-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  padding-right: 2rem;
-}
-
-.detail-host-pfp {
-  width: 100px;
-  height: 100px;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  border: 1px solid rgba(212, 133, 15, 0.2);
-}
-
-.detail-modal-sidebar h2 { font-size: 1.8rem; font-weight: 900; margin-top: 0.5rem; }
-
-.host-specs-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-.spec-item { display: flex; flex-direction: column; gap: 0.2rem; }
-.spec-item span { font-size: 0.6rem; text-transform: uppercase; color: #52525b; font-weight: 800; }
-.spec-item strong { font-size: 0.9rem; color: #fff; }
-
-.price-summary-box {
-  margin-top: auto;
-  background: rgba(212, 133, 15, 0.1);
-  padding: 1.5rem;
-  border-radius: 20px;
-  border: 1px solid rgba(212, 133, 15, 0.2);
-}
-.price-summary-box .label { font-size: 0.65rem; font-weight: 900; color: #ffd700; text-transform: uppercase; display: block; margin-bottom: 0.25rem; }
-.price-summary-box .price { font-size: 1.5rem; font-weight: 900; }
-
-/* Modal Content (Scheduler) */
-.detail-modal-content { display: flex; flex-direction: column; gap: 3rem; }
-.detail-modal-content h3 { font-size: 1rem; font-weight: 900; text-transform: uppercase; color: #ffd700; margin-bottom: 1rem; }
-.section-desc { font-size: 0.85rem; color: #71717a; margin-bottom: 1.5rem; }
-
-.calendar-full {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-  padding: 1.5rem;
-  border-radius: 20px;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.grid-cell-full {
-  aspect-ratio: 1/1;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  font-weight: 900;
-  color: #22c55e;
-  cursor: pointer;
-  transition: 0.2s;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-.grid-cell-full.booked { color: #ef4444; background: rgba(239, 68, 68, 0.05); cursor: not-allowed; border: none; }
-.grid-cell-full:hover:not(.booked) { background: #ffd700; color: #000; transform: scale(1.1); }
-
-.patch-legend { display: flex; gap: 1.5rem; margin-top: 1rem; }
-.leg-item { font-size: 0.7rem; font-weight: 800; color: #52525b; display: flex; align-items: center; gap: 0.5rem; }
-.leg-item i.v { color: #22c55e; }
-.leg-item i.x { color: #ef4444; }
-
-/* Protocol Form */
-.patch-form { display: flex; flex-direction: column; gap: 1.5rem; }
-.input-group label { display: block; font-size: 0.65rem; font-weight: 900; color: #52525b; text-transform: uppercase; margin-bottom: 0.5rem; }
-.input-group input { width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); padding: 1.2rem; border-radius: 16px; color: #fff; outline: none; transition: 0.3s; }
-.input-group input:focus { border-color: #ffd700; box-shadow: 0 0 20px rgba(212, 133, 15, 0.1); }
-
-.commit-btn {
-  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
-  color: #000;
-  border: none;
-  padding: 1.25rem;
-  border-radius: 16px;
-  font-size: 1rem;
-  font-weight: 900;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.25rem;
   cursor: pointer;
   transition: 0.3s;
 }
-.commit-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(212, 133, 15, 0.3); }
+.modal-close:hover { background: #ffd700; color: #000; }
 
-/* Mobile Modal Tweak */
+.modal-content-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  padding: 3rem;
+}
+
+.modal-sidebar { border-right: 1px solid rgba(255, 255, 255, 0.05); padding-right: 2rem; }
+.modal-channel-icon { width: 100px; height: 100px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1.5rem; }
+.modal-channel-name { font-size: 1.8rem; font-weight: 900; margin-bottom: 0.5rem; }
+
+.specs-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; }
+.spec-item { display: flex; justify-content: space-between; padding: 0.75rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px; }
+.spec-label { font-size: 0.7rem; color: #71717a; text-transform: uppercase; font-weight: 700; }
+.spec-value { font-size: 0.8rem; color: #fff; font-weight: 800; }
+
+.price-box { background: rgba(212, 133, 15, 0.1); border: 1px solid rgba(212, 133, 15, 0.2); border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 2rem; }
+.price-label { font-size: 0.7rem; color: #ffd700; text-transform: uppercase; font-weight: 900; margin-bottom: 0.25rem; }
+.price-amount { font-size: 2.2rem; font-weight: 900; }
+
+/* Booking Side */
+.modal-main { display: flex; flex-direction: column; gap: 2rem; }
+.booking-section { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 2rem; }
+.booking-section h3 { font-size: 1rem; font-weight: 900; color: #ffd700; margin-bottom: 1rem; text-transform: uppercase; }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+.calendar-day { aspect-ratio: 1; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: 0.2s; }
+.calendar-day.available { color: #22c55e; }
+.calendar-day.available:hover { background: #ffd700; color: #000; transform: scale(1.1); }
+.calendar-day.booked { color: #ef4444; opacity: 0.3; cursor: not-allowed; }
+
+.patch-form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.form-input { width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; outline: none; }
+.form-input:focus { border-color: #ffd700; }
+
+.submit-btn { padding: 1.25rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); border: none; border-radius: 12px; color: #000; font-size: 0.9rem; font-weight: 900; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212, 133, 15, 0.3); }
+
+/* Mobile Adjustments */
 @media (max-width: 800px) {
-  .detail-modal-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .detail-modal-sidebar { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-right: 0; padding-bottom: 2rem; }
-  .detail-modal-card { padding: 2rem; }
+  .modal-content-grid { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+  .modal-sidebar { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-right: 0; padding-bottom: 2rem; }
+  .header-left { gap: 1rem; }
+  .portal-title { display: none; }
 }

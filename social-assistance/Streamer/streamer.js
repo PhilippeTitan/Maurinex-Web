@@ -1,7 +1,7 @@
-// Streamer Cockpit - Dashboard & Modal Logic
+// Streamer Portal - Dashboard & Modal Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Streamer Cockpit Modularized UI Initialized.');
+  console.log('Streamer Cockpit Revamp Initialized.');
 });
 
 // View Switching
@@ -14,67 +14,54 @@ window.switchView = (viewId) => {
   if (target) target.classList.add('active');
 };
 
-// Host Detail Modal Logic
-window.showHostDetails = (name, pfp, platforms) => {
-  document.getElementById('modalHostName').innerText = name;
-  document.getElementById('modalPfp').innerText = pfp;
-  document.getElementById('modalPlatforms').innerText = platforms;
+// Modal Logic
+window.openModal = (name, icon, platforms, followers, price) => {
+  document.getElementById('modalName').textContent = name;
+  document.getElementById('modalIcon').textContent = icon;
+  document.getElementById('modalPrice').textContent = price;
   
-  generateDetailedScheduler();
-  toggleHostModal(true);
-};
-
-window.toggleHostModal = (show) => {
-  const modal = document.getElementById('hostDetailModal');
-  if (!modal) return;
-
-  if (show) {
-    modal.style.display = 'flex';
-    setTimeout(() => modal.classList.add('active'), 10);
-    document.body.style.overflow = 'hidden';
-  } else {
-    modal.classList.remove('active');
-    setTimeout(() => modal.style.display = 'none', 400);
-    document.body.style.overflow = '';
-  }
-};
-
-// Generate high-detail scheduler inside modal
-function generateDetailedScheduler() {
-  const grid = document.getElementById('fullScheduler');
-  if (!grid) return;
-
-  grid.innerHTML = '';
-  
-  // Add Day Labels
-  ['M','T','W','T','F','S','S'].forEach(day => {
-    const d = document.createElement('div');
-    d.className = 'day-label-mini'; // Reuse existing mini style or keep consistent
-    d.style.marginBottom = '1rem';
-    d.innerText = day;
-    grid.appendChild(d);
+  // Render Platform Tags in Modal
+  const platContainer = document.getElementById('modalPlatforms');
+  platContainer.innerHTML = '';
+  platforms.forEach(p => {
+    const span = document.createElement('span');
+    span.className = `platform-tag ${p}`;
+    span.textContent = p.charAt(0).toUpperCase() + p.slice(1);
+    platContainer.appendChild(span);
   });
 
-  // Generate 35 cells (5 weeks)
-  for (let i = 0; i < 35; i++) {
+  generateCalendar();
+  document.getElementById('hostDetailModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+};
+
+window.closeModal = () => {
+  document.getElementById('hostDetailModal').classList.remove('active');
+  document.body.style.overflow = '';
+};
+
+function generateCalendar() {
+  const grid = document.getElementById('fullScheduler');
+  if (!grid) return;
+  grid.innerHTML = '';
+  
+  for (let i = 0; i < 21; i++) {
     const cell = document.createElement('div');
     const isBooked = Math.random() > 0.7;
-    cell.className = `grid-cell-full ${isBooked ? 'booked' : ''}`;
+    cell.className = `calendar-day ${isBooked ? 'booked' : 'available'}`;
     cell.innerText = isBooked ? '×' : '✓';
     
     if (!isBooked) {
       cell.onclick = () => {
-        document.querySelectorAll('.grid-cell-full').forEach(c => c.style.borderColor = '');
+        document.querySelectorAll('.calendar-day').forEach(c => c.style.borderColor = '');
         cell.style.borderColor = '#ffd700';
-        console.log('Detailed slot selected:', i);
       };
     }
-    
     grid.appendChild(cell);
   }
 }
 
 window.commitPatch = () => {
   alert('Mission Authorization code sent to Hoster. Connecting via SERVER bridge...');
-  toggleHostModal(false);
+  closeModal();
 };
