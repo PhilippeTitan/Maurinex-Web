@@ -22,7 +22,7 @@ main h1 {
   position: absolute; /* Replicate absolute centering */
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%); /* Centering trick */
+  transform: translate(-50%, calc(-50% + 31px)); /* Shift center down by 31px (half of 62px) */
   width: 90%; /* Maintain content width */
   max-width: 800px;
   display: flex; /* Maintain internal flex for H1 and #section-lead */
