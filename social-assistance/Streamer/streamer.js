@@ -51,52 +51,47 @@ window.closeModal = () => {
 };
 
 function generateDetailedScheduler() {
-  const container = document.getElementById('schedulerContent');
-  if (!container) return;
-  container.innerHTML = '';
+  const grid = document.getElementById('schedulerGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
   
-  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   
   days.forEach(day => {
-    const dayCol = document.createElement('div');
-    dayCol.className = 'day-column';
+    const col = document.createElement('div');
+    col.className = 'calendar-day-column';
     
-    dayCol.innerHTML = `
-      <div class="day-header">${day}</div>
-      <div class="windows-list"></div>
-    `;
+    // Simulate hoster-defined slots for each day
+    // Some days might have more boxes than others
+    const slotsCount = Math.floor(Math.random() * 5) + 3; // 3 to 8 slots
     
-    const list = dayCol.querySelector('.windows-list');
-    
-    // Generate some mock windows for each day
-    // We'll simulate some being available, some rented, some private
-    const mockWindows = [
-      { time: '09:00 - 11:00', status: 'available' },
-      { time: '12:00 - 15:00', status: Math.random() > 0.5 ? 'rented' : 'private' },
-      { time: '16:00 - 18:00', status: Math.random() > 0.3 ? 'available' : 'rented' },
-      { time: '20:00 - 22:00', status: 'available' }
-    ];
-
-    mockWindows.forEach(win => {
-      const winEl = document.createElement('div');
-      winEl.className = `time-window ${win.status}`;
-      winEl.innerHTML = `
-        <span class="window-time">${win.time}</span>
-        <span class="window-status">${win.status}</span>
+    for (let i = 0; i < slotsCount; i++) {
+      const startTime = 9 + i;
+      const endTime = startTime + 1;
+      const timeStr = `${startTime}:00 - ${endTime}:00`;
+      
+      const rand = Math.random();
+      const status = rand > 0.6 ? 'available' : (rand > 0.3 ? 'rented' : 'private');
+      
+      const slot = document.createElement('div');
+      slot.className = `time-slot-box ${status}`;
+      slot.innerHTML = `
+        <span class="slot-time">${timeStr}</span>
+        <span class="slot-status">${status}</span>
       `;
       
-      if (win.status === 'available') {
-        winEl.onclick = () => {
-          document.querySelectorAll('.time-window').forEach(w => w.style.borderColor = '');
-          winEl.style.borderColor = '#ffd700';
-          console.log(`Selected ${day} @ ${win.time}`);
+      if (status === 'available') {
+        slot.onclick = () => {
+          document.querySelectorAll('.time-slot-box').forEach(s => s.style.borderColor = '');
+          slot.style.borderColor = '#ffd700';
+          console.log(`Mission Window Selected: ${day} ${timeStr}`);
         };
       }
       
-      list.appendChild(winEl);
-    });
-
-    container.appendChild(dayCol);
+      col.appendChild(slot);
+    }
+    
+    grid.appendChild(col);
   });
 }
 

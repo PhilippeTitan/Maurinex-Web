@@ -176,11 +176,14 @@
             <div class="modal-main">
                 <div class="booking-section">
                     <h3>📅 Channel Scheduler</h3>
-                    <p class="section-desc">Select an available mission window below.</p>
+                    <p class="section-desc">Select a specific time window for your mission.</p>
                     
-                    <div class="detailed-scheduler-container">
-                        <div class="scheduler-day-row" id="schedulerContent">
-                            <!-- Populated by JS: Days and their specific time windows -->
+                    <div class="calendar-wrapper">
+                        <div class="calendar-grid-header">
+                            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                        </div>
+                        <div class="calendar-grid-body" id="schedulerGrid">
+                            <!-- Populated by JS: 7 columns of time-slot boxes -->
                         </div>
                     </div>
 
