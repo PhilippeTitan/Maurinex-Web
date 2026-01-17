@@ -1,30 +1,47 @@
 main {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Horizontally center content */
-  justify-content: center; /* Vertically center initial content block */
-  min-height: calc(100vh - 60px); /* Account for header height */
+  align-items: center;
+  justify-content: flex-start; /* Changed from center */
+  min-height: 100vh;
   padding-top: 0; 
   padding-bottom: 0; 
   position: relative;
 }
 
+/* Container for initial centered view (H1 + lead text) */
+.initial-view-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh; /* Takes full viewport */
+  width: 100%;
+}
+
 main h1 {
-  margin-top: 0; /* Reset top margin */
-  margin-bottom: 0.5rem; /* Reduced space to bring text closer */
+  margin-top: 0;
+  margin-bottom: 0.5rem;
   position: relative;
   z-index: 2;
 }
 
 /* Base styles for the text blocks */
 .scroll-fade-section {
-  width: 100%; /* Ensure sections take full width within parent */
-  max-width: none; /* Let initial-view-content control max-width */
-  margin: 0 auto; /* Remove margin, controlled by initial-view-content or padding-bottom */
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
   text-align: center;
 }
 
-#section-about { /* Styles specifically for the About Us section content */
+/* Lead text (Services That Reflect) stays in initial view */
+#section-lead .fade-text {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  line-height: 1.4;
+}
+
+/* About section styles */
+#section-about {
   background: rgba(255,255,255,0.02);
   border: 1px solid rgba(212,133,15,0.04);
   padding: 1.6rem 1.75rem;
@@ -32,33 +49,35 @@ main h1 {
   box-shadow: 0 18px 48px rgba(0,0,0,0.55);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  width: fit-content; /* Shrink-wrap the content */
-  margin: 0 auto; /* Horizontally center, but let margin-top control vertical position */
-  margin-top: 100vh; /* Push About Us section down by one viewport height */
-  text-align: left; /* Keep text aligned left within its new width */
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto;
+  margin-top: 50vh; /* Space from initial view */
+  margin-bottom: 4rem; /* Bottom spacing */
+  text-align: left;
 }
 
 #section-about .accent-bar { 
-  height:4px; 
-  width:72px; 
-  background: linear-gradient(90deg,#ffd700,#ff8c00); 
-  border-radius:3px; 
-  margin-bottom:0.9rem; 
+  height: 4px; 
+  width: 72px; 
+  background: linear-gradient(90deg, #ffd700, #ff8c00); 
+  border-radius: 3px; 
+  margin-bottom: 0.9rem; 
   box-shadow: 0 8px 20px rgba(212,133,15,0.08); 
-  margin-left: auto; /* Center accent bar in left-aligned text */
+  margin-left: auto;
   margin-right: auto;
 }
 
 #section-about .fade-text {
   color: #e8d48a;
-  font-size: 1.05rem; /* Specific font size for about text */
+  font-size: 1.05rem;
   line-height: 1.78;
   letter-spacing: 0.2px;
-  margin: 0 auto; /* Center the text block */
-  max-width: 70ch; /* Control line length (approx 10-12 words) */
+  margin: 0 auto;
+  max-width: 70ch;
   font-weight: 400;
-  filter: blur(8px); /* Start blurred */
-  opacity: 0;        /* Start invisible */
+  filter: blur(8px);
+  opacity: 0;
   transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
               opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -80,15 +99,15 @@ main h1 {
 }
 
 /* Media Queries for mobile responsiveness */
-@media (max-width: 600px) {
+ @media (max-width: 600px) {
   #section-about {
-    width: calc(100% - 2.4rem); /* Adjust width for mobile */
-    padding: 1.1rem 1.2rem; /* Adjust padding for mobile */
+    width: calc(100% - 2.4rem);
+    padding: 1.1rem 1.2rem;
   }
   #section-about .fade-text {
-    font-size: 0.98rem; /* Adjust font size for mobile */
+    font-size: 0.98rem;
   }
   #section-about .fade-text::first-letter {
-    font-size: 2.6rem; /* Adjust first letter size for mobile */
+    font-size: 2.6rem;
   }
 }
