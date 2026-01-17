@@ -6,42 +6,94 @@
   min-height: 100vh;
 }
 
-/* Header & Nav */
-.dashboard-header {
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(212, 133, 15, 0.2);
-  padding: 1.2rem 2.5rem;
-  display: flex;
+/* Header Integration */
+.page-streamer .site-header {
   justify-content: space-between;
-  align-items: center;
-  backdrop-filter: blur(15px);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  padding: 0 2rem;
+  height: 70px;
 }
 
-.portal-title {
-  font-size: 1.4rem;
+.page-streamer .brand {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.portal-label {
+  font-size: 0.9rem;
   font-weight: 900;
   text-transform: uppercase;
+  color: #fff;
+  opacity: 0.4;
+  letter-spacing: 2px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 1.5rem;
   font-style: italic;
-  color: #ffd700;
-  text-shadow: 0 0 15px rgba(212, 133, 15, 0.3);
 }
 
-.pill-nav { display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.03); padding: 0.3rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.05); }
-.nav-pill { background: transparent; border: none; padding: 0.4rem 1.2rem; border-radius: 50px; color: #71717a; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
-.nav-pill.active { background: rgba(212, 133, 15, 0.15); color: #ffd700; border: 1px solid rgba(212, 133, 15, 0.3); }
+.page-streamer .site-nav {
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.3rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
 
-.account-pill-mini { display: flex; align-items: center; gap: 0.75rem; background: rgba(255, 255, 255, 0.03); padding: 0.4rem 1rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.05); }
+.nav-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  color: #71717a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-pill:hover {
+  color: #fff;
+}
+
+.nav-pill.active {
+  background: rgba(212, 133, 15, 0.15);
+  color: #ffd700;
+  border-color: rgba(212, 133, 15, 0.3);
+  box-shadow: 0 0 15px rgba(212, 133, 15, 0.2);
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.account-pill-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
 .user-id { font-size: 0.7rem; font-weight: 800; color: #a1a1aa; }
 .user-avatar { width: 24px; height: 24px; border-radius: 50%; background: #ffd700; color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
 
-.dashboard-content { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
-.view-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
-.view-header h2 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; color: #71717a; }
+.back-pill {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
 
-/* 1. Compact Grid */
+.back-pill:hover {
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+/* Discovery Grid */
 .channels-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
