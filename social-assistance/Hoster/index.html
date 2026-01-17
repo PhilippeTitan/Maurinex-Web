@@ -72,7 +72,7 @@
         </div>
 
         <!-- "Become a Hoster" CTA -->
-        <button class="add-hoster-card" onclick="alert('Onboarding logic will be implemented here')">
+        <button class="add-hoster-card" onclick="toggleOnboarding(true)">
           <div class="add-icon">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 5v14M5 12h14"/>
@@ -87,6 +87,44 @@
       </div>
     </section>
   </main>
+
+  <!-- Onboarding Overlay (Portal Entrance) -->
+  <div id="onboardingOverlay" class="onboarding-overlay">
+    <div class="onboarding-card">
+      <button class="close-onboarding" onclick="toggleOnboarding(false)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Back to Marketplace
+      </button>
+
+      <header class="onboarding-header">
+        <h2 data-i18n="social.start_hosting">Start Hosting</h2>
+        <p class="onboarding-lead">
+          To list your channel, we need to verify your technical setup and audience metrics. 
+          The <span class="text-gold">SERVER</span> will guide the technical patch.
+        </p>
+      </header>
+
+      <div class="steps-grid">
+        <div class="step-card active">
+          <span class="step-num">Step 1</span>
+          <h4>Connect Platform</h4>
+          <p>Link your TikTok, YT, or FB channel for automated verification.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 2</span>
+          <h4>Set Availability</h4>
+          <p>Define your weekly slots in our managed grid system.</p>
+        </div>
+      </div>
+
+      <div class="onboarding-actions">
+        <button class="primary-gold-btn" onclick="startRegistration()">Continue to Registration</button>
+        <p class="terms-note">By clicking continue, you agree to the manager's streaming protocols.</p>
+      </div>
+    </div>
+  </div>
 
   <div class="account-selector" id="accountSelector">
     <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="window.location.href='/login/'" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
