@@ -300,8 +300,6 @@
   }
 
   function populateNavigation() {
-    if (document.body.classList.contains('page-login')) return; // Skip for login page to keep custom back button
-    
     const currentPage = getCurrentPageFileName();
     const currentLang = window.getSavedLang() || 'en';
     const translations = window.MaurinexTranslations.translations[currentLang];
@@ -399,7 +397,6 @@
 // Ensure the current page's nav link is hidden (fallback if CSS doesn't apply)
 (function(){
   function hideCurrentNavLink(){
-    if (document.body.classList.contains('page-login')) return; // Skip for login page
     try{
       const nav = document.querySelector('.site-nav');
       if(!nav) return;
