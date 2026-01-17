@@ -4,10 +4,13 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Management Cockpit Initialized.');
 });
 
+let isCreatingNewChannel = false; // Track if we are in "New" or "Edit" mode
+
 // Modal Controls
 window.closeModal = (id) => {
   document.getElementById(id).classList.remove('active');
   document.body.style.overflow = '';
+  isCreatingNewChannel = false; // Reset flag on close
 };
 
 window.toggleOnboarding = (show) => {
@@ -16,10 +19,9 @@ window.toggleOnboarding = (show) => {
     else el.classList.remove('active');
 };
 
+// --- CHANNEL CREATION FLOW ---
 window.createNewVirginChannel = () => {
-    const grid = document.getElementById('mainChannelsGrid');
-    const newCard = document.createElement('div');
-    newCard.className = 'channel-card glass';
+    isCreatingNewChannel = true;
     
     // Virgin State Data
     const name = "Untitled Channel";
@@ -27,30 +29,9 @@ window.createNewVirginChannel = () => {
     const owner = "@hostUser";
     const accepted = ["All Content"];
 
-    newCard.onclick = () => openHosterConfig(name, icon, owner, accepted);
-    
-    newCard.innerHTML = `
-        <div class="status-badge offline">OFFLINE</div>
-        <div class="channel-card-header">
-            <div class="channel-icon">${icon}</div>
-            <div class="channel-name">${name}</div>
-        </div>
-        <div class="channel-platforms">
-            <span class="platform-tag" style="color: #71717a;">No Platforms Linked</span>
-        </div>
-        <div class="channel-stats">
-            <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
-            <div class="stat"><div class="stat-value">Pending</div><div class="stat-label">Uplink</div></div>
-        </div>
-    `;
-
-    // Insert at beginning, before the "Add Channel" button
-    grid.insertBefore(newCard, grid.firstChild);
-    
-    // Auto-open config for the fresh channel
+    // Open config modal directly with virgin data
     openHosterConfig(name, icon, owner, accepted);
-    
-    console.log('Virgin channel spawned and config opened.');
+    console.log('Opening configuration for a new virgin channel...');
 };
 
 // --- HOSTER CONFIGURATION ---
@@ -77,6 +58,14 @@ function createTagElement(text) {
     div.innerHTML = `${text} <span class="tag-remove" onclick="this.parentElement.remove()">×</span>`;
     tagBox.appendChild(div);
 }
+
+window.addAcceptedTag = () => {
+    const input = document.getElementById('newTagInput');
+    if(input.value.trim() !== "") {
+        createTagElement(input.value.trim());
+        input.value = "";
+    }
+};
 
 window.toggleTagInput = () => {
     const container = document.getElementById('tagAdderCompact');
@@ -119,19 +108,15 @@ window.handlePlatformKey = (event) => {
 
 function fetchSimulatedPfp(url) {
     const grid = document.getElementById('linkedPlatformsGrid');
-    
-    // Create new PFP frame
     const frame = document.createElement('div');
     frame.className = 'platform-pfp-frame';
     
-    // Extract domain for a real-ish icon look
     let domain = "link";
     try {
         const urlObj = new URL(url.startsWith('http') ? url : `https://${url}`);
         domain = urlObj.hostname;
     } catch(e) { domain = url; }
 
-    // Use Google's favicon service for a "real pfp" feel
     const iconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
 
     frame.innerHTML = `
@@ -144,6 +129,7 @@ function fetchSimulatedPfp(url) {
     grid.insertBefore(frame, addBtn);
 }
 
+// --- SCHEDULER LOGIC ---
 let currentTargetDayColumn = null;
 
 function generateEditableScheduler() {
@@ -158,8 +144,6 @@ function generateEditableScheduler() {
     col.className = 'calendar-day-column';
     col.id = `col-${day}`;
     
-    // Header for internal reference if needed
-    // Add (+) button at the top of each day
     const addBtn = document.createElement('button');
     addBtn.className = 'add-slot-btn';
     addBtn.innerHTML = '+';
@@ -192,13 +176,47 @@ window.saveTimeSlot = () => {
         <span class="slot-status">${status === 'available' ? 'Free' : 'Private'}</span>
     `;
 
-    // Append after the add button
     col.appendChild(slot);
-    
     closeModal('timeSlotModal');
 };
 
+// --- FINAL SAVE ---
 window.saveHosterConfig = () => {
-    alert('Channel Protocol and Availability Map synchronized with SERVER.');
+    if (isCreatingNewChannel) {
+        finalizeNewChannel();
+    }
+    
+    alert('Channel Configuration Synchronized with SERVER.');
     closeModal('hostConfigModal');
 };
+
+function finalizeNewChannel() {
+    const grid = document.getElementById('mainChannelsGrid');
+    const newCard = document.createElement('div');
+    newCard.className = 'channel-card glass';
+    
+    const name = document.getElementById('cfgName').textContent;
+    const icon = document.getElementById('cfgIcon').textContent;
+    const owner = "@hostUser";
+    const accepted = ["Custom Set"];
+
+    newCard.onclick = () => openHosterConfig(name, icon, owner, accepted);
+    
+    newCard.innerHTML = `
+        <div class="status-badge offline">OFFLINE</div>
+        <div class="channel-card-header">
+            <div class="channel-icon">${icon}</div>
+            <div class="channel-name">${name}</div>
+        </div>
+        <div class="channel-platforms">
+            <span class="platform-tag" style="color: #71717a;">Platforms Linked</span>
+        </div>
+        <div class="channel-stats">
+            <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
+            <div class="stat"><div class="stat-value">Pending</div><div class="stat-label">Uplink</div></div>
+        </div>
+    `;
+
+    grid.insertBefore(newCard, grid.firstChild);
+    console.log('New channel finalized and added to grid.');
+}
