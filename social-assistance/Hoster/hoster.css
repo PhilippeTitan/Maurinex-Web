@@ -81,6 +81,7 @@
   gap: 1rem;
   cursor: pointer;
   transition: 0.3s;
+  min-height: 200px; /* Force consistent size */
 }
 .add-channel-card:hover { border-color: #ffd700; background: rgba(212, 133, 15, 0.05); }
 .add-icon { font-size: 2rem; color: #ffd700; }
