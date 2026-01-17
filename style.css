@@ -241,6 +241,19 @@ footer {
   justify-content: flex-start;
 }
 
+/* Account Selector - Next to Language Selector */
+.account-selector {
+  position: fixed; /* STAY VISIBLE ON SCROLL */
+  right: calc(1.5rem + 48px + 0.5rem); /* Position next to lang-selector (lang-btn width + gap) */
+  top: 1rem;
+  z-index: 2500; /* Above everything */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.account-selector button#accountToggle,
 .lang-selector button#langToggle {
   position: relative;
   width: 48px; /* Slightly more compact for header */
@@ -256,6 +269,7 @@ footer {
   z-index: 10;
 }
 
+.account-selector button#accountToggle::before,
 .lang-selector button#langToggle::before {
   content: '';
   position: absolute;
@@ -267,6 +281,7 @@ footer {
   pointer-events: none;
 }
 
+.account-selector button#accountToggle::after,
 .lang-selector button#langToggle::after {
   content: '';
   position: absolute;
@@ -275,6 +290,15 @@ footer {
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   transition: all 0.3s ease;
   z-index: 2;
+}
+
+.account-selector button#accountToggle svg {
+  position: relative;
+  z-index: 10;
+  width: 24px;
+  height: 24px;
+  color: #ff8c00; /* Golden color for the icon */
+  filter: drop-shadow(0 0 5px rgba(255,140,0,0.5));
 }
 
 .lang-selector button#langToggle span {
@@ -288,6 +312,7 @@ footer {
   pointer-events: none;
 }
 
+.account-selector button#accountToggle:hover,
 .lang-selector button#langToggle:hover { transform: scale(1.1); }
 
 .lang-dropdown { 
