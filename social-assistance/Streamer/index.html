@@ -33,7 +33,7 @@
         <!-- View: Discovery Grid -->
         <section id="discoveryView" class="dashboard-view active">
             <div class="view-header">
-                <h2>Verified Channels</h2>
+                <h2>Hosts Available</h2>
                 <div class="platform-filters">
                     <button class="chip active">All</button>
                     <button class="chip">TikTok</button>
@@ -41,67 +41,140 @@
                 </div>
             </div>
 
-            <div class="uplink-grid">
-                <!-- Node 1 -->
-                <div class="uplink-node glass">
-                    <div class="node-header">
-                        <div class="platform-tag tiktok">TikTok</div>
-                        <div class="node-status live">LIVE</div>
-                    </div>
-                    <div class="node-body">
-                        <div class="node-avatar">🔥</div>
-                        <div class="node-info">
+            <div class="hosts-grid">
+                <!-- Host Box 1 -->
+                <div class="host-box glass">
+                    <div class="host-box-header">
+                        <div class="host-pfp">🔥</div>
+                        <div class="host-basic-info">
                             <h3>The Daily Buzz</h3>
-                            <p>120k Followers • 4k Avg Viewers</p>
+                            <div class="platform-subs">
+                                <span class="sub-pill tiktok">120k</span>
+                                <span class="sub-pill youtube">45k</span>
+                            </div>
+                        </div>
+                        <div class="host-status live">LIVE</div>
+                    </div>
+                    
+                    <div class="host-scheduler-preview">
+                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
+                        <div class="mini-grid-view">
+                            <!-- JS will populate these -->
                         </div>
                     </div>
-                    <div class="node-specs">
-                        <div class="spec"><span>Bitrate</span><strong>8Mbps</strong></div>
-                        <div class="spec"><span>Res</span><strong>1080p</strong></div>
-                    </div>
-                    <div class="node-footer">
-                        <span class="rate">$15 <small>/ 30m</small></span>
-                        <button class="patch-btn" onclick="showPatchConfig('The Daily Buzz')">INITIATE PATCH</button>
+
+                    <div class="host-box-footer">
+                        <div class="rate-box">
+                            <span class="label">Rate</span>
+                            <span class="value">$15<small>/30m</small></span>
+                        </div>
+                        <button class="action-btn" onclick="showPatchConfig('The Daily Buzz')">Initiate Patch</button>
                     </div>
                 </div>
 
-                <!-- Node 2 -->
-                <div class="uplink-node glass">
-                    <div class="node-header">
-                        <div class="platform-tag youtube">YouTube</div>
-                        <div class="node-status ready">READY</div>
-                    </div>
-                    <div class="node-body">
-                        <div class="node-avatar">⚡</div>
-                        <div class="node-info">
+                <!-- Host Box 2 -->
+                <div class="host-box glass">
+                    <div class="host-box-header">
+                        <div class="host-pfp">⚡</div>
+                        <div class="host-basic-info">
                             <h3>Tech Talk Live</h3>
-                            <p>45k Subs • High Engagement</p>
+                            <div class="platform-subs">
+                                <span class="sub-pill youtube">85k</span>
+                                <span class="sub-pill twitch">12k</span>
+                            </div>
+                        </div>
+                        <div class="host-status ready">READY</div>
+                    </div>
+                    
+                    <div class="host-scheduler-preview">
+                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
+                        <div class="mini-grid-view">
+                            <!-- JS will populate these -->
                         </div>
                     </div>
-                    <div class="node-specs">
-                        <div class="spec"><span>Bitrate</span><strong>12Mbps</strong></div>
-                        <div class="spec"><span>Res</span><strong>4K</strong></div>
+
+                    <div class="host-box-footer">
+                        <div class="rate-box">
+                            <span class="label">Rate</span>
+                            <span class="value">$30<small>/30m</small></span>
+                        </div>
+                        <button class="action-btn" onclick="showPatchConfig('Tech Talk Live')">Initiate Patch</button>
                     </div>
-                    <div class="node-footer">
-                        <span class="rate">$30 <small>/ 30m</small></span>
-                        <button class="patch-btn" onclick="showPatchConfig('Tech Talk Live')">INITIATE PATCH</button>
+                </div>
+
+                <!-- Host Box 3 -->
+                <div class="host-box glass">
+                    <div class="host-box-header">
+                        <div class="host-pfp">🎮</div>
+                        <div class="host-basic-info">
+                            <h3>Pro Gamer Hub</h3>
+                            <div class="platform-subs">
+                                <span class="sub-pill twitch">200k</span>
+                            </div>
+                        </div>
+                        <div class="host-status offline">OFFLINE</div>
+                    </div>
+                    
+                    <div class="host-scheduler-preview">
+                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
+                        <div class="mini-grid-view">
+                            <!-- JS will populate these -->
+                        </div>
+                    </div>
+
+                    <div class="host-box-footer">
+                        <div class="rate-box">
+                            <span class="label">Rate</span>
+                            <span class="value">$20<small>/30m</small></span>
+                        </div>
+                        <button class="action-btn" onclick="showPatchConfig('Pro Gamer Hub')">Initiate Patch</button>
+                    </div>
+                </div>
+
+                <!-- Host Box 4 -->
+                <div class="host-box glass">
+                    <div class="host-box-header">
+                        <div class="host-pfp">💎</div>
+                        <div class="host-basic-info">
+                            <h3>Luxury Lifestyle</h3>
+                            <div class="platform-subs">
+                                <span class="sub-pill instagram">500k</span>
+                                <span class="sub-pill tiktok">1M</span>
+                            </div>
+                        </div>
+                        <div class="host-status ready">READY</div>
+                    </div>
+                    
+                    <div class="host-scheduler-preview">
+                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
+                        <div class="mini-grid-view">
+                            <!-- JS will populate these -->
+                        </div>
+                    </div>
+
+                    <div class="host-box-footer">
+                        <div class="rate-box">
+                            <span class="label">Rate</span>
+                            <span class="value">$100<small>/30m</small></span>
+                        </div>
+                        <button class="action-btn" onclick="showPatchConfig('Luxury Lifestyle')">Initiate Patch</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- View: History (Placeholder) -->
+        <!-- View: History -->
         <section id="historyView" class="dashboard-view">
             <div class="empty-state">
-                <p>No previous uplinks found in your mission log.</p>
+                <p>No previous mission logs found.</p>
             </div>
         </section>
     </main>
   </div>
 
-  <!-- Patch Configuration Modal (Booking) -->
+  <!-- Patch Modal remains similar but styled to match -->
   <div id="patchModal" class="onboarding-overlay">
-    <div class="patch-config-card">
+    <div class="patch-config-card glass">
         <header class="patch-header">
             <div class="patch-title-group">
                 <span class="patch-label">Mission Configuration</span>
@@ -113,9 +186,7 @@
         <div class="patch-workspace">
             <div class="patch-col">
                 <h3>Availability Window</h3>
-                <div class="calendar-mini glass" id="patchCalendar">
-                    <!-- Grid generated by JS -->
-                </div>
+                <div class="calendar-mini glass" id="patchCalendar"></div>
                 <div class="patch-legend">
                     <span class="leg-item"><i class="v"></i> Available</span>
                     <span class="leg-item"><i class="x"></i> Rented</span>
@@ -132,13 +203,6 @@
                     <div class="input-group">
                         <label>Mission Title</label>
                         <input type="text" placeholder="Title for the hoster's audience" required>
-                    </div>
-                    <div class="bridge-flow">
-                        <div class="flow-step">SOURCE</div>
-                        <div class="flow-arrow">➔</div>
-                        <div class="flow-step server">SERVER</div>
-                        <div class="flow-arrow">➔</div>
-                        <div class="flow-step">UPLINK</div>
                     </div>
                     <button type="submit" class="commit-btn">COMMIT & ESTABLISH UPLINK</button>
                 </form>

@@ -1,33 +1,46 @@
-// Streamer Portal - Dashboard Logic
+// Streamer Cockpit - Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Streamer Cockpit initialized.');
+  console.log('Streamer Cockpit Revamp Initialized.');
+  populateMiniSchedulers();
   generatePatchCalendar();
 });
 
-// View Switching Logic
+// View Switching
 window.switchView = (viewId) => {
-  // Update Buttons
   document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.remove('active'));
   event.currentTarget.classList.add('active');
 
-  // Update Views
   document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
-  const targetView = document.getElementById(`${viewId}View`);
-  if (targetView) targetView.classList.add('active');
+  const target = document.getElementById(`${viewId}View`);
+  if (target) target.classList.add('active');
 };
 
+// Populate Mini Schedulers in Host Boxes
+function populateMiniSchedulers() {
+  const containers = document.querySelectorAll('.mini-grid-view');
+  containers.forEach(container => {
+    container.innerHTML = '';
+    // Generate 28 mini cells (representing a simplified grid)
+    for (let i = 0; i < 28; i++) {
+      const cell = document.createElement('div');
+      const state = Math.random() > 0.7 ? 'x' : 'v';
+      cell.className = `m-cell ${state}`;
+      container.appendChild(cell);
+    }
+  });
+}
+
 // Patch Modal Logic
-window.showPatchConfig = (hostName) => {
-  const target = document.getElementById('patchTargetHost');
-  if (target) target.innerText = hostName;
+window.showPatchConfig = (name) => {
+  const title = document.getElementById('patchTargetHost');
+  if (title) title.innerText = name;
   togglePatchModal(true);
 };
 
 window.togglePatchModal = (show) => {
   const modal = document.getElementById('patchModal');
   if (!modal) return;
-
   if (show) {
     modal.style.display = 'flex';
     setTimeout(() => modal.classList.add('active'), 10);
@@ -40,16 +53,7 @@ window.togglePatchModal = (show) => {
 function generatePatchCalendar() {
   const grid = document.getElementById('patchCalendar');
   if (!grid) return;
-
   grid.innerHTML = '';
-  // Add Day Labels
-  ['M','T','W','T','F','S','S'].forEach(day => {
-    const d = document.createElement('div');
-    d.className = 'day-label-mini';
-    d.innerText = day;
-    grid.appendChild(d);
-  });
-
   for (let i = 0; i < 28; i++) {
     const cell = document.createElement('div');
     const isBooked = Math.random() > 0.8;
