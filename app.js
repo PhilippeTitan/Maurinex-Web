@@ -93,6 +93,13 @@
               }
           });
 
+          document.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{
+              const key = el.getAttribute('data-i18n-aria-label');
+              if (translations && translations[key]) {
+                  el.setAttribute('aria-label', translations[key]);
+              }
+          });
+
             // ensure brand accents remain wrapped after language changes
             const brand = document.querySelector('.h1-brand');
             if (brand && !brand.querySelector('.accent-letter')){
