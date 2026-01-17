@@ -1,260 +1,120 @@
-/* Social Assistance Hub - Marketplace Styles */
+/* Shared Social Assistance Layouts */
 
 main {
-  padding: 6rem 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 6rem 1rem;
+  gap: 3rem;
 }
 
-/* 1. Intro Card Refinement */
+/* Intro Card (Glassmorphism) */
 .intro-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(212, 133, 15, 0.15);
-  padding: 3rem 2rem;
-  border-radius: 24px;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  max-width: 800px;
+  width: 100%;
   text-align: center;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-  animation: fadeInDown 0.8s ease-out;
-}
-
-.intro-card .accent-bar {
-  height: 4px;
-  width: 80px;
-  background: linear-gradient(90deg, #ffd700, #ff8c00);
-  border-radius: 2px;
-  margin: 0 auto 2rem auto;
-}
-
-.intro-card h1 {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  margin-bottom: 1.5rem;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-}
-
-.intro-text {
-  color: #e4e4e7;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  max-width: 700px;
-  margin: 0 auto;
-  opacity: 0.8;
-}
-
-.text-gold { color: #ffd700; font-weight: 700; }
-
-/* 2. Marketplace Layout */
-.marketplace-container {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.marketplace-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  padding-bottom: 1rem;
-}
-
-.marketplace-header h2 {
-  font-size: 1.5rem;
-  color: #ffd700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 800;
-}
-
-.marketplace-filters {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.filter-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.4rem 1rem;
-  border-radius: 8px;
-  color: #a1a1aa;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.filter-btn.active, .filter-btn:hover {
-  background: rgba(212, 133, 15, 0.15);
-  border-color: #ffd700;
-  color: #fff;
-}
-
-/* 3. Marketplace Grid */
-.marketplace-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-/* 4. Hoster Card */
-.hoster-card {
-  background: rgba(20, 20, 20, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
   overflow: hidden;
 }
 
-.hoster-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(212, 133, 15, 0.4);
-  background: rgba(25, 25, 25, 0.8);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+.intro-card .accent-bar {
+  height: 4px;
+  width: 60px;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  border-radius: 2px;
+  margin: 0 auto 1.5rem auto;
 }
 
-.card-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.65rem;
-  font-weight: 900;
+.intro-card h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   letter-spacing: 1px;
-  padding: 0.3rem 0.75rem;
-  border-radius: 50px;
-  width: fit-content;
 }
 
-.card-status.live { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
-.card-status.offline { background: rgba(161, 161, 170, 0.1); color: #a1a1aa; }
-
-.pulse-dot {
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-  border-radius: 50%;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.8); opacity: 0.4; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-.hoster-icon {
-  font-size: 2.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  width: 64px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.hoster-info h3 {
-  font-size: 1.2rem;
-  color: #fff;
-  margin-bottom: 0.25rem;
-}
-
-.hoster-meta {
-  color: #71717a;
-  font-size: 0.85rem;
-}
-
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.price-tag {
-  color: #ffd700;
-  font-weight: 800;
+.intro-text {
+  color: #e4e4e7;
   font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.9;
 }
 
-.price-tag small {
-  font-size: 0.7rem;
-  opacity: 0.6;
+/* Hub Role Selector (The Two Pills) */
+.role-selector {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.view-grid-btn {
-  background: #fff;
-  color: #000;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 10px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.view-grid-btn:hover { background: #ffd700; transform: scale(1.05); }
-.view-grid-btn.inactive { background: rgba(255, 255, 255, 0.05); color: #52525b; cursor: not-allowed; }
-
-/* 5. Add Your Channel Card (Dashed) */
-.add-hoster-card {
-  background: transparent;
-  border: 2px dashed rgba(212, 133, 15, 0.2);
-  border-radius: 24px;
-  padding: 2rem;
+.role-pill {
+  flex: 1;
+  min-width: 300px;
+  background: rgba(10, 10, 10, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 3rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  color: #a1a1aa;
   text-align: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  gap: 1.5rem;
 }
 
-.add-hoster-card:hover {
+.role-pill:hover {
+  background: rgba(212, 133, 15, 0.08);
   border-color: #ffd700;
-  background: rgba(212, 133, 15, 0.03);
-  color: #ffd700;
-  transform: scale(1.02);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 133, 15, 0.2);
 }
 
-.add-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.role-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
+  transition: transform 0.3s ease;
 }
 
-.add-icon svg { width: 24px; height: 24px; }
-
-.add-text h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.2rem; }
-.add-text p { font-size: 0.8rem; opacity: 0.7; }
-
-/* Animations */
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
+.role-content h2 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
 }
 
-/* Mobile Tweak */
-@media (max-width: 600px) {
-  .marketplace-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .marketplace-grid { grid-template-columns: 1fr; }
+.role-pill:hover .role-content h2 { color: #ffd700; }
+
+.role-content p {
+  color: #a1a1aa;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Mobile Tweak for Hub */
+@media (max-width: 768px) {
+  .role-pill {
+    min-width: 100%;
+    padding: 2rem;
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+  }
 }
