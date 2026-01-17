@@ -45,6 +45,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-height: 230px; /* Standardize height */
 }
 
 .channel-card-header {
@@ -65,7 +66,7 @@
 .channel-platforms { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; }
 .platform-tag { padding: 0.15rem 0.5rem; background: rgba(255, 255, 255, 0.05); border-radius: 4px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; color: #ff0000; }
 
-.channel-stats { display: flex; justify-content: space-between; width: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.channel-stats { display: flex; justify-content: space-between; width: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto; } /* Push stats to bottom */
 .stat-value { font-size: 0.9rem; font-weight: 900; color: #ffd700; }
 .stat-label { font-size: 0.6rem; color: #71717a; text-transform: uppercase; }
 
@@ -81,7 +82,8 @@
   gap: 1rem;
   cursor: pointer;
   transition: 0.3s;
-  min-height: 200px; /* Force consistent size */
+  min-height: 230px; /* Match standard card height */
+  padding: 1.5rem;
 }
 .add-channel-card:hover { border-color: #ffd700; background: rgba(212, 133, 15, 0.05); }
 .add-icon { font-size: 2rem; color: #ffd700; }
