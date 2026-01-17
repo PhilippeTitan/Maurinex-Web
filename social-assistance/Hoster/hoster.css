@@ -219,10 +219,17 @@
 .tag-adder-compact input:focus { border-color: #ffd700; }
 
 .linked-platforms-box {
-  padding: 1.5rem;
+  flex: 1;
+  padding: 1.25rem;
   background: rgba(255, 255, 255, 0.02);
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.linked-platforms-box:focus-within {
+  border-color: #ffd700;
+  background: rgba(212, 133, 15, 0.05);
 }
 
 .side-layout-row {
@@ -230,12 +237,6 @@
   align-items: center;
   gap: 1.5rem;
   width: 100%;
-}
-
-.platform-content-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 .platform-link-input {
