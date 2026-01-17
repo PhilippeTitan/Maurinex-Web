@@ -12,29 +12,73 @@ body { /* Only override what's necessary for alignment, global style.css handles
   min-height: 100vh; /* Ensure body takes full height for centering */
 }
 
-/* Nav Back Pill - Specific to Login Page Header */
+/* Nav Back Pill - Gold Pill Style */
 .nav-back-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px; /* Pill shape */
+  background: rgba(212, 133, 15, 0.1);
+  border: 2px solid #d4850f;
   color: #ffd700;
   text-decoration: none;
-  font-size: 1.2rem;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(5px);
+  font-size: 1.1rem;
+  font-weight: 800;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(212, 133, 15, 0.2);
 }
 
 .nav-back-pill:hover {
-  background: rgba(255, 215, 0, 0.2);
-  border-color: #ffd700;
-  transform: translateX(-2px);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+  background: rgba(212, 133, 15, 0.25);
+  transform: scale(1.05) translateX(-3px);
+  box-shadow: 0 0 20px rgba(212, 133, 15, 0.4);
+  color: #fff;
+}
+
+/* Header Overrides for Login Page */
+.page-login .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #d4850f;
+  z-index: 1000;
+}
+
+.page-login .brand {
+  position: static;
+  margin: 0;
+}
+
+.page-login .site-nav {
+  position: static;
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  border: none;
+  width: auto;
+  pointer-events: auto;
+}
+
+/* Mobile adjustments for login header */
+@media (max-width: 600px) {
+  .page-login .site-header {
+    padding: 0.8rem 1rem;
+    height: 60px;
+  }
+  
+  .nav-back-pill {
+    padding: 0.4rem 0.8rem;
+    font-size: 1rem;
+  }
 }
 
 /* Main container */
