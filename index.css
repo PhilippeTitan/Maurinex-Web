@@ -70,7 +70,7 @@ main h1 {
 
 #section-about .fade-text {
   color: #e8d48a;
-  font-size: 1.05rem;
+  font-size: 1.26rem; /* 20% larger for desktop/tablet */
   line-height: 1.78;
   letter-spacing: 0.2px;
   margin: 0 auto;
