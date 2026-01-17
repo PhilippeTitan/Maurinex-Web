@@ -3,140 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Maurinex — Hoster Portal</title>
+  <title>Maurinex — Hoster Cockpit</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="hoster.css">
 </head>
-<body class="page-hoster">
-  <nav class="site-header">
-    <div class="brand">
-        <span class="logo">Maurinex</span>
-    </div>
-    <div class="site-nav">
-        <a href="/" data-i18n="nav.home">Home</a>
-        <a href="/services/" data-i18n="nav.services">Services</a>
-        <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
-        <a href="/contact/" data-i18n="nav.contact">Contact</a>
-    </div>
-  </nav>
-
-  <main>
-    <!-- Hero Context -->
-    <section class="intro-card">
-        <div class="accent-bar"></div>
-        <h1 data-i18n="social.marketplace_title">Stream Marketplace</h1>
-        <p class="intro-text">
-            Browse verified channels and book airtime. Managed and bridged by 
-            <span class="text-gold">SERVER</span>.
-        </p>
-    </section>
-
-    <!-- Marketplace Section -->
-    <section class="marketplace-container">
-      <div class="marketplace-header">
-        <div class="marketplace-filters">
-          <button class="filter-btn active">All</button>
-          <button class="filter-btn">Gaming</button>
-          <button class="filter-btn">Talk Shows</button>
+<body class="page-hoster dashboard-layout">
+  
+  <div class="dashboard-main">
+    <nav class="site-header">
+        <div class="brand">
+            <span class="logo">Maurinex</span>
         </div>
-      </div>
-
-      <div class="marketplace-grid">
-        
-        <!-- Hoster Card 1 (Live Example) -->
-        <div class="hoster-card glass">
-          <div class="card-status live">
-            <span class="pulse-dot"></span> <span class="status-label">LIVE NOW</span>
-          </div>
-          <div class="hoster-icon">🎮</div>
-          <div class="hoster-info">
-            <h3>Elite Gaming TV</h3>
-            <p class="hoster-meta">Twitch • 12.4k Subs</p>
-          </div>
-          <div class="card-footer">
-            <span class="price-tag">$25 <small>/ hr</small></span>
-            <button class="view-grid-btn" onclick="window.location.href='../Streamer/'">View Grid</button>
-          </div>
+        <div class="site-nav">
+            <a href="/" data-i18n="nav.home">Home</a>
+            <a href="/services/" data-i18n="nav.services">Services</a>
+            <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
         </div>
+    </nav>
 
-        <!-- Hoster Card 2 (Offline Example) -->
-        <div class="hoster-card glass">
-          <div class="card-status offline">
-            <span class="status-label">OFFLINE</span>
-          </div>
-          <div class="hoster-icon">🎙️</div>
-          <div class="hoster-info">
-            <h3>Talk Studio</h3>
-            <p class="hoster-meta">YouTube • 50k Subs</p>
-          </div>
-          <div class="card-footer">
-            <span class="price-tag">$40 <small>/ hr</small></span>
-            <button class="view-grid-btn inactive">View Grid</button>
-          </div>
+    <main class="dashboard-content">
+        <!-- 1. Intro Card -->
+        <section class="intro-card">
+            <div class="accent-bar"></div>
+            <h1>Hoster Management</h1>
+            <p class="intro-text">
+                Manage your channel availability, monitor uplink health, and configure accepted content protocols.
+            </p>
+        </section>
+
+        <!-- 2. Management Grid -->
+        <section class="management-view">
+            <div class="view-header">
+                <h2>📡 My Hosted Channels</h2>
+            </div>
+
+            <div class="channels-grid">
+                <!-- Example of an active channel managed by the user -->
+                <div class="channel-card glass" onclick="openHosterConfig('Elite Gaming TV', '🎮', '@hostUser', ['Gaming', 'eSports'])">
+                    <div class="status-badge live">LIVE</div>
+                    <div class="channel-icon">🎮</div>
+                    <div class="channel-name">Elite Gaming TV</div>
+                    <div class="channel-platforms">
+                        <span class="platform-tag youtube">YouTube</span>
+                        <span class="platform-tag twitch">Twitch</span>
+                    </div>
+                    <div class="channel-stats">
+                        <div class="stat"><div class="stat-value">12.4K</div><div class="stat-label">Subs</div></div>
+                        <div class="stat"><div class="stat-value">Active</div><div class="stat-label">Uplink</div></div>
+                    </div>
+                </div>
+
+                <!-- "Become a Hoster" / Add Channel CTA -->
+                <button class="add-channel-card glass" onclick="toggleOnboarding(true)">
+                    <div class="add-icon">+</div>
+                    <div class="add-text">
+                        <h3>Host New Channel</h3>
+                        <p>Expand your network</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+  </div>
+
+  <!-- HOSTER CONFIGURATION MODAL (The Editing Features) -->
+  <div id="hostConfigModal" class="modal-overlay">
+    <div class="modal-card glass">
+        <button class="modal-close" onclick="closeModal('hostConfigModal')">×</button>
+        <div class="modal-content-grid">
+            
+            <!-- Left: Channel Protocol -->
+            <div class="modal-sidebar">
+                <div class="modal-channel-icon" id="cfgIcon">🎮</div>
+                <h2 id="cfgName">Channel Name</h2>
+                <p class="text-gold">Technical Protocol</p>
+
+                <div class="config-form-group">
+                    <label>Contents Accepted</label>
+                    <div class="tag-input-area" id="cfgAcceptedTags">
+                        <!-- Tags with [x] to remove -->
+                    </div>
+                    <div class="tag-adder">
+                        <input type="text" placeholder="Add category..." id="newTagInput">
+                        <button onclick="addAcceptedTag()">+</button>
+                    </div>
+                </div>
+
+                <div class="uplink-specs-box">
+                    <span class="spec-label">Server Specs</span>
+                    <div class="spec-row"><span>Ingest</span><strong>1080p / 60fps</strong></div>
+                    <div class="spec-row"><span>Bitrate</span><strong>8 Mbps</strong></div>
+                </div>
+
+                <div class="price-config">
+                    <label>Rate ($ / 30m)</label>
+                    <input type="number" value="25" class="price-input">
+                </div>
+            </div>
+
+            <!-- Right: Editable Scheduler -->
+            <div class="modal-main">
+                <div class="booking-section">
+                    <div class="section-header-flex">
+                        <h3>📅 Availability Grid</h3>
+                        <span class="edit-hint">Click slots to toggle Free/Unavailable</span>
+                    </div>
+                    
+                    <div class="calendar-wrapper">
+                        <div class="calendar-grid-header">
+                            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                        </div>
+                        <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="patch-legend">
+                        <span class="leg-item"><i class="v"></i> Free (Rentable)</span>
+                        <span class="leg-item"><i class="p"></i> Unavailable</span>
+                        <span class="leg-item"><i class="x"></i> Rented</span>
+                    </div>
+                </div>
+
+                <button class="save-config-btn" onclick="saveHosterConfig()">
+                    SAVE CONFIGURATION
+                </button>
+            </div>
         </div>
-
-        <!-- "Become a Hoster" CTA -->
-        <button class="add-hoster-card" onclick="toggleOnboarding(true)">
-          <div class="add-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
-          </div>
-          <div class="add-text">
-            <h3 data-i18n="social.become_hoster">Become a Hoster</h3>
-            <p data-i18n="social.monetize_lead">Monetize your audience airtime</p>
-          </div>
-        </button>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- Onboarding Overlay (Portal Entrance) -->
-  <div id="onboardingOverlay" class="onboarding-overlay">
-    <div class="onboarding-card">
-      <button class="close-onboarding" onclick="toggleOnboarding(false)">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Back to Marketplace
-      </button>
-
-      <header class="onboarding-header">
-        <h2 data-i18n="social.start_hosting">Start Hosting</h2>
-        <p class="onboarding-lead">
-          To list your channel, we need to verify your technical setup and audience metrics. 
-          The <span class="text-gold">SERVER</span> will guide the technical patch.
-        </p>
-      </header>
-
-      <div class="steps-grid">
-        <div class="step-card active">
-          <span class="step-num">Step 1</span>
-          <h4>Connect Platform</h4>
-          <p>Link your TikTok, YT, or FB channel for automated verification.</p>
-        </div>
-        <div class="step-card">
-          <span class="step-num">Step 2</span>
-          <h4>Set Availability</h4>
-          <p>Define your weekly slots in our managed grid system.</p>
-        </div>
-      </div>
-
-      <div class="onboarding-actions">
-        <button class="primary-gold-btn" onclick="startRegistration()">Continue to Registration</button>
-        <p class="terms-note">By clicking continue, you agree to the manager's streaming protocols.</p>
-      </div>
     </div>
   </div>
 
-  <div class="account-selector" id="accountSelector">
-    <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="window.location.href='/login/'" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-      </svg>
-    </button>
+  <!-- Onboarding Overlay (Portal Entrance) - Kept but simplified -->
+  <div id="onboardingOverlay" class="onboarding-overlay">
+    <div class="onboarding-card">
+      <button class="close-onboarding" onclick="toggleOnboarding(false)">← Back to Cockpit</button>
+      <header class="onboarding-header">
+        <h2>Start Hosting</h2>
+        <p>To list a new channel, verify your setup with <span class="text-gold">SERVER</span>.</p>
+      </header>
+      <div class="steps-grid">
+        <div class="step-card active"><h4>1. Connect</h4><p>Link platform for verification.</p></div>
+        <div class="step-card"><h4>2. Availability</h4><p>Set your initial grid windows.</p></div>
+      </div>
+      <div class="onboarding-actions">
+        <button class="primary-gold-btn" onclick="alert('Verification sequence starting...')">Start Verification</button>
+      </div>
+    </div>
   </div>
 
   <script src="/assets/translations/all.js"></script>
