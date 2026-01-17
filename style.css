@@ -608,9 +608,9 @@ body::before {
 
   /* Add space to the top of all pages to clear the fixed header */
   main {
-    padding-top: 140px !important;
-    justify-content: flex-start !important; /* FIX SCROLLING */
-    padding-bottom: 4rem !important; /* ADD BUFFER AT BOTTOM */
+    /* padding-top: 140px !important; */ /* Removed to fix Home page overlap */
+    justify-content: flex-start !important;
+    padding-bottom: 4rem !important;
   }
 
   .site-nav a {
