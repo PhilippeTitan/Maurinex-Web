@@ -69,6 +69,25 @@ window.submitMissionRequest = () => {
   closeModal('requestStep2Modal');
 };
 
+// Dynamic Socials
+window.addSocialField = () => {
+    const box = document.getElementById('socialsBox');
+    if (!box) return;
+
+    const row = document.createElement('div');
+    row.className = 'social-input-row';
+    
+    const icons = ['🔗', '📱', '🐦', '📸', '🎮'];
+    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+
+    row.innerHTML = `
+        <span class="social-icon">${randomIcon}</span>
+        <input type="text" class="form-input" placeholder="Additional Social Link / Info">
+    `;
+    
+    box.appendChild(row);
+};
+
 // Unified Scheduler Generator
 function generateScheduler(containerId, isInteractive) {
   const grid = document.getElementById(containerId);

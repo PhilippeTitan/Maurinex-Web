@@ -144,10 +144,18 @@
                     </div>
                 </div>
                 <div class="input-group"><label>Mission Description</label><textarea rows="3" placeholder="Briefly explain your stream..." required></textarea></div>
-                <div class="socials-box">
-                    <div class="socials-header"><label>Your Socials (Optional)</label></div>
-                    <input type="text" placeholder="@username / channel-link">
+                
+                <div class="socials-box" id="socialsBox">
+                    <div class="socials-header">
+                        <label>Your Socials (Optional)</label>
+                        <button type="button" class="add-social-btn" onclick="addSocialField()" title="Add more socials">+</button>
+                    </div>
+                    <div class="social-input-row">
+                        <span class="social-icon">📹</span>
+                        <input type="text" placeholder="YouTube Channel Link / @username">
+                    </div>
                 </div>
+
                 <button type="submit" class="submit-request-btn">SUBMIT MISSION REQUEST</button>
             </form>
         </div>
