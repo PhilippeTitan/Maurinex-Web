@@ -85,6 +85,14 @@
 
               try{ window.translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
             });
+
+          document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+              const key = el.getAttribute('data-i18n-placeholder');
+              if (translations && translations[key]) {
+                  el.placeholder = translations[key];
+              }
+          });
+
             // ensure brand accents remain wrapped after language changes
             const brand = document.querySelector('.h1-brand');
             if (brand && !brand.querySelector('.accent-letter')){

@@ -43,7 +43,20 @@ window.MaurinexTranslations = {
       "services.4.category": "Optional / Stretch Skills",
       "services.4.item0.title": "Specialized Tools",
       "services.4.item0.desc": "Email marketing, live streaming, automation.",
-      "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients."
+      "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.",
+      "auth.login_title": "Planner Portal",
+      "auth.signup_title": "Create Account",
+      "auth.email_label": "Email",
+      "auth.password_label": "Password",
+      "auth.username_label": "Username",
+      "auth.login_btn": "Login",
+      "auth.signup_btn": "Create Account",
+      "auth.no_account": "Don't have an account?",
+      "auth.have_account": "Already have an account?",
+      "auth.signup_link": "Sign up",
+      "auth.login_link": "Login",
+      "auth.email_placeholder": "your @email.com",
+      "auth.username_placeholder": "johndoe"
     },
     "es": {
       "nav.home": "Inicio",
@@ -89,7 +102,20 @@ window.MaurinexTranslations = {
       "services.4.category": "Habilidades Opcionales",
       "services.4.item0.title": "Herramientas Especializadas",
       "services.4.item0.desc": "Email marketing, streaming en vivo, automatización.",
-      "about.lead": "Maurinex es un socio integral para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación logística de eventos, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/video hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas landing pages, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando proyectos complejos para nuestros clientes."
+      "about.lead": "Maurinex es un socio integral para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación logística de eventos, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/video hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas landing pages, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando proyectos complejos para nuestros clientes.",
+      "auth.login_title": "Portal del Planificador",
+      "auth.signup_title": "Crear Cuenta",
+      "auth.email_label": "Correo electrónico",
+      "auth.password_label": "Contraseña",
+      "auth.username_label": "Nombre de usuario",
+      "auth.login_btn": "Iniciar sesión",
+      "auth.signup_btn": "Crear Cuenta",
+      "auth.no_account": "¿No tienes una cuenta?",
+      "auth.have_account": "¿Ya tienes una cuenta?",
+      "auth.signup_link": "Regístrate",
+      "auth.login_link": "Inicia sesión",
+      "auth.email_placeholder": "tu @email.com",
+      "auth.username_placeholder": "juanperez"
     },
     "fr": {
       "nav.home": "Accueil",
@@ -135,7 +161,20 @@ window.MaurinexTranslations = {
       "services.4.category": "Compétences Optionnelles",
       "services.4.item0.title": "Outils Spécialisés",
       "services.4.item0.desc": "Email marketing, live streaming, automatisation.",
-      "about.lead": "Maurinex est un partenaire complet pour la planification d'événements et l'exécution numérique. Nous nous spécialisons dans la coordination logistique, garantissant que chaque élément technique et visuel fonctionne parfaitement, de l'installation audio/vidéo à la gestion des équipements sur site. Au-delà de l'événement, nous proposons des solutions web sur mesure, notamment des landing pages, des applications interactives et des intégrations numériques pour améliorer l'expérience des participants. Notre objectif est de fusionner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant ainsi les projets complexes de nos clients."
+      "about.lead": "Maurinex est un partenaire complet pour la planification d'événements et l'exécution numérique. Nous nous spécialisons dans la coordination logistique, garantissant que chaque élément technique et visuel fonctionne parfaitement, de l'installation audio/vidéo à la gestion des équipements sur site. Au-delà de l'événement, nous proposons des solutions web sur mesure, notamment des landing pages, des applications interactives et des intégrations numériques pour améliorer l'expérience des participants. Notre objectif est de fusionner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant ainsi les projets complexes de nos clients.",
+      "auth.login_title": "Portail du Planificateur",
+      "auth.signup_title": "Créer un compte",
+      "auth.email_label": "E-mail",
+      "auth.password_label": "Mot de passe",
+      "auth.username_label": "Nom d'utilisateur",
+      "auth.login_btn": "Se connecter",
+      "auth.signup_btn": "Créer un compte",
+      "auth.no_account": "Vous n'avez pas de compte ?",
+      "auth.have_account": "Vous avez déjà un compte ?",
+      "auth.signup_link": "S'inscrire",
+      "auth.login_link": "Se connecter",
+      "auth.email_placeholder": "votre @email.com",
+      "auth.username_placeholder": "jeandupont"
     }
   },
   "serviceDetails": {

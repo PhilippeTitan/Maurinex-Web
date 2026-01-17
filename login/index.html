@@ -16,21 +16,21 @@
       <div class="card-face card-front">
         <div class="auth-logo">
           <h1>Maurinex</h1>
-          <p>Planner Portal</p>
+          <p data-i18n="auth.login_title">Planner Portal</p>
         </div>
 
         <form id="loginForm">
           <div class="form-group">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-input" placeholder="your @email.com" required>
+            <label class="form-label" data-i18n="auth.email_label">Email</label>
+            <input type="email" class="form-input" data-i18n-placeholder="auth.email_placeholder" placeholder="your @email.com" required>
           </div>
           <div class="form-group">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-input" placeholder="••••••••" required>
+            <label class="form-label" data-i18n="auth.password_label">Password</label>
+            <input type="password" class="form-input" data-i18n-placeholder="auth.password_label" placeholder="••••••••" required>
           </div>
-          <button type="submit" class="btn-submit">Login</button>
+          <button type="submit" class="btn-submit" data-i18n="auth.login_btn">Login</button>
           <div class="auth-footer">
-            Don't have an account? <span class="flip-link" id="flipToSignup">Sign up</span>
+            <span data-i18n="auth.no_account">Don't have an account?</span> <span class="flip-link" id="flipToSignup" data-i18n="auth.signup_link">Sign up</span>
           </div>
         </form>
       </div>
@@ -39,29 +39,38 @@
       <div class="card-face card-back">
         <div class="auth-logo">
           <h1>Maurinex</h1>
-          <p>Create Account</p>
+          <p data-i18n="auth.signup_title">Create Account</p>
         </div>
 
         <form id="signupForm">
           <div class="form-group">
-            <label class="form-label">Username</label>
-            <input type="text" class="form-input" placeholder="johndoe" required>
+            <label class="form-label" data-i18n="auth.username_label">Username</label>
+            <input type="text" class="form-input" data-i18n-placeholder="auth.username_placeholder" placeholder="johndoe" required>
           </div>
           <div class="form-group">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-input" placeholder="your @email.com" required>
+            <label class="form-label" data-i18n="auth.email_label">Email</label>
+            <input type="email" class="form-input" data-i18n-placeholder="auth.email_placeholder" placeholder="your @email.com" required>
           </div>
           <div class="form-group">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-input" placeholder="••••••••" required>
+            <label class="form-label" data-i18n="auth.password_label">Password</label>
+            <input type="password" class="form-input" data-i18n-placeholder="auth.password_label" placeholder="••••••••" required>
           </div>
-          <button type="submit" class="btn-submit">Create Account</button>
+          <button type="submit" class="btn-submit" data-i18n="auth.signup_btn">Create Account</button>
           <div class="auth-footer">
-            Already have an account? <span class="flip-link" id="flipToLogin">Login</span>
+            <span data-i18n="auth.have_account">Already have an account?</span> <span class="flip-link" id="flipToLogin" data-i18n="auth.login_link">Login</span>
           </div>
         </form>
       </div>
 
+    </div>
+  </div>
+
+  <div class="lang-selector" id="langSelector">
+    <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+    <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+      <button data-lang="fr"><span>FR</span></button>
+      <button data-lang="en"><span>EN</span></button>
+      <button data-lang="es"><span>ES</span></button>
     </div>
   </div>
 
