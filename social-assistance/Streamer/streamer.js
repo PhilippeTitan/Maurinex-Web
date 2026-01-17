@@ -83,9 +83,17 @@ window.addSocialField = () => {
     row.innerHTML = `
         <span class="social-icon">${randomIcon}</span>
         <input type="text" class="form-input" placeholder="Additional Social Link / Info">
+        <button type="button" class="remove-social-btn" onclick="removeSocialField(this)">×</button>
     `;
     
     box.appendChild(row);
+};
+
+window.removeSocialField = (btn) => {
+    const row = btn.parentElement;
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(20px)';
+    setTimeout(() => row.remove(), 300);
 };
 
 // Unified Scheduler Generator

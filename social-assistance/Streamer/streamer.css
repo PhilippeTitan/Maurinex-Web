@@ -545,6 +545,21 @@
 
 .social-icon { font-size: 1.2rem; }
 
+.remove-social-btn {
+  background: none;
+  border: none;
+  color: #71717a;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: all 0.3s;
+}
+
+.remove-social-btn:hover {
+  color: #ef4444;
+  transform: scale(1.2);
+}
+
 .setup-footer { text-align: center; }
 .submit-request-btn {
   width: 100%;
