@@ -367,26 +367,63 @@
 .spec-row span { color: #71717a; font-weight: 700; text-transform: uppercase; font-size: 0.65rem; }
 
 .price-config { display: flex; flex-direction: column; }
-.rate-input-row { flex: 1; display: flex; align-items: center; gap: 0.75rem; background: rgba(212, 133, 15, 0.05); padding: 1.25rem; border-radius: 16px; border: 1px solid rgba(212, 133, 15, 0.2); }
-.rate-field { display: flex; align-items: center; gap: 0.4rem; flex: 1; }
-.rate-divider { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; color: #71717a; }
+.rate-input-row { 
+  flex: 1; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  background: rgba(255, 255, 255, 0.03); 
+  padding: 0.75rem 1.25rem; 
+  border-radius: 16px; 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  transition: all 0.3s ease;
+}
 
-.unit-label, .unit-select { font-size: 0.8rem; font-weight: 900; color: #ffd700; background: transparent; border: none; outline: none; cursor: pointer; }
-.unit-select { padding-right: 0.5rem; }
+.rate-input-row:focus-within {
+  border-color: #ffd700;
+  background: rgba(212, 133, 15, 0.05);
+}
+
+.rate-field { display: flex; align-items: center; gap: 0.4rem; flex: 1; }
+.rate-divider { font-size: 0.6rem; font-weight: 900; text-transform: uppercase; color: #52525b; padding: 0 0.5rem; }
+
+.unit-label { font-size: 0.9rem; font-weight: 900; color: #ffd700; }
+
+.unit-select {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #ffd700;
+  background: rgba(212, 133, 15, 0.1);
+  border: 1px solid rgba(212, 133, 15, 0.2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  appearance: none; /* Remove default arrow */
+  text-align: center;
+}
+
+.unit-select:hover { background: #ffd700; color: #000; }
 
 .price-input, .time-input {
   width: 100%;
   background: transparent;
   border: none;
   color: #fff;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 900;
   outline: none;
-  text-align: center;
 }
 
 .price-input { text-align: left; }
-.time-input { text-align: right; }
+.time-input { text-align: right; width: 40px; }
+
+/* Hide arrows for number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
 /* Editable Scheduler */
 .section-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
