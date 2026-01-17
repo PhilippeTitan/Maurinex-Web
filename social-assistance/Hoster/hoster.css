@@ -90,8 +90,18 @@
 /* Config Modal Refinement */
 .modal-content-grid { display: grid; grid-template-columns: 350px 1fr; gap: 4rem; padding: 3rem; }
 .modal-sidebar { border-right: 1px solid rgba(255, 255, 255, 0.05); padding-right: 3rem; display: flex; flex-direction: column; gap: 2.5rem; }
-.modal-channel-icon { width: 100px; height: 100px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1.5rem; }
-.modal-channel-name { font-size: 2rem; font-weight: 900; margin-bottom: 0.25rem; }
+
+.modal-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.modal-channel-icon { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; flex-shrink: 0; }
+.modal-channel-name { font-size: 1.6rem; font-weight: 900; margin: 0; }
+
+.modal-sidebar-title-group p { font-size: 0.75rem; margin-top: 0.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
 .host-owner-id {
   font-size: 0.85rem;
