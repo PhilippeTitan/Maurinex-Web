@@ -55,7 +55,7 @@ body { /* Only override what's necessary for alignment, global style.css handles
 .flip-card {
   position: relative;
   width: 100%;
-  height: 550px;
+  height: 620px; /* INCREASED to fit signup fields */
   transition: transform 0.8s;
   transform-style: preserve-3d;
 }
@@ -73,9 +73,11 @@ body { /* Only override what's necessary for alignment, global style.css handles
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 215, 0, 0.1);
   border-radius: 16px;
-  padding: 2.5rem;
+  padding: 2rem; /* Reduced padding slightly to save space */
   backdrop-filter: blur(20px);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
 }
 
 .card-back {
@@ -85,12 +87,12 @@ body { /* Only override what's necessary for alignment, global style.css handles
 /* Logo */
 .auth-logo {
   text-align: center;
-  margin-bottom: 2rem;
-  margin-top: 1rem; /* Add space for back button */
+  margin-bottom: 1.5rem; /* Reduced */
+  margin-top: 1rem;
 }
 
 .auth-logo .h1-brand {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem; /* Reduced */
 }
 
 .auth-logo p {
@@ -101,7 +103,7 @@ body { /* Only override what's necessary for alignment, global style.css handles
 
 /* Forms */
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem; /* Reduced */
 }
 
 .form-label {
@@ -190,6 +192,6 @@ body { /* Only override what's necessary for alignment, global style.css handles
   }
 
   .flip-card {
-    height: 500px;
+    height: 580px;
   }
 }
