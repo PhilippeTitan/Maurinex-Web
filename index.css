@@ -7,46 +7,11 @@ main {
 }
 
 #first-viewport-spacer {
-  height: 180vh; /* Occupies a full screen height in normal flow */
+  height: 100vh; /* Occupies a full screen height in normal flow */
   width: 100%;
 }
 
-main h1 {
-  margin-top: 0; /* Reset top margin */
-  margin-bottom: 0.5rem; /* Reduced space to bring text closer */
-  position: relative;
-  z-index: 2;
-}
-
-#initial-view-content {
-  position: absolute; /* Replicate absolute centering */
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, calc(-50% + 31px)); /* Shift center down by 31px (half of 62px) */
-  width: 90%; /* Maintain content width */
-  max-width: 800px;
-  display: flex; /* Maintain internal flex for H1 and #section-lead */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0; /* Remove margin, now absolutely positioned */
-}
-
-/* Base styles for the text blocks */
-.scroll-fade-section {
-  width: 100%; /* Ensure sections take full width within parent */
-  max-width: none; /* Let initial-view-content control max-width */
-  margin: 0 auto; /* Remove margin, controlled by initial-view-content or padding-bottom */
-  text-align: center;
-}
-
-.fade-text {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  line-height: 1.4;
-}
-
-/* Styles specifically for the About Us section content */
-#section-about {
+#section-about { /* Styles specifically for the About Us section content */
   background: rgba(255,255,255,0.02);
   border: 1px solid rgba(212,133,15,0.04);
   padding: 1.6rem 1.75rem;
@@ -55,7 +20,8 @@ main h1 {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   width: fit-content; /* Shrink-wrap the content */
-  margin: 5rem auto; /* Center the block and provide vertical spacing */
+  margin: 0 auto; /* Horizontally center, but let margin-top control vertical position */
+  margin-top: 80vh; /* Additional space after the first viewport */
   text-align: left; /* Keep text aligned left within its new width */
 }
 
