@@ -43,7 +43,7 @@
             <!-- Compact Grid -->
             <div class="channels-grid">
                 <!-- Card 1 -->
-                <div class="channel-card glass" onclick="openModal('The Daily Buzz', '🔥', ['tiktok', 'youtube'], '120K', '$30')">
+                <div class="channel-card glass" onclick="openModal('The Daily Buzz', '🔥', ['tiktok', 'youtube'], '120K', '$30', '@buzzMaster', ['Gaming', 'Talk Shows', 'IRL'])">
                     <div class="status-badge live">LIVE</div>
                     <div class="channel-icon">🔥</div>
                     <div class="channel-name">The Daily Buzz</div>
@@ -64,7 +64,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="channel-card glass" onclick="openModal('Tech Talk Live', '⚡', ['youtube'], '85K', '$25')">
+                <div class="channel-card glass" onclick="openModal('Tech Talk Live', '⚡', ['youtube'], '85K', '$25', '@techLead', ['Tutorials', 'Reviews', 'Software'])">
                     <div class="status-badge ready">READY</div>
                     <div class="channel-icon">⚡</div>
                     <div class="channel-name">Tech Talk Live</div>
@@ -84,7 +84,7 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div class="channel-card glass" onclick="openModal('Pro Gamer Hub', '🎮', ['twitch'], '200K', '$40')">
+                <div class="channel-card glass" onclick="openModal('Pro Gamer Hub', '🎮', ['twitch'], '200K', '$40', '@proGamerX', ['Competitive', 'Speedruns'])">
                     <div class="status-badge ready">READY</div>
                     <div class="channel-icon">🎮</div>
                     <div class="channel-name">Pro Gamer Hub</div>
@@ -104,7 +104,7 @@
                 </div>
 
                 <!-- Card 4 -->
-                <div class="channel-card glass" onclick="openModal('Luxury Lifestyle', '💎', ['tiktok'], '1M', '$50')">
+                <div class="channel-card glass" onclick="openModal('Luxury Lifestyle', '💎', ['tiktok'], '1M', '$50', '@luxuryHost', ['Fashion', 'Vlogs', 'Travel'])">
                     <div class="status-badge offline">OFFLINE</div>
                     <div class="channel-icon">💎</div>
                     <div class="channel-name">Luxury Lifestyle</div>
@@ -144,6 +144,7 @@
             <div class="modal-sidebar">
                 <div class="modal-channel-icon" id="modalIcon">🔥</div>
                 <h2 id="modalName">Host Name</h2>
+                <div class="host-owner-id">Hoster: <span id="modalOwner" class="text-gold">@username</span></div>
                 <div class="modal-platforms" id="modalPlatforms"></div>
 
                 <div class="specs-list">
@@ -155,10 +156,13 @@
                         <span class="spec-label">Resolution</span>
                         <span class="spec-value">4K UHD</span>
                     </div>
-                    <div class="spec-item">
-                        <span class="spec-label">Latency</span>
-                        <span class="spec-value">Ultra Low</span>
-                    </div>
+                </div>
+
+                <div class="accepted-content-box">
+                    <span class="spec-label">Contents Accepted</span>
+                    <ul class="accepted-list" id="modalAcceptedList">
+                        <!-- Populated by JS -->
+                    </ul>
                 </div>
 
                 <div class="price-box">
@@ -183,9 +187,25 @@
                 <div class="booking-section">
                     <h3>🎥 Stream Details</h3>
                     <form class="booking-form" onsubmit="event.preventDefault(); commitPatch();">
-                        <input type="text" class="form-input" placeholder="Stream Title" required>
-                        <input type="text" class="form-input" placeholder="Your RTMP URL" required>
-                        <button type="submit" class="submit-btn">Book Channel</button>
+                        <div class="input-row">
+                            <input type="text" class="form-input" placeholder="Stream Title" required>
+                            <select class="form-input" required>
+                                <option value="" disabled selected>Kind of Content</option>
+                                <option>Gaming</option>
+                                <option>Talk Show</option>
+                                <option>Music / Art</option>
+                                <option>Educational</option>
+                            </select>
+                        </div>
+                        <textarea class="form-input" rows="3" placeholder="What will the stream be about? (Brief description)" required></textarea>
+                        <input type="text" class="form-input" placeholder="Your Ingest URL (RTMP/Source link)" required>
+                        
+                        <div class="socials-optional">
+                            <span class="optional-label">Socials / Portfolio (Optional)</span>
+                            <input type="text" class="form-input" placeholder="Your Channel / Page info for credibility">
+                        </div>
+
+                        <button type="submit" class="submit-btn">COMMIT & ESTABLISH UPLINK</button>
                     </form>
                 </div>
             </div>

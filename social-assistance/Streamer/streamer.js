@@ -15,10 +15,11 @@ window.switchView = (viewId) => {
 };
 
 // Modal Logic
-window.openModal = (name, icon, platforms, followers, price) => {
+window.openModal = (name, icon, platforms, followers, price, owner, acceptedContent) => {
   document.getElementById('modalName').textContent = name;
   document.getElementById('modalIcon').textContent = icon;
   document.getElementById('modalPrice').textContent = price;
+  document.getElementById('modalOwner').textContent = owner;
   
   // Render Platform Tags in Modal
   const platContainer = document.getElementById('modalPlatforms');
@@ -28,6 +29,15 @@ window.openModal = (name, icon, platforms, followers, price) => {
     span.className = `platform-tag ${p}`;
     span.textContent = p.charAt(0).toUpperCase() + p.slice(1);
     platContainer.appendChild(span);
+  });
+
+  // Render Accepted Content List
+  const list = document.getElementById('modalAcceptedList');
+  list.innerHTML = '';
+  acceptedContent.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    list.appendChild(li);
   });
 
   generateCalendar();
