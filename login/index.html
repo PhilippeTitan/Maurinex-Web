@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maurinex Planner - Login</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Auth container -->
+  <div class="auth-container">
+    <div class="flip-card" id="flipCard">
+      
+      <!-- FRONT FACE - LOGIN -->
+      <div class="card-face card-front">
+        <div class="auth-logo">
+          <h1>Maurinex</h1>
+          <p>Planner Portal</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your @email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-submit">Login</button>
+          <div class="auth-footer">
+            Don't have an account? <span class="flip-link" id="flipToSignup">Sign up</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- BACK FACE - SIGNUP -->
+      <div class="card-face card-back">
+        <div class="auth-logo">
+          <h1>Maurinex</h1>
+          <p>Create Account</p>
+        </div>
+
+        <form id="signupForm">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" placeholder="johndoe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your @email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-submit">Create Account</button>
+          <div class="auth-footer">
+            Already have an account? <span class="flip-link" id="flipToLogin">Login</span>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../translations/all.js"></script>
+  <script src="../app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
