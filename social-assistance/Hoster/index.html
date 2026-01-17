@@ -100,39 +100,41 @@
                 </div>
 
                 <div class="linked-platforms-box">
-                    <div class="section-header-row">
+                    <div class="side-layout-row">
                         <div class="info-icon-grey" data-tooltip="Linked Platforms">i</div>
-                    </div>
-                    
-                    <div class="platform-link-input" id="platformInputBox">
-                        <input type="text" id="newPlatformUrl" placeholder="Paste Channel URL (YT/TikTok)..." onkeydown="handlePlatformKey(event)">
-                    </div>
+                        
+                        <div class="platform-content-column">
+                            <div class="platform-link-input" id="platformInputBox">
+                                <input type="text" id="newPlatformUrl" placeholder="Paste Channel URL (YT/TikTok)..." onkeydown="handlePlatformKey(event)">
+                            </div>
 
-                    <div class="platforms-display-grid" id="linkedPlatformsGrid">
-                        <!-- Linked channel icons will appear here -->
-                        <div class="platform-pfp-frame empty">
-                            <span class="pfp-placeholder">?</span>
+                            <div class="platforms-display-grid" id="linkedPlatformsGrid">
+                                <!-- Linked channel icons will appear here -->
+                                <div class="platform-pfp-frame empty">
+                                    <span class="pfp-placeholder">?</span>
+                                </div>
+                                <button type="button" class="grid-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>
+                            </div>
                         </div>
-                        <button type="button" class="grid-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>
                     </div>
                 </div>
 
                 <div class="price-config">
-                    <div class="rate-header-row">
+                    <div class="side-layout-row">
                         <div class="info-icon-grey" data-tooltip="Rate Configuration">i</div>
-                    </div>
-                    <div class="rate-input-row">
-                        <div class="rate-field">
-                            <span class="unit-label">$</span>
-                            <input type="number" value="25" class="price-input">
-                        </div>
-                        <span class="rate-divider">per</span>
-                        <div class="rate-field">
-                            <input type="number" value="30" class="time-input">
-                            <select class="unit-select">
-                                <option value="min">min</option>
-                                <option value="hour">hour</option>
-                            </select>
+                        <div class="rate-input-row">
+                            <div class="rate-field">
+                                <span class="unit-label">$</span>
+                                <input type="number" value="25" class="price-input">
+                            </div>
+                            <span class="rate-divider">per</span>
+                            <div class="rate-field">
+                                <input type="number" value="30" class="time-input">
+                                <select class="unit-select">
+                                    <option value="min">min</option>
+                                    <option value="hour">hour</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
