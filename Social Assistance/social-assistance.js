@@ -27,7 +27,11 @@ window.selectRole = (role) => {
     pill.style.transform = 'scale(0.98)';
     setTimeout(() => {
       pill.style.transform = '';
-      alert(`You selected: ${role.toUpperCase()}\n(Logic for this role will be implemented next)`);
+      if (role === 'hoster') {
+        window.location.href = 'Hoster/hoster.html';
+      } else if (role === 'streamer') {
+        window.location.href = 'Streamer/streamer.html';
+      }
     }, 150);
   }
 };

@@ -16,7 +16,9 @@ const IGNORED_FILES = [
 const PRIORITIES = {
     'index.html': '1.0',
   'services.html': '0.8',
-  'social-assistance.html': '0.8',
+  'Social Assistance/social-assistance.html': '0.8',
+  'Social Assistance/Hoster/hoster.html': '0.7',
+  'Social Assistance/Streamer/streamer.html': '0.7',
   'contact.html': '0.8',
 };
 

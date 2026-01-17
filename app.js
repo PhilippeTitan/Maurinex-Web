@@ -289,7 +289,7 @@
   const navItems = [
     { href: 'index.html', key: 'nav.home' },
     { href: 'services.html', key: 'nav.services' },
-    { href: 'social-assistance.html', key: 'nav.about' },
+    { href: 'Social Assistance/social-assistance.html', key: 'nav.about' },
     { href: 'contact.html', key: 'nav.contact' }
   ];
 
