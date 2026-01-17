@@ -97,12 +97,12 @@ function fetchSimulatedPfp(url) {
     // Use Google's favicon service for a "real pfp" feel
     const iconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
 
-    frame.innerHTML = `<img src="${iconUrl}" alt="platform" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${domain}'">`;
+    frame.innerHTML = `
+        <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
+        <img src="${iconUrl}" alt="platform" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${domain}'">
+    `;
     frame.title = url;
     
-    // Add remove on right-click for management
-    frame.oncontextmenu = (e) => { e.preventDefault(); frame.remove(); };
-
     const addBtn = grid.querySelector('.grid-add-btn');
     grid.insertBefore(frame, addBtn);
     

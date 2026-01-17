@@ -296,10 +296,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible; /* Let the X stick out */
   transition: all 0.3s ease;
   position: relative;
-  padding: 8px; /* Give the icon some breathing room */
+  padding: 8px; 
+}
+
+.remove-platform-btn {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  background: #ffd700;
+  border: none;
+  border-radius: 50%;
+  color: #000;
+  font-size: 12px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  transition: transform 0.2s;
+}
+
+.remove-platform-btn:hover {
+  transform: scale(1.2);
+  background: #fff;
 }
 
 .platform-pfp-frame img {
