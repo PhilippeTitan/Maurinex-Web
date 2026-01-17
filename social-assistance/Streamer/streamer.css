@@ -539,6 +539,10 @@
   animation: fadeIn 0.3s ease-out;
 }
 
+.social-input-row input {
+  flex: 1;
+}
+
 .social-icon { font-size: 1.2rem; }
 
 .setup-footer { text-align: center; }
