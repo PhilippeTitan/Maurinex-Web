@@ -137,7 +137,24 @@
 .time-slot-box.private { border-color: rgba(113, 113, 122, 0.3); color: #71717a; opacity: 0.5; }
 .time-slot-box.rented { border-color: rgba(239, 68, 68, 0.3); color: #ef4444; cursor: not-allowed; }
 
-.save-config-btn { width: 100%; padding: 1.25rem; background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%); border: none; border-radius: 16px; color: #000; font-size: 1rem; font-weight: 900; margin-top: 2rem; cursor: pointer; }
+.save-config-btn {
+  width: 100%;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  border: none;
+  border-radius: 16px;
+  color: #000;
+  font-size: 0.9rem;
+  font-weight: 900;
+  margin-top: auto; /* Pushes to bottom of sidebar */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.save-config-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(212, 133, 15, 0.3);
+}
 
 /* Overlay Reuse */
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(10px); }
