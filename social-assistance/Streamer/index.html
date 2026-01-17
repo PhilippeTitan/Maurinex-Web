@@ -8,138 +8,156 @@
   <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="streamer.css">
 </head>
-<body class="page-streamer">
-  <nav class="site-header">
-    <div class="brand"><span class="logo">Maurinex</span></div>
-    <div class="site-nav">
-      <a href="/social-assistance/" class="nav-back-pill">← Hub</a>
+<body class="page-streamer dashboard-layout">
+  
+  <!-- Side Control Bar -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-top">
+        <div class="sidebar-logo">M</div>
     </div>
-  </nav>
+    <nav class="sidebar-nav">
+        <button class="nav-icon-btn active" title="Find Hosters" onclick="switchView('discovery')">📡</button>
+        <button class="nav-icon-btn" title="Uplink History" onclick="switchView('history')">📜</button>
+        <button class="nav-icon-btn" title="Technical Support" onclick="switchView('support')">🛠️</button>
+    </nav>
+    <div class="sidebar-bottom">
+        <button class="nav-icon-btn" title="Back to Hub" onclick="window.location.href='/social-assistance/'">⬅️</button>
+    </div>
+  </aside>
 
-  <main>
-    <!-- Search & Context -->
-    <section class="intro-card">
-        <div class="accent-bar"></div>
-        <h1 class="italic-title">Find a Channel</h1>
-        <p class="intro-text">
-            Rent high-traffic airtime. Your content, their audience, bridged by 
-            <span class="text-gold">SERVER</span>.
-        </p>
-        
-        <div class="search-bar-container">
-            <input type="text" placeholder="Search platforms..." class="search-input">
-            <select class="platform-select">
-                <option>All Platforms</option>
-                <option>TikTok</option>
-                <option>YouTube</option>
-                <option>Facebook</option>
-            </select>
+  <div class="dashboard-main">
+    <header class="dashboard-header">
+        <div class="header-left">
+            <h1 class="portal-title">Streamer Cockpit</h1>
+            <p class="portal-subtitle">Uplink Status: <span class="status-badge-mini">READY</span></p>
         </div>
-    </section>
-
-    <!-- Hosters Discovery Grid -->
-    <section class="marketplace-container">
-        <div class="marketplace-grid">
-            
-            <!-- Host Card 1 -->
-            <div class="hoster-card glass group">
-                <div class="card-status available">
-                    <span class="status-label">AVAILABLE</span>
-                </div>
-                <div class="hoster-icon">🔥</div>
-                <div class="hoster-info">
-                    <h3>The Daily Buzz</h3>
-                    <p class="hoster-meta">TikTok • 120k Followers</p>
-                </div>
-                <div class="card-footer">
-                    <div class="rate-info">
-                        <span class="rate-label">Rate</span>
-                        <span class="price-tag">$15 <small>/ 30min</small></span>
-                    </div>
-                    <button onclick="showBooking('The Daily Buzz')" class="book-btn">BOOK TIME</button>
-                </div>
+        <div class="header-right">
+            <div class="search-compact">
+                <input type="text" placeholder="Search platforms..." id="discoverySearch">
             </div>
-
-            <!-- Host Card 2 -->
-            <div class="hoster-card glass group">
-                <div class="card-status occupied">
-                    <span class="pulse-dot"></span> <span class="status-label">OCCUPIED</span>
-                </div>
-                <div class="hoster-icon">⚡</div>
-                <div class="hoster-info">
-                    <h3>Tech Talk Live</h3>
-                    <p class="hoster-meta">YouTube • 45k Subs</p>
-                </div>
-                <div class="card-footer">
-                    <div class="rate-info">
-                        <span class="rate-label">Rate</span>
-                        <span class="price-tag">$30 <small>/ 30min</small></span>
-                    </div>
-                    <button onclick="showBooking('Tech Talk Live')" class="book-btn outline">VIEW SLOTS</button>
-                </div>
+            <div class="account-pill-mini">
+                <span class="user-id">STREAMER_01</span>
+                <div class="user-avatar"></div>
             </div>
-
         </div>
-    </section>
-  </main>
+    </header>
 
-  <!-- Booking Overlay -->
-  <div id="bookingOverlay" class="onboarding-overlay">
-    <div class="booking-container">
-        <button class="close-onboarding" onclick="toggleBooking(false)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Cancel Booking
-        </button>
-
-        <div class="booking-grid-split">
-            <!-- Left: Selection -->
-            <div class="selection-side">
-                <header class="booking-header">
-                    <h2 id="targetHostName" class="italic-title">Host Name</h2>
-                    <p class="text-gold mono-text">Select your window</p>
-                </header>
-
-                <div class="calendar-card glass">
-                    <div class="week-grid" id="mockCalendar">
-                        <!-- M T W T F S S -->
-                        <div class="day-label">M</div><div class="day-label">T</div><div class="day-label">W</div>
-                        <div class="day-label">T</div><div class="day-label">F</div><div class="day-label">S</div><div class="day-label">S</div>
-                        <!-- Cells generated by JS -->
-                    </div>
-                    <p class="sync-note">All times are synced to your local zone via SERVER.</p>
+    <main class="dashboard-content">
+        <!-- View: Discovery Grid -->
+        <section id="discoveryView" class="dashboard-view active">
+            <div class="view-header">
+                <h2>Verified Channels</h2>
+                <div class="platform-filters">
+                    <button class="chip active">All</button>
+                    <button class="chip">TikTok</button>
+                    <button class="chip">YouTube</button>
                 </div>
             </div>
 
-            <!-- Right: Protocol Form -->
-            <div class="protocol-side glass">
-                <h3 class="protocol-title">STREAM PROTOCOL</h3>
-                <form class="protocol-form" onsubmit="event.preventDefault(); finishBooking();">
-                    <div class="form-group">
-                        <label>Content Source (URL/RTMP)</label>
-                        <input type="text" placeholder="Paste your stream link here..." required>
+            <div class="uplink-grid">
+                <!-- Node 1 -->
+                <div class="uplink-node glass">
+                    <div class="node-header">
+                        <div class="platform-tag tiktok">TikTok</div>
+                        <div class="node-status live">LIVE</div>
                     </div>
-                    <div class="form-group">
-                        <label>Stream Title</label>
-                        <input type="text" placeholder="How it appears on their channel" required>
+                    <div class="node-body">
+                        <div class="node-avatar">🔥</div>
+                        <div class="node-info">
+                            <h3>The Daily Buzz</h3>
+                            <p>120k Followers • 4k Avg Viewers</p>
+                        </div>
                     </div>
-                    <div class="manager-note">
-                        <p>Note: <strong>SERVER</strong> will monitor the feed. Ensure your audio and visuals meet the Hoster's community guidelines.</p>
+                    <div class="node-specs">
+                        <div class="spec"><span>Bitrate</span><strong>8Mbps</strong></div>
+                        <div class="spec"><span>Res</span><strong>1080p</strong></div>
                     </div>
-                    <button type="submit" class="primary-gold-btn">CONFIRM & PAY</button>
+                    <div class="node-footer">
+                        <span class="rate">$15 <small>/ 30m</small></span>
+                        <button class="patch-btn" onclick="showPatchConfig('The Daily Buzz')">INITIATE PATCH</button>
+                    </div>
+                </div>
+
+                <!-- Node 2 -->
+                <div class="uplink-node glass">
+                    <div class="node-header">
+                        <div class="platform-tag youtube">YouTube</div>
+                        <div class="node-status ready">READY</div>
+                    </div>
+                    <div class="node-body">
+                        <div class="node-avatar">⚡</div>
+                        <div class="node-info">
+                            <h3>Tech Talk Live</h3>
+                            <p>45k Subs • High Engagement</p>
+                        </div>
+                    </div>
+                    <div class="node-specs">
+                        <div class="spec"><span>Bitrate</span><strong>12Mbps</strong></div>
+                        <div class="spec"><span>Res</span><strong>4K</strong></div>
+                    </div>
+                    <div class="node-footer">
+                        <span class="rate">$30 <small>/ 30m</small></span>
+                        <button class="patch-btn" onclick="showPatchConfig('Tech Talk Live')">INITIATE PATCH</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: History (Placeholder) -->
+        <section id="historyView" class="dashboard-view">
+            <div class="empty-state">
+                <p>No previous uplinks found in your mission log.</p>
+            </div>
+        </section>
+    </main>
+  </div>
+
+  <!-- Patch Configuration Modal (Booking) -->
+  <div id="patchModal" class="onboarding-overlay">
+    <div class="patch-config-card">
+        <header class="patch-header">
+            <div class="patch-title-group">
+                <span class="patch-label">Mission Configuration</span>
+                <h2 id="patchTargetHost">HOST NAME</h2>
+            </div>
+            <button class="close-btn" onclick="togglePatchModal(false)">×</button>
+        </header>
+
+        <div class="patch-workspace">
+            <div class="patch-col">
+                <h3>Availability Window</h3>
+                <div class="calendar-mini glass" id="patchCalendar">
+                    <!-- Grid generated by JS -->
+                </div>
+                <div class="patch-legend">
+                    <span class="leg-item"><i class="v"></i> Available</span>
+                    <span class="leg-item"><i class="x"></i> Rented</span>
+                </div>
+            </div>
+
+            <div class="patch-col">
+                <h3>Technical Protocol</h3>
+                <form class="patch-form" onsubmit="event.preventDefault(); commitPatch();">
+                    <div class="input-group">
+                        <label>Ingest URL (Your Source)</label>
+                        <input type="text" placeholder="rtmp://your-source-link" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Mission Title</label>
+                        <input type="text" placeholder="Title for the hoster's audience" required>
+                    </div>
+                    <div class="bridge-flow">
+                        <div class="flow-step">SOURCE</div>
+                        <div class="flow-arrow">➔</div>
+                        <div class="flow-step server">SERVER</div>
+                        <div class="flow-arrow">➔</div>
+                        <div class="flow-step">UPLINK</div>
+                    </div>
+                    <button type="submit" class="commit-btn">COMMIT & ESTABLISH UPLINK</button>
                 </form>
             </div>
         </div>
     </div>
-  </div>
-
-  <div class="account-selector" id="accountSelector">
-    <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="window.location.href='/login/'" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-      </svg>
-    </button>
   </div>
 
   <script src="/assets/translations/all.js"></script>

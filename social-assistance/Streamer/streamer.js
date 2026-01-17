@@ -1,66 +1,65 @@
-// Streamer Portal Logic
+// Streamer Portal - Dashboard Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Streamer Portal initialized.');
-  generateMockCalendar();
+  console.log('Streamer Cockpit initialized.');
+  generatePatchCalendar();
 });
 
-// Toggle Booking Overlay
-window.toggleBooking = (show) => {
-  const overlay = document.getElementById('bookingOverlay');
-  if (!overlay) return;
+// View Switching Logic
+window.switchView = (viewId) => {
+  // Update Buttons
+  document.querySelectorAll('.nav-icon-btn').forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  // Update Views
+  document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
+  const targetView = document.getElementById(`${viewId}View`);
+  if (targetView) targetView.classList.add('active');
+};
+
+// Patch Modal Logic
+window.showPatchConfig = (hostName) => {
+  const target = document.getElementById('patchTargetHost');
+  if (target) target.innerText = hostName;
+  togglePatchModal(true);
+};
+
+window.togglePatchModal = (show) => {
+  const modal = document.getElementById('patchModal');
+  if (!modal) return;
 
   if (show) {
-    overlay.style.display = 'flex';
-    setTimeout(() => overlay.classList.add('active'), 10);
-    document.body.style.overflow = 'hidden';
+    modal.style.display = 'flex';
+    setTimeout(() => modal.classList.add('active'), 10);
   } else {
-    overlay.classList.remove('active');
-    setTimeout(() => overlay.style.display = 'none', 400);
-    document.body.style.overflow = '';
+    modal.classList.remove('active');
+    setTimeout(() => modal.style.display = 'none', 400);
   }
 };
 
-// Show Booking for a specific host
-window.showBooking = (hostName) => {
-  const title = document.getElementById('targetHostName');
-  if (title) title.innerText = hostName;
-  window.toggleBooking(true);
-};
-
-// Mock Calendar Generation
-function generateMockCalendar() {
-  const grid = document.getElementById('mockCalendar');
+function generatePatchCalendar() {
+  const grid = document.getElementById('patchCalendar');
   if (!grid) return;
 
-  // Clear existing cells but keep labels (labels are first 7 children)
-  const labelsCount = 7;
-  while (grid.children.length > labelsCount) {
-    grid.removeChild(grid.lastChild);
-  }
+  grid.innerHTML = '';
+  // Add Day Labels
+  ['M','T','W','T','F','S','S'].forEach(day => {
+    const d = document.createElement('div');
+    d.className = 'day-label-mini';
+    d.innerText = day;
+    grid.appendChild(d);
+  });
 
-  // Generate 35 cells (5 weeks)
-  for (let i = 0; i < 35; i++) {
+  for (let i = 0; i < 28; i++) {
     const cell = document.createElement('div');
-    const isBooked = Math.random() > 0.75;
-    cell.className = `grid-cell ${isBooked ? 'booked' : ''}`;
-    cell.innerText = isBooked ? 'X' : 'V';
-    
-    if (!isBooked) {
-      cell.onclick = () => {
-        // Simple selection toggle logic
-        document.querySelectorAll('.grid-cell').forEach(c => c.style.borderColor = '');
-        cell.style.borderColor = '#ffd700';
-        console.log('Slot selected:', i);
-      };
-    }
-    
+    const isBooked = Math.random() > 0.8;
+    cell.className = `grid-cell-mini ${isBooked ? 'booked' : ''}`;
+    cell.innerText = isBooked ? '×' : '•';
     grid.appendChild(cell);
   }
 }
 
-// Finish Booking
-window.finishBooking = () => {
-  alert('Booking submitted to SERVER and Hoster. Redirection to payment would happen here.');
-  window.toggleBooking(false);
+window.commitPatch = () => {
+  alert('Mission Log updated. Technical bridge requested via SERVER.');
+  togglePatchModal(false);
 };
