@@ -10,35 +10,22 @@
 </head>
 <body class="page-streamer dashboard-layout">
   
-  <!-- Side Control Bar -->
-  <aside class="dashboard-sidebar">
-    <div class="sidebar-top">
-        <div class="sidebar-logo">M</div>
-    </div>
-    <nav class="sidebar-nav">
-        <button class="nav-icon-btn active" title="Find Hosters" onclick="switchView('discovery')">📡</button>
-        <button class="nav-icon-btn" title="Uplink History" onclick="switchView('history')">📜</button>
-        <button class="nav-icon-btn" title="Technical Support" onclick="switchView('support')">🛠️</button>
-    </nav>
-    <div class="sidebar-bottom">
-        <button class="nav-icon-btn" title="Back to Hub" onclick="window.location.href='/social-assistance/'">⬅️</button>
-    </div>
-  </aside>
-
   <div class="dashboard-main">
     <header class="dashboard-header">
         <div class="header-left">
             <h1 class="portal-title">Streamer Cockpit</h1>
-            <p class="portal-subtitle">Uplink Status: <span class="status-badge-mini">READY</span></p>
+            <nav class="pill-nav">
+                <button class="nav-pill active" onclick="switchView('discovery')">Find Hosters</button>
+                <button class="nav-pill" onclick="switchView('history')">Uplink History</button>
+                <button class="nav-pill" onclick="switchView('support')">Support</button>
+            </nav>
         </div>
         <div class="header-right">
-            <div class="search-compact">
-                <input type="text" placeholder="Search platforms..." id="discoverySearch">
-            </div>
             <div class="account-pill-mini">
                 <span class="user-id">STREAMER_01</span>
                 <div class="user-avatar"></div>
             </div>
+            <button class="nav-pill back-pill" onclick="window.location.href='/social-assistance/'">← HUB</button>
         </div>
     </header>
 

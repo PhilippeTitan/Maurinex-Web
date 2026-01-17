@@ -8,62 +8,6 @@
   height: 100vh;
 }
 
-/* Sidebar */
-.dashboard-sidebar {
-  width: 80px;
-  background: rgba(10, 10, 10, 0.8);
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem 0;
-  z-index: 100;
-}
-
-.sidebar-logo {
-  width: 40px;
-  height: 40px;
-  background: #ffd700;
-  color: #000;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  margin: 0 auto 3rem auto;
-  box-shadow: 0 0 15px rgba(212, 133, 15, 0.3);
-}
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.nav-icon-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  opacity: 0.4;
-  transition: all 0.3s ease;
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-}
-
-.nav-icon-btn:hover, .nav-icon-btn.active {
-  opacity: 1;
-  background: rgba(255, 215, 0, 0.1);
-  color: #ffd700;
-}
-
-.sidebar-bottom {
-  margin-top: auto;
-  display: flex;
-  justify-content: center;
-}
-
 /* Main Dashboard Area */
 .dashboard-main {
   flex: 1;
@@ -73,40 +17,86 @@
 }
 
 .dashboard-header {
-  padding: 1.5rem 2.5rem;
-  background: rgba(10, 10, 10, 0.4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1rem 2.5rem;
+  background: rgba(10, 10, 10, 0.6);
+  border-bottom: 1px solid rgba(212, 133, 15, 0.2);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(15px);
   position: sticky;
   top: 0;
   z-index: 50;
+  gap: 2rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
 }
 
 .portal-title {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 900;
   text-transform: uppercase;
   font-style: italic;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffd700;
+  text-shadow: 0 0 15px rgba(212, 133, 15, 0.3);
 }
 
-.portal-subtitle {
+/* Pill Navigation */
+.pill-nav {
+  display: flex;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.4rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  color: #a1a1aa;
   font-size: 0.75rem;
-  color: #71717a;
+  font-weight: 800;
   text-transform: uppercase;
-  font-weight: 700;
   letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.status-badge-mini {
-  color: #22c55e;
-  font-family: monospace;
+.nav-pill:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-pill.active {
+  background: rgba(212, 133, 15, 0.1);
+  border-color: #d4850f;
+  color: #ffd700;
+  box-shadow: 0 0 15px rgba(212, 133, 15, 0.2);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.back-pill {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.back-pill:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
 }
 
 /* Discovery Grid */

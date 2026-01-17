@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // View Switching Logic
 window.switchView = (viewId) => {
   // Update Buttons
-  document.querySelectorAll('.nav-icon-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.remove('active'));
   event.currentTarget.classList.add('active');
 
   // Update Views
