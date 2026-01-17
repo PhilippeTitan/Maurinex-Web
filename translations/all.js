@@ -58,6 +58,7 @@ window.MaurinexTranslations = {
       "auth.email_placeholder": "your @email.com",
       "auth.username_placeholder": "johndoe",
       "auth.account_aria": "Account settings",
+      "auth.back_to_home": "← Back to Home",
       "nav.menu_aria": "Menu"
     },
     "es": {
@@ -119,6 +120,7 @@ window.MaurinexTranslations = {
       "auth.email_placeholder": "tu @email.com",
       "auth.username_placeholder": "juanperez",
       "auth.account_aria": "Configuración de la cuenta",
+      "auth.back_to_home": "← Volver al Inicio",
       "nav.menu_aria": "Menú"
     },
     "fr": {
@@ -180,6 +182,7 @@ window.MaurinexTranslations = {
       "auth.email_placeholder": "votre @email.com",
       "auth.username_placeholder": "jeandupont",
       "auth.account_aria": "Paramètres du compte",
+      "auth.back_to_home": "← Retour à l'accueil",
       "nav.menu_aria": "Menu"
     }
   },
