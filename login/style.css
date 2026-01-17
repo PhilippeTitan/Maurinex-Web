@@ -14,11 +14,11 @@ body { /* Only override what's necessary for alignment, global style.css handles
 
 /* Card Back Button - At the bottom */
 .card-back-btn {
-  display: inline-flex;
+  display: flex; /* Changed from inline-flex to help with margin auto */
   align-items: center;
   justify-content: center;
-  margin-top: 2rem;
-  padding: 0.6rem 1.2rem;
+  margin: 2rem auto 0 auto; /* CENTERED with auto margins */
+  padding: 0.6rem 1.5rem;
   background: rgba(212, 133, 15, 0.05);
   border: 1px solid rgba(212, 133, 15, 0.3);
   border-radius: 50px;
@@ -29,7 +29,7 @@ body { /* Only override what's necessary for alignment, global style.css handles
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  align-self: center; /* Center the button in the column */
+  width: max-content; /* Ensure it doesn't stretch to full width */
 }
 
 .card-back-btn:hover {
