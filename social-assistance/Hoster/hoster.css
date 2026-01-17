@@ -44,15 +44,23 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+}
+
+.channel-card-header {
+  display: flex;
   align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
 }
 
 .channel-card:hover { border-color: #ffd700; transform: translateY(-8px); background: rgba(255, 255, 255, 0.05); }
 
 .status-badge { position: absolute; top: 0.75rem; right: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.55rem; font-weight: 900; background: #ef4444; color: #fff; }
 
-.channel-icon { width: 60px; height: 60px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 133, 15, 0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1rem; }
-.channel-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
+.channel-icon { width: 50px; height: 50px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 133, 15, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+.channel-name { font-size: 1rem; font-weight: 800; color: #fff; text-align: left; }
 
 .channel-platforms { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; }
 .platform-tag { padding: 0.15rem 0.5rem; background: rgba(255, 255, 255, 0.05); border-radius: 4px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; color: #ff0000; }
@@ -90,6 +98,58 @@
   font-weight: 700;
   margin-bottom: 0.5rem;
   color: #71717a;
+}
+
+.accepted-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-icon-grey {
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #a1a1aa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  font-family: serif;
+  cursor: help;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.info-icon-grey::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: 125%;
+  transform: translateX(-50%);
+  background: #1a1a1a;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-family: sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  border: 1px solid rgba(212, 133, 15, 0.3);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+.info-icon-grey:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: 150%;
 }
 
 .config-form-group {

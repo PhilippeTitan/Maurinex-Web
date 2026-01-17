@@ -43,8 +43,10 @@
                 <!-- Example of an active channel managed by the user -->
                 <div class="channel-card glass" onclick="openHosterConfig('Elite Gaming TV', '🎮', '@hostUser', ['Gaming', 'eSports'])">
                     <div class="status-badge live">LIVE</div>
-                    <div class="channel-icon">🎮</div>
-                    <div class="channel-name">Elite Gaming TV</div>
+                    <div class="channel-card-header">
+                        <div class="channel-icon">🎮</div>
+                        <div class="channel-name">Elite Gaming TV</div>
+                    </div>
                     <div class="channel-platforms">
                         <span class="platform-tag youtube">YouTube</span>
                         <span class="platform-tag twitch">Twitch</span>
@@ -81,9 +83,11 @@
                 <p class="text-gold">Technical Protocol</p>
 
                 <div class="config-form-group">
-                    <label>Contents Accepted</label>
-                    <div class="tag-input-area" id="cfgAcceptedTags">
-                        <!-- Tags with [x] to remove -->
+                    <div class="accepted-content-wrapper">
+                        <div class="info-icon-grey" data-tooltip="Contents Accepted">i</div>
+                        <div class="tag-input-area" id="cfgAcceptedTags">
+                            <!-- Tags with [x] to remove -->
+                        </div>
                     </div>
                     <div class="tag-adder">
                         <input type="text" placeholder="Add category..." id="newTagInput">
