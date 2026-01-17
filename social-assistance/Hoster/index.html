@@ -132,9 +132,7 @@
                         <div class="calendar-grid-header">
                             <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
                         </div>
-                        <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid"></div>
                     </div>
 
                     <div class="patch-legend">
@@ -163,6 +161,41 @@
       <div class="onboarding-actions">
         <button class="primary-gold-btn" onclick="alert('Verification sequence starting...')">Start Verification</button>
       </div>
+    </div>
+  </div>
+
+  <!-- TIME SLOT CONFIGURATION MODAL -->
+  <div id="timeSlotModal" class="modal-overlay">
+    <div class="modal-card glass compact-modal">
+        <button class="modal-close" onclick="closeModal('timeSlotModal')">×</button>
+        <div class="setup-header">
+            <span class="step-indicator">Availability Mapping</span>
+            <h2>Configure Window</h2>
+            <p>Define the specific airtime block for <span id="slotTargetDay" class="text-gold">Monday</span>.</p>
+        </div>
+
+        <div class="slot-config-form">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Start Time</label>
+                    <input type="time" id="slotStartTime" value="09:00">
+                </div>
+                <div class="input-group">
+                    <label>End Time</label>
+                    <input type="time" id="slotEndTime" value="11:00">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Initial Status</label>
+                <select id="slotStatus">
+                    <option value="available">Free (Rentable)</option>
+                    <option value="private">Private (Blocked)</option>
+                </select>
+            </div>
+
+            <button class="primary-gold-btn" onclick="saveTimeSlot()">SAVE WINDOW</button>
+        </div>
     </div>
   </div>
 

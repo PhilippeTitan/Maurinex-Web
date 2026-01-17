@@ -143,9 +143,73 @@
 .calendar-grid-header span { text-align: center; font-size: 0.6rem; font-weight: 900; color: #71717a; }
 
 .calendar-grid-body { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: rgba(255, 255, 255, 0.05); height: 400px; overflow-y: auto; }
-.calendar-day-column { background: #0a0a0a; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem 0.25rem; }
+.calendar-day-column { background: #0a0a0a; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.4rem; }
 
-.time-slot-box { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 0.5rem 0.2rem; border-radius: 4px; display: flex; flex-direction: column; align-items: center; transition: 0.2s; cursor: pointer; }
+.add-slot-btn {
+  background: rgba(212, 133, 15, 0.05);
+  border: 1px dashed rgba(212, 133, 15, 0.3);
+  color: #ffd700;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 900;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-slot-btn:hover {
+  background: rgba(212, 133, 15, 0.15);
+  border-style: solid;
+  transform: scale(1.05);
+}
+
+.compact-modal {
+  max-width: 500px;
+  padding: 3rem;
+}
+
+.slot-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.time-slot-box { 
+  background: rgba(255, 255, 255, 0.02); 
+  border: 1px solid rgba(255, 255, 255, 0.05); 
+  padding: 0.5rem 0.2rem; 
+  border-radius: 4px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  transition: 0.2s; 
+  cursor: pointer; 
+  position: relative;
+}
+
+.remove-slot-btn {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.time-slot-box:hover .remove-slot-btn { display: flex; }
+
 .slot-time { font-size: 0.65rem; font-weight: 800; }
 .slot-status { font-size: 0.45rem; font-weight: 900; text-transform: uppercase; opacity: 0.6; }
 

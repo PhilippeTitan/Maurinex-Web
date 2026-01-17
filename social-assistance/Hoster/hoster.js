@@ -49,6 +49,8 @@ window.addAcceptedTag = () => {
     }
 };
 
+let currentTargetDayColumn = null;
+
 function generateEditableScheduler() {
   const grid = document.getElementById('editableSchedulerGrid');
   if (!grid) return;
@@ -59,42 +61,47 @@ function generateEditableScheduler() {
   days.forEach(day => {
     const col = document.createElement('div');
     col.className = 'calendar-day-column';
+    col.id = `col-${day}`;
     
-    // Generate standard 24-hour slots or a focused range
-    for (let i = 0; i < 8; i++) {
-      const startTime = 10 + i;
-      const endTime = startTime + 1;
-      const timeStr = `${startTime}:00 - ${endTime}:00`;
-      
-      // Default to private/unavailable for management
-      const status = Math.random() > 0.5 ? 'available' : 'private';
-      
-      const slot = document.createElement('div');
-      slot.className = `time-slot-box ${status}`;
-      slot.innerHTML = `
-        <span class="slot-time">${timeStr}</span>
-        <span class="slot-status">${status === 'available' ? 'Free' : 'Private'}</span>
-      `;
-      
-      slot.onclick = () => {
-          if(slot.classList.contains('rented')) return; // Can't toggle if already rented
-          
-          if(slot.classList.contains('available')) {
-              slot.classList.remove('available');
-              slot.classList.add('private');
-              slot.querySelector('.slot-status').textContent = 'Private';
-          } else {
-              slot.classList.remove('private');
-              slot.classList.add('available');
-              slot.querySelector('.slot-status').textContent = 'Free';
-          }
-      };
-      
-      col.appendChild(slot);
-    }
+    // Header for internal reference if needed
+    // Add (+) button at the top of each day
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-slot-btn';
+    addBtn.innerHTML = '+';
+    addBtn.onclick = () => openAddSlot(day);
+    
+    col.appendChild(addBtn);
     grid.appendChild(col);
   });
 }
+
+window.openAddSlot = (day) => {
+    document.getElementById('slotTargetDay').textContent = day;
+    currentTargetDayColumn = `col-${day}`;
+    document.getElementById('timeSlotModal').classList.add('active');
+};
+
+window.saveTimeSlot = () => {
+    const start = document.getElementById('slotStartTime').value;
+    const end = document.getElementById('slotEndTime').value;
+    const status = document.getElementById('slotStatus').value;
+    const col = document.getElementById(currentTargetDayColumn);
+
+    if(!start || !end) return;
+
+    const slot = document.createElement('div');
+    slot.className = `time-slot-box ${status}`;
+    slot.innerHTML = `
+        <button class="remove-slot-btn" onclick="this.parentElement.remove()">×</button>
+        <span class="slot-time">${start} - ${end}</span>
+        <span class="slot-status">${status === 'available' ? 'Free' : 'Private'}</span>
+    `;
+
+    // Append after the add button
+    col.appendChild(slot);
+    
+    closeModal('timeSlotModal');
+};
 
 window.saveHosterConfig = () => {
     alert('Channel Protocol and Availability Map synchronized with SERVER.');
