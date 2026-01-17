@@ -267,24 +267,32 @@
   height: 48px;
   border-radius: 50%;
   border: 2px solid rgba(212, 133, 15, 0.4);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   transition: all 0.3s ease;
   position: relative;
+  padding: 8px; /* Give the icon some breathing room */
 }
 
 .platform-pfp-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  filter: grayscale(1) brightness(2); /* Theme it to gold/white initially */
+  transition: all 0.3s ease;
+}
+
+.platform-pfp-frame:hover img {
+  filter: none; /* Restore original platform colors on hover */
 }
 
 .platform-pfp-frame.empty {
   border-style: dashed;
   border-color: rgba(255, 255, 255, 0.1);
+  padding: 0;
 }
 
 .pfp-placeholder {

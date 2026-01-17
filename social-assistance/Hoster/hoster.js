@@ -87,14 +87,18 @@ function fetchSimulatedPfp(url) {
     const frame = document.createElement('div');
     frame.className = 'platform-pfp-frame';
     
-    // Determine platform icon for simulation
-    let icon = '🔗';
-    if(url.includes('youtube')) icon = '🎬';
-    if(url.includes('tiktok')) icon = '📱';
-    if(url.includes('twitch')) icon = '🎮';
+    // Extract domain for a real-ish icon look
+    let domain = "link";
+    try {
+        const urlObj = new URL(url.startsWith('http') ? url : `https://${url}`);
+        domain = urlObj.hostname;
+    } catch(e) { domain = url; }
 
-    frame.innerHTML = `<span class="pfp-placeholder" style="color: #ffd700; opacity: 1;">${icon}</span>`;
-    frame.title = url; // Show link on hover
+    // Use Google's favicon service for a "real pfp" feel
+    const iconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+
+    frame.innerHTML = `<img src="${iconUrl}" alt="platform" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${domain}'">`;
+    frame.title = url;
     
     // Add remove on right-click for management
     frame.oncontextmenu = (e) => { e.preventDefault(); frame.remove(); };
