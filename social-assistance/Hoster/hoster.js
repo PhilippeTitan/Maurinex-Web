@@ -4,6 +4,17 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Management Cockpit Initialized.');
 });
 
+window.switchHosterView = (viewId) => {
+    // Update Pills
+    document.querySelectorAll('.cockpit-nav .nav-pill').forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Update Views
+    document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
+    const target = document.getElementById(`${viewId}View`);
+    if(target) target.classList.add('active');
+};
+
 let isCreatingNewChannel = false; // Track if we are in "New" or "Edit" mode
 
 // Modal Controls

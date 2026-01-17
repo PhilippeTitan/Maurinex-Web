@@ -27,16 +27,24 @@
         <!-- 1. Intro Card -->
         <section class="intro-card">
             <div class="accent-bar"></div>
-            <h1>Hoster Management</h1>
+            <h1>Hoster Cockpit</h1>
             <p class="intro-text">
-                Manage your channel availability, monitor uplink health, and configure accepted content protocols.
+                Manage your channel network, respond to mission requests, and monitor your active uplinks.
             </p>
         </section>
 
+        <!-- Dashboard Navigation -->
+        <div class="cockpit-nav">
+            <button class="nav-pill active" onclick="switchHosterView('management')">My Channels</button>
+            <button class="nav-pill" onclick="switchHosterView('requests')">
+                Request Inbox <span class="notification-count">2</span>
+            </button>
+        </div>
+
         <!-- 2. Management Grid -->
-        <section class="management-view">
+        <section id="managementView" class="dashboard-view active">
             <div class="view-header">
-                <h2>📡 My Hosted Channels</h2>
+                <h2>📡 Active Infrastructure</h2>
             </div>
 
             <div class="channels-grid" id="mainChannelsGrid">
@@ -48,6 +56,63 @@
                         <p>Expand your network</p>
                     </div>
                 </button>
+            </div>
+        </section>
+
+        <!-- 3. Request Inbox View -->
+        <section id="requestsView" class="dashboard-view">
+            <div class="view-header">
+                <h2>📩 Incoming Mission Requests</h2>
+            </div>
+
+            <div class="requests-list" id="requestsList">
+                <!-- Request 1 -->
+                <div class="request-item glass">
+                    <div class="request-header">
+                        <div class="streamer-info">
+                            <div class="streamer-avatar">S</div>
+                            <div>
+                                <h3>STREAMER_01</h3>
+                                <p class="text-gold">Mission: "Late Night Warzone"</p>
+                            </div>
+                        </div>
+                        <div class="request-meta">
+                            <span class="platform-tag youtube">YouTube</span>
+                            <span class="request-time">Mon, 22:00 - 00:00</span>
+                        </div>
+                    </div>
+                    <div class="request-body">
+                        <p>"Hey! I'm a competitive FPS player looking to reach your audience. My content is clean and high-energy."</p>
+                    </div>
+                    <div class="request-actions">
+                        <button class="approve-btn" onclick="this.closest('.request-item').remove()">APPROVE MISSION</button>
+                        <button class="reject-btn" onclick="this.closest('.request-item').remove()">REJECT</button>
+                    </div>
+                </div>
+
+                <!-- Request 2 -->
+                <div class="request-item glass">
+                    <div class="request-header">
+                        <div class="streamer-info">
+                            <div class="streamer-avatar" style="background: #9146ff;">V</div>
+                            <div>
+                                <h3>VibeCheck_Live</h3>
+                                <p class="text-gold">Mission: "ASMR / Chill Chat"</p>
+                            </div>
+                        </div>
+                        <div class="request-meta">
+                            <span class="platform-tag twitch">Twitch</span>
+                            <span class="request-time">Wed, 14:00 - 16:00</span>
+                        </div>
+                    </div>
+                    <div class="request-body">
+                        <p>"Looking for a relaxed slot to do some community engagement. Linked my portfolio below."</p>
+                    </div>
+                    <div class="request-actions">
+                        <button class="approve-btn" onclick="this.closest('.request-item').remove()">APPROVE MISSION</button>
+                        <button class="reject-btn" onclick="this.closest('.request-item').remove()">REJECT</button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
