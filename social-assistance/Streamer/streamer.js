@@ -1,9 +1,7 @@
-// Streamer Cockpit - Logic
+// Streamer Cockpit - Dashboard & Modal Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Streamer Cockpit Revamp Initialized.');
-  populateMiniSchedulers();
-  generatePatchCalendar();
+  console.log('Streamer Cockpit Modularized UI Initialized.');
 });
 
 // View Switching
@@ -16,54 +14,67 @@ window.switchView = (viewId) => {
   if (target) target.classList.add('active');
 };
 
-// Populate Mini Schedulers in Host Boxes
-function populateMiniSchedulers() {
-  const containers = document.querySelectorAll('.mini-grid-view');
-  containers.forEach(container => {
-    container.innerHTML = '';
-    // Generate 28 mini cells (representing a simplified grid)
-    for (let i = 0; i < 28; i++) {
-      const cell = document.createElement('div');
-      const state = Math.random() > 0.7 ? 'x' : 'v';
-      cell.className = `m-cell ${state}`;
-      container.appendChild(cell);
-    }
-  });
-}
-
-// Patch Modal Logic
-window.showPatchConfig = (name) => {
-  const title = document.getElementById('patchTargetHost');
-  if (title) title.innerText = name;
-  togglePatchModal(true);
+// Host Detail Modal Logic
+window.showHostDetails = (name, pfp, platforms) => {
+  document.getElementById('modalHostName').innerText = name;
+  document.getElementById('modalPfp').innerText = pfp;
+  document.getElementById('modalPlatforms').innerText = platforms;
+  
+  generateDetailedScheduler();
+  toggleHostModal(true);
 };
 
-window.togglePatchModal = (show) => {
-  const modal = document.getElementById('patchModal');
+window.toggleHostModal = (show) => {
+  const modal = document.getElementById('hostDetailModal');
   if (!modal) return;
+
   if (show) {
     modal.style.display = 'flex';
     setTimeout(() => modal.classList.add('active'), 10);
+    document.body.style.overflow = 'hidden';
   } else {
     modal.classList.remove('active');
     setTimeout(() => modal.style.display = 'none', 400);
+    document.body.style.overflow = '';
   }
 };
 
-function generatePatchCalendar() {
-  const grid = document.getElementById('patchCalendar');
+// Generate high-detail scheduler inside modal
+function generateDetailedScheduler() {
+  const grid = document.getElementById('fullScheduler');
   if (!grid) return;
+
   grid.innerHTML = '';
-  for (let i = 0; i < 28; i++) {
+  
+  // Add Day Labels
+  ['M','T','W','T','F','S','S'].forEach(day => {
+    const d = document.createElement('div');
+    d.className = 'day-label-mini'; // Reuse existing mini style or keep consistent
+    d.style.marginBottom = '1rem';
+    d.innerText = day;
+    grid.appendChild(d);
+  });
+
+  // Generate 35 cells (5 weeks)
+  for (let i = 0; i < 35; i++) {
     const cell = document.createElement('div');
-    const isBooked = Math.random() > 0.8;
-    cell.className = `grid-cell-mini ${isBooked ? 'booked' : ''}`;
-    cell.innerText = isBooked ? '×' : '•';
+    const isBooked = Math.random() > 0.7;
+    cell.className = `grid-cell-full ${isBooked ? 'booked' : ''}`;
+    cell.innerText = isBooked ? '×' : '✓';
+    
+    if (!isBooked) {
+      cell.onclick = () => {
+        document.querySelectorAll('.grid-cell-full').forEach(c => c.style.borderColor = '');
+        cell.style.borderColor = '#ffd700';
+        console.log('Detailed slot selected:', i);
+      };
+    }
+    
     grid.appendChild(cell);
   }
 }
 
 window.commitPatch = () => {
-  alert('Mission Log updated. Technical bridge requested via SERVER.');
-  togglePatchModal(false);
+  alert('Mission Authorization code sent to Hoster. Connecting via SERVER bridge...');
+  toggleHostModal(false);
 };

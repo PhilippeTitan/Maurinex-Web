@@ -42,123 +42,69 @@
             </div>
 
             <div class="hosts-grid">
-                <!-- Host Box 1 -->
-                <div class="host-box glass">
-                    <div class="host-box-header">
-                        <div class="host-pfp">🔥</div>
-                        <div class="host-basic-info">
-                            <h3>The Daily Buzz</h3>
-                            <div class="platform-subs">
-                                <span class="sub-pill tiktok">120k</span>
-                                <span class="sub-pill youtube">45k</span>
-                            </div>
-                        </div>
-                        <div class="host-status live">LIVE</div>
-                    </div>
-                    
-                    <div class="host-scheduler-preview">
-                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
-                        <div class="mini-grid-view">
-                            <!-- JS will populate these -->
+                <!-- Compact Host Box 1 -->
+                <div class="host-box-compact glass">
+                    <div class="host-status-mini live">LIVE</div>
+                    <div class="host-pfp-small">🔥</div>
+                    <div class="host-info-compact">
+                        <h3>The Daily Buzz</h3>
+                        <div class="platform-subs-mini">
+                            <span class="sub-pill tiktok">120k</span>
+                            <span class="sub-pill youtube">45k</span>
                         </div>
                     </div>
-
-                    <div class="host-box-footer">
-                        <div class="rate-box">
-                            <span class="label">Rate</span>
-                            <span class="value">$15<small>/30m</small></span>
-                        </div>
-                        <button class="action-btn" onclick="showPatchConfig('The Daily Buzz')">Initiate Patch</button>
-                    </div>
+                    <button class="expand-btn" onclick="showHostDetails('The Daily Buzz', '🔥', 'TikTok • YouTube')">
+                        <span>Details</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
                 </div>
 
-                <!-- Host Box 2 -->
-                <div class="host-box glass">
-                    <div class="host-box-header">
-                        <div class="host-pfp">⚡</div>
-                        <div class="host-basic-info">
-                            <h3>Tech Talk Live</h3>
-                            <div class="platform-subs">
-                                <span class="sub-pill youtube">85k</span>
-                                <span class="sub-pill twitch">12k</span>
-                            </div>
-                        </div>
-                        <div class="host-status ready">READY</div>
-                    </div>
-                    
-                    <div class="host-scheduler-preview">
-                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
-                        <div class="mini-grid-view">
-                            <!-- JS will populate these -->
+                <!-- Compact Host Box 2 -->
+                <div class="host-box-compact glass">
+                    <div class="host-status-mini ready">READY</div>
+                    <div class="host-pfp-small">⚡</div>
+                    <div class="host-info-compact">
+                        <h3>Tech Talk Live</h3>
+                        <div class="platform-subs-mini">
+                            <span class="sub-pill youtube">85k</span>
                         </div>
                     </div>
-
-                    <div class="host-box-footer">
-                        <div class="rate-box">
-                            <span class="label">Rate</span>
-                            <span class="value">$30<small>/30m</small></span>
-                        </div>
-                        <button class="action-btn" onclick="showPatchConfig('Tech Talk Live')">Initiate Patch</button>
-                    </div>
+                    <button class="expand-btn" onclick="showHostDetails('Tech Talk Live', '⚡', 'YouTube')">
+                        <span>Details</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
                 </div>
 
-                <!-- Host Box 3 -->
-                <div class="host-box glass">
-                    <div class="host-box-header">
-                        <div class="host-pfp">🎮</div>
-                        <div class="host-basic-info">
-                            <h3>Pro Gamer Hub</h3>
-                            <div class="platform-subs">
-                                <span class="sub-pill twitch">200k</span>
-                            </div>
-                        </div>
-                        <div class="host-status offline">OFFLINE</div>
-                    </div>
-                    
-                    <div class="host-scheduler-preview">
-                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
-                        <div class="mini-grid-view">
-                            <!-- JS will populate these -->
+                <!-- Compact Host Box 3 -->
+                <div class="host-box-compact glass">
+                    <div class="host-status-mini offline">OFFLINE</div>
+                    <div class="host-pfp-small">🎮</div>
+                    <div class="host-info-compact">
+                        <h3>Pro Gamer Hub</h3>
+                        <div class="platform-subs-mini">
+                            <span class="sub-pill twitch">200k</span>
                         </div>
                     </div>
-
-                    <div class="host-box-footer">
-                        <div class="rate-box">
-                            <span class="label">Rate</span>
-                            <span class="value">$20<small>/30m</small></span>
-                        </div>
-                        <button class="action-btn" onclick="showPatchConfig('Pro Gamer Hub')">Initiate Patch</button>
-                    </div>
+                    <button class="expand-btn" onclick="showHostDetails('Pro Gamer Hub', '🎮', 'Twitch')">
+                        <span>Details</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
                 </div>
 
-                <!-- Host Box 4 -->
-                <div class="host-box glass">
-                    <div class="host-box-header">
-                        <div class="host-pfp">💎</div>
-                        <div class="host-basic-info">
-                            <h3>Luxury Lifestyle</h3>
-                            <div class="platform-subs">
-                                <span class="sub-pill instagram">500k</span>
-                                <span class="sub-pill tiktok">1M</span>
-                            </div>
-                        </div>
-                        <div class="host-status ready">READY</div>
-                    </div>
-                    
-                    <div class="host-scheduler-preview">
-                        <span class="scheduler-label">Channel Scheduler (View-Only)</span>
-                        <div class="mini-grid-view">
-                            <!-- JS will populate these -->
+                <!-- Compact Host Box 4 -->
+                <div class="host-box-compact glass">
+                    <div class="host-status-mini ready">READY</div>
+                    <div class="host-pfp-small">💎</div>
+                    <div class="host-info-compact">
+                        <h3>Luxury Lifestyle</h3>
+                        <div class="platform-subs-mini">
+                            <span class="sub-pill tiktok">1M</span>
                         </div>
                     </div>
-
-                    <div class="host-box-footer">
-                        <div class="rate-box">
-                            <span class="label">Rate</span>
-                            <span class="value">$100<small>/30m</small></span>
-                        </div>
-                        <button class="action-btn" onclick="showPatchConfig('Luxury Lifestyle')">Initiate Patch</button>
-                    </div>
+                    <button class="expand-btn" onclick="showHostDetails('Luxury Lifestyle', '💎', 'TikTok')">
+                        <span>Details</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -172,40 +118,54 @@
     </main>
   </div>
 
-  <!-- Patch Modal remains similar but styled to match -->
-  <div id="patchModal" class="onboarding-overlay">
-    <div class="patch-config-card glass">
-        <header class="patch-header">
-            <div class="patch-title-group">
-                <span class="patch-label">Mission Configuration</span>
-                <h2 id="patchTargetHost">HOST NAME</h2>
-            </div>
-            <button class="close-btn" onclick="togglePatchModal(false)">×</button>
-        </header>
+  <!-- Detailed Host Modal (Centered) -->
+  <div id="hostDetailModal" class="onboarding-overlay">
+    <div class="detail-modal-card glass">
+        <button class="modal-close-top" onclick="toggleHostModal(false)">×</button>
+        
+        <div class="detail-modal-layout">
+            <!-- Left Side: Identity & Specs -->
+            <div class="detail-modal-sidebar">
+                <div class="detail-host-pfp" id="modalPfp">🔥</div>
+                <h2 id="modalHostName">Host Name</h2>
+                <p id="modalPlatforms" class="text-gold">TikTok • YouTube</p>
+                
+                <div class="host-specs-list">
+                    <div class="spec-item"><span>Bitrate</span><strong>12 Mbps</strong></div>
+                    <div class="spec-item"><span>Resolution</span><strong>4K UHD</strong></div>
+                    <div class="spec-item"><span>Latency</span><strong>Ultra Low</strong></div>
+                </div>
 
-        <div class="patch-workspace">
-            <div class="patch-col">
-                <h3>Availability Window</h3>
-                <div class="calendar-mini glass" id="patchCalendar"></div>
-                <div class="patch-legend">
-                    <span class="leg-item"><i class="v"></i> Available</span>
-                    <span class="leg-item"><i class="x"></i> Rented</span>
+                <div class="price-summary-box">
+                    <span class="label">Booking Rate</span>
+                    <span class="price">$30 <small>/ 30m</small></span>
                 </div>
             </div>
 
-            <div class="patch-col">
-                <h3>Technical Protocol</h3>
-                <form class="patch-form" onsubmit="event.preventDefault(); commitPatch();">
-                    <div class="input-group">
-                        <label>Ingest URL (Your Source)</label>
-                        <input type="text" placeholder="rtmp://your-source-link" required>
+            <!-- Right Side: Scheduler & Form -->
+            <div class="detail-modal-content">
+                <div class="scheduler-section">
+                    <h3>Channel Scheduler</h3>
+                    <p class="section-desc">Select an available time window for your mission.</p>
+                    <div class="calendar-full glass" id="fullScheduler">
+                        <!-- Generated by JS -->
                     </div>
-                    <div class="input-group">
-                        <label>Mission Title</label>
-                        <input type="text" placeholder="Title for the hoster's audience" required>
+                    <div class="patch-legend">
+                        <span class="leg-item"><i class="v"></i> Available</span>
+                        <span class="leg-item"><i class="x"></i> Rented</span>
                     </div>
-                    <button type="submit" class="commit-btn">COMMIT & ESTABLISH UPLINK</button>
-                </form>
+                </div>
+
+                <div class="protocol-section">
+                    <h3>Stream Protocol</h3>
+                    <form class="patch-form" onsubmit="event.preventDefault(); commitPatch();">
+                        <div class="input-group">
+                            <label>Ingest URL (Your Source)</label>
+                            <input type="text" placeholder="rtmp://your-source-link" required>
+                        </div>
+                        <button type="submit" class="commit-btn">COMMIT & ESTABLISH UPLINK</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
