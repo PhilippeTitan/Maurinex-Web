@@ -26,42 +26,26 @@
         <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
         <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
-  </nav>
+    
+    <div class="header-selectors">
+      <div class="account-selector" id="accountSelector">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+          </svg>
+        </button>
+      </div>
 
-  <main>
-    <!-- Initial centered view -->
-    <div class="initial-view-content">
-      <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions" class="pre-animate animate-in">
-        <span class="h1-brand" aria-hidden="true">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
-      </h1>
-      <div class="scroll-fade-section" id="section-lead">
-        <p class="fade-text" data-i18n="main.lead">Services That Reflect</p>
+      <div class="lang-selector" id="langSelector">
+        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+          <button data-lang="fr"><span>FR</span></button>
+          <button data-lang="en"><span>EN</span></button>
+          <button data-lang="es"><span>ES</span></button>
+        </div>
       </div>
     </div>
-
-    <!-- About section (appears on scroll) -->
-    <div class="scroll-fade-section" id="section-about">
-      <div class="accent-bar" aria-hidden="true"></div>
-      <p class="fade-text" data-i18n="about.lead">Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.</p>
-    </div>
-  </main>
-
-  <div class="account-selector" id="accountSelector">
-    <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-      </svg>
-    </button>
-  </div>
-
-  <div class="lang-selector" id="langSelector">
-    <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-    <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-      <button data-lang="fr"><span>FR</span></button>
-      <button data-lang="en"><span>EN</span></button>
-      <button data-lang="es"><span>ES</span></button>
-    </div>
-  </div>
+  </nav>
 
   <script src="assets/translations/all.js"></script>
   <script src="assets/js/app.js"></script>

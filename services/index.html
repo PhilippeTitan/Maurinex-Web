@@ -24,56 +24,26 @@
       <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
       <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
+
+    <div class="header-selectors">
+      <div class="account-selector" id="accountSelector">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lang-selector" id="langSelector">
+        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+          <button data-lang="fr"><span>FR</span></button>
+          <button data-lang="en"><span>EN</span></button>
+          <button data-lang="es"><span>ES</span></button>
+        </div>
+      </div>
+    </div>
   </nav>
-
-  <main>
-    <h1 class="visually-hidden">Maurinex Services</h1>
-    <div class="cards-container">
-    </div>
-  </main>
-
-  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
-    <div class="detail-header">
-      <div class="detail-hero"><h2 id="detailTitle" tabindex="-1">Details</h2></div>
-    </div>
-    <div id="detailContent"></div>
-    <div class="detail-footer">
-      <button class="detail-close-bottom" id="detailCloseBottom" aria-label="Backspace (close details)">Backspace</button>
-    </div>
-  </aside>
-  <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
-  
-  <!-- Pricing Architecture Modal (Phase 1) -->
-  <aside class="price-modal" id="priceModal" aria-hidden="true">
-    <div class="price-modal-header">
-      <div class="price-modal-label">Cost Architecture</div>
-      <h2 id="priceModalTitle">Service Name</h2>
-    </div>
-    <div id="priceModalContent" class="price-modal-content">
-      <!-- Price cards will be injected here -->
-    </div>
-    <div class="price-modal-footer">
-      <button class="price-modal-close" id="priceModalClose">Close Sheet</button>
-    </div>
-  </aside>
-  <div id="priceModalBackdrop" class="price-modal-backdrop" aria-hidden="true"></div>
-  
-  <div class="account-selector" id="accountSelector">
-    <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-      </svg>
-    </button>
-  </div>
-
-  <div class="lang-selector" id="langSelector">
-    <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-    <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-      <button data-lang="fr"><span>FR</span></button>
-      <button data-lang="en"><span>EN</span></button>
-      <button data-lang="es"><span>ES</span></button>
-    </div>
-  </div>
 
   <script src="../assets/translations/all.js"></script>
   <script src="../assets/js/app.js"></script>
