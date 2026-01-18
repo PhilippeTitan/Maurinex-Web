@@ -26,7 +26,7 @@ function initParticles() {
 async function loadUserData() {
   const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
   
-  if (auth.isLoggedIn && auth.token) {
+  if (auth.isLoggedIn && auth.token && auth.user) {
     try {
       const response = await fetch('/.netlify/functions/get-profile', {
         headers: { 'Authorization': `Bearer ${auth.token}` }
@@ -37,15 +37,26 @@ async function loadUserData() {
         const user = data.user;
         renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate);
         return;
+      } else if (data.message === "Invalid or expired session") {
+          // If token expired, clear and send to login
+          localStorage.removeItem('maurinex_auth');
+          window.location.href = '/login/';
+          return;
       }
     } catch (err) {
       console.error('Failed to sync with live database:', err);
+      // Even if sync fails, show local cached data
+      const u = auth.user;
+      renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026');
+      return;
     }
   }
 
-  // FALLBACK: Edit/Demo Mode
-  console.log('Running in Profile Edit Mode (Demo Data).');
-  renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', 'Developer');
+  // FALLBACK: Edit/Demo Mode (Only if no user object at all)
+  if (!auth.isLoggedIn) {
+    console.log('Running in Profile Edit Mode (Demo Data).');
+    renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', 'Developer');
+  }
 }
 
 function renderProfile(username, email, bookings, hours, joined) {

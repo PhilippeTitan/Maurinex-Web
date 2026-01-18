@@ -430,6 +430,25 @@
   window.addEventListener('resize', hideCurrentNavLink);
   window.hideCurrentNavLink = hideCurrentNavLink;
 })();
+// --- Global Auth State Handler ---
+(function(){
+  function syncAuthState(){
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+    const accountToggle = document.getElementById('accountToggle');
+    
+    if (auth.isLoggedIn && accountToggle) {
+      // If logged in, ensure the account icon points to profile instead of login
+      const currentOnclick = accountToggle.getAttribute('onclick');
+      if (currentOnclick && currentOnclick.includes('/login/')) {
+        accountToggle.setAttribute('onclick', "window.location.href='/profile/'");
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', syncAuthState);
+  window.syncAuthState = syncAuthState;
+})();
+
 // --- Admin Panel Easter Egg ---
 (function() {
     document.addEventListener('DOMContentLoaded', () => {
