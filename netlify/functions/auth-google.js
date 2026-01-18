@@ -2,17 +2,20 @@ const { Client } = require('pg');
 const { OAuth2Client } = require('google-auth-library');
 const jwt = require('jsonwebtoken');
 
-const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
-
 exports.handler = async (event) => {
   const headers = {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Methods': 'POST, OPTIONS'
   };
 
   if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
+
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   
+  const googleClient = new OAuth2Client(clientId, clientSecret);
+
   const client = new Client({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false, servername: new URL(process.env.DATABASE_URL).hostname }
@@ -26,7 +29,7 @@ exports.handler = async (event) => {
     // 1. Verify Google Token
     const ticket = await googleClient.verifyIdToken({
       idToken: credential,
-      audience: process.env.GOOGLE_CLIENT_ID
+      audience: clientId
     });
     const payload = ticket.getPayload();
     const { sub: googleId, email, name, picture } = payload;

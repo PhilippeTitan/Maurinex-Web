@@ -14,9 +14,12 @@ exports.handler = async (event) => {
   const { code } = JSON.parse(event.body);
   if (!code) return { statusCode: 400, headers, body: JSON.stringify({ message: 'Missing code' }) };
 
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
   const oauth2Client = new OAuth2Client(
-    process.env.GOOGLE_CLIENT_ID,
-    process.env.GOOGLE_CLIENT_SECRET,
+    clientId,
+    clientSecret,
     'postmessage' // Special value for GSI popup flow
   );
 
