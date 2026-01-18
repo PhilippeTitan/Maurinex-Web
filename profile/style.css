@@ -6,17 +6,15 @@
 }
 
 .page-profile .site-header {
-  justify-content: space-between;
-  padding: 0 2rem;
+  justify-content: center;
 }
 
-.header-left-actions {
-  flex: 1;
+.profile-actions-top {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  margin-left: 2rem;
-  padding-left: 2rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem;
+  width: 100%;
 }
 
 .nav-back-pill {
