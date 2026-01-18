@@ -38,10 +38,16 @@
             <span>or continue with</span>
           </div>
 
-          <button type="button" class="btn-google" id="googleLoginBtn">
-            <img src="https://www.google.com/favicon.ico" alt="Google">
-            Sign in with Google
-          </button>
+          <div class="social-login-grid">
+            <button type="button" class="btn-google" id="googleLoginBtn">
+              <img src="https://www.google.com/favicon.ico" alt="Google">
+              Google
+            </button>
+            <button type="button" class="btn-facebook" id="facebookLoginBtn" onclick="loginWithFacebook()">
+              <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
+              Facebook
+            </button>
+          </div>
 
           <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">← Back to Home</a>
         </form>

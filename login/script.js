@@ -42,16 +42,73 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Initialize Google SDK
+  // --- Facebook Auth Integration ---
+  window.loginWithFacebook = () => {
+      FB.login((response) => {
+          if (response.authResponse) {
+              handleFacebookResponse(response.authResponse.accessToken);
+          } else {
+              console.log('User cancelled login or did not fully authorize.');
+          }
+      }, { scope: 'public_profile,email' });
+  };
+
+  async function handleFacebookResponse(accessToken) {
+      try {
+          const res = await fetch('/.netlify/functions/auth-facebook', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ accessToken })
+          });
+          const data = await res.json();
+
+          if (data.success) {
+              localStorage.setItem('maurinex_auth', JSON.stringify({
+                  isLoggedIn: true,
+                  token: data.token,
+                  user: data.user
+              }));
+              window.location.href = '/profile/';
+          } else {
+              alert('Facebook Auth failed: ' + data.message);
+          }
+      } catch (err) {
+          console.error('Facebook error:', err);
+      }
+  }
+
+  // Initialize SDKs
   window.onload = () => {
+    // Google
     google.accounts.id.initialize({
       client_id: "723810107130-j4sup2qkg3frdh3p5hlgdoejd2dcb1j2.apps.googleusercontent.com",
       callback: window.handleGoogleResponse
     });
 
-    const renderOptions = { theme: "outline", size: "large", width: "100%" };
-    google.accounts.id.renderButton(document.getElementById("googleLoginBtn"), renderOptions);
-    google.accounts.id.renderButton(document.getElementById("googleSignupBtn"), renderOptions);
+    const googleBtnIds = ["googleLoginBtn", "googleSignupBtn"];
+    googleBtnIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            google.accounts.id.renderButton(el, { theme: "outline", size: "large", width: "100%" });
+        }
+    });
+
+    // Facebook
+    window.fbAsyncInit = function() {
+        FB.init({
+          appId      : 'YOUR_FACEBOOK_APP_ID', // Replace with real ID
+          cookie     : true,
+          xfbml      : true,
+          version    : 'v12.0'
+        });
+    };
+    (function(d, s, id){
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) {return;}
+        js = d.createElement(s); js.id = id;
+        js.src = "https://connect.facebook.net/en_US/sdk.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
   };
 
   // Login Handler
