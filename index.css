@@ -71,6 +71,64 @@ main h1 {
   transform: translateY(0);
 }
 
+/* About section styles */
+#section-about {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(212,133,15,0.04);
+  padding: 1.6rem 1.75rem;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto;
+  margin-top: 20vh; /* Reduced to bring it higher */
+  margin-bottom: 4rem; /* Bottom spacing */
+  text-align: left;
+}
+
+#section-about .accent-bar { 
+  height: 4px; 
+  width: 72px; 
+  background: linear-gradient(90deg, #ffd700, #ff8c00); 
+  border-radius: 3px; 
+  margin-bottom: 0.9rem; 
+  box-shadow: 0 8px 20px rgba(212,133,15,0.08); 
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#section-about .fade-text {
+  color: #e8d48a;
+  font-size: 1.26rem; /* 20% larger for desktop/tablet */
+  line-height: 1.78;
+  letter-spacing: 0.2px;
+  margin: 0 auto;
+  max-width: 70ch;
+  font-weight: 400;
+  filter: blur(8px);
+  opacity: 0;
+  transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+              opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Blur-in Animation Styles */
+#section-about .fade-text.animate-in-blur { 
+  filter: blur(0);
+  opacity: 1;
+}
+
+#section-about .fade-text::first-letter {
+  font-size: 3.2rem;
+  font-weight: 800;
+  float: left;
+  line-height: 0.9;
+  margin-right: 0.5rem;
+  color: #ffd700;
+  -webkit-text-stroke: 0.4px rgba(0,0,0,0.12);
+}
+
 /* Modal Styles */
 .modal-overlay {
   position: fixed;
@@ -105,6 +163,12 @@ main h1 {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   transform: translateY(20px);
   transition: transform 0.3s ease;
+}
+
+.modal-card.compact-modal {
+  max-width: 400px;
+  padding: 2rem;
+  text-align: center;
 }
 
 .modal-overlay.active .modal-card {
@@ -159,40 +223,59 @@ main h1 {
   background-clip: text;
 }
 
-.hub-contact-details h3 {
-  font-size: 1.2rem;
+/* New Secondary Button in Hub */
+.secondary-hub-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 0.5rem;
-  display: inline-block;
-}
-
-.contact-row {
-  margin-bottom: 1rem;
-}
-
-.contact-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  color: #71717a;
-  letter-spacing: 1px;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 0.2rem;
-}
-
-.contact-row a {
-  color: #ffd700;
-  text-decoration: none;
-  font-size: 1.1rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  transition: color 0.2s;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  width: 100%;
+  max-width: 250px;
 }
 
-.contact-row a:hover {
-  color: #ff8c00;
+.secondary-hub-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffd700;
+  color: #ffd700;
 }
+
+/* Socials List in Secondary Modal */
+.socials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: rgba(37, 211, 102, 0.1); /* WhatsApp green hint */
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  border-radius: 12px;
+  color: #25d366;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.social-btn:hover {
+  background: #25d366;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+.social-icon { font-size: 1.2rem; }
 
 /* Right Column: Form */
 .hub-form-wrapper {
@@ -217,6 +300,11 @@ main h1 {
 .modal-header {
   text-align: left;
   margin-bottom: 2rem;
+}
+
+/* Center header for compact modal */
+.compact-modal .modal-header {
+  text-align: center;
 }
 
 .modal-header h2 {

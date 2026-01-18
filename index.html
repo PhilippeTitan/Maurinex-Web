@@ -83,8 +83,7 @@
           <p class="hub-desc" data-i18n="about.lead">Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.</p>
           
           <div class="hub-contact-details">
-            <h3 data-i18n="contact.title">Get in Touch</h3>
-            <p class="contact-row"><span class="contact-label" data-i18n="contact.whatsapp_label">WhatsApp</span><br><a href="https://wa.me/46056792" target="_blank" rel="noopener noreferrer" data-i18n="contact.whatsapp">+46056792</a></p>
+            <button class="secondary-hub-btn" onclick="openSocialsModal()">Connect via WhatsApp</button>
           </div>
         </div>
 
@@ -116,6 +115,23 @@
             <button type="submit" class="submit-btn" data-i18n="contact.send">Transmit</button>
           </form>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socials/WhatsApp Modal -->
+  <div id="socialsModal" class="modal-overlay" aria-hidden="true" style="z-index: 3100;">
+    <div class="modal-card glass compact-modal">
+      <button class="modal-close" onclick="closeSocialsModal()">×</button>
+      <div class="modal-header">
+        <h2 data-i18n="contact.title">Get in Touch</h2>
+        <p>Direct lines for faster response.</p>
+      </div>
+      <div class="socials-list">
+        <a href="https://wa.me/46056792" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">
+          <span class="social-icon">💬</span>
+          <span class="social-label" data-i18n="contact.whatsapp">WhatsApp</span>
+        </a>
       </div>
     </div>
   </div>

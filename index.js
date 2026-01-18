@@ -9,7 +9,8 @@ window.applyPageSpecificTranslations = (lang, translations) => {
   // Hub Modal Elements
   const hubTitle = document.querySelector('.hub-info h2');
   const hubDesc = document.querySelector('.hub-desc');
-  const hubContactTitle = document.querySelector('.hub-contact-details h3');
+  // const hubContactTitle = document.querySelector('.hub-contact-details h3'); // Removed title
+  const secondaryBtn = document.querySelector('.secondary-hub-btn');
   
   const ctaText = document.querySelector('.cta-text');
   const modalTitle = document.querySelector('.modal-header h2');
@@ -22,10 +23,10 @@ window.applyPageSpecificTranslations = (lang, translations) => {
     mainLeadText.textContent = (translations && translations['main.lead']) || 'Services That Reflect';
   }
 
-  // Hub Content (About Us moved here)
+  // Hub Content
   if (hubTitle) hubTitle.textContent = (translations && translations['about.title']) || 'About Us';
   if (hubDesc) hubDesc.textContent = (translations && translations['about.lead']) || 'Maurinex is a full-service partner...';
-  if (hubContactTitle) hubContactTitle.textContent = (translations && translations['contact.title']) || 'Get in Touch';
+  if (secondaryBtn) secondaryBtn.textContent = (translations && translations['contact.view_socials']) || 'Connect via WhatsApp';
 
   // CTA & Form Translations
   if (ctaText) ctaText.textContent = (translations && translations['home.cta']) || 'Get in Touch';
@@ -45,7 +46,7 @@ window.applyPageSpecificTranslations = (lang, translations) => {
   }
 };
 
-// Modal Logic
+// Hub Modal Logic
 window.openContactModal = function() {
   const modal = document.getElementById('contactModal');
   
@@ -75,16 +76,45 @@ window.closeContactModal = function() {
   document.body.style.overflow = ''; // Unlock scroll
 }
 
-// Close on backdrop click
+// Socials Modal Logic
+window.openSocialsModal = function() {
+  const modal = document.getElementById('socialsModal');
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+  // We don't unlock scroll because main modal might be behind it, or body is already locked
+}
+
+window.closeSocialsModal = function() {
+  const modal = document.getElementById('socialsModal');
+  modal.classList.remove('active');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+// Close on backdrop click (Hub)
 document.getElementById('contactModal')?.addEventListener('click', (e) => {
   if (e.target.id === 'contactModal') {
     closeContactModal();
   }
 });
 
+// Close on backdrop click (Socials)
+document.getElementById('socialsModal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'socialsModal') {
+    closeSocialsModal();
+  }
+});
+
 // Close on Escape key
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.getElementById('contactModal')?.classList.contains('active')) {
-    closeContactModal();
+  if (e.key === 'Escape') {
+    // Close top-most first
+    const socials = document.getElementById('socialsModal');
+    const hub = document.getElementById('contactModal');
+    
+    if (socials?.classList.contains('active')) {
+      closeSocialsModal();
+    } else if (hub?.classList.contains('active')) {
+      closeContactModal();
+    }
   }
 });
