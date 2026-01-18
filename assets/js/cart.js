@@ -105,10 +105,15 @@
              if (count > 0) {
                  summaryContainer.innerHTML = `
                     <div class="cart-summary-box">
-                        <h4 class="cart-summary-title">Selected Services:</h4>
-                        <ul class="cart-summary-list">
-                            ${items.map(i => `<li>${i.name}</li>`).join('')}
-                        </ul>
+                        <h4 class="cart-summary-title">Services Selected</h4>
+                        <div class="cart-summary-pills">
+                            ${items.map(i => `
+                                <div class="cart-service-pill" title="${i.name}">
+                                    <span class="pill-icon">✨</span>
+                                    <span class="pill-text">${i.name}</span>
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
                  `;
                  hiddenInput.value = items.map(i => i.name).join(', ');

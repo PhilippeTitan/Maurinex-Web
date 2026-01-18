@@ -774,50 +774,78 @@ body::before {
 
 .cart-summary-box {
   margin-bottom: 1.2rem;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 133, 15, 0.2);
-  border-radius: 8px;
-  max-height: 180px;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 133, 15, 0.1);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
+  gap: 0.8rem;
 }
 
 .cart-summary-title {
-  color: #ffd700;
-  margin: 0 0 0.5rem 0;
-  font-size: 0.85rem;
+  color: #ff8c00;
+  margin: 0;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.cart-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cart-service-pill {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 0.4rem 0.6rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  max-width: 36px; /* Initial state: just icon */
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pill-icon {
+  margin-right: 0.5rem;
   flex-shrink: 0;
 }
 
-.cart-summary-list {
-  margin: 0;
-  padding-left: 1.2rem;
-  color: #e4e4e7;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  max-height: 120px;
-  overflow-y: auto;
-  padding-right: 0.5rem;
-  flex: 1;
+.pill-text {
+  color: #ffd700;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
 }
 
-/* Custom scrollbar for the cart summary list */
-.cart-summary-list::-webkit-scrollbar {
-  width: 3px;
-}
-.cart-summary-list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-}
-.cart-summary-list::-webkit-scrollbar-thumb {
-  background: rgba(212, 133, 15, 0.3);
-  border-radius: 10px;
+/* Hover expansion logic */
+.cart-service-pill:hover {
+  max-width: 300px; /* Expand to show text */
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  padding-right: 1rem;
 }
 
-.cart-summary-list li {
-  margin-bottom: 0.2rem;
+.cart-service-pill:hover .pill-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* "Fade others" logic */
+.cart-summary-pills:hover .cart-service-pill:not(:hover) {
+  opacity: 0.3;
+  transform: scale(0.9);
+  filter: blur(1px);
 }
 
 /* Cart Dropdown System */
