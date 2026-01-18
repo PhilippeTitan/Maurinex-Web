@@ -35,23 +35,13 @@ exports.handler = async (event) => {
 
     await client.connect();
 
-    // 1. Find User by Email OR Username
-    const userRes = await client.query('SELECT * FROM users WHERE email = $1 OR username = $1', [email]);
+    // 1. Get User Only (This must work)
+    const userRes = await client.query('SELECT id, username, email, password_hash, google_id, avatar_url FROM users WHERE email = $1 OR username = $1', [email]);
     if (userRes.rows.length === 0) {
       return { statusCode: 401, headers, body: JSON.stringify({ message: 'Invalid credentials' }) };
     }
 
     const user = userRes.rows[0];
-
-    // --- SMART CHECK: Google-Linked Accounts ---
-    if (!user.password_hash && user.google_id) {
-      return { 
-        statusCode: 403, 
-        headers, 
-        body: JSON.stringify({ message: 'This account is linked to Google. Please use the Google Sign-In button.' }) 
-      };
-    }
-
     const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
       return { statusCode: 401, headers, body: JSON.stringify({ message: 'Invalid credentials' }) };
@@ -87,10 +77,12 @@ exports.handler = async (event) => {
           id: user.id,
           username: user.username,
           email: user.email,
+          avatarUrl: user.avatar_url,
           ...profile
         }
       })
     };
+
 
   } catch (error) {
     console.error('Login Exception:', error);

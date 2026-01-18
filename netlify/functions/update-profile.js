@@ -52,7 +52,8 @@ exports.handler = async (event) => {
         message: 'Profile updated and synchronized.',
         user: {
           username: result.rows[0].username,
-          email: result.rows[0].email
+          email: result.rows[0].email,
+          avatarUrl: result.rows[0].avatar_url
         }
       })
     };

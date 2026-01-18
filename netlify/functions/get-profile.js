@@ -26,7 +26,7 @@ exports.handler = async (event) => {
     await client.connect();
 
     const result = await client.query(`
-      SELECT u.username, u.email, 
+      SELECT u.username, u.email, u.avatar_url,
              p.bookings_count, p.stream_hours, p.joined_date, p.account_type, p.status
       FROM users u
       JOIN profiles p ON u.id = p.user_id
@@ -44,6 +44,7 @@ exports.handler = async (event) => {
         user: {
           username: result.rows[0].username,
           email: result.rows[0].email,
+          avatarUrl: result.rows[0].avatar_url,
           bookingsCount: result.rows[0].bookings_count,
           streamHours: result.rows[0].stream_hours,
           joinedDate: result.rows[0].joined_date,
