@@ -2,12 +2,70 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Management Cockpit Initialized.');
+  loadMyChannels();
 });
+
+async function loadMyChannels() {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if(!auth || !auth.token) return;
+
+    try {
+        const res = await fetch('/.netlify/functions/get-my-channels', {
+            headers: { 'Authorization': `Bearer ${auth.token}` }
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            renderChannelGrid(data.channels);
+        }
+    } catch (err) {
+        console.error('Fetch error:', err);
+    }
+}
+
+function renderChannelGrid(channels) {
+    const grid = document.getElementById('mainChannelsGrid');
+    if (!grid) return;
+
+    const addBtn = grid.querySelector('.add-channel-card');
+    grid.innerHTML = ''; // Clear current
+    
+    channels.forEach(chan => {
+        const card = document.createElement('div');
+        card.className = 'channel-card glass';
+        card.onclick = () => openHosterConfig(chan.name, chan.icon, "@me", chan.tags, chan.id, chan);
+        
+        const platformIcons = chan.platforms.map(p => {
+            try {
+                const domain = new URL(p).hostname;
+                return `<div class="mini-platform-pfp"><img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64"></div>`;
+            } catch(e) { return ''; }
+        }).join('');
+
+        card.innerHTML = `
+            <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
+            <div class="channel-card-header">
+                <div class="channel-icon">${chan.icon}</div>
+                <div class="channel-name">${chan.name}</div>
+            </div>
+            <div class="channel-platforms">
+                ${platformIcons || '<span class="platform-tag" style="color: #71717a;">No Platforms</span>'}
+            </div>
+            <div class="channel-stats">
+                <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
+                <div class="stat"><div class="stat-value">${chan.status === 'LIVE' ? 'Active' : 'Standby'}</div><div class="stat-label">Uplink</div></div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    grid.appendChild(addBtn);
+}
 
 window.switchHosterView = (viewId) => {
     // Update Pills
     document.querySelectorAll('.cockpit-nav .nav-pill').forEach(btn => btn.classList.remove('active'));
-    event.currentTarget.classList.add('active');
+    if(event) event.currentTarget.classList.add('active');
 
     // Update Views
     document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
@@ -15,13 +73,13 @@ window.switchHosterView = (viewId) => {
     if(target) target.classList.add('active');
 };
 
-let isCreatingNewChannel = false; // Track if we are in "New" or "Edit" mode
+let isCreatingNewChannel = false; 
 
 // Modal Controls
 window.closeModal = (id) => {
   document.getElementById(id).classList.remove('active');
   document.body.style.overflow = '';
-  isCreatingNewChannel = false; // Reset flag on close
+  isCreatingNewChannel = false; 
 };
 
 window.toggleOnboarding = (show) => {
@@ -33,7 +91,7 @@ window.toggleOnboarding = (show) => {
 // --- CHANNEL CREATION FLOW ---
 window.createNewVirginChannel = () => {
     isCreatingNewChannel = true;
-    document.getElementById('hostConfigModal').dataset.channelId = ""; // Clear for new
+    document.getElementById('hostConfigModal').dataset.channelId = ""; 
     
     // Virgin State Data
     const name = "Untitled Channel";
@@ -41,17 +99,36 @@ window.createNewVirginChannel = () => {
     const owner = "@hostUser";
     const accepted = ["All Content"];
 
-    // Open config modal directly with virgin data
+    // Reset fields
+    document.getElementById('cfgNameInput').value = name;
+    document.getElementById('cfgIcon').textContent = icon;
+    document.getElementById('cfgAcceptedTags').innerHTML = '';
+    document.getElementById('linkedPlatformsGrid').innerHTML = '<button type="button" class="grid-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>';
+    
     openHosterConfig(name, icon, owner, accepted);
-    console.log('Opening configuration for a new virgin channel...');
 };
 
 // --- HOSTER CONFIGURATION ---
-window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null) => {
+window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null, fullData = null) => {
   document.getElementById('cfgNameInput').value = name;
   document.getElementById('cfgIcon').textContent = icon;
-  if(channelId) document.getElementById('hostConfigModal').dataset.channelId = channelId;
+  const modal = document.getElementById('hostConfigModal');
+  modal.dataset.channelId = channelId || "";
   
+  // If editing existing, populate inputs
+  if (fullData) {
+      document.querySelector('.price-input').value = Math.round(fullData.price);
+      document.querySelector('.time-input').value = fullData.duration;
+      document.querySelector('.unit-select').value = fullData.unit;
+      
+      // Populate platforms
+      const platGrid = document.getElementById('linkedPlatformsGrid');
+      const addBtn = platGrid.querySelector('.grid-add-btn');
+      platGrid.innerHTML = '';
+      fullData.platforms.forEach(url => fetchSimulatedPfp(url));
+      platGrid.appendChild(addBtn);
+  }
+
   // Render Tags
   const tagBox = document.getElementById('cfgAcceptedTags');
   tagBox.innerHTML = '';
@@ -59,8 +136,8 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null)
       createTagElement(tag);
   });
 
-  generateEditableScheduler();
-  document.getElementById('hostConfigModal').classList.add('active');
+  generateEditableScheduler(fullData ? fullData.slots : null);
+  modal.classList.add('active');
   document.body.style.overflow = 'hidden';
 };
 
@@ -79,14 +156,6 @@ function createTagElement(text) {
     tagBox.appendChild(div);
 }
 
-window.addAcceptedTag = () => {
-    const input = document.getElementById('newTagInput');
-    if(input.value.trim() !== "") {
-        createTagElement(input.value.trim());
-        input.value = "";
-    }
-};
-
 window.toggleTagInput = () => {
     const container = document.getElementById('tagAdderCompact');
     container.classList.toggle('active');
@@ -101,7 +170,7 @@ window.handleTagKey = (event) => {
         if(input.value.trim() !== "") {
             createTagElement(input.value.trim());
             input.value = "";
-            window.toggleTagInput(); // Hide after add
+            window.toggleTagInput(); 
         }
     }
 };
@@ -152,7 +221,7 @@ function fetchSimulatedPfp(url) {
 // --- SCHEDULER LOGIC ---
 let currentTargetDayColumn = null;
 
-function generateEditableScheduler() {
+function generateEditableScheduler(existingSlots = null) {
   const grid = document.getElementById('editableSchedulerGrid');
   if (!grid) return;
   grid.innerHTML = '';
@@ -168,10 +237,28 @@ function generateEditableScheduler() {
     addBtn.className = 'add-slot-btn';
     addBtn.innerHTML = '+';
     addBtn.onclick = () => openAddSlot(day);
-    
     col.appendChild(addBtn);
+
+    // If we have existing slots for this day, render them
+    if (existingSlots) {
+        existingSlots.filter(s => s.day === day).forEach(s => {
+            renderSlotElement(col, s.start, s.end, s.status);
+        });
+    }
+    
     grid.appendChild(col);
   });
+}
+
+function renderSlotElement(column, start, end, status) {
+    const slot = document.createElement('div');
+    slot.className = `time-slot-box ${status}`;
+    slot.innerHTML = `
+        <button class="remove-slot-btn" onclick="this.parentElement.remove()">×</button>
+        <span class="slot-time">${start} - ${end}</span>
+        <span class="slot-status">${status === 'available' ? 'Free' : (status === 'rented' ? 'Rented' : 'Private')}</span>
+    `;
+    column.appendChild(slot);
 }
 
 window.openAddSlot = (day) => {
@@ -187,16 +274,7 @@ window.saveTimeSlot = () => {
     const col = document.getElementById(currentTargetDayColumn);
 
     if(!start || !end) return;
-
-    const slot = document.createElement('div');
-    slot.className = `time-slot-box ${status}`;
-    slot.innerHTML = `
-        <button class="remove-slot-btn" onclick="this.parentElement.remove()">×</button>
-        <span class="slot-time">${start} - ${end}</span>
-        <span class="slot-status">${status === 'available' ? 'Free' : 'Private'}</span>
-    `;
-
-    col.appendChild(slot);
+    renderSlotElement(col, start, end, status);
     closeModal('timeSlotModal');
 };
 
@@ -208,7 +286,6 @@ window.saveHosterConfig = async () => {
         return;
     }
 
-    // Collect all data from UI
     const channelData = {
         id: document.getElementById('hostConfigModal').dataset.channelId || null,
         name: document.getElementById('cfgNameInput').value,
@@ -216,19 +293,13 @@ window.saveHosterConfig = async () => {
         price: document.querySelector('.price-input').value,
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
-        
-        // Tags
         tags: Array.from(document.querySelectorAll('.accepted-tag')).map(t => t.textContent.replace('×', '').trim()),
-        
-        // Platforms
         platforms: Array.from(document.querySelectorAll('.platform-pfp-frame:not(.empty)')).map(f => f.title),
-        
-        // Slots
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),
             start: box.querySelector('.slot-time').textContent.split(' - ')[0],
             end: box.querySelector('.slot-time').textContent.split(' - ')[1],
-            status: box.classList.contains('available') ? 'available' : 'private'
+            status: box.classList.contains('available') ? 'available' : (box.classList.contains('rented') ? 'rented' : 'private')
         }))
     };
 
@@ -243,10 +314,8 @@ window.saveHosterConfig = async () => {
         });
 
         const result = await response.json();
-
         if (result.success) {
-            alert('Channel protocol synchronized with database.');
-            // Reload page to show real data (we'll implement get-my-channels next)
+            alert('Channel configuration synchronized.');
             location.reload(); 
         } else {
             alert('Sync failed: ' + result.details);
@@ -256,42 +325,3 @@ window.saveHosterConfig = async () => {
         alert('Technical uplink failure during save.');
     }
 };
-
-function finalizeNewChannel() {
-    const grid = document.getElementById('mainChannelsGrid');
-    const newCard = document.createElement('div');
-    newCard.className = 'channel-card glass';
-    
-    const name = document.getElementById('cfgNameInput').value;
-    const icon = document.getElementById('cfgIcon').textContent;
-    const owner = "@hostUser";
-    
-    // Get currently linked platforms to show on card
-    const linkedPfps = document.querySelectorAll('#linkedPlatformsGrid .platform-pfp-frame:not(.empty)');
-    let platformHtml = "";
-    linkedPfps.forEach(frame => {
-        platformHtml += `<div class="mini-platform-pfp">${frame.innerHTML}</div>`;
-    });
-
-    if(platformHtml === "") platformHtml = `<span class="platform-tag" style="color: #71717a;">No Platforms Linked</span>`;
-
-    newCard.onclick = () => openHosterConfig(name, icon, owner, ["Custom Set"]);
-    
-    newCard.innerHTML = `
-        <div class="status-badge offline">OFFLINE</div>
-        <div class="channel-card-header">
-            <div class="channel-icon">${icon}</div>
-            <div class="channel-name">${name}</div>
-        </div>
-        <div class="channel-platforms">
-            ${platformHtml}
-        </div>
-        <div class="channel-stats">
-            <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
-            <div class="stat"><div class="stat-value">Pending</div><div class="stat-label">Uplink</div></div>
-        </div>
-    `;
-
-    grid.insertBefore(newCard, grid.firstChild);
-    console.log('New channel finalized and added to grid.');
-}
