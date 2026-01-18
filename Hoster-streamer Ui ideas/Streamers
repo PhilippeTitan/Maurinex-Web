@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maurinex Phase 2 | Streamer Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0c;
+            color: #e4e4e7;
+        }
+
+        .glass {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hoster-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hoster-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(30, 30, 35, 0.8);
+        }
+
+        .live-pulse {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .booking-overlay {
+            background: radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.1), transparent);
+        }
+
+        .grid-cell {
+            aspect-ratio: 1/1;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .grid-cell:hover:not(.booked) {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .booked {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.05);
+            cursor: not-allowed;
+            color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Global Header -->
+    <header class="glass sticky top-0 z-50 px-6 py-4 border-b border-white/5 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl">M</div>
+            <span class="font-bold tracking-tighter text-xl">MAURINEX <span class="text-blue-500">PHASE 2</span></span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-medium text-zinc-400">
+            <a href="#" class="text-white">Find Hosters</a>
+            <a href="#" class="hover:text-white transition">My Bookings</a>
+            <a href="#" class="hover:text-white transition">Support</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <span class="text-xs font-mono text-zinc-500">USER: STREAMER_01</span>
+            <div class="w-8 h-8 rounded-full bg-blue-500/20 border border-blue-500/50"></div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Search & Filter -->
+        <section class="mb-12 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div>
+                <h1 class="text-4xl font-black mb-2 tracking-tight uppercase italic">Find a Channel</h1>
+                <p class="text-zinc-400 max-w-md">Rent high-traffic airtime. Your content, their audience, bridged by 1 764 529 684.</p>
+            </div>
+            <div class="flex gap-4 w-full md:w-auto">
+                <input type="text" placeholder="Search platforms..." class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm flex-1 outline-none focus:border-blue-500">
+                <select class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none">
+                    <option>All Platforms</option>
+                    <option>TikTok</option>
+                    <option>YouTube</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Hosters Discovery Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <!-- Host Card 1 -->
+            <div class="hoster-card glass p-6 rounded-3xl group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-zinc-900 rounded-2xl border border-white/10 flex items-center justify-center text-2xl group-hover:scale-110 transition">🔥</div>
+                    <span class="px-2 py-1 bg-green-500/10 text-green-500 text-[10px] font-black uppercase tracking-widest rounded">Available</span>
+                </div>
+                <h3 class="text-xl font-bold">The Daily Buzz</h3>
+                <p class="text-zinc-500 text-sm mb-4">TikTok • 120k Followers</p>
+                <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                    <div>
+                        <span class="block text-[10px] text-zinc-500 uppercase font-bold">Rate</span>
+                        <span class="text-white font-bold">$15 / 30min</span>
+                    </div>
+                    <button onclick="showBooking('The Daily Buzz')" class="px-5 py-2 bg-blue-600 text-white text-xs font-black rounded-xl hover:bg-blue-500 transition">BOOK TIME</button>
+                </div>
+            </div>
+
+            <!-- Host Card 2 -->
+            <div class="hoster-card glass p-6 rounded-3xl group">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-zinc-900 rounded-2xl border border-white/10 flex items-center justify-center text-2xl group-hover:scale-110 transition">⚡</div>
+                    <span class="px-2 py-1 bg-red-500/10 text-red-500 text-[10px] font-black uppercase tracking-widest rounded flex items-center gap-1">
+                        <span class="live-pulse"></span> Occupied
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold">Tech Talk Live</h3>
+                <p class="text-zinc-500 text-sm mb-4">YouTube • 45k Subs</p>
+                <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                    <div>
+                        <span class="block text-[10px] text-zinc-500 uppercase font-bold">Rate</span>
+                        <span class="text-white font-bold">$30 / 30min</span>
+                    </div>
+                    <button onclick="showBooking('Tech Talk Live')" class="px-5 py-2 border border-white/10 text-white text-xs font-black rounded-xl hover:bg-white/5 transition">VIEW SLOTS</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Streamer Booking Overlay (The Grid Flow) -->
+    <div id="booking-overlay" class="fixed inset-0 z-[100] bg-[#0a0a0c] booking-overlay hidden flex-col items-center justify-start p-6 overflow-y-auto">
+        <div class="max-w-4xl w-full py-12">
+            <button onclick="hideBooking()" class="mb-8 text-zinc-500 hover:text-white flex items-center gap-2 transition font-bold uppercase text-xs tracking-widest">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Cancel Booking
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Left: The Selection -->
+                <div class="space-y-8">
+                    <header>
+                        <h2 id="target-host" class="text-5xl font-black tracking-tighter italic">Host Name</h2>
+                        <p class="text-blue-500 font-mono text-sm uppercase mt-2 tracking-widest">Select your window</p>
+                    </header>
+
+                    <div class="glass p-6 rounded-3xl">
+                        <div class="grid grid-cols-7 gap-1 mb-4">
+                            <!-- Week Header -->
+                            <div class="text-center text-[10px] font-bold text-zinc-600">M</div>
+                            <div class="text-center text-[10px] font-bold text-zinc-600">T</div>
+                            <div class="text-center text-[10px] font-bold text-zinc-600">W</div>
+                            <div class="text-center text-[10px] font-bold text-zinc-600">T</div>
+                            <div class="text-center text-[10px] font-bold text-zinc-600">F</div>
+                            <div class="text-center text-[10px] font-bold text-zinc-600">S</div>
+                            <div class="text-center text-[10px] font-bold text-zinc-600">S</div>
+                            <!-- Mock Grid -->
+                            <script>
+                                for(let i=0; i<35; i++){
+                                    const isBooked = Math.random() > 0.7;
+                                    document.write(`<div class="grid-cell border border-white/5 rounded-sm flex items-center justify-center text-[10px] ${isBooked ? 'booked' : ''}">${isBooked ? 'X' : 'V'}</div>`);
+                                }
+                            </script>
+                        </div>
+                        <p class="text-[10px] text-zinc-500 text-center">All times are synced to your local zone via SERVER.</p>
+                    </div>
+                </div>
+
+                <!-- Right: The Technical Patch Form -->
+                <div class="glass p-8 rounded-3xl border-t-2 border-blue-600">
+                    <h3 class="text-xl font-bold mb-6 italic underline">STREAM PROTOCOL</h3>
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Booking submitted to SERVER and Hoster.'); hideBooking();">
+                        <div class="space-y-2">
+                            <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-widest">Content Source (URL/RTMP)</label>
+                            <input type="text" placeholder="Paste your stream link here..." class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-[10px] font-black text-zinc-500 uppercase tracking-widest">Stream Title</label>
+                            <input type="text" placeholder="How it appears on their channel" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500" required>
+                        </div>
+                        <div class="bg-blue-600/10 p-4 rounded-2xl border border-blue-500/20">
+                            <p class="text-xs text-blue-400 font-medium leading-relaxed">
+                                Note: <strong>SERVER</strong> will monitor the feed. Ensure your audio and visuals meet the Hoster's community guidelines.
+                            </p>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-500 py-4 rounded-2xl font-black text-lg transition-transform active:scale-95 shadow-xl shadow-blue-600/30">
+                            CONFIRM & PAY
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showBooking(name) {
+            document.getElementById('target-host').innerText = name;
+            const overlay = document.getElementById('booking-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideBooking() {
+            const overlay = document.getElementById('booking-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

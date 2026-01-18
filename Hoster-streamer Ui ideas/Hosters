@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maurinex Phase 2 | Marketplace Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0c;
+            color: #e4e4e7;
+        }
+
+        .glass {
+            background: rgba(23, 23, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hoster-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hoster-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(30, 30, 35, 0.8);
+        }
+
+        .live-pulse {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .add-card {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .add-card:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+            color: #3b82f6;
+        }
+
+        .onboarding-gradient {
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Global Header -->
+    <header class="glass sticky top-0 z-50 px-6 py-4 border-b border-white/5 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl">M</div>
+            <span class="font-bold tracking-tighter text-xl">MAURINEX <span class="text-blue-500">PHASE 2</span></span>
+        </div>
+        <nav class="hidden md:flex gap-8 text-sm font-medium text-zinc-400">
+            <a href="#" class="text-white">Marketplace</a>
+            <a href="#" class="hover:text-white transition">My Streams</a>
+            <a href="#" class="hover:text-white transition">Planner</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <span class="text-xs font-mono text-zinc-500">ID: SERVER_ADMIN</span>
+            <div class="w-8 h-8 rounded-full bg-zinc-800 border border-white/10"></div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Hero Context -->
+        <section class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Stream Marketplace</h1>
+            <p class="text-zinc-400 text-lg max-w-2xl">
+                Browse verified channels and book airtime. Managed and bridged by 
+                <span class="text-blue-400 font-mono">SERVER (1 764 529 684)</span>.
+            </p>
+        </section>
+
+        <!-- Marketplace Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <!-- Existing Host 1 -->
+            <div class="hoster-card glass p-6 rounded-3xl">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-zinc-800 rounded-2xl border border-white/10 flex items-center justify-center text-2xl">🎮</div>
+                    <span class="px-3 py-1 bg-red-500/10 text-red-500 text-[10px] font-bold uppercase tracking-widest rounded-full flex items-center gap-2">
+                        <span class="live-pulse"></span> Live Now
+                    </span>
+                </div>
+                <h3 class="text-xl font-bold mb-1">Elite Gaming TV</h3>
+                <p class="text-zinc-500 text-sm mb-4">Twitch • 12.4k Subs</p>
+                <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                    <span class="text-xs text-zinc-400">$25 / hour</span>
+                    <button class="px-4 py-2 bg-white text-black text-xs font-bold rounded-xl hover:bg-zinc-200 transition">View Grid</button>
+                </div>
+            </div>
+
+            <!-- Existing Host 2 -->
+            <div class="hoster-card glass p-6 rounded-3xl">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-14 h-14 bg-zinc-800 rounded-2xl border border-white/10 flex items-center justify-center text-2xl">🎙️</div>
+                    <span class="px-3 py-1 bg-zinc-500/10 text-zinc-500 text-[10px] font-bold uppercase tracking-widest rounded-full">Offline</span>
+                </div>
+                <h3 class="text-xl font-bold mb-1">Talk Studio</h3>
+                <p class="text-zinc-500 text-sm mb-4">YouTube • 50k Subs</p>
+                <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                    <span class="text-xs text-zinc-400">$40 / hour</span>
+                    <button class="px-4 py-2 border border-white/10 text-xs font-bold rounded-xl hover:bg-white/5 transition">View Grid</button>
+                </div>
+            </div>
+
+            <!-- Add Yourself CTA (The "+" Sketch) -->
+            <button onclick="showOnboarding()" class="add-card h-full min-h-[240px] rounded-3xl flex flex-col items-center justify-center gap-4 cursor-pointer group">
+                <div class="w-16 h-16 rounded-full border-2 border-dashed border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </div>
+                <div class="text-center">
+                    <p class="font-bold text-lg">Become a Hoster</p>
+                    <p class="text-xs text-zinc-500">Monetize your audience airtime</p>
+                </div>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- Onboarding UI (Triggered by +) -->
+    <div id="onboarding-overlay" class="fixed inset-0 z-[100] bg-[#0a0a0c] onboarding-gradient hidden flex-col items-center justify-center p-6">
+        <div class="max-w-2xl w-full">
+            <button onclick="hideOnboarding()" class="mb-8 text-zinc-500 hover:text-white flex items-center gap-2 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Marketplace
+            </button>
+
+            <div class="space-y-10">
+                <header>
+                    <h2 class="text-5xl font-black tracking-tighter mb-4">Start Hosting</h2>
+                    <p class="text-zinc-400 text-xl leading-relaxed">
+                        To list your channel, we need to verify your technical setup and audience metrics. 
+                        Our manager <span class="text-blue-500">SERVER</span> will guide the patch.
+                    </p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Steps logic -->
+                    <div class="glass p-6 rounded-3xl border-l-4 border-l-blue-600">
+                        <span class="text-xs font-bold text-blue-500 uppercase tracking-widest mb-2 block">Step 1</span>
+                        <h4 class="text-lg font-bold mb-2">Connect Platform</h4>
+                        <p class="text-sm text-zinc-500">Link your TikTok, YT, or FB channel for automated verification.</p>
+                    </div>
+                    <div class="glass p-6 rounded-3xl border-l-4 border-l-zinc-700">
+                        <span class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2 block">Step 2</span>
+                        <h4 class="text-lg font-bold mb-2">Set Availability</h4>
+                        <p class="text-sm text-zinc-500">Define your weekly slots in our managed grid system.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <button class="w-full bg-blue-600 hover:bg-blue-500 py-5 rounded-2xl font-black text-xl transition-all shadow-2xl shadow-blue-600/20">
+                        Continue to Registration
+                    </button>
+                    <p class="text-center text-xs text-zinc-600 italic">By clicking continue, you agree to the manager's streaming protocols.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showOnboarding() {
+            const overlay = document.getElementById('onboarding-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideOnboarding() {
+            const overlay = document.getElementById('onboarding-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

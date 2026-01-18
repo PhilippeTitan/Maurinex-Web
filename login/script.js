@@ -1,51 +1,70 @@
+// Maurinex Login & Signup Frontend Logic
+
 document.addEventListener('DOMContentLoaded', () => {
-  // Flip card functionality
   const flipCard = document.getElementById('flipCard');
-  const flipToSignup = document.getElementById('flipToSignup');
-  const flipToLogin = document.getElementById('flipToLogin');
+  const toSignup = document.getElementById('flipToSignup');
+  const toLogin = document.getElementById('flipToLogin');
 
-  if (flipToSignup && flipCard) {
-    flipToSignup.addEventListener('click', () => {
-      flipCard.classList.add('flipped');
-    });
-  }
+  // Toggle Flip
+  if (toSignup) toSignup.onclick = () => flipCard.classList.add('flipped');
+  if (toLogin) toLogin.onclick = () => flipCard.classList.remove('flipped');
 
-  if (flipToLogin && flipCard) {
-    flipToLogin.addEventListener('click', () => {
-      flipCard.classList.remove('flipped');
-    });
-  }
+  // Login Handler
+  document.getElementById('loginForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    const password = e.target.querySelector('input[type="password"]').value;
 
-  // Login form submission (placeholder - actual logic will be backend driven)
-  const loginForm = document.getElementById('loginForm');
-  if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Login functionality is not yet implemented. This is a placeholder.');
-      // Future: Integrate with actual authentication backend
-      // showSuccess(); // Placeholder for redirecting after successful login
-    });
-  }
+    try {
+      const response = await fetch('/.netlify/functions/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
 
-  // Signup form submission (placeholder - actual logic will be backend driven)
-  const signupForm = document.getElementById('signupForm');
-  if (signupForm) {
-    signupForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Signup functionality is not yet implemented. This is a placeholder.');
-      // Future: Integrate with actual registration backend
-      // showSuccess(); // Placeholder for redirecting after successful signup
-    });
-  }
+      const data = await response.json();
 
-  // Placeholder for showSuccess and redirection.
-  // This will be handled by the actual account system implementation.
-  /*
-  function showSuccess() {
-    document.getElementById('successOverlay').classList.add('active');
-    setTimeout(() => {
-      window.location.href = '/planner.html'; // Example redirect
-    }, 2000);
-  }
-  */
+      if (data.success) {
+        localStorage.setItem('maurinex_auth', JSON.stringify({
+          isLoggedIn: true,
+          token: data.token,
+          user: data.user
+        }));
+        window.location.href = '/profile/';
+      } else {
+        alert(data.message || 'Login failed');
+      }
+    } catch (err) {
+      console.error('Login error:', err);
+      alert('Technical uplink failure. Check server status.');
+    }
+  };
+
+  // Signup Handler
+  document.getElementById('signupForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const username = e.target.querySelector('input[type="text"]').value;
+    const email = e.target.querySelector('input[type="email"]').value;
+    const password = e.target.querySelector('input[type="password"]').value;
+
+    try {
+      const response = await fetch('/.netlify/functions/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        alert('Account established. Please login.');
+        flipCard.classList.remove('flipped');
+      } else {
+        alert(data.message || 'Signup failed');
+      }
+    } catch (err) {
+      console.error('Signup error:', err);
+      alert('Technical uplink failure. Check server status.');
+    }
+  };
 });
