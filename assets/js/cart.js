@@ -205,9 +205,14 @@
         
         if (items.length === 0) {
             dropdown.innerHTML = `<div class="cart-empty-msg">Nothing added yet</div>`;
-            // Optional: auto-close after delay if user prefers, 
-            // but for now keeping it open as requested ("nothing added yet yet bubble just stays there")
-            // If they want it to disappear, we could add a timeout here.
+            
+            // Auto-close after 2s if empty
+            if (dropdown._autoCloseTimer) clearTimeout(dropdown._autoCloseTimer);
+            dropdown._autoCloseTimer = setTimeout(() => {
+                if (dropdown.classList.contains('active') && window.cart.getItems().length === 0) {
+                    dropdown.classList.remove('active');
+                }
+            }, 2000);
         } else {
             let html = `<ul class="cart-dropdown-list">`;
             items.forEach(item => {
