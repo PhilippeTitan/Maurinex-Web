@@ -131,6 +131,10 @@ main {
   box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
 }
 
+.platform-pfp-frame.verified.twitch { border-color: #9146ff; }
+.platform-pfp-frame.verified.facebook { border-color: #1877f2; }
+.platform-pfp-frame.verified.tiktok { border-color: #ff0050; }
+
 .hoster-pfp-overlay {
   position: absolute;
   top: -12px;

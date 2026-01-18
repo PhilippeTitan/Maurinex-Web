@@ -242,28 +242,37 @@ window.verifyYouTubeChannel = () => {
 };
 
 window.verifyTwitchChannel = () => {
-    const clientId = 'YOUR_TWITCH_CLIENT_ID'; // Ideally this should be fetched from server or a config
+    const clientId = 'YOUR_TWITCH_CLIENT_ID'; 
     const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-twitch');
     const scope = 'user:read:email';
     const url = `https://id.twitch.tv/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}`;
     window.open(url, 'Twitch Verify', 'width=600,height=700');
 };
 
+window.verifyFacebookPage = () => {
+    const appId = 'YOUR_FACEBOOK_APP_ID';
+    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-facebook');
+    const url = `https://www.facebook.com/v12.0/dialog/oauth?client_id=${appId}&redirect_uri=${redirectUri}&scope=pages_show_list,pages_read_engagement`;
+    window.open(url, 'Facebook Verify', 'width=600,height=700');
+};
+
+window.verifyTikTokAccount = () => {
+    const clientKey = 'YOUR_TIKTOK_CLIENT_KEY';
+    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-tiktok');
+    const url = `https://www.tiktok.com/auth/authorize/?client_key=${clientKey}&scope=user.info.basic,video.list&response_type=code&redirect_uri=${redirectUri}`;
+    window.open(url, 'TikTok Verify', 'width=600,height=700');
+};
+
 // Global listener for OAuth popups
 window.addEventListener('message', (event) => {
     if (event.data.type === 'TWITCH_VERIFIED') {
         addVerifiedChannel(event.data.channel, 'twitch');
+    } else if (event.data.type === 'FACEBOOK_VERIFIED') {
+        addVerifiedChannel(event.data.channel, 'facebook');
+    } else if (event.data.type === 'TIKTOK_VERIFIED') {
+        addVerifiedChannel(event.data.channel, 'tiktok');
     }
-    // Add other platforms here as they are implemented
 });
-
-window.verifyFacebookPage = () => {
-    alert('Facebook Page verification requires production App ID. Coming soon.');
-};
-
-window.verifyTikTokAccount = () => {
-    alert('TikTok verification requires production Client Key. Coming soon.');
-};
 
 function addVerifiedChannel(channel, platformType) {
     const grid = document.getElementById('linkedPlatformsGrid');
