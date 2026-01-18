@@ -427,6 +427,8 @@
       titleSection.appendChild(h3);
       if (card.subtitle) titleSection.appendChild(sub);
       
+      const serviceName = card.h3 || card.title || 'Service';
+      
       header.appendChild(icon);
       header.appendChild(titleSection);
 
