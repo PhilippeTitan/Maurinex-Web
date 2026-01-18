@@ -895,6 +895,18 @@ body::before {
   flex: 1;
 }
 
+.item-icon-small {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
 .item-remove-btn {
   background: rgba(255, 75, 75, 0.1);
   border: 1px solid rgba(255, 75, 75, 0.2);

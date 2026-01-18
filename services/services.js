@@ -598,6 +598,7 @@
 
     const priceData = activeSlide?.dataset?.price; 
     const serviceName = activeSlide?.querySelector('h3')?.textContent || 'Service';
+    const serviceIcon = activeSlide?.querySelector('.detail-icon')?.textContent || '✨';
 
     if (priceData && priceData.trim() !== '') {
       triggerBtn.innerHTML = `<span>Pricing & Terms</span> <span>&rsaquo;</span>`;
@@ -607,7 +608,7 @@
       triggerBtn.onclick = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openPriceModal(serviceName, priceData);
+        openPriceModal(serviceName, priceData, serviceIcon);
       };
     } else {
       triggerBtn.classList.remove('visible');
@@ -624,7 +625,7 @@
     return btn;
   }
 
-  function openPriceModal(title, rawHtml) {
+  function openPriceModal(title, rawHtml, icon) {
     const modal = document.getElementById('priceModal');
     const backdrop = document.getElementById('priceModalBackdrop');
     const content = document.getElementById('priceModalContent');
@@ -677,7 +678,8 @@
           const item = { 
               id: serviceName, 
               name: serviceName,
-              price: price 
+              price: price,
+              icon: icon 
           };
           
           const wasAdded = window.cart.has(serviceName);
@@ -715,7 +717,8 @@
     const card = btn.closest('.detail-card');
     const priceData = card?.dataset?.price;
     const title = card?.querySelector('h3')?.textContent || 'Service';
-    if (priceData) window.openPriceModal(title, priceData);
+    const icon = card?.querySelector('.detail-icon')?.textContent || '✨';
+    if (priceData) window.openPriceModal(title, priceData, icon);
   };
 
   // PHASE 1: Smart Parser to categorize existing string data

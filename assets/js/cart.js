@@ -109,7 +109,7 @@
                         <div class="cart-summary-pills">
                             ${items.map(i => `
                                 <div class="cart-service-pill" title="${i.name}">
-                                    <span class="pill-icon">✨</span>
+                                    <span class="pill-icon">${i.icon || '✨'}</span>
                                     <span class="pill-text">${i.name}</span>
                                 </div>
                             `).join('')}
@@ -199,6 +199,7 @@
             items.forEach(item => {
                 html += `
                     <li data-id="${item.id}">
+                        <div class="item-icon-small">${item.icon || '✨'}</div>
                         <div class="item-info">
                             <span class="item-name">${item.name}</span>
                             ${item.price ? `<span class="item-price">${item.price}</span>` : ''}
