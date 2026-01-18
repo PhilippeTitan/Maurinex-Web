@@ -9,13 +9,8 @@ exports.handler = async (event) => {
     'Access-Control-Allow-Methods': 'POST, OPTIONS'
   };
 
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
-  }
-
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: 'Method Not Allowed' };
-  }
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
+  if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: 'Method Not Allowed' };
 
   if (!process.env.DATABASE_URL) {
     return { statusCode: 500, headers, body: JSON.stringify({ message: 'DATABASE_URL missing.' }) };
@@ -30,42 +25,36 @@ exports.handler = async (event) => {
 
   try {
     const { email, password } = JSON.parse(event.body);
-
-    if (!email || !password) {
-      return { statusCode: 400, headers, body: JSON.stringify({ message: 'Missing fields' }) };
-    }
-
     await client.connect();
 
-    // Defensive query: select only what's absolutely verified to exist
-    // and attempt to fetch the profile data. If joined_date is missing, 
-    // it will be caught in the catch block or return undefined.
-    const result = await client.query(`
-      SELECT u.id, u.username, u.email, u.password_hash, 
-             p.bookings_count, p.stream_hours, p.account_type, p.status
-      FROM users u
-      LEFT JOIN profiles p ON u.id = p.user_id
-      WHERE u.email = $1
-    `, [email]);
-
-    if (result.rows.length === 0) {
-      return { statusCode: 401, headers, body: JSON.stringify({ message: 'Authentication failed' }) };
+    // 1. Get User Only (This must work)
+    const userRes = await client.query('SELECT * FROM users WHERE email = $1', [email]);
+    if (userRes.rows.length === 0) {
+      return { statusCode: 401, headers, body: JSON.stringify({ message: 'Invalid credentials' }) };
     }
 
-    const user = result.rows[0];
+    const user = userRes.rows[0];
     const isMatch = await bcrypt.compare(password, user.password_hash);
-    
     if (!isMatch) {
-      return { statusCode: 401, headers, body: JSON.stringify({ message: 'Authentication failed' }) };
+      return { statusCode: 401, headers, body: JSON.stringify({ message: 'Invalid credentials' }) };
     }
 
-    // Try to get joined_date separately to pinpoint the fail
-    let joinedDate = '2026';
+    // 2. Attempt to get Profile (Don't crash if table or column is missing)
+    let profile = { bookingsCount: 0, streamHours: 0, joinedDate: '2026', accountType: 'Standard', status: 'Active' };
     try {
-        const dateCheck = await client.query('SELECT joined_date FROM profiles WHERE user_id = $1', [user.id]);
-        if(dateCheck.rows[0]) joinedDate = dateCheck.rows[0].joined_date;
-    } catch(e) {
-        console.warn('joined_date column indeed missing, using default');
+        const profRes = await client.query('SELECT * FROM profiles WHERE user_id = $1', [user.id]);
+        if (profRes.rows[0]) {
+            const p = profRes.rows[0];
+            profile = {
+                bookingsCount: p.bookings_count || 0,
+                streamHours: p.stream_hours || 0,
+                joinedDate: p.joined_date || '2026',
+                accountType: p.account_type || 'Standard',
+                status: p.status || 'Active'
+            };
+        }
+    } catch (e) {
+        console.warn('Profile fetch failed, using defaults. Error:', e.message);
     }
 
     const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '24h' });
@@ -80,11 +69,7 @@ exports.handler = async (event) => {
           id: user.id,
           username: user.username,
           email: user.email,
-          bookingsCount: user.bookings_count || 0,
-          streamHours: user.stream_hours || 0,
-          joinedDate: joinedDate,
-          accountType: user.account_type || 'Standard',
-          status: user.status || 'Active'
+          ...profile
         }
       })
     };
@@ -97,8 +82,6 @@ exports.handler = async (event) => {
       body: JSON.stringify({ message: 'Internal Server Error', details: error.message })
     };
   } finally {
-    try {
-      await client.end();
-    } catch (e) {}
+    try { await client.end(); } catch (e) {}
   }
 };
