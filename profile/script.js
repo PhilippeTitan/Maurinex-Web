@@ -52,9 +52,19 @@ function loadUserData() {
     document.getElementById('editUsername').value = username;
     document.getElementById('editEmail').value = email;
   } else {
-    // If not logged in, redirect to login
-    console.warn('Unauthorized access. Redirecting...');
-    window.location.href = '/login/';
+    // DEV MODE: If not logged in, show placeholder data instead of redirecting
+    // This allows us to edit the UI without a real account
+    console.log('Running in Profile Edit Mode (Demo Data).');
+    
+    document.getElementById('displayUsername').textContent = 'Maurinex Editor';
+    document.getElementById('displayEmail').textContent = 'editor@maurinex.com';
+    document.getElementById('infoUsername').textContent = 'Maurinex Editor';
+    document.getElementById('infoEmail').textContent = 'editor@maurinex.com';
+    document.getElementById('userAvatar').textContent = 'E';
+    document.getElementById('statMemberSince').textContent = 'Developer';
+    
+    document.getElementById('editUsername').value = 'Maurinex Editor';
+    document.getElementById('editEmail').value = 'editor@maurinex.com';
   }
 }
 
@@ -83,7 +93,9 @@ window.saveProfile = (e) => {
   const newEmail = document.getElementById('editEmail').value;
 
   // Update localStorage
-  let auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+  let auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn":true, "user":{}}');
+  if(!auth.user) auth.user = {};
+  
   auth.user.username = newName;
   auth.user.email = newEmail;
   localStorage.setItem('maurinex_auth', JSON.stringify(auth));
