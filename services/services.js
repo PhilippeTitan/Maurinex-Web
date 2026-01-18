@@ -426,8 +426,40 @@
       sub.textContent = card.subtitle || '';
       titleSection.appendChild(h3);
       if (card.subtitle) titleSection.appendChild(sub);
+      
+      // Inject Cart Button
+      const cartBtn = document.createElement('button');
+      cartBtn.className = 'cart-btn pill';
+      const serviceName = card.h3 || card.title || 'Service';
+      cartBtn.dataset.id = serviceName; // Store ID for UI updates
+      
+      // Check initial state (requires cart.js to be loaded)
+      const isAdded = window.cart && window.cart.has(serviceName);
+      cartBtn.innerHTML = isAdded ? 'Remove' : 'Add to Cart';
+      if (isAdded) cartBtn.classList.add('added');
+
+      cartBtn.onclick = (e) => {
+        e.stopPropagation(); // Prevent card interactions if any
+        if (window.cart) {
+            const item = { id: serviceName, name: serviceName };
+            const added = window.cart.toggle(item);
+            cartBtn.innerHTML = added ? 'Remove' : 'Add to Cart';
+            cartBtn.classList.toggle('added', added);
+        } else {
+            console.warn('Cart system not loaded');
+        }
+      };
+      
       header.appendChild(icon);
       header.appendChild(titleSection);
+      // Insert before badge or append to header
+      // Let's create a small wrapper for the right side of header if needed, but for now appending to header is fine
+      // Actually, header is flex usually? Let's check CSS.
+      // If header is flex, we might want to group titleSection.
+      // Let's append it to header, but maybe float it or position it.
+      // For now, let's append it to the titleSection to keep it near text
+      titleSection.appendChild(cartBtn);
+
       if (card.badge) {
         const b = document.createElement('div');
         b.className = 'detail-badge';
