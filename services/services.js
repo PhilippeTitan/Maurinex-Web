@@ -427,38 +427,8 @@
       titleSection.appendChild(h3);
       if (card.subtitle) titleSection.appendChild(sub);
       
-      // Inject Cart Button
-      const cartBtn = document.createElement('button');
-      cartBtn.className = 'cart-btn pill';
-      const serviceName = card.h3 || card.title || 'Service';
-      cartBtn.dataset.id = serviceName; // Store ID for UI updates
-      
-      // Check initial state (requires cart.js to be loaded)
-      const isAdded = window.cart && window.cart.has(serviceName);
-      cartBtn.innerHTML = isAdded ? 'Remove' : 'Add to Cart';
-      if (isAdded) cartBtn.classList.add('added');
-
-      cartBtn.onclick = (e) => {
-        e.stopPropagation(); // Prevent card interactions if any
-        if (window.cart) {
-            const item = { id: serviceName, name: serviceName };
-            const added = window.cart.toggle(item);
-            cartBtn.innerHTML = added ? 'Remove' : 'Add to Cart';
-            cartBtn.classList.toggle('added', added);
-        } else {
-            console.warn('Cart system not loaded');
-        }
-      };
-      
       header.appendChild(icon);
       header.appendChild(titleSection);
-      // Insert before badge or append to header
-      // Let's create a small wrapper for the right side of header if needed, but for now appending to header is fine
-      // Actually, header is flex usually? Let's check CSS.
-      // If header is flex, we might want to group titleSection.
-      // Let's append it to header, but maybe float it or position it.
-      // For now, let's append it to the titleSection to keep it near text
-      titleSection.appendChild(cartBtn);
 
       if (card.badge) {
         const b = document.createElement('div');
@@ -648,12 +618,37 @@
     const backdrop = document.getElementById('priceModalBackdrop');
     const content = document.getElementById('priceModalContent');
     const modalTitle = document.getElementById('priceModalTitle');
+    const footer = modal?.querySelector('.price-modal-footer');
 
     if (!modal || !content) return;
 
     modalTitle.textContent = title;
     content.innerHTML = parsePriceArchitecture(rawHtml);
     
+    // Inject/Update Cart Button in Footer
+    let cartBtn = document.getElementById('modalCartBtn');
+    if (!cartBtn) {
+      cartBtn = document.createElement('button');
+      cartBtn.id = 'modalCartBtn';
+      cartBtn.className = 'cart-btn pill';
+      if (footer) footer.insertBefore(cartBtn, footer.firstChild);
+    }
+    
+    const serviceName = title;
+    const isAdded = window.cart && window.cart.has(serviceName);
+    cartBtn.innerHTML = isAdded ? 'Remove' : 'Add to Cart';
+    cartBtn.classList.toggle('added', isAdded);
+    cartBtn.dataset.id = serviceName;
+
+    cartBtn.onclick = (e) => {
+      if (window.cart) {
+          const item = { id: serviceName, name: serviceName };
+          const added = window.cart.toggle(item);
+          cartBtn.innerHTML = added ? 'Remove' : 'Add to Cart';
+          cartBtn.classList.toggle('added', added);
+      }
+    };
+
     modal.classList.add('active');
     backdrop.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
