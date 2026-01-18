@@ -56,7 +56,17 @@ exports.handler = async (event) => {
     // 3. Sync Platforms
     await client.query('DELETE FROM channel_platforms WHERE channel_id = $1', [channelId]);
     for (const plat of platforms) {
-      await client.query('INSERT INTO channel_platforms (channel_id, platform_url) VALUES ($1, $2)', [channelId, plat]);
+      // Support both old string format and new object format
+      const url = typeof plat === 'string' ? plat : plat.url;
+      const verified = typeof plat === 'object' ? !!plat.verified : false;
+      const subCount = typeof plat === 'object' ? parseInt(plat.subCount || 0) : 0;
+      const title = typeof plat === 'object' ? plat.title : null;
+      const ytId = typeof plat === 'object' ? plat.ytId : null;
+
+      await client.query(`
+        INSERT INTO channel_platforms (channel_id, platform_url, is_verified, subscriber_count, platform_title, external_id) 
+        VALUES ($1, $2, $3, $4, $5, $6)
+      `, [channelId, url, verified, subCount, title, ytId]);
     }
 
     // 4. Sync Slots

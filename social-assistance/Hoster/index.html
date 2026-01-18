@@ -133,13 +133,13 @@
                 <div class="side-layout-row">
                     <div class="info-icon-grey" data-tooltip="Linked Platforms">i</div>
                     <div class="linked-platforms-box">
-                        <div class="platform-link-input" id="platformInputBox">
-                            <input type="text" id="newPlatformUrl" placeholder="Paste Channel URL (YT/TikTok)..." onkeydown="handlePlatformKey(event)">
-                        </div>
+                        <button type="button" class="verify-yt-btn" onclick="verifyYouTubeChannel()">
+                            <img src="https://www.google.com/favicon.ico" alt="G">
+                            Verify YouTube Channel
+                        </button>
 
                         <div class="platforms-display-grid" id="linkedPlatformsGrid">
                             <!-- Linked channel icons will appear here -->
-                            <button type="button" class="grid-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>
                         </div>
                     </div>
                 </div>

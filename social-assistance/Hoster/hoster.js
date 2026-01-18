@@ -140,10 +140,21 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
       
       // Populate platforms
       const platGrid = document.getElementById('linkedPlatformsGrid');
-      const addBtn = platGrid.querySelector('.grid-add-btn');
       platGrid.innerHTML = '';
-      fullData.platforms.forEach(url => fetchSimulatedPfp(url));
-      platGrid.appendChild(addBtn);
+      if (fullData.platforms) {
+          fullData.platforms.forEach(p => {
+              if (p.verified) {
+                  addVerifiedYouTubeChannel({
+                      id: p.ytId,
+                      subCount: p.subCount,
+                      title: p.title,
+                      thumbnail: `https://api.dicebear.com/7.x/identicon/svg?seed=${p.ytId}` 
+                  });
+              } else {
+                  fetchSimulatedPfp(p.url);
+              }
+          });
+      }
   }
 
   // Render Tags
@@ -187,23 +198,59 @@ window.handleTagKey = (event) => {
 
 // --- LINKED PLATFORMS LOGIC ---
 window.togglePlatformInput = () => {
-    const box = document.getElementById('platformInputBox');
-    box.classList.toggle('active');
-    if(box.classList.contains('active')) {
-        document.getElementById('newPlatformUrl').focus();
-    }
+    // Deprecated but kept for safety
 };
 
-window.handlePlatformKey = (event) => {
-    if(event.key === 'Enter') {
-        const input = document.getElementById('newPlatformUrl');
-        if(input.value.trim() !== "") {
-            fetchSimulatedPfp(input.value.trim());
-            input.value = "";
-            window.togglePlatformInput();
-        }
-    }
+window.verifyYouTubeChannel = () => {
+    // 1. Initialize Google OAuth2 flow for YouTube
+    const client = google.accounts.oauth2.initCodeClient({
+        client_id: '723810107130-j4sup2qkg3frdh3p5hlgdoejd2dcb1j2.apps.googleusercontent.com',
+        scope: 'https://www.googleapis.com/auth/youtube.readonly',
+        ux_mode: 'popup',
+        callback: async (response) => {
+            if (response.code) {
+                try {
+                    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+                    const res = await fetch('/.netlify/functions/verify-youtube', {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${auth.token}`
+                        },
+                        body: JSON.stringify({ code: response.code })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        addVerifiedYouTubeChannel(data.channel);
+                    } else {
+                        alert('Verification failed: ' + data.message);
+                    }
+                } catch (err) {
+                    console.error('Verify error:', err);
+                }
+            }
+        },
+    });
+    client.requestCode();
 };
+
+function addVerifiedYouTubeChannel(channel) {
+    const grid = document.getElementById('linkedPlatformsGrid');
+    const frame = document.createElement('div');
+    frame.className = 'platform-pfp-frame verified';
+    frame.dataset.channelId = channel.id;
+    frame.dataset.subCount = channel.subCount;
+    frame.dataset.title = channel.title;
+    frame.title = `${channel.title} (${channel.subCount} Subscribers)`;
+
+    frame.innerHTML = `
+        <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
+        <img src="${channel.thumbnail}" alt="YT">
+        <div class="verified-badge">✓</div>
+    `;
+    
+    grid.appendChild(frame);
+}
 
 function fetchSimulatedPfp(url) {
     const grid = document.getElementById('linkedPlatformsGrid');
@@ -224,8 +271,7 @@ function fetchSimulatedPfp(url) {
     `;
     frame.title = url;
     
-    const addBtn = grid.querySelector('.grid-add-btn');
-    grid.insertBefore(frame, addBtn);
+    grid.appendChild(frame);
 }
 
 // --- SCHEDULER LOGIC ---
@@ -303,7 +349,13 @@ window.saveHosterConfig = async () => {
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
         tags: Array.from(document.querySelectorAll('.accepted-tag')).map(t => t.textContent.replace('×', '').trim()),
-        platforms: Array.from(document.querySelectorAll('.platform-pfp-frame:not(.empty)')).map(f => f.title),
+        platforms: Array.from(document.querySelectorAll('.platform-pfp-frame')).map(f => ({
+            url: f.title,
+            verified: f.classList.contains('verified'),
+            ytId: f.dataset.channelId || null,
+            subCount: f.dataset.subCount || 0,
+            title: f.dataset.title || null
+        })),
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),
             start: box.querySelector('.slot-time').textContent.split(' - ')[0],

@@ -35,8 +35,8 @@ exports.handler = async (event) => {
     for (let chan of channelsRes.rows) {
       // Get Tags
       const tagsRes = await client.query('SELECT tag_name FROM channel_tags WHERE channel_id = $1', [chan.id]);
-      // Get Platforms
-      const platformsRes = await client.query('SELECT platform_url FROM channel_platforms WHERE channel_id = $1', [chan.id]);
+      // Get Platforms with verification data
+      const platformsRes = await client.query('SELECT * FROM channel_platforms WHERE channel_id = $1', [chan.id]);
       // Get Slots
       const slotsRes = await client.query('SELECT day_of_week, start_time, end_time, status FROM channel_schedules WHERE channel_id = $1', [chan.id]);
 
@@ -49,7 +49,13 @@ exports.handler = async (event) => {
         unit: chan.rate_unit,
         status: chan.status,
         tags: tagsRes.rows.map(r => r.tag_name),
-        platforms: platformsRes.rows.map(r => r.platform_url),
+        platforms: platformsRes.rows.map(r => ({
+            url: r.platform_url,
+            verified: r.is_verified,
+            subCount: r.subscriber_count,
+            title: r.platform_title,
+            ytId: r.external_id
+        })),
         slots: slotsRes.rows.map(r => ({
           day: r.day_of_week,
           start: r.start_time.slice(0, 5), // HH:MM
