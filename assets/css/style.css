@@ -160,15 +160,17 @@ nav.site-header {
 }
 
 /* Language Selector */
-.lang-selector, .account-selector { 
+.lang-selector, .account-selector, .services-selector {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
 .account-selector button#accountToggle,
-.lang-selector button#langToggle {
+.lang-selector button#langToggle,
+.services-selector button#servicesToggle {
   position: relative;
   width: 44px; 
   height: 50px;
@@ -184,7 +186,8 @@ nav.site-header {
 }
 
 .account-selector button#accountToggle::before,
-.lang-selector button#langToggle::before {
+.lang-selector button#langToggle::before,
+.services-selector button#servicesToggle::before {
   content: '';
   position: absolute;
   inset: -100%;
@@ -196,7 +199,8 @@ nav.site-header {
 }
 
 .account-selector button#accountToggle::after,
-.lang-selector button#langToggle::after {
+.lang-selector button#langToggle::after,
+.services-selector button#servicesToggle::after {
   content: '';
   position: absolute;
   inset: 3px;
@@ -205,8 +209,8 @@ nav.site-header {
   transition: all 0.3s ease;
   z-index: 2;
 }
-
-.account-selector button#accountToggle svg {
+.account-selector button#accountToggle svg,
+.services-selector button#servicesToggle svg {
   position: relative;
   z-index: 10;
   width: 24px;
