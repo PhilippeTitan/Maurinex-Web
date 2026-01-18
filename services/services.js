@@ -525,6 +525,14 @@
       
       art.appendChild(detailBody);
 
+      // Selected Indicator (Golden Check)
+      const check = document.createElement('div');
+      check.className = 'item-selected-check';
+      check.innerHTML = '✓';
+      const isAdded = window.cart && window.cart.has(serviceName);
+      if (isAdded) check.classList.add('visible');
+      art.appendChild(check);
+
       // PHASE 1: Inline Pricing Button (Shown only on Mobile via CSS)
       if (card.priceRanges && card.priceRanges.length) {
         const priceBtn = document.createElement('button');

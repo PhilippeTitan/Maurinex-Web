@@ -124,6 +124,13 @@
                 const isAdded = window.cart.has(id);
                 btn.innerHTML = isAdded ? 'Remove' : 'Add to Cart';
                 btn.classList.toggle('added', isAdded);
+                
+                // Also toggle checkmark in the parent card
+                const card = btn.closest('.detail-card');
+                if (card) {
+                    const check = card.querySelector('.item-selected-check');
+                    if (check) check.classList.toggle('visible', isAdded);
+                }
             }
         });
     }
