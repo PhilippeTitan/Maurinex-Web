@@ -65,22 +65,8 @@
                 <h2>📡 Available Channels</h2>
             </div>
 
-            <div class="channels-grid">
-                <!-- Data will be populated via JS or kept static for now -->
-                <div class="channel-card glass" onclick="openChannelInfo('The Daily Buzz', '🔥', ['tiktok', 'youtube'], '120K', '$30', '@buzzMaster', ['Gaming', 'Talk Shows', 'IRL'])">
-                    <div class="status-badge live">LIVE</div>
-                    <div class="channel-icon">🔥</div>
-                    <div class="channel-name">The Daily Buzz</div>
-                    <div class="channel-platforms">
-                        <span class="platform-tag tiktok">TikTok</span>
-                        <span class="platform-tag youtube">YouTube</span>
-                    </div>
-                    <div class="channel-stats">
-                        <div class="stat"><div class="stat-value">120K</div><div class="stat-label">Followers</div></div>
-                        <div class="stat"><div class="stat-value">$30</div><div class="stat-label">/30min</div></div>
-                    </div>
-                </div>
-                <!-- ... other cards ... -->
+            <div class="channels-grid" id="allChannelsGrid">
+                <!-- Data will be populated via JS -->
             </div>
         </section>
     </main>

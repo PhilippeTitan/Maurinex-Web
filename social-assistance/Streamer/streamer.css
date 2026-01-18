@@ -81,6 +81,32 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
+.hoster-pfp-overlay {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  z-index: 10;
+}
+
+.hoster-mini-pfp {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+  background: #0a0a0a;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hoster-mini-pfp.initial {
+  color: #ffd700;
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
 .status-badge {
   position: absolute;
   top: 0.75rem;

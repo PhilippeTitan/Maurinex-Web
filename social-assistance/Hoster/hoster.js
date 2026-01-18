@@ -30,6 +30,12 @@ function renderChannelGrid(channels) {
     const addBtn = grid.querySelector('.add-channel-card');
     grid.innerHTML = ''; // Clear current
     
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const user = auth?.user || {};
+    const hosterAvatar = user.avatarUrl ? 
+        `<img src="${user.avatarUrl}" class="hoster-mini-pfp">` : 
+        `<div class="hoster-mini-pfp initial">${(user.username || 'M').charAt(0).toUpperCase()}</div>`;
+
     channels.forEach(chan => {
         const card = document.createElement('div');
         card.className = 'channel-card glass';
@@ -37,13 +43,14 @@ function renderChannelGrid(channels) {
         
         const platformIcons = chan.platforms.map(p => {
             try {
-                const domain = new URL(p).hostname;
+                const domain = new URL(p.startsWith('http') ? p : 'https://'+p).hostname;
                 return `<div class="mini-platform-pfp"><img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64"></div>`;
             } catch(e) { return ''; }
         }).join('');
 
         card.innerHTML = `
             <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
+            <div class="hoster-pfp-overlay">${hosterAvatar}</div>
             <div class="channel-card-header">
                 <div class="channel-icon">${chan.icon}</div>
                 <div class="channel-name">${chan.name}</div>
@@ -52,8 +59,8 @@ function renderChannelGrid(channels) {
                 ${platformIcons || '<span class="platform-tag" style="color: #71717a;">No Platforms</span>'}
             </div>
             <div class="channel-stats">
-                <div class="stat"><div class="stat-value">0</div><div class="stat-label">Subs</div></div>
-                <div class="stat"><div class="stat-value">${chan.status === 'LIVE' ? 'Active' : 'Standby'}</div><div class="stat-label">Uplink</div></div>
+                <div class="stat"><div class="stat-value">${chan.platforms.length}</div><div class="stat-label">Links</div></div>
+                <div class="stat"><div class="stat-value">${chan.slots.length}</div><div class="stat-label">Slots</div></div>
             </div>
         `;
         grid.appendChild(card);

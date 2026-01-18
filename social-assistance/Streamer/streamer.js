@@ -2,7 +2,52 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Streamer Cockpit 3-Stage Flow Initialized.');
+  loadAllChannels();
 });
+
+async function loadAllChannels() {
+    try {
+        const res = await fetch('/.netlify/functions/get-all-channels');
+        const data = await res.json();
+
+        if (data.success) {
+            renderAllChannels(data.channels);
+        }
+    } catch (err) {
+        console.error('Fetch error:', err);
+    }
+}
+
+function renderAllChannels(channels) {
+    const grid = document.getElementById('allChannelsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    channels.forEach(chan => {
+        const card = document.createElement('div');
+        card.className = 'channel-card glass';
+        card.onclick = () => openChannelInfo(chan.name, chan.icon, chan.platforms, "N/A", `$${chan.price}`, `@${chan.owner.username}`, chan.tags, chan.slots);
+        
+        const hosterAvatar = chan.owner.avatarUrl ? 
+            `<img src="${chan.owner.avatarUrl}" class="hoster-mini-pfp">` : 
+            `<div class="hoster-mini-pfp initial">${chan.owner.username.charAt(0).toUpperCase()}</div>`;
+
+        card.innerHTML = `
+            <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
+            <div class="hoster-pfp-overlay">${hosterAvatar}</div>
+            <div class="channel-icon">${chan.icon}</div>
+            <div class="channel-name">${chan.name}</div>
+            <div class="channel-platforms">
+                ${chan.platforms.map(p => `<span class="platform-tag">${new URL(p.startsWith('http') ? p : 'https://'+p).hostname.replace('www.', '').split('.')[0]}</span>`).join('')}
+            </div>
+            <div class="channel-stats">
+                <div class="stat"><div class="stat-value">@${chan.owner.username}</div><div class="stat-label">Hoster</div></div>
+                <div class="stat"><div class="stat-value">$${chan.price}</div><div class="stat-label">/${chan.duration}${chan.unit}</div></div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
 
 // Modal Controls
 window.closeModal = (id) => {
@@ -11,7 +56,7 @@ window.closeModal = (id) => {
 };
 
 // --- STAGE 0: STATIC DISCOVERY ---
-window.openChannelInfo = (name, icon, platforms, followers, price, owner, acceptedContent) => {
+window.openChannelInfo = (name, icon, platforms, followers, price, owner, acceptedContent, slots = null) => {
   document.getElementById('modalName').textContent = name;
   document.getElementById('modalIcon').textContent = icon;
   document.getElementById('modalPrice').textContent = price;
@@ -21,9 +66,13 @@ window.openChannelInfo = (name, icon, platforms, followers, price, owner, accept
   const platContainer = document.getElementById('modalPlatforms');
   platContainer.innerHTML = '';
   platforms.forEach(p => {
+    let domain = "link";
+    try {
+        domain = new URL(p.startsWith('http') ? p : 'https://'+p).hostname.replace('www.', '').split('.')[0];
+    } catch(e) {}
     const span = document.createElement('span');
-    span.className = `platform-tag ${p}`;
-    span.textContent = p.charAt(0).toUpperCase() + p.slice(1);
+    span.className = `platform-tag ${domain.toLowerCase()}`;
+    span.textContent = domain.charAt(0).toUpperCase() + domain.slice(1);
     platContainer.appendChild(span);
   });
 
@@ -36,7 +85,7 @@ window.openChannelInfo = (name, icon, platforms, followers, price, owner, accept
     list.appendChild(li);
   });
 
-  generateScheduler('staticSchedulerGrid', false);
+  generateScheduler('staticSchedulerGrid', false, slots);
   document.getElementById('hostDetailModal').classList.add('active');
   document.body.style.overflow = 'hidden';
 };
@@ -97,7 +146,7 @@ window.removeSocialField = (btn) => {
 };
 
 // Unified Scheduler Generator
-function generateScheduler(containerId, isInteractive) {
+function generateScheduler(containerId, isInteractive, existingSlots = null) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = '';
@@ -108,49 +157,36 @@ function generateScheduler(containerId, isInteractive) {
     const col = document.createElement('div');
     col.className = 'calendar-day-column';
     
-    const slotsCount = 6; // Standardize for visual consistency
-    let availableCount = 0;
+    const daySlots = existingSlots ? existingSlots.filter(s => s.day === day) : [];
     
-    for (let i = 0; i < slotsCount; i++) {
-      const startTime = 10 + i;
-      const endTime = startTime + 1;
-      const timeStr = `${startTime}:00 - ${endTime}:00`;
-      
-      const rand = Math.random();
-      const status = rand > 0.6 ? 'available' : (rand > 0.3 ? 'rented' : 'private');
-      
-      // Stage 1 (Interactive) logic: Only show available slots
-      if (isInteractive && status !== 'available') continue;
-      
-      availableCount++;
-      const slot = document.createElement('div');
-      slot.className = `time-slot-box ${status}`;
-      slot.innerHTML = `
-        <span class="slot-time">${timeStr}</span>
-        <span class="slot-status">${status}</span>
-      `;
-      
-      if (isInteractive && status === 'available') {
-        slot.onclick = () => {
-          slot.classList.toggle('selected');
-          if(slot.classList.contains('selected')) {
-              slot.style.borderColor = '#ffd700';
-              slot.style.background = 'rgba(212, 133, 15, 0.15)';
-          } else {
-              slot.style.borderColor = '';
-              slot.style.background = '';
-          }
-        };
-      }
-      
-      col.appendChild(slot);
-    }
-
-    if (isInteractive && availableCount === 0) {
-      const none = document.createElement('div');
-      none.className = 'none-label';
-      none.textContent = 'None';
-      col.appendChild(none);
+    if (daySlots.length === 0) {
+        const none = document.createElement('div');
+        none.className = 'none-label';
+        none.textContent = 'None';
+        col.appendChild(none);
+    } else {
+        daySlots.forEach(s => {
+            const slot = document.createElement('div');
+            slot.className = `time-slot-box ${s.status}`;
+            slot.innerHTML = `
+                <span class="slot-time">${s.start} - ${s.end}</span>
+                <span class="slot-status">${s.status}</span>
+            `;
+            
+            if (isInteractive && s.status === 'available') {
+                slot.onclick = () => {
+                    slot.classList.toggle('selected');
+                    if(slot.classList.contains('selected')) {
+                        slot.style.borderColor = '#ffd700';
+                        slot.style.background = 'rgba(212, 133, 15, 0.15)';
+                    } else {
+                        slot.style.borderColor = '';
+                        slot.style.background = '';
+                    }
+                };
+            }
+            col.appendChild(slot);
+        });
     }
 
     grid.appendChild(col);
