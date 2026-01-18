@@ -210,11 +210,31 @@ main h1 {
   border-radius: 2px;
 }
 
+.hub-desc-container {
+  min-height: 180px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 2rem;
+  padding-right: 1rem;
+}
+
+/* Custom scrollbar for the desc container */
+.hub-desc-container::-webkit-scrollbar {
+  width: 4px;
+}
+.hub-desc-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.hub-desc-container::-webkit-scrollbar-thumb {
+  background: rgba(212, 133, 15, 0.3);
+  border-radius: 10px;
+}
+
 .hub-desc {
   color: #e4e4e7;
   line-height: 1.8;
   font-size: 1.05rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
   font-weight: 300;
   letter-spacing: 0.3px;
   background: linear-gradient(180deg, #fff 0%, #a1a1aa 100%);
