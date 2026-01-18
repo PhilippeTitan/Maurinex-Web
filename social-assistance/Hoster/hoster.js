@@ -42,9 +42,16 @@ function renderChannelGrid(channels) {
         card.onclick = () => openHosterConfig(chan.name, chan.icon, "@me", chan.tags, chan.id, chan);
         
         const platformIcons = chan.platforms.map(p => {
+            const url = typeof p === 'string' ? p : p.url;
+            const verified = typeof p === 'object' ? p.verified : false;
+            const platformType = typeof p === 'object' ? p.platform : 'youtube';
             try {
-                const domain = new URL(p.startsWith('http') ? p : 'https://'+p).hostname;
-                return `<div class="mini-platform-pfp"><img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64"></div>`;
+                const domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname;
+                return `
+                    <div class="mini-platform-pfp ${verified ? 'verified' : ''} ${platformType}">
+                        <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">
+                        ${verified ? '<div class="verified-badge">✓</div>' : ''}
+                    </div>`;
             } catch(e) { return ''; }
         }).join('');
 
@@ -144,12 +151,12 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
       if (fullData.platforms) {
           fullData.platforms.forEach(p => {
               if (p.verified) {
-                  addVerifiedYouTubeChannel({
+                  addVerifiedChannel({
                       id: p.ytId,
                       subCount: p.subCount,
                       title: p.title,
                       thumbnail: `https://api.dicebear.com/7.x/identicon/svg?seed=${p.ytId}` 
-                  });
+                  }, p.platform || 'youtube');
               } else {
                   fetchSimulatedPfp(p.url);
               }
@@ -202,7 +209,7 @@ window.togglePlatformInput = () => {
 };
 
 window.verifyYouTubeChannel = () => {
-    // 1. Initialize Google OAuth2 flow for YouTube
+    // ... existing logic ...
     const client = google.accounts.oauth2.initCodeClient({
         client_id: '723810107130-j4sup2qkg3frdh3p5hlgdoejd2dcb1j2.apps.googleusercontent.com',
         scope: 'https://www.googleapis.com/auth/youtube.readonly',
@@ -221,7 +228,7 @@ window.verifyYouTubeChannel = () => {
                     });
                     const data = await res.json();
                     if (data.success) {
-                        addVerifiedYouTubeChannel(data.channel);
+                        addVerifiedChannel(data.channel, 'youtube');
                     } else {
                         alert('Verification failed: ' + data.message);
                     }
@@ -234,22 +241,52 @@ window.verifyYouTubeChannel = () => {
     client.requestCode();
 };
 
-function addVerifiedYouTubeChannel(channel) {
+window.verifyTwitchChannel = () => {
+    const clientId = 'YOUR_TWITCH_CLIENT_ID'; // Ideally this should be fetched from server or a config
+    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-twitch');
+    const scope = 'user:read:email';
+    const url = `https://id.twitch.tv/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}`;
+    window.open(url, 'Twitch Verify', 'width=600,height=700');
+};
+
+// Global listener for OAuth popups
+window.addEventListener('message', (event) => {
+    if (event.data.type === 'TWITCH_VERIFIED') {
+        addVerifiedChannel(event.data.channel, 'twitch');
+    }
+    // Add other platforms here as they are implemented
+});
+
+window.verifyFacebookPage = () => {
+    alert('Facebook Page verification requires production App ID. Coming soon.');
+};
+
+window.verifyTikTokAccount = () => {
+    alert('TikTok verification requires production Client Key. Coming soon.');
+};
+
+function addVerifiedChannel(channel, platformType) {
     const grid = document.getElementById('linkedPlatformsGrid');
     const frame = document.createElement('div');
-    frame.className = 'platform-pfp-frame verified';
+    frame.className = `platform-pfp-frame verified ${platformType}`;
     frame.dataset.channelId = channel.id;
     frame.dataset.subCount = channel.subCount;
     frame.dataset.title = channel.title;
+    frame.dataset.platform = platformType;
     frame.title = `${channel.title} (${channel.subCount} Subscribers)`;
 
     frame.innerHTML = `
         <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
-        <img src="${channel.thumbnail}" alt="YT">
+        <img src="${channel.thumbnail}" alt="${platformType}" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${channel.id}'">
         <div class="verified-badge">✓</div>
     `;
     
     grid.appendChild(frame);
+}
+
+// Deprecated old function name for backward compatibility during sync
+function addVerifiedYouTubeChannel(channel) {
+    addVerifiedChannel(channel, 'youtube');
 }
 
 function fetchSimulatedPfp(url) {
@@ -354,7 +391,8 @@ window.saveHosterConfig = async () => {
             verified: f.classList.contains('verified'),
             ytId: f.dataset.channelId || null,
             subCount: f.dataset.subCount || 0,
-            title: f.dataset.title || null
+            title: f.dataset.title || null,
+            platform: f.dataset.platform || 'youtube'
         })),
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),
