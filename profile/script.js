@@ -68,16 +68,15 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
     document.getElementById('infoUsername').textContent = username;
     document.getElementById('infoEmail').textContent = email;
     
-    // Avatar Logic
+    // Hexagonal Avatar Logic
     const avatarContainer = document.getElementById('userAvatar');
     if (avatarUrl) {
         avatarContainer.classList.add('no-animate');
         avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Profile" class="avatar-image-fill">`;
-        avatarContainer.style.background = "none"; // Remove gradient if image exists
     } else {
         avatarContainer.classList.remove('no-animate');
-        avatarContainer.textContent = username.charAt(0).toUpperCase();
-        avatarContainer.style.background = ""; // Restore gradient
+        const initial = username.charAt(0).toUpperCase();
+        avatarContainer.innerHTML = `<div class="user-initial-avatar-large">${initial}</div>`;
     }
 
     document.getElementById('editUsername').value = username;
