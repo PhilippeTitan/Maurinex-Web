@@ -9,6 +9,43 @@ document.addEventListener('DOMContentLoaded', () => {
   if (toSignup) toSignup.onclick = () => flipCard.classList.add('flipped');
   if (toLogin) toLogin.onclick = () => flipCard.classList.remove('flipped');
 
+  // --- Google Auth Integration ---
+  window.handleGoogleResponse = async (response) => {
+    try {
+      const res = await fetch('/.netlify/functions/auth-google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential: response.credential })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem('maurinex_auth', JSON.stringify({
+          isLoggedIn: true,
+          token: data.token,
+          user: data.user
+        }));
+        window.location.href = '/profile/';
+      } else {
+        alert('Google Auth failed: ' + data.message);
+      }
+    } catch (err) {
+      console.error('Google error:', err);
+    }
+  };
+
+  // Initialize Google SDK
+  window.onload = () => {
+    google.accounts.id.initialize({
+      client_id: "YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com", // You need to provide this
+      callback: window.handleGoogleResponse
+    });
+
+    const renderOptions = { theme: "outline", size: "large", width: "100%" };
+    google.accounts.id.renderButton(document.getElementById("googleLoginBtn"), renderOptions);
+    google.accounts.id.renderButton(document.getElementById("googleSignupBtn"), renderOptions);
+  };
+
   // Login Handler
   document.getElementById('loginForm').onsubmit = async (e) => {
     e.preventDefault();
