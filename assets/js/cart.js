@@ -118,19 +118,23 @@
              }
         }
         
+        // Update buttons in Detail View if they exist
         document.querySelectorAll('.cart-btn').forEach(btn => {
             const id = btn.dataset.id;
             if (id) {
                 const isAdded = window.cart.has(id);
                 btn.innerHTML = isAdded ? 'Remove' : 'Add to Cart';
                 btn.classList.toggle('added', isAdded);
-                
-                // Also toggle checkmark in the parent card
-                const card = btn.closest('.detail-card');
-                if (card) {
-                    const check = card.querySelector('.item-selected-check');
-                    if (check) check.classList.toggle('visible', isAdded);
-                }
+            }
+        });
+
+        // Global Checkmark Sync: Find all cards and update their checks
+        document.querySelectorAll('.detail-card').forEach(card => {
+            const id = card.dataset.id;
+            if (id) {
+                const isAdded = window.cart.has(id);
+                const check = card.querySelector('.item-selected-check');
+                if (check) check.classList.toggle('visible', isAdded);
             }
         });
     }

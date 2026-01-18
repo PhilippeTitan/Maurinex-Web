@@ -428,6 +428,7 @@
       if (card.subtitle) titleSection.appendChild(sub);
       
       const serviceName = card.h3 || card.title || 'Service';
+      art.dataset.id = serviceName;
       
       header.appendChild(icon);
       header.appendChild(titleSection);
