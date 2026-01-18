@@ -115,7 +115,26 @@ window.createNewVirginChannel = () => {
     // Reset fields
     document.getElementById('cfgNameInput').value = name;
     document.getElementById('cfgAcceptedTags').innerHTML = '';
-    document.getElementById('linkedPlatformsGrid').innerHTML = '<button type="button" class="grid-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>';
+    
+    // Reset slots to Chill Mode
+    ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(type => {
+        const slot = document.getElementById(`slot-${type}`);
+        if (slot) {
+            slot.classList.remove('active');
+            slot.removeAttribute('data-verified-info');
+            const title = slot.querySelector('.slot-title');
+            const status = slot.querySelector('.slot-status');
+            if (title) title.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+            if (status) status.textContent = 'Chill Mode';
+            const img = slot.querySelector('.slot-icon img');
+            if (img) {
+                if (type === 'youtube') img.src = 'https://www.google.com/favicon.ico';
+                if (type === 'twitch') img.src = 'https://static.twitchcdn.net/assets/favicon-32-e29e246c15cf188c5063.png';
+                if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
+                if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
+            }
+        }
+    });
     
     openHosterConfig(name, "", owner, accepted);
 };
@@ -145,9 +164,28 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
       document.querySelector('.time-input').value = fullData.duration;
       document.querySelector('.unit-select').value = fullData.unit;
       
-      // Populate platforms
-      const platGrid = document.getElementById('linkedPlatformsGrid');
-      platGrid.innerHTML = '';
+      // Reset slots to Chill Mode first
+      ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(type => {
+          const slot = document.getElementById(`slot-${type}`);
+          if (slot) {
+              slot.classList.remove('active');
+              slot.removeAttribute('data-verified-info');
+              const title = slot.querySelector('.slot-title');
+              const status = slot.querySelector('.slot-status');
+              if (title) title.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+              if (status) status.textContent = 'Chill Mode';
+              // Revert icons to default favicons
+              const img = slot.querySelector('.slot-icon img');
+              if (img) {
+                  if (type === 'youtube') img.src = 'https://www.google.com/favicon.ico';
+                  if (type === 'twitch') img.src = 'https://static.twitchcdn.net/assets/favicon-32-e29e246c15cf188c5063.png';
+                  if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
+                  if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
+              }
+          }
+      });
+
+      // Populate with saved verified data
       if (fullData.platforms) {
           fullData.platforms.forEach(p => {
               if (p.verified) {
@@ -155,10 +193,8 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
                       id: p.ytId,
                       subCount: p.subCount,
                       title: p.title,
-                      thumbnail: `https://api.dicebear.com/7.x/identicon/svg?seed=${p.ytId}` 
+                      thumbnail: p.url.startsWith('http') ? p.url : null 
                   }, p.platform || 'youtube');
-              } else {
-                  fetchSimulatedPfp(p.url);
               }
           });
       }
@@ -257,11 +293,51 @@ window.verifyFacebookPage = () => {
 };
 
 window.verifyTikTokAccount = () => {
-    const clientKey = 'YOUR_TIKTOK_CLIENT_KEY';
-    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-tiktok');
-    const url = `https://www.tiktok.com/auth/authorize/?client_key=${clientKey}&scope=user.info.basic,video.list&response_type=code&redirect_uri=${redirectUri}`;
-    window.open(url, 'TikTok Verify', 'width=600,height=700');
+    alert('TikTok verification requires production Client Key. Coming soon.');
 };
+
+window.removePlatform = (event, type) => {
+    if (event) event.stopPropagation();
+    const slot = document.getElementById(`slot-${type}`);
+    if (!slot) return;
+
+    slot.classList.remove('active');
+    slot.removeAttribute('data-verified-info');
+    
+    // Reset to Chill Mode text
+    const status = slot.querySelector('.slot-status');
+    if (status) status.textContent = 'Chill Mode';
+};
+
+function addVerifiedChannel(channel, platformType) {
+    const slot = document.getElementById(`slot-${platformType}`);
+    if (!slot) return;
+
+    slot.classList.add('active');
+    // Store metadata for saving
+    slot.dataset.verifiedInfo = JSON.stringify({
+        id: channel.id,
+        title: channel.title,
+        subCount: channel.subCount,
+        thumbnail: channel.thumbnail
+    });
+
+    const titleEl = slot.querySelector('.slot-title');
+    const statusEl = slot.querySelector('.slot-status');
+    const iconImg = slot.querySelector('.slot-icon img');
+
+    if (titleEl) titleEl.textContent = channel.title;
+    if (statusEl) statusEl.textContent = `${formatCount(channel.subCount)} Subs`;
+    if (iconImg && channel.thumbnail) iconImg.src = channel.thumbnail;
+}
+
+function formatCount(num) {
+    const n = parseInt(num);
+    if (isNaN(n)) return num;
+    if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
+    if (n >= 1000) return (n/1000).toFixed(1) + 'K';
+    return n;
+}
 
 // Global listener for OAuth popups
 window.addEventListener('message', (event) => {
@@ -274,50 +350,13 @@ window.addEventListener('message', (event) => {
     }
 });
 
-function addVerifiedChannel(channel, platformType) {
-    const grid = document.getElementById('linkedPlatformsGrid');
-    const frame = document.createElement('div');
-    frame.className = `platform-pfp-frame verified ${platformType}`;
-    frame.dataset.channelId = channel.id;
-    frame.dataset.subCount = channel.subCount;
-    frame.dataset.title = channel.title;
-    frame.dataset.platform = platformType;
-    frame.title = `${channel.title} (${channel.subCount} Subscribers)`;
-
-    frame.innerHTML = `
-        <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
-        <img src="${channel.thumbnail}" alt="${platformType}" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${channel.id}'">
-        <div class="verified-badge">✓</div>
-    `;
-    
-    grid.appendChild(frame);
-}
-
 // Deprecated old function name for backward compatibility during sync
 function addVerifiedYouTubeChannel(channel) {
     addVerifiedChannel(channel, 'youtube');
 }
 
 function fetchSimulatedPfp(url) {
-    const grid = document.getElementById('linkedPlatformsGrid');
-    const frame = document.createElement('div');
-    frame.className = 'platform-pfp-frame';
-    
-    let domain = "link";
-    try {
-        const urlObj = new URL(url.startsWith('http') ? url : `https://${url}`);
-        domain = urlObj.hostname;
-    } catch(e) { domain = url; }
-
-    const iconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
-
-    frame.innerHTML = `
-        <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
-        <img src="${iconUrl}" alt="platform" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${domain}'">
-    `;
-    frame.title = url;
-    
-    grid.appendChild(frame);
+    // Deprecated in favor of slot system, but kept for logic safety
 }
 
 // --- SCHEDULER LOGIC ---
@@ -395,14 +434,18 @@ window.saveHosterConfig = async () => {
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
         tags: Array.from(document.querySelectorAll('.accepted-tag')).map(t => t.textContent.replace('×', '').trim()),
-        platforms: Array.from(document.querySelectorAll('.platform-pfp-frame')).map(f => ({
-            url: f.title,
-            verified: f.classList.contains('verified'),
-            ytId: f.dataset.channelId || null,
-            subCount: f.dataset.subCount || 0,
-            title: f.dataset.title || null,
-            platform: f.dataset.platform || 'youtube'
-        })),
+        platforms: Array.from(document.querySelectorAll('.platform-slot.active')).map(slot => {
+            const info = JSON.parse(slot.dataset.verifiedInfo || '{}');
+            const platformType = slot.id.replace('slot-', '');
+            return {
+                url: info.thumbnail || slot.querySelector('.slot-icon img').src,
+                verified: true,
+                ytId: info.id || null,
+                subCount: info.subCount || 0,
+                title: info.title || slot.querySelector('.slot-title').textContent,
+                platform: platformType
+            };
+        }),
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),
             start: box.querySelector('.slot-time').textContent.split(' - ')[0],

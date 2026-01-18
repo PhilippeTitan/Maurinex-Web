@@ -402,28 +402,133 @@
   gap: 1rem;
 }
 
-.verify-yt-btn {
+.linked-platforms-container {
+  flex: 1;
   width: 100%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.8rem;
-  border-radius: 10px;
-  color: #fff;
-  font-weight: 700;
+}
+
+.platform-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.platform-slot {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 0.6rem 1rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
+  gap: 1rem;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  min-height: 60px;
 }
 
-.verify-yt-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+/* Chill Mode (Default) */
+.platform-slot .slot-content {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.platform-slot:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(212, 133, 15, 0.3);
+  transform: translateX(5px);
+}
+
+/* Icon specific grayscale for Chill mode */
+.platform-slot .slot-icon img {
+  width: 24px;
+  height: 24px;
+  filter: grayscale(1) brightness(1.2);
+  transition: all 0.3s ease;
+}
+
+.platform-slot:hover .slot-icon img {
+  filter: none;
+}
+
+/* Active Mode */
+.platform-slot.active {
+  background: rgba(212, 133, 15, 0.05);
   border-color: #ffd700;
+  cursor: default;
 }
 
-.verify-yt-btn img { width: 18px; height: 18px; }
+.platform-slot.active .slot-icon img {
+  filter: none;
+  width: 28px;
+  height: 28px;
+}
+
+.platform-slot.active .slot-content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slot-title {
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.slot-status {
+  color: #ffd700;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Platform Specific Colors for Active state */
+.platform-slot.active.youtube { border-color: #ff0000; background: rgba(255, 0, 0, 0.05); }
+.platform-slot.active.twitch { border-color: #9146ff; background: rgba(145, 70, 255, 0.05); }
+.platform-slot.active.facebook { border-color: #1877f2; background: rgba(24, 119, 242, 0.05); }
+.platform-slot.active.tiktok { border-color: #ff0050; background: rgba(255, 0, 80, 0.05); }
+
+.platform-slot.active.youtube .slot-status { color: #ff4b4b; }
+.platform-slot.active.twitch .slot-status { color: #bf94ff; }
+.platform-slot.active.facebook .slot-status { color: #4b97ff; }
+.platform-slot.active.tiktok .slot-status { color: #ff4b8b; }
+
+/* Remove Button */
+.slot-remove {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #71717a;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: none; /* Only show in active mode */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  padding: 0;
+}
+
+.platform-slot.active .slot-remove {
+  display: flex;
+}
+
+.slot-remove:hover {
+  background: #ef4444;
+  color: #fff;
+  border-color: #ef4444;
+}
 
 .side-layout-row {
   display: flex;

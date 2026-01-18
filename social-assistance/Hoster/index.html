@@ -132,25 +132,56 @@
                 </div>
 
                 <div class="side-layout-row">
-                    <div class="info-icon-grey" data-tooltip="Linked Platforms">i</div>
-                    <div class="linked-platforms-box">
-                        <div class="verification-row">
-                            <button type="button" class="verify-btn youtube" onclick="verifyYouTubeChannel()" title="Verify YouTube">
-                                <img src="https://www.google.com/favicon.ico" alt="YT">
-                            </button>
-                            <button type="button" class="verify-btn twitch" onclick="verifyTwitchChannel()" title="Verify Twitch">
-                                <img src="https://static.twitchcdn.net/assets/favicon-32-e29e246c15cf188c5063.png" alt="TW">
-                            </button>
-                            <button type="button" class="verify-btn facebook" onclick="verifyFacebookPage()" title="Verify Facebook">
-                                <img src="https://www.facebook.com/favicon.ico" alt="FB">
-                            </button>
-                            <button type="button" class="verify-btn tiktok" onclick="verifyTikTokAccount()" title="Verify TikTok">
-                                <img src="https://www.tiktok.com/favicon.ico" alt="TT">
-                            </button>
-                        </div>
+                    <div class="info-icon-grey" data-tooltip="Verified Infrastructure">i</div>
+                    <div class="linked-platforms-container">
+                        <div class="platform-row">
+                            <!-- YouTube Slot -->
+                            <div class="platform-slot youtube" id="slot-youtube" onclick="verifyYouTubeChannel()">
+                                <div class="slot-icon">
+                                    <img src="https://www.google.com/favicon.ico" alt="YT">
+                                </div>
+                                <div class="slot-content">
+                                    <div class="slot-title">YouTube</div>
+                                    <div class="slot-status">Chill Mode</div>
+                                </div>
+                                <button class="slot-remove" onclick="removePlatform(event, 'youtube')">×</button>
+                            </div>
 
-                        <div class="platforms-display-grid" id="linkedPlatformsGrid">
-                            <!-- Linked channel icons will appear here -->
+                            <!-- Twitch Slot -->
+                            <div class="platform-slot twitch" id="slot-twitch" onclick="verifyTwitchChannel()">
+                                <div class="slot-icon">
+                                    <img src="https://static.twitchcdn.net/assets/favicon-32-e29e246c15cf188c5063.png" alt="TW">
+                                </div>
+                                <div class="slot-content">
+                                    <div class="slot-title">Twitch</div>
+                                    <div class="slot-status">Chill Mode</div>
+                                </div>
+                                <button class="slot-remove" onclick="removePlatform(event, 'twitch')">×</button>
+                            </div>
+
+                            <!-- Facebook Slot -->
+                            <div class="platform-slot facebook" id="slot-facebook" onclick="verifyFacebookPage()">
+                                <div class="slot-icon">
+                                    <img src="https://www.facebook.com/favicon.ico" alt="FB">
+                                </div>
+                                <div class="slot-content">
+                                    <div class="slot-title">Facebook</div>
+                                    <div class="slot-status">Chill Mode</div>
+                                </div>
+                                <button class="slot-remove" onclick="removePlatform(event, 'facebook')">×</button>
+                            </div>
+
+                            <!-- TikTok Slot -->
+                            <div class="platform-slot tiktok" id="slot-tiktok" onclick="verifyTikTokAccount()">
+                                <div class="slot-icon">
+                                    <img src="https://www.tiktok.com/favicon.ico" alt="TT">
+                                </div>
+                                <div class="slot-content">
+                                    <div class="slot-title">TikTok</div>
+                                    <div class="slot-status">Chill Mode</div>
+                                </div>
+                                <button class="slot-remove" onclick="removePlatform(event, 'tiktok')">×</button>
+                            </div>
                         </div>
                     </div>
                 </div>
