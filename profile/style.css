@@ -5,6 +5,38 @@
   overflow-x: hidden;
 }
 
+.page-profile .site-header {
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.header-left-actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-left: 2rem;
+  padding-left: 2rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-back-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-back-pill:hover {
+  background: rgba(212, 133, 15, 0.1);
+  border-color: #ffd700;
+  color: #ffd700;
+}
+
 /* Header Action */
 .logout-pill {
   background: rgba(239, 68, 68, 0.1);
