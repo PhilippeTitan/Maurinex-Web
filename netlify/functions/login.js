@@ -37,9 +37,12 @@ exports.handler = async (event) => {
 
     await client.connect();
 
+    // Defensive query: select only what's absolutely verified to exist
+    // and attempt to fetch the profile data. If joined_date is missing, 
+    // it will be caught in the catch block or return undefined.
     const result = await client.query(`
       SELECT u.id, u.username, u.email, u.password_hash, 
-             p.bookings_count, p.stream_hours, p.joined_date, p.account_type, p.status
+             p.bookings_count, p.stream_hours, p.account_type, p.status
       FROM users u
       LEFT JOIN profiles p ON u.id = p.user_id
       WHERE u.email = $1
@@ -56,6 +59,15 @@ exports.handler = async (event) => {
       return { statusCode: 401, headers, body: JSON.stringify({ message: 'Authentication failed' }) };
     }
 
+    // Try to get joined_date separately to pinpoint the fail
+    let joinedDate = '2026';
+    try {
+        const dateCheck = await client.query('SELECT joined_date FROM profiles WHERE user_id = $1', [user.id]);
+        if(dateCheck.rows[0]) joinedDate = dateCheck.rows[0].joined_date;
+    } catch(e) {
+        console.warn('joined_date column indeed missing, using default');
+    }
+
     const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '24h' });
 
     return {
@@ -68,11 +80,11 @@ exports.handler = async (event) => {
           id: user.id,
           username: user.username,
           email: user.email,
-          bookingsCount: user.bookings_count,
-          streamHours: user.stream_hours,
-          joined_date: user.joined_date,
-          accountType: user.account_type,
-          status: user.status
+          bookingsCount: user.bookings_count || 0,
+          streamHours: user.stream_hours || 0,
+          joinedDate: joinedDate,
+          accountType: user.account_type || 'Standard',
+          status: user.status || 'Active'
         }
       })
     };
