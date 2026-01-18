@@ -437,10 +437,19 @@
     const accountToggle = document.getElementById('accountToggle');
     
     if (auth.isLoggedIn && accountToggle) {
-      // If logged in, ensure the account icon points to profile instead of login
+      // 1. Ensure the account icon points to profile instead of login
       const currentOnclick = accountToggle.getAttribute('onclick');
-      if (currentOnclick && currentOnclick.includes('/login/')) {
+      if (currentOnclick && (currentOnclick.includes('/login/') || currentOnclick.includes('./'))) {
         accountToggle.setAttribute('onclick', "window.location.href='/profile/'");
+      }
+
+      // 2. Display User PFP or Initial
+      const user = auth.user || {};
+      if (user.avatarUrl) {
+        accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" style="width:100%; height:100%; object-fit:cover; position:relative; z-index:10;">`;
+      } else if (user.username) {
+        const initial = user.username.charAt(0).toUpperCase();
+        accountToggle.innerHTML = `<div class="user-initial-avatar" style="position:relative; z-index:10;">${initial}</div>`;
       }
     }
   }

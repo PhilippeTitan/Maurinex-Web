@@ -315,6 +315,14 @@ footer {
 .account-selector button#accountToggle:hover,
 .lang-selector button#langToggle:hover { transform: scale(1.1); }
 
+.user-initial-avatar {
+  color: #ffd700;
+  font-weight: 900;
+  font-size: 1.2rem;
+  text-shadow: 0 0 10px rgba(212, 133, 15, 0.5);
+  pointer-events: none;
+}
+
 .lang-dropdown { 
   position: relative; /* Stacks below the toggle */
   margin-top: 0.5rem;
