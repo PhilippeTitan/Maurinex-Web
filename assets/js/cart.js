@@ -145,21 +145,29 @@
     }
 
     function handleCartClick(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
         const isServicesPage = window.location.pathname.includes('/services/');
         const items = window.cart.getItems();
         const isEmpty = items.length === 0;
 
+        // Rule: Not on services + Empty -> Go to services
         if (!isServicesPage && isEmpty) {
             window.location.href = '/services/';
             return;
         }
 
+        // Rule: Any other case -> Show Dropdown
         toggleCartDropdown(e.currentTarget);
     }
 
     function toggleCartDropdown(button) {
         let dropdown = document.getElementById('cartDropdown');
         if (dropdown) {
+            const wasActive = dropdown.classList.contains('active');
             dropdown.classList.toggle('active');
             return;
         }
@@ -171,14 +179,17 @@
 
         renderDropdownContent();
         
-        // Close on click outside
+        // Use a persistent listener check to avoid duplicate closers
+        const closeHandler = (e) => {
+            // Check if click is outside dropdown AND outside the button (including its children like SVG)
+            if (!dropdown.contains(e.target) && !button.contains(e.target)) {
+                dropdown.classList.remove('active');
+                document.removeEventListener('click', closeHandler);
+            }
+        };
+        
+        // Small delay to prevent the current click from triggering the close
         setTimeout(() => {
-            const closeHandler = (e) => {
-                if (!dropdown.contains(e.target) && e.target !== button) {
-                    dropdown.classList.remove('active');
-                    document.removeEventListener('click', closeHandler);
-                }
-            };
             document.addEventListener('click', closeHandler);
         }, 10);
 
@@ -194,6 +205,9 @@
         
         if (items.length === 0) {
             dropdown.innerHTML = `<div class="cart-empty-msg">Nothing added yet</div>`;
+            // Optional: auto-close after delay if user prefers, 
+            // but for now keeping it open as requested ("nothing added yet yet bubble just stays there")
+            // If they want it to disappear, we could add a timeout here.
         } else {
             let html = `<ul class="cart-dropdown-list">`;
             items.forEach(item => {
@@ -204,7 +218,7 @@
                             <span class="item-name">${item.name}</span>
                             ${item.price ? `<span class="item-price">${item.price}</span>` : ''}
                         </div>
-                        <button class="item-remove-btn" onclick="window.cart.remove('${item.id}')" aria-label="Remove item">×</button>
+                        <button class="item-remove-btn" onclick="event.stopPropagation(); window.cart.remove('${item.id}')" aria-label="Remove item">×</button>
                     </li>
                 `;
             });
