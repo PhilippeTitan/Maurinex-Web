@@ -255,7 +255,8 @@ nav.site-header {
 }
 
 .lang-dropdown { 
-  position: relative; /* Stacks below the toggle */
+  position: absolute; /* Float independently so it doesn't skew flex alignment */
+  top: 100%;
   margin-top: 0.5rem;
   width: 48px;
   height: auto;
