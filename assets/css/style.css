@@ -888,11 +888,24 @@ body::before {
   gap: 0.8rem;
 }
 
+.item-name {
+  color: #ffd700;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+  /* Use mask to create fade effect on the right */
+  -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+  mask-image: linear-gradient(to right, black 80%, transparent 100%);
+}
+
 .item-info {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   flex: 1;
+  min-width: 0; /* Critical for flex truncation */
 }
 
 .item-icon-small {
@@ -920,23 +933,11 @@ body::before {
   font-size: 14px;
   cursor: pointer;
   transition: all 0.2s;
-  flex-shrink: 0;
-}
-
-.item-remove-btn:hover {
-  background: #ff4b4b;
-  color: #fff;
-  transform: scale(1.1);
+  flex-shrink: 0; /* Keep it perfectly still */
 }
 
 .cart-dropdown-list li:last-child {
   border-bottom: none;
-}
-
-.item-name {
-  color: #ffd700;
-  font-size: 0.85rem;
-  font-weight: 600;
 }
 
 .item-price {
