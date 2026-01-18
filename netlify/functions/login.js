@@ -42,6 +42,16 @@ exports.handler = async (event) => {
     }
 
     const user = userRes.rows[0];
+
+    // --- SMART CHECK: Google-Linked Accounts ---
+    if (!user.password_hash && user.google_id) {
+      return { 
+        statusCode: 403, 
+        headers, 
+        body: JSON.stringify({ message: 'This account is linked to Google. Please use the Google Sign-In button.' }) 
+      };
+    }
+
     const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
       return { statusCode: 401, headers, body: JSON.stringify({ message: 'Invalid credentials' }) };
