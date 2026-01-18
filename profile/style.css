@@ -9,14 +9,6 @@
   justify-content: center;
 }
 
-.profile-actions-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  width: 100%;
-}
-
 .nav-back-pill {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -101,6 +93,7 @@
   padding: 3rem;
   backdrop-filter: blur(20px);
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+  position: relative;
 }
 
 /* Avatar Section */
@@ -111,6 +104,19 @@
   margin-bottom: 3rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative; /* Anchor for absolute buttons */
+}
+
+.abs-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.abs-right {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .avatar-wrapper {

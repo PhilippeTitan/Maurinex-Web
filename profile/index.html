@@ -29,15 +29,13 @@
   </nav>
 
   <main class="profile-container">
-    <div class="profile-actions-top">
-        <button class="nav-back-pill" onclick="window.location.href='/'">← Back to Home</button>
-        <button class="logout-pill" onclick="logout()" data-i18n="profile.logout">Logout</button>
-    </div>
-
     <div class="profile-card glass">
       
       <!-- Avatar Section -->
       <section class="avatar-section">
+        <button class="nav-back-pill abs-left" onclick="window.location.href='/'">← Back to Home</button>
+        <button class="logout-pill abs-right" onclick="logout()" data-i18n="profile.logout">Logout</button>
+
         <div class="avatar-wrapper">
           <div class="avatar" id="userAvatar">M</div>
           <div class="avatar-badge">✓</div>
