@@ -778,6 +778,9 @@ body::before {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(212, 133, 15, 0.2);
   border-radius: 8px;
+  max-height: 180px;
+  display: flex;
+  flex-direction: column;
 }
 
 .cart-summary-title {
@@ -786,6 +789,7 @@ body::before {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
+  flex-shrink: 0;
 }
 
 .cart-summary-list {
@@ -794,6 +798,22 @@ body::before {
   color: #e4e4e7;
   font-size: 0.9rem;
   line-height: 1.5;
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  flex: 1;
+}
+
+/* Custom scrollbar for the cart summary list */
+.cart-summary-list::-webkit-scrollbar {
+  width: 3px;
+}
+.cart-summary-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.cart-summary-list::-webkit-scrollbar-thumb {
+  background: rgba(212, 133, 15, 0.3);
+  border-radius: 10px;
 }
 
 .cart-summary-list li {
