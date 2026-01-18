@@ -23,49 +23,42 @@ function initParticles() {
 }
 
 // 2. Data Loading
-function loadUserData() {
-  // Sync with global Maurinex auth state
+async function loadUserData() {
   const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
   
-  if (auth.isLoggedIn) {
-    const user = auth.user || {};
-    const username = user.username || 'Maurinex User';
-    const email = user.email || 'user@example.com';
+  if (auth.isLoggedIn && auth.token) {
+    try {
+      const response = await fetch('/.netlify/functions/get-profile', {
+        headers: { 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await response.json();
 
-    // Update Headings
+      if (data.success) {
+        const user = data.user;
+        renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate);
+        return;
+      }
+    } catch (err) {
+      console.error('Failed to sync with live database:', err);
+    }
+  }
+
+  // FALLBACK: Edit/Demo Mode
+  console.log('Running in Profile Edit Mode (Demo Data).');
+  renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', 'Developer');
+}
+
+function renderProfile(username, email, bookings, hours, joined) {
     document.getElementById('displayUsername').textContent = username;
     document.getElementById('displayEmail').textContent = email;
-    
-    // Update Stats (Placeholders for now)
-    document.getElementById('statBookings').textContent = user.bookingsCount || '0';
-    document.getElementById('statHours').textContent = user.streamHours || '0';
-    document.getElementById('statMemberSince').textContent = user.joinedDate || '2026';
-
-    // Update Info Grid
+    document.getElementById('statBookings').textContent = bookings;
+    document.getElementById('statHours').textContent = hours;
+    document.getElementById('statMemberSince').textContent = joined;
     document.getElementById('infoUsername').textContent = username;
     document.getElementById('infoEmail').textContent = email;
-
-    // Set Avatar Initial
     document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
-
-    // Populate Edit Form
     document.getElementById('editUsername').value = username;
     document.getElementById('editEmail').value = email;
-  } else {
-    // DEV MODE: If not logged in, show placeholder data instead of redirecting
-    // This allows us to edit the UI without a real account
-    console.log('Running in Profile Edit Mode (Demo Data).');
-    
-    document.getElementById('displayUsername').textContent = 'Maurinex Editor';
-    document.getElementById('displayEmail').textContent = 'editor@maurinex.com';
-    document.getElementById('infoUsername').textContent = 'Maurinex Editor';
-    document.getElementById('infoEmail').textContent = 'editor@maurinex.com';
-    document.getElementById('userAvatar').textContent = 'E';
-    document.getElementById('statMemberSince').textContent = 'Developer';
-    
-    document.getElementById('editUsername').value = 'Maurinex Editor';
-    document.getElementById('editEmail').value = 'editor@maurinex.com';
-  }
 }
 
 // 3. UI Controls
