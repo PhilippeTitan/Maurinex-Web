@@ -49,7 +49,7 @@ window.applyPageSpecificTranslations = (lang, translations) => {
   if (labels.length > 0) {
       if (labels[0]) labels[0].textContent = (translations && translations['contact.name_label']) || 'Name';
       if (labels[1]) labels[1].textContent = (translations && translations['contact.email_label']) || 'Email';
-      if (labels[2]) labels[2].textContent = (translations && translations['contact.message_label']) || 'Message';
+      if (labels[2]) labels[2].textContent = (translations && translations['contact.message_label']) || 'Project Description';
   }
 
   // Trigger redraw for brand logo if it depends on translations
@@ -61,6 +61,21 @@ window.applyPageSpecificTranslations = (lang, translations) => {
 // Modal Logic
 window.openContactModal = function() {
   const modal = document.getElementById('contactModal');
+  
+  // Auto-fill Logic (Phase 1)
+  try {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
+    if (auth.isLoggedIn && auth.user) {
+      const nameInput = document.getElementById('cName');
+      const emailInput = document.getElementById('cEmail');
+      
+      if (nameInput && !nameInput.value) nameInput.value = auth.user.username || '';
+      if (emailInput && !emailInput.value) emailInput.value = auth.user.email || '';
+    }
+  } catch (e) {
+    console.warn('Auto-fill failed', e);
+  }
+
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden'; // Lock scroll
