@@ -107,14 +107,15 @@ window.createNewVirginChannel = () => {
     isCreatingNewChannel = true;
     document.getElementById('hostConfigModal').dataset.channelId = ""; 
     
-    // Virgin State Data
-    const name = "Untitled Channel";
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const user = auth?.user || {};
+    
+    // Default name is now the User's Username
+    const name = user.username || "My Channel";
     const owner = "@hostUser";
-    const accepted = ["All Content"];
 
     // Reset fields
     document.getElementById('cfgNameInput').value = name;
-    document.getElementById('cfgAcceptedTags').innerHTML = '';
     
     // Reset slots to Chill Mode
     ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(type => {
@@ -136,7 +137,7 @@ window.createNewVirginChannel = () => {
         }
     });
     
-    openHosterConfig(name, "", owner, accepted);
+    openHosterConfig(name, "", owner, []);
 };
 
 // --- HOSTER CONFIGURATION ---
@@ -177,7 +178,7 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
               // Revert icons to default favicons
               const img = slot.querySelector('.slot-icon img');
               if (img) {
-                  if (type === 'youtube') img.src = 'https://www.youtube.com/s2/favicons?domain=youtube.com&sz=64';
+                  if (type === 'youtube') img.src = 'https://images.icon-icons.com/195/PNG/256/YouTube_23392.png';
                   if (type === 'twitch') img.src = 'https://www.google.com/s2/favicons?domain=twitch.tv&sz=64';
                   if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
                   if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
@@ -200,44 +201,23 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
       }
   }
 
-  // Render Tags
-  const tagBox = document.getElementById('cfgAcceptedTags');
-  tagBox.innerHTML = '';
-  acceptedContent.forEach(tag => {
-      createTagElement(tag);
-  });
-
   generateEditableScheduler(fullData ? fullData.slots : null);
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
 };
 
 function createTagElement(text) {
-    const tagBox = document.getElementById('cfgAcceptedTags');
-    const div = document.createElement('div');
-    div.className = 'accepted-tag';
-    div.innerHTML = `${text} <span class="tag-remove" onclick="this.parentElement.remove()">×</span>`;
-    tagBox.appendChild(div);
+    // Deprecated
 }
 
 window.toggleTagInput = () => {
-    const container = document.getElementById('tagAdderCompact');
-    container.classList.toggle('active');
-    if(container.classList.contains('active')) {
-        document.getElementById('newTagInput').focus();
-    }
+    // Deprecated
 };
 
 window.handleTagKey = (event) => {
-    if(event.key === 'Enter') {
-        const input = document.getElementById('newTagInput');
-        if(input.value.trim() !== "") {
-            createTagElement(input.value.trim());
-            input.value = "";
-            window.toggleTagInput(); 
-        }
-    }
+    // Deprecated
 };
+
 
 // --- LINKED PLATFORMS LOGIC ---
 window.togglePlatformInput = () => {
@@ -433,7 +413,7 @@ window.saveHosterConfig = async () => {
         price: document.querySelector('.price-input').value,
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
-        tags: Array.from(document.querySelectorAll('.accepted-tag')).map(t => t.textContent.replace('×', '').trim()),
+        tags: [],
         platforms: Array.from(document.querySelectorAll('.platform-slot.active')).map(slot => {
             const info = JSON.parse(slot.dataset.verifiedInfo || '{}');
             const platformType = slot.id.replace('slot-', '');
