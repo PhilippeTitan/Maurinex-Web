@@ -659,12 +659,15 @@
 
     cartBtn.onclick = (e) => {
       if (window.cart) {
-          const item = { id: serviceName, name: serviceName };
+          // Extract first price if available
+          const priceEl = content.querySelector('.price-card-val');
+          const price = priceEl ? priceEl.textContent.trim() : null;
           
-          // Logic: 
-          // If NOT added -> Add it and Close Modal
-          // If ALREADY added -> Remove it (toggle off) and stay open (or close? user didn't specify, but usually removing implies staying to confirm)
-          // The user said: "When i add to cart close sheet"
+          const item = { 
+              id: serviceName, 
+              name: serviceName,
+              price: price 
+          };
           
           const wasAdded = window.cart.has(serviceName);
           
