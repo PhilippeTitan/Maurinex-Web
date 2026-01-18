@@ -35,7 +35,7 @@ async function loadUserData() {
 
       if (data.success) {
         const user = data.user;
-        renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate);
+        renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate, user.avatarUrl);
         return;
       } else if (data.message === "Invalid or expired session") {
           // If token expired, clear and send to login
@@ -59,7 +59,7 @@ async function loadUserData() {
   }
 }
 
-function renderProfile(username, email, bookings, hours, joined) {
+function renderProfile(username, email, bookings, hours, joined, avatarUrl = null) {
     document.getElementById('displayUsername').textContent = username;
     document.getElementById('displayEmail').textContent = email;
     document.getElementById('statBookings').textContent = bookings;
@@ -67,7 +67,15 @@ function renderProfile(username, email, bookings, hours, joined) {
     document.getElementById('statMemberSince').textContent = joined;
     document.getElementById('infoUsername').textContent = username;
     document.getElementById('infoEmail').textContent = email;
-    document.getElementById('userAvatar').textContent = username.charAt(0).toUpperCase();
+    
+    // Avatar Logic
+    const avatarContainer = document.getElementById('userAvatar');
+    if (avatarUrl) {
+        avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Profile" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+    } else {
+        avatarContainer.textContent = username.charAt(0).toUpperCase();
+    }
+
     document.getElementById('editUsername').value = username;
     document.getElementById('editEmail').value = email;
 }

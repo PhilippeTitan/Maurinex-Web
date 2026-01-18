@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Google SDK
   window.onload = () => {
     google.accounts.id.initialize({
-      client_id: "YOUR_GOOGLE_CLIENT_ID_HERE.apps.googleusercontent.com", // You need to provide this
+      client_id: "723810107130-j4sup2qkg3frdh3p5hlgdoejd2dcb1j2.apps.googleusercontent.com",
       callback: window.handleGoogleResponse
     });
 
