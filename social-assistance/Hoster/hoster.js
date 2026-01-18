@@ -115,7 +115,7 @@ window.createNewVirginChannel = () => {
     const owner = "@hostUser";
 
     // Reset fields
-    document.getElementById('cfgNameInput').value = name;
+    document.getElementById('cfgNameDisplay').textContent = name;
     
     // Reset slots to Chill Mode
     ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(type => {
@@ -142,7 +142,7 @@ window.createNewVirginChannel = () => {
 
 // --- HOSTER CONFIGURATION ---
 window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null, fullData = null) => {
-  document.getElementById('cfgNameInput').value = name;
+  document.getElementById('cfgNameDisplay').textContent = name;
   
   const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
   const user = auth?.user || {};
@@ -409,7 +409,7 @@ window.saveHosterConfig = async () => {
 
     const channelData = {
         id: document.getElementById('hostConfigModal').dataset.channelId || null,
-        name: document.getElementById('cfgNameInput').value,
+        name: document.getElementById('cfgNameDisplay').textContent,
         price: document.querySelector('.price-input').value,
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
