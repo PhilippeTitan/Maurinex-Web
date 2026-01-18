@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Maurinex — My Profile</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Maurinex" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <!-- Page Specific Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-profile">
+  <!-- Floating background particles -->
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Global Header adapted for Profile -->
+  <nav class="site-header">
+    <div class="brand">
+      <span class="logo">Maurinex</span>
+    </div>
+    <div class="site-nav">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="/services/" data-i18n="nav.services">Services</a>
+      <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="header-actions">
+      <button class="logout-pill" onclick="logout()" data-i18n="profile.logout">Logout</button>
+    </div>
+  </nav>
+
+  <main class="profile-container">
+    <div class="profile-card glass">
+      
+      <!-- Avatar Section -->
+      <section class="avatar-section">
+        <div class="avatar-wrapper">
+          <div class="avatar" id="userAvatar">M</div>
+          <div class="avatar-badge">✓</div>
+        </div>
+        <h1 class="username" id="displayUsername">User</h1>
+        <p class="user-email" id="displayEmail">user@example.com</p>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="statBookings">0</div>
+          <div class="stat-label" data-i18n="profile.stat_bookings">Bookings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statHours">0</div>
+          <div class="stat-label" data-i18n="profile.stat_hours">Hours Streamed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statMemberSince">New</div>
+          <div class="stat-label" data-i18n="profile.stat_member">Member Since</div>
+        </div>
+      </section>
+
+      <!-- Account Info Section -->
+      <section class="info-section" id="infoSection">
+        <h2 class="section-title" data-i18n="profile.account_info">Account Information</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label" data-i18n="profile.label_username">Username</div>
+            <div class="info-value" id="infoUsername">User</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label" data-i18n="profile.label_email">Email</div>
+            <div class="info-value" id="infoEmail">user@example.com</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label" data-i18n="profile.label_type">Account Type</div>
+            <div class="info-value">Standard</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label" data-i18n="profile.label_status">Status</div>
+            <div class="info-value">Active</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Edit Profile Form (Hidden by default) -->
+      <section class="form-section" id="editSection" style="display: none;">
+        <div class="edit-toggle">
+          <span class="edit-icon">✏️</span>
+          <span class="edit-text" data-i18n="profile.edit_mode">Edit Mode Active</span>
+        </div>
+
+        <form id="editForm" onsubmit="saveProfile(event)">
+          <div class="form-group">
+            <label class="form-label" data-i18n="profile.label_username">Username</label>
+            <input type="text" class="form-input" id="editUsername" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="profile.label_email">Email</label>
+            <input type="email" class="form-input" id="editEmail" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="profile.label_current_pw">Current Password</label>
+            <input type="password" class="form-input" id="currentPassword" placeholder="••••••••">
+          </div>
+          
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" data-i18n="profile.btn_save">Save Changes</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleEdit()" data-i18n="profile.btn_cancel">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="btn-group" id="actionButtons">
+        <button class="btn btn-primary" onclick="toggleEdit()" data-i18n="profile.btn_edit">Edit Profile</button>
+        <button class="btn btn-secondary" onclick="deleteAccount()" data-i18n="profile.btn_delete">Delete Account</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Selectors -->
+  <div class="account-selector" id="accountSelector">
+    <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="window.location.href='/profile/'">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="lang-selector" id="langSelector">
+    <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+    <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+      <button data-lang="fr"><span>FR</span></button>
+      <button data-lang="en"><span>EN</span></button>
+      <button data-lang="es"><span>ES</span></button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/translations/all.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
