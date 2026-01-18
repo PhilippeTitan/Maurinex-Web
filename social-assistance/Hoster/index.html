@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="hoster.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="page-hoster dashboard-layout">
   
@@ -133,10 +134,20 @@
                 <div class="side-layout-row">
                     <div class="info-icon-grey" data-tooltip="Linked Platforms">i</div>
                     <div class="linked-platforms-box">
-                        <button type="button" class="verify-yt-btn" onclick="verifyYouTubeChannel()">
-                            <img src="https://www.google.com/favicon.ico" alt="G">
-                            Verify YouTube Channel
-                        </button>
+                        <div class="verification-row">
+                            <button type="button" class="verify-btn youtube" onclick="verifyYouTubeChannel()" title="Verify YouTube">
+                                <img src="https://www.google.com/favicon.ico" alt="YT">
+                            </button>
+                            <button type="button" class="verify-btn twitch" onclick="verifyTwitchChannel()" title="Verify Twitch">
+                                <img src="https://static.twitchcdn.net/assets/favicon-32-e29e246c15cf188c5063.png" alt="TW">
+                            </button>
+                            <button type="button" class="verify-btn facebook" onclick="verifyFacebookPage()" title="Verify Facebook">
+                                <img src="https://www.facebook.com/favicon.ico" alt="FB">
+                            </button>
+                            <button type="button" class="verify-btn tiktok" onclick="verifyTikTokAccount()" title="Verify TikTok">
+                                <img src="https://www.tiktok.com/favicon.ico" alt="TT">
+                            </button>
+                        </div>
 
                         <div class="platforms-display-grid" id="linkedPlatformsGrid">
                             <!-- Linked channel icons will appear here -->
