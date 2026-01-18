@@ -137,6 +137,15 @@
   color: #000;
   border: 4px solid rgba(212, 133, 15, 0.3);
   box-shadow: 0 10px 30px rgba(212, 133, 15, 0.2);
+  overflow: hidden; /* Ensure image stays inside circle */
+}
+
+.avatar-image-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: fadeIn 0.5s ease-out;
 }
 
 .avatar-badge {

@@ -47,7 +47,7 @@ async function loadUserData() {
       console.error('Failed to sync with live database:', err);
       // Even if sync fails, show local cached data
       const u = auth.user;
-      renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026');
+      renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026', u.avatarUrl);
       return;
     }
   }
@@ -55,7 +55,7 @@ async function loadUserData() {
   // FALLBACK: Edit/Demo Mode (Only if no user object at all)
   if (!auth.isLoggedIn) {
     console.log('Running in Profile Edit Mode (Demo Data).');
-    renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', 'Developer');
+    renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', 'Developer', null);
   }
 }
 
@@ -71,9 +71,11 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
     // Avatar Logic
     const avatarContainer = document.getElementById('userAvatar');
     if (avatarUrl) {
-        avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Profile" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+        avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Profile" class="avatar-image-fill">`;
+        avatarContainer.style.background = "none"; // Remove gradient if image exists
     } else {
         avatarContainer.textContent = username.charAt(0).toUpperCase();
+        avatarContainer.style.background = ""; // Restore gradient
     }
 
     document.getElementById('editUsername').value = username;
