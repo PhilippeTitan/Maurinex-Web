@@ -231,16 +231,24 @@ main h1 {
 }
 
 .hub-desc {
-  color: #e4e4e7;
+  color: #ffd700;
   line-height: 1.8;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   margin-bottom: 0;
-  font-weight: 300;
-  letter-spacing: 0.3px;
-  background: linear-gradient(180deg, #fff 0%, #a1a1aa 100%);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd700 45%, #ffae00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.hub-desc::first-letter {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffd700;
+  margin-right: 0.1rem;
 }
 
 /* New Secondary Button in Hub */
