@@ -102,23 +102,33 @@ window.createNewVirginChannel = () => {
     
     // Virgin State Data
     const name = "Untitled Channel";
-    const icon = "📡";
     const owner = "@hostUser";
     const accepted = ["All Content"];
 
     // Reset fields
     document.getElementById('cfgNameInput').value = name;
-    document.getElementById('cfgIcon').textContent = icon;
     document.getElementById('cfgAcceptedTags').innerHTML = '';
     document.getElementById('linkedPlatformsGrid').innerHTML = '<button type="button" class="grid-add-btn" onclick="togglePlatformInput()" title="Link Platform">+</button>';
     
-    openHosterConfig(name, icon, owner, accepted);
+    openHosterConfig(name, "", owner, accepted);
 };
 
 // --- HOSTER CONFIGURATION ---
 window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null, fullData = null) => {
   document.getElementById('cfgNameInput').value = name;
-  document.getElementById('cfgIcon').textContent = icon;
+  
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+  const user = auth?.user || {};
+  const iconBox = document.getElementById('cfgIcon');
+  
+  if (user.avatarUrl) {
+      iconBox.innerHTML = `<img src="${user.avatarUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
+  } else {
+      iconBox.textContent = (user.username || 'M').charAt(0).toUpperCase();
+      iconBox.style.fontWeight = '900';
+      iconBox.style.color = '#ffd700';
+  }
+
   const modal = document.getElementById('hostConfigModal');
   modal.dataset.channelId = channelId || "";
   
@@ -146,13 +156,6 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
   generateEditableScheduler(fullData ? fullData.slots : null);
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
-};
-
-window.changeChannelIcon = () => {
-    const newEmoji = prompt("Enter a new emoji icon for your channel:", "📡");
-    if (newEmoji) {
-        document.getElementById('cfgIcon').textContent = newEmoji;
-    }
 };
 
 function createTagElement(text) {
@@ -296,7 +299,6 @@ window.saveHosterConfig = async () => {
     const channelData = {
         id: document.getElementById('hostConfigModal').dataset.channelId || null,
         name: document.getElementById('cfgNameInput').value,
-        icon: document.getElementById('cfgIcon').textContent,
         price: document.querySelector('.price-input').value,
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
