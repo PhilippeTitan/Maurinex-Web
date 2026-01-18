@@ -298,7 +298,6 @@
 // --- Navigation Logic ---
 (function(){
   const navItems = [
-    { href: '/services/', key: 'nav.services' },
     { href: '/social-assistance/', key: 'nav.about' },
     { href: '/contact/', key: 'nav.contact' }
   ];
