@@ -179,34 +179,6 @@ body { /* Only override what's necessary for alignment, global style.css handles
   color: #ff8c00;
 }
 
-/* Extra Actions */
-.auth-extra-actions {
-  margin-top: 1.5rem;
-  display: flex;
-  justify-content: center;
-}
-
-.profile-link-btn {
-  color: #ffd700;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgba(212, 133, 15, 0.3);
-  border-radius: 50px;
-  background: rgba(255, 215, 0, 0.05);
-  transition: all 0.3s ease;
-}
-
-.profile-link-btn:hover {
-  background: rgba(212, 133, 15, 0.15);
-  border-color: #ffd700;
-  transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(212, 133, 15, 0.2);
-}
-
 /* Responsive */
 @media (max-width: 480px) {
   .card-face {
