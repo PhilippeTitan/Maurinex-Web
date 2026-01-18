@@ -27,11 +27,16 @@ exports.handler = async (event) => {
   const JWT_SECRET = process.env.FIXED_JWT_SECRET_MAURINEX_PROD || 'dev_secret_key';
 
   try {
-    const { email, password } = JSON.parse(event.body);
+    const { email, password } = JSON.parse(event.body); // 'email' now contains either email or username
+
+    if (!email || !password) {
+      return { statusCode: 400, headers, body: JSON.stringify({ message: 'Missing fields' }) };
+    }
+
     await client.connect();
 
-    // 1. Get User Only (This must work)
-    const userRes = await client.query('SELECT * FROM users WHERE email = $1', [email]);
+    // 1. Find User by Email OR Username
+    const userRes = await client.query('SELECT * FROM users WHERE email = $1 OR username = $1', [email]);
     if (userRes.rows.length === 0) {
       return { statusCode: 401, headers, body: JSON.stringify({ message: 'Invalid credentials' }) };
     }
