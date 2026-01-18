@@ -1,6 +1,14 @@
 // Maurinex Login & Signup Frontend Logic
 
 document.addEventListener('DOMContentLoaded', () => {
+  // --- AUTH CHECK: Auto-redirect if already logged in ---
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+  if (auth.isLoggedIn && auth.token) {
+    console.log('Active session detected. Bypassing login...');
+    window.location.href = '/profile/';
+    return; // Stop execution
+  }
+
   const flipCard = document.getElementById('flipCard');
   const toSignup = document.getElementById('flipToSignup');
   const toLogin = document.getElementById('flipToLogin');
