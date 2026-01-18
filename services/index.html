@@ -52,6 +52,38 @@
     </div>
   </nav>
 
+  <main>
+    <h1 class="visually-hidden">Maurinex Services</h1>
+    <div class="cards-container">
+    </div>
+  </main>
+
+  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <div class="detail-header">
+      <div class="detail-hero"><h2 id="detailTitle" tabindex="-1">Details</h2></div>
+    </div>
+    <div id="detailContent"></div>
+    <div class="detail-footer">
+      <button class="detail-close-bottom" id="detailCloseBottom" aria-label="Backspace (close details)">Backspace</button>
+    </div>
+  </aside>
+  <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
+
+  <!-- Pricing Architecture Modal (Phase 1) -->
+  <aside class="price-modal" id="priceModal" aria-hidden="true">
+    <div class="price-modal-header">
+      <div class="price-modal-label">Cost Architecture</div>
+      <h2 id="priceModalTitle">Service Name</h2>
+    </div>
+    <div id="priceModalContent" class="price-modal-content">
+      <!-- Price cards will be injected here -->
+    </div>
+    <div class="price-modal-footer">
+      <button class="price-modal-close" id="priceModalClose">Close Sheet</button>
+    </div>
+  </aside>
+  <div id="priceModalBackdrop" class="price-modal-backdrop" aria-hidden="true"></div>
+
   <script src="../assets/translations/all.js"></script>
   <script src="../assets/js/app.js"></script>
   <script src="services.js"></script>

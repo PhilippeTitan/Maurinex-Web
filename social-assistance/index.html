@@ -52,6 +52,41 @@
     </div>
   </nav>
 
+  <main>
+    <!-- 1. Intro Card -->
+    <section class="intro-card">
+      <div class="accent-bar"></div>
+      <h1 data-i18n="social.hub_title">Social Assistance Hub</h1>
+      <p class="intro-text" data-i18n="social.hub_lead">
+        Welcome to the collaborative streaming network. We connect established channel owners with content creators.
+        Whether you have the infrastructure or the content, we manage the technical bridge to get you live.
+      </p>
+    </section>
+
+    <!-- 2. The Two Paths (Hoster / Streamer) -->
+    <section class="role-selector">
+
+      <!-- Hoster Pill -->
+      <button class="role-pill hoster" onclick="selectRole('hoster')">
+        <div class="role-icon">📡</div>
+        <div class="role-content">
+          <h2>Hoster</h2>
+          <p>I have the setup & audience.<br>Rent my time.</p>
+        </div>
+      </button>
+
+      <!-- Streamer Pill -->
+      <button class="role-pill streamer" onclick="selectRole('streamer')">
+        <div class="role-icon">🎙️</div>
+        <div class="role-content">
+          <h2>Streamer</h2>
+          <p>I have the content.<br>Get me live.</p>
+        </div>
+      </button>
+
+    </section>
+  </main>
+
   <script src="/assets/translations/all.js"></script>
   <script src="/assets/js/app.js"></script>
   <script src="social-assistance.js"></script>
