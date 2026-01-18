@@ -427,14 +427,7 @@ main h1 {
   gap: 1rem;
 }
 
-#modalCartBtn {
-  margin: 0;
-}
-
-.submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(212, 133, 15, 0.4);
-}
+.cart-summary-box {
 
 /* Media Queries for mobile responsiveness */
  @media (max-width: 900px) {

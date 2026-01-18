@@ -630,22 +630,53 @@
     if (!cartBtn) {
       cartBtn = document.createElement('button');
       cartBtn.id = 'modalCartBtn';
-      cartBtn.className = 'cart-btn pill';
+      cartBtn.className = 'price-modal-close'; // Match style
+      cartBtn.style.border = '1.5px solid #25d366'; // Green hint for add
+      cartBtn.style.color = '#25d366';
+      
       if (footer) footer.insertBefore(cartBtn, footer.firstChild);
     }
     
     const serviceName = title;
     const isAdded = window.cart && window.cart.has(serviceName);
-    cartBtn.innerHTML = isAdded ? 'Remove' : 'Add to Cart';
-    cartBtn.classList.toggle('added', isAdded);
+    
+    const updateBtnState = (added) => {
+        if (added) {
+            cartBtn.innerHTML = 'Remove';
+            cartBtn.style.borderColor = '#ff4b4b'; // Red for remove
+            cartBtn.style.color = '#ff4b4b';
+            cartBtn.style.background = 'rgba(255, 75, 75, 0.1)';
+        } else {
+            cartBtn.innerHTML = 'Add to Cart';
+            cartBtn.style.borderColor = '#25d366'; // Green for add
+            cartBtn.style.color = '#25d366';
+            cartBtn.style.background = 'transparent';
+        }
+    };
+    
+    updateBtnState(isAdded);
     cartBtn.dataset.id = serviceName;
 
     cartBtn.onclick = (e) => {
       if (window.cart) {
           const item = { id: serviceName, name: serviceName };
-          const added = window.cart.toggle(item);
-          cartBtn.innerHTML = added ? 'Remove' : 'Add to Cart';
-          cartBtn.classList.toggle('added', added);
+          
+          // Logic: 
+          // If NOT added -> Add it and Close Modal
+          // If ALREADY added -> Remove it (toggle off) and stay open (or close? user didn't specify, but usually removing implies staying to confirm)
+          // The user said: "When i add to cart close sheet"
+          
+          const wasAdded = window.cart.has(serviceName);
+          
+          if (!wasAdded) {
+              window.cart.add(item);
+              updateBtnState(true);
+              // Close the modal as requested
+              closePriceModal();
+          } else {
+              window.cart.remove(serviceName);
+              updateBtnState(false);
+          }
       }
     };
 
