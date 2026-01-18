@@ -427,6 +427,26 @@ main h1 {
   gap: 1rem;
 }
 
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd700 45%, #ffae00 100%);
+  color: #000;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 10px rgba(255, 215, 0, 0.4);
+  pointer-events: none;
+  z-index: 20;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
 .cart-summary-box {
 
 /* Media Queries for mobile responsiveness */
