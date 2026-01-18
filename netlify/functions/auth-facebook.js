@@ -21,6 +21,9 @@ exports.handler = async (event) => {
   try {
     const { accessToken } = JSON.parse(event.body);
     
+    const clientId = process.env.FACEBOOK_APP_ID;
+    const clientSecret = process.env.FACEBOOK_CLIENT_SECRET;
+    
     // 1. Verify token and get user data from Facebook
     const fbRes = await fetch(`https://graph.facebook.com/me?fields=id,name,email,picture&access_token=${accessToken}`);
     const fbUser = await fbRes.json();

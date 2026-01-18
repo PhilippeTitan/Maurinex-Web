@@ -12,13 +12,13 @@ exports.handler = async (event) => {
   const { code } = event.queryStringParameters || JSON.parse(event.body || '{}');
   if (!code) return { statusCode: 400, headers, body: JSON.stringify({ message: 'Missing code' }) };
 
-  const appId = process.env.FACEBOOK_APP_ID;
+  const clientId = process.env.FACEBOOK_APP_ID;
   const clientSecret = process.env.FACEBOOK_CLIENT_SECRET;
   const redirectUri = `${new URL(event.headers.referer || event.headers.origin).origin}/.netlify/functions/verify-facebook`;
 
   try {
     // 1. Exchange code for access token
-    const tokenRes = await fetch(`https://graph.facebook.com/v12.0/oauth/access_token?client_id=${appId}&redirect_uri=${redirectUri}&client_secret=${clientSecret}&code=${code}`);
+    const tokenRes = await fetch(`https://graph.facebook.com/v12.0/oauth/access_token?client_id=${clientId}&redirect_uri=${redirectUri}&client_secret=${clientSecret}&code=${code}`);
     const tokenData = await tokenRes.json();
 
     if (!tokenData.access_token) {
