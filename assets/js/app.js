@@ -233,7 +233,17 @@
 // --- Site Brand Name & Logo Character Animation ---
 (function(){
   window.siteBrandName = window.siteBrandName || 'Maurinex';
-  document.addEventListener('DOMContentLoaded', function(){ try{ const b = document.querySelector('.brand .logo'); if(b) b.textContent = window.siteBrandName; }catch(e){} });
+  document.addEventListener('DOMContentLoaded', function(){ 
+    try { 
+      const b = document.querySelector('.brand .logo'); 
+      if(b) {
+        b.textContent = window.siteBrandName;
+        // Make logo clickable for home
+        b.style.cursor = 'pointer';
+        b.onclick = () => window.location.href = '/';
+      }
+    } catch(e){} 
+  });
 
   const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
   function applyLogoChars(root){
@@ -288,7 +298,6 @@
 // --- Navigation Logic ---
 (function(){
   const navItems = [
-    { href: '/', key: 'nav.home' },
     { href: '/services/', key: 'nav.services' },
     { href: '/social-assistance/', key: 'nav.about' },
     { href: '/contact/', key: 'nav.contact' }
