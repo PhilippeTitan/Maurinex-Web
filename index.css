@@ -147,10 +147,16 @@ main h1 {
 }
 
 .hub-desc {
-  color: #d1d5db;
-  line-height: 1.7;
-  font-size: 1rem;
+  color: #e4e4e7;
+  line-height: 1.8;
+  font-size: 1.05rem;
   margin-bottom: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  background: linear-gradient(180deg, #fff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .hub-contact-details h3 {
