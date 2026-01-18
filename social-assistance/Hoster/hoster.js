@@ -128,7 +128,7 @@ window.createNewVirginChannel = () => {
             if (status) status.textContent = 'Chill Mode';
             const img = slot.querySelector('.slot-icon img');
             if (img) {
-                if (type === 'youtube') img.src = 'https://www.youtube.com/s2/favicons?domain=youtube.com&sz=64';
+                if (type === 'youtube') img.src = 'https://images.icon-icons.com/195/PNG/256/YouTube_23392.png';
                 if (type === 'twitch') img.src = 'https://www.google.com/s2/favicons?domain=twitch.tv&sz=64';
                 if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
                 if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
