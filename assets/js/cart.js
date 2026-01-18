@@ -58,10 +58,11 @@
             const navIcon = container.querySelector('button');
             let badge = container.querySelector('.cart-badge');
             
-            // Remove hardcoded onclick if present to let JS handle it
-            if (navIcon.hasAttribute('onclick')) {
+            // Ensure event listener is attached
+            if (navIcon && !navIcon._cartListenerAttached) {
                 navIcon.removeAttribute('onclick');
                 navIcon.addEventListener('click', handleCartClick);
+                navIcon._cartListenerAttached = true;
             }
 
             if (count > 0) {
