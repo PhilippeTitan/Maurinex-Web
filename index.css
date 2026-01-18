@@ -177,21 +177,21 @@ main h1 {
 
 /* Hub Modal - Expanded Layout */
 .modal-card.hub-modal {
-  max-width: 1000px; /* Wider for 2 cols */
-  padding: 3rem;
+  max-width: 850px; /* Reduced for better laptop fit */
+  padding: 2.2rem;
 }
 
 .hub-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  gap: 2.2rem;
   align-items: start;
 }
 
 /* Left Column: Info */
 .hub-info {
   border-right: 1px solid rgba(255, 255, 255, 0.1);
-  padding-right: 3rem;
+  padding-right: 2.2rem;
 }
 
 .hub-info h2 {
@@ -299,27 +299,22 @@ main h1 {
 
 .modal-header {
   text-align: left;
-  margin-bottom: 2rem;
-}
-
-/* Center header for compact modal */
-.compact-modal .modal-header {
-  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
 .modal-header h2 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  margin-bottom: 0.3rem;
   color: #fff;
 }
 
 .modal-header p {
   color: #a1a1aa;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 .form-group label {
