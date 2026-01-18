@@ -193,9 +193,12 @@
             let html = `<ul class="cart-dropdown-list">`;
             items.forEach(item => {
                 html += `
-                    <li>
-                        <span class="item-name">${item.name}</span>
-                        ${item.price ? `<span class="item-price">${item.price}</span>` : ''}
+                    <li data-id="${item.id}">
+                        <div class="item-info">
+                            <span class="item-name">${item.name}</span>
+                            ${item.price ? `<span class="item-price">${item.price}</span>` : ''}
+                        </div>
+                        <button class="item-remove-btn" onclick="window.cart.remove('${item.id}')" aria-label="Remove item">×</button>
                     </li>
                 `;
             });
