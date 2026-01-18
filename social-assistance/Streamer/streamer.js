@@ -32,13 +32,27 @@ function renderAllChannels(channels) {
             `<img src="${chan.owner.avatarUrl}" class="hoster-mini-pfp">` : 
             `<div class="hoster-mini-pfp initial">${chan.owner.username.charAt(0).toUpperCase()}</div>`;
 
+        const platformIcons = chan.platforms.map(p => {
+            const url = typeof p === 'string' ? p : p.url;
+            const verified = typeof p === 'object' ? p.verified : false;
+            const type = typeof p === 'object' ? p.platform : 'youtube';
+            try {
+                const domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname;
+                return `
+                    <div class="mini-platform-pfp ${verified ? 'verified' : ''} ${type}">
+                        <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">
+                        ${verified ? '<div class="verified-badge">✓</div>' : ''}
+                    </div>`;
+            } catch(e) { return ''; }
+        }).join('');
+
         card.innerHTML = `
             <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
             <div class="hoster-pfp-overlay">${hosterAvatar}</div>
             <div class="channel-icon">${chan.icon}</div>
             <div class="channel-name">${chan.name}</div>
             <div class="channel-platforms">
-                ${chan.platforms.map(p => `<span class="platform-tag">${new URL(p.startsWith('http') ? p : 'https://'+p).hostname.replace('www.', '').split('.')[0]}</span>`).join('')}
+                ${platformIcons || '<span class="platform-tag" style="color: #71717a;">No Platforms</span>'}
             </div>
             <div class="channel-stats">
                 <div class="stat"><div class="stat-value">@${chan.owner.username}</div><div class="stat-label">Hoster</div></div>
@@ -66,13 +80,15 @@ window.openChannelInfo = (name, icon, platforms, followers, price, owner, accept
   const platContainer = document.getElementById('modalPlatforms');
   platContainer.innerHTML = '';
   platforms.forEach(p => {
+    const url = typeof p === 'string' ? p : p.url;
+    const verified = typeof p === 'object' ? p.verified : false;
     let domain = "link";
     try {
-        domain = new URL(p.startsWith('http') ? p : 'https://'+p).hostname.replace('www.', '').split('.')[0];
+        domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname.replace('www.', '').split('.')[0];
     } catch(e) {}
     const span = document.createElement('span');
     span.className = `platform-tag ${domain.toLowerCase()}`;
-    span.textContent = domain.charAt(0).toUpperCase() + domain.slice(1);
+    span.textContent = (domain.charAt(0).toUpperCase() + domain.slice(1)) + (verified ? ' ✓' : '');
     platContainer.appendChild(span);
   });
 
