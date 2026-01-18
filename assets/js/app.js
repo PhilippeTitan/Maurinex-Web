@@ -437,13 +437,7 @@
     const accountToggle = document.getElementById('accountToggle');
     
     if (auth.isLoggedIn && accountToggle) {
-      // 1. Ensure the account icon points to profile instead of login
-      const currentOnclick = accountToggle.getAttribute('onclick');
-      if (currentOnclick && (currentOnclick.includes('/login/') || currentOnclick.includes('./'))) {
-        accountToggle.setAttribute('onclick', "window.location.href='/profile/'");
-      }
-
-      // 2. Display User PFP or Initial
+      // Display User PFP or Initial
       const user = auth.user || {};
       if (user.avatarUrl) {
         accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" class="account-avatar">`;
@@ -453,6 +447,12 @@
       }
     }
   }
+
+  // Global handler to prevent navigation flicker
+  window.handleAccountNavigation = () => {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+    window.location.href = auth.isLoggedIn ? '/profile/' : '/login/';
+  };
 
   document.addEventListener('DOMContentLoaded', syncAuthState);
   window.syncAuthState = syncAuthState;
