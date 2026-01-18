@@ -237,8 +237,9 @@
 
   const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
   function applyLogoChars(root){
-    const logos = (root||document).querySelectorAll('.brand .logo');
+    const logos = (root||document).querySelectorAll('.brand .logo, .avatar');
     logos.forEach(logo=>{
+      if (logo.classList.contains('no-animate')) return;
       const txt = (logo.textContent||'').trim();
       if (!txt) return;
       // avoid double-wrapping
