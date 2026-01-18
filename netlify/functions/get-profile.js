@@ -13,7 +13,10 @@ exports.handler = async (event) => {
 
   const client = new Client({
     connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
+    ssl: {
+      rejectUnauthorized: false,
+      servername: new URL(process.env.DATABASE_URL).hostname
+    }
   });
 
   const JWT_SECRET = process.env.FIXED_JWT_SECRET_MAURINEX_PROD || 'dev_secret_key';
