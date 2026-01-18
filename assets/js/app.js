@@ -446,10 +446,10 @@
       // 2. Display User PFP or Initial
       const user = auth.user || {};
       if (user.avatarUrl) {
-        accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" style="width:100%; height:100%; object-fit:cover; position:relative; z-index:10;">`;
+        accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" class="account-avatar">`;
       } else if (user.username) {
         const initial = user.username.charAt(0).toUpperCase();
-        accountToggle.innerHTML = `<div class="user-initial-avatar" style="position:relative; z-index:10;">${initial}</div>`;
+        accountToggle.innerHTML = `<div class="account-avatar user-initial-avatar">${initial}</div>`;
       }
     }
   }
