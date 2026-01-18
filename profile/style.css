@@ -7,6 +7,9 @@
 
 .page-profile .site-header {
   justify-content: center;
+  height: 70px; /* Force home-page standard height */
+  display: flex;
+  align-items: center;
 }
 
 .nav-back-pill {
