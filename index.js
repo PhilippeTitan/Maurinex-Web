@@ -26,7 +26,7 @@ window.applyPageSpecificTranslations = (lang, translations) => {
   // Hub Content
   if (hubTitle) hubTitle.textContent = (translations && translations['about.title']) || 'About Us';
   if (hubDesc) hubDesc.textContent = (translations && translations['about.lead']) || 'Maurinex is a full-service partner...';
-  if (secondaryBtn) secondaryBtn.textContent = (translations && translations['contact.view_socials']) || 'Connect via WhatsApp';
+  if (secondaryBtn) secondaryBtn.textContent = (translations && translations['contact.connect_btn']) || 'Connect';
 
   // CTA & Form Translations
   if (ctaText) ctaText.textContent = (translations && translations['home.cta']) || 'Get in Touch';
@@ -34,11 +34,8 @@ window.applyPageSpecificTranslations = (lang, translations) => {
   if (modalDesc) modalDesc.textContent = (translations && translations['home.modal_desc']) || 'Send a secure message directly to our team.';
   if (submitBtn) submitBtn.textContent = (translations && translations['contact.send']) || 'Transmit';
   
-  if (labels.length > 0) {
-      if (labels[0]) labels[0].textContent = (translations && translations['contact.name_label']) || 'Name';
-      if (labels[1]) labels[1].textContent = (translations && translations['contact.email_label']) || 'Email';
-      if (labels[2]) labels[2].textContent = (translations && translations['contact.message_label']) || 'Project Description';
-  }
+  const msgLabel = document.querySelector('label[for="cMessage"]');
+  if (msgLabel) msgLabel.textContent = (translations && translations['contact.message_label']) || 'Project Description';
 
   // Trigger redraw for brand logo if it depends on translations
   if (window.applyLogoChars) {

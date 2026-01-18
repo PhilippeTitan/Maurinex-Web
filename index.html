@@ -83,7 +83,7 @@
           <p class="hub-desc" data-i18n="about.lead">Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.</p>
           
           <div class="hub-contact-details">
-            <button class="secondary-hub-btn" onclick="openSocialsModal()">Connect via WhatsApp</button>
+            <button class="secondary-hub-btn" onclick="openSocialsModal()">Connect</button>
           </div>
         </div>
 
@@ -98,13 +98,11 @@
             <input type="hidden" name="form-name" value="home-contact">
             
             <div class="form-group">
-              <label for="cName" data-i18n="contact.name_label">Name</label>
-              <input type="text" id="cName" name="name" required placeholder="Identity">
+              <input type="text" id="cName" name="name" required placeholder="Name" data-i18n-placeholder="contact.name_label">
             </div>
             
             <div class="form-group">
-              <label for="cEmail" data-i18n="contact.email_label">Email</label>
-              <input type="email" id="cEmail" name="email" required placeholder="Signal Frequency">
+              <input type="email" id="cEmail" name="email" required placeholder="Email" data-i18n-placeholder="contact.email_label">
             </div>
 
             <div class="form-group">
