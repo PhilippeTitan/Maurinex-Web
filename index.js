@@ -1,46 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const homeAboutTextElement = document.querySelector('#section-about .fade-text');
-
-  if (!homeAboutTextElement) return;
-
-  const observerOptions = {
-    root: null, // relative to the viewport
-    rootMargin: '0px',
-    threshold: 0.1 // Trigger when 10% of the element is visible
-  };
-
-  const aboutObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        homeAboutTextElement.classList.add('animate-in-blur');
-        observer.unobserve(entry.target); // Stop observing once animated
-      }
-    });
-  }, observerOptions);
-
-  aboutObserver.observe(homeAboutTextElement);
+  // Animation logic removed or kept minimal if needed
 });
 
 // Define the page-specific translation hook for app.js
 window.applyPageSpecificTranslations = (lang, translations) => {
   const mainLeadText = document.querySelector('#section-lead .fade-text');
-  const homeAboutText = document.querySelector('#section-about .fade-text');
   
-  // Modal Elements
+  // Hub Modal Elements
+  const hubTitle = document.querySelector('.hub-info h2');
+  const hubDesc = document.querySelector('.hub-desc');
+  const hubContactTitle = document.querySelector('.hub-contact-details h3');
+  
   const ctaText = document.querySelector('.cta-text');
   const modalTitle = document.querySelector('.modal-header h2');
   const modalDesc = document.querySelector('.modal-header p');
   const labels = document.querySelectorAll('.form-group label');
   const submitBtn = document.querySelector('.submit-btn');
 
+  // Main Page Lead
   if (mainLeadText) {
     mainLeadText.textContent = (translations && translations['main.lead']) || 'Services That Reflect';
   }
-  if (homeAboutText) {
-    homeAboutText.textContent = (translations && translations['about.lead']) || 'About Us';
-  }
-  
-  // CTA & Modal Translations
+
+  // Hub Content (About Us moved here)
+  if (hubTitle) hubTitle.textContent = (translations && translations['about.title']) || 'About Us';
+  if (hubDesc) hubDesc.textContent = (translations && translations['about.lead']) || 'Maurinex is a full-service partner...';
+  if (hubContactTitle) hubContactTitle.textContent = (translations && translations['contact.title']) || 'Get in Touch';
+
+  // CTA & Form Translations
   if (ctaText) ctaText.textContent = (translations && translations['home.cta']) || 'Get in Touch';
   if (modalTitle) modalTitle.textContent = (translations && translations['home.modal_title']) || 'Direct Uplink';
   if (modalDesc) modalDesc.textContent = (translations && translations['home.modal_desc']) || 'Send a secure message directly to our team.';
@@ -62,7 +49,7 @@ window.applyPageSpecificTranslations = (lang, translations) => {
 window.openContactModal = function() {
   const modal = document.getElementById('contactModal');
   
-  // Auto-fill Logic (Phase 1)
+  // Auto-fill Logic
   try {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
     if (auth.isLoggedIn && auth.user) {

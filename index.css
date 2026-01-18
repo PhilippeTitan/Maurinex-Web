@@ -71,64 +71,6 @@ main h1 {
   transform: translateY(0);
 }
 
-/* About section styles */
-#section-about {
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(212,133,15,0.04);
-  padding: 1.6rem 1.75rem;
-  border-radius: 12px;
-  box-shadow: 0 18px 48px rgba(0,0,0,0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  width: fit-content;
-  max-width: 90%;
-  margin: 0 auto;
-  margin-top: 20vh; /* Reduced to bring it higher */
-  margin-bottom: 4rem; /* Bottom spacing */
-  text-align: left;
-}
-
-#section-about .accent-bar { 
-  height: 4px; 
-  width: 72px; 
-  background: linear-gradient(90deg, #ffd700, #ff8c00); 
-  border-radius: 3px; 
-  margin-bottom: 0.9rem; 
-  box-shadow: 0 8px 20px rgba(212,133,15,0.08); 
-  margin-left: auto;
-  margin-right: auto;
-}
-
-#section-about .fade-text {
-  color: #e8d48a;
-  font-size: 1.26rem; /* 20% larger for desktop/tablet */
-  line-height: 1.78;
-  letter-spacing: 0.2px;
-  margin: 0 auto;
-  max-width: 70ch;
-  font-weight: 400;
-  filter: blur(8px);
-  opacity: 0;
-  transition: filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-              opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Blur-in Animation Styles */
-#section-about .fade-text.animate-in-blur { 
-  filter: blur(0);
-  opacity: 1;
-}
-
-#section-about .fade-text::first-letter {
-  font-size: 3.2rem;
-  font-weight: 800;
-  float: left;
-  line-height: 0.9;
-  margin-right: 0.5rem;
-  color: #ffd700;
-  -webkit-text-stroke: 0.4px rgba(0,0,0,0.12);
-}
-
 /* Modal Styles */
 .modal-overlay {
   position: fixed;
@@ -169,9 +111,91 @@ main h1 {
   transform: translateY(0);
 }
 
+/* Hub Modal - Expanded Layout */
+.modal-card.hub-modal {
+  max-width: 1000px; /* Wider for 2 cols */
+  padding: 3rem;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Left Column: Info */
+.hub-info {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding-right: 3rem;
+}
+
+.hub-info h2 {
+  font-size: 2rem;
+  color: #ffd700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.accent-bar-small {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  margin-bottom: 1.5rem;
+  border-radius: 2px;
+}
+
+.hub-desc {
+  color: #d1d5db;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hub-contact-details h3 {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.contact-row {
+  margin-bottom: 1rem;
+}
+
+.contact-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #71717a;
+  letter-spacing: 1px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.contact-row a {
+  color: #ffd700;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.contact-row a:hover {
+  color: #ff8c00;
+}
+
+/* Right Column: Form */
+.hub-form-wrapper {
+  padding-top: 0.5rem;
+}
+
 .modal-close {
   position: absolute;
-  top: 1rem;
+  top: 1.5rem;
   right: 1.5rem;
   background: none;
   border: none;
@@ -179,19 +203,20 @@ main h1 {
   font-size: 2rem;
   cursor: pointer;
   transition: color 0.2s;
+  z-index: 10;
 }
 
 .modal-close:hover { color: #fff; }
 
 .modal-header {
-  text-align: center;
+  text-align: left;
   margin-bottom: 2rem;
 }
 
 .modal-header h2 {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   margin-bottom: 0.5rem;
-  color: #ffd700;
+  color: #fff;
 }
 
 .modal-header p {
@@ -252,18 +277,23 @@ main h1 {
 }
 
 /* Media Queries for mobile responsiveness */
- @media (max-width: 600px) {
-  #section-about {
-    width: calc(100% - 2.4rem);
-    padding: 1.1rem 1.2rem;
+ @media (max-width: 900px) {
+  .modal-card.hub-modal {
+    max-width: 95%;
+    padding: 2rem;
+    height: 90vh; /* Allow tall modal on mobile */
+    overflow-y: auto; /* Scroll inside modal */
   }
-  #section-about .fade-text {
-    font-size: 0.98rem;
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
-  #section-about .fade-text::first-letter {
-    font-size: 2.6rem;
-  }
-  .modal-card {
-    padding: 1.5rem;
+
+  .hub-info {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-right: 0;
+    padding-bottom: 2rem;
   }
 }

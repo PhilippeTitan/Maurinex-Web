@@ -70,43 +70,54 @@
       </button>
     </div>
 
-    <!-- About section (appears on scroll) -->
-    <div class="scroll-fade-section" id="section-about">
-      <div class="accent-bar" aria-hidden="true"></div>
-      <p class="fade-text" data-i18n="about.lead">Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.</p>
-    </div>
-  </main>
-
-  <!-- Home Contact Modal -->
+  <!-- Home Contact Modal (The Hub) -->
   <div id="contactModal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-card glass">
+    <div class="modal-card glass hub-modal">
       <button class="modal-close" onclick="closeContactModal()">×</button>
       
-      <div class="modal-header">
-        <h2 data-i18n="home.modal_title">Direct Uplink</h2>
-        <p data-i18n="home.modal_desc">Send a secure message directly to our team.</p>
+      <div class="hub-grid">
+        <!-- Left Column: About & Contact Info -->
+        <div class="hub-info">
+          <h2 data-i18n="about.title">About Us</h2>
+          <div class="accent-bar-small"></div>
+          <p class="hub-desc" data-i18n="about.lead">Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.</p>
+          
+          <div class="hub-contact-details">
+            <h3 data-i18n="contact.title">Get in Touch</h3>
+            <p class="contact-row"><span class="contact-label" data-i18n="contact.email_label">Email</span><br><a href="mailto:dratomicslicer@gmail.com" data-i18n="contact.email">dratomicslicer@gmail.com</a></p>
+            <p class="contact-row"><span class="contact-label" data-i18n="contact.whatsapp_label">WhatsApp</span><br><a href="https://wa.me/46056792" target="_blank" rel="noopener noreferrer" data-i18n="contact.whatsapp">+46056792</a></p>
+          </div>
+        </div>
+
+        <!-- Right Column: Direct Uplink Form -->
+        <div class="hub-form-wrapper">
+          <div class="modal-header">
+            <h2 data-i18n="home.modal_title">Direct Uplink</h2>
+            <p data-i18n="home.modal_desc">Send a secure message directly to our team.</p>
+          </div>
+
+          <form name="home-contact" method="POST" data-netlify="true" class="contact-form">
+            <input type="hidden" name="form-name" value="home-contact">
+            
+            <div class="form-group">
+              <label for="cName" data-i18n="contact.name_label">Name</label>
+              <input type="text" id="cName" name="name" required placeholder="Identity">
+            </div>
+            
+            <div class="form-group">
+              <label for="cEmail" data-i18n="contact.email_label">Email</label>
+              <input type="email" id="cEmail" name="email" required placeholder="Signal Frequency">
+            </div>
+
+            <div class="form-group">
+              <label for="cMessage" data-i18n="contact.message_label">Project Description</label>
+              <textarea id="cMessage" name="message" rows="4" required placeholder="Describe your project, intent, or the services you are interested in..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" data-i18n="contact.send">Transmit</button>
+          </form>
+        </div>
       </div>
-
-      <form name="home-contact" method="POST" data-netlify="true" class="contact-form">
-        <input type="hidden" name="form-name" value="home-contact">
-        
-        <div class="form-group">
-          <label for="cName" data-i18n="contact.name_label">Name</label>
-          <input type="text" id="cName" name="name" required placeholder="Identity">
-        </div>
-        
-        <div class="form-group">
-          <label for="cEmail" data-i18n="contact.email_label">Email</label>
-          <input type="email" id="cEmail" name="email" required placeholder="Signal Frequency">
-        </div>
-
-        <div class="form-group">
-          <label for="cMessage" data-i18n="contact.message_label">Project Description</label>
-          <textarea id="cMessage" name="message" rows="4" required placeholder="Describe your project, intent, or the services you are interested in..."></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn" data-i18n="contact.send">Transmit</button>
-      </form>
     </div>
   </div>
 
