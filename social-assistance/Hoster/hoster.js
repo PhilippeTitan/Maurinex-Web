@@ -33,6 +33,7 @@ window.toggleOnboarding = (show) => {
 // --- CHANNEL CREATION FLOW ---
 window.createNewVirginChannel = () => {
     isCreatingNewChannel = true;
+    document.getElementById('hostConfigModal').dataset.channelId = ""; // Clear for new
     
     // Virgin State Data
     const name = "Untitled Channel";
@@ -46,9 +47,10 @@ window.createNewVirginChannel = () => {
 };
 
 // --- HOSTER CONFIGURATION ---
-window.openHosterConfig = (name, icon, owner, acceptedContent) => {
+window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null) => {
   document.getElementById('cfgNameInput').value = name;
   document.getElementById('cfgIcon').textContent = icon;
+  if(channelId) document.getElementById('hostConfigModal').dataset.channelId = channelId;
   
   // Render Tags
   const tagBox = document.getElementById('cfgAcceptedTags');
@@ -199,13 +201,60 @@ window.saveTimeSlot = () => {
 };
 
 // --- FINAL SAVE ---
-window.saveHosterConfig = () => {
-    if (isCreatingNewChannel) {
-        finalizeNewChannel();
+window.saveHosterConfig = async () => {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if(!auth || !auth.token) {
+        alert("Session lost. Please login again.");
+        return;
     }
-    
-    alert('Channel Configuration Synchronized with SERVER.');
-    closeModal('hostConfigModal');
+
+    // Collect all data from UI
+    const channelData = {
+        id: document.getElementById('hostConfigModal').dataset.channelId || null,
+        name: document.getElementById('cfgNameInput').value,
+        icon: document.getElementById('cfgIcon').textContent,
+        price: document.querySelector('.price-input').value,
+        duration: document.querySelector('.time-input').value,
+        unit: document.querySelector('.unit-select').value,
+        
+        // Tags
+        tags: Array.from(document.querySelectorAll('.accepted-tag')).map(t => t.textContent.replace('×', '').trim()),
+        
+        // Platforms
+        platforms: Array.from(document.querySelectorAll('.platform-pfp-frame:not(.empty)')).map(f => f.title),
+        
+        // Slots
+        slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
+            day: box.parentElement.id.replace('col-', ''),
+            start: box.querySelector('.slot-time').textContent.split(' - ')[0],
+            end: box.querySelector('.slot-time').textContent.split(' - ')[1],
+            status: box.classList.contains('available') ? 'available' : 'private'
+        }))
+    };
+
+    try {
+        const response = await fetch('/.netlify/functions/save-channel', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${auth.token}`
+            },
+            body: JSON.stringify(channelData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert('Channel protocol synchronized with database.');
+            // Reload page to show real data (we'll implement get-my-channels next)
+            location.reload(); 
+        } else {
+            alert('Sync failed: ' + result.details);
+        }
+    } catch (err) {
+        console.error('Save error:', err);
+        alert('Technical uplink failure during save.');
+    }
 };
 
 function finalizeNewChannel() {
