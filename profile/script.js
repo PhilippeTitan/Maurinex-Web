@@ -98,24 +98,48 @@ window.toggleEdit = () => {
 };
 
 // 4. Form Actions
-window.saveProfile = (e) => {
+window.saveProfile = async (e) => {
   e.preventDefault();
   
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+  if(!auth || !auth.token) return;
+
   const newName = document.getElementById('editUsername').value;
   const newEmail = document.getElementById('editEmail').value;
+  const newPass = document.getElementById('newPassword') ? document.getElementById('newPassword').value : "";
 
-  // Update localStorage
-  let auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn":true, "user":{}}');
-  if(!auth.user) auth.user = {};
-  
-  auth.user.username = newName;
-  auth.user.email = newEmail;
-  localStorage.setItem('maurinex_auth', JSON.stringify(auth));
+  try {
+    const response = await fetch('/.netlify/functions/update-profile', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${auth.token}`
+      },
+      body: JSON.stringify({ 
+        username: newName, 
+        email: newEmail, 
+        newPassword: newPass 
+      })
+    });
 
-  loadUserData();
-  window.toggleEdit();
-  
-  alert('Profile updated successfully.');
+    const data = await response.json();
+
+    if (data.success) {
+      // Update local storage session
+      auth.user.username = data.user.username;
+      auth.user.email = data.user.email;
+      localStorage.setItem('maurinex_auth', JSON.stringify(auth));
+
+      alert('Profile synchronized with Maurinex Cloud.');
+      loadUserData();
+      window.toggleEdit();
+    } else {
+      alert('Update failed: ' + data.details);
+    }
+  } catch (err) {
+    console.error('Update error:', err);
+    alert('Technical uplink failure during synchronization.');
+  }
 };
 
 window.logout = () => {
