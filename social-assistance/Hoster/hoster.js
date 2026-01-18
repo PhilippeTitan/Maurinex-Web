@@ -177,7 +177,7 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
               // Revert icons to default favicons
               const img = slot.querySelector('.slot-icon img');
               if (img) {
-                  if (type === 'youtube') img.src = 'https://www.youtube.com/favicon.ico';
+                  if (type === 'youtube') img.src = 'https://www.youtube.com/s2/favicons?domain=youtube.com&sz=64';
                   if (type === 'twitch') img.src = 'https://www.google.com/s2/favicons?domain=twitch.tv&sz=64';
                   if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
                   if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
