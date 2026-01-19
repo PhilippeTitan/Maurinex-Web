@@ -120,27 +120,12 @@
                 <div class="side-layout-row">
                     <div class="info-icon-grey" data-tooltip="Channel Infrastructure">i</div>
                     <div class="manual-platform-area">
-                        <div class="platform-input-group">
-                            <div class="platform-field youtube">
-                                <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YT">
-                                <input type="text" placeholder="YouTube Channel URL..." id="url-youtube" onchange="extractSocialInfo('youtube')">
-                            </div>
-                            <div class="platform-field twitch">
-                                <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="TW">
-                                <input type="text" placeholder="Twitch Channel URL..." id="url-twitch" onchange="extractSocialInfo('twitch')">
-                            </div>
-                            <div class="platform-field facebook">
-                                <img src="https://www.facebook.com/favicon.ico" alt="FB">
-                                <input type="text" placeholder="Facebook Page URL..." id="url-facebook" onchange="extractSocialInfo('facebook')">
-                            </div>
-                            <div class="platform-field tiktok">
-                                <img src="https://www.tiktok.com/favicon.ico" alt="TT">
-                                <input type="text" placeholder="TikTok Profile URL..." id="url-tiktok" onchange="extractSocialInfo('tiktok')">
-                            </div>
-                        </div>
+                        <button type="button" class="connect-platforms-btn" onclick="openSocialConnector()">
+                            <span class="plus">+</span> Connect Platforms
+                        </button>
 
                         <div class="platforms-display-grid" id="linkedPlatformsGrid">
-                            <!-- Extracted/Verified results will appear here -->
+                            <!-- Linked platforms will show here -->
                         </div>
                     </div>
                 </div>
@@ -245,6 +230,78 @@
             </div>
 
             <button class="primary-gold-btn" onclick="saveTimeSlot()">SAVE WINDOW</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL CONNECTOR MODAL (Revamped Flow) -->
+  <div id="socialConnectorModal" class="modal-overlay" style="z-index: 2000;">
+    <div class="modal-card glass social-connector-card">
+        <button class="modal-close" onclick="closeModal('socialConnectorModal')">×</button>
+        
+        <div class="connector-header">
+            <span class="step-indicator">Infrastructure Hub</span>
+            <h2>Link Platforms</h2>
+            <p>Paste your profile URLs to extract reach data.</p>
+        </div>
+
+        <div class="connector-main">
+            <!-- Platform Tabs -->
+            <div class="connector-tabs">
+                <button class="tab-btn active" data-platform="youtube" onclick="switchConnectorTab('youtube')">
+                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YT">
+                </button>
+                <button class="tab-btn" data-platform="twitch" onclick="switchConnectorTab('twitch')">
+                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="TW">
+                </button>
+                <button class="tab-btn" data-platform="facebook" onclick="switchConnectorTab('facebook')">
+                    <img src="https://www.facebook.com/favicon.ico" alt="FB">
+                </button>
+                <button class="tab-btn" data-platform="tiktok" onclick="switchConnectorTab('tiktok')">
+                    <img src="https://www.tiktok.com/favicon.ico" alt="TT">
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="connector-content">
+                <div class="platform-input-box active" id="input-youtube">
+                    <label>YouTube Channel URL</label>
+                    <div class="input-with-button">
+                        <input type="text" placeholder="https://youtube.com/c/..." id="url-youtube">
+                        <button class="extract-btn" onclick="extractSocialInfo('youtube')">Extract</button>
+                    </div>
+                </div>
+                <div class="platform-input-box" id="input-twitch">
+                    <label>Twitch Profile URL</label>
+                    <div class="input-with-button">
+                        <input type="text" placeholder="https://twitch.tv/..." id="url-twitch">
+                        <button class="extract-btn" onclick="extractSocialInfo('twitch')">Extract</button>
+                    </div>
+                </div>
+                <div class="platform-input-box" id="input-facebook">
+                    <label>Facebook Page URL</label>
+                    <div class="input-with-button">
+                        <input type="text" placeholder="https://facebook.com/..." id="url-facebook">
+                        <button class="extract-btn" onclick="extractSocialInfo('facebook')">Extract</button>
+                    </div>
+                </div>
+                <div class="platform-input-box" id="input-tiktok">
+                    <label>TikTok Profile URL</label>
+                    <div class="input-with-button">
+                        <input type="text" placeholder="https://tiktok.com/@..." id="url-tiktok">
+                        <button class="extract-btn" onclick="extractSocialInfo('tiktok')">Extract</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Display inside Modal -->
+            <div id="connectorResultArea" class="connector-result-area">
+                <!-- Successfully added platforms will appear here as previews -->
+            </div>
+        </div>
+
+        <div class="connector-footer">
+            <button class="primary-gold-btn" onclick="closeModal('socialConnectorModal')">Sync & Finish</button>
         </div>
     </div>
   </div>

@@ -406,90 +406,139 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.platform-input-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-.platform-field {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
+.connect-platforms-btn {
+  width: 100%;
+  background: rgba(212, 133, 15, 0.1);
+  border: 1.5px solid #ffd700;
+  color: #ffd700;
+  padding: 0.8rem;
   border-radius: 12px;
-  padding: 0.5rem 0.8rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  transition: all 0.3s ease;
-}
-
-.platform-field:focus-within {
-  border-color: #ffd700;
-  background: rgba(212, 133, 15, 0.05);
-}
-
-.platform-field img {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.platform-field input {
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-size: 0.8rem;
-  width: 100%;
-  outline: none;
-}
-
-.platform-field input::placeholder {
-  color: #52525b;
-}
-
-.platforms-display-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.platform-pfp-frame {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 2px solid #ffd700;
-  background: #0a0a0a;
-  position: relative;
-  transition: 0.3s;
-}
-
-.platform-pfp-frame img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.verified-badge {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  background: #22c55e;
-  color: #fff;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #0a0a0a;
-  font-weight: 900;
+  gap: 0.8rem;
+  transition: all 0.3s;
+}
+
+.connect-platforms-btn:hover {
+  background: rgba(212, 133, 15, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(212, 133, 15, 0.2);
+}
+
+.connect-platforms-btn .plus { font-size: 1.4rem; }
+
+/* Social Connector Modal */
+.social-connector-card {
+  max-width: 600px !important;
+}
+
+.connector-header { margin-bottom: 2rem; }
+
+.connector-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.4rem;
+  border-radius: 14px;
+}
+
+.connector-tabs .tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connector-tabs .tab-btn img {
+  width: 22px;
+  height: 22px;
+  filter: grayscale(1) opacity(0.5);
+  transition: 0.3s;
+}
+
+.connector-tabs .tab-btn.active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.connector-tabs .tab-btn.active img {
+  filter: none;
+  opacity: 1;
+}
+
+.platform-input-box {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.platform-input-box.active {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.platform-input-box label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+.input-with-button {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-with-button input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  color: #fff;
+  outline: none;
+}
+
+.extract-btn {
+  background: #ffd700;
+  color: #000;
+  border: none;
+  padding: 0 1.2rem;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.connector-result-area {
+  margin-top: 2rem;
+  min-height: 80px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.connector-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .side-layout-row {

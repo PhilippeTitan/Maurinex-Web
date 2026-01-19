@@ -190,13 +190,52 @@ window.togglePlatformInput = () => {
     // Deprecated but kept for safety
 };
 
+window.openSocialConnector = () => {
+    const modal = document.getElementById('socialConnectorModal');
+    // Clear inputs
+    ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(p => {
+        const input = document.getElementById(`url-${p}`);
+        if (input) input.value = '';
+    });
+    
+    // Sync result area with main grid
+    renderConnectorPreviews();
+    
+    modal.classList.add('active');
+};
+
+window.switchConnectorTab = (platform) => {
+    // Buttons
+    document.querySelectorAll('.connector-tabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.platform === platform);
+    });
+    // Boxes
+    document.querySelectorAll('.platform-input-box').forEach(box => {
+        box.classList.toggle('active', box.id === `input-${platform}`);
+    });
+};
+
+function renderConnectorPreviews() {
+    const mainGrid = document.getElementById('linkedPlatformsGrid');
+    const resultArea = document.getElementById('connectorResultArea');
+    if (!mainGrid || !resultArea) return;
+    
+    // Copy the contents for preview
+    resultArea.innerHTML = mainGrid.innerHTML;
+    // Remove click event clones if necessary or just let them be visual
+}
+
 window.extractSocialInfo = async (platformType) => {
     const urlInput = document.getElementById(`url-${platformType}`);
     const url = urlInput?.value.trim();
     if (!url) return;
 
+    const extractBtn = urlInput.parentElement.querySelector('.extract-btn');
+    const originalText = extractBtn.textContent;
+    extractBtn.textContent = '...';
+    extractBtn.disabled = true;
+
     try {
-        // Show loading state or similar if needed
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         const res = await fetch('/.netlify/functions/extract-social-info', {
             method: 'POST',
@@ -210,12 +249,16 @@ window.extractSocialInfo = async (platformType) => {
         const data = await res.json();
         if (data.success) {
             addExtractedChannel(data.channel, platformType);
-            urlInput.value = ''; // Clear input on success
+            renderConnectorPreviews();
+            urlInput.value = '';
         } else {
             alert('Extraction failed: ' + data.message);
         }
     } catch (err) {
         console.error('Extraction error:', err);
+    } finally {
+        extractBtn.textContent = originalText;
+        extractBtn.disabled = false;
     }
 };
 
@@ -236,7 +279,7 @@ function addExtractedChannel(channel, platformType) {
     frame.title = `${channel.title} (${formatCount(channel.subCount)} Subs)`;
 
     frame.innerHTML = `
-        <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
+        <button class="remove-platform-btn" onclick="removePlatformFromGrid(event, this)">×</button>
         <img src="${channel.thumbnail}" alt="${platformType}" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${platformType}'">
         <div class="verified-badge">✓</div>
     `;
@@ -244,16 +287,10 @@ function addExtractedChannel(channel, platformType) {
     grid.appendChild(frame);
 }
 
-function formatCount(num) {
-    const n = parseInt(num);
-    if (isNaN(n)) return num;
-    if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
-    if (n >= 1000) return (n/1000).toFixed(1) + 'K';
-    return n;
-}
-
-window.removePlatform = (event, type) => {
-    // Deprecated but kept for HTML safety
+window.removePlatformFromGrid = (event, btn) => {
+    if (event) event.stopPropagation();
+    btn.parentElement.remove();
+    renderConnectorPreviews(); // Sync modal view if open
 };
 
 window.verifyYouTubeChannel = () => {};
