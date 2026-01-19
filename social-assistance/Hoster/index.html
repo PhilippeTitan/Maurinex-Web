@@ -117,17 +117,30 @@
                     </div>
                 </div>
 
-                <div class="side-layout-row">
-                    <div class="info-icon-grey" data-tooltip="Channel Infrastructure">i</div>
-                    <div class="manual-platform-area">
-                        <button type="button" class="connect-platforms-btn" onclick="openSocialConnector()">
-                            <span class="plus">+</span> Connect Platforms
-                        </button>
-
-                        <div class="platforms-display-grid" id="linkedPlatformsGrid">
-                            <!-- Linked platforms will show here -->
-                        </div>
+                <!-- COMPACT PLATFORM CONNECTION SECTION -->
+                <div class="platform-connect-section">
+                  <div class="platform-connect-header">
+                    <h4>🔗 Linked Platforms</h4>
+                    <button class="quick-add-btn" onclick="openQuickConnector()">
+                      <span>+</span> Add
+                    </button>
+                  </div>
+                  
+                  <div class="platforms-compact-grid" id="platformsCompactGrid">
+                    <!-- Platform slots will be rendered here -->
+                    <div class="platform-slot empty" onclick="openQuickConnector()">
+                      <span class="platform-slot-icon">+</span>
                     </div>
+                    <div class="platform-slot empty" onclick="openQuickConnector()">
+                      <span class="platform-slot-icon">+</span>
+                    </div>
+                    <div class="platform-slot empty" onclick="openQuickConnector()">
+                      <span class="platform-slot-icon">+</span>
+                    </div>
+                    <div class="platform-slot empty" onclick="openQuickConnector()">
+                      <span class="platform-slot-icon">+</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="price-config">
@@ -234,75 +247,75 @@
     </div>
   </div>
 
-  <!-- SOCIAL CONNECTOR MODAL (Revamped Flow) -->
-  <div id="socialConnectorModal" class="modal-overlay" style="z-index: 2000;">
-    <div class="modal-card glass social-connector-card">
-        <button class="modal-close" onclick="closeModal('socialConnectorModal')">×</button>
-        
-        <div class="connector-header">
-            <span class="step-indicator">Infrastructure Hub</span>
-            <h2>Link Platforms</h2>
-            <p>Paste your profile URLs to extract reach data.</p>
+  <!-- REVAMPED COMPACT CONNECTOR MODAL -->
+  <div id="quickConnectorModal" class="modal-overlay" style="z-index: 2000;">
+    <div class="modal-card glass connector-modal-compact">
+      <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+      
+      <div class="setup-header">
+        <span class="step-indicator">Infrastructure Link</span>
+        <h2>Connect Platform</h2>
+        <p>Paste your profile URL to verify reach data</p>
+      </div>
+
+      <!-- Quick Platform Tabs -->
+      <div class="connector-quick-tabs">
+        <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
+          <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YouTube">
+        </button>
+        <button data-platform="twitch" onclick="switchQuickTab('twitch')">
+          <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="Twitch">
+        </button>
+        <button data-platform="facebook" onclick="switchQuickTab('facebook')">
+          <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
+        </button>
+        <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
+          <img src="https://www.tiktok.com/favicon.ico" alt="TikTok">
+        </button>
+      </div>
+
+      <!-- Input Sections -->
+      <div class="connector-input-section active" id="quick-input-youtube">
+        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">YouTube Channel</label>
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="https://youtube.com/ @channel" id="quick-url-youtube">
+          <button class="connector-extract-btn" onclick="quickExtract('youtube')">Extract</button>
         </div>
+      </div>
 
-        <div class="connector-main">
-            <!-- Platform Tabs -->
-            <div class="connector-tabs">
-                <button class="tab-btn active" data-platform="youtube" onclick="switchConnectorTab('youtube')">
-                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YT">
-                </button>
-                <button class="tab-btn" data-platform="twitch" onclick="switchConnectorTab('twitch')">
-                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="TW">
-                </button>
-                <button class="tab-btn" data-platform="facebook" onclick="switchConnectorTab('facebook')">
-                    <img src="https://www.facebook.com/favicon.ico" alt="FB">
-                </button>
-                <button class="tab-btn" data-platform="tiktok" onclick="switchConnectorTab('tiktok')">
-                    <img src="https://www.tiktok.com/favicon.ico" alt="TT">
-                </button>
-            </div>
-
-            <!-- Tab Content -->
-            <div class="connector-content">
-                <div class="platform-input-box active" id="input-youtube">
-                    <label>YouTube Channel URL</label>
-                    <div class="input-with-button">
-                        <input type="text" placeholder="https://youtube.com/c/..." id="url-youtube">
-                        <button class="extract-btn" onclick="extractSocialInfo('youtube')">Extract</button>
-                    </div>
-                </div>
-                <div class="platform-input-box" id="input-twitch">
-                    <label>Twitch Profile URL</label>
-                    <div class="input-with-button">
-                        <input type="text" placeholder="https://twitch.tv/..." id="url-twitch">
-                        <button class="extract-btn" onclick="extractSocialInfo('twitch')">Extract</button>
-                    </div>
-                </div>
-                <div class="platform-input-box" id="input-facebook">
-                    <label>Facebook Page URL</label>
-                    <div class="input-with-button">
-                        <input type="text" placeholder="https://facebook.com/..." id="url-facebook">
-                        <button class="extract-btn" onclick="extractSocialInfo('facebook')">Extract</button>
-                    </div>
-                </div>
-                <div class="platform-input-box" id="input-tiktok">
-                    <label>TikTok Profile URL</label>
-                    <div class="input-with-button">
-                        <input type="text" placeholder="https://tiktok.com/@..." id="url-tiktok">
-                        <button class="extract-btn" onclick="extractSocialInfo('tiktok')">Extract</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Result Display inside Modal -->
-            <div id="connectorResultArea" class="connector-result-area">
-                <!-- Successfully added platforms will appear here as previews -->
-            </div>
+      <div class="connector-input-section" id="quick-input-twitch">
+        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">Twitch Channel</label>
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="https://twitch.tv/username" id="quick-url-twitch">
+          <button class="connector-extract-btn" onclick="quickExtract('twitch')">Extract</button>
         </div>
+      </div>
 
-        <div class="connector-footer">
-            <button class="primary-gold-btn" onclick="closeModal('socialConnectorModal')">Sync & Finish</button>
+      <div class="connector-input-section" id="quick-input-facebook">
+        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">Facebook Page</label>
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="https://facebook.com/page" id="quick-url-facebook">
+          <button class="connector-extract-btn" onclick="quickExtract('facebook')">Extract</button>
         </div>
+      </div>
+
+      <div class="connector-input-section" id="quick-input-tiktok">
+        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">TikTok Profile</label>
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="https://tiktok.com/ @username" id="quick-url-tiktok">
+          <button class="connector-extract-btn" onclick="quickExtract('tiktok')">Extract</button>
+        </div>
+      </div>
+
+      <div class="connector-preview-area" id="quickPreview">
+        <div class="connector-preview-empty">
+          Extracted platform data will appear here
+        </div>
+      </div>
+
+      <button class="primary-gold-btn" onclick="confirmQuickAdd()" style="margin-top: 1rem;">
+        Add to Channel
+      </button>
     </div>
   </div>
 

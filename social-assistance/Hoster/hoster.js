@@ -118,8 +118,8 @@ window.createNewVirginChannel = () => {
     document.getElementById('cfgNameDisplay').textContent = name;
     
     // Clear platforms
-    const grid = document.getElementById('linkedPlatformsGrid');
-    if (grid) grid.innerHTML = '';
+    connectedPlatforms = [];
+    renderPlatformGrid();
     
     openHosterConfig(name, "", owner, []);
 };
@@ -150,21 +150,27 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
       document.querySelector('.unit-select').value = fullData.unit;
       
       // Populate platforms
-      const grid = document.getElementById('linkedPlatformsGrid');
-      grid.innerHTML = '';
+      connectedPlatforms = [];
       if (fullData.platforms) {
           fullData.platforms.forEach(p => {
               if (p.verified) {
-                  addExtractedChannel({
-                      id: p.ytId,
-                      subCount: p.subCount,
-                      title: p.title,
-                      thumbnail: p.url,
-                      url: p.url
-                  }, p.platform || 'youtube');
+                connectedPlatforms.push({
+                    id: p.ytId,
+                    subCount: p.subCount,
+                    title: p.title,
+                    thumbnail: p.url,
+                    url: p.url,
+                    platform: p.platform || 'youtube',
+                    verified: true
+                });
               }
           });
       }
+      renderPlatformGrid();
+  } else {
+    // New channel
+    connectedPlatforms = [];
+    renderPlatformGrid();
   }
 
   generateEditableScheduler(fullData ? fullData.slots : null);
@@ -185,131 +191,176 @@ window.handleTagKey = (event) => {
 };
 
 
-// --- LINKED PLATFORMS LOGIC ---
-window.togglePlatformInput = () => {
-    // Deprecated but kept for safety
+// --- REVAMPED PLATFORM CONNECTOR LOGIC ---
+
+let currentExtractedPlatform = null;
+let connectedPlatforms = [];
+
+// Open the quick connector modal
+window.openQuickConnector = () => {
+  const modal = document.getElementById('quickConnectorModal');
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  
+  // Clear inputs
+  ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(p => {
+    const input = document.getElementById(`quick-url-${p}`);
+    if (input) input.value = '';
+  });
+  
+  // Clear preview
+  document.getElementById('quickPreview').innerHTML = '<div class="connector-preview-empty">Extracted platform data will appear here</div>';
+  currentExtractedPlatform = null;
 };
 
-window.openSocialConnector = () => {
-    const modal = document.getElementById('socialConnectorModal');
-    // Clear inputs
-    ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(p => {
-        const input = document.getElementById(`url-${p}`);
-        if (input) input.value = '';
-    });
-    
-    // Sync result area with main grid
-    renderConnectorPreviews();
-    
-    modal.classList.add('active');
+// Switch between platform tabs
+window.switchQuickTab = (platform) => {
+  // Update tab buttons
+  document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.platform === platform);
+  });
+  
+  // Update input sections
+  document.querySelectorAll('.connector-input-section').forEach(section => {
+    section.classList.toggle('active', section.id === `quick-input-${platform}`);
+  });
 };
 
-window.switchConnectorTab = (platform) => {
-    // Buttons
-    document.querySelectorAll('.connector-tabs .tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.platform === platform);
+// Extract platform info
+window.quickExtract = async (platformType) => {
+  const urlInput = document.getElementById(`quick-url-${platformType}`);
+  const url = urlInput?.value.trim();
+  
+  if (!url) {
+    alert('Please enter a valid URL');
+    return;
+  }
+
+  const extractBtn = urlInput.parentElement.querySelector('.connector-extract-btn');
+  const originalText = extractBtn.textContent;
+  extractBtn.textContent = '...';
+  extractBtn.disabled = true;
+
+  try {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const res = await fetch('/.netlify/functions/extract-social-info', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${auth.token}`
+      },
+      body: JSON.stringify({ url, platform: platformType })
     });
-    // Boxes
-    document.querySelectorAll('.platform-input-box').forEach(box => {
-        box.classList.toggle('active', box.id === `input-${platform}`);
-    });
+    
+    const data = await res.json();
+    if (data.success) {
+      currentExtractedPlatform = {
+        ...data.channel,
+        platform: platformType,
+        url: url,
+        verified: true
+      };
+      renderQuickPreview(currentExtractedPlatform);
+    } else {
+      alert('Extraction failed: ' + data.message);
+    }
+  } catch (err) {
+    console.error('Extraction error:', err);
+    alert('Failed to extract platform data');
+  } finally {
+    extractBtn.textContent = originalText;
+    extractBtn.disabled = false;
+  }
 };
 
-function renderConnectorPreviews() {
-    const mainGrid = document.getElementById('linkedPlatformsGrid');
-    const resultArea = document.getElementById('connectorResultArea');
-    if (!mainGrid || !resultArea) return;
-    
-    // Copy the contents for preview
-    resultArea.innerHTML = mainGrid.innerHTML;
-    // Remove click event clones if necessary or just let them be visual
+// Render preview of extracted platform
+function renderQuickPreview(platform) {
+  const preview = document.getElementById('quickPreview');
+  preview.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
+      <img src="${platform.thumbnail}" 
+           style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid #ffd700;" 
+           alt="${platform.platform}">
+      <div style="flex: 1;">
+        <div style="font-weight: 800; font-size: 0.9rem; color: #fff;">${platform.title}</div>
+        <div style="font-size: 0.7rem; color: #71717a; font-weight: 700;">
+          ${formatCount(platform.subCount)} subscribers
+        </div>
+      </div>
+      <div style="background: #22c55e; color: #fff; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">
+        ✓ Verified
+      </div>
+    </div>
+  `;
 }
 
-window.extractSocialInfo = async (platformType) => {
-    const urlInput = document.getElementById(`url-${platformType}`);
-    const url = urlInput?.value.trim();
-    if (!url) return;
-
-    const extractBtn = urlInput.parentElement.querySelector('.extract-btn');
-    const originalText = extractBtn.textContent;
-    extractBtn.textContent = '...';
-    extractBtn.disabled = true;
-
-    try {
-        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-        const res = await fetch('/.netlify/functions/extract-social-info', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${auth.token}`
-            },
-            body: JSON.stringify({ url, platform: platformType })
-        });
-        
-        const data = await res.json();
-        if (data.success) {
-            addExtractedChannel(data.channel, platformType);
-            renderConnectorPreviews();
-            urlInput.value = '';
-        } else {
-            alert('Extraction failed: ' + data.message);
-        }
-    } catch (err) {
-        console.error('Extraction error:', err);
-    } finally {
-        extractBtn.textContent = originalText;
-        extractBtn.disabled = false;
-    }
+// Confirm and add platform to grid
+window.confirmQuickAdd = () => {
+  if (!currentExtractedPlatform) {
+    alert('Please extract a platform first');
+    return;
+  }
+  
+  // Add to connected platforms array
+  const existing = connectedPlatforms.findIndex(p => p.platform === currentExtractedPlatform.platform);
+  if (existing >= 0) {
+    connectedPlatforms[existing] = currentExtractedPlatform;
+  } else {
+    connectedPlatforms.push(currentExtractedPlatform);
+  }
+  
+  // Re-render grid
+  renderPlatformGrid();
+  
+  // Close modal
+  closeModal('quickConnectorModal');
+  currentExtractedPlatform = null;
 };
 
-function addExtractedChannel(channel, platformType) {
-    const grid = document.getElementById('linkedPlatformsGrid');
+// Render the platform grid
+function renderPlatformGrid() {
+  const grid = document.getElementById('platformsCompactGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  
+  // Render connected platforms
+  connectedPlatforms.forEach((platform, index) => {
+    const slot = document.createElement('div');
+    slot.className = 'platform-slot filled';
+    slot.title = `${platform.title} (${formatCount(platform.subCount)} subs)`;
     
-    // Check if platform already exists in grid, if so update it
-    let existing = grid.querySelector(`.platform-pfp-frame[data-platform="${platformType}"]`);
-    if (existing) existing.remove();
-
-    const frame = document.createElement('div');
-    frame.className = `platform-pfp-frame verified ${platformType}`;
-    frame.dataset.channelId = channel.id || 'N/A';
-    frame.dataset.subCount = channel.subCount || 0;
-    frame.dataset.title = channel.title || 'Channel';
-    frame.dataset.platform = platformType;
-    frame.dataset.originalUrl = channel.url || '';
-    frame.title = `${channel.title} (${formatCount(channel.subCount)} Subs)`;
-
-    frame.innerHTML = `
-        <button class="remove-platform-btn" onclick="removePlatformFromGrid(event, this)">×</button>
-        <img src="${channel.thumbnail}" alt="${platformType}" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${platformType}'">
-        <div class="verified-badge">✓</div>
+    slot.innerHTML = `
+      <span class="platform-remove-x" onclick="removePlatformSlot(${index})">×</span>
+      <img src="${platform.thumbnail}" alt="${platform.platform}">
+      <span class="platform-verified-badge">✓</span>
     `;
     
-    grid.appendChild(frame);
+    grid.appendChild(slot);
+  });
+  
+  // Fill remaining slots with empty ones
+  const remaining = 4 - connectedPlatforms.length;
+  for (let i = 0; i < remaining; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'platform-slot empty';
+    slot.onclick = openQuickConnector;
+    slot.innerHTML = '<span class="platform-slot-icon">+</span>';
+    grid.appendChild(slot);
+  }
 }
 
-window.removePlatformFromGrid = (event, btn) => {
-    if (event) event.stopPropagation();
-    btn.parentElement.remove();
-    renderConnectorPreviews(); // Sync modal view if open
+// Remove platform from grid
+window.removePlatformSlot = (index) => {
+  connectedPlatforms.splice(index, 1);
+  renderPlatformGrid();
 };
 
-window.verifyYouTubeChannel = () => {};
-window.verifyTwitchChannel = () => {};
-window.verifyFacebookPage = () => {};
-window.verifyTikTokAccount = () => {};
-
-// Global listener for OAuth popups - Deprecated but kept for safety
-window.addEventListener('message', (event) => {
-    // ...
-});
-
-// Deprecated old function name for backward compatibility during sync
-function addVerifiedYouTubeChannel(channel) {
-    addVerifiedChannel(channel, 'youtube');
-}
-
-function fetchSimulatedPfp(url) {
-    // Deprecated in favor of slot system, but kept for logic safety
+// Helper to format subscriber counts
+function formatCount(num) {
+  if (!num) return '0';
+  if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+  if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+  return num.toString();
 }
 
 // --- SCHEDULER LOGIC ---
@@ -387,13 +438,13 @@ window.saveHosterConfig = async () => {
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
         tags: [],
-        platforms: Array.from(document.querySelectorAll('.platform-pfp-frame.verified')).map(f => ({
-            url: f.dataset.originalUrl || f.querySelector('img').src,
+        platforms: connectedPlatforms.map(p => ({
+            url: p.url,
             verified: true,
-            ytId: f.dataset.channelId || null,
-            subCount: f.dataset.subCount || 0,
-            title: f.dataset.title || 'Channel',
-            platform: f.dataset.platform || 'youtube'
+            ytId: p.id || null,
+            subCount: p.subCount || 0,
+            title: p.title || 'Channel',
+            platform: p.platform || 'youtube'
         })),
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),
