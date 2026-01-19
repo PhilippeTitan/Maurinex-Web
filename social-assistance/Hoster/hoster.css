@@ -525,7 +525,8 @@
 
 .connector-result-area {
   margin-top: 2rem;
-  min-height: 80px;
+  max-height: 120px;
+  overflow-y: auto;
   background: rgba(255, 255, 255, 0.02);
   border-radius: 12px;
   padding: 1rem;
@@ -533,6 +534,15 @@
   flex-wrap: wrap;
   gap: 1rem;
   border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+/* Custom scrollbars for the modal areas */
+.modal-card::-webkit-scrollbar, .connector-result-area::-webkit-scrollbar {
+  width: 4px;
+}
+.modal-card::-webkit-scrollbar-thumb, .connector-result-area::-webkit-scrollbar-thumb {
+  background: rgba(212, 133, 15, 0.3);
+  border-radius: 10px;
 }
 
 .connector-footer {
@@ -840,7 +850,17 @@ input::-webkit-inner-spin-button {
 /* Overlay Reuse */
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(10px); }
 .modal-overlay.active { display: flex; }
-.modal-card { background: #0a0a0a; border: 1px solid rgba(212, 133, 15, 0.3); border-radius: 24px; width: 100%; max-width: 1100px; max-height: 90vh; overflow-y: auto; position: relative; }
+.modal-card { 
+  background: #0a0a0a; 
+  border: 1px solid rgba(212, 133, 15, 0.3); 
+  border-radius: 24px; 
+  width: 100%; 
+  max-width: 1100px; 
+  max-height: 95vh; 
+  overflow-y: auto; 
+  position: relative; 
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+}
 .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255, 255, 255, 0.05); border: none; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-size: 1.25rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
 .modal-close:hover { background: #ffd700; color: #000; transform: rotate(90deg); }
 
@@ -881,3 +901,12 @@ input::-webkit-inner-spin-button {
 
 @media (max-width: 1200px) { .channels-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) { .modal-content-grid { grid-template-columns: 1fr; } .channels-grid { grid-template-columns: 1fr; } }
+
+/* Custom scrollbars for overflow areas */
+.modal-card::-webkit-scrollbar, .connector-result-area::-webkit-scrollbar {
+  width: 4px;
+}
+.modal-card::-webkit-scrollbar-thumb, .connector-result-area::-webkit-scrollbar-thumb {
+  background: rgba(212, 133, 15, 0.3);
+  border-radius: 10px;
+}
