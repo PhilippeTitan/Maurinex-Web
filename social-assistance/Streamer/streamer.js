@@ -46,6 +46,10 @@ function renderAllChannels(channels) {
             } catch(e) { return ''; }
         }).join('');
 
+        // Calculate total reach from verified platforms
+        const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
+        const reachText = totalReach > 0 ? (totalReach >= 1000 ? (totalReach/1000).toFixed(1) + 'K' : totalReach) : 'N/A';
+
         card.innerHTML = `
             <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
             <div class="hoster-pfp-overlay">${hosterAvatar}</div>
@@ -55,7 +59,7 @@ function renderAllChannels(channels) {
                 ${platformIcons || '<span class="platform-tag" style="color: #71717a;">No Platforms</span>'}
             </div>
             <div class="channel-stats">
-                <div class="stat"><div class="stat-value">@${chan.owner.username}</div><div class="stat-label">Hoster</div></div>
+                <div class="stat"><div class="stat-value">${reachText}</div><div class="stat-label">Reach</div></div>
                 <div class="stat"><div class="stat-value">$${chan.price}</div><div class="stat-label">/${chan.duration}${chan.unit}</div></div>
             </div>
         `;
