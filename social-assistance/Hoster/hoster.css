@@ -943,6 +943,160 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Hide arrows for number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Editable Scheduler */
+.section-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.edit-hint { font-size: 0.6rem; font-weight: 800; color: #ffd700; text-transform: uppercase; letter-spacing: 1px; }
+
+.calendar-wrapper { background: rgba(0, 0, 0, 0.2); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden; }
+.calendar-grid-header { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0.75rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.calendar-grid-header span { text-align: center; font-size: 0.6rem; font-weight: 900; color: #71717a; }
+
+.calendar-grid-body { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: rgba(255, 255, 255, 0.05); height: 400px; overflow-y: auto; }
+.calendar-day-column { background: #0a0a0a; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem 0.4rem; }
+
+.add-slot-btn {
+  background: rgba(212, 133, 15, 0.05);
+  border: 1px dashed rgba(212, 133, 15, 0.3);
+  color: #ffd700;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 900;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-slot-btn:hover {
+  background: rgba(212, 133, 15, 0.15);
+  border-style: solid;
+  transform: scale(1.05);
+}
+
+.compact-modal {
+  max-width: 500px;
+  padding: 3rem;
+}
+
+.slot-config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.time-slot-box { 
+  background: rgba(255, 255, 255, 0.02); 
+  border: 1px solid rgba(255, 255, 255, 0.05); 
+  padding: 0.5rem 0.2rem; 
+  border-radius: 4px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  transition: 0.2s; 
+  cursor: pointer; 
+  position: relative;
+}
+
+.remove-slot-btn {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.time-slot-box:hover .remove-slot-btn { display: flex; }
+
+.slot-time { font-size: 0.65rem; font-weight: 800; }
+.slot-status { font-size: 0.45rem; font-weight: 900; text-transform: uppercase; opacity: 0.6; }
+
+.time-slot-box.available { border-color: rgba(34, 197, 94, 0.3); color: #22c55e; }
+.time-slot-box.private { border-color: rgba(113, 113, 122, 0.3); color: #71717a; opacity: 0.5; }
+.time-slot-box.rented { border-color: rgba(239, 68, 68, 0.3); color: #ef4444; cursor: not-allowed; }
+
+/* Overlay Reuse */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(10px); }
+.modal-overlay.active { display: flex; }
+.modal-card { 
+  background: #0a0a0a; 
+  border: 1px solid rgba(212, 133, 15, 0.3); 
+  border-radius: 24px; 
+  width: 100%; 
+  max-width: 1100px; 
+  max-height: 95vh; 
+  overflow-y: auto; 
+  position: relative; 
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+}
+.modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255, 255, 255, 0.05); border: none; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-size: 1.25rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: #ffd700; color: #000; transform: rotate(90deg); }
+
+.setup-header { margin-bottom: 2rem; text-align: left; }
+.step-indicator { font-size: 0.6rem; font-weight: 900; color: #ffd700; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 0.5rem; }
+.setup-header h2 { font-size: 2rem; font-weight: 900; margin: 0; letter-spacing: -1px; }
+.setup-header p { color: #71717a; font-size: 0.9rem; margin-top: 0.5rem; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.input-group { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+.input-group label { font-size: 0.65rem; font-weight: 900; color: #52525b; text-transform: uppercase; letter-spacing: 1px; }
+.input-group input, .input-group select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 12px;
+  color: #fff;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.input-group input:focus { border-color: #ffd700; }
+
+.patch-legend { display: flex; gap: 1.5rem; margin-top: 1.5rem; justify-content: center; }
+.leg-item { font-size: 0.7rem; font-weight: 800; color: #52525b; display: flex; align-items: center; gap: 0.5rem; }
+.leg-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.leg-item i.v { background: #22c55e; }
+.leg-item i.x { background: #ef4444; }
+.leg-item i.p { background: #71717a; }
+
+/* Onboarding simplified */
+.onboarding-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(5,5,5,0.95); backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; padding: 2rem; }
+.onboarding-overlay.active { display: flex; }
+.onboarding-card { max-width: 600px; }
+.onboarding-header h2 { font-size: 3rem; font-weight: 900; }
+.primary-gold-btn { width: 100%; padding: 1.25rem; border-radius: 16px; background: #ffd700; color: #000; border: none; font-weight: 900; cursor: pointer; }
+
+@media (max-width: 1200px) { .channels-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 800px) { .modal-content-grid { grid-template-columns: 1fr; } .channels-grid { grid-template-columns: 1fr; } }
+
+/* Custom scrollbars for overflow areas */
+.modal-card::-webkit-scrollbar, .connector-result-area::-webkit-scrollbar {
+  width: 4px;
+}
+.modal-card::-webkit-scrollbar-thumb, .connector-result-area::-webkit-scrollbar-thumb {
+  background: rgba(212, 133, 15, 0.3);
+  border-radius: 10px;
+}
+
 /* Overlay Reuse */
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; backdrop-filter: blur(10px); }
 .modal-overlay.active { display: flex; }
