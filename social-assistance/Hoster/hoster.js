@@ -117,25 +117,9 @@ window.createNewVirginChannel = () => {
     // Reset fields
     document.getElementById('cfgNameDisplay').textContent = name;
     
-    // Reset slots to Chill Mode
-    ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(type => {
-        const slot = document.getElementById(`slot-${type}`);
-        if (slot) {
-            slot.classList.remove('active');
-            slot.removeAttribute('data-verified-info');
-            const title = slot.querySelector('.slot-title');
-            const status = slot.querySelector('.slot-status');
-            if (title) title.textContent = type.charAt(0).toUpperCase() + type.slice(1);
-            if (status) status.textContent = 'Chill Mode';
-            const img = slot.querySelector('.slot-icon img');
-            if (img) {
-                if (type === 'youtube') img.src = 'https://images.icon-icons.com/195/PNG/256/YouTube_23392.png';
-                if (type === 'twitch') img.src = 'https://www.google.com/s2/favicons?domain=twitch.tv&sz=64';
-                if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
-                if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
-            }
-        }
-    });
+    // Clear platforms
+    const grid = document.getElementById('linkedPlatformsGrid');
+    if (grid) grid.innerHTML = '';
     
     openHosterConfig(name, "", owner, []);
 };
@@ -165,36 +149,18 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
       document.querySelector('.time-input').value = fullData.duration;
       document.querySelector('.unit-select').value = fullData.unit;
       
-      // Reset slots to Chill Mode first
-      ['youtube', 'twitch', 'facebook', 'tiktok'].forEach(type => {
-          const slot = document.getElementById(`slot-${type}`);
-          if (slot) {
-              slot.classList.remove('active');
-              slot.removeAttribute('data-verified-info');
-              const title = slot.querySelector('.slot-title');
-              const status = slot.querySelector('.slot-status');
-              if (title) title.textContent = type.charAt(0).toUpperCase() + type.slice(1);
-              if (status) status.textContent = 'Chill Mode';
-              // Revert icons to default favicons
-              const img = slot.querySelector('.slot-icon img');
-              if (img) {
-                  if (type === 'youtube') img.src = 'https://images.icon-icons.com/195/PNG/256/YouTube_23392.png';
-                  if (type === 'twitch') img.src = 'https://www.google.com/s2/favicons?domain=twitch.tv&sz=64';
-                  if (type === 'facebook') img.src = 'https://www.facebook.com/favicon.ico';
-                  if (type === 'tiktok') img.src = 'https://www.tiktok.com/favicon.ico';
-              }
-          }
-      });
-
-      // Populate with saved verified data
+      // Populate platforms
+      const grid = document.getElementById('linkedPlatformsGrid');
+      grid.innerHTML = '';
       if (fullData.platforms) {
           fullData.platforms.forEach(p => {
               if (p.verified) {
-                  addVerifiedChannel({
+                  addExtractedChannel({
                       id: p.ytId,
                       subCount: p.subCount,
                       title: p.title,
-                      thumbnail: p.url.startsWith('http') ? p.url : null 
+                      thumbnail: p.url,
+                      url: p.url
                   }, p.platform || 'youtube');
               }
           });
@@ -224,94 +190,58 @@ window.togglePlatformInput = () => {
     // Deprecated but kept for safety
 };
 
-window.verifyYouTubeChannel = () => {
-    // ... existing logic ...
-    const client = google.accounts.oauth2.initCodeClient({
-        client_id: '723810107130-j4sup2qkg3frdh3p5hlgdoejd2dcb1j2.apps.googleusercontent.com',
-        scope: 'https://www.googleapis.com/auth/youtube.readonly',
-        ux_mode: 'popup',
-        callback: async (response) => {
-            if (response.code) {
-                try {
-                    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-                    const res = await fetch('/.netlify/functions/verify-youtube', {
-                        method: 'POST',
-                        headers: { 
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${auth.token}`
-                        },
-                        body: JSON.stringify({ code: response.code })
-                    });
-                    const data = await res.json();
-                    if (data.success) {
-                        addVerifiedChannel(data.channel, 'youtube');
-                    } else {
-                        alert('Verification failed: ' + data.message);
-                    }
-                } catch (err) {
-                    console.error('Verify error:', err);
-                }
-            }
-        },
-    });
-    client.requestCode();
+window.extractSocialInfo = async (platformType) => {
+    const urlInput = document.getElementById(`url-${platformType}`);
+    const url = urlInput?.value.trim();
+    if (!url) return;
+
+    try {
+        // Show loading state or similar if needed
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        const res = await fetch('/.netlify/functions/extract-social-info', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${auth.token}`
+            },
+            body: JSON.stringify({ url, platform: platformType })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+            addExtractedChannel(data.channel, platformType);
+            urlInput.value = ''; // Clear input on success
+        } else {
+            alert('Extraction failed: ' + data.message);
+        }
+    } catch (err) {
+        console.error('Extraction error:', err);
+    }
 };
 
-window.verifyTwitchChannel = () => {
-    const clientId = 'YOUR_TWITCH_CLIENT_ID'; 
-    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-twitch');
-    const scope = 'user:read:email';
-    const url = `https://id.twitch.tv/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}`;
-    window.open(url, 'Twitch Verify', 'width=600,height=700');
-};
-
-window.verifyFacebookPage = () => {
-    const appId = 'YOUR_FACEBOOK_APP_ID';
-    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-facebook');
-    const url = `https://www.facebook.com/v12.0/dialog/oauth?client_id=${appId}&redirect_uri=${redirectUri}&scope=pages_show_list,pages_read_engagement`;
-    window.open(url, 'Facebook Verify', 'width=600,height=700');
-};
-
-window.verifyTikTokAccount = () => {
-    const clientKey = 'YOUR_TIKTOK_CLIENT_KEY'; // Replace with real Client Key
-    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-tiktok');
-    const url = `https://www.tiktok.com/auth/authorize/?client_key=${clientKey}&scope=user.info.basic,video.list&response_type=code&redirect_uri=${redirectUri}`;
-    window.open(url, 'TikTok Verify', 'width=600,height=700');
-};
-
-window.removePlatform = (event, type) => {
-    if (event) event.stopPropagation();
-    const slot = document.getElementById(`slot-${type}`);
-    if (!slot) return;
-
-    slot.classList.remove('active');
-    slot.removeAttribute('data-verified-info');
+function addExtractedChannel(channel, platformType) {
+    const grid = document.getElementById('linkedPlatformsGrid');
     
-    // Reset to Chill Mode text
-    const status = slot.querySelector('.slot-status');
-    if (status) status.textContent = 'Chill Mode';
-};
+    // Check if platform already exists in grid, if so update it
+    let existing = grid.querySelector(`.platform-pfp-frame[data-platform="${platformType}"]`);
+    if (existing) existing.remove();
 
-function addVerifiedChannel(channel, platformType) {
-    const slot = document.getElementById(`slot-${platformType}`);
-    if (!slot) return;
+    const frame = document.createElement('div');
+    frame.className = `platform-pfp-frame verified ${platformType}`;
+    frame.dataset.channelId = channel.id || 'N/A';
+    frame.dataset.subCount = channel.subCount || 0;
+    frame.dataset.title = channel.title || 'Channel';
+    frame.dataset.platform = platformType;
+    frame.dataset.originalUrl = channel.url || '';
+    frame.title = `${channel.title} (${formatCount(channel.subCount)} Subs)`;
 
-    slot.classList.add('active');
-    // Store metadata for saving
-    slot.dataset.verifiedInfo = JSON.stringify({
-        id: channel.id,
-        title: channel.title,
-        subCount: channel.subCount,
-        thumbnail: channel.thumbnail
-    });
-
-    const titleEl = slot.querySelector('.slot-title');
-    const statusEl = slot.querySelector('.slot-status');
-    const iconImg = slot.querySelector('.slot-icon img');
-
-    if (titleEl) titleEl.textContent = channel.title;
-    if (statusEl) statusEl.textContent = `${formatCount(channel.subCount)} Subs`;
-    if (iconImg && channel.thumbnail) iconImg.src = channel.thumbnail;
+    frame.innerHTML = `
+        <button class="remove-platform-btn" onclick="this.parentElement.remove()">×</button>
+        <img src="${channel.thumbnail}" alt="${platformType}" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=${platformType}'">
+        <div class="verified-badge">✓</div>
+    `;
+    
+    grid.appendChild(frame);
 }
 
 function formatCount(num) {
@@ -322,15 +252,18 @@ function formatCount(num) {
     return n;
 }
 
-// Global listener for OAuth popups
+window.removePlatform = (event, type) => {
+    // Deprecated but kept for HTML safety
+};
+
+window.verifyYouTubeChannel = () => {};
+window.verifyTwitchChannel = () => {};
+window.verifyFacebookPage = () => {};
+window.verifyTikTokAccount = () => {};
+
+// Global listener for OAuth popups - Deprecated but kept for safety
 window.addEventListener('message', (event) => {
-    if (event.data.type === 'TWITCH_VERIFIED') {
-        addVerifiedChannel(event.data.channel, 'twitch');
-    } else if (event.data.type === 'FACEBOOK_VERIFIED') {
-        addVerifiedChannel(event.data.channel, 'facebook');
-    } else if (event.data.type === 'TIKTOK_VERIFIED') {
-        addVerifiedChannel(event.data.channel, 'tiktok');
-    }
+    // ...
 });
 
 // Deprecated old function name for backward compatibility during sync
@@ -417,18 +350,14 @@ window.saveHosterConfig = async () => {
         duration: document.querySelector('.time-input').value,
         unit: document.querySelector('.unit-select').value,
         tags: [],
-        platforms: Array.from(document.querySelectorAll('.platform-slot.active')).map(slot => {
-            const info = JSON.parse(slot.dataset.verifiedInfo || '{}');
-            const platformType = slot.id.replace('slot-', '');
-            return {
-                url: info.thumbnail || slot.querySelector('.slot-icon img').src,
-                verified: true,
-                ytId: info.id || null,
-                subCount: info.subCount || 0,
-                title: info.title || slot.querySelector('.slot-title').textContent,
-                platform: platformType
-            };
-        }),
+        platforms: Array.from(document.querySelectorAll('.platform-pfp-frame.verified')).map(f => ({
+            url: f.dataset.originalUrl || f.querySelector('img').src,
+            verified: true,
+            ytId: f.dataset.channelId || null,
+            subCount: f.dataset.subCount || 0,
+            title: f.dataset.title || 'Channel',
+            platform: f.dataset.platform || 'youtube'
+        })),
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),
             start: box.querySelector('.slot-time').textContent.split(' - ')[0],

@@ -118,32 +118,29 @@
                 </div>
 
                 <div class="side-layout-row">
-                    <div class="info-icon-grey" data-tooltip="Verified Infrastructure">i</div>
-                    <div class="linked-platforms-container">
-                        <div class="platform-row">
-                            <!-- YouTube Slot -->
-                            <div class="platform-slot youtube" id="slot-youtube" onclick="verifyYouTubeChannel()">
-                                <div class="slot-icon">
-                                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YT">
-                                </div>
-                                <div class="slot-content">
-                                    <div class="slot-title">YouTube</div>
-                                    <div class="slot-status">Chill Mode</div>
-                                </div>
-                                <button class="slot-remove" onclick="removePlatform(event, 'youtube')">×</button>
+                    <div class="info-icon-grey" data-tooltip="Channel Infrastructure">i</div>
+                    <div class="manual-platform-area">
+                        <div class="platform-input-group">
+                            <div class="platform-field youtube">
+                                <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YT">
+                                <input type="text" placeholder="YouTube Channel URL..." id="url-youtube" onchange="extractSocialInfo('youtube')">
                             </div>
+                            <div class="platform-field twitch">
+                                <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="TW">
+                                <input type="text" placeholder="Twitch Channel URL..." id="url-twitch" onchange="extractSocialInfo('twitch')">
+                            </div>
+                            <div class="platform-field facebook">
+                                <img src="https://www.facebook.com/favicon.ico" alt="FB">
+                                <input type="text" placeholder="Facebook Page URL..." id="url-facebook" onchange="extractSocialInfo('facebook')">
+                            </div>
+                            <div class="platform-field tiktok">
+                                <img src="https://www.tiktok.com/favicon.ico" alt="TT">
+                                <input type="text" placeholder="TikTok Profile URL..." id="url-tiktok" onchange="extractSocialInfo('tiktok')">
+                            </div>
+                        </div>
 
-                            <!-- Twitch Slot -->
-                            <div class="platform-slot twitch" id="slot-twitch" onclick="verifyTwitchChannel()">
-                                <div class="slot-icon">
-                                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="TW">
-                                </div>
-                                <div class="slot-content">
-                                    <div class="slot-title">Twitch</div>
-                                    <div class="slot-status">Chill Mode</div>
-                                </div>
-                                <button class="slot-remove" onclick="removePlatform(event, 'twitch')">×</button>
-                            </div>
+                        <div class="platforms-display-grid" id="linkedPlatformsGrid">
+                            <!-- Extracted/Verified results will appear here -->
                         </div>
                     </div>
                 </div>
