@@ -273,7 +273,10 @@ window.verifyFacebookPage = () => {
 };
 
 window.verifyTikTokAccount = () => {
-    alert('TikTok verification requires production Client Key. Coming soon.');
+    const clientKey = 'YOUR_TIKTOK_CLIENT_KEY'; // Replace with real Client Key
+    const redirectUri = encodeURIComponent(window.location.origin + '/.netlify/functions/verify-tiktok');
+    const url = `https://www.tiktok.com/auth/authorize/?client_key=${clientKey}&scope=user.info.basic,video.list&response_type=code&redirect_uri=${redirectUri}`;
+    window.open(url, 'TikTok Verify', 'width=600,height=700');
 };
 
 window.removePlatform = (event, type) => {
