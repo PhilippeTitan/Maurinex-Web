@@ -194,11 +194,52 @@
 .reach-val { font-size: 0.8rem; font-weight: 900; color: #ffd700; }
 .reach-lbl { font-size: 0.55rem; font-weight: 800; color: #71717a; text-transform: uppercase; }
 
+.mini-platform-pfp {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 133, 15, 0.3);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.mini-platform-pfp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.5);
+}
+
+.mini-platform-pfp.facebook img {
+  width: 80%;
+  height: 80%;
+}
+
+.mini-platform-pfp.verified {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.mini-platform-pfp.verified img {
+  filter: none;
+}
+
+.mini-platform-pfp:hover {
+  transform: scale(1.2);
+  border-color: #ffd700;
+  z-index: 2;
+}
+
 .channel-platforms-row {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin: 0.5rem 0 1rem 0;
   padding-left: 0.2rem;
+  flex-wrap: wrap;
 }
 
 .no-links { font-size: 0.6rem; color: #3f3f46; font-weight: 800; text-transform: uppercase; }
