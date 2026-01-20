@@ -329,7 +329,14 @@
 }
 
 .modal-sidebar { border-right: 1px solid rgba(255, 255, 255, 0.05); padding-right: 2rem; display: flex; flex-direction: column; }
-.modal-channel-icon { width: 100px; height: 100px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1.5rem; }
+.modal-channel-icon { width: 100px; height: 100px; background: rgba(255, 255, 255, 0.03); border: 2px solid rgba(212, 133, 15, 0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 1.5rem; overflow: hidden; }
+
+.modal-channel-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
 .modal-channel-name { font-size: 1.8rem; font-weight: 900; margin-bottom: 0.25rem; }
 
 .host-owner-id {
