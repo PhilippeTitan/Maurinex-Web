@@ -80,11 +80,11 @@ function renderChannelGrid(channels) {
             <div class="channel-card-footer">
                 <div class="stat-pill">
                     <span class="pill-label">Rate</span>
-                    <span class="pill-value">$${Math.round(chan.price)}</span>
+                    <span class="pill-value">$${Math.round(chan.price || 0)}</span>
                 </div>
                 <div class="stat-pill">
-                    <span class="pill-label">Slots</span>
-                    <span class="pill-value">${chan.slots ? chan.slots.length : 0}</span>
+                    <span class="pill-label">Duration</span>
+                    <span class="pill-value">${chan.duration || 30}${chan.unit || 'min'}</span>
                 </div>
             </div>
         `;

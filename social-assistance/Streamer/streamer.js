@@ -41,17 +41,16 @@ function renderAllChannels(channels) {
                 return `
                     <div class="mini-platform-pfp ${verified ? 'verified' : ''} ${type}">
                         <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">
-                        ${verified ? '<div class="verified-badge">✓</div>' : ''}
                     </div>`;
             } catch(e) { return ''; }
         }).join('');
 
-        // Calculate total reach from verified platforms
+        // Calculate total reach
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
-        const reachText = totalReach > 0 ? (totalReach >= 1000 ? (totalReach/1000).toFixed(1) + 'K' : totalReach) : 'N/A';
+        const reachText = totalReach > 0 ? (totalReach >= 1000 ? (totalReach/1000).toFixed(1) + 'K' : totalReach) : '0';
 
         card.innerHTML = `
-            <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
+            <div class="status-badge ${chan.status ? chan.status.toLowerCase() : 'offline'}">${chan.status || 'OFFLINE'}</div>
             
             <div class="channel-card-identity">
                 <div class="channel-icon">
@@ -72,11 +71,11 @@ function renderAllChannels(channels) {
             <div class="channel-card-footer">
                 <div class="stat-pill">
                     <span class="pill-label">Rate</span>
-                    <span class="pill-value">$${Math.round(chan.price)}</span>
+                    <span class="pill-value">$${Math.round(chan.price || 0)}</span>
                 </div>
                 <div class="stat-pill">
-                    <span class="pill-label">Slots</span>
-                    <span class="pill-value">${chan.slots ? chan.slots.length : 0}</span>
+                    <span class="pill-label">Duration</span>
+                    <span class="pill-value">${chan.duration || 30}${chan.unit || 'min'}</span>
                 </div>
             </div>
         `;
