@@ -44,17 +44,19 @@ exports.handler = async (event) => {
         id: chan.id,
         name: chan.name,
         icon: chan.icon,
-        price: chan.rate_price,
-        duration: chan.rate_duration,
-        unit: chan.rate_unit,
+        price: chan.price,
+        duration: chan.duration,
+        unit: chan.unit,
         status: chan.status,
         tags: tagsRes.rows.map(r => r.tag_name),
         platforms: platformsRes.rows.map(r => ({
-            url: r.platform_url,
-            verified: r.is_verified,
-            subCount: r.subscriber_count,
-            title: r.platform_title,
-            ytId: r.external_id
+            url: r.url,
+            verified: r.verified,
+            subCount: r.sub_count,
+            title: r.title,
+            ytId: r.external_id,
+            platform: r.platform,
+            thumbnail: r.thumbnail_url
         })),
         slots: slotsRes.rows.map(r => ({
           day: r.day_of_week,

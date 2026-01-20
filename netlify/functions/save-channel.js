@@ -35,13 +35,13 @@ exports.handler = async (event) => {
       // Update existing
       await client.query(`
         UPDATE channels 
-        SET name = $1, icon = $2, rate_price = $3, rate_duration = $4, rate_unit = $5
+        SET name = $1, icon = $2, price = $3, duration = $4, unit = $5
         WHERE id = $6 AND owner_id = $7
       `, [name, icon, price, duration, unit, channelId, decoded.id]);
     } else {
       // Create new
       const newChan = await client.query(`
-        INSERT INTO channels (owner_id, name, icon, rate_price, rate_duration, rate_unit)
+        INSERT INTO channels (owner_id, name, icon, price, duration, unit)
         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id
       `, [decoded.id, name, icon, price, duration, unit]);
       channelId = newChan.rows[0].id;
@@ -49,24 +49,25 @@ exports.handler = async (event) => {
 
     // 2. Sync Tags (Delete & Re-insert)
     await client.query('DELETE FROM channel_tags WHERE channel_id = $1', [channelId]);
-    for (const tag of tags) {
+    for (const tag of tags || []) {
       await client.query('INSERT INTO channel_tags (channel_id, tag_name) VALUES ($1, $2)', [channelId, tag]);
     }
 
     // 3. Sync Platforms
     await client.query('DELETE FROM channel_platforms WHERE channel_id = $1', [channelId]);
-    for (const plat of platforms) {
-      // Support both old string format and new object format
+    for (const plat of platforms || []) {
       const url = typeof plat === 'string' ? plat : plat.url;
       const verified = typeof plat === 'object' ? !!plat.verified : false;
       const subCount = typeof plat === 'object' ? parseInt(plat.subCount || 0) : 0;
       const title = typeof plat === 'object' ? plat.title : null;
-      const ytId = typeof plat === 'object' ? plat.ytId : null;
+      const externalId = typeof plat === 'object' ? plat.ytId : null;
+      const platformType = typeof plat === 'object' ? plat.platform : 'youtube';
+      const thumbnail = typeof plat === 'object' ? (plat.thumbnail || plat.thumbnail_url) : null;
 
       await client.query(`
-        INSERT INTO channel_platforms (channel_id, platform_url, is_verified, subscriber_count, platform_title, external_id) 
-        VALUES ($1, $2, $3, $4, $5, $6)
-      `, [channelId, url, verified, subCount, title, ytId]);
+        INSERT INTO channel_platforms (channel_id, platform, external_id, title, thumbnail_url, sub_count, verified, url) 
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      `, [channelId, platformType, externalId, title, thumbnail, subCount, verified, url]);
     }
 
     // 4. Sync Slots
