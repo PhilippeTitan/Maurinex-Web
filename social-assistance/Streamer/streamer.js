@@ -53,14 +53,30 @@ function renderAllChannels(channels) {
         card.innerHTML = `
             <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
             <div class="hoster-pfp-overlay">${hosterAvatar}</div>
-            <div class="channel-icon">${chan.icon}</div>
-            <div class="channel-name">${chan.name}</div>
-            <div class="channel-platforms">
-                ${platformIcons || '<span class="platform-tag" style="color: #71717a;">No Platforms</span>'}
+            
+            <div class="channel-card-identity">
+                <div class="channel-icon">${chan.icon || '📡'}</div>
+                <div class="channel-info-group">
+                    <div class="channel-name">${chan.name}</div>
+                    <div class="total-reach-badge">
+                        <span class="reach-val">${reachText}</span> <span class="reach-lbl">Reach</span>
+                    </div>
+                </div>
             </div>
-            <div class="channel-stats">
-                <div class="stat"><div class="stat-value">${reachText}</div><div class="stat-label">Reach</div></div>
-                <div class="stat"><div class="stat-value">$${chan.price}</div><div class="stat-label">/${chan.duration}${chan.unit}</div></div>
+
+            <div class="channel-platforms-row">
+                ${platformIcons || '<span class="no-links">No Platforms</span>'}
+            </div>
+
+            <div class="channel-card-footer">
+                <div class="stat-pill">
+                    <span class="pill-label">Rate</span>
+                    <span class="pill-value">$${Math.round(chan.price)}</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="pill-label">Slots</span>
+                    <span class="pill-value">${chan.slots ? chan.slots.length : 0}</span>
+                </div>
             </div>
         `;
         grid.appendChild(card);

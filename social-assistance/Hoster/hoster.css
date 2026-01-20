@@ -182,34 +182,75 @@
 
 .status-badge { position: absolute; top: 0.75rem; right: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.55rem; font-weight: 900; background: #ef4444; color: #fff; }
 
-.channel-icon { width: 50px; height: 50px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 133, 15, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
-.channel-name { font-size: 1rem; font-weight: 800; color: #fff; text-align: left; }
-
-.channel-platforms { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; }
-.platform-tag { padding: 0.15rem 0.5rem; background: rgba(255, 255, 255, 0.05); border-radius: 4px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; color: #ff0000; }
-
-.mini-platform-pfp {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid rgba(212, 133, 15, 0.3);
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
+.channel-card-identity {
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.mini-platform-pfp img {
+  gap: 1rem;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: grayscale(1) brightness(1.5);
+  margin-bottom: 0.5rem;
 }
 
-.channel-stats { display: flex; justify-content: space-between; width: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto; } /* Push stats to bottom */
-.stat-value { font-size: 0.9rem; font-weight: 900; color: #ffd700; }
-.stat-label { font-size: 0.6rem; color: #71717a; text-transform: uppercase; }
+.channel-info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.channel-name { 
+  font-size: 1.1rem; 
+  font-weight: 900; 
+  color: #fff; 
+  text-align: left;
+  letter-spacing: -0.5px;
+}
+
+.total-reach-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  background: rgba(212, 133, 15, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  width: fit-content;
+  border: 1px solid rgba(212, 133, 15, 0.2);
+}
+
+.reach-val { font-size: 0.8rem; font-weight: 900; color: #ffd700; }
+.reach-lbl { font-size: 0.55rem; font-weight: 800; color: #71717a; text-transform: uppercase; }
+
+.channel-platforms-row {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem 0;
+  padding-left: 0.2rem;
+}
+
+.no-links { font-size: 0.6rem; color: #3f3f46; font-weight: 800; text-transform: uppercase; }
+
+.channel-card-footer {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-pill {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pill-label { font-size: 0.55rem; font-weight: 800; color: #71717a; text-transform: uppercase; }
+.pill-value { font-size: 0.8rem; font-weight: 900; color: #fff; }
+
+.channel-icon { width: 50px; height: 50px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 133, 15, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+
 
 /* Add Channel Card */
 .add-channel-card {
