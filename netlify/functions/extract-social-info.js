@@ -19,7 +19,13 @@ exports.handler = async (event) => {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         }
     });
+    
+    console.log(`[Extraction] Fetching ${url} | Status: ${response.status}`);
     const html = await response.text();
+
+    if (!response.ok) {
+        console.error(`[Extraction] Failed to fetch. Status: ${response.status} | Body Snippet: ${html.slice(0, 200)}`);
+    }
 
     let channelInfo = {
         url: url,
@@ -35,15 +41,21 @@ exports.handler = async (event) => {
     const titleMatch = html.match(/<meta property="og:title" content="([^"]+)">/) || html.match(/<title>([^<]+)<\/title>/);
     if (titleMatch) {
         const extractedTitle = titleMatch[1].split(' - YouTube')[0].split(' | Facebook')[0].trim();
+        console.log(`[Extraction] Found Title: "${extractedTitle}"`);
+
         // Detect if we hit a wall (Facebook login/error pages)
         if (["Error", "Facebook", "Log in", "Log into Facebook"].includes(extractedTitle)) {
+            console.warn(`[Extraction] Block detected. Title was generic: "${extractedTitle}"`);
+            console.log(`[Extraction] HTML Content (first 500 chars): ${html.slice(0, 500)}`);
             return { 
                 statusCode: 403, 
                 headers, 
-                body: JSON.stringify({ success: false, message: 'Facebook blocked the extraction. Please try a public Page URL or check if the profile is in Professional Mode.' }) 
+                body: JSON.stringify({ success: false, message: 'Facebook blocked the extraction. Profile might be private or require login.' }) 
             };
         }
         channelInfo.title = extractedTitle;
+    } else {
+        console.warn(`[Extraction] No title found in HTML for ${url}`);
     }
 
     // 2. Try to get Image

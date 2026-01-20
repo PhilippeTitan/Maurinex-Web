@@ -2,11 +2,123 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* Changed from center */
+  justify-content: flex-start;
   min-height: 100vh;
   padding-top: 0; 
   padding-bottom: 0; 
   position: relative;
+}
+
+body {
+    overflow-x: hidden; /* Prevent horizontal scrollbar due to 200vw width */
+    background: #050505;
+}
+
+/* SLIDE MECHANISM */
+.slide-container {
+    display: flex;
+    width: 200vw;
+    height: 100vh;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth eased slide */
+    will-change: transform;
+}
+
+.slide-container.slide-active {
+    transform: translateX(-100vw);
+}
+
+.view-section {
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto; /* Allow scrolling within each view */
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Main View Specifics */
+.main-view {
+    /* Existing index content layout logic */
+}
+
+/* Social View Specifics */
+.social-view {
+    background: #050505;
+}
+
+.social-content-wrapper {
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+/* SLIDE TRIGGERS */
+.slide-trigger {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+/* Right Trigger (Go to Social) */
+.slide-trigger.right {
+    right: 0;
+    border-radius: 12px 0 0 12px;
+    border-right: none;
+    background: linear-gradient(to left, rgba(212, 133, 15, 0.1), transparent);
+}
+
+.slide-trigger.right:hover {
+    width: 70px;
+    background: linear-gradient(to left, rgba(212, 133, 15, 0.3), transparent);
+    box-shadow: -5px 0 20px rgba(212, 133, 15, 0.2); /* The Glow */
+}
+
+/* Left Trigger (Go to Main) */
+.slide-trigger.left {
+    left: 0;
+    border-radius: 0 12px 12px 0;
+    border-left: none;
+    background: linear-gradient(to right, rgba(212, 133, 15, 0.1), transparent);
+}
+
+.slide-trigger.left:hover {
+    width: 70px;
+    background: linear-gradient(to right, rgba(212, 133, 15, 0.3), transparent);
+    box-shadow: 5px 0 20px rgba(212, 133, 15, 0.2);
+}
+
+.trigger-icon {
+    font-size: 1.5rem;
+    color: #ffd700;
+    font-weight: 300;
+}
+
+.trigger-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0;
+    transform: rotate(-90deg);
+    margin-top: 1rem;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+}
+
+.slide-trigger:hover .trigger-label {
+    opacity: 1;
 }
 
 /* Container for initial centered view (H1 + lead text) */

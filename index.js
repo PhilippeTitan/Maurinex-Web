@@ -1,117 +1,116 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // Animation logic removed or kept minimal if needed
-});
+// Initialize Lucide icons
+// lucide.createIcons();
 
-// Define the page-specific translation hook for app.js
-window.applyPageSpecificTranslations = (lang, translations) => {
-  const mainLeadText = document.querySelector('#section-lead .fade-text');
-  
-  // Hub Modal Elements
-  const hubTitle = document.querySelector('.hub-info h2');
-  const hubDesc = document.querySelector('.hub-desc');
-  // const hubContactTitle = document.querySelector('.hub-contact-details h3'); // Removed title
-  const secondaryBtn = document.querySelector('.secondary-hub-btn');
-  
-  const ctaText = document.querySelector('.cta-text');
-  const modalTitle = document.querySelector('.modal-header h2');
-  const modalDesc = document.querySelector('.modal-header p');
-  const labels = document.querySelectorAll('.form-group label');
-  const submitBtn = document.querySelector('.submit-btn');
-
-  // Main Page Lead
-  if (mainLeadText) {
-    mainLeadText.textContent = (translations && translations['main.lead']) || 'Services That Reflect';
+// Slide Mechanism
+function slideToSocial() {
+  const container = document.getElementById('slideContainer');
+  if (container) {
+    container.classList.add('slide-active');
   }
+}
 
-  // Hub Content
-  if (hubTitle) hubTitle.textContent = (translations && translations['about.title']) || 'About Us';
-  if (hubDesc) hubDesc.textContent = (translations && translations['about.lead']) || 'Maurinex is a full-service partner...';
-  if (secondaryBtn) secondaryBtn.textContent = (translations && translations['contact.connect_btn']) || 'Connect';
-
-  // CTA & Form Translations
-  if (ctaText) ctaText.textContent = (translations && translations['home.cta']) || 'Get in Touch';
-  if (modalTitle) modalTitle.textContent = (translations && translations['home.modal_title']) || 'Direct Uplink';
-  if (modalDesc) modalDesc.textContent = (translations && translations['home.modal_desc']) || 'Send a secure message directly to our team.';
-  if (submitBtn) submitBtn.textContent = (translations && translations['contact.send']) || 'Transmit';
-  
-  const msgLabel = document.querySelector('label[for="cMessage"]');
-  if (msgLabel) msgLabel.textContent = (translations && translations['contact.message_label']) || 'Project Description';
-
-  // Trigger redraw for brand logo if it depends on translations
-  if (window.applyLogoChars) {
-    window.applyLogoChars(document.querySelector('.h1-brand'));
+function slideToMain() {
+  const container = document.getElementById('slideContainer');
+  if (container) {
+    container.classList.remove('slide-active');
   }
-};
+}
 
-// Hub Modal Logic
-window.openContactModal = function() {
+// Ensure global access for onclick attributes
+window.slideToSocial = slideToSocial;
+window.slideToMain = slideToMain;
+
+// --- Existing Logic ---
+
+function openContactModal() {
   const modal = document.getElementById('contactModal');
-  
-  // Auto-fill Logic
-  try {
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
-    if (auth.isLoggedIn && auth.user) {
-      const nameInput = document.getElementById('cName');
-      const emailInput = document.getElementById('cEmail');
-      
-      if (nameInput && !nameInput.value) nameInput.value = auth.user.username || '';
-      if (emailInput && !emailInput.value) emailInput.value = auth.user.email || '';
-    }
-  } catch (e) {
-    console.warn('Auto-fill failed', e);
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
   }
-
-  modal.classList.add('active');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden'; // Lock scroll
 }
 
-window.closeContactModal = function() {
+function closeContactModal() {
   const modal = document.getElementById('contactModal');
-  modal.classList.remove('active');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = ''; // Unlock scroll
+  if (modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = ''; // Restore scrolling
+  }
 }
 
-// Socials Modal Logic
-window.openSocialsModal = function() {
+function openSocialsModal() {
+  // Close the main contact modal first if open
+  closeContactModal();
+  
   const modal = document.getElementById('socialsModal');
-  modal.classList.add('active');
-  modal.setAttribute('aria-hidden', 'false');
-  // We don't unlock scroll because main modal might be behind it, or body is already locked
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
 }
 
-window.closeSocialsModal = function() {
+function closeSocialsModal() {
   const modal = document.getElementById('socialsModal');
-  modal.classList.remove('active');
-  modal.setAttribute('aria-hidden', 'true');
+  if (modal) {
+    modal.classList.remove('active');
+    // If we came from the contact modal, maybe restore that? 
+    // For now, let's just clear the overflow lock if no other modals are open.
+    // Simpler: Just restore scrolling.
+    document.body.style.overflow = '';
+  }
 }
 
-// Close on backdrop click (Hub)
-document.getElementById('contactModal')?.addEventListener('click', (e) => {
-  if (e.target.id === 'contactModal') {
+// Close modals when clicking outside
+window.onclick = function(event) {
+  const contactModal = document.getElementById('contactModal');
+  const socialsModal = document.getElementById('socialsModal');
+  
+  if (event.target === contactModal) {
     closeContactModal();
   }
-});
-
-// Close on backdrop click (Socials)
-document.getElementById('socialsModal')?.addEventListener('click', (e) => {
-  if (e.target.id === 'socialsModal') {
+  if (event.target === socialsModal) {
     closeSocialsModal();
   }
+}
+
+// Animate elements on scroll
+const observerOptions = {
+  threshold: 0.1
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      
+      // Specifically trigger the blur-in for the text if it's the about section
+      if (entry.target.id === 'section-about') {
+        const text = entry.target.querySelector('.fade-text');
+        if (text) text.classList.add('animate-in-blur');
+      }
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.scroll-fade-section').forEach(section => {
+  observer.observe(section);
 });
 
-// Close on Escape key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    // Close top-most first
-    const socials = document.getElementById('socialsModal');
-    const hub = document.getElementById('contactModal');
-    
-    if (socials?.classList.contains('active')) {
-      closeSocialsModal();
-    } else if (hub?.classList.contains('active')) {
-      closeContactModal();
+document.addEventListener('DOMContentLoaded', () => {
+    // Initial fade in for title
+    const brand = document.querySelector('.pre-animate');
+    if(brand) {
+        // specific animation trigger if needed
     }
-  }
 });
+
+function handleAccountNavigation() {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (auth && auth.token) {
+        // User is logged in, redirect to profile
+        window.location.href = '/profile/';
+    } else {
+        // User is not logged in, redirect to login
+        window.location.href = '/login/';
+    }
+}
