@@ -298,6 +298,41 @@
   color: #71717a;
 }
 
+.modal-reach-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  background: rgba(212, 133, 15, 0.05);
+  border: 1px solid rgba(212, 133, 15, 0.15);
+  padding: 0.75rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.modal-reach-badge .reach-val {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #ffd700;
+  line-height: 1;
+}
+
+.modal-reach-badge .reach-lbl {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-platforms { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 0.4rem; 
+  margin-bottom: 1.5rem;
+}
+
 .accepted-content-box {
   margin-top: 2rem;
   background: rgba(255, 255, 255, 0.03);

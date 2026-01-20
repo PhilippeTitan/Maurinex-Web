@@ -26,12 +26,14 @@ function renderAllChannels(channels) {
     channels.forEach(chan => {
         const card = document.createElement('div');
         card.className = 'channel-card glass';
-        card.onclick = () => openChannelInfo(chan.name, chan.icon, chan.platforms, "N/A", `$${chan.price}`, `@${chan.owner.username}`, chan.tags, chan.slots);
         
         const hosterAvatar = chan.owner.avatarUrl ? 
             `<img src="${chan.owner.avatarUrl}" class="hoster-mini-pfp">` : 
             `<div class="hoster-mini-pfp initial">${chan.owner.username.charAt(0).toUpperCase()}</div>`;
 
+        // Pass full data to open function
+        card.onclick = () => openChannelInfo(chan, hosterAvatar);
+        
         const platformIcons = chan.platforms.map(p => {
             const url = typeof p === 'string' ? p : p.url;
             const verified = typeof p === 'object' ? p.verified : false;
@@ -90,16 +92,23 @@ window.closeModal = (id) => {
 };
 
 // --- STAGE 0: STATIC DISCOVERY ---
-window.openChannelInfo = (name, icon, platforms, followers, price, owner, acceptedContent, slots = null) => {
-  document.getElementById('modalName').textContent = name;
-  document.getElementById('modalIcon').textContent = icon;
-  document.getElementById('modalPrice').textContent = price;
-  document.getElementById('modalOwner').textContent = owner;
+window.openChannelInfo = (chan, avatarHtml) => {
+  document.getElementById('modalName').textContent = chan.name;
+  document.getElementById('modalIcon').innerHTML = avatarHtml;
+  document.getElementById('modalPrice').textContent = `$${Math.round(chan.price)}`;
+  document.getElementById('modalOwner').textContent = `@${chan.owner.username}`;
   
+  // Calculate and Render Reach
+  const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
+  const reachBadge = document.getElementById('modalReachBadge');
+  if (reachBadge) {
+      reachBadge.querySelector('.reach-val').textContent = totalReach > 0 ? (totalReach >= 1000 ? (totalReach/1000).toFixed(1) + 'K' : totalReach) : '0';
+  }
+
   // Render Platform Tags
   const platContainer = document.getElementById('modalPlatforms');
   platContainer.innerHTML = '';
-  platforms.forEach(p => {
+  chan.platforms.forEach(p => {
     const url = typeof p === 'string' ? p : p.url;
     const verified = typeof p === 'object' ? p.verified : false;
     let domain = "link";
@@ -115,13 +124,13 @@ window.openChannelInfo = (name, icon, platforms, followers, price, owner, accept
   // Render Accepted Content List
   const list = document.getElementById('modalAcceptedList');
   list.innerHTML = '';
-  acceptedContent.forEach(item => {
+  (chan.tags || []).forEach(item => {
     const li = document.createElement('li');
     li.textContent = item;
     list.appendChild(li);
   });
 
-  generateScheduler('staticSchedulerGrid', false, slots);
+  generateScheduler('staticSchedulerGrid', false, chan.slots);
   document.getElementById('hostDetailModal').classList.add('active');
   document.body.style.overflow = 'hidden';
 };
