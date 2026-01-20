@@ -98,27 +98,39 @@ window.openChannelInfo = (chan, avatarHtml) => {
   document.getElementById('modalPrice').textContent = `$${Math.round(chan.price)}`;
   document.getElementById('modalOwner').textContent = `@${chan.owner.username}`;
   
-  // Calculate and Render Reach
-  const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
-  const reachBadge = document.getElementById('modalReachBadge');
-  if (reachBadge) {
-      reachBadge.querySelector('.reach-val').textContent = totalReach > 0 ? (totalReach >= 1000 ? (totalReach/1000).toFixed(1) + 'K' : totalReach) : '0';
-  }
-
-  // Render Platform Tags
+  // Render Detailed Platform Stats
   const platContainer = document.getElementById('modalPlatforms');
   platContainer.innerHTML = '';
+  
   chan.platforms.forEach(p => {
     const url = typeof p === 'string' ? p : p.url;
     const verified = typeof p === 'object' ? p.verified : false;
-    let domain = "link";
-    try {
-        domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname.replace('www.', '').split('.')[0];
-    } catch(e) {}
-    const span = document.createElement('span');
-    span.className = `platform-tag ${domain.toLowerCase()}`;
-    span.textContent = (domain.charAt(0).toUpperCase() + domain.slice(1)) + (verified ? ' ✓' : '');
-    platContainer.appendChild(span);
+    const platformType = (typeof p === 'object' ? p.platform : 'link') || 'link';
+    const subCount = typeof p === 'object' ? p.subCount : 0;
+    
+    // Determine label (Subs vs Followers)
+    const countLabel = platformType === 'youtube' ? 'Subscribers' : 'Followers';
+    const formattedCount = subCount > 0 ? formatCount(subCount) : 'Hidden';
+
+    const row = document.createElement('a');
+    row.className = `platform-stat-row ${platformType}`;
+    row.href = url;
+    row.target = "_blank";
+    
+    // Get Icon
+    let iconSrc = `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=64`;
+    
+    row.innerHTML = `
+        <div class="plat-icon-wrapper">
+            <img src="${iconSrc}" alt="${platformType}">
+        </div>
+        <div class="plat-info">
+            <span class="plat-name">${platformType.charAt(0).toUpperCase() + platformType.slice(1)}</span>
+            <span class="plat-count">${formattedCount} ${countLabel}</span>
+        </div>
+        ${verified ? '<div class="plat-verified">✓</div>' : ''}
+    `;
+    platContainer.appendChild(row);
   });
 
   // Render Accepted Content List
@@ -134,6 +146,14 @@ window.openChannelInfo = (chan, avatarHtml) => {
   document.getElementById('hostDetailModal').classList.add('active');
   document.body.style.overflow = 'hidden';
 };
+
+// Helper for counts (k/m)
+function formatCount(num) {
+    if (!num) return '0';
+    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+    return num.toString();
+}
 
 // --- STAGE 1: INTERACTIVE SELECTION ---
 window.startRequestFlow = () => {
