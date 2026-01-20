@@ -60,10 +60,11 @@ function renderChannelGrid(channels) {
 
         card.innerHTML = `
             <div class="status-badge ${chan.status.toLowerCase()}">${chan.status}</div>
-            <div class="hoster-pfp-overlay">${hosterAvatar}</div>
             
             <div class="channel-card-identity">
-                <div class="channel-icon">${chan.icon || '📡'}</div>
+                <div class="channel-icon">
+                    ${hosterAvatar}
+                </div>
                 <div class="channel-info-group">
                     <div class="channel-name">${chan.name}</div>
                     <div class="total-reach-badge">
