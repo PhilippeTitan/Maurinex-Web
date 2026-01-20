@@ -293,6 +293,8 @@ window.quickExtract = async (platformType) => {
 // Render preview of extracted platform
 function renderQuickPreview(platform) {
   const preview = document.getElementById('quickPreview');
+  const label = (platform.platform === 'youtube') ? 'subscribers' : 'followers';
+  
   preview.innerHTML = `
     <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
       <img src="${platform.thumbnail}" 
@@ -301,7 +303,7 @@ function renderQuickPreview(platform) {
       <div style="flex: 1;">
         <div style="font-weight: 800; font-size: 0.9rem; color: #fff;">${platform.title}</div>
         <div style="font-size: 0.7rem; color: #71717a; font-weight: 700;">
-          ${formatCount(platform.subCount)} subscribers
+          ${formatCount(platform.subCount)} ${label}
         </div>
       </div>
       <div style="background: #22c55e; color: #fff; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">
@@ -344,7 +346,8 @@ function renderPlatformGrid() {
   connectedPlatforms.forEach((platform, index) => {
     const slot = document.createElement('div');
     slot.className = 'platform-slot filled';
-    slot.title = `${platform.title} (${formatCount(platform.subCount)} subs)`;
+    const label = (platform.platform === 'youtube') ? 'subs' : 'followers';
+    slot.title = `${platform.title} (${formatCount(platform.subCount)} ${label})`;
     
     slot.innerHTML = `
       <span class="platform-remove-x" onclick="removePlatformSlot(${index})">×</span>

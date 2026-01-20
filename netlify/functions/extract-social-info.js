@@ -48,8 +48,15 @@ exports.handler = async (event) => {
         const followMatch = html.match(/([0-9.,KMB]+)\s+followers/i);
         if (followMatch) channelInfo.subCount = parseAbbreviatedNumber(followMatch[1]);
     } else if (platform === 'facebook') {
-        const likeMatch = html.match(/([0-9.,KMB]+)\s+likes/i) || html.match(/([0-9.,KMB]+)\s+followers/i);
-        if (likeMatch) channelInfo.subCount = parseAbbreviatedNumber(likeMatch[1]);
+        // Facebook meta description: "X likes · Y followers"
+        const followMatch = html.match(/([0-9.,KMB]+)\s+followers/i) || html.match(/([0-9.,KMB]+)\s+suivis/i);
+        const likeMatch = html.match(/([0-9.,KMB]+)\s+likes/i) || html.match(/([0-9.,KMB]+)\s+J'aime/i);
+        
+        if (followMatch) {
+            channelInfo.subCount = parseAbbreviatedNumber(followMatch[1]);
+        } else if (likeMatch) {
+            channelInfo.subCount = parseAbbreviatedNumber(likeMatch[1]);
+        }
     }
 
     return {
