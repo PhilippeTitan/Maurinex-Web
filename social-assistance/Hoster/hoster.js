@@ -375,6 +375,92 @@ window.removePlatformSlot = (index) => {
   renderPlatformGrid();
 };
 
+// --- MAGIC SYNC LOGIC ---
+
+window.launchFacebookPortal = () => {
+  // Opening /me or /profile.php usually redirects to the user's own profile
+  const portal = window.open('https://www.facebook.com/me', '_blank');
+  
+  // Prompt for the URL to store in the DB
+  setTimeout(() => {
+    const url = prompt("Please paste your Facebook Profile URL here (the one in your browser's address bar):", "https://www.facebook.com/...");
+    if (url) {
+      document.getElementById('fbMagicPaste').dataset.targetUrl = url;
+    }
+  }, 1000);
+};
+
+window.handleFBMagicPaste = (event) => {
+  const zone = document.getElementById('fbSyncZone');
+  zone.classList.add('syncing');
+  
+  const text = (event.clipboardData || window.clipboardData).getData('text');
+  
+  setTimeout(() => {
+    try {
+      const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      
+      // 1. Find the Followers line index
+      const followIdx = lines.findIndex(l => l.toLowerCase().match(/([0-9.,KMB]+)\s+(followers|suivis|abonnés)/i));
+      
+      let followerCount = 0;
+      let title = "Facebook User";
+
+      if (followIdx !== -1) {
+        // Extract count
+        const match = lines[followIdx].match(/([0-9.,KMB]+)/i);
+        followerCount = match ? parseAbbreviatedNumber(match[1]) : 0;
+        
+        // The line ABOVE the followers is almost always the Profile Name
+        if (followIdx > 0) {
+          title = lines[followIdx - 1];
+        }
+      } else {
+        // Fallback: search for first meaningful line
+        for(let line of lines) {
+          if (!line.toLowerCase().includes("facebook") && 
+              !["home", "friends", "videos", "marketplace", "log in", "sign up"].includes(line.toLowerCase())) {
+            title = line;
+            break;
+          }
+        }
+      }
+
+      // Final clean for title (remove "Profile photo of" if it slipped in)
+      title = title.replace(/Profile photo of /i, "");
+
+      const targetUrl = document.getElementById('fbMagicPaste').dataset.targetUrl || "https://facebook.com";
+
+      currentExtractedPlatform = {
+        title: title,
+        subCount: followerCount,
+        thumbnail: "https://www.facebook.com/favicon.ico",
+        platform: 'facebook',
+        url: targetUrl,
+        verified: true
+      };
+
+      renderQuickPreview(currentExtractedPlatform);
+      console.log("[MagicSync] Sync Successful:", title, followerCount);
+      
+    } catch (err) {
+      console.error("[MagicSync] Analysis failed:", err);
+      alert("Neural sync failed. Please ensure you copied the whole page (Ctrl+A).");
+    } finally {
+      zone.classList.remove('syncing');
+      document.getElementById('fbMagicPaste').value = ''; // Clear textarea
+    }
+  }, 800);
+};
+
+function parseAbbreviatedNumber(str) {
+    let num = parseFloat(str.replace(/,/g, ''));
+    if (str.toUpperCase().includes('K')) num *= 1000;
+    if (str.toUpperCase().includes('M')) num *= 1000000;
+    if (str.toUpperCase().includes('B')) num *= 1000000000;
+    return Math.floor(num);
+}
+
 // Helper to format subscriber counts
 function formatCount(num) {
   if (!num) return '0';
