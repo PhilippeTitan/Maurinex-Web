@@ -380,13 +380,13 @@ window.removePlatformSlot = (index) => {
 
 window.launchFacebookPortal = () => {
   // Opening /me or /profile.php usually redirects to the user's own profile
-  const portal = window.open('https://www.facebook.com/me', '_blank');
+  window.open('https://www.facebook.com/me', '_blank');
   
   // Prompt for the URL to store in the DB
   setTimeout(() => {
-    const url = prompt("Please paste your Facebook Profile URL here (the one in your browser's address bar):", "https://www.facebook.com/...");
+    const url = prompt("Please paste your Facebook Profile URL here (from the address bar):", "https://www.facebook.com/...");
     if (url) {
-      document.getElementById('fbMagicPaste').dataset.targetUrl = url;
+      document.getElementById('fbLinkInput').value = url;
     }
   }, 1000);
 };
@@ -430,7 +430,8 @@ window.handleFBMagicPaste = (event) => {
       // Final clean for title (remove "Profile photo of" if it slipped in)
       title = title.replace(/Profile photo of /i, "");
 
-      const targetUrl = document.getElementById('fbMagicPaste').dataset.targetUrl || "https://facebook.com";
+      // Get URL from the visible input, or fallback to generic
+      const targetUrl = document.getElementById('fbLinkInput').value || "https://facebook.com";
 
       currentExtractedPlatform = {
         title: title,

@@ -1038,11 +1038,34 @@
 
 .sync-instruction b { color: #ffd700; text-transform: uppercase; }
 
+.magic-input-group {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.magic-link-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0 1rem;
+  color: #fff;
+  font-size: 0.8rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.magic-link-input:focus {
+  border-color: #ffd700;
+  background: rgba(212, 133, 15, 0.05);
+}
+
 .launch-portal-btn {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
-  padding: 0.6rem;
+  padding: 0.6rem 1rem;
   border-radius: 8px;
   font-size: 0.7rem;
   font-weight: 800;
@@ -1052,6 +1075,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  white-space: nowrap;
 }
 
 .launch-portal-btn:hover {

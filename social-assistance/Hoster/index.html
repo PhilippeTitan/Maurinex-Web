@@ -291,14 +291,24 @@
         </div>
       </div>
 
-      <div class="connector-input-section" id="quick-input-facebook">
-        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">Facebook Page</label>
-        <div class="connector-input-wrapper">
-          <input type="text" placeholder="https://facebook.com/page" id="quick-url-facebook">
-          <button class="connector-extract-btn" onclick="quickExtract('facebook')">Extract</button>
-        </div>
-      </div>
-
+          <div class="connector-input-section" id="quick-input-facebook">
+                  <div class="magic-sync-container">
+                    <div class="magic-input-group">
+                        <button class="launch-portal-btn" onclick="launchFacebookPortal()">
+                        <span>🌐</span> 1. Open Profile
+                        </button>
+                        <input type="text" id="fbLinkInput" class="magic-link-input" placeholder="Paste your Profile Link here...">
+                    </div>
+                    
+                    <div class="magic-sync-zone" id="fbSyncZone">
+                      <textarea class="magic-textarea" id="fbMagicPaste" onpaste="handleFBMagicPaste(event)" placeholder="Paste here..."></textarea>
+                      <span class="sync-icon-large">⚡</span>
+                      <p class="sync-instruction">
+                        2. <b>Ctrl+A</b> then <b>Ctrl+C</b> on your profile,<br>
+                        then <b>Ctrl+V</b> inside this box.
+                      </p>
+                    </div>
+                  </div>          </div>
       <div class="connector-input-section" id="quick-input-tiktok">
         <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">TikTok Profile</label>
         <div class="connector-input-wrapper">
