@@ -11,10 +11,16 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
+        "npm:@google/generative-ai@~0.24.1",
+        "npm:bcryptjs@^3.0.3",
         "npm:body-parser@^2.2.1",
+        "npm:dotenv@^17.2.3",
         "npm:express@^5.2.1",
+        "npm:google-auth-library@^10.5.0",
+        "npm:googleapis@^170.1.0",
         "npm:jsonwebtoken@^9.0.3",
-        "npm:node-fetch@^2.7.0"
+        "npm:node-fetch@^2.7.0",
+        "npm:pg@^8.17.1"
       ]
     }
   }
