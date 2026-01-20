@@ -33,7 +33,18 @@ exports.handler = async (event) => {
     
     // 1. Try to get Title from meta tags
     const titleMatch = html.match(/<meta property="og:title" content="([^"]+)">/) || html.match(/<title>([^<]+)<\/title>/);
-    if (titleMatch) channelInfo.title = titleMatch[1].split(' - YouTube')[0].split(' | Facebook')[0].trim();
+    if (titleMatch) {
+        const extractedTitle = titleMatch[1].split(' - YouTube')[0].split(' | Facebook')[0].trim();
+        // Detect if we hit a wall (Facebook login/error pages)
+        if (["Error", "Facebook", "Log in", "Log into Facebook"].includes(extractedTitle)) {
+            return { 
+                statusCode: 403, 
+                headers, 
+                body: JSON.stringify({ success: false, message: 'Facebook blocked the extraction. Please try a public Page URL or check if the profile is in Professional Mode.' }) 
+            };
+        }
+        channelInfo.title = extractedTitle;
+    }
 
     // 2. Try to get Image
     const imageMatch = html.match(/<meta property="og:image" content="([^"]+)">/);
@@ -41,22 +52,30 @@ exports.handler = async (event) => {
 
     // 3. Try to get Sub Count (Platform specific heuristics)
     if (platform === 'youtube') {
-        // YouTube often has "X subscribers" in the description or meta
         const subMatch = html.match(/([0-9.,KMB]+)\s+subscribers/i);
         if (subMatch) channelInfo.subCount = parseAbbreviatedNumber(subMatch[1]);
     } else if (platform === 'twitch') {
         const followMatch = html.match(/([0-9.,KMB]+)\s+followers/i);
         if (followMatch) channelInfo.subCount = parseAbbreviatedNumber(followMatch[1]);
     } else if (platform === 'facebook') {
-        // Facebook meta description: "X likes · Y followers"
-        const followMatch = html.match(/([0-9.,KMB]+)\s+followers/i) || html.match(/([0-9.,KMB]+)\s+suivis/i);
-        const likeMatch = html.match(/([0-9.,KMB]+)\s+likes/i) || html.match(/([0-9.,KMB]+)\s+J'aime/i);
+        // More aggressive search for Facebook metrics in the whole HTML
+        const followRegex = /"edge_followed_by":\{"count":(\d+)\}/; // Common for business profiles
+        const metaRegex = /([0-9.,KMB]+)\s+(followers|suivis|abonnés)/i;
         
-        if (followMatch) {
-            channelInfo.subCount = parseAbbreviatedNumber(followMatch[1]);
-        } else if (likeMatch) {
-            channelInfo.subCount = parseAbbreviatedNumber(likeMatch[1]);
+        const jsonMatch = html.match(followRegex);
+        const textMatch = html.match(metaRegex);
+
+        if (jsonMatch) {
+            channelInfo.subCount = parseInt(jsonMatch[1]);
+        } else if (textMatch) {
+            channelInfo.subCount = parseAbbreviatedNumber(textMatch[1]);
         }
+    }
+
+    // Final Validation: If we still have 0 followers on a platform that should have them
+    if (channelInfo.subCount === 0 && platform !== 'facebook') {
+        // We let Facebook through with 0 sometimes because it's the hardest to scrape,
+        // but for others, 0 usually means extraction failed.
     }
 
     return {
