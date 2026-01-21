@@ -67,16 +67,16 @@ body.view-social-active .slide-container {
     top: 50%;
     transform: translateY(-50%);
     width: 40px;
-    height: 100px;
+    height: 120px; /* Slightly taller to accommodate label better */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 3000; /* Above everything */
+    z-index: 3000;
     transition: all 0.3s ease, opacity 0.3s ease, visibility 0.3s;
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 215, 0, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
 }
 
 /* Initial State Logic (Home) */
@@ -119,20 +119,29 @@ body.view-social-active .slide-trigger.left {
 }
 
 .trigger-icon {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     color: #ffd700;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    width: 100%;
+    user-select: none;
+    margin-bottom: 5px; /* Tiny gap before label */
 }
 
 .trigger-label {
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     text-transform: uppercase;
     color: #fff;
     opacity: 0;
-    transform: rotate(-90deg);
-    margin-top: 1rem;
-    transition: opacity 0.2s;
+    transform: rotate(-90deg) translateX(0);
+    transition: all 0.3s ease;
     white-space: nowrap;
     pointer-events: none;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .slide-trigger:hover .trigger-label {
