@@ -5,38 +5,39 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  padding: 2rem 1rem; /* Reduced from 6rem */
-  gap: 2rem; /* Reduced from 3rem */
+  min-height: 60vh; /* Adjusted from 100vh since header/intro take space */
+  padding: 2rem 1rem;
+  gap: 2rem;
 }
 
 /* Intro Card (Glassmorphism) */
 .intro-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 133, 15, 0.15);
-  padding: 2.5rem;
-  border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(212, 133, 15, 0.15);
+  padding: 1.5rem 1rem; /* Further Reduced */
+  /* Remove border-radius and box-shadow to make it flat/integrated */
+  border-radius: 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  max-width: 800px;
   width: 100%;
   text-align: center;
   position: relative;
   overflow: hidden;
+  margin-top: 0; /* Ensure no gap from header if possible */
 }
 
 .intro-card .accent-bar {
-  height: 4px;
-  width: 60px;
+  height: 3px; /* Thinner */
+  width: 40px; /* Smaller */
   background: linear-gradient(90deg, #ffd700, #ff8c00);
   border-radius: 2px;
-  margin: 0 auto 1.5rem auto;
+  margin: 0 auto 0.5rem auto; /* Reduced margin */
 }
 
 .intro-card h1 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
+  font-size: 1.5rem; /* Smaller */
+  margin-bottom: 0.5rem; /* Reduced */
   background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -46,9 +47,11 @@ main {
 
 .intro-text {
   color: #e4e4e7;
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 0.95rem; /* Smaller */
+  line-height: 1.4;
   opacity: 0.9;
+  max-width: 800px; /* Keep text contained */
+  margin: 0 auto;
 }
 
 /* Hub Role Selector (The Two Pills) */
@@ -63,11 +66,11 @@ main {
 
 .role-pill {
   flex: 1;
-  min-width: 300px;
+  min-width: 260px; /* Reduced from 300px */
   background: rgba(10, 10, 10, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 3rem 2rem;
+  border-radius: 16px; /* Reduced from 20px */
+  padding: 2rem 1.5rem; /* Reduced from 3rem 2rem */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -76,7 +79,7 @@ main {
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
   overflow: hidden;
-  gap: 1.5rem;
+  gap: 1rem; /* Reduced from 1.5rem */
 }
 
 .role-pill:hover {
@@ -87,24 +90,24 @@ main {
 }
 
 .role-icon {
-  font-size: 4rem;
-  margin-bottom: 0.5rem;
+  font-size: 2.5rem; /* Reduced from 4rem */
+  margin-bottom: 0.25rem;
   filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
   transition: transform 0.3s ease;
 }
 
 .role-content h2 {
-  font-size: 1.8rem;
+  font-size: 1.4rem; /* Reduced from 1.8rem */
   color: #fff;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+  margin-bottom: 0.25rem;
+  font-weight: 800;
 }
 
 .role-pill:hover .role-content h2 { color: #ffd700; }
 
 .role-content p {
   color: #a1a1aa;
-  font-size: 1rem;
+  font-size: 0.9rem; /* Reduced from 1rem */
   line-height: 1.4;
 }
 
@@ -169,5 +172,10 @@ main {
     flex-direction: row;
     text-align: left;
     align-items: center;
+  }
+  
+  .intro-card {
+    margin-top: 60px; /* Offset for fixed mobile header */
+    padding: 1rem;
   }
 }
