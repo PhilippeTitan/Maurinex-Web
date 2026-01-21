@@ -37,15 +37,15 @@ body.view-social-active .slide-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start; /* Changed from center to flex-start */
-    padding-top: 120px; /* Increased top padding to define starting position */
+    justify-content: flex-start;
+    padding-top: 80px; /* Reduced from 120px */
     box-sizing: border-box;
 }
 
 /* OVERRIDE SOCIAL CSS LEAK */
 .page-index main {
     padding: 0 !important;
-    min-height: auto !important;
+    min-height: initial !important;
 }
 
 /* CONTENT WRAPPERS */
@@ -56,7 +56,7 @@ body.view-social-active .slide-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 2rem;
     box-sizing: border-box;
 }
@@ -66,15 +66,15 @@ body.view-social-active .slide-container {
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
-    width: 40px;
-    height: 120px; /* Slightly taller to accommodate label better */
+    width: 36px;
+    height: 80px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 3000;
     transition: all 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 215, 0, 0.2);
 }
@@ -119,33 +119,19 @@ body.view-social-active .slide-trigger.left {
 }
 
 .trigger-icon {
-    font-size: 1.8rem;
     color: #ffd700;
-    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 30px;
-    width: 100%;
+    width: 24px;
+    height: 24px;
+    -webkit-user-select: none;
     user-select: none;
-    margin-bottom: 5px; /* Tiny gap before label */
 }
 
-.trigger-label {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    color: #fff;
-    opacity: 0;
-    transform: rotate(-90deg) translateX(0);
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    pointer-events: none;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.slide-trigger:hover .trigger-label {
-    opacity: 1;
+.trigger-icon svg {
+    width: 100%;
+    height: 100%;
 }
 
 /* LANDING PAGE STYLES */
@@ -195,6 +181,7 @@ h1 {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;

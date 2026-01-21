@@ -3,17 +3,11 @@
 
 // Slide Mechanism
 function slideToSocial() {
-  const container = document.getElementById('slideContainer');
-  if (container) {
-    container.classList.add('slide-active');
-  }
+  document.body.classList.add('view-social-active');
 }
 
 function slideToMain() {
-  const container = document.getElementById('slideContainer');
-  if (container) {
-    container.classList.remove('slide-active');
-  }
+  document.body.classList.remove('view-social-active');
 }
 
 // Ensure global access for onclick attributes
