@@ -6,8 +6,8 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 6rem 1rem;
-  gap: 3rem;
+  padding: 2rem 1rem; /* Reduced from 6rem */
+  gap: 2rem; /* Reduced from 3rem */
 }
 
 /* Intro Card (Glassmorphism) */
