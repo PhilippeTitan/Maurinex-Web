@@ -13,18 +13,18 @@ main {
 /* Intro Card (Glassmorphism) */
 .intro-card {
   background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(212, 133, 15, 0.15);
-  padding: 1.5rem 1rem; /* Further Reduced */
-  /* Remove border-radius and box-shadow to make it flat/integrated */
-  border-radius: 0;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); 
+  border: 1px solid rgba(212, 133, 15, 0.15); /* Restore border */
+  padding: 1.5rem 2rem; /* Adjusted padding */
+  border-radius: 24px; /* Restore rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  width: 100%;
+  max-width: 900px; /* Constrain width */
+  width: 95%; /* Responsive width */
   text-align: center;
   position: relative;
   overflow: hidden;
-  margin-top: 0; /* Ensure no gap from header if possible */
+  margin: 0 auto 2rem auto; /* Added 2rem bottom margin */
 }
 
 .intro-card .accent-bar {
