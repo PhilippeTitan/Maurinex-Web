@@ -62,17 +62,6 @@ body.view-social-active #appMain {
     display: block; 
 }
 
-.home-page-wrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    will-change: filter, transform;
-    transform: translateZ(0); /* Hardware Acceleration */
-    z-index: 1;
-}
-
 .background-image {
     position: absolute;
     top: 0;
@@ -80,13 +69,13 @@ body.view-social-active #appMain {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: -1;
-    opacity: 0.28; /* Default site opacity */
-    filter: blur(12px); /* Default site blur */
+    z-index: 0;
+    opacity: 1; /* Keep it clear */
+    filter: blur(0px);
 }
 
 .scroll-view.home-scroll .initial-view-content {
-    position: absolute; /* Absolute within wrapper */
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -96,8 +85,10 @@ body.view-social-active #appMain {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: transparent; /* Transparent to show image */
-    z-index: 2;
+    background: transparent; 
+    z-index: 1;
+    will-change: filter, transform;
+    transform: translateZ(0); /* Hardware Acceleration */
 }
 
 /* SCROLL EFFECT STYLES */

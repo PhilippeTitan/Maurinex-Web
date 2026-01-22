@@ -67,25 +67,25 @@
             <div class="scroll-section" id="scrollSection">
                 <div class="sticky-container">
                     
-                    <!-- THE HOME PAGE CONTENT (Background + Content) -->
-                    <div class="home-page-wrapper" id="homePageWrapper">
-                        <img src="assets/img/download (5).jfif" class="background-image" alt="">
-                        <div class="initial-view-content">
-                            <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions" class="pre-animate animate-in">
-                                <span class="h1-brand" aria-hidden="true">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
-                            </h1>
-                            <div class="scroll-fade-section" id="section-lead">
-                                <p class="fade-text" data-i18n="main.lead">Services That Reflect</p>
-                            </div>
-                            
-                            <button class="cta-button" onclick="openContactModal()">
-                                <span class="cta-text" data-i18n="home.cta">Get in Touch</span>
-                            </button>
-                            <div class="scroll-hint">Scroll to Explore</div>
+                    <!-- LAYER 0: Background Image (Static/Clear) -->
+                    <img src="assets/img/download (5).jfif" class="background-image" alt="">
+
+                    <!-- LAYER 1: Home Page Elements (The ones that blur) -->
+                    <div class="initial-view-content" id="homeElements">
+                        <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions" class="pre-animate animate-in">
+                            <span class="h1-brand" aria-hidden="true">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
+                        </h1>
+                        <div class="scroll-fade-section" id="section-lead">
+                            <p class="fade-text" data-i18n="main.lead">Services That Reflect</p>
                         </div>
+                        
+                        <button class="cta-button" onclick="openContactModal()">
+                            <span class="cta-text" data-i18n="home.cta">Get in Touch</span>
+                        </button>
+                        <div class="scroll-hint">Scroll to Explore</div>
                     </div>
 
-                    <!-- OVERLAY TEXT -->
+                    <!-- LAYER 2: Overlay About Text -->
                     <div class="content-overlay">
                         <div class="text-content" id="scrollText">
                             <!-- Spacer Top: Text starts below viewport -->

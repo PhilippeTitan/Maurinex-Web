@@ -113,11 +113,11 @@ function handleAccountNavigation() {
 document.addEventListener('DOMContentLoaded', () => {
     const homeScroll = document.getElementById('homeScroll');
     const scrollSection = document.getElementById('scrollSection');
-    // Changed: Target the wrapper containing Image + Content
-    const scrollBackground = document.getElementById('homePageWrapper'); 
+    // Target only the elements (Maurinex text, etc), not the background image
+    const homeElements = document.getElementById('homeElements'); 
     const scrollText = document.getElementById('scrollText');
 
-    if (homeScroll && scrollSection && scrollBackground && scrollText) {
+    if (homeScroll && scrollSection && homeElements && scrollText) {
         homeScroll.addEventListener('scroll', () => {
             const sectionRect = scrollSection.getBoundingClientRect();
             const sectionTop = sectionRect.top;
@@ -127,39 +127,43 @@ document.addEventListener('DOMContentLoaded', () => {
             // Calculate progress (0 when section hits top, 1 when section finishes)
             let scrollProgress = -sectionTop / (sectionHeight - windowHeight);
             
-            // Clamp progress and handle boundaries
+            // Reversibility: Clamp and handle boundaries
             if (scrollProgress < 0) {
-                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
+                homeElements.style.filter = `blur(0px) brightness(1)`;
                 scrollText.style.transform = `translateY(0vh)`;
                 return;
             }
             if (scrollProgress > 1) {
-                scrollBackground.style.filter = `blur(0px) brightness(1)`;
+                homeElements.style.filter = `blur(0px) brightness(1)`;
                 scrollText.style.transform = `translateY(-300vh)`;
                 return;
             }
 
-            // Phase 1: Stay blurred (0 - 0.15)
+            // Phase 1: Blur Elements (0 - 0.15)
             if (scrollProgress <= 0.15) {
-                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
+                const p = scrollProgress / 0.15;
+                const blur = p * 10;
+                const brightness = 1 - (p * 0.6);
+                
+                homeElements.style.filter = `blur(${blur}px) brightness(${brightness})`;
                 scrollText.style.transform = `translateY(0vh)`;
             } 
-            // Phase 2: Scroll Text (0.15 - 0.85)
+            // Phase 2: Scroll About Text (0.15 - 0.85)
             else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
-                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
+                homeElements.style.filter = `blur(10px) brightness(0.4)`;
                 
                 const p = (scrollProgress - 0.15) / 0.70;
                 const translateY = -(p * 300); // 0 to -300vh
                 
                 scrollText.style.transform = `translateY(${translateY}vh)`;
             }
-            // Phase 3: Unblur & Reveal (0.85 - 1.0)
+            // Phase 3: Unblur Elements (0.85 - 1.0)
             else {
                 const p = (scrollProgress - 0.85) / 0.15;
-                const blur = 12 * (1 - p);
-                const brightness = 0.28 + (p * 0.72);
+                const blur = 10 * (1 - p);
+                const brightness = 0.4 + (p * 0.6);
                 
-                scrollBackground.style.filter = `blur(${blur}px) brightness(${brightness})`;
+                homeElements.style.filter = `blur(${blur}px) brightness(${brightness})`;
                 scrollText.style.transform = `translateY(-300vh)`;
             }
         });
