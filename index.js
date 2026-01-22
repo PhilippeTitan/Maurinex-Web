@@ -136,6 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
                 scrollText.style.transform = `translateY(0vh)`;
+                scrollText.style.filter = `blur(0px)`;
+                scrollText.style.opacity = 0;
                 return;
             }
             if (scrollProgress > 1) {
@@ -147,41 +149,59 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Phase 1: Blur & Dim Elements + Header + BG (0 - 0.15)
-            if (scrollProgress <= 0.15) {
-                const p = scrollProgress / 0.15;
-                const blur = p * 10;
-                const brightness = 1 - (p * 0.6);
+            // Phase 1: Quick Blur BG (0 - 0.05)
+            if (scrollProgress <= 0.05) {
+                const p = scrollProgress / 0.05;
+                const blur = p * 12;
+                const brightness = 1 - (p * 0.72);
                 const filter = `blur(${blur}px) brightness(${brightness})`;
                 
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
+                
                 scrollText.style.transform = `translateY(0vh)`;
+                scrollText.style.filter = `blur(10px)`;
+                scrollText.style.opacity = 0;
             } 
-            // Phase 2: Scroll About Text (0.15 - 0.85)
-            else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
-                const filter = `blur(10px) brightness(0.4)`;
+            // Phase 2: Scroll Text + Quick Text Blur (0.05 - 0.95)
+            else if (scrollProgress > 0.05 && scrollProgress <= 0.95) {
+                const filter = `blur(12px) brightness(0.28)`;
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
                 
-                const p = (scrollProgress - 0.15) / 0.70;
+                const p = (scrollProgress - 0.05) / 0.90;
                 const translateY = -(p * 300); // 0 to -300vh
                 
+                // Quick text blur in/out at edges of its own phase
+                let textBlur = 0;
+                let textOpacity = 1;
+                if (p < 0.1) {
+                    textBlur = 10 * (1 - (p / 0.1));
+                    textOpacity = p / 0.1;
+                } else if (p > 0.9) {
+                    textBlur = 10 * ((p - 0.9) / 0.1);
+                    textOpacity = 1 - ((p - 0.9) / 0.1);
+                }
+
                 scrollText.style.transform = `translateY(${translateY}vh)`;
+                scrollText.style.filter = `blur(${textBlur}px)`;
+                scrollText.style.opacity = textOpacity;
             }
-            // Phase 3: Unblur & Restore (0.85 - 1.0)
+            // Phase 3: Quick Unblur BG (0.95 - 1.0)
             else {
-                const p = (scrollProgress - 0.85) / 0.15;
-                const blur = 10 * (1 - p);
-                const brightness = 0.4 + (p * 0.6);
+                const p = (scrollProgress - 0.95) / 0.05;
+                const blur = 12 * (1 - p);
+                const brightness = 0.28 + (p * 0.72);
                 const filter = `blur(${blur}px) brightness(${brightness})`;
                 
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
+                
                 scrollText.style.transform = `translateY(-300vh)`;
+                scrollText.style.opacity = 0;
             }
         });
     }
