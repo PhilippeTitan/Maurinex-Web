@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Clamp progress and handle boundaries
             if (scrollProgress < 0) {
-                scrollBackground.style.filter = `blur(0px) brightness(1)`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 scrollText.style.transform = `translateY(0vh)`;
                 return;
             }
@@ -139,29 +139,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Phase 1: Blur & Darken (0 - 0.15)
+            // Phase 1: Stay blurred (0 - 0.15)
             if (scrollProgress <= 0.15) {
-                const p = scrollProgress / 0.15;
-                const blur = p * 10;
-                const brightness = 1 - (p * 0.6);
-                
-                scrollBackground.style.filter = `blur(${blur}px) brightness(${brightness})`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 scrollText.style.transform = `translateY(0vh)`;
             } 
             // Phase 2: Scroll Text (0.15 - 0.85)
             else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
-                scrollBackground.style.filter = `blur(10px) brightness(0.4)`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 
                 const p = (scrollProgress - 0.15) / 0.70;
                 const translateY = -(p * 300); // 0 to -300vh
                 
                 scrollText.style.transform = `translateY(${translateY}vh)`;
             }
-            // Phase 3: Unblur & Lighten (0.85 - 1.0)
+            // Phase 3: Unblur & Reveal (0.85 - 1.0)
             else {
                 const p = (scrollProgress - 0.85) / 0.15;
-                const blur = 10 * (1 - p);
-                const brightness = 0.4 + (p * 0.6);
+                const blur = 12 * (1 - p);
+                const brightness = 0.28 + (p * 0.72);
                 
                 scrollBackground.style.filter = `blur(${blur}px) brightness(${brightness})`;
                 scrollText.style.transform = `translateY(-300vh)`;

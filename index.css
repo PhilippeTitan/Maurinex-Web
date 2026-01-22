@@ -81,8 +81,8 @@ body.view-social-active #appMain {
     height: 100%;
     object-fit: cover;
     z-index: -1;
-    opacity: 1;
-    filter: blur(0px);
+    opacity: 0.28; /* Default site opacity */
+    filter: blur(12px); /* Default site blur */
 }
 
 .scroll-view.home-scroll .initial-view-content {
