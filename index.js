@@ -113,9 +113,10 @@ function handleAccountNavigation() {
 document.addEventListener('DOMContentLoaded', () => {
     const homeScroll = document.getElementById('homeScroll');
     const scrollSection = document.getElementById('scrollSection');
-    // Target both the home elements and the fixed header
+    // Target home elements, fixed header, and background image
     const homeElements = document.getElementById('homeElements'); 
     const siteHeader = document.querySelector('.site-header');
+    const backgroundImage = document.querySelector('.background-image');
     const scrollText = document.getElementById('scrollText');
 
     if (homeScroll && scrollSection && homeElements && scrollText) {
@@ -133,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const filter = `blur(0px) brightness(1)`;
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
+                if (backgroundImage) backgroundImage.style.filter = filter;
                 scrollText.style.transform = `translateY(0vh)`;
                 return;
             }
@@ -140,11 +142,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const filter = `blur(0px) brightness(1)`;
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
+                if (backgroundImage) backgroundImage.style.filter = filter;
                 scrollText.style.transform = `translateY(-300vh)`;
                 return;
             }
 
-            // Phase 1: Blur & Dim Elements + Header (0 - 0.15)
+            // Phase 1: Blur & Dim Elements + Header + BG (0 - 0.15)
             if (scrollProgress <= 0.15) {
                 const p = scrollProgress / 0.15;
                 const blur = p * 10;
@@ -153,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
+                if (backgroundImage) backgroundImage.style.filter = filter;
                 scrollText.style.transform = `translateY(0vh)`;
             } 
             // Phase 2: Scroll About Text (0.15 - 0.85)
@@ -160,13 +164,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 const filter = `blur(10px) brightness(0.4)`;
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
+                if (backgroundImage) backgroundImage.style.filter = filter;
                 
                 const p = (scrollProgress - 0.15) / 0.70;
                 const translateY = -(p * 300); // 0 to -300vh
                 
                 scrollText.style.transform = `translateY(${translateY}vh)`;
             }
-            // Phase 3: Unblur & Restore Elements + Header (0.85 - 1.0)
+            // Phase 3: Unblur & Restore (0.85 - 1.0)
             else {
                 const p = (scrollProgress - 0.85) / 0.15;
                 const blur = 10 * (1 - p);
@@ -175,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
+                if (backgroundImage) backgroundImage.style.filter = filter;
                 scrollText.style.transform = `translateY(-300vh)`;
             }
         });

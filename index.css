@@ -73,6 +73,7 @@ body.view-social-active #appMain {
     z-index: 0;
     opacity: 1; /* Keep it clear */
     filter: blur(0px);
+    will-change: filter;
 }
 
 .scroll-view.home-scroll .initial-view-content {
