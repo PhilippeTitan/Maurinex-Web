@@ -18,9 +18,16 @@ async function loadMyChannels() {
         if (data.success) {
             renderChannelGrid(data.channels);
         }
+        hideLoader();
     } catch (err) {
         console.error('Fetch error:', err);
+        hideLoader();
     }
+}
+
+function hideLoader() {
+    const loader = document.getElementById('loadingOverlay');
+    if (loader) loader.classList.add('fade-out');
 }
 
 function renderChannelGrid(channels) {

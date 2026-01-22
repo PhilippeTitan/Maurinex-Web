@@ -15,37 +15,85 @@
   flex-direction: column;
 }
 
+/* 0. Loading Screen */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.loading-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loader-content p {
+  color: #ffd700;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  animation: loaderPulse 1.5s infinite ease-in-out;
+}
+
+.loader-hexagon {
+  width: 60px;
+  height: 60px;
+  background: transparent;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 2px solid #ffd700;
+  position: relative;
+  animation: loaderRotate 2s infinite linear;
+}
+
+.loader-hexagon::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  background: #ffd700;
+  clip-path: inherit;
+  opacity: 0.3;
+  animation: loaderPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes loaderRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
 /* 1. Header & Banner */
 .studio-header {
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(10, 10, 10, 0.85);
   border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-}
-
-.banner-area {
-  height: 220px;
-  width: 100%;
-  background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-}
-
-.banner-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+  backdrop-filter: blur(20px);
 }
 
 .identity-row {
   display: flex;
-  padding: 0 4rem;
-  margin-top: -40px; /* Overlap effect */
+  padding: 3rem 4rem 2rem 4rem;
   gap: 2rem;
   align-items: flex-end;
-  padding-bottom: 2rem;
+  width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .avatar-overlap {
@@ -54,30 +102,47 @@
 }
 
 .avatar-hexagon-wrapper {
-  width: 160px;
-  height: 160px;
-  background: linear-gradient(135deg, #ffd700, #ff8c00);
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-  padding: 4px;
-}
-
-.avatar-hexagon {
-  width: 100%;
-  height: 100%;
-  background: #0a0a0a;
-  clip-path: inherit;
+  position: relative;
+  width: 120px; /* Reduced from 160px */
+  height: 120px;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 4rem;
+  overflow: hidden;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.avatar-hexagon-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+  animation: langRotate 3s linear infinite;
+  z-index: 1;
+}
+
+.avatar-hexagon {
+  position: absolute;
+  inset: 3px; /* Slightly thinner border */
+  background: #0a0a0a;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem; /* Scaled down */
   font-weight: 900;
   color: #ffd700;
+  z-index: 2;
+  overflow: hidden;
 }
 
 .avatar-image-fill {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* Ensures aspect ratio is kept */
+  object-position: center;
+  display: block;
 }
 
 .identity-info {
@@ -146,12 +211,13 @@
 }
 
 .studio-btn.primary {
-  background: #fff;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
   color: #000;
 }
 
 .studio-btn.primary:hover {
-  background: #ffd700;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 133, 15, 0.4);
 }
 
 .studio-btn.secondary {
@@ -168,21 +234,22 @@
 .studio-tabs {
   padding: 0 4rem;
   display: flex;
-  gap: 2rem;
-  border-top: 1px solid rgba(255,255,255,0.05);
+  gap: 3rem;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
 }
 
 .tab-link {
   background: none;
   border: none;
   color: #a1a1aa;
-  padding: 1rem 0;
+  padding: 1.2rem 0;
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.85rem;
   cursor: pointer;
   position: relative;
   transition: 0.3s;
+  letter-spacing: 1px;
 }
 
 .tab-link:hover {
@@ -205,8 +272,18 @@
 }
 
 /* 3. Content Area */
+.studio-main-board {
+    margin: 2rem 4rem;
+    background: #000000; /* Deep black board */
+    border-radius: 40px; /* Much softer, less 'sharp' casing */
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    min-height: 500px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+    overflow: hidden;
+}
+
 .studio-content {
-  padding: 3rem 4rem;
+  padding: 3rem;
 }
 
 .tab-content {
@@ -342,11 +419,66 @@
 .reach-lbl { font-size: 0.65rem; text-transform: uppercase; color: #71717a; letter-spacing: 1px; }
 
 /* Settings Styles */
+.settings-container {
+  max-width: 800px;
+  width: 100%;
+  padding: 3rem;
+  border-radius: 24px;
+  background: rgba(10, 10, 10, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.settings-container h2 {
+  margin-bottom: 2.5rem;
+  color: #fff;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.edit-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+.edit-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.edit-form label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #71717a;
+}
+
+.edit-form input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.edit-form input:focus {
+    outline: none;
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(212, 133, 15, 0.1);
+}
+
 .settings-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
     border-top: 1px solid rgba(255,255,255,0.05);
     padding-top: 2rem;
 }
@@ -355,6 +487,22 @@
     font-size: 0.8rem;
     color: #71717a;
     font-style: italic;
+}
+
+.delete-account-btn {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.delete-account-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
 }
 
 /* Modal Overlay */
@@ -405,7 +553,16 @@
 .connector-quick-tabs button { aspect-ratio: 1; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
 .connector-quick-tabs button.active { background: rgba(212, 133, 15, 0.1); border-color: #ffd700; }
 .connector-quick-tabs button img { width: 24px; height: 24px; opacity: 0.5; filter: grayscale(1); }
-.connector-quick-tabs button.active img { opacity: 1; filter: none; }
+.connector-quick-tabs button.active img,
+.connector-quick-tabs button.platform-connected img { 
+    opacity: 1; 
+    filter: none; 
+}
+
+.connector-quick-tabs button.platform-connected {
+    background: rgba(255, 255, 255, 0.05);
+    border-width: 2px;
+}
 
 .connector-input-section { display: none; }
 .connector-input-section.active { display: block; }

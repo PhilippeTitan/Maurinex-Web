@@ -13,9 +13,16 @@ async function loadAllChannels() {
         if (data.success) {
             renderAllChannels(data.channels);
         }
+        hideLoader();
     } catch (err) {
         console.error('Fetch error:', err);
+        hideLoader();
     }
+}
+
+function hideLoader() {
+    const loader = document.getElementById('loadingOverlay');
+    if (loader) loader.classList.add('fade-out');
 }
 
 function renderAllChannels(channels) {

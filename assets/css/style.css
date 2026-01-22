@@ -50,14 +50,14 @@
 
 html { 
   overflow-x: hidden; 
-  overflow-y: scroll; /* Force HTML to be the scroll container */
-  scrollbar-width: none; /* Hide scrollbar for Firefox */
-  -ms-overflow-style: none; /* Hide scrollbar for IE/Edge */
+  overflow-y: scroll; 
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
 }
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #050505; /* Solid base */
+  background: transparent !important;
   color: #f5f5f5;
   min-height: 100vh;
   display: flex;
@@ -76,10 +76,33 @@ body {
     width: 100vw;
     height: 100vh;
     object-fit: cover;
-    z-index: -1; /* Behind everything */
-    opacity: 1;
-    filter: blur(0px);
-    will-change: filter;
+    z-index: -5; /* Moved to -5 */
+    opacity: 1; 
+    filter: brightness(1.5); /* Brighten to reveal ripple detail */
+}
+
+/* LIQUID GLASS OVERLAY (Floats ON TOP of image) */
+#liquid-canvas, #liquid-canvas-2 {
+    position: fixed;
+    inset: 0;
+    z-index: -4; /* Stays ON TOP of the image (-5) */
+    background: transparent;
+    pointer-events: none;
+    display: block !important;
+    mix-blend-mode: overlay; 
+    opacity: 0.5; /* Increased opacity for more pop */
+}
+
+/* Cleanup old layers */
+#starfield, #studioBg, .gradient-overlay, #generative-canvas, .ui { display: none !important; }
+#liquid-canvas::after {
+    display: none; /* Removed redundant overlay */
+}
+
+@keyframes BackgroundGradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
 }
 
 body.page-loaded {
@@ -592,11 +615,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url("/assets/img/download (5).jfif"); 
-  background-repeat: no-repeat;
-  background-position: center 55%;
-  background-size: cover;
-  background-attachment: fixed;
+  background-image: url("/assets/img/download (6).jpg");
   filter: blur(12px) saturate(0.9);
   transform: scale(1.12); /* Zoom effect for desktop */
   opacity: 0.28;
@@ -608,7 +627,7 @@ body::before {
 @media (max-width: 600px) {
   body::before {
     display: block;
-    background-image: url("/assets/img/download (5).png");
+    background-image: url("/assets/img/download (6).jpg");
     background-repeat: no-repeat;
     background-position: center 55%;
     background-size: cover;

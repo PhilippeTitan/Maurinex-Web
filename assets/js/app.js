@@ -100,16 +100,7 @@
               }
           });
 
-            // ensure brand accents remain wrapped after language changes
-            const brand = document.querySelector('.h1-brand');
-            if (brand && !brand.querySelector('.accent-letter')){
-              // remake the accent spans in-case the brand text was replaced by translation
-              const txt = brand.textContent.trim() || 'Maurinex';
-              const rebuilt = txt.replace(/([aA])/,'<span class="accent-letter">$1</span>').replace(/([iI])/,'<span class="accent-letter">$1</span>');
-              brand.innerHTML = rebuilt;
-            }
-          document.documentElement.lang = (lang==='fr' ? 'fr' : (lang === 'es' ? 'es' : 'en'));
-          setSavedLang(lang); // New language is saved here BEFORE potential reload
+            setSavedLang(lang); // New language is saved here BEFORE potential reload
           const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
           
           // Now, if it's a mobile view and not an initial load after lang change, trigger reload
@@ -281,17 +272,15 @@
         const hero = document.querySelector('h1');
         const mainText = Array.from(document.querySelectorAll('main > *'));
         
-        // Remove pre-animate setup to ensure visibility
-        /* 
-        [logo, hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
-        navLinks.forEach(l => l.classList.add('pre-animate'));
-        mainText.forEach(n => n.classList.add('pre-animate'));
-        */
+    // Remove pre-animate setup for logo to ensure visibility for LCP
+    [hero].forEach(el => { if (el) el.classList.add('pre-animate'); });
+    navLinks.forEach(l => l.classList.add('pre-animate'));
+    mainText.forEach(n => n.classList.add('pre-animate'));
 
-        setTimeout(()=>{ if (logo) logo.classList.add('animate-in'); }, 80);
-        navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
-        setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
-        mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
+    // Trigger animations
+    navLinks.forEach((l,i)=> setTimeout(()=> l.classList.add('animate-in'), 140 + i*70));
+    setTimeout(()=>{ if (hero) hero.classList.add('animate-in'); }, 320);
+    mainText.forEach((n,i)=> setTimeout(()=> n.classList.add('animate-in'), 420 + i*80));
 
         // Add class to body to trigger fade-in after other animations start
         setTimeout(() => {
@@ -382,7 +371,407 @@
 
 // --- Device Class & Page Tracking Helper (Common) ---
 (function(){
+  function initGenerativeArt() {
+    if (document.getElementById('generative-canvas')) return;
+    console.log('--- GENERATIVE ART SYSTEM INITIALIZING ---');
+    
+    const canvas = document.createElement('canvas');
+    canvas.id = 'generative-canvas';
+    document.body.prepend(canvas);
+    
+    const App = {
+      canvas: canvas,
+      ctx: canvas.getContext('2d'),
+      particles: [],
+      grid: [],
+      stepCount: 0,
+      maxPop: 400,
+      lifespan: 800,
+      gridSize: 10,
+      
+      setup() {
+        this.width = this.canvas.width = window.innerWidth;
+        this.height = this.canvas.height = window.innerHeight;
+        this.xC = this.width / 2;
+        this.yC = this.height / 2;
+        
+        // Define a safe grid range
+        const range = 800; 
+        this.grid = [];
+        this.cols = Math.floor((range * 2) / this.gridSize);
+        this.rows = this.cols;
+        
+        let i = 0;
+        for (let ix = 0; ix < this.cols; ix++) {
+          for (let iy = 0; iy < this.rows; iy++) {
+            const xx = -range + ix * this.gridSize;
+            const yy = -range + iy * this.gridSize;
+            const r = Math.sqrt(xx*xx + yy*yy);
+            const r0 = 150;
+            let field = (r < r0) ? (255 / r0 * r) : (255 - Math.min(255, (r - r0)/2));
+            
+            this.grid.push({
+              x: xx, y: yy, 
+              busyAge: 0, 
+              field: field,
+              ix: ix, iy: iy
+            });
+          }
+        }
+        this.ctx.fillStyle = 'black';
+        this.ctx.fillRect(0, 0, this.width, this.height);
+        console.log(`Grid initialized with ${this.grid.length} nodes.`);
+      },
+
+      birth() {
+        const idx = Math.floor(Math.random() * this.grid.length);
+        const spot = this.grid[idx];
+        this.particles.push({
+          x: spot.x, y: spot.y, xLast: spot.x, yLast: spot.y,
+          xSpeed: 0, ySpeed: 0, age: 0, ageSinceStuck: 0,
+          gridIdx: idx,
+          hue: 40 + Math.random() * 10,
+          lum: 50 + Math.random() * 20
+        });
+      },
+
+      move() {
+        for(let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.xLast = p.x; p.yLast = p.y;
+          
+          const spot = this.grid[p.gridIdx];
+          
+          if (Math.random() < 0.5) {
+            // Find neighbors safely
+            const nIdx = [p.gridIdx - 1, p.gridIdx + 1, p.gridIdx - this.rows, p.gridIdx + this.rows];
+            const chaos = 25;
+            let best = spot;
+            let bestVal = spot.field + Math.random() * chaos;
+
+            nIdx.forEach(ni => {
+                if (this.grid[ni]) {
+                    const val = this.grid[ni].field + Math.random() * chaos;
+                    if (val > bestVal && (this.grid[ni].busyAge === 0 || this.grid[ni].busyAge > 10)) {
+                        best = this.grid[ni];
+                        bestVal = val;
+                    }
+                }
+            });
+
+            if (best !== spot) {
+                p.gridIdx = this.grid.indexOf(best);
+                p.ageSinceStuck = 0;
+                best.busyAge = 1;
+            } else {
+                p.ageSinceStuck++;
+            }
+          }
+
+          const dx = p.x - spot.x, dy = p.y - spot.y;
+          p.xSpeed = (p.xSpeed - 8 * dx) * 0.35;
+          p.ySpeed = (p.ySpeed - 8 * dy) * 0.35;
+          p.x += 0.15 * p.xSpeed; p.y += 0.15 * p.ySpeed;
+          p.age++;
+
+          if (p.age > this.lifespan || p.ageSinceStuck > 20) {
+            this.particles.splice(i, 1);
+          }
+        }
+      },
+
+      draw() {
+        this.ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        this.ctx.fillRect(0, 0, this.width, this.height);
+        
+        this.ctx.lineWidth = 1.5;
+        this.particles.forEach(p => {
+          this.ctx.beginPath();
+          this.ctx.strokeStyle = `hsla(${p.hue}, 90%, ${p.lum}%, 0.8)`;
+          this.ctx.moveTo(this.xC + p.xLast, this.yC + p.yLast);
+          this.ctx.lineTo(this.xC + p.x, this.yC + p.y);
+          this.ctx.stroke();
+        });
+      },
+
+      evolve() {
+        this.stepCount++;
+        this.grid.forEach(g => { if(g.busyAge > 0) g.busyAge++; });
+        if (this.particles.length < this.maxPop) this.birth();
+        this.move();
+        this.draw();
+      }
+    };
+
+    App.setup();
+    // Big Bang: Start with many particles
+    for(let b=0; b<100; b++) App.birth();
+
+    window.addEventListener('resize', () => App.setup());
+    const loop = () => { App.evolve(); requestAnimationFrame(loop); };
+    loop();
+  }
+
+  async function initLiquidBackground() {
+    if (document.getElementById('liquid-canvas')) return;
+    
+    // Create 2 Layer Canvases
+    const c1 = document.createElement('canvas'); c1.id = 'liquid-canvas';
+    const c2 = document.createElement('canvas'); c2.id = 'liquid-canvas-2';
+    document.body.prepend(c2);
+    document.body.prepend(c1);
+
+    try {
+        const module = await import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.27/build/backgrounds/liquid1.min.js');
+        const LiquidBackground = module.default;
+        
+        const setupLayer = (canvas) => {
+            const app = LiquidBackground(canvas);
+            app.loadImage('/assets/img/download (6).jpg');
+            app.liquidPlane.material.metalness = 0.4; 
+            app.liquidPlane.material.roughness = 0.2; 
+            app.liquidPlane.material.transparent = true;
+            app.liquidPlane.material.opacity = 0.5;
+            app.liquidPlane.uniforms.displacementScale.value = 10;
+            app.setRain(false);
+        };
+
+        setupLayer(c1);
+        setupLayer(c2);
+    } catch (err) {
+        console.error('Failed to load Liquid Background:', err);
+    }
+  }
+
+  function initStarfield() {
+    if (document.getElementById('starfield')) return;
+    
+    const canvas = document.createElement('canvas');
+    canvas.id = 'starfield';
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    
+    let w, h, fires = [];
+    const count = 60; // Increased count for better visibility
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      if (w === 0 || h === 0) { // Retry if called too early
+          setTimeout(resize, 100);
+          return;
+      }
+    }
+
+    class Firefly {
+      constructor() {
+        this.reset();
+      }
+      reset(fromBottom = false) {
+        this.x = Math.random() * w;
+        this.y = fromBottom ? h + 50 : Math.random() * h;
+        this.size = Math.random() * 3 + 2; // Larger, more visible orbs
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = -0.4 - Math.random() * 0.8; // Faster rising speed
+        this.opacity = 0.2 + Math.random() * 0.5;
+        this.pulse = 0.005 + Math.random() * 0.015;
+        this.color = Math.random() > 0.5 ? '#ffd700' : '#ffffff'; // Mix of Gold and White
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        if (this.y < -50 || this.x < -50 || this.x > w + 50) {
+            this.reset(true);
+        }
+
+        this.opacity += this.pulse;
+        if (this.opacity > 0.9 || this.opacity < 0.2) this.pulse *= -1;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        
+        // Draw main orb
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Enhanced Glow for top-layer visibility
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = this.color;
+        ctx.stroke(); // Add a faint stroke to sharpen the glow
+        
+        ctx.restore();
+      }
+    }
+
+    function setup() {
+      resize();
+      fires = [];
+      for (let i = 0; i < count; i++) fires.push(new Firefly());
+    }
+
+    function animate() {
+      if (w === 0) { // Wait for resize to catch valid dimensions
+          requestAnimationFrame(animate);
+          return;
+      }
+      ctx.clearRect(0, 0, w, h);
+      fires.forEach(f => {
+        f.update();
+        f.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => { resize(); setup(); });
+    setup();
+    animate();
+  }
+
   function updateDeviceClass(){
+    // Background animation - DELAYED for performance
+    if (window.requestIdleCallback) {
+        requestIdleCallback(() => {
+            initLiquidBackground();
+        }, { timeout: 2000 });
+    } else {
+        setTimeout(initLiquidBackground, 2000);
+    }
+    const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
+    if (document.getElementById('starfield')) return;
+    
+    // 1. Inject the CSS Animation Layer
+    const studioBg = document.createElement('div');
+    studioBg.id = 'studioBg';
+    document.body.prepend(studioBg);
+
+    // 2. Inject the Particle Canvas
+    const canvas = document.createElement('canvas');
+    canvas.id = 'starfield';
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext('2d', { alpha: false });
+    
+    let w, h;
+    const gridSize = 36; // Chunky digital resolution
+    const colorPalette = [
+        '#000000', '#000000', '#000000',
+        '#1a0900', '#331400', // Very dark orange transitions
+        '#4d1a00', '#662200', // Burnt orange / Amber
+        '#331400', '#1a0900',
+        '#000000', '#000000', '#000000'
+    ];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    let frame = 0;
+
+    function animate() {
+      const cellW = w / gridSize;
+      const cellH = h / gridSize;
+      
+      const centerRow = gridSize / 2;
+      const centerCol = gridSize / 2;
+
+      for (let row = 0; row < gridSize; row++) {
+        for (let col = 0; col < gridSize; col++) {
+          // Quadrant Directional Math
+          const isTop = row < centerRow;
+          const isLeft = col < centerCol;
+          let offset;
+
+          if (isTop && isLeft) offset = (centerRow - row) + (centerCol - col) + frame;
+          else if (isTop && !isLeft) offset = (centerRow - row) + (col - centerCol) + frame;
+          else if (!isTop && isLeft) offset = (row - centerRow) + (centerCol - col) + frame;
+          else offset = (row - centerRow) + (col - centerCol) + frame;
+
+          const colorIndex = Math.floor(Math.abs(offset)) % colorPalette.length;
+          ctx.fillStyle = colorPalette[colorIndex];
+          ctx.fillRect(col * cellW, row * cellH, cellW + 1, cellH + 1);
+        }
+      }
+      
+      frame += 0.5; // Speed control
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  }
+
+  function initStarfield() {
+    if (document.getElementById('starfield')) return;
+    
+    // Inject Gradient Overlay
+    if(!document.querySelector('.gradient-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'gradient-overlay';
+        document.body.prepend(overlay);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'starfield';
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext('2d', { alpha: false });
+    
+    let w, h;
+    const gridSize = 100;
+    const colorPalette = [
+        '#000000', '#0d0d0d', '#1a1a1a', '#262626', '#333333', '#404040',
+        '#1a0f00', '#2d1a00', '#402600', '#533300', '#664000', '#794d00',
+        '#332200', '#4d3300', '#664400', '#805500', '#996600', '#b37700',
+        '#4d3900', '#664d00', '#806000', '#997300', '#b38600', '#cc9900',
+        '#664400', '#805500', '#996600', '#b37700', '#cc8800', '#d4af37'
+    ];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    let frame = 0;
+    const center = gridSize / 2;
+
+    function animate() {
+      const cellW = w / gridSize;
+      const cellH = h / gridSize;
+
+      for (let row = 0; row < gridSize; row++) {
+        for (let col = 0; col < gridSize; col++) {
+          const isTop = row < center;
+          const isLeft = col < center;
+          let offset;
+
+          // Multi-Directional Math from Snippet
+          if (isTop && isLeft) offset = (center - row) + (center - col) + frame;
+          else if (isTop && !isLeft) offset = (center - row) + (col - center) + frame;
+          else if (!isTop && isLeft) offset = (row - center) + (center - col) + frame;
+          else offset = (row - center) + (col - center) + frame;
+
+          const colorIndex = Math.floor(Math.abs(offset)) % colorPalette.length;
+          ctx.fillStyle = colorPalette[colorIndex];
+          ctx.fillRect(col * cellW, row * cellH, cellW + 1, cellH + 1);
+        }
+      }
+      
+      frame += 0.5; // Smooth speed
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  }
+
+  function updateDeviceClass(){
+    // Background animation
+    initLiquidBackground();
     const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);

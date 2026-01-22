@@ -17,10 +17,11 @@
   <!-- Page Specific Styles -->
   <link rel="stylesheet" href="style.css">
   
-  <link rel="preload" as="image" href="/assets/img/download (5).png" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
 </head>
 <body class="page-profile">
-  <img src="/assets/img/download (5).png" class="background-image" alt="" fetchpriority="high" loading="eager">
+  <img src="/assets/img/download (6).jpg" class="background-image" alt="" fetchpriority="high" loading="eager">
+  <!-- 0. Loading Screen -->
   <!-- Floating background particles -->
   <div class="bg-particles" id="particles"></div>
 
@@ -60,12 +61,8 @@
   </nav>
 
   <main class="profile-studio">
-    <!-- 1. Header Area (Banner + Identity) -->
+    <!-- 1. Header Area (Identity) -->
     <header class="studio-header">
-      <div class="banner-area glass">
-        <div class="banner-overlay"></div>
-      </div>
-      
       <div class="identity-row">
         <div class="avatar-overlap">
           <div class="avatar-hexagon-wrapper">
@@ -90,84 +87,86 @@
         </div>
 
         <div class="header-actions">
-          <button class="studio-btn primary" onclick="switchTab('infrastructure')">Manage Infrastructure</button>
+          <button class="studio-btn primary" onclick="window.location.href='/social-assistance/Hoster/'">Manage Channels</button>
           <button class="studio-btn secondary" onclick="logout()">Logout</button>
         </div>
       </div>
 
       <!-- 2. Tab Navigation -->
       <nav class="studio-tabs">
-        <button class="tab-link active" onclick="switchTab('overview')">Overview</button>
-        <button class="tab-link" onclick="switchTab('channels')">Channels</button>
+        <button class="tab-link active" onclick="switchTab('channels')">Channels</button>
+        <button class="tab-link" onclick="switchTab('overview')">Overview</button>
         <button class="tab-link" onclick="switchTab('settings')">Settings</button>
       </nav>
     </header>
 
     <!-- 3. Dynamic Content Area -->
-    <div class="studio-content">
-      
-      <!-- Tab: Overview -->
-      <section id="overviewTab" class="tab-content active">
-        <div class="overview-grid">
-          <div class="analytics-card glass">
-            <h3>Performance Overview</h3>
-            <div class="chart-placeholder">
-              <div class="placeholder-bar" style="height: 40%"></div>
-              <div class="placeholder-bar" style="height: 70%"></div>
-              <div class="placeholder-bar" style="height: 50%"></div>
-              <div class="placeholder-bar" style="height: 90%"></div>
-              <div class="placeholder-bar" style="height: 60%"></div>
-            </div>
+    <div class="studio-main-board glass">
+      <div class="studio-content">
+        
+        <!-- Tab: Channels (Default Active) -->
+        <section id="channelsTab" class="tab-content active">
+          <div class="section-header">
+            <h2>Owned Channels</h2>
+            <button class="add-node-btn" onclick="openQuickConnector()">+ Add Channel</button>
           </div>
-          
-          <div class="status-card glass">
-            <h3>Account Status</h3>
-            <div class="status-item">
-              <span>Security Uplink</span>
-              <span class="status-tag success">Encrypted</span>
-            </div>
-            <div class="status-item">
-              <span>Node Reputation</span>
-              <span class="status-tag">Elite</span>
-            </div>
+          <div class="channels-grid-studio" id="ownedChannelsList">
+            <div class="no-channels-msg">No active infrastructure found.</div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Tab: Channels -->
-      <section id="channelsTab" class="tab-content">
-        <div class="section-header">
-          <h2>Owned Channels</h2>
-          <button class="add-node-btn" onclick="openQuickConnector()">+ Add Channel</button>
-        </div>
-        <div class="channels-grid-studio" id="ownedChannelsList">
-          <div class="no-channels-msg">No active infrastructure found.</div>
-        </div>
-      </section>
-
-      <!-- Tab: Settings -->
-      <section id="settingsTab" class="tab-content">
-        <div class="settings-container glass">
-          <h2>Account Settings</h2>
-          <form class="edit-form" onsubmit="event.preventDefault()">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Display Name</label>
-                <input type="text" id="editUsername" onblur="saveProfile()" required>
-              </div>
-              <div class="form-group">
-                <label>Communication Uplink (Email)</label>
-                <input type="email" id="editEmail" onblur="saveProfile()" required>
+        <!-- Tab: Overview -->
+        <section id="overviewTab" class="tab-content">
+          <div class="overview-grid">
+            <div class="analytics-card glass">
+              <h3>Performance Overview</h3>
+              <div class="chart-placeholder">
+                <div class="placeholder-bar" style="height: 40%"></div>
+                <div class="placeholder-bar" style="height: 70%"></div>
+                <div class="placeholder-bar" style="height: 50%"></div>
+                <div class="placeholder-bar" style="height: 90%"></div>
+                <div class="placeholder-bar" style="height: 60%"></div>
               </div>
             </div>
-            <div class="settings-footer">
-              <p class="auto-save-hint">Changes are saved automatically on exit.</p>
-              <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
+            
+            <div class="status-card glass">
+              <h3>Account Status</h3>
+              <div class="status-item">
+                <span>Security Uplink</span>
+                <span class="status-tag success">Encrypted</span>
+              </div>
+              <div class="status-item">
+                <span>Node Reputation</span>
+                <span class="status-tag">Elite</span>
+              </div>
             </div>
-          </form>
-        </div>
-      </section>
+          </div>
+        </section>
 
+        <!-- Tab: Settings -->
+        <section id="settingsTab" class="tab-content">
+          <div class="settings-container glass">
+            <h2>Account Settings</h2>
+            <form class="edit-form" onsubmit="event.preventDefault()">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Display Name</label>
+                  <input type="text" id="editUsername" onblur="saveProfile()" required>
+                </div>
+                <div class="form-group">
+                  <label>Communication Uplink (Email)</label>
+                  <input type="email" id="editEmail" onblur="saveProfile()" required>
+                </div>
+              </div>
+              <div class="settings-footer">
+                <p class="auto-save-hint">Changes are saved automatically on exit.</p>
+                <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
     </div>
   </main>
 

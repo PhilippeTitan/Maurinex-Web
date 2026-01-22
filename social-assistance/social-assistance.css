@@ -1,3 +1,67 @@
+/* 0. Loading Screen */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: #050505;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.loading-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loader-content p {
+  color: #ffd700;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  animation: loaderPulse 1.5s infinite ease-in-out;
+}
+
+.loader-hexagon {
+  width: 60px;
+  height: 60px;
+  background: transparent;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 2px solid #ffd700;
+  position: relative;
+  animation: loaderRotate 2s infinite linear;
+}
+
+.loader-hexagon::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  background: #ffd700;
+  clip-path: inherit;
+  opacity: 0.3;
+  animation: loaderPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes loaderRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
 /* Shared Social Assistance Layouts */
 
 main, .dashboard-main {

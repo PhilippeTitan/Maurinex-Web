@@ -18,13 +18,39 @@
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="social-assistance/social-assistance.css">
 
-  <!-- PERFORMANCE: Start downloading background immediately -->
-  <link rel="preload" as="image" href="/assets/img/download (5).png" fetchpriority="high">
+  <style>
+    /* Critical LCP Styles */
+    .background-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -5;
+      filter: brightness(1.5);
+    }
+    .h1-brand {
+      display: block;
+      font-size: clamp(2rem, 8.5vw, 3.2rem);
+      margin-top: 0.2rem;
+      letter-spacing: clamp(1px, 0.8vw, 3px);
+      text-transform: uppercase;
+      font-weight: 700;
+      text-align: center;
+    }
+    .accent-letter {
+      color: #ff4b4b !important;
+    }
+  </style>
+
+  <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/Maurinex_Logo_optimized.jpeg" fetchpriority="high">
 
 </head>
 <body class="page-index">
   <!-- GLOBAL Background Image -->
-  <img src="/assets/img/download (5).png" class="background-image" alt="" fetchpriority="high" loading="eager">
+  <img src="/assets/img/download (6).jpg" class="background-image" alt="" fetchpriority="high" loading="eager">
 
   <!-- HEADER OUTSIDE SLIDE (Sticky) -->
   <nav class="site-header">
@@ -74,7 +100,7 @@
                     
                     <!-- LAYER 1: Home Page Elements (The ones that blur) -->
                     <div class="initial-view-content" id="homeElements">
-                        <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions" class="pre-animate animate-in">
+                        <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions">
                             <span class="h1-brand" aria-hidden="true">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
                         </h1>
                         <div class="scroll-fade-section" id="section-lead">
@@ -263,10 +289,10 @@
     </div>
   </div>
 
-  <script src="assets/translations/all.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/cart.js"></script>
-  <script src="index.js"></script>
-  <script src="social-assistance/social-assistance.js"></script>
+  <script src="assets/translations/all.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+  <script src="index.js" defer></script>
+  <script src="social-assistance/social-assistance.js" defer></script>
 </body>
 </html>
