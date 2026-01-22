@@ -1,13 +1,22 @@
 /* Shared Social Assistance Layouts */
 
-main {
+main, .dashboard-main {
+  background: transparent !important;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* Ensure top alignment matches index.css */
-  min-height: auto; /* Removed 60vh constraint to shrink container */
-  padding: 1rem; /* Reduced padding */
-  gap: 1rem; /* Reduced gap from 2rem */
+  justify-content: flex-start; 
+  min-height: auto; 
+  width: 100%; /* Ensure container fills viewport width */
+  padding: 0; /* Remove padding that might shrink the header */
+  gap: 1rem; 
+}
+
+.dashboard-content {
+    padding: 2rem 1.5rem;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
 }
 
 /* Intro Card (Glassmorphism) */

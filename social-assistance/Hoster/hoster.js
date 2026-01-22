@@ -95,9 +95,22 @@ function renderChannelGrid(channels) {
 }
 
 window.switchHosterView = (viewId) => {
+    const isEditor = viewId === 'editor';
+    
+    // Toggle Cockpit UI elements
+    const introCard = document.querySelector('.intro-card');
+    const cockpitNav = document.querySelector('.cockpit-nav-integrated');
+    
+    if (introCard) introCard.style.display = isEditor ? 'none' : 'flex';
+    if (cockpitNav) cockpitNav.style.display = isEditor ? 'none' : 'flex';
+
     // Update Pills
-    document.querySelectorAll('.cockpit-nav .nav-pill').forEach(btn => btn.classList.remove('active'));
-    if(event) event.currentTarget.classList.add('active');
+    document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.remove('active');
+        // Match pill to viewId
+        if (viewId === 'management' && btn.textContent.toLowerCase().includes('channels')) btn.classList.add('active');
+        if (viewId === 'requests' && btn.classList.contains('inbox-trigger')) btn.classList.add('active');
+    });
 
     // Update Views
     document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
@@ -105,11 +118,34 @@ window.switchHosterView = (viewId) => {
     if(target) target.classList.add('active');
 };
 
+window.toggleInboxDropdown = (force) => {
+    const dropdown = document.getElementById('inboxDropdown');
+    const trigger = document.querySelector('.inbox-trigger');
+    
+    if (force === false) {
+        dropdown.classList.remove('active');
+        trigger.classList.remove('active');
+        return;
+    }
+    
+    const isActive = dropdown.classList.toggle('active');
+    trigger.classList.toggle('active', isActive);
+};
+
+// Close dropdown on outside click
+document.addEventListener('click', (e) => {
+    const wrapper = document.querySelector('.inbox-dropdown-wrapper');
+    if (wrapper && !wrapper.contains(e.target)) {
+        window.toggleInboxDropdown(false);
+    }
+});
+
 let isCreatingNewChannel = false; 
 
 // Modal Controls
 window.closeModal = (id) => {
-  document.getElementById(id).classList.remove('active');
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('active');
   document.body.style.overflow = '';
   isCreatingNewChannel = false; 
 };
@@ -153,13 +189,17 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
   if (user.avatarUrl) {
       iconBox.innerHTML = `<img src="${user.avatarUrl}" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
   } else {
-      iconBox.textContent = (user.username || 'M').charAt(0).toUpperCase();
+      iconBox.innerHTML = (user.username || 'M').charAt(0).toUpperCase();
       iconBox.style.fontWeight = '900';
       iconBox.style.color = '#ffd700';
+      iconBox.style.display = 'flex';
+      iconBox.style.alignItems = 'center';
+      iconBox.style.justifyContent = 'center';
+      iconBox.style.fontSize = '2rem';
   }
 
-  const modal = document.getElementById('hostConfigModal');
-  modal.dataset.channelId = channelId || "";
+  const dummyModal = document.getElementById('hostConfigModal');
+  dummyModal.dataset.channelId = channelId || "";
   
   // If editing existing, populate inputs
   if (fullData) {
@@ -192,8 +232,9 @@ window.openHosterConfig = (name, icon, owner, acceptedContent, channelId = null,
   }
 
   generateEditableScheduler(fullData ? fullData.slots : null);
-  modal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  
+  // Switch to Editor View
+  switchHosterView('editor');
 };
 
 function createTagElement(text) {

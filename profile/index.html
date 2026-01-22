@@ -16,15 +16,19 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <!-- Page Specific Styles -->
   <link rel="stylesheet" href="style.css">
+  
+  <link rel="preload" as="image" href="/assets/img/download (5).png" fetchpriority="high">
 </head>
 <body class="page-profile">
+  <img src="/assets/img/download (5).png" class="background-image" alt="" fetchpriority="high" loading="eager">
   <!-- Floating background particles -->
   <div class="bg-particles" id="particles"></div>
 
   <!-- Global Header adapted for Profile -->
   <nav class="site-header sticky-header">
-    <div class="brand">
-      <span class="logo">Maurinex</span>
+    <div class="brand"><img src="/assets/img/Maurinex_Logo_optimized.jpeg" alt="Maurinex Logo" class="logo-img" onclick="window.location.href='/'"></div>
+    <div class="site-nav">
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
     </div>
 
     <div class="header-selectors">
@@ -46,7 +50,7 @@
       </div>
 
       <div class="account-selector" id="accountSelector">
-        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
           </svg>
@@ -55,98 +59,184 @@
     </div>
   </nav>
 
-  <main class="profile-container">
-    <div class="profile-card glass">
+  <main class="profile-studio">
+    <!-- 1. Header Area (Banner + Identity) -->
+    <header class="studio-header">
+      <div class="banner-area glass">
+        <div class="banner-overlay"></div>
+      </div>
       
-      <!-- Avatar Section -->
-      <section class="avatar-section">
-        <button class="nav-back-pill abs-left" onclick="window.location.href='/'">← Back</button>
-        <button class="logout-pill abs-right" onclick="logout()" data-i18n="profile.logout">Logout</button>
-
-        <div class="avatar-hexagon-wrapper">
-          <div class="avatar-hexagon" id="userAvatar">
-            <!-- Initial or PFP injected here -->
-            M
+      <div class="identity-row">
+        <div class="avatar-overlap">
+          <div class="avatar-hexagon-wrapper">
+            <div class="avatar-hexagon" id="userAvatar">M</div>
           </div>
         </div>
-        <h1 class="username" id="displayUsername">User</h1>
-        <p class="user-email" id="displayEmail">user@example.com</p>
-      </section>
-
-      <!-- Stats Section -->
-      <section class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-value" id="statBookings">0</div>
-          <div class="stat-label" data-i18n="profile.stat_bookings">Bookings</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statHours">0</div>
-          <div class="stat-label" data-i18n="profile.stat_hours">Hours Streamed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statMemberSince">New</div>
-          <div class="stat-label" data-i18n="profile.stat_member">Member Since</div>
-        </div>
-      </section>
-
-      <!-- Account Info Section -->
-      <section class="info-section" id="infoSection">
-        <h2 class="section-title" data-i18n="profile.account_info">Account Information</h2>
-        <div class="info-grid">
-          <div class="info-item">
-            <div class="info-label" data-i18n="profile.label_username">Username</div>
-            <div class="info-value" id="infoUsername">User</div>
+        
+        <div class="identity-info">
+          <div class="name-row">
+            <h1 id="displayUsername">User</h1>
+            <span class="verified-badge">✓</span>
           </div>
-          <div class="info-item">
-            <div class="info-label" data-i18n="profile.label_email">Email</div>
-            <div class="info-value" id="infoEmail">user@example.com</div>
+          <p class="user-handle" id="displayEmail">user@example.com</p>
+          
+          <div class="quick-stats">
+            <span class="q-stat"><b id="statBookings">0</b> Bookings</span>
+            <span class="stat-dot">•</span>
+            <span class="q-stat"><b id="statHours">0</b> Hours</span>
+            <span class="stat-dot">•</span>
+            <span class="q-stat">Joined <b id="statMemberSince">2026</b></span>
           </div>
-          <div class="info-item">
-            <div class="info-label" data-i18n="profile.label_type">Account Type</div>
-            <div class="info-value">Standard</div>
-          </div>
-          <div class="info-item">
-            <div class="info-label" data-i18n="profile.label_status">Status</div>
-            <div class="info-value">Active</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Edit Profile Form (Hidden by default) -->
-      <section class="form-section" id="editSection" style="display: none;">
-        <div class="edit-toggle">
-          <span class="edit-icon">✏️</span>
-          <span class="edit-text" data-i18n="profile.edit_mode">Edit Mode Active</span>
         </div>
 
-        <form id="editForm" onsubmit="saveProfile(event)">
-          <div class="form-group">
-            <label class="form-label" data-i18n="profile.label_username">Username</label>
-            <input type="text" class="form-input" id="editUsername" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="profile.label_email">Email</label>
-            <input type="email" class="form-input" id="editEmail" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="profile.label_current_pw">Current Password</label>
-            <input type="password" class="form-input" id="currentPassword" placeholder="••••••••">
+        <div class="header-actions">
+          <button class="studio-btn primary" onclick="switchTab('infrastructure')">Manage Infrastructure</button>
+          <button class="studio-btn secondary" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <!-- 2. Tab Navigation -->
+      <nav class="studio-tabs">
+        <button class="tab-link active" onclick="switchTab('overview')">Overview</button>
+        <button class="tab-link" onclick="switchTab('channels')">Channels</button>
+        <button class="tab-link" onclick="switchTab('settings')">Settings</button>
+      </nav>
+    </header>
+
+    <!-- 3. Dynamic Content Area -->
+    <div class="studio-content">
+      
+      <!-- Tab: Overview -->
+      <section id="overviewTab" class="tab-content active">
+        <div class="overview-grid">
+          <div class="analytics-card glass">
+            <h3>Performance Overview</h3>
+            <div class="chart-placeholder">
+              <div class="placeholder-bar" style="height: 40%"></div>
+              <div class="placeholder-bar" style="height: 70%"></div>
+              <div class="placeholder-bar" style="height: 50%"></div>
+              <div class="placeholder-bar" style="height: 90%"></div>
+              <div class="placeholder-bar" style="height: 60%"></div>
+            </div>
           </div>
           
-          <div class="btn-group">
-            <button type="submit" class="btn btn-primary" data-i18n="profile.btn_save">Save Changes</button>
-            <button type="button" class="btn btn-secondary" onclick="toggleEdit()" data-i18n="profile.btn_cancel">Cancel</button>
+          <div class="status-card glass">
+            <h3>Account Status</h3>
+            <div class="status-item">
+              <span>Security Uplink</span>
+              <span class="status-tag success">Encrypted</span>
+            </div>
+            <div class="status-item">
+              <span>Node Reputation</span>
+              <span class="status-tag">Elite</span>
+            </div>
           </div>
-        </form>
+        </div>
       </section>
 
-      <!-- Action Buttons -->
-      <div class="btn-group" id="actionButtons">
-        <button class="btn btn-primary" onclick="toggleEdit()" data-i18n="profile.btn_edit">Edit Profile</button>
-        <button class="btn btn-secondary" onclick="deleteAccount()" data-i18n="profile.btn_delete">Delete Account</button>
-      </div>
+      <!-- Tab: Channels -->
+      <section id="channelsTab" class="tab-content">
+        <div class="section-header">
+          <h2>Owned Channels</h2>
+          <button class="add-node-btn" onclick="openQuickConnector()">+ Add Channel</button>
+        </div>
+        <div class="channels-grid-studio" id="ownedChannelsList">
+          <div class="no-channels-msg">No active infrastructure found.</div>
+        </div>
+      </section>
+
+      <!-- Tab: Settings -->
+      <section id="settingsTab" class="tab-content">
+        <div class="settings-container glass">
+          <h2>Account Settings</h2>
+          <form class="edit-form" onsubmit="event.preventDefault()">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Display Name</label>
+                <input type="text" id="editUsername" onblur="saveProfile()" required>
+              </div>
+              <div class="form-group">
+                <label>Communication Uplink (Email)</label>
+                <input type="email" id="editEmail" onblur="saveProfile()" required>
+              </div>
+            </div>
+            <div class="settings-footer">
+              <p class="auto-save-hint">Changes are saved automatically on exit.</p>
+              <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
     </div>
   </main>
+
+  <!-- QUICK CONNECTOR MODAL (Mirrored from Hoster) -->
+  <div id="quickConnectorModal" class="modal-overlay">
+    <div class="modal-card glass connector-modal-compact">
+      <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+      
+      <div class="setup-header">
+        <span class="step-indicator">Infrastructure Link</span>
+        <h2>Connect Platform</h2>
+        <p>Enter your channel details to list a new node</p>
+      </div>
+
+      <div class="connector-quick-tabs">
+        <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
+          <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YouTube">
+        </button>
+        <button data-platform="twitch" onclick="switchQuickTab('twitch')">
+          <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="Twitch">
+        </button>
+        <button data-platform="facebook" onclick="switchQuickTab('facebook')">
+          <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
+        </button>
+        <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
+          <img src="https://www.tiktok.com/favicon.ico" alt="TikTok">
+        </button>
+      </div>
+
+      <div class="connector-input-section active" id="quick-input-youtube">
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="YouTube Channel URL" id="quick-url-youtube">
+          <button class="connector-extract-btn" onclick="quickExtract('youtube')">Extract</button>
+        </div>
+      </div>
+
+      <div class="connector-input-section" id="quick-input-twitch">
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="Twitch URL" id="quick-url-twitch">
+          <button class="connector-extract-btn" onclick="quickExtract('twitch')">Extract</button>
+        </div>
+      </div>
+
+      <div class="connector-input-section" id="quick-input-facebook">
+        <div class="magic-sync-container">
+            <input type="text" id="fbLinkInput" class="form-input" placeholder="Facebook Profile URL" style="margin-bottom: 1rem; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 8px; color: #fff;">
+            <div class="magic-sync-zone" id="fbSyncZone" style="position: relative; border: 2px dashed rgba(255,255,255,0.1); padding: 2rem; text-align: center; border-radius: 12px;">
+                <textarea class="magic-textarea" id="fbMagicPaste" onpaste="handleFBMagicPaste(event)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;"></textarea>
+                <p style="font-size: 0.8rem; color: #71717a;">Paste Profile Data Here (Magic Sync)</p>
+            </div>
+        </div>
+      </div>
+
+      <div class="connector-input-section" id="quick-input-tiktok">
+        <div class="connector-input-wrapper">
+          <input type="text" placeholder="TikTok URL" id="quick-url-tiktok">
+          <button class="connector-extract-btn" onclick="quickExtract('tiktok')">Extract</button>
+        </div>
+      </div>
+
+      <div class="connector-preview-area" id="quickPreview">
+        <div class="connector-preview-empty">Data will appear after extraction</div>
+      </div>
+
+      <button class="primary-gold-btn" onclick="confirmProfileChannelAdd()" style="margin-top: 1.5rem;">
+        Link to Profile
+      </button>
+    </div>
+  </div>
 
   <!-- Scripts -->
   <script src="/assets/translations/all.js"></script>

@@ -7,48 +7,46 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="streamer.css">
+  <link rel="preload" as="image" href="/assets/img/download (5).png" fetchpriority="high">
 </head>
 <body class="page-streamer dashboard-layout">
+  <img src="/assets/img/download (5).png" class="background-image" alt="" fetchpriority="high" loading="eager">
   
-  <div class="dashboard-main">
-    <nav class="site-header sticky-header">
-        <div class="brand">
-            <span class="logo">Maurinex</span>
-        </div>
-        <div class="site-nav">
-            <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
-            <a href="/contact/" data-i18n="nav.contact">Contact</a>
-        </div>
+  <nav class="site-header sticky-header">
+    <div class="brand"><img src="/assets/img/Maurinex_Logo_optimized.jpeg" alt="Maurinex Logo" class="logo-img" onclick="window.location.href='/'"></div>
+    <div class="site-nav">
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
+    </div>
 
-        <div class="header-selectors">
-          <div class="lang-selector" id="langSelector">
-            <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-            <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-              <button data-lang="fr"><span>FR</span></button>
-              <button data-lang="en"><span>EN</span></button>
-              <button data-lang="es"><span>ES</span></button>
-            </div>
-          </div>
-
-          <div class="services-selector" id="servicesSelector">
-            <button id="servicesToggle" onclick="window.location.href='/services/'" aria-label="Services Marketplace" data-i18n-aria-label="nav.services">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-              </svg>
-            </button>
-          </div>
-
-          <div class="account-selector" id="accountSelector">
-            <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-              </svg>
-            </button>
-          </div>
+    <div class="header-selectors">
+      <div class="lang-selector" id="langSelector">
+        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+          <button data-lang="fr"><span>FR</span></button>
+          <button data-lang="en"><span>EN</span></button>
+          <button data-lang="es"><span>ES</span></button>
         </div>
+      </div>
+
+      <div class="services-selector" id="servicesSelector">
+        <button id="servicesToggle" onclick="window.location.href='/services/'" aria-label="Services Marketplace" data-i18n-aria-label="nav.services">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="account-selector" id="accountSelector">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
     </nav>
 
-    <main class="dashboard-content">
+    <div class="dashboard-main">
         <!-- 1. Intro Card (The Brief) -->
         <section class="intro-card">
             <div class="accent-bar"></div>

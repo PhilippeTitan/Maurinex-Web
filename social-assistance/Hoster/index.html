@@ -7,72 +7,76 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="hoster.css">
+  <link rel="preload" as="image" href="/assets/img/download (5).png" fetchpriority="high">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="page-hoster dashboard-layout">
+  <img src="/assets/img/download (5).png" class="background-image" alt="" fetchpriority="high" loading="eager">
   
-  <div class="dashboard-main">
-    <nav class="site-header sticky-header">
-        <div class="brand">
-            <span class="logo">Maurinex</span>
-        </div>
-        <div class="site-nav">
-            <a href="/social-assistance/" data-i18n="nav.about">Social Assistance</a>
-            <a href="/contact/" data-i18n="nav.contact">Contact</a>
-        </div>
+  <nav class="site-header sticky-header">
+    <div class="brand"><img src="/assets/img/Maurinex_Logo_optimized.jpeg" alt="Maurinex Logo" class="logo-img" onclick="window.location.href='/'"></div>
+    <div class="site-nav">
+      <a href="/contact/" data-i18n="nav.contact">Contact</a>
+    </div>
 
-        <div class="header-selectors">
-          <div class="lang-selector" id="langSelector">
-            <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-            <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-              <button data-lang="fr"><span>FR</span></button>
-              <button data-lang="en"><span>EN</span></button>
-              <button data-lang="es"><span>ES</span></button>
-            </div>
-          </div>
-
-          <div class="services-selector" id="servicesSelector">
-            <button id="servicesToggle" onclick="window.location.href='/services/'" aria-label="Services Marketplace" data-i18n-aria-label="nav.services">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-              </svg>
-            </button>
-          </div>
-
-          <div class="account-selector" id="accountSelector">
-            <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-              </svg>
-            </button>
-          </div>
+    <div class="header-selectors">
+      <div class="lang-selector" id="langSelector">
+        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+          <button data-lang="fr"><span>FR</span></button>
+          <button data-lang="en"><span>EN</span></button>
+          <button data-lang="es"><span>ES</span></button>
         </div>
+      </div>
+
+      <div class="services-selector" id="servicesSelector">
+        <button id="servicesToggle" onclick="window.location.href='/services/'" aria-label="Services Marketplace" data-i18n-aria-label="nav.services">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="account-selector" id="accountSelector">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
     </nav>
 
-    <main class="dashboard-content">
-        <!-- 1. Intro Card -->
-        <section class="intro-card">
-            <div class="accent-bar"></div>
+  <div class="dashboard-main">
+        <!-- 1. Integrated Cockpit Header -->
+        <section class="intro-card cockpit-header">
+            <div class="help-trigger" data-tooltip="Manage your channel network, respond to mission requests, and monitor your active uplinks.">?</div>
+            
             <h1>Hoster Cockpit</h1>
-            <p class="intro-text">
-                Manage your channel network, respond to mission requests, and monitor your active uplinks.
-            </p>
-        </section>
 
-        <!-- Dashboard Navigation -->
-        <div class="cockpit-nav">
-            <button class="nav-pill active" onclick="switchHosterView('management')">My Channels</button>
-            <button class="nav-pill" onclick="switchHosterView('requests')">
-                Request Inbox <span class="notification-count">2</span>
-            </button>
-        </div>
+            <!-- Dashboard Navigation Moved Inside -->
+            <div class="cockpit-nav-integrated">
+                <button class="nav-pill active" onclick="switchHosterView('management')">My Channels</button>
+                <div class="inbox-dropdown-wrapper">
+                    <button class="nav-pill inbox-trigger" onclick="toggleInboxDropdown()">
+                        Request Inbox <span class="notification-count">2</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div id="inboxDropdown" class="inbox-dropdown glass">
+                        <div class="inbox-dropdown-header">Recent Requests</div>
+                        <div id="dropdownRequestsList" class="inbox-dropdown-list">
+                            <div class="dropdown-empty">No new missions</div>
+                        </div>
+                        <div class="inbox-dropdown-footer">
+                            <button onclick="switchHosterView('requests'); toggleInboxDropdown(false);">View Full Inbox</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- 2. Management Grid -->
         <section id="managementView" class="dashboard-view active">
-            <div class="view-header">
-                <h2>📡 Active Infrastructure</h2>
-            </div>
-
             <div class="channels-grid" id="mainChannelsGrid">
                 <!-- "Become a Hoster" / Add Channel CTA -->
                 <button class="add-channel-card glass" onclick="createNewVirginChannel()">
@@ -95,104 +99,96 @@
                 <!-- Data will be populated via JS -->
             </div>
         </section>
+
+        <!-- 4. Channel Editor View (Moved from modal) -->
+        <section id="editorView" class="dashboard-view">
+            <div class="editor-header">
+                <button class="back-to-grid-btn" onclick="switchHosterView('management')" title="Back to Infrastructure">←</button>
+            </div>
+
+            <div class="editor-container glass">
+                <div class="modal-content-grid">
+                    <!-- Left: Channel Protocol -->
+                    <div class="modal-sidebar">
+                        <div class="modal-sidebar-header">
+                            <div class="icon-edit-wrapper">
+                                <div class="modal-channel-icon" id="cfgIcon">
+                                    <!-- PFP or Initial will be injected here -->
+                                </div>
+                            </div>
+                            <div class="modal-sidebar-title-group">
+                                <h2 id="cfgNameDisplay" class="modal-channel-name">Username</h2>
+                            </div>
+                        </div>
+
+                        <!-- COMPACT PLATFORM CONNECTION SECTION -->
+                        <div class="platform-connect-section">
+                          <div class="platform-connect-header">
+                            <h4>🔗 Linked Platforms</h4>
+                            <button class="quick-add-btn" onclick="openQuickConnector()">
+                              <span>+</span> Add
+                            </button>
+                          </div>
+                          
+                          <div class="platforms-compact-grid" id="platformsCompactGrid">
+                            <!-- Platform slots will be rendered here -->
+                          </div>
+                        </div>
+
+                        <div class="price-config">
+                            <div class="side-layout-row">
+                                <div class="info-icon-grey" data-tooltip="Rate Configuration">i</div>
+                                <div class="rate-input-row">
+                                    <div class="rate-field">
+                                        <span class="unit-label">$</span>
+                                        <input type="number" value="25" class="price-input">
+                                    </div>
+                                    <span class="rate-divider">per</span>
+                                    <div class="rate-field">
+                                        <input type="number" value="30" class="time-input">
+                                        <select class="unit-select">
+                                            <option value="min">min</option>
+                                            <option value="hour">hour</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="save-config-btn" onclick="saveHosterConfig()">
+                            SAVE CONFIGURATION
+                        </button>
+                    </div>
+
+                    <!-- Right: Editable Scheduler -->
+                    <div class="modal-main">
+                        <div class="booking-section">
+                            <div class="section-header-flex">
+                                <h3>📅 Availability Grid</h3>
+                                <span class="edit-hint">Click slots to toggle Free/Unavailable</span>
+                            </div>
+                            
+                            <div class="calendar-wrapper">
+                                <div class="calendar-grid-header">
+                                    <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                                </div>
+                                <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid"></div>
+                            </div>
+
+                            <div class="patch-legend">
+                                <span class="leg-item"><i class="v"></i> Free (Rentable)</span>
+                                <span class="leg-item"><i class="p"></i> Unavailable</span>
+                                <span class="leg-item"><i class="x"></i> Rented</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
   </div>
 
-  <!-- HOSTER CONFIGURATION MODAL (The Editing Features) -->
-  <div id="hostConfigModal" class="modal-overlay">
-    <div class="modal-card glass">
-        <button class="modal-close" onclick="closeModal('hostConfigModal')">×</button>
-        <div class="modal-content-grid">
-            
-            <!-- Left: Channel Protocol -->
-            <div class="modal-sidebar">
-                <div class="modal-sidebar-header">
-                    <div class="icon-edit-wrapper">
-                        <div class="modal-channel-icon" id="cfgIcon">
-                            <!-- PFP or Initial will be injected here -->
-                        </div>
-                    </div>
-                    <div class="modal-sidebar-title-group">
-                        <h2 id="cfgNameDisplay" class="modal-channel-name">Username</h2>
-                    </div>
-                </div>
-
-                <!-- COMPACT PLATFORM CONNECTION SECTION -->
-                <div class="platform-connect-section">
-                  <div class="platform-connect-header">
-                    <h4>🔗 Linked Platforms</h4>
-                    <button class="quick-add-btn" onclick="openQuickConnector()">
-                      <span>+</span> Add
-                    </button>
-                  </div>
-                  
-                  <div class="platforms-compact-grid" id="platformsCompactGrid">
-                    <!-- Platform slots will be rendered here -->
-                    <div class="platform-slot empty" onclick="openQuickConnector()">
-                      <span class="platform-slot-icon">+</span>
-                    </div>
-                    <div class="platform-slot empty" onclick="openQuickConnector()">
-                      <span class="platform-slot-icon">+</span>
-                    </div>
-                    <div class="platform-slot empty" onclick="openQuickConnector()">
-                      <span class="platform-slot-icon">+</span>
-                    </div>
-                    <div class="platform-slot empty" onclick="openQuickConnector()">
-                      <span class="platform-slot-icon">+</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="price-config">
-                    <div class="side-layout-row">
-                        <div class="info-icon-grey" data-tooltip="Rate Configuration">i</div>
-                        <div class="rate-input-row">
-                            <div class="rate-field">
-                                <span class="unit-label">$</span>
-                                <input type="number" value="25" class="price-input">
-                            </div>
-                            <span class="rate-divider">per</span>
-                            <div class="rate-field">
-                                <input type="number" value="30" class="time-input">
-                                <select class="unit-select">
-                                    <option value="min">min</option>
-                                    <option value="hour">hour</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="save-config-btn" onclick="saveHosterConfig()">
-                    SAVE CONFIGURATION
-                </button>
-            </div>
-
-            <!-- Right: Editable Scheduler -->
-            <div class="modal-main">
-                <div class="booking-section">
-                    <div class="section-header-flex">
-                        <h3>📅 Availability Grid</h3>
-                        <span class="edit-hint">Click slots to toggle Free/Unavailable</span>
-                    </div>
-                    
-                    <div class="calendar-wrapper">
-                        <div class="calendar-grid-header">
-                            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
-                        </div>
-                        <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid"></div>
-                    </div>
-
-                    <div class="patch-legend">
-                        <span class="leg-item"><i class="v"></i> Free (Rentable)</span>
-                        <span class="leg-item"><i class="p"></i> Unavailable</span>
-                        <span class="leg-item"><i class="x"></i> Rented</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-  </div>
+  <div id="hostConfigModal" style="display:none;" data-channel-id=""></div> <!-- Dummy for JS compatibility -->
 
   <!-- Onboarding Overlay (Portal Entrance) - Kept but simplified -->
   <div id="onboardingOverlay" class="onboarding-overlay">

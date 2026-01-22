@@ -32,9 +32,9 @@ window.selectRole = (role) => {
     setTimeout(() => {
       pill.style.transform = '';
       if (role === 'hoster') {
-        window.location.href = 'Hoster/';
+        window.location.href = '/social-assistance/Hoster/';
       } else if (role === 'streamer') {
-        window.location.href = 'Streamer/';
+        window.location.href = '/social-assistance/Streamer/';
       }
     }, 150);
   }

@@ -152,6 +152,7 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         const isSocial = document.body.classList.contains('view-social-active');
         const windowHeight = window.innerHeight;
         const windowWidth = window.innerWidth;
+        const headerHeight = 75; // Header height from style.css
         
         // Decide which trigger to hug
         const activeTrigger = isSocial ? triggerLeft : triggerRight;
@@ -166,11 +167,12 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         const buttonHalfH = rect.height / 2;
         const transitionZone = 40; 
 
-        let d = `M ${pathX},0`;
+        let d = `M ${pathX},${headerHeight}`; // Start path below header
         const segments = 200; 
         
         for (let i = 0; i <= segments; i++) {
-            const y = (i / segments) * windowHeight;
+            // Distribute y across the remaining height
+            const y = headerHeight + (i / segments) * (windowHeight - headerHeight);
             let x = pathX;
             
             const distY = Math.abs(y - obstacleY);
@@ -205,6 +207,8 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         const scrollProgress = scrollHeight > windowHeight ? (scrollTop / (scrollHeight - windowHeight)) : 0;
         
         const thumbHeight = 60;
+        // Slide the dash along the path range
+        // The path now starts at headerHeight, so Progress 0 = Offset 0 (top of path)
         const offset = -scrollProgress * (totalPathLength - thumbHeight);
         thumbPath.style.strokeDashoffset = offset;
     }
@@ -257,8 +261,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // Calculate progress (0 when section hits top, 1 when section finishes)
             let scrollProgress = -sectionTop / (sectionHeight - windowHeight);
             
+            // Add a small buffer so it stays clear at the very top (matching header clearance)
+            if (homeScroll.scrollTop < 50) {
+                scrollProgress = 0;
+            }
+
             // Reversibility: Clamp and handle boundaries
-            if (scrollProgress < 0) {
+            if (scrollProgress <= 0) {
                 const filter = `blur(0px) brightness(1)`;
                 homeElements.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;

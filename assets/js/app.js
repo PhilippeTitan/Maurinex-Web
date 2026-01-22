@@ -236,7 +236,7 @@
   document.addEventListener('DOMContentLoaded', function(){ 
     try { 
       const b = document.querySelector('.brand .logo'); 
-      if(b) {
+      if(b && !document.querySelector('.logo-img')) {
         b.textContent = window.siteBrandName;
         // Make logo clickable for home
         b.style.cursor = 'pointer';
@@ -254,6 +254,7 @@
       if (!txt) return;
       // avoid double-wrapping
       if (logo.querySelector('.char')) return;
+      if (logo.querySelector('img')) return; // Skip if it contains an image
       logo.innerHTML = '';
       Array.from(txt).forEach((ch,i)=>{
         const span = document.createElement('span');
@@ -303,7 +304,6 @@
 // --- Navigation Logic ---
 (function(){
   const navItems = [
-    { href: '/social-assistance/', key: 'nav.about' },
     { href: '/contact/', key: 'nav.contact' }
   ];
 
