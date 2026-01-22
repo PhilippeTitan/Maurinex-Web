@@ -1,8 +1,14 @@
+html, body {
+    height: 100%;
+    overflow: hidden; /* Kill all page-level scrolling */
+    overscroll-behavior: none; /* Prevent bounce effects */
+}
+
 body {
-    overflow-x: hidden;
     background: #050505;
     margin: 0;
     padding: 0;
+    width: 100vw;
 }
 
 /* STICKY HEADER FIX */
@@ -14,44 +20,188 @@ body {
     z-index: 2000;
 }
 
-/* SLIDE MECHANISM */
-.slide-container {
+/* SLIDE WINDOW (Outer Wrapper) */
+.slide-window {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* SLIDE MECHANISM (The Track) */
+#appMain {
     display: flex;
+    flex-direction: row; /* Force row layout */
     width: 200vw;
     height: 100vh;
     transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
     will-change: transform;
+    padding: 0 !important; 
+    margin: 0 !important;
+    gap: 0 !important; /* Remove gap inherited from social css */
 }
 
 /* Slide to left when active */
-body.view-social-active .slide-container {
+body.view-social-active #appMain {
     transform: translateX(-100vw);
 }
 
-.view-section {
+/* INDEPENDENT SCROLL VIEWS */
+.scroll-view {
     width: 100vw;
     height: 100vh;
+    overflow-x: hidden;
     overflow-y: auto;
     position: relative;
     flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.scroll-view.home-scroll {
+    overflow-y: auto; /* Enable scrolling */
+    display: block; 
+    scroll-behavior: smooth;
+}
+
+.home-page-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    will-change: filter;
+    z-index: 1;
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+.scroll-view.home-scroll .initial-view-content {
+    position: absolute; /* Absolute within wrapper */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding-top: 80px; /* Reduced from 120px */
-    box-sizing: border-box;
+    justify-content: center;
+    background: transparent; /* Transparent to show image */
+    z-index: 2;
+}
+
+/* SCROLL EFFECT STYLES */
+.scroll-section {
+    height: 500vh; /* Long scroll area */
+    position: relative;
+    background: #050505;
+}
+
+.sticky-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.content-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    z-index: 10;
+    pointer-events: none; /* CLICK THROUGH to CTA */
+}
+
+.text-content {
+    width: 100%;
+    max-width: 900px;
+    padding: 0 2rem;
+    will-change: transform;
+}
+
+.text-block {
+    text-align: center;
+    margin-bottom: 0;
+    pointer-events: auto; /* Enable text selection if desired */
+}
+
+.text-block h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+    color: #ffd700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.text-block p {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: clamp(1.3rem, 2.5vw, 2.2rem); /* Smaller font */
+    line-height: 1.5;
+    color: #ffffff;
+    text-shadow: 0 4px 30px rgba(0,0,0,1);
+    font-weight: 400;
+    text-align: center;
+    max-width: 1400px; /* Wider container */
+    margin: 0 auto;
+}
+
+.final-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    color: #fff;
+    font-size: 2rem;
+    position: relative;
+    z-index: 5;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* SOCIAL SCROLL CENTERED BY MARGIN */
+.scroll-view.social-scroll .social-content-wrapper {
+    margin: 0 auto;
+    padding-top: 80px; /* Restore header clearance for scrolling view */
 }
 
 /* OVERRIDE SOCIAL CSS LEAK */
 .page-index main {
-    padding: 0 !important;
     min-height: initial !important;
 }
 
 /* CONTENT WRAPPERS */
 .initial-view-content, 
 .social-content-wrapper {
-    width: 100%;
+    width: 100%; /* Fill the scroll view */
     max-width: 1400px;
     display: flex;
     flex-direction: column;

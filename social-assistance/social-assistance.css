@@ -24,7 +24,7 @@ main {
   text-align: center;
   position: relative;
   overflow: hidden;
-  margin: 0 auto 1rem auto; /* Keep the reduced margin */
+  margin: 0 auto 3.5rem auto; /* Increased margin to push pills lower */
 }
 
 .intro-card .accent-bar {

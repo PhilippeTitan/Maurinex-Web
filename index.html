@@ -57,66 +57,91 @@
     </div>
   </nav>
   
-  <div id="slideContainer" class="slide-container">
-    
-    <!-- MAIN VIEW -->
-    <div id="mainView" class="view-section main-view">
-        <main>
-            <!-- Initial centered view -->
-            <div class="initial-view-content">
-            <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions" class="pre-animate animate-in">
-                <span class="h1-brand" aria-hidden="true">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
-            </h1>
-            <div class="scroll-fade-section" id="section-lead">
-                <p class="fade-text" data-i18n="main.lead">Services That Reflect</p>
-            </div>
+  <!-- UNIFIED MAIN VIEW -->
+  <div id="slideWindow" class="slide-window">
+      <main id="appMain">
+          <!-- HOME SCROLL CONTAINER -->
+          <div class="scroll-view home-scroll" id="homeScroll">
             
-            <!-- New CTA Button -->
-            <button class="cta-button" onclick="openContactModal()">
-                <span class="cta-text" data-i18n="home.cta">Get in Touch</span>
-            </button>
+            <!-- Section 2: Scroll Effect (500vh) - Starts at top now -->
+            <div class="scroll-section" id="scrollSection">
+                <div class="sticky-container">
+                    
+                    <!-- THE HOME PAGE CONTENT (Background + Content) -->
+                    <div class="home-page-wrapper" id="homePageWrapper">
+                        <img src="assets/img/download (5).jfif" class="background-image" alt="">
+                        <div class="initial-view-content">
+                            <h1 aria-label="Maurinex – Event Planning &amp; Digital Solutions" class="pre-animate animate-in">
+                                <span class="h1-brand" aria-hidden="true">M<span class="accent-letter">a</span>ur<span class="accent-letter">i</span>nex</span>
+                            </h1>
+                            <div class="scroll-fade-section" id="section-lead">
+                                <p class="fade-text" data-i18n="main.lead">Services That Reflect</p>
+                            </div>
+                            
+                            <button class="cta-button" onclick="openContactModal()">
+                                <span class="cta-text" data-i18n="home.cta">Get in Touch</span>
+                            </button>
+                            <div class="scroll-hint">Scroll to Explore</div>
+                        </div>
+                    </div>
+
+                    <!-- OVERLAY TEXT -->
+                    <div class="content-overlay">
+                        <div class="text-content" id="scrollText">
+                            <!-- Spacer Top: Text starts below viewport -->
+                            <div style="height: 120vh;"></div>
+                            
+                            <div class="text-block">
+                                <p data-i18n="about.lead"></p>
+                            </div>
+
+                            <!-- Spacer Bottom: Large enough to let text scroll away -->
+                            <div style="height: 300vh;"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </main>
-    </div>
 
-    <!-- SOCIAL VIEW -->
-    <div id="socialView" class="view-section social-view">
-        <div class="social-content-wrapper">
-            <!-- 1. Intro Card -->
-            <section class="intro-card">
-                <div class="accent-bar"></div>
-                <h1 data-i18n="social.hub_title">Social Assistance Hub</h1>
-                <p class="intro-text" data-i18n="social.hub_lead">
-                Welcome to the collaborative streaming network. We connect established channel owners with content creators.
-                Whether you have the infrastructure or the content, we manage the technical bridge to get you live.
-                </p>
-            </section>
-        
-            <!-- 2. The Two Paths (Hoster / Streamer) -->
-            <section class="role-selector">
-        
-                <!-- Hoster Pill -->
-                <button class="role-pill hoster" onclick="selectRole('hoster')">
-                <div class="role-icon">📡</div>
-                <div class="role-content">
-                    <h2>Hoster</h2>
-                    <p>I have the setup & audience.<br>Rent my time.</p>
-                </div>
-                </button>
-        
-                <!-- Streamer Pill -->
-                <button class="role-pill streamer" onclick="selectRole('streamer')">
-                <div class="role-icon">🎙️</div>
-                <div class="role-content">
-                    <h2>Streamer</h2>
-                    <p>I have the content.<br>Get me live.</p>
-                </div>
-                </button>
-        
-            </section>
-        </div>
-    </div>
+          </div>
 
+          <!-- SOCIAL SCROLL CONTAINER -->
+          <div class="scroll-view social-scroll">
+            <div class="social-content-wrapper">
+                <!-- 1. Intro Card -->
+                <section class="intro-card">
+                    <div class="accent-bar"></div>
+                    <h1 data-i18n="social.hub_title">Social Assistance Hub</h1>
+                    <p class="intro-text" data-i18n="social.hub_lead">
+                    Welcome to the collaborative streaming network. We connect established channel owners with content creators.
+                    Whether you have the infrastructure or the content, we manage the technical bridge to get you live.
+                    </p>
+                </section>
+            
+                <!-- 2. The Two Paths (Hoster / Streamer) -->
+                <section class="role-selector">
+            
+                    <!-- Hoster Pill -->
+                    <button class="role-pill hoster" onclick="selectRole('hoster')">
+                    <div class="role-icon">📡</div>
+                    <div class="role-content">
+                        <h2>Hoster</h2>
+                        <p>I have the setup & audience.<br>Rent my time.</p>
+                    </div>
+                    </button>
+            
+                    <!-- Streamer Pill -->
+                    <button class="role-pill streamer" onclick="selectRole('streamer')">
+                    <div class="role-icon">🎙️</div>
+                    <div class="role-content">
+                        <h2>Streamer</h2>
+                        <p>I have the content.<br>Get me live.</p>
+                    </div>
+                    </button>
+            
+                </section>
+            </div>
+          </div>
+      </main>
   </div>
 
   <!-- TRIGGERS (Outside container to stay fixed) -->
@@ -141,7 +166,7 @@
         <!-- Left Column: About & Contact Info -->
         <div class="hub-info">
           <div class="hub-desc-container">
-            <p class="hub-desc" data-i18n="about.lead">Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.</p>
+            <!-- About text moved to scroll section -->
           </div>
           
           <div class="hub-contact-details">
