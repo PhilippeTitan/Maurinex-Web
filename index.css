@@ -56,11 +56,18 @@ body.view-social-active #appMain {
     position: relative;
     flex-shrink: 0;
     box-sizing: border-box;
+    background: transparent;
 }
 
 .scroll-view.home-scroll {
     overflow-y: auto; /* Enable scrolling */
     display: block; 
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scroll-view.home-scroll::-webkit-scrollbar {
+    display: none;
 }
 
 .background-image {
@@ -86,18 +93,18 @@ body.view-social-active #appMain {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: center !important; /* Force vertical centering */
     background: transparent; 
     z-index: 1;
     will-change: filter, transform;
-    transform: translateZ(0); /* Hardware Acceleration */
+    transform: translateZ(0);
 }
 
 /* SCROLL EFFECT STYLES */
 .scroll-section {
     height: 350vh; /* Shorter scroll area */
     position: relative;
-    background: #050505;
+    background: transparent; /* Changed from #050505 to show global BG */
 }
 
 .sticky-container {
@@ -106,6 +113,7 @@ body.view-social-active #appMain {
     height: 100vh;
     width: 100%;
     overflow: hidden;
+    background: transparent;
 }
 
 .content-overlay {
@@ -151,14 +159,38 @@ body.view-social-active #appMain {
 
 .text-block p {
     font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: clamp(1.3rem, 2.5vw, 2.2rem); /* Smaller font */
-    line-height: 1.5;
-    color: #ffffff;
-    text-shadow: 0 4px 30px rgba(0,0,0,1);
-    font-weight: 400;
-    text-align: center;
-    max-width: 1400px; /* Wider container */
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem); /* Scaled down for better density */
+    line-height: 1.7;
+    
+    /* Golden Gradient Text */
+    background: linear-gradient(135deg, #ffffff 10%, #ffd700 45%, #d4850f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    /* Premium text shadow for depth */
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    
+    font-weight: 500;
+    text-align: left; /* Fixes the 'weird space' (justification gaps) */
+    max-width: 1100px; /* Wider to fit more words per line */
     margin: 0 auto;
+    padding: 2rem 4rem; /* More horizontal padding */
+    position: relative;
+    transition: opacity 0.5s ease;
+}
+
+/* Sticking out bigger initial (Drop Cap) */
+.text-block p::first-letter {
+    font-size: 4rem; /* Slightly smaller to match new text size */
+    font-weight: 900;
+    float: left;
+    line-height: 0.85;
+    margin: 0.2rem 0.6rem 0.1rem 0;
+    color: #ffd700;
+    -webkit-text-fill-color: #ffd700;
+    text-shadow: 0 0 20px rgba(212, 133, 15, 0.4);
+    font-family: serif;
 }
 
 .final-section {
@@ -201,9 +233,19 @@ body.view-social-active #appMain {
 }
 
 /* CONTENT WRAPPERS */
-.initial-view-content, 
+.initial-view-content {
+    width: 100% !important;
+    max-width: none !important; /* Allow full width centering */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
 .social-content-wrapper {
-    width: 100%; /* Fill the scroll view */
+    width: 100%;
     max-width: 1400px;
     display: flex;
     flex-direction: column;
@@ -218,37 +260,37 @@ body.view-social-active #appMain {
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
-    width: 36px;
-    height: 80px;
+    width: 45px; /* Slightly wider */
+    height: 100px; /* Slightly taller */
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 3000;
+    z-index: 5000;
     transition: all 0.3s ease, opacity 0.3s ease, visibility 0.3s;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 215, 0, 0.2);
-}
-
-/* Initial State Logic (Home) */
-.slide-trigger.left {
-    left: 0;
-    border-radius: 0 12px 12px 0;
-    border-left: none;
-    background: linear-gradient(to right, rgba(212, 133, 15, 0.15), transparent);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    background: rgba(15, 15, 15, 0.95); /* Solid dark background */
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 215, 0, 0.3);
 }
 
 .slide-trigger.right {
     right: 0;
-    border-radius: 12px 0 0 12px;
+    border-radius: 15px 0 0 15px;
     border-right: none;
-    background: linear-gradient(to left, rgba(212, 133, 15, 0.15), transparent);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
     opacity: 1;
     visibility: visible;
+}
+
+.slide-trigger.left {
+    left: 0;
+    border-radius: 0 15px 15px 0;
+    border-left: none;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 /* Active State Logic (Social) */
@@ -628,7 +670,138 @@ h1 {
   gap: 1rem;
 }
 
-/* Media Queries for mobile responsiveness */
+.hub-social-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+    height: 100%;
+    justify-content: center;
+    align-items: center; /* Center everything */
+    text-align: center;
+}
+
+.hub-social-sidebar h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--accent-color, #ffd700);
+}
+
+.hub-social-sidebar p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.hub-social-sidebar .socials-list {
+    display: flex;
+    flex-direction: row; /* Row layout for fun */
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.hub-social-sidebar .social-btn {
+    display: flex;
+    flex-direction: column; /* Icon on top, label below */
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    width: 90px;
+    height: 90px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    text-decoration: none;
+    color: white;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hub-social-sidebar .social-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.hub-social-sidebar .social-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.contact-form textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+/* Brand Colors & Glows */
+.hub-social-sidebar .social-btn.whatsapp:hover {
+    background: rgba(37, 211, 102, 0.2);
+    color: #25D366;
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+    border-color: #25D366;
+}
+
+.hub-social-sidebar .social-btn.facebook:hover {
+    background: rgba(24, 119, 242, 0.2);
+    color: #1877F2;
+    box-shadow: 0 10px 20px rgba(24, 119, 242, 0.2);
+    border-color: #1877F2;
+}
+
+.hub-social-sidebar .social-btn.instagram:hover {
+    background: rgba(228, 64, 95, 0.2);
+    color: #E4405F;
+    box-shadow: 0 10px 20px rgba(228, 64, 95, 0.2);
+    border-color: #E4405F;
+}
+
+.hub-social-sidebar .social-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* MINIMALIST SCROLLBAR STYLES */
+.minimal-scrollbar {
+    position: fixed;
+    top: 0;
+    left: 0; /* Changed from right: 0 */
+    width: 100vw; /* Full width */
+    height: 100vh;
+    z-index: 1000;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.minimal-track {
+    fill: none;
+    stroke: none; /* Keep invisible to hide vertical lines */
+}
+
+.minimal-thumb {
+    fill: none;
+    stroke: #ffd700;
+    stroke-width: 3;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+    transition: stroke-width 0.3s ease, filter 0.3s ease;
+    stroke-dasharray: 60 1000; /* Will be updated by JS */
+    stroke-dashoffset: 0;
+}
+
+.slide-trigger {
+    z-index: 5000; /* Higher than scrollbar */
+}
+
+/* Breathing Animation for the path */
+@keyframes scroll-breath {
+    0%, 100% { stroke-width: 3; filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4)); }
+    50% { stroke-width: 6; filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.8)); }
+}
+
+.breathing {
+    animation: scroll-breath 2s infinite ease-in-out;
+}
+
+/* --- Responsive Adjustments --- */
  @media (max-width: 900px) {
   .modal-card.hub-modal {
     max-width: 95%;

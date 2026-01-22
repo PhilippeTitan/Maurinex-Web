@@ -109,6 +109,134 @@ function handleAccountNavigation() {
     }
 }
 
+// --- Page Specific Translations ---
+window.applyPageSpecificTranslations = (lang, translations) => {
+    const aboutText = translations['about.lead'];
+    if (aboutText) {
+        // Home Scroll About Text
+        const homeAbout = document.querySelector('.text-block [data-i18n="about.lead"]');
+        if (homeAbout) {
+            // Apply a quick fade-out/in effect manually for the whole block
+            homeAbout.style.opacity = 0;
+            setTimeout(() => {
+                homeAbout.textContent = aboutText;
+                homeAbout.style.opacity = 1;
+            }, 150);
+        }
+    }
+
+    // Update WhatsApp link href without affecting inner HTML
+    const whatsappLink = document.querySelector('.social-btn.whatsapp');
+    const whatsappNum = translations['contact.whatsapp'];
+    if (whatsappLink && whatsappNum) {
+        const cleanNum = whatsappNum.replace(/\s+/g, '').replace(/^\+/, '');
+        whatsappLink.href = `https://wa.me/${cleanNum}`;
+    }
+};
+
+// --- Minimalist 'Hug' Scrollbar Logic ---
+(function() {
+    const homeScroll = document.getElementById('homeScroll');
+    const socialScroll = document.getElementById('socialScroll');
+    const thumbPath = document.getElementById('minimalThumb');
+    const trackPath = document.getElementById('minimalTrack');
+    const triggerRight = document.getElementById('triggerRight');
+    const triggerLeft = document.getElementById('triggerLeft');
+    const scrollContainer = document.getElementById('minimalScrollbar');
+    
+    if (!homeScroll || !thumbPath || !trackPath || !triggerRight) return;
+
+    let totalPathLength = 0;
+
+    function generateStaticPath() {
+        const isSocial = document.body.classList.contains('view-social-active');
+        const windowHeight = window.innerHeight;
+        const windowWidth = window.innerWidth;
+        
+        // Decide which trigger to hug
+        const activeTrigger = isSocial ? triggerLeft : triggerRight;
+        const rect = activeTrigger.getBoundingClientRect();
+        
+        // Decide side and direction
+        const pathX = isSocial ? 2 : windowWidth - 2; // 2px from edge
+        const hugDirection = isSocial ? 1 : -1; // 1 = bulge right, -1 = bulge left
+        const hugWidth = 55 * hugDirection;
+        
+        const obstacleY = rect.top + (rect.height / 2);
+        const buttonHalfH = rect.height / 2;
+        const transitionZone = 40; 
+
+        let d = `M ${pathX},0`;
+        const segments = 200; 
+        
+        for (let i = 0; i <= segments; i++) {
+            const y = (i / segments) * windowHeight;
+            let x = pathX;
+            
+            const distY = Math.abs(y - obstacleY);
+            if (distY < buttonHalfH + transitionZone) {
+                if (distY <= buttonHalfH) {
+                    x = pathX + hugWidth;
+                } else {
+                    const normalizedDist = (distY - buttonHalfH) / transitionZone;
+                    const smooth = 1 - (3 * Math.pow(normalizedDist, 2) - 2 * Math.pow(normalizedDist, 3));
+                    x = pathX + (smooth * hugWidth);
+                }
+            }
+            d += ` L ${x},${y}`;
+        }
+
+        trackPath.setAttribute('d', d);
+        thumbPath.setAttribute('d', d); 
+        totalPathLength = thumbPath.getTotalLength();
+        
+        const thumbHeight = 60;
+        thumbPath.style.strokeDasharray = `${thumbHeight} ${totalPathLength}`;
+        updateThumbPosition();
+    }
+
+    function updateThumbPosition() {
+        const isSocial = document.body.classList.contains('view-social-active');
+        const activeContainer = isSocial ? socialScroll : homeScroll;
+        
+        const windowHeight = window.innerHeight;
+        const scrollHeight = activeContainer.scrollHeight;
+        const scrollTop = activeContainer.scrollTop;
+        const scrollProgress = scrollHeight > windowHeight ? (scrollTop / (scrollHeight - windowHeight)) : 0;
+        
+        const thumbHeight = 60;
+        const offset = -scrollProgress * (totalPathLength - thumbHeight);
+        thumbPath.style.strokeDashoffset = offset;
+    }
+
+    const scrollOptions = { passive: true };
+    homeScroll.addEventListener('scroll', () => updateThumbPosition(), scrollOptions);
+    socialScroll.addEventListener('scroll', () => updateThumbPosition(), scrollOptions);
+    
+    window.addEventListener('resize', () => {
+        generateStaticPath();
+        updateThumbPosition();
+    });
+    
+    // Proximity logic
+    document.addEventListener('mousemove', (e) => {
+        const isSocial = document.body.classList.contains('view-social-active');
+        const activeTrigger = isSocial ? triggerLeft : triggerRight;
+        const rect = activeTrigger.getBoundingClientRect();
+        const dist = Math.hypot(e.clientX - (rect.left + rect.width/2), e.clientY - (rect.top + rect.height/2));
+        if (dist < 300) thumbPath.classList.add('breathing');
+        else thumbPath.classList.remove('breathing');
+    });
+
+    const observer = new MutationObserver(() => {
+        // Trigger path regeneration when class changes
+        generateStaticPath();
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    
+    generateStaticPath();
+})();
+
 // --- Scroll Animation Logic ---
 document.addEventListener('DOMContentLoaded', () => {
     const homeScroll = document.getElementById('homeScroll');
