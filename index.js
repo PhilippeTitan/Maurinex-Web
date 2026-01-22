@@ -129,28 +129,26 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Clamp progress between 0 and 1
             if (scrollProgress < 0) {
-                scrollBackground.style.filter = `blur(0px) brightness(1)`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 scrollText.style.transform = `translateY(0vh)`;
                 return;
             }
             if (scrollProgress > 1) {
-                scrollBackground.style.filter = `blur(0px) brightness(1)`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 scrollText.style.transform = `translateY(-300vh)`;
                 return;
             }
 
-            // Phase 1: Blur (0 - 0.15)
+            // Phase 1: Keep blurred or adjust (0 - 0.15)
+            // In this version, we start blurred. We can stay blurred or intensify.
             if (scrollProgress <= 0.15) {
-                const blur = (scrollProgress / 0.15) * 10;
-                // Brightness 1 -> 0.4
-                const brightness = 1 - (scrollProgress / 0.15) * 0.6;
-                
-                scrollBackground.style.filter = `blur(${blur}px) brightness(${Math.max(0.4, brightness)})`;
+                // Stay at initial or slightly darken
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 scrollText.style.transform = `translateY(0vh)`;
             } 
             // Phase 2: Scroll Text (0.15 - 0.80)
             else if (scrollProgress > 0.15 && scrollProgress <= 0.80) {
-                scrollBackground.style.filter = `blur(10px) brightness(0.4)`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.2)`;
                 
                 const textProgress = (scrollProgress - 0.15) / 0.65;
                 const translateY = -(textProgress * 300); // 0 to -300vh
@@ -159,16 +157,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             // Phase 3: Exit Text (0.80 - 0.90)
             else if (scrollProgress > 0.80 && scrollProgress <= 0.90) {
-                scrollBackground.style.filter = `blur(10px) brightness(0.4)`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.2)`;
                 scrollText.style.transform = `translateY(-300vh)`;
             }
-            // Phase 4: Unblur (0.90 - 1.0)
+            // Phase 4: Reset to initial (0.90 - 1.0)
             else {
-                const unblurProgress = (scrollProgress - 0.90) / 0.10;
-                const blur = 10 * (1 - unblurProgress);
-                const brightness = 0.4 + (0.6 * unblurProgress);
-                
-                scrollBackground.style.filter = `blur(${blur}px) brightness(${brightness})`;
+                scrollBackground.style.filter = `blur(12px) brightness(0.28)`;
                 scrollText.style.transform = `translateY(-300vh)`;
             }
         });
