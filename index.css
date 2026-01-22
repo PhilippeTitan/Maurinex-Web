@@ -101,7 +101,7 @@ body.view-social-active #appMain {
 
 /* SCROLL EFFECT STYLES */
 .scroll-section {
-    height: 500vh; /* Long scroll area */
+    height: 350vh; /* Shorter scroll area */
     position: relative;
     background: #050505;
 }
