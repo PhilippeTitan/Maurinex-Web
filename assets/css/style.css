@@ -529,33 +529,22 @@ body.is-mobile .menu-hex { display: block; }
 
 .menu-dropdown button { display: none; }
 
-/* Text Flash Animation Styles */
+/* Text Blur Animation Styles */
 .word { 
   display:inline-block; 
   opacity:1; 
-  color: inherit !important; 
-}
-
-.word { 
-  transition-property: transform, opacity, filter, color, text-shadow; 
-  transition-duration: 120ms, 120ms, 200ms, 140ms, 140ms; 
-  transition-timing-function: ease-out; 
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  will-change: opacity, filter;
 }
 
 .word.flash-out { 
   opacity:0; 
-  transform: translateY(-8px) rotate(-2deg) scale(0.98); 
-  filter: blur(4px); 
-  color: #ffd700; 
-  text-shadow: 0 0 28px rgba(255,200,80,0.95); 
+  filter: blur(10px); 
 }
 
 .word.flash-in { 
   opacity:1; 
-  transform: translateY(0) rotate(0) scale(1); 
   filter: blur(0); 
-  color: inherit; 
-  text-shadow: none; 
 }
 
 /* Entrance Animation Helpers */
