@@ -79,86 +79,102 @@
     </div>
   </nav>
 
-  <!-- Auth container -->
-  <div class="auth-container">
+  <main>
+    <!-- Auth container -->
+    <div class="auth-container">
     <div class="flip-card" id="flipCard">
       
       <!-- FRONT FACE - LOGIN -->
       <div class="card-face card-front">
-        <div class="auth-logo">
-          <img src="/assets/img/Maurinex_Logo_optimized.png" alt="Maurinex" class="main-brand-logo">
-          <p data-i18n="auth.login_title">Planner Portal</p>
+        <div class="auth-split">
+          <!-- Left: Brand & Social -->
+          <div class="auth-panel-left">
+            <div class="auth-logo">
+              <img src="/assets/img/Maurinex_Logo_optimized.png" alt="Maurinex" class="main-brand-logo">
+              <p data-i18n="auth.login_title">Planner Portal</p>
+            </div>
+
+            <div class="social-login-zone">
+              <button type="button" class="btn-google" id="googleLoginBtn">
+                <img src="https://www.google.com/favicon.ico" alt="Google">
+                <span>Sign in with Google</span>
+              </button>
+              
+              <div class="auth-footer">
+                <span data-i18n="auth.no_account">Don't have an account?</span> 
+                <span class="flip-link" id="flipToSignup" data-i18n="auth.signup_link">Sign up</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Credentials -->
+          <div class="auth-panel-right">
+            <form id="loginForm">
+              <div class="form-group">
+                <label class="form-label" data-i18n="auth.email_label">Email or Username</label>
+                <input type="text" class="form-input" data-i18n-placeholder="auth.email_placeholder" placeholder="your @email.com or username" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="auth.password_label">Password</label>
+                <input type="password" class="form-input" data-i18n-placeholder="auth.password_label" placeholder="••••••••" required>
+              </div>
+              <button type="submit" class="btn-submit" data-i18n="auth.login_btn">Login</button>
+              
+              <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">← Back to Home</a>
+            </form>
+          </div>
         </div>
-
-        <form id="loginForm">
-          <div class="form-group">
-            <label class="form-label" data-i18n="auth.email_label">Email or Username</label>
-            <input type="text" class="form-input" data-i18n-placeholder="auth.email_placeholder" placeholder="your @email.com or username" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="auth.password_label">Password</label>
-            <input type="password" class="form-input" data-i18n-placeholder="auth.password_label" placeholder="••••••••" required>
-          </div>
-          <button type="submit" class="btn-submit" data-i18n="auth.login_btn">Login</button>
-          <div class="auth-footer">
-            <span data-i18n="auth.no_account">Don't have an account?</span> <span class="flip-link" id="flipToSignup" data-i18n="auth.signup_link">Sign up</span>
-          </div>
-
-          <div class="social-divider">
-            <span>or continue with</span>
-          </div>
-
-          <button type="button" class="btn-google" id="googleLoginBtn">
-            <img src="https://www.google.com/favicon.ico" alt="Google">
-            Sign in with Google
-          </button>
-
-          <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">← Back to Home</a>
-        </form>
       </div>
 
       <!-- BACK FACE - SIGNUP -->
       <div class="card-face card-back">
-        <div class="auth-logo">
-          <img src="/assets/img/Maurinex_Logo_optimized.png" alt="Maurinex" class="main-brand-logo">
-          <p data-i18n="auth.signup_title">Create Account</p>
+        <div class="auth-split">
+          <!-- Left: Brand & Social -->
+          <div class="auth-panel-left">
+            <div class="auth-logo">
+              <img src="/assets/img/Maurinex_Logo_optimized.png" alt="Maurinex" class="main-brand-logo">
+              <p data-i18n="auth.signup_title">Create Account</p>
+            </div>
+
+            <div class="social-login-zone">
+              <button type="button" class="btn-google" id="googleSignupBtn">
+                <img src="https://www.google.com/favicon.ico" alt="Google">
+                <span>Sign up with Google</span>
+              </button>
+              
+              <div class="auth-footer">
+                <span data-i18n="auth.have_account">Already have an account?</span> 
+                <span class="flip-link" id="flipToLogin" data-i18n="auth.login_link">Login</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Credentials -->
+          <div class="auth-panel-right">
+            <form id="signupForm">
+              <div class="form-group">
+                <label class="form-label" data-i18n="auth.username_label">Username</label>
+                <input type="text" class="form-input" data-i18n-placeholder="auth.username_placeholder" placeholder="johndoe" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="auth.email_label">Email</label>
+                <input type="email" class="form-input" data-i18n-placeholder="auth.email_placeholder" placeholder="your @email.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="auth.password_label">Password</label>
+                <input type="password" class="form-input" data-i18n-placeholder="auth.password_label" placeholder="••••••••" required>
+              </div>
+              <button type="submit" class="btn-submit" data-i18n="auth.signup_btn">Create Account</button>
+              
+              <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">← Back to Home</a>
+            </form>
+          </div>
         </div>
-
-        <form id="signupForm">
-          <div class="form-group">
-            <label class="form-label" data-i18n="auth.username_label">Username</label>
-            <input type="text" class="form-input" data-i18n-placeholder="auth.username_placeholder" placeholder="johndoe" required>
+            </div>
           </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="auth.email_label">Email</label>
-            <input type="email" class="form-input" data-i18n-placeholder="auth.email_placeholder" placeholder="your @email.com" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="auth.password_label">Password</label>
-            <input type="password" class="form-input" data-i18n-placeholder="auth.password_label" placeholder="••••••••" required>
-          </div>
-          <button type="submit" class="btn-submit" data-i18n="auth.signup_btn">Create Account</button>
-          <div class="auth-footer">
-            <span data-i18n="auth.have_account">Already have an account?</span> <span class="flip-link" id="flipToLogin" data-i18n="auth.login_link">Login</span>
-          </div>
-
-          <div class="social-divider">
-            <span>or continue with</span>
-          </div>
-
-          <button type="button" class="btn-google" id="googleSignupBtn">
-            <img src="https://www.google.com/favicon.ico" alt="Google">
-            Sign up with Google
-          </button>
-
-          <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">← Back to Home</a>
-        </form>
-      </div>
-
-    </div>
-  </div>
-
-  <script src="/assets/translations/all.js" defer></script>
+        </main>
+      
+        <script src="/assets/translations/all.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
   <script src="script.js" defer></script>
 </body>
