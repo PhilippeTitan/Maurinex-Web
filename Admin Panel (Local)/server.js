@@ -296,71 +296,41 @@ function setNestedValue(obj, path, value) {
 }
 
 async function gitPushChanges() {
-
   const rootDir = path.join(__dirname, '..');
-
   console.log('[GIT] Initiating auto-push from project root...');
 
-  
-
   // 1. Stage the specifically modified file
-
-  await runCmd('git add translations/all.js', { cwd: rootDir });
-
-  
-
-  // 2. Commit with a standardized message
-
-  const commitMsg = `Admin Update: Sync translations [${new Date().toISOString()}]`;
-
-  const commit = await runCmd(`git commit -m "${commitMsg}"`, { cwd: rootDir });
-
-  
-
-  // If nothing changed, we don't treat it as an error
-
-  if (commit.err && !commit.stdout.includes('nothing to commit')) {
-
-      console.error('[GIT] Commit failed:', commit.stderr);
-
-      return { ok: false, error: commit.stderr };
-
+  const add = await runCmd('git add translations/all.js', { cwd: rootDir });
+  if (add.err) {
+    console.error('[GIT] Add failed:', add.stderr);
+    return { ok: false, committed: false, pushed: false, stage: 'add', error: add.stderr };
   }
 
+  // 2. Commit with a standardized message
+  const commitMsg = `Admin Update: Sync translations [${new Date().toISOString()}]`;
+  const commit = await runCmd(`git commit -m "${commitMsg}"`, { cwd: rootDir });
+  
+  let committed = true;
+  if (commit.err) {
+      if (commit.stdout.includes('nothing to commit') || commit.stderr.includes('nothing to commit')) {
+          console.log('[GIT] Nothing to commit, proceeding to push check.');
+          committed = false; // Not an error, but didn't commit new changes
+      } else {
+          console.error('[GIT] Commit failed:', commit.stderr);
+          return { ok: false, committed: false, pushed: false, stage: 'commit', error: commit.stderr };
+      }
+  }
 
-
-    // 3. Push to GitHub
-
-
-
-    const push = await runCmd('git push', { cwd: rootDir });
-
-
-
-    if (push.err) {
-
-
-
-        const errorMsg = push.stderr || push.stdout || 'Unknown Git Error';
-
-
-
-        console.error('[GIT] Push failed:', errorMsg);
-
-
-
-        return { ok: false, error: errorMsg };
-
-
-
-    }
-
-
+  // 3. Push to GitHub
+  const push = await runCmd('git push', { cwd: rootDir });
+  if (push.err) {
+      const errorMsg = push.stderr || push.stdout || 'Unknown Git Error';
+      console.error('[GIT] Push failed:', errorMsg);
+      return { ok: false, committed, pushed: false, stage: 'push', error: errorMsg };
+  }
 
   console.log('[GIT] Push successful.');
-
-  return { ok: true, output: push.stdout };
-
+  return { ok: true, committed, pushed: true, stage: 'push', output: push.stdout };
 }
 
 // --- NEW: Bulk Patch Endpoint for AI Agent ---

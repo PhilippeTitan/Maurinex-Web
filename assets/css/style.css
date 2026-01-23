@@ -330,7 +330,7 @@ h1 {
   display: block;
   width: 100%; /* Force full width */
   font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 1.2em; 
   font-size: clamp(1.2rem, 5vw, 3rem);
@@ -348,12 +348,12 @@ h1 {
 /* Chromatic Split Logic */
 .gold { 
   color: #d4af37; 
-  text-shadow: 0 0 15px rgba(212, 175, 55, 0.2); 
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.25); 
 }
 
 .red { 
   color: #ff4b4b; 
-  text-shadow: 0 0 15px rgba(255, 75, 75, 0.3); 
+  text-shadow: 0 0 15px rgba(255, 75, 75, 0.4); 
 }
 
 /* Central Brand Logo */

@@ -731,6 +731,42 @@
     function nextCard() { currentIndex = (currentIndex + 1) % (totalCards || 1); updateCards(); }
     function prevCard() { currentIndex = (currentIndex - 1 + totalCards) % (totalCards || 1); updateCards(); }
 
+    // --- Carousel Auto-Test System ---
+    let carouselTestInterval = null;
+    function runCarouselTest() {
+        if (carouselTestInterval) return;
+        pushTerminalLog('info', '[DEBUG] Starting Carousel Stress Test (3s intervals)...');
+        carouselTestInterval = setInterval(() => {
+            nextCard();
+            const card = cards[currentIndex];
+            if (card) {
+                const title = card.querySelector('.service-category')?.innerText || 'Untitled';
+                pushTerminalLog('info', `[CAROUSEL] Cycling to: ${title}`);
+            }
+        }, 3000);
+        
+        const testBtn = document.getElementById('carouselTestBtn');
+        if (testBtn) {
+            testBtn.innerText = 'Stop Test Cycle';
+            testBtn.classList.add('delete');
+            testBtn.onclick = stopCarouselTest;
+        }
+    }
+
+    function stopCarouselTest() {
+        if (!carouselTestInterval) return;
+        clearInterval(carouselTestInterval);
+        carouselTestInterval = null;
+        pushTerminalLog('success', '[DEBUG] Carousel Stress Test Halting.');
+        
+        const testBtn = document.getElementById('carouselTestBtn');
+        if (testBtn) {
+            testBtn.innerText = 'Test Cycle';
+            testBtn.classList.remove('delete');
+            testBtn.onclick = runCarouselTest;
+        }
+    }
+
     function handleCardActivation(index) {
         if (detailPanel?.classList.contains('active') && openDetailIndex === index) closeDetail();
         else openDetail(index);

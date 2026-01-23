@@ -93,6 +93,8 @@
               // Special case: main.brand_html uses innerHTML to support color-coded spans
               if (key === 'main.brand_html') {
                   el.innerHTML = translatedText;
+                  // CRITICAL: Re-apply color logic after translation
+                  if (window.applyLogoChars) window.applyLogoChars(el.parentElement);
                   return;
               }
 
@@ -254,7 +256,7 @@
   function applyLogoChars(root){
     const logos = (root||document).querySelectorAll('.site-header .logo, .avatar, .h1-brand');
     logos.forEach(logo=>{
-      if (logo.classList.contains('no-animate') || logo.querySelector('span')) return;
+      if (logo.classList.contains('no-animate')) return;
       const txt = (logo.textContent||'').trim();
       if (!txt) return;
       // avoid double-wrapping
