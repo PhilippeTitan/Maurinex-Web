@@ -432,6 +432,29 @@ body.page-profile.studio-layout::before { display: none !important; }
         text-overflow: ellipsis;
     }
 
+    .listing-status {
+        font-size: 0.6rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 0.3rem;
+        display: inline-block;
+        padding: 0.1rem 0.4rem;
+        border-radius: 3px;
+    }
+
+    .listing-status.live {
+        color: #2ecc71;
+        background: rgba(46, 204, 113, 0.1);
+        border: 1px solid rgba(46, 204, 113, 0.2);
+    }
+
+    .listing-status.offline {
+        color: var(--studio-text-dim);
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--studio-border);
+    }
+
     .chan-mini-metrics {
         display: flex !important;
         flex-direction: column !important;

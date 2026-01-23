@@ -175,6 +175,8 @@ function renderOwnedChannels(channels) {
             try { firstDomain = new URL(p.url.startsWith('http') ? p.url : 'https://'+p.url).hostname; } catch(e) {}
         }
 
+        const isLive = chan.slots && chan.slots.length > 0;
+
         card.innerHTML = `
             <div class="chan-info-main">
                 <div class="mini-icon">
@@ -182,6 +184,7 @@ function renderOwnedChannels(channels) {
                 </div>
                 <div class="chan-mini-name">
                     <div>${chan.name}</div>
+                    <div class="listing-status ${isLive ? 'live' : 'offline'}">${isLive ? 'LIVE' : 'OFFLINE'}</div>
                 </div>
             </div>
             <div class="chan-mini-metrics">
