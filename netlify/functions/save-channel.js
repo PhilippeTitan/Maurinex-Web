@@ -23,10 +23,24 @@ exports.handler = async (event) => {
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    const { id, name, icon, price, duration, unit, tags, platforms, slots } = JSON.parse(event.body);
+    const body = JSON.parse(event.body);
+    const { id, name, icon, price, duration, unit, tags, platforms, slots } = body;
 
     await client.connect();
     await client.query('BEGIN'); // Start transaction
+
+    // 0. Handle Deletion
+    if (body.delete && id) {
+      // Cascade delete is usually handled by DB constraints, but let's be explicit if needed
+      // Actually, standard Maurinex DB setup uses ON DELETE CASCADE
+      await client.query('DELETE FROM channels WHERE id = $1 AND owner_id = $2', [id, decoded.id]);
+      await client.query('COMMIT');
+      return {
+        statusCode: 200,
+        headers,
+        body: JSON.stringify({ success: true, message: 'Channel purged successfully.' })
+      };
+    }
 
     let channelId = id;
 
