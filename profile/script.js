@@ -113,8 +113,16 @@ window.openQuickConnector = () => {
     currentExtractedPlatform = null;
     document.getElementById('quickPreview').innerHTML = '<div class="connector-preview-empty">Data will appear after extraction</div>';
 
+    // Reset inputs
+    ['youtube', 'twitch', 'tiktok'].forEach(p => {
+        const input = document.getElementById(`quick-url-${p}`);
+        if (input) input.value = '';
+    });
+    const fbInput = document.getElementById('fbLinkInput');
+    if (fbInput) fbInput.value = '';
+
     // Highlight existing platforms
-    const activeNodes = Array.from(document.querySelectorAll('.channel-card-mini .chan-mini-name div:last-child'))
+    const activeNodes = Array.from(document.querySelectorAll('.channel-card-mini .chan-mini-name div:first-child'))
                              .map(div => div.textContent.toLowerCase());
     
     document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
@@ -123,7 +131,6 @@ window.openQuickConnector = () => {
         
         if (isConnected) {
             btn.classList.add('platform-connected');
-            // Force brand color if connected
             if (platform === 'facebook') btn.style.borderColor = '#1877f2';
             if (platform === 'youtube') btn.style.borderColor = '#ff0000';
             if (platform === 'twitch') btn.style.borderColor = '#9146ff';
@@ -135,161 +142,7 @@ window.openQuickConnector = () => {
     });
 };
 
-window.switchQuickTab = (platform) => {
-    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.platform === platform);
-    });
-    document.querySelectorAll('.connector-input-section').forEach(sec => {
-        sec.classList.toggle('active', sec.id === `quick-input-${platform}`);
-    });
-
-    // Check if we have saved data for this platform
-    let savedP = null;
-    ownedChannelsData.forEach(chan => {
-        const found = chan.platforms.find(p => p.platform === platform && p.verified);
-        if (found) savedP = found;
-    });
-
-    if (savedP) {
-        // Use fbLinkInput for facebook, quick-url-platform for others
-        const inputId = platform === 'facebook' ? 'fbLinkInput' : `quick-url-${platform}`;
-        const input = document.getElementById(inputId);
-        if (input) input.value = savedP.url;
-        
-        // Show the saved data in preview immediately
-        currentExtractedPlatform = {
-            title: savedP.title,
-            subCount: savedP.subCount,
-            thumbnail: savedP.thumbnail || `https://www.google.com/s2/favicons?domain=${platform}.com&sz=64`,
-            platform: platform,
-            url: savedP.url,
-            verified: true
-        };
-        renderQuickPreview(currentExtractedPlatform);
-    } else {
-        document.getElementById('quickPreview').innerHTML = '<div class="connector-preview-empty">Data will appear after extraction</div>';
-    }
-};
-
-window.quickExtract = async (platform) => {
-    const urlInput = document.getElementById(`quick-url-${platform}`);
-    const url = urlInput?.value.trim();
-    if (!url) return alert('Please enter a URL');
-
-    const btn = urlInput.parentElement.querySelector('.connector-extract-btn');
-    btn.textContent = '...';
-
-    try {
-        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-        const res = await fetch('/.netlify/functions/extract-social-info', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${auth.token}`
-            },
-            body: JSON.stringify({ url, platform })
-        });
-        const data = await res.json();
-        if (data.success) {
-            currentExtractedPlatform = { ...data.channel, platform, url, verified: true };
-            renderQuickPreview(currentExtractedPlatform);
-        } else {
-            alert('Extraction failed: ' + data.message);
-        }
-    } catch (err) {
-        console.error(err);
-    } finally {
-        btn.textContent = 'Extract';
-    }
-};
-
-function renderQuickPreview(p) {
-    const preview = document.getElementById('quickPreview');
-    preview.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
-            <img src="${p.thumbnail}" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ffd700;">
-            <div style="flex: 1;">
-                <div style="font-weight: 800; font-size: 0.85rem; color: #fff;">${p.title}</div>
-                <div style="font-size: 0.7rem; color: #71717a;">${formatCount(p.subCount)} Followers</div>
-            </div>
-            <div style="color: #22c55e; font-weight: 900; font-size: 0.7rem;">VERIFIED</div>
-        </div>
-    `;
-}
-
-window.confirmProfileChannelAdd = async () => {
-    if (!currentExtractedPlatform) return alert('Extract data first');
-
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    
-    // 1. Find existing channel if any
-    let existingChannel = null;
-    ownedChannelsData.forEach(chan => {
-        const found = chan.platforms.find(p => p.platform === currentExtractedPlatform.platform && p.verified);
-        if (found) existingChannel = chan; 
-    });
-
-    // 2. Determine final URL
-    let finalUrl = currentExtractedPlatform.url;
-    if (currentExtractedPlatform.platform === 'facebook') {
-        const fbInput = document.getElementById('fbLinkInput');
-        if (fbInput && fbInput.value.trim()) finalUrl = fbInput.value.trim();
-    }
-
-    // 3. Prepare updated platforms list (Merge logic)
-    let platformsList = [];
-    const newPlatformData = {
-        url: finalUrl,
-        verified: true,
-        subCount: currentExtractedPlatform.subCount,
-        title: currentExtractedPlatform.title,
-        platform: currentExtractedPlatform.platform,
-        thumbnail: currentExtractedPlatform.thumbnail
-    };
-
-    if (existingChannel) {
-        // Take current platforms and replace only the one we're editing
-        platformsList = [...existingChannel.platforms];
-        const idx = platformsList.findIndex(p => p.platform === currentExtractedPlatform.platform);
-        if (idx !== -1) {
-            platformsList[idx] = newPlatformData;
-        } else {
-            platformsList.push(newPlatformData);
-        }
-    } else {
-        platformsList = [newPlatformData];
-    }
-
-    const channelData = {
-        id: existingChannel ? existingChannel.id : null,
-        name: existingChannel ? existingChannel.name : currentExtractedPlatform.title,
-        price: existingChannel ? existingChannel.price : 25, 
-        duration: existingChannel ? existingChannel.duration : 30,
-        unit: existingChannel ? existingChannel.unit : 'min',
-        platforms: platformsList,
-        slots: existingChannel ? existingChannel.slots : []
-    };
-
-    try {
-        const res = await fetch('/.netlify/functions/save-channel', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${auth.token}`
-            },
-            body: JSON.stringify(channelData)
-        });
-        const data = await res.json();
-        if (data.success) {
-            alert('Channel configuration synchronized.');
-            window.location.reload();
-        }
-    } catch (err) {
-        console.error(err);
-    }
-};
-
-// ... existing code ...
+// ... existing switchQuickTab, quickExtract, renderQuickPreview, confirmProfileChannelAdd ...
 
 function renderOwnedChannels(channels) {
     const list = document.getElementById('ownedChannelsList');
@@ -302,40 +155,39 @@ function renderOwnedChannels(channels) {
     
     list.innerHTML = '';
 
-    // Create a unique card for every single platform across all channels
     channels.forEach(chan => {
-        chan.platforms.forEach(p => {
-            if (!p.verified) return; // Only show verified nodes
-
-            const card = document.createElement('div');
-            card.className = 'channel-card-mini glass';
-            
-            const platformName = p.platform || 'youtube';
-            const reach = p.subCount || 0;
-            const url = typeof p === 'string' ? p : p.url;
+        const card = document.createElement('div');
+        card.className = 'channel-card-mini';
+        
+        // Calculate total followers
+        const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
+        
+        // Aggregate platform icons
+        const platformIcons = chan.platforms.map(p => {
             let domain = 'youtube.com';
-            try { domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname; } catch(e) {}
+            try { domain = new URL(p.url.startsWith('http') ? p.url : 'https://'+p.url).hostname; } catch(e) {}
+            return `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width: 18px; height: 18px; opacity: 0.8;">`;
+        }).join('');
 
-            card.innerHTML = `
-                <div class="chan-info-main">
-                    <div class="mini-icon" style="margin-right: 1.5rem; width: 40px; height: 40px; border-radius: 10px;">
-                        <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width: 24px; height: 24px;">
-                    </div>
-                    <div class="chan-mini-name">
-                        <div style="font-size: 1.1rem; font-weight: 800; color: #fff;">${p.title || chan.name}</div>
-                        <div style="font-size: 0.7rem; color: #71717a; text-transform: uppercase; letter-spacing: 1px;">${platformName} Node</div>
-                    </div>
-                    <div class="chan-mini-reach">
-                        <span class="reach-val">${formatCount(reach)}</span>
-                        <span class="reach-lbl">Followers</span>
-                    </div>
+        card.innerHTML = `
+            <div class="chan-info-main">
+                <div class="mini-icon" style="margin-right: 1.5rem; width: 48px; height: 48px; border-radius: 12px; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    📡
                 </div>
-                <div class="chan-mini-status-pouch">
-                    <span class="status-tag success">${chan.status}</span>
+                <div class="chan-mini-name">
+                    <div style="font-size: 1rem; font-weight: 700; color: #fff;">${chan.name}</div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.3rem;">${platformIcons}</div>
                 </div>
-            `;
-            list.appendChild(card);
-        });
+            </div>
+            <div class="chan-mini-metrics" style="text-align: right; display: flex; flex-direction: column; gap: 0.2rem;">
+                <span class="reach-val" style="color: #ffd700; font-weight: 800; font-size: 1.1rem;">${formatCount(totalReach)}</span>
+                <span class="reach-lbl" style="font-size: 0.65rem; text-transform: uppercase; color: #71717a; letter-spacing: 1px; font-weight: 700;">Combined Reach</span>
+            </div>
+            <div class="chan-mini-status" style="margin-left: 2rem;">
+                <span style="background: rgba(46, 204, 113, 0.1); color: #2ecc71; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.7rem; font-weight: 800; border: 1px solid rgba(46, 204, 113, 0.2);">ACTIVE</span>
+            </div>
+        `;
+        list.appendChild(card);
     });
 }
 
