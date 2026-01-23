@@ -90,6 +90,14 @@
                   return;
               }
 
+              // Special case: nav.brand (Maurinex logo text)
+              if (key === 'nav.brand') {
+                  el.textContent = translatedText;
+                  // Re-apply character styling logic
+                  if (window.applyLogoChars) window.applyLogoChars(el.parentElement);
+                  return;
+              }
+
               // Special case: main.brand_html uses innerHTML to support color-coded spans
               if (key === 'main.brand_html') {
                   el.innerHTML = translatedText;
