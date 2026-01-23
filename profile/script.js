@@ -167,6 +167,12 @@ function renderOwnedChannels(channels) {
         
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
         
+        let firstDomain = 'youtube.com';
+        if (chan.platforms.length > 0) {
+            const p = chan.platforms[0];
+            try { firstDomain = new URL(p.url.startsWith('http') ? p.url : 'https://'+p.url).hostname; } catch(e) {}
+        }
+
         const platformIcons = chan.platforms.map(p => {
             let domain = 'youtube.com';
             try { domain = new URL(p.url.startsWith('http') ? p.url : 'https://'+p.url).hostname; } catch(e) {}
@@ -176,7 +182,7 @@ function renderOwnedChannels(channels) {
         card.innerHTML = `
             <div class="chan-info-main">
                 <div class="mini-icon">
-                    📡
+                    <img src="https://www.google.com/s2/favicons?domain=${firstDomain}&sz=64" style="width: 24px; height: 24px; opacity: 0.9;">
                 </div>
                 <div class="chan-mini-name">
                     <div>${chan.name}</div>
