@@ -84,27 +84,80 @@ window.handleSearch = (query) => {
 };
 
 window.switchStreamerView = (viewId) => {
-    // 1. Update Sidebar Active State
+    // 1. Update Sidebar Active State (only for main items)
     document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
         btn.classList.remove('active');
-        const label = btn.querySelector('.nav-label').textContent.toLowerCase();
-        if (viewId === 'home' && label.includes('home')) btn.classList.add('active');
-        if (viewId === 'my-hosts' && label.includes('hosts')) btn.classList.add('active');
+        const labelEl = btn.querySelector('.nav-label');
+        if (labelEl && viewId === 'home' && labelEl.textContent.toLowerCase().includes('home')) btn.classList.add('active');
     });
 
-    // 2. Toggle Views
-    document.getElementById('homeView').style.display = viewId === 'home' ? 'block' : 'none';
-    document.getElementById('myHostsView').style.display = viewId === 'my-hosts' ? 'block' : 'none';
-    
-    // 3. Load logic for My Hosts if needed
-    if (viewId === 'my-hosts') {
-        loadMyHosts();
-    }
+    // Toggle main views if we add more in future, currently only homeView
+    const homeView = document.getElementById('homeView');
+    if (homeView) homeView.style.display = 'block';
 };
 
+async function loadAllChannels() {
+    try {
+        const res = await fetch('/.netlify/functions/get-all-channels');
+        const data = await res.json();
+
+        if (data.success) {
+            allChannelsData = data.channels;
+            renderAllChannels(data.channels);
+            // After loading channels, populate my hosts list in sidebar
+            loadMyHosts();
+        }
+        window.hideGlobalLoader();
+    } catch (err) {
+        console.error('Fetch error:', err);
+        window.hideGlobalLoader();
+    }
+}
+
 async function loadMyHosts() {
-    // Placeholder for future partnership fetching logic
-    console.log("Fetching active host agreements...");
+    const sidebarList = document.getElementById('sidebarHostsList');
+    if (!sidebarList) return;
+
+    // Filter channels where you have a deal (Logic depends on your DB schema)
+    // For now, let's show unique hosts from the channel list as a demo
+    const uniqueHosts = [];
+    const hostMap = new Map();
+
+    allChannelsData.forEach(chan => {
+        if (!hostMap.has(chan.owner.username)) {
+            hostMap.set(chan.owner.username, chan.owner);
+            uniqueHosts.push(chan.owner);
+        }
+    });
+
+    if (uniqueHosts.length === 0) {
+        sidebarList.innerHTML = '<div class="sidebar-list-empty">No active deals</div>';
+        return;
+    }
+
+    sidebarList.innerHTML = '';
+    uniqueHosts.slice(0, 8).forEach(host => {
+        const item = document.createElement('div');
+        item.className = 'sidebar-host-item';
+        item.onclick = () => {
+            // Future: filter feed by this host
+            const searchInput = document.getElementById('nodeSearch');
+            if (searchInput) {
+                searchInput.value = `@${host.username}`;
+                handleSearch(`@${host.username}`);
+            }
+        };
+
+        const avatar = host.avatarUrl ? 
+            `<img src="${host.avatarUrl}">` : 
+            host.username.charAt(0).toUpperCase();
+
+        item.innerHTML = `
+            <div class="sidebar-host-avatar">${avatar}</div>
+            <div class="sidebar-host-name">${host.username}</div>
+        `;
+        sidebarList.appendChild(item);
+    });
 }
 
 // Modal Controls

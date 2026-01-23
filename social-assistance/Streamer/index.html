@@ -44,59 +44,95 @@
         </div>
     </nav>
 
-    <div class="dashboard-main">
-        <!-- SIDEBAR: Navigation -->
-        <aside class="sidebar">
-            <nav class="sidebar-nav">
-                <div class="nav-item active" onclick="switchStreamerView('home')">
-                    <span class="nav-icon">🏠</span>
-                    <span class="nav-label">Home</span>
-                </div>
-                <div class="nav-item" onclick="switchStreamerView('my-hosts')">
-                    <span class="nav-icon">🤝</span>
-                    <span class="nav-label">My Hosts</span>
-                </div>
-                
-                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+        <div class="dashboard-main">
 
-                <div class="nav-item" onclick="window.location.href='/profile/'">
-                    <span class="nav-icon">👤</span>
-                    <span class="nav-label">Studio</span>
-                </div>
-            </nav>
+            <!-- SIDEBAR: Navigation -->
 
-        </aside>
+            <aside class="sidebar">
 
-        <!-- MAIN WORKSPACE -->
-        <main class="main-content">
-            <div id="homeView" class="streamer-view active">
-                <!-- Filter Chips (YouTube Style) -->
-                <div class="filter-chips">
-                    <button class="chip active">All</button>
-                    <button class="chip">Gaming</button>
-                    <button class="chip">Talk Shows</button>
-                    <button class="chip">IRL</button>
-                    <button class="chip">High Reach</button>
-                    <button class="chip">Available Now</button>
+                <nav class="sidebar-nav">
+
+                    <div class="nav-item active" onclick="switchStreamerView('home')">
+
+                        <span class="nav-icon">🏠</span>
+
+                        <span class="nav-label">Home</span>
+
+                    </div>
+
+                    
+
+                    <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+
+    
+
+                    <div class="sidebar-section-header">My Hosts</div>
+
+                    <div id="sidebarHostsList" class="sidebar-host-list">
+
+                        <div class="sidebar-list-empty">No active deals</div>
+
+                    </div>
+
+    
+
+                    <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+
+    
+
+                    <div class="nav-item" onclick="window.location.href='/profile/'">
+
+                        <span class="nav-icon">👤</span>
+
+                        <span class="nav-label">Studio</span>
+
+                    </div>
+
+                </nav>
+
+            </aside>
+
+    
+
+            <!-- MAIN WORKSPACE -->
+
+            <main class="main-content">
+
+                <div id="homeView" class="streamer-view active">
+
+                    <!-- Filter Chips (YouTube Style) -->
+
+                    <div class="filter-chips">
+
+                        <button class="chip active">All</button>
+
+                        <button class="chip">Gaming</button>
+
+                        <button class="chip">Talk Shows</button>
+
+                        <button class="chip">IRL</button>
+
+                        <button class="chip">High Reach</button>
+
+                        <button class="chip">Available Now</button>
+
+                    </div>
+
+    
+
+                    <!-- CHANNEL GRID -->
+
+                    <div class="channels-feed-grid" id="allChannelsGrid">
+
+                        <!-- Cards injected by JS -->
+
+                    </div>
+
                 </div>
 
-                <!-- CHANNEL GRID -->
-                <div class="channels-feed-grid" id="allChannelsGrid">
-                    <!-- Cards injected by JS -->
-                </div>
-            </div>
+            </main>
 
-            <div id="myHostsView" class="streamer-view" style="display:none;">
-                <div class="section-header" style="padding: 2rem;">
-                    <h2 class="section-title">Active Partnerships</h2>
-                    <p style="color: var(--studio-text-dim); margin-top: 0.5rem;">Manage and monitor your active host nodes.</p>
-                </div>
-                <div class="channels-feed-grid" id="myHostsGrid">
-                    <div class="no-channels-msg">No active host agreements detected.</div>
-                </div>
-            </div>
-        </main>
-    </div>
+        </div>
 
     <!-- MODALS: Must be outside the scrollable main content -->
     <div id="hostDetailModal" class="modal-overlay">

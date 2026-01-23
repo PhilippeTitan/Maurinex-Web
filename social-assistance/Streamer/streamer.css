@@ -107,6 +107,59 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .nav-item:hover { background: var(--studio-border); color: #fff; }
 .nav-item.active { color: var(--studio-accent); background: rgba(255,215,0,0.05); }
 
+/* Sidebar Sections */
+.sidebar-section-header {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-host-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+}
+
+.sidebar-host-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1.5rem;
+    color: var(--studio-text-dim);
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.sidebar-host-item:hover { background: var(--studio-border); color: #fff; }
+
+.sidebar-host-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--studio-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: var(--studio-accent);
+    overflow: hidden;
+}
+
+.sidebar-host-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.sidebar-list-empty {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    color: #555;
+    font-style: italic;
+}
+
 /* Main Workspace */
 .main-content {
     flex: 1;
