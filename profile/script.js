@@ -167,9 +167,11 @@ function renderOwnedChannels(channels) {
         
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
         
+        let firstPlatform = 'youtube';
         let firstDomain = 'youtube.com';
         if (chan.platforms.length > 0) {
             const p = chan.platforms[0];
+            firstPlatform = p.platform || 'youtube';
             try { firstDomain = new URL(p.url.startsWith('http') ? p.url : 'https://'+p.url).hostname; } catch(e) {}
         }
 
@@ -187,7 +189,7 @@ function renderOwnedChannels(channels) {
                 <span class="reach-lbl">Combined Reach</span>
             </div>
             <div class="chan-mini-status">
-                <span>ACTIVE</span>
+                <button class="edit-node-btn" onclick="openQuickConnector(); switchQuickTab('${firstPlatform}')">EDIT</button>
             </div>
         `;
         list.appendChild(card);
