@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google" content="notranslate">
   <title>Maurinex — Hoster Cockpit</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Maurinex" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Montserrat 100-900 & Playfair -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="hoster.css">
@@ -11,15 +22,18 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="page-hoster dashboard-layout">
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" fetchpriority="high" loading="eager">
-  <!-- 0. Loading Screen -->
-  
-  <nav class="site-header sticky-header">
-    <div class="brand"></div>
-    <div class="site-nav">
-      <a href="/contact/" data-i18n="nav.contact">Contact</a>
-    </div>
+  <!-- GLOBAL Background Image -->
+  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
 
+  <!-- HEADER OUTSIDE SLIDE (Sticky) -->
+  <nav class="site-header">
+    <div class="brand">
+        <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
+    </div>
+    <div class="site-nav">
+        <span class="logo" data-i18n="nav.brand">Maurinex</span>
+    </div>
+    
     <div class="header-selectors">
       <div class="lang-selector" id="langSelector">
         <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
@@ -64,7 +78,7 @@
         </button>
       </div>
     </div>
-    </nav>
+  </nav>
 
   <div class="dashboard-main">
         <!-- 1. Integrated Cockpit Header -->
@@ -344,8 +358,8 @@
     </div>
   </div>
 
-  <script src="/assets/translations/all.js"></script>
-  <script src="/assets/js/app.js"></script>
-  <script src="hoster.js"></script>
+  <script src="/assets/translations/all.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+  <script src="hoster.js" defer></script>
 </body>
 </html>

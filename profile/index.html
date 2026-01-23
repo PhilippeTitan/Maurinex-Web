@@ -12,6 +12,9 @@
   <meta name="apple-mobile-web-app-title" content="Maurinex" />
   <link rel="manifest" href="/site.webmanifest" />
 
+  <!-- Montserrat 100-900 & Playfair -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
   <!-- Global Styles -->
   <link rel="stylesheet" href="/assets/css/style.css">
   <!-- Page Specific Styles -->
@@ -20,18 +23,18 @@
   <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
 </head>
 <body class="page-profile">
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" fetchpriority="high" loading="eager">
-  <!-- 0. Loading Screen -->
-  <!-- Floating background particles -->
-  <div class="bg-particles" id="particles"></div>
+  <!-- GLOBAL Background Image -->
+  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
 
-  <!-- Global Header adapted for Profile -->
-  <nav class="site-header sticky-header">
-    <div class="brand"></div>
-    <div class="site-nav">
-      <a href="/contact/" data-i18n="nav.contact">Contact</a>
+  <!-- HEADER OUTSIDE SLIDE (Sticky) -->
+  <nav class="site-header">
+    <div class="brand">
+        <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
     </div>
-
+    <div class="site-nav">
+        <span class="logo" data-i18n="nav.brand">Maurinex</span>
+    </div>
+    
     <div class="header-selectors">
       <div class="lang-selector" id="langSelector">
         <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
@@ -256,8 +259,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="/assets/translations/all.js"></script>
-  <script src="/assets/js/app.js"></script>
-  <script src="script.js"></script>
+  <script src="/assets/translations/all.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

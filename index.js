@@ -251,6 +251,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollSection = document.getElementById('scrollSection');
     // Target home elements, fixed header, and background image
     const homeElements = document.getElementById('homeElements'); 
+    const h1Brand = homeElements ? homeElements.querySelector('h1') : null;
+    const sectionLead = homeElements ? document.getElementById('section-lead') : null;
+    const ctaButton = homeElements ? homeElements.querySelector('.cta-button') : null;
+    const scrollHint = homeElements ? homeElements.querySelector('.scroll-hint') : null;
+    
     const siteHeader = document.querySelector('.site-header');
     const backgroundImage = document.querySelector('.background-image');
     const scrollText = document.getElementById('scrollText');
@@ -270,42 +275,69 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrollProgress = 0;
             }
 
+            // Function to reset filters
+            const resetFilters = () => {
+                const clearFilter = `blur(0px) brightness(1)`;
+                if (h1Brand) h1Brand.style.filter = clearFilter;
+                if (sectionLead) sectionLead.style.filter = clearFilter;
+                if (ctaButton) ctaButton.style.filter = clearFilter;
+                if (scrollHint) scrollHint.style.filter = clearFilter;
+                if (siteHeader) siteHeader.style.filter = clearFilter;
+                if (backgroundImage) backgroundImage.style.filter = clearFilter;
+            };
+
             // Reversibility: Clamp and handle boundaries
             if (scrollProgress <= 0) {
-                const filter = `blur(0px) brightness(1)`;
-                homeElements.style.filter = filter;
-                if (siteHeader) siteHeader.style.filter = filter;
-                if (backgroundImage) backgroundImage.style.filter = filter;
+                resetFilters();
                 scrollText.style.transform = `translateY(0vh)`;
                 return;
             }
             if (scrollProgress > 1) {
-                const filter = `blur(0px) brightness(1)`;
-                homeElements.style.filter = filter;
-                if (siteHeader) siteHeader.style.filter = filter;
-                if (backgroundImage) backgroundImage.style.filter = filter;
+                resetFilters();
                 scrollText.style.transform = `translateY(-300vh)`;
                 return;
             }
+
+            // Calculate Logo Filter independently for "hanging" effect
+            const h1Start = 0.22;
+            const h1End = 0.30;
+            let h1Blur = 0;
+            let h1Brightness = 1;
+            
+            if (scrollProgress > h1Start) {
+                const hp = Math.min(1, (scrollProgress - h1Start) / (h1End - h1Start));
+                h1Blur = hp * 10;
+                h1Brightness = 1 - (hp * 0.6);
+            }
+            const h1Filter = `blur(${h1Blur}px) brightness(${h1Brightness})`;
 
             // Phase 1: Blur & Dim Elements + Header + BG (0 - 0.15)
             if (scrollProgress <= 0.15) {
                 const p = scrollProgress / 0.15;
                 const blur = p * 10;
                 const brightness = 1 - (p * 0.6);
-                const filter = `blur(${blur}px) brightness(${brightness})`;
                 
-                homeElements.style.filter = filter;
-                if (siteHeader) siteHeader.style.filter = filter;
-                if (backgroundImage) backgroundImage.style.filter = filter;
+                const otherFilter = `blur(${blur}px) brightness(${brightness})`;
+                if (sectionLead) sectionLead.style.filter = otherFilter;
+                if (ctaButton) ctaButton.style.filter = otherFilter;
+                if (scrollHint) scrollHint.style.filter = otherFilter;
+                if (siteHeader) siteHeader.style.filter = otherFilter;
+                if (backgroundImage) backgroundImage.style.filter = otherFilter;
+                
+                if (h1Brand) h1Brand.style.filter = h1Filter;
+                
                 scrollText.style.transform = `translateY(0vh)`;
             } 
             // Phase 2: Scroll About Text (0.15 - 0.85)
             else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
-                const filter = `blur(10px) brightness(0.4)`;
-                homeElements.style.filter = filter;
-                if (siteHeader) siteHeader.style.filter = filter;
-                if (backgroundImage) backgroundImage.style.filter = filter;
+                const mainFilter = `blur(10px) brightness(0.4)`;
+                if (sectionLead) sectionLead.style.filter = mainFilter;
+                if (ctaButton) ctaButton.style.filter = mainFilter;
+                if (scrollHint) scrollHint.style.filter = mainFilter;
+                if (siteHeader) siteHeader.style.filter = mainFilter;
+                if (backgroundImage) backgroundImage.style.filter = mainFilter;
+                
+                if (h1Brand) h1Brand.style.filter = h1Filter;
                 
                 const p = (scrollProgress - 0.15) / 0.70;
                 const translateY = -(p * 300); // 0 to -300vh
@@ -319,9 +351,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const brightness = 0.4 + (p * 0.6);
                 const filter = `blur(${blur}px) brightness(${brightness})`;
                 
-                homeElements.style.filter = filter;
+                if (sectionLead) sectionLead.style.filter = filter;
+                if (ctaButton) ctaButton.style.filter = filter;
+                if (scrollHint) scrollHint.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
+                
+                // h1 follows the general restore in Phase 3
+                if (h1Brand) h1Brand.style.filter = filter;
+                
                 scrollText.style.transform = `translateY(-300vh)`;
             }
         });

@@ -332,7 +332,7 @@ h1 {
   margin-top: 0;
   margin-bottom: 0.5rem;
   position: relative;
-  z-index: 2;
+  z-index: 100;
   text-align: center;
 }
 
@@ -340,7 +340,7 @@ h1 {
   width: 100%;
   text-align: center;
   position: relative;
-  z-index: 50; /* Bring above animation layers */
+  z-index: 10; /* Lower than logo */
 }
 
 #section-lead .fade-text {
