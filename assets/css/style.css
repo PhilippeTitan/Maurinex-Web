@@ -236,7 +236,7 @@ nav.site-header {
   -webkit-background-clip:text; 
   background-clip:text; 
   -webkit-text-fill-color:transparent; 
-  cursor: pointer; 
+  cursor: default; 
   text-transform:uppercase; 
   text-decoration: none;
 }
