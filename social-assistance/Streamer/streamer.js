@@ -83,6 +83,30 @@ window.handleSearch = (query) => {
     renderAllChannels(filtered);
 };
 
+window.switchStreamerView = (viewId) => {
+    // 1. Update Sidebar Active State
+    document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
+        btn.classList.remove('active');
+        const label = btn.querySelector('.nav-label').textContent.toLowerCase();
+        if (viewId === 'home' && label.includes('home')) btn.classList.add('active');
+        if (viewId === 'my-hosts' && label.includes('hosts')) btn.classList.add('active');
+    });
+
+    // 2. Toggle Views
+    document.getElementById('homeView').style.display = viewId === 'home' ? 'block' : 'none';
+    document.getElementById('myHostsView').style.display = viewId === 'my-hosts' ? 'block' : 'none';
+    
+    // 3. Load logic for My Hosts if needed
+    if (viewId === 'my-hosts') {
+        loadMyHosts();
+    }
+};
+
+async function loadMyHosts() {
+    // Placeholder for future partnership fetching logic
+    console.log("Fetching active host agreements...");
+}
+
 // Modal Controls
 window.closeModal = (id) => {
   document.getElementById(id).classList.remove('active');

@@ -116,12 +116,24 @@ body.page-streamer.studio-layout::before { display: none !important; }
     background: var(--studio-bg);
     min-width: 0;
     overflow-y: auto;
-    padding: 0 !important; /* CRITICAL: Override style.css centering/padding */
+    padding: 0 !important;
     justify-content: flex-start !important;
     align-items: stretch !important;
     text-align: left !important;
     padding-bottom: 4rem !important;
 }
+
+.streamer-view {
+    display: none;
+    width: 100%;
+}
+
+.streamer-view.active {
+    display: block;
+    animation: studioFade 0.3s ease-out;
+}
+
+@keyframes studioFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Filter Chips */
 .filter-chips {
