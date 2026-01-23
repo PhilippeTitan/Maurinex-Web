@@ -318,6 +318,10 @@
   }
 
   function populateNavigation() {
+    const containers = document.querySelectorAll('.site-nav');
+    
+    // Safety check: if no nav items, don't wipe the container (preserves centered logo)
+    if (navItems.length === 0) return;
 
     containers.forEach(container => {
       if (!container) return;
