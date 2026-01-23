@@ -89,6 +89,14 @@ body { /* Only override what's necessary for alignment, global style.css handles
   margin-bottom: 2rem;
 }
 
+.auth-logo .main-brand-logo {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.2));
+}
+
 .auth-logo .h1-brand {
   margin-bottom: 0.25rem; /* Reduced */
 }
