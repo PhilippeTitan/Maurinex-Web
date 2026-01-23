@@ -1,26 +1,9 @@
 // Maurinex Profile Logic
 
 document.addEventListener('DOMContentLoaded', () => {
-  initParticles();
   loadUserData();
   console.log('Profile Studio Online.');
 });
-
-// 1. Particle Background System
-function initParticles() {
-  const container = document.getElementById('particles');
-  if (!container) return;
-
-  for (let i = 0; i < 40; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.animationDelay = Math.random() * 15 + 's';
-    p.style.animationDuration = (10 + Math.random() * 15) + 's';
-    p.style.opacity = Math.random();
-    container.appendChild(p);
-  }
-}
 
 // 2. Data Loading
 let ownedChannelsData = []; 
@@ -95,10 +78,11 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
 
 // 3. UI Controls
 window.switchTab = (tabId) => {
-    // 1. Update Tab Links
-    document.querySelectorAll('.tab-link').forEach(link => {
-        const isMatch = link.textContent.toLowerCase().trim() === tabId.toLowerCase();
-        link.classList.toggle('active', isMatch);
+    // 1. Update Navigation items
+    document.querySelectorAll('.nav-item').forEach(item => {
+        // Match based on text content (Overview, Channels, Settings)
+        const isMatch = item.textContent.toLowerCase().includes(tabId.toLowerCase());
+        item.classList.toggle('active', isMatch);
     });
 
     // 2. Update Content Sections

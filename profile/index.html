@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>Maurinex — My Profile</title>
+  <title>Maurinex — Studio</title>
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -19,14 +19,10 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <!-- Page Specific Styles -->
   <link rel="stylesheet" href="style.css">
-  
-  <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
 </head>
-<body class="page-profile">
-  <!-- GLOBAL Background Image -->
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
-
-  <!-- HEADER OUTSIDE SLIDE (Sticky) -->
+<body class="page-profile studio-mode">
+  
+  <!-- HEADER OUTSIDE (Sticky) -->
   <nav class="site-header">
     <div class="brand">
         <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
@@ -82,67 +78,54 @@
   </nav>
 
   <main class="profile-studio">
-    <!-- 1. Header Area (Identity) -->
-    <header class="studio-header">
-      <div class="header-inner">
-        <div class="identity-row">
-          <div class="avatar-overlap">
-            <div class="avatar-hexagon-wrapper">
-              <div class="avatar-hexagon" id="userAvatar">M</div>
-            </div>
-          </div>
-          
-          <div class="identity-info">
-            <div class="name-row">
-              <h1 id="displayUsername">User</h1>
-              <span class="verified-badge">✓</span>
-            </div>
-            <p class="user-handle" id="displayEmail">user@example.com</p>
-            
-            <div class="quick-stats">
-              <span class="q-stat"><b id="statBookings">0</b> Bookings</span>
-              <span class="stat-dot">•</span>
-              <span class="q-stat"><b id="statHours">0</b> Hours</span>
-              <span class="stat-dot">•</span>
-              <span class="q-stat">Joined <b id="statMemberSince">2026</b></span>
-            </div>
-          </div>
-
-          <div class="header-actions">
-            <button class="studio-btn primary" onclick="window.location.href='/social-assistance/Hoster/'">Manage Channels</button>
-            <button class="studio-btn secondary" onclick="logout()">Logout</button>
-          </div>
+    <!-- LEFT PANEL: MISSION CONTROL -->
+    <aside class="studio-sidebar">
+      <div class="sidebar-identity">
+        <div class="avatar-hexagon-wrapper">
+          <div class="avatar-hexagon" id="userAvatar">M</div>
+        </div>
+        <div class="identity-text">
+          <h2 id="displayUsername">User</h2>
+          <p class="user-handle" id="displayEmail">user@example.com</p>
         </div>
       </div>
 
-      <!-- 2. Tab Navigation -->
-      <nav class="studio-tabs">
-        <button class="tab-link active" onclick="switchTab('channels')">Channels</button>
-        <button class="tab-link" onclick="switchTab('overview')">Overview</button>
-        <button class="tab-link" onclick="switchTab('settings')">Settings</button>
+      <nav class="studio-nav">
+        <button class="nav-item active" onclick="switchTab('overview')">
+          <span class="nav-icon">📊</span> Overview
+        </button>
+        <button class="nav-item" onclick="switchTab('channels')">
+          <span class="nav-icon">📡</span> Channels
+        </button>
+        <button class="nav-item" onclick="switchTab('settings')">
+          <span class="nav-icon">⚙️</span> Settings
+        </button>
       </nav>
-    </header>
 
-    <!-- 3. Dynamic Content Area -->
-    <div class="studio-main-board glass">
-      <div class="studio-content">
+      <div class="sidebar-footer">
+        <button class="sidebar-btn secondary" onclick="window.location.href='/social-assistance/Hoster/'">Manage Node</button>
+        <button class="sidebar-btn logout" onclick="logout()">Terminate Session</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: WORKSPACE -->
+    <section class="studio-workspace">
+      <div class="workspace-content">
         
-        <!-- Tab: Channels (Default Active) -->
-        <section id="channelsTab" class="tab-content active">
-          <div class="section-header">
-            <h2>Owned Channels</h2>
-            <button class="add-node-btn" onclick="openQuickConnector()">+ Add Channel</button>
-          </div>
-          <div class="channels-grid-studio" id="ownedChannelsList">
-            <div class="no-channels-msg">No active infrastructure found.</div>
-          </div>
-        </section>
-
         <!-- Tab: Overview -->
-        <section id="overviewTab" class="tab-content">
+        <section id="overviewTab" class="tab-content active">
+          <header class="tab-header">
+            <h1>Studio Overview</h1>
+            <div class="quick-stats-row">
+              <div class="stat-pill"><b id="statBookings">0</b> Bookings</div>
+              <div class="stat-pill"><b id="statHours">0</b> Hours</div>
+              <div class="stat-pill">Joined <b id="statMemberSince">2026</b></div>
+            </div>
+          </header>
+
           <div class="overview-grid">
-            <div class="analytics-card glass">
-              <h3>Performance Overview</h3>
+            <div class="analytics-card studio-card">
+              <h3>Performance Telemetry</h3>
               <div class="chart-placeholder">
                 <div class="placeholder-bar" style="height: 40%"></div>
                 <div class="placeholder-bar" style="height: 70%"></div>
@@ -152,8 +135,8 @@
               </div>
             </div>
             
-            <div class="status-card glass">
-              <h3>Account Status</h3>
+            <div class="status-card studio-card">
+              <h3>System Integrity</h3>
               <div class="status-item">
                 <span>Security Uplink</span>
                 <span class="status-tag success">Encrypted</span>
@@ -166,14 +149,27 @@
           </div>
         </section>
 
+        <!-- Tab: Channels -->
+        <section id="channelsTab" class="tab-content">
+          <header class="tab-header">
+            <h1>Network Infrastructure</h1>
+            <button class="add-node-btn" onclick="openQuickConnector()">+ Add Node</button>
+          </header>
+          <div class="channels-grid-studio" id="ownedChannelsList">
+            <div class="no-channels-msg">No active infrastructure found.</div>
+          </div>
+        </section>
+
         <!-- Tab: Settings -->
         <section id="settingsTab" class="tab-content">
-          <div class="settings-container glass">
-            <h2>Account Settings</h2>
+          <header class="tab-header">
+            <h1>System Configuration</h1>
+          </header>
+          <div class="settings-container studio-card">
             <form class="edit-form" onsubmit="event.preventDefault()">
               <div class="form-grid">
                 <div class="form-group">
-                  <label>Display Name</label>
+                  <label>Display Identity</label>
                   <input type="text" id="editUsername" onblur="saveProfile()" required>
                 </div>
                 <div class="form-group">
@@ -182,7 +178,7 @@
                 </div>
               </div>
               <div class="settings-footer">
-                <p class="auto-save-hint">Changes are saved automatically on exit.</p>
+                <p class="auto-save-hint">Changes are synced automatically.</p>
                 <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
               </div>
             </form>
@@ -190,7 +186,7 @@
         </section>
 
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- QUICK CONNECTOR MODAL (Mirrored from Hoster) -->
