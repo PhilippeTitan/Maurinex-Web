@@ -211,7 +211,9 @@ nav.site-header {
 }
 
 .brand { 
-  display: none; 
+  display: flex; 
+  align-items: center;
+  flex: 1;
 }
 
 .logo-img {
@@ -234,8 +236,9 @@ nav.site-header {
   -webkit-background-clip:text; 
   background-clip:text; 
   -webkit-text-fill-color:transparent; 
-  cursor:default; 
+  cursor: pointer; 
   text-transform:uppercase; 
+  text-decoration: none;
 }
 
 /* per-letter colored glow for brand */
