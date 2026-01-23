@@ -250,7 +250,7 @@
     } catch(e){} 
   });
 
-  const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
+  const palette = ['#ffd700'];
   function applyLogoChars(root){
     const logos = (root||document).querySelectorAll('.site-header .logo, .avatar, .h1-brand');
     logos.forEach(logo=>{
