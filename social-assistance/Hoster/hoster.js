@@ -18,17 +18,14 @@ async function loadMyChannels() {
         if (data.success) {
             renderChannelGrid(data.channels);
         }
-        hideLoader();
+        window.hideGlobalLoader();
     } catch (err) {
         console.error('Fetch error:', err);
-        hideLoader();
+        window.hideGlobalLoader();
     }
 }
 
-function hideLoader() {
-    const loader = document.getElementById('loadingOverlay');
-    if (loader) loader.classList.add('fade-out');
-}
+// Global hideLoader removed as it is now in app.js
 
 function renderChannelGrid(channels) {
     const grid = document.getElementById('mainChannelsGrid');

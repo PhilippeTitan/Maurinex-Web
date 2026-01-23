@@ -1082,7 +1082,10 @@
     window.renderMobileDetailCards = renderMobileDetailCards;
     window.teardownMobileDetailCards = teardownMobileDetailCards;
   })();
-  document.addEventListener('DOMContentLoaded', renderServiceCards);
+  document.addEventListener('DOMContentLoaded', () => {
+    renderServiceCards();
+    window.hideGlobalLoader(); // Ensure loader leaves
+  });
   // --- Scroll Wheel Navigation ---
   (function() {
     let scrollTimeout;

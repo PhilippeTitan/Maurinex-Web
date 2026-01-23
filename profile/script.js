@@ -56,27 +56,22 @@ async function loadUserData() {
       }
 
       // 3. Hide Loader
-      hideLoader();
+      window.hideGlobalLoader();
 
     } catch (err) {
       console.error('Failed to sync with live database:', err);
       const u = auth.user;
       renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026', u.avatarUrl);
-      hideLoader();
+      window.hideGlobalLoader();
     }
   } else {
     // FALLBACK: Edit/Demo Mode
     renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', '2026', null);
-    hideLoader();
+    window.hideGlobalLoader();
   }
 }
 
-function hideLoader() {
-    const loader = document.getElementById('loadingOverlay');
-    if (loader) {
-        loader.classList.add('fade-out');
-    }
-}
+// Global hideLoader removed as it is now in app.js
 
 function renderProfile(username, email, bookings, hours, joined, avatarUrl = null) {
     document.getElementById('displayUsername').textContent = username;

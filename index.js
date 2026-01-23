@@ -91,11 +91,15 @@ document.querySelectorAll('.scroll-fade-section').forEach(section => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initial fade in for title
-    const brand = document.querySelector('.pre-animate');
-    if(brand) {
-        // specific animation trigger if needed
-    }
+    // Re-ensure loader is visible if it was auto-hidden too early by app.js 
+    // (though app.js usually waits for DOMContentLoaded too)
+    
+    // initHomeCarousel removed as it was undefined
+    
+    // Slight delay to ensure 'spawning' is complete and visual
+    setTimeout(() => {
+        window.hideGlobalLoader();
+    }, 800);
 });
 
 function handleAccountNavigation() {

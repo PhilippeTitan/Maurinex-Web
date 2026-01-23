@@ -74,16 +74,29 @@
               const key = el.getAttribute('data-i18n');
               if (!(translations && translations[key])) return;
               
+              const translatedText = translations[key];
+
               // Custom logic for contact links
               if (key === 'contact.email' && el.tagName === 'A') {
-                  el.href = `mailto:${translations[key]}`;
+                  el.href = `mailto:${translatedText}`;
               } else if (key === 'contact.whatsapp' && el.tagName === 'A') {
-                  // Clean number for WhatsApp URL (remove spaces/+)
-                  const cleanNum = translations[key].replace(/\s+/g, '').replace(/^\+/, '');
+                  const cleanNum = translatedText.replace(/\s+/g, '').replace(/^\+/, '');
                   el.href = `https://wa.me/${cleanNum}`;
               }
 
-              try{ window.translateWithFlash(el, translations[key]); }catch(e){ el.textContent = translations[key]; }
+              // Special case: main.lead should always be updated even if visibility check is tricky on landing
+              if (key === 'main.lead') {
+                  el.textContent = translatedText;
+                  return;
+              }
+
+              // Special case: main.brand_html uses innerHTML to support color-coded spans
+              if (key === 'main.brand_html') {
+                  el.innerHTML = translatedText;
+                  return;
+              }
+
+              try{ window.translateWithFlash(el, translatedText); }catch(e){ el.textContent = translatedText; }
             });
 
           document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
@@ -118,6 +131,7 @@
   
           // Refresh Navigation to ensure translated text and filtered items
           if (window.populateNavigation) window.populateNavigation();
+          if (window.syncAuthState) window.syncAuthState(); // UPDATE ICON HERE TOO
 
           try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
         }
@@ -238,9 +252,9 @@
 
   const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
   function applyLogoChars(root){
-    const logos = (root||document).querySelectorAll('.brand .logo, .avatar');
+    const logos = (root||document).querySelectorAll('.brand .logo, .avatar, .h1-brand');
     logos.forEach(logo=>{
-      if (logo.classList.contains('no-animate')) return;
+      if (logo.classList.contains('no-animate') || logo.querySelector('span')) return;
       const txt = (logo.textContent||'').trim();
       if (!txt) return;
       // avoid double-wrapping
@@ -293,7 +307,7 @@
 // --- Navigation Logic ---
 (function(){
   const navItems = [
-    { href: '/contact/', key: 'nav.contact' }
+    // Contact removed
   ];
 
   function getCurrentPath() {
@@ -304,17 +318,6 @@
   }
 
   function populateNavigation() {
-    if (document.body.classList.contains('page-login')) return; // Skip for login page to keep custom back button
-    
-    const currentPath = getCurrentPath();
-    const currentLang = window.getSavedLang() || 'en';
-    const translations = window.MaurinexTranslations.translations[currentLang];
-    
-    // Update Global Nav & Mobile Menu
-    const containers = [
-      document.querySelector('.site-nav'),
-      document.getElementById('menuDropdown')
-    ];
 
     containers.forEach(container => {
       if (!container) return;
@@ -331,6 +334,9 @@
         container.appendChild(link);
       });
     });
+
+    // Re-sync auth icons after clearing containers
+    if (window.syncAuthState) window.syncAuthState();
   }
 
   document.addEventListener('DOMContentLoaded', populateNavigation);
@@ -366,6 +372,121 @@
     });
     document.addEventListener('click', (e)=>{ if(menuDropdown.classList.contains('open') && e.target !== menuToggle && !menuDropdown.contains(e.target)) closeMenu(); });
     document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && menuDropdown.classList.contains('open')) closeMenu(); });
+  });
+})();
+
+// --- Animation Control System ---
+(function(){
+  window.isAnimationEnabled = () => {
+    return localStorage.getItem('maurinex_anim') !== 'off';
+  };
+
+  window.toggleAnimations = () => {
+    const currentState = window.isAnimationEnabled();
+    const newState = !currentState;
+    localStorage.setItem('maurinex_anim', newState ? 'on' : 'off');
+    
+    // Immediate Effect: Liquid Canvas
+    const c1 = document.getElementById('liquid-canvas');
+    const c2 = document.getElementById('liquid-canvas-2');
+    
+    if (newState) {
+        // Re-init or Show
+        if (!c1) window.initLiquidBackground();
+        else {
+            c1.style.display = 'block';
+            c2.style.display = 'block';
+        }
+    } else {
+        // Hide
+        if (c1) {
+            c1.style.display = 'none';
+            c2.style.display = 'none';
+        }
+    }
+    
+    return newState;
+  };
+})();
+
+// --- Global Loading System ---
+(function(){
+  window.injectGlobalLoader = function() {
+    if (document.getElementById('loadingOverlay')) return;
+    const loader = document.createElement('div');
+    loader.id = 'loadingOverlay';
+    loader.className = 'loading-overlay';
+    loader.innerHTML = `
+      <div class="loader-content">
+        <div class="loader-hexagon"></div>
+        <p>Synchronizing with Cloud...</p>
+      </div>
+    `;
+    document.body.prepend(loader);
+
+    // Safety Timeout: Hide after 5 seconds no matter what to prevent getting stuck
+    setTimeout(() => {
+        window.hideGlobalLoader();
+    }, 5000);
+  };
+
+  window.hideGlobalLoader = function() {
+    const loader = document.getElementById('loadingOverlay');
+    if (loader) {
+        if (loader.classList.contains('fade-out')) return; // Already hiding
+        loader.classList.add('fade-out');
+        setTimeout(() => { if(loader.parentNode) loader.remove(); }, 600); 
+    } else {
+        // If called before injection, we wait and try once more
+        setTimeout(() => {
+            const retry = document.getElementById('loadingOverlay');
+            if (retry) {
+                retry.classList.add('fade-out');
+                setTimeout(() => { if(retry.parentNode) retry.remove(); }, 600);
+            }
+        }, 100);
+    }
+  };
+
+  window.toggleSettingsDropdown = () => {
+    const dd = document.getElementById('settingsDropdown');
+    const btn = document.getElementById('settingsToggle');
+    const isOpen = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+    
+    // Set checkbox state on open
+    if (isOpen) {
+        const checkbox = document.getElementById('animToggle');
+        if (checkbox) checkbox.checked = window.isAnimationEnabled();
+    }
+  };
+
+  window.handleAnimToggle = (checkbox) => {
+    const currentState = window.isAnimationEnabled();
+    localStorage.setItem('maurinex_anim', !currentState ? 'on' : 'off');
+    // Immediate reload
+    location.reload();
+  };
+
+  // Close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    const dd = document.getElementById('settingsDropdown');
+    const btn = document.getElementById('settingsToggle');
+    if (dd && btn && !dd.contains(e.target) && !btn.contains(e.target)) {
+        dd.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Auto-inject on all pages
+  document.addEventListener('DOMContentLoaded', () => {
+    window.injectGlobalLoader();
+    
+    // Auto-hide after 1s for simple pages (Contact, etc)
+    // Complex pages (Profile, Hoster) will call this themselves earlier or later.
+    setTimeout(() => {
+        window.hideGlobalLoader();
+    }, 1000);
   });
 })();
 
@@ -514,6 +635,7 @@
 
   async function initLiquidBackground() {
     if (document.getElementById('liquid-canvas')) return;
+    if (!window.isAnimationEnabled()) return; // SKIP if user turned off animations
     
     // Create 2 Layer Canvases
     const c1 = document.createElement('canvas'); c1.id = 'liquid-canvas';
@@ -632,13 +754,15 @@
   }
 
   function updateDeviceClass(){
-    // Background animation - DELAYED for performance
-    if (window.requestIdleCallback) {
-        requestIdleCallback(() => {
-            initLiquidBackground();
-        }, { timeout: 2000 });
-    } else {
-        setTimeout(initLiquidBackground, 2000);
+    // Background animation - Only if enabled
+    if (window.isAnimationEnabled()) {
+        if (window.requestIdleCallback) {
+            requestIdleCallback(() => {
+                initLiquidBackground();
+            }, { timeout: 2000 });
+        } else {
+            setTimeout(initLiquidBackground, 2000);
+        }
     }
     const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.getElementById('starfield')) return;
