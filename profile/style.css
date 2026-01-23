@@ -479,25 +479,42 @@ body.page-profile.studio-layout::before { display: none !important; }
     .chan-mini-status {
         margin-left: 1rem !important;
         flex-shrink: 0;
+        display: flex !important;
+        gap: 0.5rem !important;
     }
 
-    .edit-node-btn {
-        background: rgba(62, 166, 255, 0.1) !important;
-        color: #3ea6ff !important;
+    .edit-node-btn, .delete-node-btn {
         padding: 0.4rem 1.2rem !important;
         border-radius: 4px !important;
         font-size: 0.7rem !important;
         font-weight: 800 !important;
-        border: 1px solid rgba(62, 166, 255, 0.2) !important;
         cursor: pointer;
         transition: all 0.2s;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
 
+    .edit-node-btn {
+        background: rgba(62, 166, 255, 0.1) !important;
+        color: #3ea6ff !important;
+        border: 1px solid rgba(62, 166, 255, 0.2) !important;
+    }
+
     .edit-node-btn:hover {
         background: rgba(62, 166, 255, 0.2) !important;
         border-color: #3ea6ff !important;
+        color: #fff !important;
+    }
+
+    .delete-node-btn {
+        background: rgba(255, 75, 75, 0.1) !important;
+        color: #ff4b4b !important;
+        border: 1px solid rgba(255, 75, 75, 0.2) !important;
+    }
+
+    .delete-node-btn:hover {
+        background: rgba(255, 75, 75, 0.2) !important;
+        border-color: #ff4b4b !important;
         color: #fff !important;
     }
 .no-channels-msg {

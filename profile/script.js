@@ -190,10 +190,39 @@ function renderOwnedChannels(channels) {
             </div>
             <div class="chan-mini-status">
                 <button class="edit-node-btn" onclick="openQuickConnector(); switchQuickTab('${firstPlatform}')">EDIT</button>
+                <button class="delete-node-btn" onclick="deleteChannel('${chan.id}')">DELETE</button>
             </div>
         `;
         list.appendChild(card);
     });
+}
+
+async function deleteChannel(channelId) {
+    if (!confirm('Are you sure you want to delete this channel? This action cannot be undone.')) return;
+
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return alert("Session expired. Please login again.");
+
+    try {
+        const response = await fetch('/.netlify/functions/save-channel', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${auth.token}`
+            },
+            body: JSON.stringify({ id: channelId, delete: true })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+            window.location.reload();
+        } else {
+            alert('Deletion failed: ' + data.details);
+        }
+    } catch (err) {
+        console.error('Delete error:', err);
+        alert('Technical failure during deletion.');
+    }
 }
 
 async function saveProfile() {
