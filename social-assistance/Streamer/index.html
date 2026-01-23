@@ -12,68 +12,95 @@
 </head>
 <body class="page-streamer studio-layout">
 
-    <!-- SIDEBAR: Navigation -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <div class="sidebar-logo">MAURINEX</div>
+    <!-- HEADER OUTSIDE (Sticky) -->
+    <nav class="site-header">
+        <div class="brand">
+            <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
+        </div>
+        <div class="site-nav">
+            <span class="logo" data-i18n="nav.brand">Maurinex</span>
         </div>
         
-        <nav class="sidebar-nav">
-            <div class="nav-item active" onclick="location.reload()">
-                <span class="nav-icon">🏠</span>
-                <span class="nav-label">Home</span>
+        <div class="header-selectors">
+            <div class="lang-selector" id="langSelector">
+                <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+                <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+                    <button data-lang="fr"><span>FR</span></button>
+                    <button data-lang="en"><span>EN</span></button>
+                    <button data-lang="es"><span>ES</span></button>
+                </div>
             </div>
-            <div class="nav-item" onclick="window.location.href='/services/'">
-                <span class="nav-icon">🛒</span>
-                <span class="nav-label">Marketplace</span>
-            </div>
-            <div class="nav-item" onclick="window.location.href='/profile/'">
-                <span class="nav-icon">👤</span>
-                <span class="nav-label">Studio</span>
-            </div>
-        </nav>
 
-        <div class="sidebar-footer">
-            <button class="sidebar-action-btn" onclick="window.location.href='/'">Main Site</button>
+            <div class="account-selector" id="accountSelector">
+                <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </button>
+            </div>
         </div>
-    </aside>
+    </nav>
 
-    <!-- MAIN WORKSPACE -->
-    <main class="main-content">
-        <!-- TOP BAR: Search & Brand -->
-        <header class="top-bar">
-            <div class="search-container">
-                <input type="text" id="nodeSearch" placeholder="Search for nodes, hosts, or content..." oninput="handleSearch(this.value)">
-                <button class="search-btn">🔍</button>
+    <div class="dashboard-main">
+        <!-- SIDEBAR: Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">MAURINEX</div>
             </div>
             
-            <div class="top-bar-actions">
-                <div class="lang-selector" id="langSelector">
-                    <button id="langToggle"><span>FR</span></button>
-                    <div id="langDropdown" class="lang-dropdown"></div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="location.reload()">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
                 </div>
-                <button class="icon-btn" onclick="window.location.href='/login/'">👤</button>
-            </div>
-        </header>
+                <div class="nav-item" onclick="window.location.href='/services/'">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-label">Marketplace</span>
+                </div>
+                <div class="nav-item" onclick="window.location.href='/profile/'">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Studio</span>
+                </div>
+            </nav>
 
-        <!-- CONTENT SCROLL AREA -->
-        <div class="content-wrapper">
-            <!-- Filter Chips (YouTube Style) -->
-            <div class="filter-chips">
-                <button class="chip active">All</button>
-                <button class="chip">Gaming</button>
-                <button class="chip">Talk Shows</button>
-                <button class="chip">IRL</button>
-                <button class="chip">High Reach</button>
-                <button class="chip">Available Now</button>
+            <div class="sidebar-footer">
+                <button class="sidebar-action-btn" onclick="window.location.href='/'">Main Site</button>
             </div>
+        </aside>
 
-            <!-- CHANNEL GRID: The YouTube Video Feed Logic -->
-            <div class="channels-feed-grid" id="allChannelsGrid">
-                <!-- Cards injected by JS -->
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            <!-- TOP BAR: Search & Brand -->
+            <header class="top-bar">
+                <div class="search-container">
+                    <input type="text" id="nodeSearch" placeholder="Search for nodes, hosts, or content..." oninput="handleSearch(this.value)">
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <div class="top-bar-actions">
+                    <button class="icon-btn" onclick="window.location.href='/login/'">👤</button>
+                </div>
+            </header>
+
+            <!-- CONTENT SCROLL AREA -->
+            <div class="content-wrapper">
+                <!-- Filter Chips (YouTube Style) -->
+                <div class="filter-chips">
+                    <button class="chip active">All</button>
+                    <button class="chip">Gaming</button>
+                    <button class="chip">Talk Shows</button>
+                    <button class="chip">IRL</button>
+                    <button class="chip">High Reach</button>
+                    <button class="chip">Available Now</button>
+                </div>
+
+                <!-- CHANNEL GRID: The YouTube Video Feed Logic -->
+                <div class="channels-feed-grid" id="allChannelsGrid">
+                    <!-- Cards injected by JS -->
+                </div>
             </div>
-        </div>
-    </main>
+        </main>
+    </div>
 
     <!-- MODALS ported from Streamer -->
     <div id="hostDetailModal" class="modal-overlay">
@@ -115,7 +142,6 @@
         </div>
     </div>
 
-    <!-- ... Ported Step 1 and Step 2 Modals ... -->
     <div id="requestStep1Modal" class="modal-overlay">
         <div class="modal-card studio-card compact-modal">
             <button class="modal-close" onclick="closeModal('requestStep1Modal')">×</button>
