@@ -69,7 +69,7 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .dashboard-main {
     display: flex;
     flex-direction: row;
-    height: calc(100vh - 75px);
+    height: calc(100vh - 75px); /* EXACT remaining space */
     width: 100%;
     margin-top: 0 !important;
     overflow: hidden;
@@ -176,18 +176,6 @@ body.page-streamer.studio-layout::before { display: none !important; }
     padding-bottom: 4rem !important;
 }
 
-.streamer-view {
-    display: none;
-    width: 100%;
-}
-
-.streamer-view.active {
-    display: block;
-    animation: studioFade 0.3s ease-out;
-}
-
-@keyframes studioFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
 /* Filter Chips */
 .filter-chips {
     display: flex;
@@ -231,6 +219,7 @@ body.page-streamer.studio-layout::before { display: none !important; }
     flex-direction: column;
     cursor: pointer;
     transition: transform 0.2s;
+    width: 100%;
 }
 
 .thumbnail-area {
