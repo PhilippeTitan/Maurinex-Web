@@ -124,6 +124,7 @@ body.page-streamer.studio-layout::before { display: none !important; }
 /* Filter Chips */
 .filter-chips {
     display: flex;
+    justify-content: center; /* Center horizontally */
     gap: 0.75rem;
     padding: 1rem 2rem;
     margin-bottom: 1rem;
