@@ -12,13 +12,16 @@
 </head>
 <body class="page-streamer studio-layout">
 
-    <!-- HEADER OUTSIDE (Sticky) -->
+    <!-- UNIFIED HEADER (Sticky) -->
     <nav class="site-header">
         <div class="brand">
             <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
-        </div>
-        <div class="site-nav">
             <span class="logo" data-i18n="nav.brand">Maurinex</span>
+        </div>
+
+        <div class="header-search-container">
+            <input type="text" id="nodeSearch" placeholder="Search for nodes, hosts, or content..." oninput="handleSearch(this.value)">
+            <button class="header-search-btn">🔍</button>
         </div>
         
         <div class="header-selectors">
@@ -44,7 +47,7 @@
     <div class="dashboard-main">
         <!-- SIDEBAR: Navigation -->
         <aside class="sidebar">
-            <div class="sidebar-header">
+            <div class="sidebar-header" style="display:none;"> <!-- Hidden because it's redundant now -->
                 <div class="sidebar-logo">MAURINEX</div>
             </div>
             
@@ -70,18 +73,6 @@
 
         <!-- MAIN WORKSPACE -->
         <main class="main-content">
-            <!-- TOP BAR: Search & Brand -->
-            <header class="top-bar">
-                <div class="search-container">
-                    <input type="text" id="nodeSearch" placeholder="Search for nodes, hosts, or content..." oninput="handleSearch(this.value)">
-                    <button class="search-btn">🔍</button>
-                </div>
-                
-                <div class="top-bar-actions">
-                    <button class="icon-btn" onclick="window.location.href='/login/'">👤</button>
-                </div>
-            </header>
-
             <!-- Filter Chips (YouTube Style) -->
             <div class="filter-chips">
                 <button class="chip active">All</button>
@@ -92,7 +83,7 @@
                 <button class="chip">Available Now</button>
             </div>
 
-            <!-- CHANNEL GRID: The YouTube Video Feed Logic -->
+            <!-- CHANNEL GRID -->
             <div class="channels-feed-grid" id="allChannelsGrid">
                 <!-- Cards injected by JS -->
             </div>
