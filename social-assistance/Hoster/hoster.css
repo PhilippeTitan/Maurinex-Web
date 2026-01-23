@@ -21,6 +21,16 @@ body.page-hoster.studio-layout {
 
 body.page-hoster.studio-layout::before { display: none !important; }
 
+/* --- HEADER UNIFICATION --- */
+.site-header {
+    background: #1a1a1a !important; /* Unified dark header */
+    border-bottom: 2px solid #d4850f !important;
+    z-index: 2000;
+    height: 75px;
+    position: relative !important;
+    flex-shrink: 0;
+}
+
 /* Sidebar */
 .sidebar {
     width: 260px;

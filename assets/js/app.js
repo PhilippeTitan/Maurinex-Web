@@ -908,10 +908,12 @@
   }
 
   function updateDeviceClass(){
-    const isProfilePage = window.location.pathname.includes('/profile/');
+    const isStudioPage = window.location.pathname.includes('/profile/') || 
+                         window.location.pathname.includes('/Hoster/') ||
+                         window.location.pathname.includes('/Streamer/');
     
     // Background animation
-    if (!isProfilePage) {
+    if (!isStudioPage) {
         initLiquidBackground();
     }
     
