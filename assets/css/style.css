@@ -341,17 +341,19 @@ h1 {
 
 .h1-brand .accent-letter {
   font-weight: 800;
+  color: #ff4b4b;
+  text-shadow: 0 0 15px rgba(255, 75, 75, 0.5);
 }
 
 /* Chromatic Split Logic */
-.h1-brand .gold { 
+.gold { 
   color: #d4af37; 
   text-shadow: 0 0 15px rgba(212, 175, 55, 0.2); 
 }
 
-.h1-brand .red { 
-  color: #ef4444; 
-  text-shadow: 0 0 15px rgba(239, 68, 68, 0.3); 
+.red { 
+  color: #ff4b4b; 
+  text-shadow: 0 0 15px rgba(255, 75, 75, 0.3); 
 }
 
 /* Central Brand Logo */
