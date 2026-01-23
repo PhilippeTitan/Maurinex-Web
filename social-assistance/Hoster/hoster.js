@@ -107,15 +107,7 @@ window.switchHosterView = (viewId) => {
         if (viewId === 'requests' && label.includes('requests')) btn.classList.add('active');
     });
 
-    // 2. Update Top Bar Title
-    const titleEl = document.getElementById('hosterContextTitle');
-    if (titleEl) {
-        if (viewId === 'management') titleEl.textContent = 'Hoster Cockpit';
-        if (viewId === 'requests') titleEl.textContent = 'Mission Requests';
-        if (viewId === 'editor') titleEl.textContent = 'Node Configuration';
-    }
-
-    // 3. Update Views
+    // 2. Update Views
     document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
     const target = document.getElementById(`${viewId}View`);
     if(target) target.classList.add('active');
