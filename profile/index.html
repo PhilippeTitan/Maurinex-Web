@@ -160,6 +160,28 @@
 
     <!-- MODAL: Quick Connector -->
     <div id="quickConnectorModal" class="modal-overlay">
+        <div class="modal-card studio-card">
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Infrastructure Link</span>
+                <h2>Connect Platform</h2>
+            </div>
+            <div class="connector-quick-tabs">
+                <button data-platform="youtube" onclick="switchQuickTab('youtube')"><img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png"></button>
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')"><img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64"></button>
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')"><img src="https://www.facebook.com/favicon.ico"></button>
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')"><img src="https://www.tiktok.com/favicon.ico"></button>
+            </div>
+            <div class="connector-input-section" id="quick-input-youtube">
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="Channel URL" id="quick-url-youtube">
+                    <button class="connector-extract-btn" onclick="quickExtract('youtube')">Scan</button>
+                </div>
+            </div>
+            <!-- ... other platforms logic handled by script.js ... -->
+            <div class="connector-preview-area" id="quickPreview"></div>
+            <button class="primary-gold-btn" onclick="confirmProfileChannelAdd()">Initialize Link</button>
+        </div>
     </div>
 
     <script src="/assets/translations/all.js" defer></script>
