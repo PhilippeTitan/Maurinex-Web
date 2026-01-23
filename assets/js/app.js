@@ -915,10 +915,14 @@
       document.body.classList.toggle('is-mobile', isMobile);
       
       // Auto-tag body with current page class for CSS sync
-      let path = window.location.pathname.split('/').pop();
-      if (!path || path === '/' || path === 'index.html') path = 'index.html';
+      let segments = window.location.pathname.split('/').filter(Boolean);
+      let pageName = 'index';
       
-      const pageName = path.replace('.html', '');
+      if (segments.length > 0) {
+        pageName = segments[segments.length - 1];
+        if (pageName.endsWith('.html')) pageName = pageName.replace('.html', '');
+      }
+      
       // Remove existing page-* classes to avoid conflicts
       const classesToRemove = [];
       document.body.classList.forEach(cls => { if(cls.startsWith('page-')) classesToRemove.push(cls); });
