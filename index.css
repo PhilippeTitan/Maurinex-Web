@@ -345,7 +345,7 @@ h1 {
 
 #section-lead .fade-text {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 100;
+  font-weight: 300;
   font-style: normal; /* Removed italic */
   font-size: clamp(1rem, 2.5vw, 1.5rem); /* Slightly smaller for wide tracking */
   line-height: 1.4;

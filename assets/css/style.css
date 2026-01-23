@@ -330,13 +330,17 @@ h1 {
   display: block;
   width: 100%; /* Force full width */
   font-family: 'Montserrat', sans-serif;
-  font-weight: 100;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1.2em; 
   font-size: clamp(1.2rem, 5vw, 3rem);
   padding-left: 1.2em; /* Centering Offset */
   margin-top: 0.2rem;
   text-align: center;
+}
+
+.h1-brand .accent-letter {
+  font-weight: 800;
 }
 
 /* Chromatic Split Logic */
