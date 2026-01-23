@@ -23,13 +23,15 @@ body.page-streamer.studio-layout::before { display: none !important; }
 
 /* --- HEADER UNIFICATION --- */
 .site-header {
-    background: #212121 !important; /* Force darker grey for header */
-    border-bottom: 1px solid var(--studio-border) !important;
+    background: #000000 !important; /* Match Global Header */
+    border-bottom: 2px solid #d4850f !important;
     display: grid !important;
     grid-template-columns: 240px 1fr 240px; /* Rigid structure */
     align-items: center;
-    padding: 0 1rem !important;
-    z-index: 1000;
+    padding: 0 2rem !important;
+    z-index: 2000;
+    height: 75px;
+    position: relative; /* Fixed by body flow */
 }
 
 .header-search-container {
@@ -66,9 +68,9 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .dashboard-main {
     display: flex;
     flex-direction: row;
-    height: calc(100vh - 75px);
+    height: calc(100vh - 75px); /* Exactly fills remaining space */
     width: 100%;
-    margin-top: 75px; /* Must match actual header height */
+    margin-top: 0; /* Remove margin, flow naturally after header */
 }
 
 /* Sidebar */
