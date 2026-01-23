@@ -80,12 +80,20 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
 window.switchTab = (tabId) => {
     // 1. Update Navigation items
     document.querySelectorAll('.nav-item').forEach(item => {
-        // Match based on text content (Overview, Channels, Settings)
         const isMatch = item.textContent.toLowerCase().includes(tabId.toLowerCase());
         item.classList.toggle('active', isMatch);
     });
 
-    // 2. Update Content Sections
+    // 2. Update Context Title
+    const titleMap = {
+        'overview': 'Channel Dashboard',
+        'channels': 'Network Infrastructure',
+        'settings': 'System Configuration'
+    };
+    const titleEl = document.getElementById('contextTitle');
+    if (titleEl && titleMap[tabId]) titleEl.textContent = titleMap[tabId];
+
+    // 3. Update Content Sections
     document.querySelectorAll('.tab-content').forEach(content => {
         content.classList.toggle('active', content.id === `${tabId}Tab`);
     });

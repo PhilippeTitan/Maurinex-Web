@@ -3,21 +3,189 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maurinex — StudioFresh</title>
+  <meta name="google" content="notranslate">
+  <title>Studio — Maurinex</title>
   <link rel="icon" type="image/png" href="/favicon-96x96.png" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="page-profile studio-wipe">
-  <main class="studio-container">
-    <div class="studio-status">
-      <h1>Studio Reset</h1>
-      <p>System clean. Ready for instruction.</p>
+<body class="page-profile studio-layout">
+
+    <!-- SIDEBAR: Mission Control -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">MAURINEX</div>
+        </div>
+        
+        <div class="sidebar-identity">
+            <div class="avatar-hexagon-wrapper">
+                <div class="avatar-hexagon" id="userAvatar">M</div>
+            </div>
+            <div class="identity-text">
+                <h2 id="displayUsername">User</h2>
+                <p class="user-handle" id="displayEmail">user@example.com</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-item active" onclick="switchTab('overview')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('channels')">
+                <span class="nav-icon">📡</span>
+                <span class="nav-label">Channels</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Settings</span>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="sidebar-action-btn" onclick="window.location.href='/'">Return to Home</button>
+            <button class="sidebar-action-btn logout" onclick="logout()">Terminate Session</button>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+        <!-- TOP BAR: Contextual Info -->
+        <header class="top-bar">
+            <h1 id="contextTitle">Channel Dashboard</h1>
+            
+            <div class="top-bar-actions">
+                <!-- Global Selectors Integrated -->
+                <div class="lang-selector" id="langSelector">
+                    <button id="langToggle"><span>FR</span></button>
+                    <div id="langDropdown" class="lang-dropdown"></div>
+                </div>
+
+                <button class="create-btn" onclick="openQuickConnector()">
+                    <span>+</span> ADD NODE
+                </button>
+                <button class="icon-btn" onclick="window.location.href='/services/'" title="Marketplace">🛒</button>
+            </div>
+        </header>
+
+        <!-- CONTENT SCROLL AREA -->
+        <div class="content-wrapper">
+            
+            <!-- SECTION: OVERVIEW -->
+            <section id="overviewTab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Active Bookings</span>
+                            <span class="stat-icon">👁️</span>
+                        </div>
+                        <div class="stat-value" id="statBookings">0</div>
+                        <div class="stat-change positive">
+                            <span>System Status: Optimal</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Stream Airtime (Hrs)</span>
+                            <span class="stat-icon">⏱️</span>
+                        </div>
+                        <div class="stat-value" id="statHours">0</div>
+                        <div class="stat-change positive">
+                            <span>Uplink verified</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Node Integrity</span>
+                            <span class="stat-icon">🛡️</span>
+                        </div>
+                        <div class="stat-value">Elite</div>
+                        <div class="stat-change">
+                            <span>Joined <span id="statMemberSince">2026</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-row">
+                    <div class="analytics-card studio-card">
+                        <div class="analytics-header">
+                            <h2 class="section-title">Performance Telemetry</h2>
+                        </div>
+                        <div class="chart-placeholder">📊 Telemetry data processing...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: CHANNELS -->
+            <section id="channelsTab" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">Network Infrastructure</h2>
+                    <span class="view-all" onclick="openQuickConnector()">+ Link New Node</span>
+                </div>
+                <div class="channels-grid-studio" id="ownedChannelsList">
+                    <div class="no-channels-msg">Scanning for active nodes...</div>
+                </div>
+            </section>
+
+            <!-- SECTION: SETTINGS -->
+            <section id="settingsTab" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">System Configuration</h2>
+                </div>
+                <div class="settings-container studio-card">
+                    <form class="edit-form" onsubmit="event.preventDefault()">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Display Identity</label>
+                                <input type="text" id="editUsername" onblur="saveProfile()" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Communications Uplink</label>
+                                <input type="email" id="editEmail" onblur="saveProfile()" required>
+                            </div>
+                        </div>
+                        <div class="settings-footer">
+                            <p class="auto-save-hint">Changes are synced automatically.</p>
+                            <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- MODAL: Quick Connector -->
+    <div id="quickConnectorModal" class="modal-overlay">
+        <div class="modal-card studio-card">
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Infrastructure Link</span>
+                <h2>Connect Platform</h2>
+            </div>
+            <div class="connector-quick-tabs">
+                <button data-platform="youtube" onclick="switchQuickTab('youtube')"><img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png"></button>
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')"><img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64"></button>
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')"><img src="https://www.facebook.com/favicon.ico"></button>
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')"><img src="https://www.tiktok.com/favicon.ico"></button>
+            </div>
+            <div class="connector-input-section" id="quick-input-youtube">
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="Channel URL" id="quick-url-youtube">
+                    <button class="connector-extract-btn" onclick="quickExtract('youtube')">Scan</button>
+                </div>
+            </div>
+            <!-- ... other platforms logic handled by script.js ... -->
+            <div class="connector-preview-area" id="quickPreview"></div>
+            <button class="primary-gold-btn" onclick="confirmProfileChannelAdd()">Initialize Link</button>
+        </div>
     </div>
-  </main>
-  <script src="/assets/translations/all.js" defer></script>
-  <script src="/assets/js/app.js" defer></script>
-  <script src="script.js" defer></script>
+
+    <script src="/assets/translations/all.js" defer></script>
+    <script src="/assets/js/app.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
