@@ -908,8 +908,13 @@
   }
 
   function updateDeviceClass(){
+    const isProfilePage = window.location.pathname.includes('/profile/');
+    
     // Background animation
-    initLiquidBackground();
+    if (!isProfilePage) {
+        initLiquidBackground();
+    }
+    
     const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
