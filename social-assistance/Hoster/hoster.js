@@ -365,6 +365,12 @@ window.confirmQuickAdd = () => {
     return;
   }
   
+  const submitBtn = document.querySelector('#quickConnectorModal .primary-gold-btn');
+  if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'LINKING...';
+  }
+
   // Add to connected platforms array
   const existing = connectedPlatforms.findIndex(p => p.platform === currentExtractedPlatform.platform);
   if (existing >= 0) {
@@ -379,6 +385,11 @@ window.confirmQuickAdd = () => {
   // Close modal
   closeModal('quickConnectorModal');
   currentExtractedPlatform = null;
+
+  if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Initialise Link';
+  }
 };
 
 // Render the platform grid

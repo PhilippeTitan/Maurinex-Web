@@ -372,6 +372,11 @@ async function confirmProfileChannelAdd() {
     if (!currentExtractedPlatform) return alert('Extract data first');
 
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const submitBtn = document.querySelector('#quickConnectorModal .primary-gold-btn');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'INITIALIZING...';
+    }
     
     // 1. Find existing channel if any
     let existingChannel = null;
@@ -433,9 +438,19 @@ async function confirmProfileChannelAdd() {
         if (data.success) {
             alert('Channel configuration synchronized.');
             window.location.reload();
+        } else {
+            alert('Sync failed: ' + (data.details || data.message));
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Initialize Node';
+            }
         }
     } catch (err) {
         console.error(err);
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Initialize Node';
+        }
     }
 }
 
