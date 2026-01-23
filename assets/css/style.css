@@ -248,6 +248,8 @@ nav.site-header {
   background-clip: initial !important; 
   -webkit-text-fill-color: initial !important; 
   color: #ffd700; 
+  opacity: 1 !important; /* Ensure visibility */
+  transform: none !important;
 }
 
 .site-header .logo .char { 
