@@ -99,24 +99,23 @@ function renderChannelGrid(channels) {
 }
 
 window.switchHosterView = (viewId) => {
-    const isEditor = viewId === 'editor';
-    
-    // Toggle Cockpit UI elements
-    const introCard = document.querySelector('.intro-card');
-    const cockpitNav = document.querySelector('.cockpit-nav-integrated');
-    
-    if (introCard) introCard.style.display = isEditor ? 'none' : 'flex';
-    if (cockpitNav) cockpitNav.style.display = isEditor ? 'none' : 'flex';
-
-    // Update Pills
-    document.querySelectorAll('.nav-pill').forEach(btn => {
+    // 1. Update Sidebar Active State
+    document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
         btn.classList.remove('active');
-        // Match pill to viewId
-        if (viewId === 'management' && btn.textContent.toLowerCase().includes('channels')) btn.classList.add('active');
-        if (viewId === 'requests' && btn.classList.contains('inbox-trigger')) btn.classList.add('active');
+        const label = btn.querySelector('.nav-label').textContent.toLowerCase();
+        if (viewId === 'management' && label.includes('channels')) btn.classList.add('active');
+        if (viewId === 'requests' && label.includes('requests')) btn.classList.add('active');
     });
 
-    // Update Views
+    // 2. Update Top Bar Title
+    const titleEl = document.getElementById('hosterContextTitle');
+    if (titleEl) {
+        if (viewId === 'management') titleEl.textContent = 'Hoster Cockpit';
+        if (viewId === 'requests') titleEl.textContent = 'Mission Requests';
+        if (viewId === 'editor') titleEl.textContent = 'Node Configuration';
+    }
+
+    // 3. Update Views
     document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
     const target = document.getElementById(`${viewId}View`);
     if(target) target.classList.add('active');

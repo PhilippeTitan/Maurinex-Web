@@ -1,365 +1,198 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>Maurinex — Hoster Cockpit</title>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="Maurinex" />
-  <link rel="manifest" href="/site.webmanifest" />
-
-  <!-- Montserrat 100-900 & Playfair -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-
+  <title>Hoster Studio — Maurinex</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="hoster.css">
-  <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
-<body class="page-hoster dashboard-layout">
-  <!-- GLOBAL Background Image -->
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
+<body class="page-hoster studio-layout">
 
-  <!-- HEADER OUTSIDE SLIDE (Sticky) -->
-  <nav class="site-header">
-    <div class="brand">
-        <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
-    </div>
-    <div class="site-nav">
-        <span class="logo" data-i18n="nav.brand">Maurinex</span>
-    </div>
-    
-    <div class="header-selectors">
-      <div class="lang-selector" id="langSelector">
-        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-          <button data-lang="fr"><span>FR</span></button>
-          <button data-lang="en"><span>EN</span></button>
-          <button data-lang="es"><span>ES</span></button>
+    <!-- SIDEBAR: Mission Control -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">MAURINEX</div>
         </div>
-      </div>
-
-      <div class="services-selector" id="servicesSelector">
-        <button id="servicesToggle" onclick="window.location.href='/services/'" aria-label="Services Marketplace" data-i18n-aria-label="nav.services">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="settings-selector" id="settingsSelector">
-        <button id="settingsToggle" aria-haspopup="true" aria-expanded="false" onclick="toggleSettingsDropdown()" aria-label="Site Settings">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
-          </svg>
-        </button>
-        <div id="settingsDropdown" class="settings-dropdown glass" aria-hidden="true">
-            <div class="settings-header">Preferences</div>
-            <div class="settings-item">
-                <span>Ripples</span>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="animToggle" onchange="handleAnimToggle(this)">
-                    <span class="slider"></span>
-                </label>
+        
+        <div class="sidebar-identity">
+            <div class="avatar-hexagon-wrapper">
+                <div class="avatar-hexagon" id="cfgIcon">M</div>
+            </div>
+            <div class="identity-text">
+                <h2 id="cfgNameDisplay">Hoster</h2>
+                <p class="user-handle">Infrastructure Node</p>
             </div>
         </div>
-      </div>
 
-      <div class="account-selector" id="accountSelector">
-        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+        <nav class="sidebar-nav">
+            <div class="nav-item active" onclick="switchHosterView('management')">
+                <span class="nav-icon">📡</span>
+                <span class="nav-label">My Channels</span>
+            </div>
+            <div class="nav-item" onclick="switchHosterView('requests')">
+                <span class="nav-icon">📩</span>
+                <span class="nav-label">Requests</span>
+            </div>
+        </nav>
 
-  <div class="dashboard-main">
-        <!-- 1. Integrated Cockpit Header -->
-        <section class="intro-card cockpit-header">
-            <div class="help-trigger" data-tooltip="Manage your channel network, respond to mission requests, and monitor your active uplinks.">?</div>
+        <div class="sidebar-footer">
+            <button class="sidebar-action-btn" onclick="window.location.href='/profile/'">Studio Home</button>
+            <button class="sidebar-action-btn logout" onclick="window.location.href='/'">Return to Site</button>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+        <!-- TOP BAR: Contextual Info -->
+        <header class="top-bar">
+            <h1 id="hosterContextTitle">Hoster Cockpit</h1>
             
-            <h1>Hoster Cockpit</h1>
-
-            <!-- Dashboard Navigation Moved Inside -->
-            <div class="cockpit-nav-integrated">
-                <button class="nav-pill active" onclick="switchHosterView('management')">My Channels</button>
-                <div class="inbox-dropdown-wrapper">
-                    <button class="nav-pill inbox-trigger" onclick="toggleInboxDropdown()">
-                        Request Inbox <span class="notification-count">2</span>
-                        <span class="dropdown-arrow">▼</span>
-                    </button>
-                    <div id="inboxDropdown" class="inbox-dropdown glass">
-                        <div class="inbox-dropdown-header">Recent Requests</div>
-                        <div id="dropdownRequestsList" class="inbox-dropdown-list">
-                            <div class="dropdown-empty">No new missions</div>
-                        </div>
-                        <div class="inbox-dropdown-footer">
-                            <button onclick="switchHosterView('requests'); toggleInboxDropdown(false);">View Full Inbox</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. Management Grid -->
-        <section id="managementView" class="dashboard-view active">
-            <div class="channels-grid" id="mainChannelsGrid">
-                <!-- "Become a Hoster" / Add Channel CTA -->
-                <button class="add-channel-card glass" onclick="createNewVirginChannel()">
-                    <div class="add-icon">+</div>
-                    <div class="add-text">
-                        <h3>Host New Channel</h3>
-                        <p>Expand your network</p>
-                    </div>
+            <div class="top-bar-actions">
+                <button class="create-btn" onclick="createNewVirginChannel()">
+                    <span>+</span> HOST NEW CHANNEL
                 </button>
             </div>
-        </section>
+        </header>
 
-        <!-- 3. Request Inbox View -->
-        <section id="requestsView" class="dashboard-view">
-            <div class="view-header">
-                <h2>📩 Incoming Mission Requests</h2>
-            </div>
+        <!-- CONTENT SCROLL AREA -->
+        <div class="content-wrapper">
+            
+            <!-- SECTION: MANAGEMENT (Grid) -->
+            <section id="managementView" class="dashboard-view active">
+                <div class="section-header">
+                    <h2 class="section-title">Network Infrastructure</h2>
+                </div>
+                <div class="channels-grid-studio" id="mainChannelsGrid">
+                    <!-- Cards injected by JS -->
+                </div>
+            </section>
 
-            <div class="requests-list" id="requestsList">
-                <!-- Data will be populated via JS -->
-            </div>
-        </section>
+            <!-- SECTION: REQUESTS -->
+            <section id="requestsView" class="dashboard-view">
+                <div class="section-header">
+                    <h2 class="section-title">Incoming Mission Requests</h2>
+                </div>
+                <div class="requests-list" id="requestsList">
+                    <div class="no-channels-msg">No active mission requests detected.</div>
+                </div>
+            </section>
 
-        <!-- 4. Channel Editor View (Moved from modal) -->
-        <section id="editorView" class="dashboard-view">
-            <div class="editor-header">
-                <button class="back-to-grid-btn" onclick="switchHosterView('management')" title="Back to Infrastructure">←</button>
-            </div>
+            <!-- SECTION: EDITOR -->
+            <section id="editorView" class="dashboard-view">
+                <div class="section-header">
+                    <button class="back-to-grid-btn" onclick="switchHosterView('management')" title="Back to Infrastructure">←</button>
+                    <h2 class="section-title">Node Configuration</h2>
+                </div>
 
-            <div class="editor-container glass">
-                <div class="modal-content-grid">
-                    <!-- Left: Channel Protocol -->
-                    <div class="modal-sidebar">
-                        <div class="modal-sidebar-header">
-                            <div class="icon-edit-wrapper">
-                                <div class="modal-channel-icon" id="cfgIcon">
-                                    <!-- PFP or Initial will be injected here -->
-                                </div>
-                            </div>
-                            <div class="modal-sidebar-title-group">
-                                <h2 id="cfgNameDisplay" class="modal-channel-name">Username</h2>
-                            </div>
-                        </div>
-
-                        <!-- COMPACT PLATFORM CONNECTION SECTION -->
-                        <div class="platform-connect-section">
-                          <div class="platform-connect-header">
-                            <h4>🔗 Linked Platforms</h4>
-                            <button class="quick-add-btn" onclick="openQuickConnector()">
-                              <span>+</span> Add
-                            </button>
-                          </div>
-                          
-                          <div class="platforms-compact-grid" id="platformsCompactGrid">
-                            <!-- Platform slots will be rendered here -->
-                          </div>
-                        </div>
-
-                        <div class="price-config">
-                            <div class="side-layout-row">
-                                <div class="info-icon-grey" data-tooltip="Rate Configuration">i</div>
-                                <div class="rate-input-row">
-                                    <div class="rate-field">
-                                        <span class="unit-label">$</span>
-                                        <input type="number" value="25" class="price-input">
-                                    </div>
-                                    <span class="rate-divider">per</span>
-                                    <div class="rate-field">
-                                        <input type="number" value="30" class="time-input">
-                                        <select class="unit-select">
-                                            <option value="min">min</option>
-                                            <option value="hour">hour</option>
-                                        </select>
-                                    </div>
-                                </div>
+                <div class="editor-grid">
+                    <!-- Left: Protocol Card -->
+                    <div class="studio-card">
+                        <h3>🔗 Platform Links</h3>
+                        <div class="platforms-compact-grid" id="platformsCompactGrid"></div>
+                        
+                        <div class="price-config-box">
+                            <label>Base Rate ($)</label>
+                            <div class="rate-row">
+                                <input type="number" value="25" class="price-input">
+                                <span>per</span>
+                                <input type="number" value="30" class="time-input">
+                                <select class="unit-select">
+                                    <option value="min">min</option>
+                                    <option value="hour">hour</option>
+                                </select>
                             </div>
                         </div>
 
                         <button class="save-config-btn" onclick="saveHosterConfig()">
-                            SAVE CONFIGURATION
+                            SAVE PROTOCOL
                         </button>
                     </div>
 
-                    <!-- Right: Editable Scheduler -->
-                    <div class="modal-main">
-                        <div class="booking-section">
-                            <div class="section-header-flex">
-                                <h3>📅 Availability Grid</h3>
-                                <span class="edit-hint">Click slots to toggle Free/Unavailable</span>
+                    <!-- Right: Availability Card -->
+                    <div class="studio-card">
+                        <div class="section-header-flex">
+                            <h3>📅 Availability Grid</h3>
+                            <span class="edit-hint">Click columns to manage windows</span>
+                        </div>
+                        
+                        <div class="calendar-wrapper">
+                            <div class="calendar-grid-header">
+                                <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
                             </div>
-                            
-                            <div class="calendar-wrapper">
-                                <div class="calendar-grid-header">
-                                    <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
-                                </div>
-                                <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid"></div>
-                            </div>
+                            <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid"></div>
+                        </div>
 
-                            <div class="patch-legend">
-                                <span class="leg-item"><i class="v"></i> Free (Rentable)</span>
-                                <span class="leg-item"><i class="p"></i> Unavailable</span>
-                                <span class="leg-item"><i class="x"></i> Rented</span>
-                            </div>
+                        <div class="patch-legend">
+                            <span class="leg-item"><i class="v"></i> Free</span>
+                            <span class="leg-item"><i class="p"></i> Private</span>
+                            <span class="leg-item"><i class="x"></i> Rented</span>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+
+        </div>
     </main>
-  </div>
 
-  <div id="hostConfigModal" style="display:none;" data-channel-id=""></div> <!-- Dummy for JS compatibility -->
-
-  <!-- Onboarding Overlay (Portal Entrance) - Kept but simplified -->
-  <div id="onboardingOverlay" class="onboarding-overlay">
-    <div class="onboarding-card">
-      <button class="close-onboarding" onclick="toggleOnboarding(false)">← Back to Cockpit</button>
-      <header class="onboarding-header">
-        <h2>Start Hosting</h2>
-        <p>To list a new channel, verify your setup with <span class="text-gold">SERVER</span>.</p>
-      </header>
-      <div class="steps-grid">
-        <div class="step-card active"><h4>1. Connect</h4><p>Link platform for verification.</p></div>
-        <div class="step-card"><h4>2. Availability</h4><p>Set your initial grid windows.</p></div>
-      </div>
-      <div class="onboarding-actions">
-        <button class="primary-gold-btn" onclick="createNewVirginChannel()">Start Verification</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TIME SLOT CONFIGURATION MODAL -->
-  <div id="timeSlotModal" class="modal-overlay">
-    <div class="modal-card glass compact-modal">
-        <button class="modal-close" onclick="closeModal('timeSlotModal')">×</button>
-        <div class="setup-header">
-            <span class="step-indicator">Availability Mapping</span>
-            <h2>Configure Window</h2>
-            <p>Define the specific airtime block for <span id="slotTargetDay" class="text-gold">Monday</span>.</p>
-        </div>
-
-        <div class="slot-config-form">
-            <div class="form-grid">
-                <div class="input-group">
-                    <label>Start Time</label>
-                    <input type="time" id="slotStartTime" value="09:00">
+    <!-- MODALS ported from Cockpit -->
+    <div id="timeSlotModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('timeSlotModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Availability Mapping</span>
+                <h2>Configure Window</h2>
+                <p>Define the airtime block for <span id="slotTargetDay" class="text-gold">...</span>.</p>
+            </div>
+            <div class="slot-config-form">
+                <div class="form-grid">
+                    <div class="input-group"><label>Start</label><input type="time" id="slotStartTime" value="09:00"></div>
+                    <div class="input-group"><label>End</label><input type="time" id="slotEndTime" value="11:00"></div>
                 </div>
                 <div class="input-group">
-                    <label>End Time</label>
-                    <input type="time" id="slotEndTime" value="11:00">
+                    <label>Status</label>
+                    <select id="slotStatus">
+                        <option value="available">Free (Rentable)</option>
+                        <option value="private">Private (Blocked)</option>
+                    </select>
+                </div>
+                <button class="primary-gold-btn" onclick="saveTimeSlot()">Commit Window</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quickConnectorModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Infrastructure Link</span>
+                <h2>Connect Platform</h2>
+            </div>
+            <div class="connector-quick-tabs">
+                <button data-platform="youtube" onclick="switchQuickTab('youtube')"><img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png"></button>
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')"><img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64"></button>
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')"><img src="https://www.facebook.com/favicon.ico"></button>
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')"><img src="https://www.tiktok.com/favicon.ico"></button>
+            </div>
+            <div class="connector-input-section" id="quick-input-youtube">
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="Channel URL" id="quick-url-youtube">
+                    <button class="connector-extract-btn" onclick="quickExtract('youtube')">Scan</button>
                 </div>
             </div>
-
-            <div class="input-group">
-                <label>Initial Status</label>
-                <select id="slotStatus">
-                    <option value="available">Free (Rentable)</option>
-                    <option value="private">Private (Blocked)</option>
-                </select>
-            </div>
-
-            <button class="primary-gold-btn" onclick="saveTimeSlot()">SAVE WINDOW</button>
+            <!-- other platforms handled by script.js -->
+            <div class="connector-preview-area" id="quickPreview"></div>
+            <button class="primary-gold-btn" onclick="confirmQuickAdd()">Initialise Link</button>
         </div>
     </div>
-  </div>
 
-  <!-- REVAMPED COMPACT CONNECTOR MODAL -->
-  <div id="quickConnectorModal" class="modal-overlay" style="z-index: 2000;">
-    <div class="modal-card glass connector-modal-compact">
-      <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
-      
-      <div class="setup-header">
-        <span class="step-indicator">Infrastructure Link</span>
-        <h2>Connect Platform</h2>
-        <p>Paste your profile URL to verify reach data</p>
-      </div>
+    <div id="hostConfigModal" style="display:none;" data-channel-id=""></div>
 
-      <!-- Quick Platform Tabs -->
-      <div class="connector-quick-tabs">
-        <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
-          <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YouTube">
-        </button>
-        <button data-platform="twitch" onclick="switchQuickTab('twitch')">
-          <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="Twitch">
-        </button>
-        <button data-platform="facebook" onclick="switchQuickTab('facebook')">
-          <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
-        </button>
-        <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
-          <img src="https://www.tiktok.com/favicon.ico" alt="TikTok">
-        </button>
-      </div>
-
-      <!-- Input Sections -->
-      <div class="connector-input-section active" id="quick-input-youtube">
-        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">YouTube Channel</label>
-        <div class="connector-input-wrapper">
-          <input type="text" placeholder="https://youtube.com/ @channel" id="quick-url-youtube">
-          <button class="connector-extract-btn" onclick="quickExtract('youtube')">Extract</button>
-        </div>
-      </div>
-
-      <div class="connector-input-section" id="quick-input-twitch">
-        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">Twitch Channel</label>
-        <div class="connector-input-wrapper">
-          <input type="text" placeholder="https://twitch.tv/username" id="quick-url-twitch">
-          <button class="connector-extract-btn" onclick="quickExtract('twitch')">Extract</button>
-        </div>
-      </div>
-
-          <div class="connector-input-section" id="quick-input-facebook">
-                  <div class="magic-sync-container">
-                    <div class="magic-input-group">
-                        <button class="launch-portal-btn" onclick="launchFacebookPortal()">
-                        <span>🌐</span> 1. Open Profile
-                        </button>
-                        <input type="text" id="fbLinkInput" class="magic-link-input" placeholder="Paste your Profile Link here...">
-                    </div>
-                    
-                    <div class="magic-sync-zone" id="fbSyncZone">
-                      <textarea class="magic-textarea" id="fbMagicPaste" onpaste="handleFBMagicPaste(event)" placeholder="Paste here..."></textarea>
-                      <span class="sync-icon-large">⚡</span>
-                      <p class="sync-instruction">
-                        2. <b>Ctrl+A</b> then <b>Ctrl+C</b> on your profile,<br>
-                        then <b>Ctrl+V</b> inside this box.
-                      </p>
-                    </div>
-                  </div>          </div>
-      <div class="connector-input-section" id="quick-input-tiktok">
-        <label style="font-size: 0.7rem; font-weight: 800; color: #71717a; text-transform: uppercase;">TikTok Profile</label>
-        <div class="connector-input-wrapper">
-          <input type="text" placeholder="https://tiktok.com/ @username" id="quick-url-tiktok">
-          <button class="connector-extract-btn" onclick="quickExtract('tiktok')">Extract</button>
-        </div>
-      </div>
-
-      <div class="connector-preview-area" id="quickPreview">
-        <div class="connector-preview-empty">
-          Extracted platform data will appear here
-        </div>
-      </div>
-
-      <button class="primary-gold-btn" onclick="confirmQuickAdd()" style="margin-top: 1rem;">
-        Add to Channel
-      </button>
-    </div>
-  </div>
-
-  <script src="/assets/translations/all.js" defer></script>
-  <script src="/assets/js/app.js" defer></script>
-  <script src="hoster.js" defer></script>
+    <script src="/assets/translations/all.js" defer></script>
+    <script src="/assets/js/app.js" defer></script>
+    <script src="hoster.js" defer></script>
 </body>
 </html>
