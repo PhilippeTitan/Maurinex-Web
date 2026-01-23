@@ -228,7 +228,7 @@ nav.site-header {
   transform: scale(1.05);
 }
 
-.brand .logo { 
+.site-header .logo { 
   font-weight:800; 
   font-size:1.15rem; 
   letter-spacing:1px; 
@@ -242,7 +242,7 @@ nav.site-header {
 }
 
 /* per-letter colored glow for brand */
-.brand .logo { 
+.site-header .logo { 
   background: none !important; 
   -webkit-background-clip: initial !important; 
   background-clip: initial !important; 
@@ -250,7 +250,7 @@ nav.site-header {
   color: #ffd700; 
 }
 
-.brand .logo .char { 
+.site-header .logo .char { 
   display:inline-block; 
   font-weight:800; 
   text-transform:uppercase; 

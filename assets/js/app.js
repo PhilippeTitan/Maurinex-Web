@@ -240,7 +240,7 @@
   window.siteBrandName = window.siteBrandName || 'Maurinex';
   document.addEventListener('DOMContentLoaded', function(){ 
     try { 
-      const b = document.querySelector('.brand .logo'); 
+      const b = document.querySelector('.site-header .logo'); 
       if(b && !document.querySelector('.logo-img')) {
         b.textContent = window.siteBrandName;
         // Make logo clickable for home
@@ -252,7 +252,7 @@
 
   const palette = ['#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff4b4b','#ff8c00','#ffd700','#ff8c00'];
   function applyLogoChars(root){
-    const logos = (root||document).querySelectorAll('.brand .logo, .avatar, .h1-brand');
+    const logos = (root||document).querySelectorAll('.site-header .logo, .avatar, .h1-brand');
     logos.forEach(logo=>{
       if (logo.classList.contains('no-animate') || logo.querySelector('span')) return;
       const txt = (logo.textContent||'').trim();
