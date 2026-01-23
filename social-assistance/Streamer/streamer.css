@@ -31,7 +31,8 @@ body.page-streamer.studio-layout::before { display: none !important; }
     padding: 0 2rem !important;
     z-index: 2000;
     height: 75px;
-    position: relative; /* Fixed by body flow */
+    position: relative !important; /* Force static-like flow within flex-column body */
+    flex-shrink: 0;
 }
 
 .header-search-container {
@@ -68,9 +69,10 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .dashboard-main {
     display: flex;
     flex-direction: row;
-    height: calc(100vh - 75px); /* Exactly fills remaining space */
+    flex: 1; /* Take all remaining vertical space */
     width: 100%;
-    margin-top: 0; /* Remove margin, flow naturally after header */
+    margin-top: 0 !important; /* Eliminate gap */
+    overflow: hidden;
 }
 
 /* Sidebar */
@@ -123,7 +125,7 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .filter-chips {
     display: flex;
     gap: 0.75rem;
-    padding: 1rem 2rem; /* Aligned with sidebar nav padding */
+    padding: 1rem 2rem;
     margin-bottom: 1rem;
     overflow-x: auto;
     scrollbar-width: none;
