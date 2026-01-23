@@ -1,4 +1,4 @@
-// Maurinex Profile Logic
+//Maurinex Profile Logic
 
 document.addEventListener('DOMContentLoaded', () => {
   loadUserData();
