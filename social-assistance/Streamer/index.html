@@ -1,212 +1,164 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>Maurinex — Streamer Portal</title>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="Maurinex" />
-  <link rel="manifest" href="/site.webmanifest" />
-
-  <!-- Montserrat 100-900 & Playfair -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-
+  <title>Marketplace — Maurinex</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="../social-assistance.css">
   <link rel="stylesheet" href="streamer.css">
-  <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
 </head>
-<body class="page-streamer dashboard-layout">
-  <!-- GLOBAL Background Image -->
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
+<body class="page-streamer studio-layout">
 
-  <!-- HEADER OUTSIDE SLIDE (Sticky) -->
-  <nav class="site-header">
-    <div class="brand">
-        <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
-    </div>
-    <div class="site-nav">
-        <span class="logo" data-i18n="nav.brand">Maurinex</span>
-    </div>
-    
-    <div class="header-selectors">
-      <div class="lang-selector" id="langSelector">
-        <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-        <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-          <button data-lang="fr"><span>FR</span></button>
-          <button data-lang="en"><span>EN</span></button>
-          <button data-lang="es"><span>ES</span></button>
+    <!-- SIDEBAR: Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">MAURINEX</div>
         </div>
-      </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-item active" onclick="location.reload()">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='/services/'">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-label">Marketplace</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='/profile/'">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Studio</span>
+            </div>
+        </nav>
 
-      <div class="services-selector" id="servicesSelector">
-        <button id="servicesToggle" onclick="window.location.href='/services/'" aria-label="Services Marketplace" data-i18n-aria-label="nav.services">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-          </svg>
-        </button>
-      </div>
+        <div class="sidebar-footer">
+            <button class="sidebar-action-btn" onclick="window.location.href='/'">Main Site</button>
+        </div>
+    </aside>
 
-      <div class="settings-selector" id="settingsSelector">
-        <button id="settingsToggle" aria-haspopup="true" aria-expanded="false" onclick="toggleSettingsDropdown()" aria-label="Site Settings">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
-          </svg>
-        </button>
-        <div id="settingsDropdown" class="settings-dropdown glass" aria-hidden="true">
-            <div class="settings-header">Preferences</div>
-            <div class="settings-item">
-                <span>Ripples</span>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="animToggle" onchange="handleAnimToggle(this)">
-                    <span class="slider"></span>
-                </label>
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+        <!-- TOP BAR: Search & Brand -->
+        <header class="top-bar">
+            <div class="search-container">
+                <input type="text" id="nodeSearch" placeholder="Search for nodes, hosts, or content..." oninput="handleSearch(this.value)">
+                <button class="search-btn">🔍</button>
+            </div>
+            
+            <div class="top-bar-actions">
+                <div class="lang-selector" id="langSelector">
+                    <button id="langToggle"><span>FR</span></button>
+                    <div id="langDropdown" class="lang-dropdown"></div>
+                </div>
+                <button class="icon-btn" onclick="window.location.href='/login/'">👤</button>
+            </div>
+        </header>
+
+        <!-- CONTENT SCROLL AREA -->
+        <div class="content-wrapper">
+            <!-- Filter Chips (YouTube Style) -->
+            <div class="filter-chips">
+                <button class="chip active">All</button>
+                <button class="chip">Gaming</button>
+                <button class="chip">Talk Shows</button>
+                <button class="chip">IRL</button>
+                <button class="chip">High Reach</button>
+                <button class="chip">Available Now</button>
+            </div>
+
+            <!-- CHANNEL GRID: The YouTube Video Feed Logic -->
+            <div class="channels-feed-grid" id="allChannelsGrid">
+                <!-- Cards injected by JS -->
             </div>
         </div>
-      </div>
-
-      <div class="account-selector" id="accountSelector">
-        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-    <div class="dashboard-main">
-        <!-- 1. Intro Card (The Brief) -->
-        <section class="intro-card">
-            <div class="accent-bar"></div>
-            <h1 data-i18n="streamer.hub_title">Channel Marketplace</h1>
-            <p class="intro-text" data-i18n="streamer.hub_lead">
-                Explore a network of high-traffic channels ready for your content. Browse available hosts, 
-                verify their audience metrics, and book your next mission.
-            </p>
-        </section>
-
-        <!-- Section: Available Channels -->
-        <section id="discoveryView" class="dashboard-view active">
-            <div class="view-header">
-                <h2>📡 Available Channels</h2>
-            </div>
-
-            <div class="channels-grid" id="allChannelsGrid">
-                <!-- Data will be populated via JS -->
-            </div>
-        </section>
     </main>
-  </div>
 
-  <!-- STAGE 0: STATIC CHANNEL INFO -->
-  <div id="hostDetailModal" class="modal-overlay">
-    <div class="modal-card glass">
-        <button class="modal-close" onclick="closeModal('hostDetailModal')">×</button>
-        <div class="modal-content-grid">
-            <div class="modal-sidebar">
-                <div class="modal-channel-icon" id="modalIcon">🔥</div>
-                <h2 id="modalName">Host Name</h2>
-                <div class="host-owner-id">Hoster: <span id="modalOwner" class="text-gold">@username</span></div>
-                
-                <div class="modal-platforms" id="modalPlatforms"></div>
-                <div class="accepted-content-box">
-                    <span class="spec-label">Contents Accepted</span>
-                    <ul class="accepted-list" id="modalAcceptedList"></ul>
-                </div>
-                <div class="price-box">
-                    <div class="price-label">Booking Rate</div>
-                    <div class="price-amount" id="modalPrice">$30</div>
-                    <div class="price-unit">per 30 minutes</div>
-                </div>
-            </div>
-            <div class="modal-main">
-                <div class="booking-section">
-                    <h3>📅 Hoster Schedule</h3>
-                    <p class="section-desc">Current commitments and availability for this channel.</p>
-                    <div class="calendar-wrapper">
-                        <div class="calendar-grid-header">
-                            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
-                        </div>
-                        <div class="calendar-grid-body static-view" id="staticSchedulerGrid"></div>
+    <!-- MODALS ported from Streamer -->
+    <div id="hostDetailModal" class="modal-overlay">
+        <div class="modal-card studio-card">
+            <button class="modal-close" onclick="closeModal('hostDetailModal')">×</button>
+            <div class="modal-content-grid">
+                <div class="modal-sidebar">
+                    <div class="modal-channel-icon" id="modalIcon">🔥</div>
+                    <h2 id="modalName">Host Name</h2>
+                    <div class="host-owner-id">Hoster: <span id="modalOwner" class="text-gold">@username</span></div>
+                    
+                    <div class="modal-platforms" id="modalPlatforms"></div>
+                    <div class="accepted-content-box">
+                        <span class="spec-label">Contents Accepted</span>
+                        <ul class="accepted-list" id="modalAcceptedList"></ul>
+                    </div>
+                    <div class="price-box">
+                        <div class="price-label">Booking Rate</div>
+                        <div class="price-amount" id="modalPrice">$30</div>
+                        <div class="price-unit">per 30 minutes</div>
                     </div>
                 </div>
-                <button class="buy-time-btn" onclick="startRequestFlow()">
-                    BUY TIME & REQUEST UPLINK
-                </button>
+                <div class="modal-main">
+                    <div class="booking-section">
+                        <h3>📅 Hoster Schedule</h3>
+                        <p class="section-desc">Current commitments and availability.</p>
+                        <div class="calendar-wrapper">
+                            <div class="calendar-grid-header">
+                                <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                            </div>
+                            <div class="calendar-grid-body static-view" id="staticSchedulerGrid"></div>
+                        </div>
+                    </div>
+                    <button class="primary-gold-btn" onclick="startRequestFlow()">
+                        INITIALIZE UPLINK REQUEST
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-  </div>
 
-  <!-- STAGE 1: REQUEST STEP 1 (INTERACTIVE SELECTION) -->
-  <div id="requestStep1Modal" class="modal-overlay">
-    <div class="modal-card glass compact-modal">
-        <button class="modal-close" onclick="closeModal('requestStep1Modal')">×</button>
-        <div class="setup-header">
-            <span class="step-indicator">Step 1 of 2</span>
-            <h2>Select Mission Windows</h2>
-            <p>What time(s) do you want to request for <span id="requestTargetName" class="text-gold">Host</span>?</p>
-        </div>
-        <div class="calendar-wrapper" style="margin-bottom: 2rem;">
-            <div class="calendar-grid-header">
-                <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+    <!-- ... Ported Step 1 and Step 2 Modals ... -->
+    <div id="requestStep1Modal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('requestStep1Modal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Step 1 of 2</span>
+                <h2>Select Mission Windows</h2>
             </div>
-            <div class="calendar-grid-body interactive-view" id="interactiveSchedulerGrid"></div>
-        </div>
-        <div class="modal-footer">
+            <div class="calendar-wrapper">
+                <div class="calendar-grid-header">
+                    <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                </div>
+                <div class="calendar-grid-body interactive-view" id="interactiveSchedulerGrid"></div>
+            </div>
             <button class="primary-gold-btn" onclick="goToStep2()">PROCEED TO SETUP →</button>
         </div>
     </div>
-  </div>
 
-  <!-- STAGE 2: REQUEST STEP 2 (CONFIGURATION) -->
-  <div id="requestStep2Modal" class="modal-overlay">
-    <div class="modal-card setup-card glass">
-        <button class="modal-close" onclick="closeModal('requestStep2Modal')">×</button>
-        <div class="setup-layout">
-            <header class="setup-header">
-                <button class="back-to-step1" onclick="backToStep1()">← Back to Selection</button>
+    <div id="requestStep2Modal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('requestStep2Modal')">×</button>
+            <div class="setup-header">
+                <button class="back-to-step1" onclick="backToStep1()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer;">← Back</button>
                 <span class="step-indicator">Step 2 of 2</span>
                 <h2>Configure Request</h2>
-                <p>Tell the hoster about your mission.</p>
-            </header>
+            </div>
             <form class="request-form" onsubmit="event.preventDefault(); submitMissionRequest();">
-                <div class="form-grid">
-                    <div class="input-group"><label>Stream Title</label><input type="text" placeholder="e.g., Midnight Gaming" required></div>
+                <div class="form-grid" style="display:grid; gap:1rem; text-align:left;">
+                    <div class="input-group"><label>Mission Title</label><input type="text" placeholder="e.g., Late Night Stream" required style="width:100%; padding:0.8rem; background:#0a0a0a; border:1px solid #3f3f3f; color:#fff; border-radius:8px;"></div>
                     <div class="input-group">
-                        <label>Kind of Content</label>
-                        <select required>
-                            <option value="" disabled selected>Category</option>
-                            <option>Gaming</option><option>Talk Show</option><option>Educational</option><option>Music/Art</option>
+                        <label>Category</label>
+                        <select required style="width:100%; padding:0.8rem; background:#0a0a0a; border:1px solid #3f3f3f; color:#fff; border-radius:8px;">
+                            <option value="gaming">Gaming</option><option value="talk">Talk Show</option>
                         </select>
                     </div>
+                    <div class="input-group"><label>Description</label><textarea rows="3" required style="width:100%; padding:0.8rem; background:#0a0a0a; border:1px solid #3f3f3f; color:#fff; border-radius:8px;"></textarea></div>
                 </div>
-                <div class="input-group"><label>Mission Description</label><textarea rows="3" placeholder="Briefly explain your stream..." required></textarea></div>
-                
-                <div class="socials-box" id="socialsBox">
-                    <div class="socials-header">
-                        <label>Your Socials (Optional)</label>
-                        <button type="button" class="add-social-btn" onclick="addSocialField()" title="Add more socials">+</button>
-                    </div>
-                    <div class="social-input-row">
-                        <span class="social-icon">📹</span>
-                        <input type="text" class="form-input" placeholder="YouTube Channel Link / @username">
-                    </div>
-                </div>
-
-                <button type="submit" class="submit-request-btn">SUBMIT MISSION REQUEST</button>
+                <button type="submit" class="primary-gold-btn">SUBMIT REQUEST</button>
             </form>
         </div>
     </div>
-  </div>
 
-  <script src="/assets/translations/all.js" defer></script>
-  <script src="/assets/js/app.js" defer></script>
-  <script src="streamer.js" defer></script>
+    <script src="/assets/translations/all.js" defer></script>
+    <script src="/assets/js/app.js" defer></script>
+    <script src="streamer.js" defer></script>
 </body>
 </html>

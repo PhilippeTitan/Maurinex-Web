@@ -5,12 +5,15 @@ document.addEventListener('DOMContentLoaded', () => {
   loadAllChannels();
 });
 
+let allChannelsData = [];
+
 async function loadAllChannels() {
     try {
         const res = await fetch('/.netlify/functions/get-all-channels');
         const data = await res.json();
 
         if (data.success) {
+            allChannelsData = data.channels;
             renderAllChannels(data.channels);
         }
         window.hideGlobalLoader();
@@ -20,8 +23,6 @@ async function loadAllChannels() {
     }
 }
 
-// Global hideLoader removed as it is now in app.js
-
 function renderAllChannels(channels) {
     const grid = document.getElementById('allChannelsGrid');
     if (!grid) return;
@@ -29,65 +30,58 @@ function renderAllChannels(channels) {
 
     channels.forEach(chan => {
         const card = document.createElement('div');
-        card.className = 'channel-card glass';
+        card.className = 'channel-video-card';
         
         const hosterAvatar = chan.owner.avatarUrl ? 
-            `<img src="${chan.owner.avatarUrl}" class="hoster-mini-pfp">` : 
-            `<div class="hoster-mini-pfp initial">${chan.owner.username.charAt(0).toUpperCase()}</div>`;
+            `<img src="${chan.owner.avatarUrl}" alt="${chan.owner.username}">` : 
+            `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#ffd700; color:#000; font-weight:900;">${chan.owner.username.charAt(0).toUpperCase()}</div>`;
 
-        // Pass full data to open function
         card.onclick = () => openChannelInfo(chan, hosterAvatar);
         
         const platformIcons = chan.platforms.map(p => {
             const url = typeof p === 'string' ? p : p.url;
-            const verified = typeof p === 'object' ? p.verified : false;
-            const type = typeof p === 'object' ? p.platform : 'youtube';
             try {
                 const domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname;
-                return `
-                    <div class="mini-platform-pfp ${verified ? 'verified' : ''} ${type}">
-                        <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">
-                    </div>`;
+                return `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">`;
             } catch(e) { return ''; }
         }).join('');
 
         // Calculate total reach
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
-        const reachText = totalReach > 0 ? (totalReach >= 1000 ? (totalReach/1000).toFixed(1) + 'K' : totalReach) : '0';
+        const reachText = totalReach > 0 ? formatCount(totalReach) : '0';
 
         card.innerHTML = `
-            <div class="status-badge ${chan.status ? chan.status.toLowerCase() : 'offline'}">${chan.status || 'OFFLINE'}</div>
-            
-            <div class="channel-card-identity">
-                <div class="channel-icon">
+            <div class="thumbnail-area">
+                ${chan.owner.avatarUrl ? `<img src="${chan.owner.avatarUrl}" class="thumbnail-profile">` : '<div class="thumbnail-placeholder">📡</div>'}
+            </div>
+            <div class="card-info-row">
+                <div class="hoster-avatar">
                     ${hosterAvatar}
                 </div>
-                <div class="channel-info-group">
-                    <div class="channel-name">${chan.name}</div>
-                    <div class="total-reach-badge">
-                        <span class="reach-val">${reachText}</span> <span class="reach-lbl">Reach</span>
+                <div class="card-text">
+                    <div class="card-title">${chan.name}</div>
+                    <div class="card-meta">
+                        @${chan.owner.username} • ${reachText} reach<br>
+                        $${Math.round(chan.price)} per ${chan.duration}${chan.unit}
                     </div>
-                </div>
-            </div>
-
-            <div class="channel-platforms-row">
-                ${platformIcons || '<span class="no-links">No Platforms</span>'}
-            </div>
-
-            <div class="channel-card-footer">
-                <div class="stat-pill">
-                    <span class="pill-label">Rate</span>
-                    <span class="pill-value">$${Math.round(chan.price || 0)}</span>
-                </div>
-                <div class="stat-pill">
-                    <span class="pill-label">Duration</span>
-                    <span class="pill-value">${chan.duration || 30}${chan.unit || 'min'}</span>
+                    <div class="platform-icons-mini">
+                        ${platformIcons}
+                    </div>
                 </div>
             </div>
         `;
         grid.appendChild(card);
     });
 }
+
+window.handleSearch = (query) => {
+    const filtered = allChannelsData.filter(chan => 
+        chan.name.toLowerCase().includes(query.toLowerCase()) ||
+        chan.owner.username.toLowerCase().includes(query.toLowerCase()) ||
+        (chan.tags || []).some(t => t.toLowerCase().includes(query.toLowerCase()))
+    );
+    renderAllChannels(filtered);
+};
 
 // Modal Controls
 window.closeModal = (id) => {
