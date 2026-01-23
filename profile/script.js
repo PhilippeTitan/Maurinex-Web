@@ -176,7 +176,7 @@ function renderOwnedChannels(channels) {
         const platformIcons = chan.platforms.map(p => {
             let domain = 'youtube.com';
             try { domain = new URL(p.url.startsWith('http') ? p.url : 'https://'+p.url).hostname; } catch(e) {}
-            return `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width: 18px; height: 18px; opacity: 0.8;">`;
+            return `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width: 24px; height: 24px; opacity: 0.9;">`;
         }).join('');
 
         card.innerHTML = `
