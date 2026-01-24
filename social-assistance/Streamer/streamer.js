@@ -485,8 +485,10 @@ window.startRequestFlow = () => {
     // Reset Summary
     updateMissionSummary();
 
-    const chan = allChannelsData.find(c => c.id === currentMissionRequest.channelId);
-    generateScheduler('interactiveSchedulerGrid', true, chan.slots);
+    const chan = allChannelsData.find(c => String(c.id) === String(currentMissionRequest.channelId));
+    if (chan) {
+        generateScheduler('interactiveSchedulerGrid', true, chan.slots);
+    }
 };
 
 function updateMissionSummary() {
@@ -612,14 +614,10 @@ function generateScheduler(containerId, isInteractive, existingSlots = null) {
                     if (idx === -1) {
                         // Select
                         slot.classList.add('selected');
-                        slot.style.borderColor = '#ffd700';
-                        slot.style.background = 'rgba(212, 133, 15, 0.15)';
                         currentMissionRequest.selectedSlots.push({ id: slotId, day, start: s.start, end: s.end });
                     } else {
                         // Deselect
                         slot.classList.remove('selected');
-                        slot.style.borderColor = '';
-                        slot.style.background = '';
                         currentMissionRequest.selectedSlots.splice(idx, 1);
                     }
                     updateMissionSummary();

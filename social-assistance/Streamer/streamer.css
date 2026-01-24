@@ -630,6 +630,14 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .primary-gold-btn { width: 100%; background: linear-gradient(135deg, var(--studio-accent) 0%, #ff8c00 100%); border: none; padding: 1rem; border-radius: 10px; font-weight: 900; text-transform: uppercase; cursor: pointer; margin-top: 1.5rem; font-size: 0.8rem; letter-spacing: 1px; }
 
 .compact-modal { max-width: 500px; }
+.selection-modal { max-width: 850px; width: 95%; }
+
+/* Selected Slot Style */
+.time-slot-box.selected {
+    border-color: var(--studio-accent) !important;
+    background: rgba(212, 133, 15, 0.15) !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
 
 /* Mobile */
 @media (max-width: 1024px) {
