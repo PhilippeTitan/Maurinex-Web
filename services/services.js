@@ -1082,10 +1082,7 @@
     window.renderMobileDetailCards = renderMobileDetailCards;
     window.teardownMobileDetailCards = teardownMobileDetailCards;
   })();
-  document.addEventListener('DOMContentLoaded', () => {
-    renderServiceCards();
-    window.hideGlobalLoader(); // Ensure loader leaves
-  });
+
   // --- Scroll Wheel Navigation ---
   (function() {
     let scrollTimeout;
@@ -1143,16 +1140,20 @@
   // Ensure we render immediately if the script loads late, 
   // or wait for DOMContentLoaded if it loads early.
   function initialRender() {
+    window.markComponentLoaded('ServicesInit');
     const currentLang = window.getSavedLang() || 'fr';
     console.log("[services.js] Triggering initial render for:", currentLang);
     
     // 1. Render the main carousel cards
     renderServiceCards(currentLang);
+    window.markComponentLoaded('ServicesRendered');
     
     // 2. Render mobile detail list if needed
     if (window.renderMobileDetailCards) {
       window.renderMobileDetailCards(currentLang);
     }
+    
+    window.markPageReady(['ServicesInit', 'ServicesRendered']);
   }
 
   if (document.readyState === 'loading') {

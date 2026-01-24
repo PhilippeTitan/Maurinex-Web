@@ -91,15 +91,26 @@ document.querySelectorAll('.scroll-fade-section').forEach(section => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Re-ensure loader is visible if it was auto-hidden too early by app.js 
-    // (though app.js usually waits for DOMContentLoaded too)
+    window.markComponentLoaded('IndexInit');
+    // Ensure that page-specific actions that contribute to "loaded" state are tracked
+    // For index.js, the main DOM content is usually enough, plus translations.
+    // If there are async fetches or heavy animations, they should call markComponentLoaded.
     
-    // initHomeCarousel removed as it was undefined
-    
-    // Slight delay to ensure 'spawning' is complete and visual
-    setTimeout(() => {
-        window.hideGlobalLoader();
-    }, 800);
+    // As there are no explicit async data fetches mentioned here,
+    // we assume DOMContentLoaded + Translations are sufficient for initial load.
+    if (window.MaurinexTranslations) {
+        window.markComponentLoaded('TranslationsLoaded');
+    } else {
+        // Fallback for translations if not immediately available
+        const retryTranslations = setInterval(() => {
+          if (window.MaurinexTranslations) {
+            window.markComponentLoaded('TranslationsLoaded');
+            clearInterval(retryTranslations);
+            window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
+          }
+        }, 100);
+    }
+    window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
 });
 
 function handleAccountNavigation() {

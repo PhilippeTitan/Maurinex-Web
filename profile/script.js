@@ -3,6 +3,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   loadUserData();
   console.log('Profile Studio Online.');
+  window.markComponentLoaded('ProfileInit');
 });
 
 let ownedChannelsData = []; 
@@ -35,7 +36,7 @@ async function loadUserData() {
       } else if (profileData.message === "Invalid or expired session") {
         localStorage.removeItem('maurinex_auth');
         window.location.href = '/login/';
-        return;
+        return; // Exit early as page will redirect
       }
 
       // Handle channels data
@@ -43,20 +44,22 @@ async function loadUserData() {
         ownedChannelsData = channelsData.channels;
         renderOwnedChannels(channelsData.channels);
       }
-
-      // Hide loader after everything is loaded
-      if (window.hideGlobalLoader) window.hideGlobalLoader();
+      
+      window.markComponentLoaded('ProfileDataLoaded');
+      window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
 
     } catch (err) {
       console.error('Failed to sync with live database:', err);
       const u = auth.user;
       renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026', u.avatarUrl);
-      if (window.hideGlobalLoader) window.hideGlobalLoader();
+      window.markComponentLoaded('ProfileDataLoaded'); // Mark loaded even on error
+      window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
     }
   } else {
     // FALLBACK: Edit/Demo Mode
     renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', '2026', null);
-    if (window.hideGlobalLoader) window.hideGlobalLoader();
+    window.markComponentLoaded('ProfileDataLoaded'); // Mark loaded for fallback
+    window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
   }
 }
 

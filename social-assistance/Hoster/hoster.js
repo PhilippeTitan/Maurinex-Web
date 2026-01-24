@@ -2,6 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Studio Online.');
+  window.markComponentLoaded('HosterInit');
   loadOwnedChannels();
 });
 
@@ -14,7 +15,7 @@ async function loadOwnedChannels() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
     if(!auth || !auth.token) {
         console.warn("No active session found. Redirecting...");
-        if (window.hideGlobalLoader) window.hideGlobalLoader();
+        window.markPageReady(['HosterInit']); // Hide loader even on redirect
         window.location.href = '/login/';
         return;
     }
@@ -29,10 +30,12 @@ async function loadOwnedChannels() {
             ownedChannelsData = data.channels;
             renderMainChannelsGrid(data.channels);
         }
-        if (window.hideGlobalLoader) window.hideGlobalLoader();
+        window.markComponentLoaded('ChannelsLoaded');
+        window.markPageReady(['HosterInit', 'ChannelsLoaded']);
     } catch (err) {
         console.error('Fetch error:', err);
-        if (window.hideGlobalLoader) window.hideGlobalLoader();
+        window.markComponentLoaded('ChannelsLoaded'); // Still mark as loaded, but with error
+        window.markPageReady(['HosterInit', 'ChannelsLoaded']);
     }
 }
 

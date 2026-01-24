@@ -1,10 +1,13 @@
 // Maurinex Login & Signup Frontend Logic
 
 document.addEventListener('DOMContentLoaded', () => {
+  window.markComponentLoaded('LoginInit');
+
   // --- AUTH CHECK: Auto-redirect if already logged in ---
   const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
   if (auth.isLoggedIn && auth.token) {
     console.log('Active session detected. Bypassing login...');
+    window.markPageReady(['LoginInit']); // Hide loader if redirecting immediately
     window.location.href = '/profile/';
     return; // Stop execution
   }
@@ -101,6 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
           xfbml      : true,
           version    : 'v12.0'
         });
+        window.markComponentLoaded('SdkLoaded');
+        window.markPageReady(['LoginInit', 'SdkLoaded']);
     };
     (function(d, s, id){
         var js, fjs = d.getElementsByTagName(s)[0];

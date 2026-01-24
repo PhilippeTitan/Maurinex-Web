@@ -425,6 +425,14 @@
 
 // --- Global Loading System ---
 (function(){
+  // Tracks the loading state of various components
+  const loadingStates = {};
+  const globalRequiredComponents = new Set();
+  let pageReadyCallback = null;
+  let pageReadyTimeout = null;
+  const initialDelay = 500; // Minimum display time for the loader
+  const maxWaitTime = 10000; // Maximum time to wait for pageReady to be called
+
   window.injectGlobalLoader = function() {
     if (document.getElementById('loadingOverlay')) return;
     const loader = document.createElement('div');
@@ -473,10 +481,44 @@
         }
     }
 
-    // Safety Timeout: Hide after 5 seconds no matter what to prevent getting stuck
-    setTimeout(() => {
+    // Set a timeout to force hide if pageReady is never called
+    // This acts as the new safety timeout, but much longer
+    pageReadyTimeout = setTimeout(() => {
+        console.warn('Loader: Forcing hide due to maxWaitTime exceeding.');
         window.hideGlobalLoader();
-    }, 5000);
+    }, maxWaitTime);
+  };
+
+  window.markComponentLoaded = function(componentName) {
+    loadingStates[componentName] = true;
+    // console.log(`[Loader] Component loaded: ${componentName}`, loadingStates);
+    // If a page ready callback is set, check if all components are loaded
+    if (pageReadyCallback) {
+      pageReadyCallback();
+    }
+  };
+
+  window.markPageReady = function(requiredComponents = []) {
+    // Clear the force hide timeout as pageReady is now managing it
+    clearTimeout(pageReadyTimeout);
+
+    // Add new requirements to the global set
+    requiredComponents.forEach(comp => globalRequiredComponents.add(comp));
+
+    const checkReadiness = () => {
+      const allComponentsLoaded = Array.from(globalRequiredComponents).every(comp => loadingStates[comp]);
+      if (allComponentsLoaded) {
+        // console.log('[Loader] All required components reported loaded. Hiding loader.');
+        setTimeout(() => {
+          window.hideGlobalLoader();
+        }, initialDelay); // Ensure minimum display time
+      } else {
+        // If not all components are loaded, re-check later
+        // console.log('[Loader] Waiting for components:', Array.from(globalRequiredComponents).filter(comp => !loadingStates[comp]));
+        pageReadyCallback = checkReadiness; // Store callback for when components load
+      }
+    };
+    checkReadiness();
   };
 
   window.hideGlobalLoader = function() {
@@ -484,6 +526,7 @@
     if (loader) {
         if (loader.classList.contains('fade-out')) return; // Already hiding
         loader.classList.add('fade-out');
+        clearTimeout(pageReadyTimeout); // Clear any pending timeouts
         setTimeout(() => { if(loader.parentNode) loader.remove(); }, 600); 
     } else {
         // If called before injection, we wait and try once more
@@ -491,6 +534,7 @@
             const retry = document.getElementById('loadingOverlay');
             if (retry) {
                 retry.classList.add('fade-out');
+                clearTimeout(pageReadyTimeout); // Clear any pending timeouts
                 setTimeout(() => { if(retry.parentNode) retry.remove(); }, 600);
             }
         }, 100);
@@ -530,12 +574,7 @@
   // Auto-inject on all pages
   document.addEventListener('DOMContentLoaded', () => {
     window.injectGlobalLoader();
-    
-    // Auto-hide after 1s for simple pages (Contact, etc)
-    // Complex pages (Profile, Hoster) will call this themselves earlier or later.
-    setTimeout(() => {
-        window.hideGlobalLoader();
-    }, 1000);
+    // No auto-hide here anymore, page scripts will call markPageReady
   });
 })();
 
@@ -1115,6 +1154,7 @@
     const dialog = document.createElement('div');
     dialog.id = 'neuralDialog';
     dialog.className = 'modal-overlay neural-overlay';
+    dialog.style.display = 'none';
     dialog.innerHTML = `
       <div class="modal-card studio-card neural-dialog-card">
           <div class="dialog-header">
@@ -1150,6 +1190,7 @@
     titleEl.textContent = title;
     msgEl.textContent = message;
     
+    dialog.style.display = 'flex';
     dialog.classList.add('active');
     document.body.style.overflow = 'hidden';
 
@@ -1159,6 +1200,9 @@
 
     const handleAction = (success) => {
         dialog.classList.remove('active');
+        setTimeout(() => {
+            dialog.style.display = 'none';
+        }, 300); // Wait for transition if any
         document.body.style.overflow = '';
         if (success && typeof onConfirm === 'function') onConfirm();
     };

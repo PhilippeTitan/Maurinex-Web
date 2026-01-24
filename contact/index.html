@@ -91,5 +91,11 @@
 
   <script src="/assets/translations/all.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.markComponentLoaded('ContactInit');
+      window.markPageReady(['ContactInit']);
+    });
+  </script>
 </body>
 </html>

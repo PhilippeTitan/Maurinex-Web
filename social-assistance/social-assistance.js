@@ -1,6 +1,7 @@
 // Social Assistance Hub Logic
 
 document.addEventListener('DOMContentLoaded', () => {
+  window.markComponentLoaded('SocialAssistanceInit');
   console.log('Stream Marketplace initialized.');
   
   // Handle Filter clicks
@@ -14,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Filter logic will be implemented with real data
     });
   });
+  window.markPageReady(['SocialAssistanceInit']);
 });
 
 // View Grid logic (Streamer side)

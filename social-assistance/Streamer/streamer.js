@@ -2,6 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Streamer Cockpit 3-Stage Flow Initialized.');
+  window.markComponentLoaded('StreamerInit');
   loadAllChannels();
 });
 
@@ -10,7 +11,9 @@ let allChannelsData = [];
 async function loadAllChannels() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
     if(!auth || !auth.token) {
-        if (window.hideGlobalLoader) window.hideGlobalLoader();
+        // If no auth, we still consider channels loaded (empty state) and hide loader
+        window.markComponentLoaded('ChannelsLoaded');
+        window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
     }
 
     try {
@@ -20,12 +23,14 @@ async function loadAllChannels() {
         if (data.success) {
             allChannelsData = data.channels;
             renderAllChannels(data.channels);
-            loadMyHosts(); // Sync sidebar hosts
+            loadMyHosts();
         }
-        window.hideGlobalLoader();
+        window.markComponentLoaded('ChannelsLoaded');
+        window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
     } catch (err) {
         console.error('Fetch error:', err);
-        window.hideGlobalLoader();
+        window.markComponentLoaded('ChannelsLoaded'); // Still mark as loaded, but with error
+        window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
     }
 }
 
