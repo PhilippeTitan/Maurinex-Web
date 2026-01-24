@@ -543,7 +543,7 @@ window.openChannelInfo = (chan, avatarHtml) => {
   const actionBtn = document.querySelector('#hostDetailModal .primary-gold-btn');
   if (isMyChannel) {
       actionBtn.textContent = 'EDIT MY NODE';
-      actionBtn.onclick = () => window.location.href = '/social-assistance/Hoster/';
+      actionBtn.onclick = () => window.location.href = `/social-assistance/Hoster/?edit=${chan.id}`;
   } else {
       actionBtn.textContent = 'INITIALIZE UPLINK REQUEST';
       actionBtn.onclick = () => startRequestFlow();

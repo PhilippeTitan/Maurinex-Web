@@ -30,6 +30,13 @@ async function loadOwnedChannels() {
         if (data.success) {
             ownedChannelsData = data.channels;
             renderMainChannelsGrid(data.channels);
+
+            // Check for direct-edit deep link
+            const urlParams = new URLSearchParams(window.location.search);
+            const editId = urlParams.get('edit');
+            if (editId) {
+                selectChannelForWork(parseInt(editId));
+            }
         }
         window.markComponentLoaded('ChannelsLoaded');
         window.markPageReady(['HosterInit', 'ChannelsLoaded']);
