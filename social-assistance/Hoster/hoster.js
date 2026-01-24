@@ -206,21 +206,8 @@ let activeMissions = [];
 let currentMission = null;
 
 async function loadMissions() {
-    // Mock data for UI testing (Backend to follow)
-    activeMissions = [
-        {
-            id: 'm1',
-            title: 'Late Night Gaming Session',
-            streamer: 'StreamerPro88',
-            price: 100,
-            slots: 4,
-            description: 'Looping high-quality Valorant gameplay for 4 hours.',
-            status: 'PENDING',
-            messages: [
-                { sender: 'StreamerPro88', text: 'Hey, I am ready to secure these slots!', type: 'received' }
-            ]
-        }
-    ];
+    // Mock data removed as decoy
+    activeMissions = [];
     renderMissionsInbox();
 }
 

@@ -198,20 +198,8 @@ let myMissionsData = [];
 let currentActiveMission = null;
 
 async function loadMyMissions() {
-    // Mock Data for Streamer (Mirror of Hoster Mock)
-    myMissionsData = [
-        {
-            id: 'm1',
-            title: 'Late Night Gaming Session',
-            hoster: 'dratomicslicer829',
-            price: 100,
-            status: 'PENDING',
-            description: 'Looping high-quality Valorant gameplay for 4 hours.',
-            messages: [
-                { sender: 'ME', text: 'Hey, I am ready to secure these slots!', type: 'sent' }
-            ]
-        }
-    ];
+    // Mock Data removed as decoy
+    myMissionsData = [];
     renderMyMissionsGrid();
 }
 
