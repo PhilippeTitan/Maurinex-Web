@@ -252,7 +252,19 @@ body.page-hoster.studio-layout::before { display: none !important; }
 .studio-card h3 { font-size: 0.7rem; font-weight: 900; color: var(--studio-accent); text-transform: uppercase; letter-spacing: 1px; }
 
 .platforms-compact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 1rem; }
-.platform-slot { aspect-ratio: 1; background: #0a0a0a; border: 1px solid var(--studio-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+.platform-slot {
+    aspect-ratio: 1;
+    background: #0a0a0a;
+    border: 1px solid var(--studio-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 36px;
+    height: 36px;
+}
 .platform-slot:hover { border-color: var(--studio-accent); }
 
 .input-group-v2 { margin-top: 1.25rem; }
