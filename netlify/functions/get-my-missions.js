@@ -1,0 +1,85 @@
+const { Client } = require('pg');
+const jwt = require('jsonwebtoken');
+
+exports.handler = async (event) => {
+  const headers = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS'
+  };
+
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
+  if (event.httpMethod !== 'GET') return { statusCode: 405, headers, body: 'Method Not Allowed' };
+
+  const token = event.headers.authorization?.split(' ')[1];
+  if (!token) return { statusCode: 401, headers, body: JSON.stringify({ message: 'Unauthorized' }) };
+
+  const client = new Client({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false, servername: new URL(process.env.DATABASE_URL).hostname }
+  });
+
+  const JWT_SECRET = process.env.FIXED_JWT_SECRET_MAURINEX_PROD || 'dev_secret_key';
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    const userId = decoded.id;
+
+    await client.connect();
+
+    // Fetch missions where user is either streamer or hoster
+    const missionsRes = await client.query(`
+      SELECT m.*, 
+             u_streamer.username as streamer_name, 
+             u_hoster.username as hoster_name,
+             c.name as channel_name
+      FROM missions m
+      JOIN users u_streamer ON m.streamer_id = u_streamer.id
+      JOIN users u_hoster ON m.hoster_id = u_hoster.id
+      JOIN channels c ON m.channel_id = c.id
+      WHERE m.streamer_id = $1 OR m.hoster_id = $1
+      ORDER BY m.updated_at DESC
+    `, [userId]);
+
+    const missions = [];
+
+    for (let mission of missionsRes.rows) {
+        // Fetch last message for preview
+        const msgRes = await client.query(`
+            SELECT content, created_at FROM messages 
+            WHERE mission_id = $1 
+            ORDER BY created_at DESC LIMIT 1
+        `, [mission.id]);
+
+        missions.push({
+            id: mission.id,
+            title: mission.title,
+            description: mission.description,
+            category: mission.category,
+            price: mission.final_price,
+            status: mission.status,
+            streamer: mission.streamer_name,
+            hoster: mission.hoster_name,
+            channelName: mission.channel_name,
+            lastMessage: msgRes.rows[0] ? msgRes.rows[0].content : null,
+            updatedAt: mission.updated_at
+        });
+    }
+
+    return {
+      statusCode: 200,
+      headers,
+      body: JSON.stringify({ success: true, missions })
+    };
+
+  } catch (error) {
+    console.error('Get My Missions Error:', error);
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({ message: 'Internal Server Error', details: error.message })
+    };
+  } finally {
+    await client.end();
+  }
+};
