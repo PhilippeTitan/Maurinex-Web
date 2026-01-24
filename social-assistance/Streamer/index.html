@@ -242,9 +242,9 @@
         <div class="modal-card studio-card selection-modal">
             <button class="modal-close" onclick="closeModal('requestStep1Modal')" aria-label="Close Modal">×</button>
             <div class="setup-header">
-                <span class="step-indicator">Step 1 of 3</span>
-                <h2>Select Mission Windows</h2>
-                <p>Choose the time slots you wish to secure on <span id="requestTargetName" class="text-gold">...</span>.</p>
+                <span class="step-indicator">Operational Protocol: Stage 1</span>
+                <h2>Time-Window Allocation</h2>
+                <p>Map the airtime blocks for <span id="requestTargetName" class="text-gold">...</span>.</p>
             </div>
             <div class="calendar-wrapper">
                 <div class="calendar-grid-header">
@@ -273,9 +273,9 @@
         <div class="modal-card studio-card compact-modal">
             <button class="modal-close" onclick="closeModal('requestStep2Modal')">×</button>
             <div class="setup-header">
-                <button class="back-to-step1" onclick="backToStep1()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer;">← Back</button>
-                <span class="step-indicator">Step 2 of 3</span>
-                <h2>Mission Briefing</h2>
+                <button class="back-to-step1" onclick="backToStep1()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer; font-size:0.7rem; font-weight:800; margin-bottom:0.5rem; display:block;">← PREVIOUS STAGE</button>
+                <span class="step-indicator">Operational Protocol: Stage 2</span>
+                <h2>Mission Parameter Brief</h2>
             </div>
             <form class="request-form" onsubmit="event.preventDefault(); goToStep3();">
                 <div class="form-grid" style="display:grid; gap:1rem; text-align:left;">
@@ -297,10 +297,10 @@
         <div class="modal-card studio-card compact-modal">
             <button class="modal-close" onclick="closeModal('requestStep3Modal')">×</button>
             <div class="setup-header">
-                <button class="back-to-step2" onclick="backToStep2()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer;">← Back</button>
-                <span class="step-indicator">Step 3 of 3</span>
-                <h2>Financial Uplink</h2>
-                <p>Finalize your offer for the selected <span id="finalSlotCount">0</span> slots.</p>
+                <button class="back-to-step2" onclick="backToStep2()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer; font-size:0.7rem; font-weight:800; margin-bottom:0.5rem; display:block;">← PREVIOUS STAGE</button>
+                <span class="step-indicator">Operational Protocol: Stage 3</span>
+                <h2>Financial Uplink Finalization</h2>
+                <p>Review and authorize dispatch for <span id="finalSlotCount">0</span> selected windows.</p>
             </div>
 
             <div class="offer-review-box" style="background:rgba(0,0,0,0.3); padding:1.5rem; border-radius:12px; border:1px solid #3f3f3f; margin-bottom:1.5rem;">
