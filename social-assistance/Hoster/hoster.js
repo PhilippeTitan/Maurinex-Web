@@ -52,12 +52,17 @@ function renderMainChannelsGrid(channels) {
         card.className = 'host-channel-card';
         card.onclick = () => selectChannelForWork(chan.id);
         
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        const userPfp = auth?.user?.avatarUrl;
+
         let iconHtml = chan.name.charAt(0).toUpperCase();
         if (chan.platforms && chan.platforms.length > 0) {
-            // Display actual PFP (thumbnail) from the platform
+            // Display actual PFP (thumbnail) from the platform, or fallback to User PFP
             const pfp = chan.platforms[0].thumbnail;
-            if (pfp) {
-                iconHtml = `<img src="${pfp}" alt="PFP" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
+            const displayImg = (pfp && !pfp.includes('favicon')) ? pfp : userPfp;
+
+            if (displayImg) {
+                iconHtml = `<img src="${displayImg}" alt="PFP" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
             }
         }
 
@@ -332,10 +337,14 @@ function handleFBMagicPaste(event) {
             const fbLinkInput = document.getElementById('fbLinkInput');
             const targetUrl = (fbLinkInput && fbLinkInput.value) || "https://facebook.com";
 
+            // Use User's account PFP as fallback for Facebook drafts
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            const userPfp = auth?.user?.avatarUrl || "https://www.facebook.com/favicon.ico";
+
             const extracted = {
                 title: title,
                 subCount: followerCount,
-                thumbnail: "https://www.facebook.com/favicon.ico",
+                thumbnail: userPfp,
                 platform: 'facebook',
                 url: targetUrl,
                 verified: true
