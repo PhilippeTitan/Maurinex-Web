@@ -575,6 +575,17 @@
   document.addEventListener('DOMContentLoaded', () => {
     window.injectGlobalLoader();
     // No auto-hide here anymore, page scripts will call markPageReady
+
+    // --- Neural Heartbeat (Polling) ---
+    // Polls for new data every 30 seconds if in a Studio view
+    setInterval(() => {
+        if (document.body.classList.contains('page-hoster') && typeof window.loadMissions === 'function') {
+            window.loadMissions(true); // silent update
+        }
+        if (document.body.classList.contains('page-streamer') && typeof window.loadMyMissions === 'function') {
+            window.loadMyMissions(true); // silent update
+        }
+    }, 30000);
   });
 })();
 

@@ -198,7 +198,7 @@ window.switchStreamerView = (viewId) => {
 let myMissionsData = [];
 let currentActiveMission = null;
 
-async function loadMyMissions() {
+async function loadMyMissions(silent = false) {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
     if (!auth || !auth.token) return;
 
@@ -209,13 +209,20 @@ async function loadMyMissions() {
         const data = await res.json();
         if (data.success) {
             myMissionsData = data.missions;
-            renderMyMissionsGrid();
+            if (!silent) renderMyMissionsGrid();
             updateMissionBadges();
+            loadMyHosts();
+
+            // Refresh open mission
+            if (currentActiveMission && !document.getElementById('missionDetailView').classList.contains('hidden')) {
+                renderMessages();
+            }
         }
     } catch (err) {
-        console.error('Failed to load missions:', err);
+        if (!silent) console.error('Failed to load missions:', err);
     }
 }
+window.loadMyMissions = loadMyMissions;
 
 function updateMissionBadges() {
     const pendingCount = myMissionsData.filter(m => m.status === 'PENDING').length;
@@ -307,8 +314,97 @@ async function openMissionDetail(id) {
         `;
     }
 
+    // Update Action Buttons based on status
+    const actionContainer = document.querySelector('.negotiation-actions');
+    if (actionContainer) {
+        actionContainer.innerHTML = '';
+        if (m.status === 'PENDING') {
+            // Check if there was a counter-offer (we could add logic to see who offered last)
+            actionContainer.innerHTML = `
+                <div style="color:var(--studio-text-dim); font-size:0.6rem; font-weight:800; text-align:center; margin-bottom:0.5rem;">AWAITING HOSTER ACTION</div>
+                <button class="action-btn-mini danger" onclick="rejectMission()">CANCEL REQUEST</button>
+            `;
+        } else if (m.status === 'APPROVED') {
+            actionContainer.innerHTML = `
+                <button class="action-btn-mini danger" onclick="requestTermination()">REQUEST TERMINATION</button>
+            `;
+        } else if (m.status === 'TERMINATION_PENDING') {
+            actionContainer.innerHTML = `
+                <div style="color:var(--studio-accent); font-size:0.7rem; font-weight:800; margin-bottom:0.5rem; text-align:center;">TERMINATION REQUESTED</div>
+                <button class="action-btn-mini danger" onclick="confirmTermination()">CONFIRM & RELEASE SLOTS</button>
+            `;
+        }
+    }
+
     renderMessages();
 }
+
+window.requestTermination = () => {
+    window.showNeuralDialog(
+        "Initiate Termination Protocol",
+        "This will request a mutual handshake to end the contract. Slots will remain locked until the Hoster confirms.",
+        "confirm",
+        async () => {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            try {
+                const res = await fetch('/.netlify/functions/request-termination', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+                    body: JSON.stringify({ missionId: currentActiveMission.id })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.showNeuralDialog("Protocol Initiated", "Awaiting handshake from Hoster.", "alert", () => window.location.reload());
+                }
+            } catch (err) { console.error(err); }
+        }
+    );
+};
+
+window.confirmTermination = () => {
+    window.showNeuralDialog(
+        "Confirm Termination Handshake",
+        "Authorize termination and release all associated airtime slots?",
+        "confirm",
+        async () => {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            try {
+                const res = await fetch('/.netlify/functions/confirm-termination', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+                    body: JSON.stringify({ missionId: currentActiveMission.id })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.showNeuralDialog("Uplink Closed", "Mission archived. Slots released.", "alert", () => window.location.reload());
+                }
+            } catch (err) { console.error(err); }
+        }
+    );
+};
+
+window.rejectMission = () => {
+    // For Streamer, "Reject" means cancelling their own request
+    window.showNeuralDialog(
+        "Cancel Mission Request",
+        "Are you sure you want to withdraw this uplink request?",
+        "confirm",
+        async () => {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            try {
+                const res = await fetch('/.netlify/functions/update-mission-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+                    body: JSON.stringify({ missionId: currentActiveMission.id, status: 'REJECTED' })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.switchStreamerView('missions');
+                }
+            } catch (err) { console.error(err); }
+        }
+    );
+};
 
 async function renderMessages() {
     const container = document.getElementById('bridgeMessages');
