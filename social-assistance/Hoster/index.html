@@ -60,12 +60,161 @@
 
         <!-- MAIN WORKSPACE -->
         <main class="main-content">
-            <!-- Empty for now -->
-            <div class="empty-studio-state" style="display: flex; align-items: center; justify-content: center; height: 100%; opacity: 0.3; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">
-                Studio Workspace Initialized
+            <div id="nodeEditor" class="node-editor-workspace" style="display: none;">
+                <!-- Workspace Header: Identity -->
+                <header class="workspace-header">
+                    <div class="avatar-hexagon-wrapper large">
+                        <div class="avatar-hexagon" id="workspaceNodeIcon">M</div>
+                    </div>
+                    <div class="workspace-identity-text">
+                        <h1 id="workspaceNodeName">Select a Node</h1>
+                        <p class="status-indicator">● System Online</p>
+                    </div>
+                </header>
+
+                <div class="editor-grid-v2">
+                    <!-- Column 1: Infrastructure & Rate -->
+                    <div class="editor-column">
+                        <section class="studio-card">
+                            <div class="card-header">
+                                <h3>🔗 Infrastructure Links</h3>
+                                <button class="action-btn-mini" onclick="openQuickConnector()">+ Add</button>
+                            </div>
+                            <div class="platforms-compact-grid" id="platformsCompactGrid">
+                                <!-- Platform slots -->
+                            </div>
+                        </section>
+
+                        <section class="studio-card">
+                            <h3>💰 Service Valuation</h3>
+                            <div class="rate-config-v2">
+                                <div class="input-group-v2">
+                                    <label>Base Rate ($)</label>
+                                    <input type="number" id="cfgPrice" value="25">
+                                </div>
+                                <div class="input-group-v2">
+                                    <label>Duration</label>
+                                    <div class="duration-row">
+                                        <input type="number" id="cfgDuration" value="30">
+                                        <select id="cfgUnit">
+                                            <option value="min">min</option>
+                                            <option value="hour">hour</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <button class="primary-gold-btn" onclick="saveHosterConfig()">
+                            COMMIT CONFIGURATION
+                        </button>
+                    </div>
+
+                    <!-- Column 2: Availability -->
+                    <div class="editor-column span-2">
+                        <section class="studio-card full-height">
+                            <div class="card-header">
+                                <h3>📅 Availability Matrix</h3>
+                                <span class="edit-hint">Click columns to map airtime windows</span>
+                            </div>
+                            
+                            <div class="calendar-wrapper">
+                                <div class="calendar-grid-header">
+                                    <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                                </div>
+                                <div class="calendar-grid-body interactive-view" id="editableSchedulerGrid"></div>
+                            </div>
+
+                            <div class="patch-legend">
+                                <span class="leg-item"><i class="v"></i> Free</span>
+                                <span class="leg-item"><i class="p"></i> Private</span>
+                                <span class="leg-item"><i class="x"></i> Rented</span>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-studio-state">
+                <div class="empty-icon">📡</div>
+                <h2>Node Control Offline</h2>
+                <p>Select a channel from the sidebar to initialize management uplink.</p>
             </div>
         </main>
     </div>
+
+    <!-- MODALS: Availability & Linking -->
+    <div id="timeSlotModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('timeSlotModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Availability Mapping</span>
+                <h2>Configure Window</h2>
+                <p>Define the airtime block for <span id="slotTargetDay" class="text-gold">...</span>.</p>
+            </div>
+            <div class="slot-config-form" style="display:grid; gap:1.5rem; margin-top:2rem;">
+                <div class="form-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="input-group-v2"><label>Start</label><input type="time" id="slotStartTime" value="09:00"></div>
+                    <div class="input-group-v2"><label>End</label><input type="time" id="slotEndTime" value="11:00"></div>
+                </div>
+                <div class="input-group-v2">
+                    <label>Status</label>
+                    <select id="slotStatus">
+                        <option value="available">Free (Rentable)</option>
+                        <option value="private">Private (Blocked)</option>
+                    </select>
+                </div>
+                <button class="primary-gold-btn" onclick="saveTimeSlot()">Commit Window</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quickConnectorModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Infrastructure Link</span>
+                <h2>Connect Platform</h2>
+            </div>
+            <div class="connector-quick-tabs" style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:2rem;">
+                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')"><img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" style="width:24px;"></button>
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')"><img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" style="width:24px;"></button>
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')"><img src="https://www.facebook.com/favicon.ico" style="width:24px;"></button>
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')"><img src="https://www.tiktok.com/favicon.ico" style="width:24px;"></button>
+            </div>
+            <div class="connector-input-section active" id="quick-input-youtube">
+                <div style="display:flex; gap:0.5rem;">
+                    <input type="text" placeholder="Channel URL" id="quick-url-youtube" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <button class="action-btn-mini" onclick="quickExtract('youtube')">Scan</button>
+                </div>
+            </div>
+            <div class="connector-input-section" id="quick-input-twitch" style="display:none;">
+                <div style="display:flex; gap:0.5rem;">
+                    <input type="text" placeholder="Twitch URL" id="quick-url-twitch" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <button class="action-btn-mini" onclick="quickExtract('twitch')">Scan</button>
+                </div>
+            </div>
+            <div class="connector-input-section" id="quick-input-facebook" style="display:none;">
+                <div style="display:flex; gap:0.5rem;">
+                    <input type="text" placeholder="Facebook URL" id="quick-url-facebook" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <button class="action-btn-mini" onclick="quickExtract('facebook')">Scan</button>
+                </div>
+            </div>
+            <div class="connector-input-section" id="quick-input-tiktok" style="display:none;">
+                <div style="display:flex; gap:0.5rem;">
+                    <input type="text" placeholder="TikTok URL" id="quick-url-tiktok" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <button class="action-btn-mini" onclick="quickExtract('tiktok')">Scan</button>
+                </div>
+            </div>
+            <div id="quickPreview" style="margin-top:1.5rem; background:rgba(255,255,255,0.02); border:1px solid #3f3f3f; border-radius:12px; padding:1rem; min-height:60px; display:flex; align-items:center; justify-content:center; color:#71717a; font-size:0.75rem;">
+                Data will appear after extraction
+            </div>
+            <button class="primary-gold-btn" onclick="confirmQuickAdd()">Initialize Link</button>
+        </div>
+    </div>
+
+    <div id="hostConfigModal" style="display:none;" data-channel-id=""></div>
 
     <script src="/assets/translations/all.js" defer></script>
     <script src="/assets/js/app.js" defer></script>
