@@ -85,14 +85,15 @@ function selectChannelForWork(id, directData = null) {
 
     // Populate Identity
     document.getElementById('workspaceNodeName').textContent = chan.name;
-    const iconBox = document.getElementById('workspaceNodeIcon');
+    const sideIconBox = document.getElementById('sidebarNodeIcon');
+    
     if (chan.platforms && chan.platforms.length > 0) {
         try {
             const domain = new URL(chan.platforms[0].url).hostname;
-            iconBox.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:60%; height:60%; opacity:0.9;">`;
-        } catch(e) { iconBox.innerHTML = chan.name.charAt(0).toUpperCase(); }
+            sideIconBox.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:60%; height:60%; opacity:0.9;">`;
+        } catch(e) { sideIconBox.innerHTML = chan.name.charAt(0).toUpperCase(); }
     } else {
-        iconBox.innerHTML = chan.name.charAt(0).toUpperCase();
+        sideIconBox.innerHTML = chan.name.charAt(0).toUpperCase();
     }
 
     // Populate Rate
