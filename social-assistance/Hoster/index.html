@@ -32,12 +32,23 @@
             </div>
 
             <div class="messages-selector" id="messagesSelector">
-                <button id="messagesToggle" onclick="showMissionsView()" aria-label="View Missions">
+                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
                     </svg>
                     <div id="headerMissionBadge" class="header-badge hidden">0</div>
                 </button>
+                <div class="messages-dropdown" id="messagesDropdown">
+                    <div class="dropdown-header">
+                        <h4>Incoming Briefings</h4>
+                    </div>
+                    <div class="dropdown-list" id="headerMissionsList">
+                        <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No new requests</div>
+                    </div>
+                    <div class="dropdown-footer">
+                        <button onclick="showMissionsView(); toggleMessagesDropdown();">Access Mission Command</button>
+                    </div>
+                </div>
             </div>
 
             <div class="account-selector" id="accountSelector">

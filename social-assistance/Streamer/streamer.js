@@ -281,10 +281,60 @@ window.sendMessage = () => {
     input.value = '';
 };
 
-window.sendQuickMsg = (text) => {
-    document.getElementById('chatInput').value = text;
-    window.sendMessage();
+window.toggleMessagesDropdown = (e) => {
+    if (e) e.stopPropagation();
+    const dd = document.getElementById('messagesDropdown');
+    if (!dd) return;
+    
+    const isActive = dd.classList.contains('active');
+    
+    // Close others
+    document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
+    
+    if (!isActive) {
+        dd.classList.add('active');
+        renderHeaderMissions();
+    }
 };
+
+function renderHeaderMissions() {
+    const list = document.getElementById('headerMissionsList');
+    if (!list) return;
+    
+    const missions = myMissionsData; // Using the mock/loaded data
+    
+    if (missions.length === 0) {
+        list.innerHTML = '<div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No active missions</div>';
+        return;
+    }
+
+    list.innerHTML = '';
+    missions.slice(0, 5).forEach(m => {
+        const item = document.createElement('div');
+        item.className = 'dropdown-item';
+        item.onclick = () => {
+            openMissionDetail(m.id);
+            toggleMessagesDropdown();
+        };
+        
+        item.innerHTML = `
+            <div class="item-avatar">${m.hoster.charAt(0).toUpperCase()}</div>
+            <div class="item-info">
+                <div class="item-title">${m.title}</div>
+                <div class="item-meta">With @${m.hoster} • ${m.status}</div>
+            </div>
+        `;
+        list.appendChild(item);
+    });
+}
+
+// Close on outside click
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('#messagesSelector')) {
+        const dd = document.getElementById('messagesDropdown');
+        if (dd) dd.classList.remove('active');
+    }
+});
 
 async function loadMyHosts() {
     const sidebarList = document.getElementById('sidebarHostsList');
