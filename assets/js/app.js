@@ -452,7 +452,6 @@
               <div class="loader-ring ring-5"></div>
               <div class="center-orb"></div>
           </div>
-          <div class="loader-text" data-text="SYNCHRONIZING">SYNCHRONIZING</div>
       </div>
     `;
     document.body.prepend(loader);
