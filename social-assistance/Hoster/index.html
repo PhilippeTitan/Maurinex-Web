@@ -4,14 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google" content="notranslate">
-  <title>Hoster — Reset</title>
+  <title>Studio — Maurinex</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
-  <style>
-    body { background: #000; color: #fff; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-    .reset-msg { text-align: center; opacity: 0.5; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
-  </style>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="hoster.css">
 </head>
-<body>
-    <div class="reset-msg">Hoster System Wiped. Awaiting Instruction.</div>
+<body class="page-hoster studio-layout">
+
+    <!-- UNIFIED HEADER (Sticky) -->
+    <nav class="site-header">
+        <div class="brand">
+            <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
+            <span class="logo" data-i18n="nav.brand">Maurinex</span>
+        </div>
+
+        <div class="header-search-container" style="visibility: hidden;">
+            <input type="text" placeholder="Search...">
+            <button class="header-search-btn">🔍</button>
+        </div>
+        
+        <div class="header-selectors">
+            <div class="lang-selector" id="langSelector">
+                <button id="langToggle"><span>FR</span></button>
+                <div id="langDropdown" class="lang-dropdown"></div>
+            </div>
+            <button class="icon-btn" onclick="window.location.href='/login/'">👤</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-main">
+        <!-- SIDEBAR: Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-item" onclick="window.location.href='/social-assistance/Streamer/'">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </div>
+                
+                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+
+                <div class="sidebar-section-header">My Channels</div>
+                <div id="sidebarChannelsList" class="sidebar-host-list">
+                    <div class="sidebar-list-empty">Loading...</div>
+                </div>
+
+                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+
+                <div class="nav-item active">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Studio</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            <!-- Empty for now -->
+            <div class="empty-studio-state" style="display: flex; align-items: center; justify-content: center; height: 100%; opacity: 0.3; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">
+                Studio Workspace Initialized
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/translations/all.js" defer></script>
+    <script src="/assets/js/app.js" defer></script>
+    <script src="hoster.js" defer></script>
 </body>
 </html>
