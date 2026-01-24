@@ -217,10 +217,29 @@ async function loadMissions() {
         if (data.success) {
             activeMissions = data.missions;
             renderMissionsInbox();
+            updateMissionBadges();
         }
     } catch (err) {
         console.error('Failed to load missions:', err);
     }
+}
+
+function updateMissionBadges() {
+    const pendingCount = activeMissions.filter(m => m.status === 'PENDING').length;
+    
+    const headerBadge = document.getElementById('headerMissionBadge');
+    const sideBadge = document.getElementById('missionBadge');
+
+    [headerBadge, sideBadge].forEach(badge => {
+        if (badge) {
+            if (pendingCount > 0) {
+                badge.textContent = pendingCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+    });
 }
 
 function renderMissionsInbox() {
@@ -242,7 +261,7 @@ function renderMissionsInbox() {
                 <div style="font-size:0.8rem; color:var(--studio-text-dim);">Requested by @${m.streamer}</div>
             </div>
             <div class="mission-meta" style="text-align:right;">
-                <div style="font-weight:900; color:var(--studio-accent);">$${m.price}</div>
+                <div style="font-weight:900; color:var(--studio-accent);">$${Math.round(m.price)}</div>
                 <button class="action-btn-mini" onclick="openMissionDetail('${m.id}')" style="margin-top:0.5rem;">OPEN BRIEFING</button>
             </div>
         `;
@@ -262,7 +281,12 @@ window.openMissionDetail = (id) => {
     document.getElementById('intelTitle').textContent = m.title;
     document.getElementById('intelStreamer').textContent = `@${m.streamer}`;
     document.getElementById('intelPrice').textContent = `$${Math.round(m.price)}`;
-    document.getElementById('intelSlots').textContent = `Mission Active`; // Simplified for now
+    
+    // Display Slots
+    const slotsText = m.slots && m.slots.length > 0 
+        ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
+        : 'No windows defined';
+    document.getElementById('intelSlots').textContent = slotsText;
     document.getElementById('intelDesc').textContent = m.description;
 
     // Render Messages

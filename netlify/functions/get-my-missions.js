@@ -51,6 +51,14 @@ exports.handler = async (event) => {
             ORDER BY created_at DESC LIMIT 1
         `, [mission.id]);
 
+        // Fetch selected slots
+        const slotsRes = await client.query(`
+            SELECT ms.schedule_id, cs.day_of_week, cs.start_time, cs.end_time
+            FROM mission_slots ms
+            JOIN channel_schedules cs ON ms.schedule_id = cs.id
+            WHERE ms.mission_id = $1
+        `, [mission.id]);
+
         missions.push({
             id: mission.id,
             title: mission.title,
@@ -62,7 +70,12 @@ exports.handler = async (event) => {
             hoster: mission.hoster_name,
             channelName: mission.channel_name,
             lastMessage: msgRes.rows[0] ? msgRes.rows[0].content : null,
-            updatedAt: mission.updated_at
+            updatedAt: mission.updated_at,
+            slots: slotsRes.rows.map(r => ({
+                day: r.day_of_week,
+                start: r.start_time.slice(0, 5),
+                end: r.end_time.slice(0, 5)
+            }))
         });
     }
 

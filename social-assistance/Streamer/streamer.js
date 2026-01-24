@@ -209,10 +209,29 @@ async function loadMyMissions() {
         if (data.success) {
             myMissionsData = data.missions;
             renderMyMissionsGrid();
+            updateMissionBadges();
         }
     } catch (err) {
         console.error('Failed to load missions:', err);
     }
+}
+
+function updateMissionBadges() {
+    const pendingCount = myMissionsData.filter(m => m.status === 'PENDING').length;
+    
+    const headerBadge = document.getElementById('headerMissionBadge');
+    const sideBadge = document.getElementById('missionBadge');
+
+    [headerBadge, sideBadge].forEach(badge => {
+        if (badge) {
+            if (pendingCount > 0) {
+                badge.textContent = pendingCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+    });
 }
 
 function renderMyMissionsGrid() {
@@ -235,7 +254,7 @@ function renderMyMissionsGrid() {
                 <div style="font-size:0.8rem; color:var(--studio-text-dim);">Contract with @${m.hoster}</div>
             </div>
             <div class="mission-meta" style="text-align:right;">
-                <div style="font-weight:900; color:var(--studio-accent);">$${m.price}</div>
+                <div style="font-weight:900; color:var(--studio-accent);">$${Math.round(m.price)}</div>
                 <div style="font-size:0.6rem; color:var(--studio-text-dim); margin-top:0.5rem;">STATUS: ${m.status}</div>
             </div>
         `;
@@ -258,6 +277,15 @@ async function openMissionDetail(id) {
     document.getElementById('intelStatus').textContent = m.status;
     document.getElementById('intelMissionTitle').textContent = m.title;
     document.getElementById('intelMissionDesc').textContent = m.description;
+
+    // Display Slots
+    const intelDesc = document.getElementById('intelMissionDesc');
+    if (intelDesc) {
+        const slotsText = m.slots && m.slots.length > 0 
+            ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
+            : 'No windows defined';
+        intelDesc.innerHTML = `<div style="color:var(--studio-accent); margin-bottom:1rem; font-weight:800;">Windows: ${slotsText}</div>` + m.description;
+    }
 
     renderMessages();
 }
