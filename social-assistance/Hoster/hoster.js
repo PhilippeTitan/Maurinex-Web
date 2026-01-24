@@ -35,10 +35,7 @@ function renderMainChannelsGrid(channels) {
     const headerBtn = document.getElementById('headerAddBtn');
     if (!grid) return;
 
-    // Only show channels that HAVE a schedule (Active Listings)
-    const activeListings = channels.filter(c => c.slots && c.slots.length > 0);
-
-    if (!activeListings || activeListings.length === 0) {
+    if (!channels || channels.length === 0) {
         if (headerBtn) headerBtn.classList.add('hidden');
         grid.innerHTML = `
             <div class="no-channels-msg">
@@ -50,7 +47,7 @@ function renderMainChannelsGrid(channels) {
 
     if (headerBtn) headerBtn.classList.remove('hidden');
     grid.innerHTML = '';
-    activeListings.forEach(chan => {
+    channels.forEach(chan => {
         const card = document.createElement('div');
         card.className = 'host-channel-card';
         card.onclick = () => selectChannelForWork(chan.id);
@@ -59,16 +56,22 @@ function renderMainChannelsGrid(channels) {
         if (chan.platforms && chan.platforms.length > 0) {
             try {
                 const domain = new URL(chan.platforms[0].url).hostname;
-                iconHtml = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">`;
+                iconHtml = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" alt="Icon">`;
             } catch(e) {}
         }
 
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
+        const hasSchedule = chan.slots && chan.slots.length > 0;
 
         card.innerHTML = `
             <div class="host-card-main">
                 <div class="host-card-icon">${iconHtml}</div>
-                <div class="host-card-name">${chan.name}</div>
+                <div class="host-card-name">
+                    ${chan.name}
+                    <div class="listing-status ${hasSchedule ? 'live' : 'offline'}" style="font-size: 0.5rem; margin-top: 4px;">
+                        ${hasSchedule ? '● MARKETPLACE ACTIVE' : '○ DRAFT / INACTIVE'}
+                    </div>
+                </div>
             </div>
             <div class="host-card-meta">
                 <span>Reach: <span class="val">${formatCount(totalReach)}</span></span>
