@@ -412,19 +412,14 @@ async function loadMyHosts() {
     const sidebarList = document.getElementById('sidebarHostsList');
     if (!sidebarList) return;
 
-    // Derived from real missions where the user is the streamer
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    if (!auth || !auth.token) return;
-
+    // Only show hosts where we have an ACTIVE deal (APPROVED)
     const uniqueHosts = [];
     const hostMap = new Map();
 
-    // We assume myMissionsData is already loaded via loadMyMissions()
-    myMissionsData.forEach(m => {
-        // We only care about hosts we have a contract/pending request with
+    myMissionsData.filter(m => m.status === 'APPROVED').forEach(m => {
         if (!hostMap.has(m.hoster)) {
             hostMap.set(m.hoster, true);
-            uniqueHosts.push({ username: m.hoster }); // Minimal object for display
+            uniqueHosts.push({ username: m.hoster });
         }
     });
 
@@ -445,12 +440,9 @@ async function loadMyHosts() {
             }
         };
 
-        const avatar = host.avatarUrl ? 
-            `<img src="${host.avatarUrl}">` : 
-            host.username.charAt(0).toUpperCase();
-
+        const initial = host.username.charAt(0).toUpperCase();
         item.innerHTML = `
-            <div class="sidebar-host-avatar">${avatar}</div>
+            <div class="sidebar-host-avatar">${initial}</div>
             <div class="sidebar-host-name">${host.username}</div>
         `;
         sidebarList.appendChild(item);

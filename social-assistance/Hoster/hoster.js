@@ -455,6 +455,49 @@ function renderHeaderMissions() {
     });
 }
 
+async function loadMyStreamers() {
+    const sidebarList = document.getElementById('sidebarStreamersList');
+    if (!sidebarList) return;
+
+    const uniqueStreamers = [];
+    const streamerMap = new Map();
+
+    // Only show streamers we have an ACTIVE deal with (APPROVED)
+    activeMissions.filter(m => m.status === 'APPROVED').forEach(m => {
+        if (!streamerMap.has(m.streamer)) {
+            streamerMap.set(m.streamer, true);
+            uniqueStreamers.push({ username: m.streamer });
+        }
+    });
+
+    if (uniqueStreamers.length === 0) {
+        sidebarList.innerHTML = '<div class="sidebar-list-empty" style="padding: 1rem; text-align: center; color: #444; font-size: 0.75rem;">No active deals</div>';
+        return;
+    }
+
+    sidebarList.innerHTML = '';
+    uniqueStreamers.slice(0, 8).forEach(streamer => {
+        const item = document.createElement('div');
+        item.className = 'sidebar-host-item'; // Reuse existing style
+        item.style.cssText = 'display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1.5rem; border-radius: 8px; cursor: pointer; transition: 0.2s;';
+        
+        item.onmouseenter = () => item.style.background = 'var(--studio-border)';
+        item.onmouseleave = () => item.style.background = 'transparent';
+        
+        item.onclick = () => {
+            // Future: Implement filter by streamer
+            console.log("Filtering briefings by:", streamer.username);
+        };
+
+        const initial = streamer.username.charAt(0).toUpperCase();
+        item.innerHTML = `
+            <div class="sidebar-host-avatar" style="width: 24px; height: 24px; border-radius: 50%; background: #000; border: 1px solid var(--studio-accent); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; color: #fff; flex-shrink: 0;">${initial}</div>
+            <div class="sidebar-host-name" style="font-size: 0.8rem; color: #ccc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${streamer.username}</div>
+        `;
+        sidebarList.appendChild(item);
+    });
+}
+
 // Close on outside click
 document.addEventListener('click', (e) => {
     if (!e.target.closest('#messagesSelector')) {
@@ -469,26 +512,59 @@ window.sendQuickMsg = (text) => {
 };
 
 window.acceptMission = () => {
+    if (!currentMission) return;
     window.showNeuralDialog(
         "Authorize Handshake",
-        "Finalize contract at $90 and flip slots to RENTED?",
+        `Finalize contract at $${Math.round(currentMission.price)} and flip slots to RENTED?`,
         "confirm",
-        () => {
-            // Logic to update DB and status
-            window.showNeuralDialog("Contract Locked", "Mission synchronized. Telemetry established.");
+        async () => {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            try {
+                const res = await fetch('/.netlify/functions/update-mission-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+                    body: JSON.stringify({ missionId: currentMission.id, status: 'APPROVED' })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.showNeuralDialog("Contract Locked", "Mission synchronized. Telemetry established.", "alert", () => {
+                        window.location.reload(); // Refresh to update statuses and sidebar
+                    });
+                } else {
+                    alert('Handshake failed: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+            }
         }
     );
 };
 
 window.rejectMission = () => {
+    if (!currentMission) return;
     window.showNeuralDialog(
         "Terminate Uplink",
         "Are you sure you want to terminate this negotiation?",
         "confirm",
-        () => window.showMissionsView()
+        async () => {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            try {
+                const res = await fetch('/.netlify/functions/update-mission-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+                    body: JSON.stringify({ missionId: currentMission.id, status: 'REJECTED' })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.showMissionsView();
+                    loadMissions(); // Refresh list
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
     );
 };
-
 window.createNewVirginChannel = () => {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
     const user = auth?.user || {};
