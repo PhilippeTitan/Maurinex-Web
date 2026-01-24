@@ -561,8 +561,8 @@ footer {
 /* Header Notification Badge (Global) */
 .header-badge {
     position: absolute;
-    top: -2px;
-    right: -2px;
+    top: -5px;
+    right: -5px;
     background: #ff4b4b;
     color: #fff;
     font-size: 0.6rem;

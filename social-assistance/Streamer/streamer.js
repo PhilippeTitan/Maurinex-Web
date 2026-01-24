@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('Streamer Cockpit 3-Stage Flow Initialized.');
   window.markComponentLoaded('StreamerInit');
   loadAllChannels();
+  loadMyMissions(); // Ensure badges update immediately
 });
 
 let allChannelsData = [];

@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Studio Online.');
   window.markComponentLoaded('HosterInit');
   loadOwnedChannels();
+  loadMissions(); // Ensure badges update immediately
 });
 
 let ownedChannelsData = [];
