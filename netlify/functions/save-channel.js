@@ -53,11 +53,15 @@ exports.handler = async (event) => {
         WHERE id = $6 AND owner_id = $7
       `, [name, icon, price, duration, unit, channelId, decoded.id]);
     } else {
-      // Create new
+      // Create new - with dynamic naming 'Node Group X'
+      const countRes = await client.query('SELECT COUNT(*) FROM channels WHERE owner_id = $1', [decoded.id]);
+      const nextNum = parseInt(countRes.rows[0].count) + 1;
+      const finalName = name || `Node Group ${nextNum}`;
+
       const newChan = await client.query(`
         INSERT INTO channels (owner_id, name, icon, price, duration, unit)
         VALUES ($1, $2, $3, $4, $5, $6) RETURNING id
-      `, [decoded.id, name, icon, price, duration, unit]);
+      `, [decoded.id, finalName, icon, price, duration, unit]);
       channelId = newChan.rows[0].id;
     }
 

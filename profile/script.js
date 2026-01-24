@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 let ownedChannelsData = []; 
+let currentEditingChannelId = null; // Track which group we are targeting
 
 async function loadUserData() {
   const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
@@ -109,9 +110,17 @@ function switchTab(tabId) {
 
 let currentExtractedPlatform = null;
 
-function openQuickConnector() {
+function openQuickConnector(channelId = null) {
+    currentEditingChannelId = channelId; // If null, we are creating a "New Group"
     const modal = document.getElementById('quickConnectorModal');
     if (!modal) return;
+    
+    // Update Modal Header Title based on mode
+    const headerTitle = modal.querySelector('.setup-header h2');
+    if (headerTitle) {
+        headerTitle.textContent = channelId ? 'Modify Node Group' : 'Initialize New Group';
+    }
+
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
     currentExtractedPlatform = null;
@@ -124,12 +133,15 @@ function openQuickConnector() {
     const fbInput = document.getElementById('fbLinkInput');
     if (fbInput) fbInput.value = '';
 
-    const activeNodes = Array.from(document.querySelectorAll('.channel-card-mini .chan-mini-name div:first-child'))
-                             .map(div => div.textContent.toLowerCase());
-    
+    // Highlights connected platforms only FOR THIS SPECIFIC GROUP if editing
     document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
         const platform = btn.dataset.platform;
-        const isConnected = activeNodes.some(node => node.includes(platform));
+        let isConnected = false;
+        
+        if (channelId) {
+            const chan = ownedChannelsData.find(c => c.id === channelId);
+            if (chan) isConnected = chan.platforms.some(p => p.platform === platform);
+        }
         
         if (isConnected) {
             btn.classList.add('platform-connected');
@@ -155,7 +167,7 @@ function renderOwnedChannels(channels) {
     
     list.innerHTML = '';
 
-    channels.forEach(chan => {
+    channels.forEach((chan, index) => {
         const card = document.createElement('div');
         card.className = 'channel-card-mini';
         
@@ -170,14 +182,15 @@ function renderOwnedChannels(channels) {
         }
 
         const isLive = chan.slots && chan.slots.length > 0;
+        const groupName = chan.name || `Node Group ${index + 1}`;
 
-        card.innerHTML = `
+        card.innerHTML = "`
             <div class="chan-info-main">
                 <div class="mini-icon">
-                    <img src="https://www.google.com/s2/favicons?domain=${firstDomain}&sz=64" style="width: 24px; height: 24px; opacity: 0.9;">
+                    <img src="https://www.google.com/s2/favicons?domain=${firstDomain}&sz=64" style="width: 24px; height: 24px; opacity: 0.9;" alt="Group Icon">
                 </div>
                 <div class="chan-mini-name">
-                    <div>${chan.name}</div>
+                    <div style="font-weight: 800; color: #fff;">${groupName}</div>
                     <div class="listing-status ${isLive ? 'live' : 'offline'}">${isLive ? 'LIVE' : 'OFFLINE'}</div>
                 </div>
             </div>
@@ -186,10 +199,10 @@ function renderOwnedChannels(channels) {
                 <span class="reach-lbl">Combined Reach</span>
             </div>
             <div class="chan-mini-status">
-                <button class="edit-node-btn" onclick="openQuickConnector(); switchQuickTab('${firstPlatform}')">EDIT</button>
+                <button class="edit-node-btn" onclick="openQuickConnector('${chan.id}'); switchQuickTab('${firstPlatform}')">EDIT</button>
                 <button class="delete-node-btn" onclick="deleteChannel('${chan.id}')">DELETE</button>
             </div>
-        `;
+        ";
         list.appendChild(card);
     });
 }
@@ -347,7 +360,7 @@ function renderQuickPreview(platform) {
   const preview = document.getElementById('quickPreview');
   const label = (platform.platform === 'youtube') ? 'subscribers' : 'followers';
   
-  preview.innerHTML = `
+  preview.innerHTML = "`
     <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
       <img src="${platform.thumbnail}" 
            style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid #ffd700;" 
@@ -362,7 +375,7 @@ function renderQuickPreview(platform) {
         ✓ Verified
       </div>
     </div>
-  `;
+  ";
 }
 
 async function confirmProfileChannelAdd() {
@@ -375,12 +388,11 @@ async function confirmProfileChannelAdd() {
         submitBtn.textContent = 'INITIALIZING...';
     }
     
-    // 1. Find existing channel if any
+    // 1. Target existing or create new
     let existingChannel = null;
-    ownedChannelsData.forEach(chan => {
-        const found = chan.platforms.find(p => p.platform === currentExtractedPlatform.platform && p.verified);
-        if (found) existingChannel = chan; 
-    });
+    if (currentEditingChannelId) {
+        existingChannel = ownedChannelsData.find(c => c.id === currentEditingChannelId);
+    }
 
     // 2. Determine final URL
     let finalUrl = currentExtractedPlatform.url;
@@ -389,7 +401,7 @@ async function confirmProfileChannelAdd() {
         finalUrl = fbInput.value.trim();
     }
 
-    // 3. Prepare updated platforms list (Merge logic)
+    // 3. Prepare updated platforms list
     let platformsList = [];
     const newPlatformData = {
         url: finalUrl,
@@ -414,7 +426,7 @@ async function confirmProfileChannelAdd() {
 
     const channelData = {
         id: existingChannel ? existingChannel.id : null,
-        name: existingChannel ? existingChannel.name : currentExtractedPlatform.title,
+        name: existingChannel ? existingChannel.name : null, // Backend will auto-name if null
         price: existingChannel ? existingChannel.price : 25, 
         duration: existingChannel ? existingChannel.duration : 30,
         unit: existingChannel ? existingChannel.unit : 'min',
