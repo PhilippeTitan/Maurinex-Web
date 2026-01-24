@@ -134,20 +134,29 @@ function renderPlatformGrid() {
     const grid = document.getElementById('platformsCompactGrid');
     if (!grid) return;
     grid.innerHTML = '';
-    connectedPlatforms.forEach(p => {
+    
+    const platforms = [
+        { id: 'youtube', icon: 'https://images.icon-icons.com/195/PNG/256/YouTube_23392.png' },
+        { id: 'twitch', icon: 'https://www.google.com/s2/favicons?domain=twitch.tv&sz=64' },
+        { id: 'facebook', icon: 'https://www.facebook.com/favicon.ico' },
+        { id: 'tiktok', icon: 'https://www.tiktok.com/favicon.ico' }
+    ];
+
+    platforms.forEach(p => {
+        const isConnected = connectedPlatforms.some(cp => cp.platform === p.id);
         const slot = document.createElement('div');
-        slot.className = 'platform-slot filled';
-        const domain = new URL(p.url).hostname;
-        slot.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:24px;">`;
+        slot.className = `platform-slot ${isConnected ? 'filled' : 'empty'}`;
+        slot.onclick = () => {
+            openQuickConnector();
+            switchQuickTab(p.id);
+        };
+        
+        slot.innerHTML = `<img src="${p.icon}" style="width:18px; height:18px; filter: ${isConnected ? 'none' : 'grayscale(1)'}; opacity: ${isConnected ? '1' : '0.2'};">`;
+        if (isConnected) {
+            slot.innerHTML += '<div style="position:absolute; bottom:-2px; right:-2px; width:10px; height:10px; background:#2ecc71; border-radius:50%; border:1px solid #0a0a0a;"></div>';
+        }
         grid.appendChild(slot);
     });
-    for (let i = connectedPlatforms.length; i < 4; i++) {
-        const slot = document.createElement('div');
-        slot.className = 'platform-slot empty';
-        slot.onclick = openQuickConnector;
-        slot.innerHTML = '<span style="opacity:0.3">+</span>';
-        grid.appendChild(slot);
-    }
 }
 
 let currentTargetDayColumn = null;
