@@ -347,15 +347,42 @@ window.goToStep2 = () => {
     document.getElementById('requestStep2Modal').classList.add('active');
 };
 
+window.goToStep3 = () => {
+    // Collect Step 2 Data
+    currentMissionRequest.title = document.getElementById('missionTitle').value;
+    currentMissionRequest.category = document.getElementById('missionCategory').value;
+    currentMissionRequest.description = document.getElementById('missionDesc').value;
+
+    // Transition
+    document.getElementById('requestStep2Modal').classList.remove('active');
+    document.getElementById('requestStep3Modal').classList.add('active');
+
+    // Populate Step 3
+    const count = currentMissionRequest.selectedSlots.length;
+    const total = count * currentMissionRequest.basePrice;
+    
+    document.getElementById('finalSlotCount').textContent = count;
+    document.getElementById('standardPriceDisplay').textContent = `$${Math.round(total)}`;
+    document.getElementById('counterOfferInput').value = Math.round(total); // Default to standard
+};
+
 // --- STAGE 2: CONFIGURATION ---
 window.backToStep1 = () => {
     document.getElementById('requestStep2Modal').classList.remove('active');
     document.getElementById('requestStep1Modal').classList.add('active');
 };
 
+window.backToStep2 = () => {
+    document.getElementById('requestStep3Modal').classList.remove('active');
+    document.getElementById('requestStep2Modal').classList.add('active');
+};
+
 window.submitMissionRequest = () => {
-  alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for payment uplink.');
-  window.closeModal('requestStep2Modal');
+  currentMissionRequest.counterOffer = document.getElementById('counterOfferInput').value;
+  
+  console.log("FINAL MISSION DISPATCH:", currentMissionRequest);
+  alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for handshake.');
+  window.closeModal('requestStep3Modal');
 };
 
 // Dynamic Socials
