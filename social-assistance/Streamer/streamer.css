@@ -741,6 +741,7 @@ body.page-streamer.studio-layout::before { display: none !important; }
     font-size: 0.8rem;
     outline: none;
     transition: 0.2s;
+    resize: none; /* Disable manual resizing */
 }
 .input-studio:focus { border-color: var(--studio-accent); box-shadow: 0 0 10px rgba(255, 215, 0, 0.1); }
 
