@@ -12,6 +12,44 @@
 </head>
 <body class="page-profile studio-layout">
 
+    <!-- GLOBAL HEADER (Sticky) -->
+    <nav class="site-header">
+        <div class="brand">
+            <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
+        </div>
+        <div class="site-nav">
+            <span class="logo" data-i18n="nav.brand">Maurinex</span>
+        </div>
+        
+        <div class="header-selectors">
+            <div class="lang-selector" id="langSelector">
+                <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+                <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+                    <button data-lang="fr"><span>FR</span></button>
+                    <button data-lang="en"><span>EN</span></button>
+                    <button data-lang="es"><span>ES</span></button>
+                </div>
+            </div>
+
+            <div class="messages-selector" id="messagesSelector">
+                <button id="messagesToggle" onclick="window.location.href='/social-assistance/Streamer/'" aria-label="View Missions">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="account-selector" id="accountSelector">
+                <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-main">
     <!-- SIDEBAR: Mission Control -->
     <aside class="sidebar">
         
@@ -41,8 +79,7 @@
         </nav>
 
         <div class="sidebar-footer">
-            <button class="sidebar-action-btn" onclick="window.location.href='/'">Return to Home</button>
-            <button class="sidebar-action-btn logout" onclick="logout()">Terminate Session</button>
+            <button class="sidebar-action-btn" onclick="window.location.href='/'">Return to Hub</button>
         </div>
     </aside>
 
@@ -53,62 +90,7 @@
             
             <!-- SECTION: OVERVIEW -->
             <section id="overviewTab" class="tab-content active">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <span class="stat-label">Active Bookings</span>
-                            <span class="stat-icon">👁️</span>
-                        </div>
-                        <div class="stat-value" id="statBookings">0</div>
-                        <div class="stat-change positive">
-                            <span>System Status: Optimal</span>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <span class="stat-label">Stream Airtime (Hrs)</span>
-                            <span class="stat-icon">⏱️</span>
-                        </div>
-                        <div class="stat-value" id="statHours">0</div>
-                        <div class="stat-change positive">
-                            <span>Uplink verified</span>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-header">
-                            <span class="stat-label">Node Integrity</span>
-                            <span class="stat-icon">🛡️</span>
-                        </div>
-                        <div class="stat-value">Elite</div>
-                        <div class="stat-change">
-                            <span>Joined <span id="statMemberSince">2026</span></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="analytics-row">
-                    <div class="analytics-card studio-card">
-                        <div class="analytics-header">
-                            <h2 class="section-title">Performance Telemetry</h2>
-                        </div>
-                        <div class="chart-placeholder">📊 Telemetry data processing...</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION: CHANNELS -->
-            <section id="channelsTab" class="tab-content">
-                <div class="section-header">
-                    <h2 class="section-title">Network Infrastructure</h2>
-                    <span class="view-all" onclick="openQuickConnector()">+ Link New Node</span>
-                </div>
-                <div class="channels-grid-studio" id="ownedChannelsList">
-                    <div class="no-channels-msg">Scanning for active nodes...</div>
-                </div>
-            </section>
-
+...
             <!-- SECTION: SETTINGS -->
             <section id="settingsTab" class="tab-content">
                 <div class="section-header">
@@ -126,9 +108,12 @@
                                 <input type="email" id="editEmail" onblur="saveProfile()" required>
                             </div>
                         </div>
-                        <div class="settings-footer">
+                        <div class="settings-footer" style="display:flex; justify-content:space-between; align-items:center;">
+                            <div class="settings-actions" style="display:flex; gap:1rem;">
+                                <button type="button" class="sidebar-action-btn" onclick="logout()" style="width: auto; padding: 0.6rem 1.5rem; color: #ff4b4b; border-color: rgba(255, 75, 75, 0.2);">Terminate Session</button>
+                                <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
+                            </div>
                             <p class="auto-save-hint">Changes are synced automatically.</p>
-                            <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
                         </div>
                     </form>
                 </div>

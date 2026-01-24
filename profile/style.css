@@ -155,6 +155,12 @@ body.page-profile.studio-layout::before { display: none !important; }
     box-shadow: -2px 0 10px rgba(255, 215, 0, 0.3);
 }
 
+.sidebar-divider {
+    margin: 1rem 1.5rem;
+    height: 1px;
+    background: var(--studio-border);
+}
+
 .sidebar-footer {
     padding: 1.5rem;
     border-top: 1px solid var(--studio-border);
