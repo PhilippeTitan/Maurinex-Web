@@ -223,6 +223,7 @@ window.openChannelInfo = (chan, avatarHtml) => {
   list.innerHTML = '';
   (chan.tags || []).forEach(item => {
     const li = document.createElement('li');
+    li.className = 'accepted-tag-item';
     li.textContent = item;
     list.appendChild(li);
   });

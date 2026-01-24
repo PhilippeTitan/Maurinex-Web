@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 let ownedChannelsData = [];
 let currentSelectedChannel = null;
 let connectedPlatforms = [];
+let currentTags = [];
 
 async function loadOwnedChannels() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
@@ -111,7 +112,40 @@ function selectChannelForWork(id, directData = null) {
     // Render Platforms & Scheduler
     renderPlatformGrid();
     generateEditableScheduler(chan.slots);
+
+    // Populate Tags
+    currentTags = chan.tags || [];
+    renderTags();
 }
+
+function renderTags() {
+    const container = document.getElementById('tagsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    currentTags.forEach(tag => {
+        const bubble = document.createElement('div');
+        bubble.className = 'tag-bubble';
+        bubble.innerHTML = `${tag} <span onclick="removeTag('${tag}')">×</span>`;
+        container.appendChild(bubble);
+    });
+}
+
+window.addContentBubble = () => {
+    const input = document.getElementById('tagInput');
+    const val = input.value.trim();
+    if (!val) return;
+    if (currentTags.includes(val)) return alert('Tag already exists');
+    if (val.length > 25) return alert('Max 25 characters');
+    
+    currentTags.push(val);
+    renderTags();
+    input.value = '';
+};
+
+window.removeTag = (tag) => {
+    currentTags = currentTags.filter(t => t !== tag);
+    renderTags();
+};
 
 function showInfrastructureGrid() {
     document.getElementById('nodeEditor').classList.add('hidden');
@@ -378,6 +412,7 @@ async function saveHosterConfig() {
         price: document.getElementById('cfgPrice').value,
         duration: document.getElementById('cfgDuration').value,
         unit: document.getElementById('cfgUnit').value,
+        tags: currentTags,
         platforms: connectedPlatforms,
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
             day: box.parentElement.id.replace('col-', ''),

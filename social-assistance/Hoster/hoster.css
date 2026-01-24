@@ -277,6 +277,61 @@ body.page-hoster.studio-layout::before { display: none !important; }
 .input-group-v2 input, .input-group-v2 select { width: 100%; background: #0a0a0a; border: 1px solid var(--studio-border); padding: 0.6rem; border-radius: 6px; color: #fff; font-weight: 700; font-size: 0.85rem; }
 .duration-row { display: flex; gap: 0.5rem; }
 
+/* Tags / Bubbles System */
+.tags-config-v2 label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--studio-text-dim);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+}
+
+.tags-input-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tags-input-wrapper input {
+    flex: 1;
+    background: #0a0a0a;
+    border: 1px solid var(--studio-border);
+    padding: 0.6rem;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag-bubble {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    color: var(--studio-accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: 0.2s;
+}
+
+.tag-bubble span {
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.tag-bubble span:hover { opacity: 1; color: #fff; }
+
 .calendar-wrapper { border: 1px solid var(--studio-border); border-radius: 12px; overflow: hidden; margin-top: 1rem; }
 .calendar-grid-header { display: grid; grid-template-columns: repeat(7, 1fr); background: rgba(255,255,255,0.02); text-align: center; padding: 0.8rem 0; border-bottom: 1px solid var(--studio-border); }
 .calendar-grid-header span { font-size: 0.6rem; font-weight: 900; color: var(--studio-text-dim); }

@@ -116,6 +116,20 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="card-divider"></div>
+
+                            <!-- Contents Accepted (Bubbles) -->
+                            <div class="tags-config-v2">
+                                <label>Contents Accepted</label>
+                                <div class="tags-input-wrapper">
+                                    <input type="text" id="tagInput" placeholder="Add content type..." maxlength="25" title="Accepted Content (Max 25 chars)">
+                                    <button type="button" class="action-btn-mini" onclick="addContentBubble()">+</button>
+                                </div>
+                                <div class="tags-container" id="tagsContainer">
+                                    <!-- Bubbles injected here -->
+                                </div>
+                            </div>
                         </section>
 
                         <button class="primary-gold-btn" onclick="saveHosterConfig()">
