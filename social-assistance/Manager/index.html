@@ -72,20 +72,51 @@
                         <div style="padding: 4rem; text-align: center; color: #444;">Loading grid data...</div>
                     </div>
                 </section>
+
+                <section class="studio-card" style="margin-top: 2rem;">
+                    <div class="card-header"><h3>🔒 Security Protocol Briefing</h3></div>
+                    <div style="padding: 1.5rem; font-size: 0.8rem; color: #ccc; line-height: 1.6;">
+                        <p style="margin-bottom: 1rem;">To facilitate <strong style="color:var(--studio-accent);">Neural Assist (MANAGED)</strong>, users must follow these steps to ensure privacy and security:</p>
+                        <ol style="padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <li><strong>Create a Separate Local Account:</strong> On your Windows or Mac machine, create a new user account (e.g., "Maurinex_Bridge").</li>
+                            <li><strong>Restrict Permissions:</strong> Ensure this account is a <strong>Standard User</strong> (non-admin). This prevents access to system-level files or other user data.</li>
+                            <li><strong>Install Necessary Tools:</strong> In the new account, install only the software required for the mission (e.g., OBS, Wirecast, Restream).</li>
+                            <li><strong>Secure Handshake:</strong> Provide the credentials for this specific account only when prompted by the Manager via the encrypted bridge.</li>
+                        </ol>
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.02); border-left: 3px solid var(--studio-accent); font-style: italic;">
+                            "The rules of the game: We bridge the technology, you retain the keys to your system."
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
     </div>
 
     <script src="/assets/js/app.js"></script>
     <script>
+        const MANAGER_WHITELIST = ['maurinexus.contact@gmail.com', 'dratomicslicer@gmail.com'];
+
         document.addEventListener('DOMContentLoaded', async () => {
             window.markComponentLoaded('ManagerInit');
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-            if (!auth || !auth.token) { window.location.href = '/login/'; return; }
+            
+            if (!auth || !auth.token) { 
+                window.location.href = '/login/'; 
+                return; 
+            }
+
+            if (!MANAGER_WHITELIST.includes(auth.user.email)) {
+                document.body.innerHTML = `
+                    <div style="height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#000; color:#fff; font-family:Montserrat;">
+                        <h1 style="color:var(--studio-accent);">$ ACCESS_DENIED</h1>
+                        <p style="color:#555;">Unauthorized personnel detected. Neural uplink terminated.</p>
+                        <button onclick="window.location.href='/'" style="margin-top:2rem; background:none; border:1px solid #333; color:#888; padding:0.5rem 1rem; cursor:pointer;">Return to Hub</button>
+                    </div>
+                `;
+                return;
+            }
 
             try {
-                // Future: Create a dedicated 'get-all-missions' admin function
-                // For now, let's reuse get-my-missions to show we're connected
                 const res = await fetch('/.netlify/functions/get-my-missions', {
                     headers: { 'Authorization': `Bearer ${auth.token}` }
                 });
@@ -112,10 +143,13 @@
             missions.forEach(m => {
                 const row = document.createElement('div');
                 row.className = 'mission-row';
+                const protocolColor = m.supportProtocol === 'MANAGED' ? 'var(--studio-accent)' : '#555';
+                
                 row.innerHTML = `
                     <div style="font-weight:800; color:#fff;">${m.title}</div>
                     <div style="font-size:0.75rem; color:#888;">Streamer: <span style="color:var(--studio-accent);">@${m.streamer}</span></div>
                     <div style="font-size:0.75rem; color:#888;">Hoster: <span style="color:var(--studio-accent);">@${m.hoster}</span></div>
+                    <div style="font-size:0.65rem; font-weight:900; color:${protocolColor};">${m.supportProtocol}</div>
                     <div><span class="status-pill ${m.status.toLowerCase()}">${m.status}</span></div>
                     <button class="action-btn-mini" style="width:auto;" onclick="alert('Accessing Bridge...')">INTERVENE</button>
                 `;

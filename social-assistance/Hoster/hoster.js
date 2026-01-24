@@ -367,6 +367,10 @@ window.openMissionDetail = (id) => {
                 <span class="value" style="font-size:0.75rem; color:var(--studio-accent);">${m.duration || '1 Week'}</span>
             </div>
             <div class="intel-stat-item">
+                <span class="label">Protocol</span>
+                <span class="value" style="font-size:0.65rem; color:#fff;">${m.supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual'}</span>
+            </div>
+            <div class="intel-stat-item">
                 <span class="label">Windows</span>
                 <span class="value" style="font-size:0.6rem; color:#fff; white-space:normal; line-height:1.2;">${slotsText}</span>
             </div>
@@ -375,7 +379,13 @@ window.openMissionDetail = (id) => {
 
     const intelDesc = document.getElementById('intelDesc');
     if (intelDesc) {
-        intelDesc.innerHTML = `<p style="font-size:0.75rem; color:var(--studio-text-dim); line-height:1.4;">${m.description}</p>`;
+        const durationText = m.duration || '1 Week';
+        const protocolAlert = m.supportProtocol === 'MANAGED' 
+            ? `<div style="background:rgba(255,215,0,0.1); border:1px solid var(--studio-accent); padding:0.75rem; border-radius:8px; margin-bottom:1rem; font-size:0.65rem; color:#fff;">
+                <strong style="color:var(--studio-accent);">NEURAL ASSIST ENABLED:</strong> Manager oversight requested for OBS/Wirecast configuration.
+               </div>` : '';
+
+        intelDesc.innerHTML = protocolAlert + `<p style="font-size:0.75rem; color:var(--studio-text-dim); line-height:1.4;">${m.description}</p>`;
     }
 
     // Update Action Buttons based on status
