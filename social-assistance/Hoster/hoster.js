@@ -32,12 +32,14 @@ async function loadOwnedChannels() {
 
 function renderMainChannelsGrid(channels) {
     const grid = document.getElementById('mainChannelsGrid');
+    const headerBtn = document.getElementById('headerAddBtn');
     if (!grid) return;
 
     // Only show channels that HAVE a schedule (Active Listings)
     const activeListings = channels.filter(c => c.slots && c.slots.length > 0);
 
     if (!activeListings || activeListings.length === 0) {
+        if (headerBtn) headerBtn.classList.add('hidden');
         grid.innerHTML = `
             <div class="no-channels-msg">
                 <p>No active channel schedules.</p>
@@ -46,6 +48,7 @@ function renderMainChannelsGrid(channels) {
         return;
     }
 
+    if (headerBtn) headerBtn.classList.remove('hidden');
     grid.innerHTML = '';
     activeListings.forEach(chan => {
         const card = document.createElement('div');
