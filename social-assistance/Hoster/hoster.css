@@ -20,6 +20,7 @@ body.page-hoster.studio-layout {
 }
 
 body.page-hoster.studio-layout::before { display: none !important; }
+.background-image { display: none !important; }
 
 /* --- HEADER UNIFICATION --- */
 .site-header {
