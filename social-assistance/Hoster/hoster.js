@@ -216,17 +216,46 @@ function closeModal(id) {
     document.getElementById(id).classList.remove('active');
 }
 
+// --- Platform Connector Logic ---
 let currentExtractedPlatform = null;
-function openQuickConnector() { document.getElementById('quickConnectorModal').classList.add('active'); }
+let stagedPlatforms = {}; // Temporary storage for modal session
+
+function openQuickConnector() {
+    document.getElementById('quickConnectorModal').classList.add('active');
+    // Initialize staged storage with currently connected platforms to allow editing
+    stagedPlatforms = {};
+    connectedPlatforms.forEach(p => {
+        stagedPlatforms[p.platform] = { ...p };
+        const dot = document.getElementById(`dot-${p.platform}`);
+        if (dot) dot.classList.add('visible');
+    });
+}
+
 function switchQuickTab(platform) {
-    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => btn.classList.toggle('active', btn.dataset.platform === platform));
-    document.querySelectorAll('.connector-input-section').forEach(section => section.style.display = section.id === `quick-input-${platform}` ? 'block' : 'none');
+    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.platform === platform);
+    });
+    document.querySelectorAll('.connector-input-section').forEach(section => {
+        section.style.display = section.id === `quick-input-${platform}` ? 'block' : 'none';
+    });
+
+    // Show preview if already staged
+    if (stagedPlatforms[platform]) {
+        renderQuickPreview(stagedPlatforms[platform]);
+    } else {
+        document.getElementById('quickPreview').innerHTML = 'Scan a platform to see preview';
+    }
 }
 
 async function quickExtract(platformType) {
     const urlInput = document.getElementById(`quick-url-${platformType}`);
     const url = urlInput?.value.trim();
     if (!url) return alert('Please enter a valid URL');
+
+    const extractBtn = urlInput.parentElement.querySelector('button');
+    extractBtn.disabled = true;
+    extractBtn.textContent = '...';
+
     try {
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         const res = await fetch('/.netlify/functions/extract-social-info', {
@@ -236,24 +265,48 @@ async function quickExtract(platformType) {
         });
         const data = await res.json();
         if (data.success) {
-            currentExtractedPlatform = { ...data.channel, platform: platformType, url, verified: true };
-            renderQuickPreview(currentExtractedPlatform);
-        } else { alert('Extraction failed: ' + data.message); }
-    } catch (err) { console.error(err); }
+            const extracted = { ...data.channel, platform: platformType, url, verified: true };
+            stagedPlatforms[platformType] = extracted;
+            
+            // Visual feedback
+            const dot = document.getElementById(`dot-${platformType}`);
+            if (dot) dot.classList.add('visible');
+            
+            renderQuickPreview(extracted);
+        } else {
+            alert('Extraction failed: ' + data.message);
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        extractBtn.disabled = false;
+        extractBtn.textContent = 'Scan';
+    }
 }
 
 function renderQuickPreview(p) {
     const preview = document.getElementById('quickPreview');
-    preview.innerHTML = `<div style="display:flex; align-items:center; gap:1rem; width:100%;"><img src="${p.thumbnail}" style="width:40px; height:40px; border-radius:50%; border:2px solid #ffd700;"><div style="flex:1; text-align:left;"><div style="font-weight:800; font-size:0.85rem; color:#fff;">${p.title}</div><div style="font-size:0.7rem; color:#71717a;">${p.subCount} Followers</div></div><div style="color:#22c55e; font-weight:900; font-size:0.7rem;">VERIFIED</div></div>`;
+    preview.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
+            <img src="${p.thumbnail}" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ffd700;">
+            <div style="flex: 1; text-align: left;">
+                <div style="font-weight: 800; font-size: 0.85rem; color: #fff;">${p.title}</div>
+                <div style="font-size: 0.7rem; color: #71717a;">${formatCount(p.subCount)} Followers</div>
+            </div>
+            <div style="color: #22c55e; font-weight: 900; font-size: 0.7rem;">STAGED</div>
+        </div>
+    `;
 }
 
 function confirmQuickAdd() {
-    if (!currentExtractedPlatform) return alert('Scan a platform first');
-    const existing = connectedPlatforms.findIndex(pl => pl.platform === currentExtractedPlatform.platform);
-    if (existing >= 0) connectedPlatforms[existing] = currentExtractedPlatform;
-    else connectedPlatforms.push(currentExtractedPlatform);
+    // Convert staged object back to array
+    connectedPlatforms = Object.values(stagedPlatforms);
+    
     renderPlatformGrid();
     closeModal('quickConnectorModal');
+    
+    // Reset dots for next time
+    document.querySelectorAll('.stage-dot').forEach(dot => dot.classList.remove('visible'));
 }
 
 async function saveHosterConfig() {
