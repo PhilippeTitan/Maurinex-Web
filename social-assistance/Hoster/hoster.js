@@ -38,7 +38,7 @@ function renderMainChannelsGrid(channels) {
     const activeListings = channels.filter(c => c.slots && c.slots.length > 0);
 
     if (!activeListings || activeListings.length === 0) {
-        grid.innerHTML = '<div class="no-channels-msg" style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active channel schedules. Click "+ ADD NODE" to create your first airtime listing.</div>';
+        grid.innerHTML = '<div class="no-channels-msg">No active channel schedules. Click "+" to create your first airtime listing.</div>';
         return;
     }
 
