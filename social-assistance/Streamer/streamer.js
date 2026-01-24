@@ -412,15 +412,19 @@ async function loadMyHosts() {
     const sidebarList = document.getElementById('sidebarHostsList');
     if (!sidebarList) return;
 
-    // Filter channels where you have a deal (Logic depends on your DB schema)
-    // For now, let's show unique hosts from the channel list as a demo
+    // Derived from real missions where the user is the streamer
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
+
     const uniqueHosts = [];
     const hostMap = new Map();
 
-    allChannelsData.forEach(chan => {
-        if (!hostMap.has(chan.owner.username)) {
-            hostMap.set(chan.owner.username, chan.owner);
-            uniqueHosts.push(chan.owner);
+    // We assume myMissionsData is already loaded via loadMyMissions()
+    myMissionsData.forEach(m => {
+        // We only care about hosts we have a contract/pending request with
+        if (!hostMap.has(m.hoster)) {
+            hostMap.set(m.hoster, true);
+            uniqueHosts.push({ username: m.hoster }); // Minimal object for display
         }
     });
 
@@ -434,7 +438,6 @@ async function loadMyHosts() {
         const item = document.createElement('div');
         item.className = 'sidebar-host-item';
         item.onclick = () => {
-            // Future: filter feed by this host
             const searchInput = document.getElementById('nodeSearch');
             if (searchInput) {
                 searchInput.value = `@${host.username}`;
@@ -476,6 +479,9 @@ window.openChannelInfo = (chan, avatarHtml) => {
   currentMissionRequest.channelId = chan.id;
   currentMissionRequest.basePrice = chan.price || 0;
   currentMissionRequest.selectedSlots = []; // Reset for new selection
+
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
+  const isMyChannel = chan.owner && auth.user && (chan.owner.username === auth.user.username);
 
   document.getElementById('modalName').textContent = chan.name;
   document.getElementById('modalIcon').innerHTML = avatarHtml;
@@ -533,6 +539,16 @@ window.openChannelInfo = (chan, avatarHtml) => {
   });
 
   generateScheduler('staticSchedulerGrid', false, chan.slots);
+  
+  const actionBtn = document.querySelector('#hostDetailModal .primary-gold-btn');
+  if (isMyChannel) {
+      actionBtn.textContent = 'EDIT MY NODE';
+      actionBtn.onclick = () => window.location.href = '/social-assistance/Hoster/';
+  } else {
+      actionBtn.textContent = 'INITIALIZE UPLINK REQUEST';
+      actionBtn.onclick = () => startRequestFlow();
+  }
+
   document.getElementById('hostDetailModal').classList.add('active');
   document.body.style.overflow = 'hidden';
 };
