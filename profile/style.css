@@ -209,66 +209,23 @@ body.page-profile.studio-layout::before { display: none !important; }
 /* Main Content Area */
 .main-content {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
     background: var(--studio-bg);
     min-width: 0;
-}
-
-.top-bar {
-    height: 64px;
-    background: var(--studio-sidebar);
-    border-bottom: 1px solid var(--studio-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 2rem;
-    flex-shrink: 0;
-}
-
-.top-bar h1 { 
-    font-size: 1.1rem; 
-    font-weight: 600; 
-    color: #fff;
-    margin: 0;
-}
-
-.top-bar-actions { 
-    display: flex; 
-    gap: 1rem; 
-    align-items: center; 
-}
-
-.create-btn {
-    background: var(--studio-accent);
-    color: #000;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 2px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
-.icon-btn {
-    background: transparent;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    color: var(--studio-text-dim);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    max-width: none !important; /* Override global main max-width */
+    margin: 0 !important; /* Override global main margin */
+    padding: 0 !important; /* Override global main padding */
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    text-align: left !important;
 }
 
 .content-wrapper {
     flex: 1;
     overflow-y: auto;
-    padding: 2.5rem;
+    padding: 1.5rem 2rem; /* Shrunk padding to fit better */
     width: 100%;
 }
 
