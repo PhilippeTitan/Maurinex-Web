@@ -38,7 +38,11 @@ function renderMainChannelsGrid(channels) {
     const activeListings = channels.filter(c => c.slots && c.slots.length > 0);
 
     if (!activeListings || activeListings.length === 0) {
-        grid.innerHTML = '<div class="no-channels-msg">No active channel schedules. Click "+" to create your first airtime listing.</div>';
+        grid.innerHTML = `
+            <div class="no-channels-msg">
+                <p>No active channel schedules.</p>
+                <button class="primary-gold-btn compact" onclick="createNewVirginChannel()">+ ADD NODE</button>
+            </div>`;
         return;
     }
 

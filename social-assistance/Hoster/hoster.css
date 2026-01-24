@@ -235,6 +235,16 @@ body.page-hoster.studio-layout::before { display: none !important; }
     background: rgba(255,255,255,0.01);
     border: 1px dashed var(--studio-border);
     border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.no-channels-msg .primary-gold-btn {
+    margin-top: 1.5rem;
+    width: auto;
+    padding: 0.8rem 2.5rem;
 }
 
 /* Node Editor Specifics */
