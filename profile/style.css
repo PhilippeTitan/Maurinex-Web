@@ -138,16 +138,17 @@ body.page-profile.studio-layout::before { display: none !important; }
     gap: 1.2rem;
     padding: 0.9rem 1.5rem;
     color: var(--studio-text-dim);
-    cursor: pointer;
+    cursor: pointer !important; /* Force pointer */
     transition: all 0.2s;
     font-size: 0.9rem;
     font-weight: 600;
     position: relative;
+    pointer-events: auto !important; /* Ensure clickable */
 }
 
 .nav-item:hover { 
-    background: rgba(255,255,255,0.03); 
-    color: #fff; 
+    background: rgba(255,215,0,0.05) !important; 
+    color: #fff !important; 
 }
 
 .nav-item.active {

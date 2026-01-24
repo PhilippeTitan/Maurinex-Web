@@ -90,11 +90,15 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
 }
 
 function switchTab(tabId) {
-    document.querySelectorAll('.nav-item').forEach(item => {
-        const isMatch = item.textContent.toLowerCase().includes(tabId.toLowerCase());
+    // 1. Update Sidebar Active State
+    document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+        // More robust check: does the onclick contain the tabId?
+        const clickAttr = item.getAttribute('onclick') || "";
+        const isMatch = clickAttr.includes(`'${tabId}'`);
         item.classList.toggle('active', isMatch);
     });
 
+    // 2. Update Header Title (Context)
     const titleMap = {
         'overview': 'Channel Dashboard',
         'channels': 'Network Infrastructure',
@@ -103,6 +107,7 @@ function switchTab(tabId) {
     const titleEl = document.getElementById('contextTitle');
     if (titleEl && titleMap[tabId]) titleEl.textContent = titleMap[tabId];
 
+    // 3. Switch Content Visibility
     document.querySelectorAll('.tab-content').forEach(content => {
         content.classList.toggle('active', content.id === `${tabId}Tab`);
     });
