@@ -76,6 +76,27 @@ body.page-hoster.studio-layout::before { display: none !important; }
 .nav-item:hover { background: var(--studio-border); color: #fff; }
 .nav-item.active { color: var(--studio-accent); background: rgba(255,215,0,0.05); }
 
+.nav-item { position: relative; }
+
+.side-badge {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ff4b4b;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 900;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 0 10px rgba(255, 75, 75, 0.3);
+}
+
 .sidebar-divider {
     margin: 1rem 1.5rem;
     height: 1px;
@@ -614,5 +635,27 @@ body.page-hoster.studio-layout::before { display: none !important; }
     .nav-item { justify-content: center; padding: 1.2rem; }
     .editor-grid-v2 { grid-template-columns: 1fr; }
 }
+
+/* Missions Inbox Grid */
+.missions-inbox-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+/* Reuse channel card styles for missions with tweaks */
+.mission-request-card {
+    background: var(--studio-sidebar);
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.mission-request-card:hover { border-color: var(--studio-accent); background: rgba(255,255,255,0.02); }
 
 .hidden { display: none !important; }

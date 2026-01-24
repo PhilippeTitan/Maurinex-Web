@@ -171,8 +171,31 @@ window.removeTag = (tag) => {
 
 function showInfrastructureGrid() {
     document.getElementById('nodeEditor').classList.add('hidden');
+    document.getElementById('missionsView').classList.add('hidden');
     document.getElementById('infrastructureView').classList.remove('hidden');
+    
+    // Update Nav
+    document.getElementById('nav-infra').classList.add('active');
+    document.getElementById('nav-missions').classList.remove('active');
+    
     renderMainChannelsGrid(ownedChannelsData);
+}
+
+window.showMissionsView = () => {
+    document.getElementById('nodeEditor').classList.add('hidden');
+    document.getElementById('infrastructureView').classList.add('hidden');
+    document.getElementById('missionsView').classList.remove('hidden');
+
+    // Update Nav
+    document.getElementById('nav-infra').classList.remove('active');
+    document.getElementById('nav-missions').classList.add('active');
+
+    loadMissions(); // Placeholder for fetching missions
+};
+
+async function loadMissions() {
+    // Logic to fetch incoming requests from Netlify function
+    console.log("Fetching mission telemetry...");
 }
 
 window.createNewVirginChannel = () => {
