@@ -324,8 +324,8 @@ body.page-hoster.studio-layout::before { display: none !important; }
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
-    backdrop-filter: blur(15px);
+    background: rgba(0,0,0,0.4); /* More transparent */
+    backdrop-filter: blur(8px); /* Subtle blur */
     z-index: 5000;
     display: none;
     align-items: center;
