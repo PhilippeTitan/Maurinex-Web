@@ -226,7 +226,8 @@ function openQuickConnector() {
     stagedPlatforms = {};
     connectedPlatforms.forEach(p => {
         stagedPlatforms[p.platform] = { ...p };
-        const dot = document.getElementById(`dot-${p.platform}`);
+        // Target dot inside the button with specific data-platform
+        const dot = document.querySelector(`.connector-quick-tabs button[data-platform="${p.platform}"] .stage-dot`);
         if (dot) dot.classList.add('visible');
     });
 }
@@ -268,8 +269,8 @@ async function quickExtract(platformType) {
             const extracted = { ...data.channel, platform: platformType, url, verified: true };
             stagedPlatforms[platformType] = extracted;
             
-            // Visual feedback
-            const dot = document.getElementById(`dot-${platformType}`);
+            // Visual feedback - target specific dot
+            const dot = document.querySelector(`.connector-quick-tabs button[data-platform="${platformType}"] .stage-dot`);
             if (dot) dot.classList.add('visible');
             
             renderQuickPreview(extracted);
