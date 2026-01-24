@@ -541,8 +541,12 @@ window.submitMissionRequest = () => {
   currentMissionRequest.counterOffer = document.getElementById('counterOfferInput').value;
   
   console.log("FINAL MISSION DISPATCH:", currentMissionRequest);
-  alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for handshake.');
-  window.closeModal('requestStep3Modal');
+  window.showNeuralDialog(
+      "Mission Dispatched",
+      "Uplink established with hoster. Awaiting approval for handshake.",
+      "alert",
+      () => window.closeModal('requestStep3Modal')
+  );
 };
 
 // Dynamic Socials

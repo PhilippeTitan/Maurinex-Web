@@ -1108,6 +1108,68 @@
   });
 })();
 
+// --- Global Neural Dialog System (Replaces alert/confirm) ---
+(function(){
+  window.injectNeuralDialog = function() {
+    if (document.getElementById('neuralDialog')) return;
+    const dialog = document.createElement('div');
+    dialog.id = 'neuralDialog';
+    dialog.className = 'modal-overlay neural-overlay';
+    dialog.innerHTML = `
+      <div class="modal-card studio-card neural-dialog-card">
+          <div class="dialog-header">
+              <span class="dialog-indicator">Neural Link System</span>
+              <h2 id="dialogTitle">System Notice</h2>
+          </div>
+          <div class="dialog-body">
+              <p id="dialogMessage">Awaiting telemetry...</p>
+          </div>
+          <div class="dialog-footer" id="dialogFooter">
+              <button class="primary-gold-btn" id="dialogConfirm">ACKNOWLEDGE</button>
+              <button class="sidebar-action-btn" id="dialogCancel" style="margin-top:0.5rem; display:none;">TERMINATE</button>
+          </div>
+      </div>
+    `;
+    document.body.appendChild(dialog);
+  };
+
+  /**
+   * @param {string} title - The title of the dialog
+   * @param {string} message - The main message text
+   * @param {string} type - 'alert' or 'confirm'
+   * @param {function} onConfirm - Callback for OK / YES
+   */
+  window.showNeuralDialog = function(title, message, type = 'alert', onConfirm = null) {
+    window.injectNeuralDialog();
+    const dialog = document.getElementById('neuralDialog');
+    const titleEl = document.getElementById('dialogTitle');
+    const msgEl = document.getElementById('dialogMessage');
+    const confirmBtn = document.getElementById('dialogConfirm');
+    const cancelBtn = document.getElementById('dialogCancel');
+
+    titleEl.textContent = title;
+    msgEl.textContent = message;
+    
+    dialog.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Reset buttons
+    confirmBtn.textContent = (type === 'confirm') ? 'AUTHORIZE' : 'ACKNOWLEDGE';
+    cancelBtn.style.display = (type === 'confirm') ? 'block' : 'none';
+
+    const handleAction = (success) => {
+        dialog.classList.remove('active');
+        document.body.style.overflow = '';
+        if (success && typeof onConfirm === 'function') onConfirm();
+    };
+
+    confirmBtn.onclick = () => handleAction(true);
+    cancelBtn.onclick = () => handleAction(false);
+  };
+
+  document.addEventListener('DOMContentLoaded', window.injectNeuralDialog);
+})();
+
 // --- Admin Panel Easter Egg ---
 (function() {
     document.addEventListener('DOMContentLoaded', () => {

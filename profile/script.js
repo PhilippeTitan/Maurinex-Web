@@ -203,31 +203,36 @@ function renderOwnedChannels(channels) {
 }
 
 async function deleteChannel(channelId) {
-    if (!confirm('Are you sure you want to delete this channel? This action cannot be undone.')) return;
+    window.showNeuralDialog(
+        "Infrastructure Purge",
+        "Are you sure you want to delete this channel? This action cannot be undone.",
+        "confirm",
+        async () => {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            if (!auth || !auth.token) return;
 
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    if (!auth || !auth.token) return alert("Session expired. Please login again.");
+            try {
+                const response = await fetch('/.netlify/functions/save-channel', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${auth.token}`
+                    },
+                    body: JSON.stringify({ id: channelId, delete: true })
+                });
 
-    try {
-        const response = await fetch('/.netlify/functions/save-channel', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${auth.token}`
-            },
-            body: JSON.stringify({ id: channelId, delete: true })
-        });
-
-        const data = await response.json();
-        if (data.success) {
-            window.location.reload();
-        } else {
-            alert('Deletion failed: ' + data.details);
+                const data = await response.json();
+                if (data.success) {
+                    window.location.reload();
+                } else {
+                    window.showNeuralDialog("Sync Error", "Deletion failed: " + data.details);
+                }
+            } catch (err) {
+                console.error('Delete error:', err);
+                window.showNeuralDialog("Technical Failure", "Neural uplink dropped during deletion.");
+            }
         }
-    } catch (err) {
-        console.error('Delete error:', err);
-        alert('Technical failure during deletion.');
-    }
+    );
 }
 
 async function saveProfile() {
@@ -282,18 +287,27 @@ function formatCount(num) {
 }
 
 function logout() {
-  if (confirm('Authorize log out?')) {
-    localStorage.removeItem('maurinex_auth');
-    window.location.href = '/';
-  }
+  window.showNeuralDialog(
+    "Session Termination",
+    "Authorize log out and close neural link?",
+    "confirm",
+    () => {
+        localStorage.removeItem('maurinex_auth');
+        window.location.href = '/';
+    }
+  );
 }
 
 function deleteAccount() {
-  if (confirm('CRITICAL: Delete your Maurinex account? This cannot be undone.')) {
-    localStorage.removeItem('maurinex_auth');
-    alert('Account purged. Logged out.');
-    window.location.href = '/';
-  }
+  window.showNeuralDialog(
+    "CRITICAL ALERT",
+    "Purging your Maurinex account is permanent. All data will be wiped.",
+    "confirm",
+    () => {
+        localStorage.removeItem('maurinex_auth');
+        window.location.href = '/';
+    }
+  );
 }
 
 function switchQuickTab(platform) {

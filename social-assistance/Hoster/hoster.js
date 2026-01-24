@@ -355,14 +355,24 @@ window.sendQuickMsg = (text) => {
 };
 
 window.acceptMission = () => {
-    alert("Contract Negotiated. Flipping slots to RENTED...");
-    // Logic to update DB and status
+    window.showNeuralDialog(
+        "Authorize Handshake",
+        "Finalize contract at $90 and flip slots to RENTED?",
+        "confirm",
+        () => {
+            // Logic to update DB and status
+            window.showNeuralDialog("Contract Locked", "Mission synchronized. Telemetry established.");
+        }
+    );
 };
 
 window.rejectMission = () => {
-    if (confirm("Terminate negotiation session?")) {
-        window.showMissionsView();
-    }
+    window.showNeuralDialog(
+        "Terminate Uplink",
+        "Are you sure you want to terminate this negotiation?",
+        "confirm",
+        () => window.showMissionsView()
+    );
 };
 
 window.createNewVirginChannel = () => {
