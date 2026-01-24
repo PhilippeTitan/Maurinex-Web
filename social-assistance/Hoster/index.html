@@ -106,6 +106,68 @@
                 </div>
             </div>
 
+            <!-- VIEW: Mission Detail (Negotiation Command Center) -->
+            <div id="missionDetailView" class="studio-view hidden">
+                <div class="editor-top-nav">
+                    <button class="back-btn" onclick="showMissionsView()">← Back to Briefings</button>
+                </div>
+
+                <div class="mission-negotiation-grid">
+                    <!-- Left: Streamer Intel -->
+                    <div class="mission-intel-sidebar">
+                        <section class="studio-card">
+                            <div class="intel-header">
+                                <div class="streamer-pfp-large" id="intelPFP">M</div>
+                                <h2 id="intelTitle">Mission Title</h2>
+                                <p id="intelStreamer">@streamer</p>
+                            </div>
+                            <div class="intel-stats">
+                                <div class="intel-stat-item">
+                                    <span class="label">Proposed Rate</span>
+                                    <span class="value text-gold" id="intelPrice">$0</span>
+                                </div>
+                                <div class="intel-stat-item">
+                                    <span class="label">Windows</span>
+                                    <span class="value" id="intelSlots">0 Slots</span>
+                                </div>
+                            </div>
+                            <div class="intel-description">
+                                <label>Operational Brief</label>
+                                <p id="intelDesc">Mission parameters and content goals...</p>
+                            </div>
+                        </section>
+
+                        <div class="negotiation-actions">
+                            <button class="action-btn-mini success" onclick="acceptMission()">ACCEPT OFFER</button>
+                            <button class="action-btn-mini danger" onclick="rejectMission()">REJECT</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Neural Bridge (Chat) -->
+                    <div class="neural-bridge-container">
+                        <div class="bridge-header">
+                            <h3>📡 Neural Bridge (Encrypted)</h3>
+                            <span class="status-dot"></span>
+                        </div>
+                        <div class="bridge-messages" id="bridgeMessages">
+                            <!-- Messages injected here -->
+                            <div class="system-msg">Uplink established. Awaiting handshake.</div>
+                        </div>
+                        <div class="bridge-input-area">
+                            <div class="quick-responses">
+                                <button onclick="sendQuickMsg('I accept the price.')">Accept Price</button>
+                                <button onclick="sendQuickMsg('Can we meet at $...?')">Counter Offer</button>
+                                <button onclick="sendQuickMsg('What is your bitrate?')">Specs?</button>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chatInput" placeholder="Transmit message..." onkeydown="if(e.key==='Enter') sendMessage()">
+                                <button class="send-btn" onclick="sendMessage()">→</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- VIEW: Node Editor -->
             <div id="nodeEditor" class="studio-view hidden">
                 <div class="editor-top-nav">

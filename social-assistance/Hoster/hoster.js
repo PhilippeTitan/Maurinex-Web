@@ -184,19 +184,126 @@ function showInfrastructureGrid() {
 window.showMissionsView = () => {
     document.getElementById('nodeEditor').classList.add('hidden');
     document.getElementById('infrastructureView').classList.add('hidden');
+    document.getElementById('missionDetailView').classList.add('hidden');
     document.getElementById('missionsView').classList.remove('hidden');
 
     // Update Nav
     document.getElementById('nav-infra').classList.remove('active');
     document.getElementById('nav-missions').classList.add('active');
 
-    loadMissions(); // Placeholder for fetching missions
+    loadMissions();
 };
 
+let activeMissions = [];
+let currentMission = null;
+
 async function loadMissions() {
-    // Logic to fetch incoming requests from Netlify function
-    console.log("Fetching mission telemetry...");
+    // Mock data for UI testing (Backend to follow)
+    activeMissions = [
+        {
+            id: 'm1',
+            title: 'Late Night Gaming Session',
+            streamer: 'StreamerPro88',
+            price: 100,
+            slots: 4,
+            description: 'Looping high-quality Valorant gameplay for 4 hours.',
+            status: 'PENDING',
+            messages: [
+                { sender: 'StreamerPro88', text: 'Hey, I am ready to secure these slots!', type: 'received' }
+            ]
+        }
+    ];
+    renderMissionsInbox();
 }
+
+function renderMissionsInbox() {
+    const grid = document.getElementById('missionsInboxGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    if (activeMissions.length === 0) {
+        grid.innerHTML = '<div class="no-channels-msg">No active mission requests.</div>';
+        return;
+    }
+
+    activeMissions.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'mission-request-card';
+        card.innerHTML = `
+            <div class="mission-info">
+                <div style="font-weight:800; color:#fff; font-size:1.1rem;">${m.title}</div>
+                <div style="font-size:0.8rem; color:var(--studio-text-dim);">Requested by @${m.streamer}</div>
+            </div>
+            <div class="mission-meta" style="text-align:right;">
+                <div style="font-weight:900; color:var(--studio-accent);">$${m.price}</div>
+                <button class="action-btn-mini" onclick="openMissionDetail('${m.id}')" style="margin-top:0.5rem;">OPEN BRIEFING</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+window.openMissionDetail = (id) => {
+    const m = activeMissions.find(item => item.id === id);
+    if (!m) return;
+    currentMission = m;
+
+    document.getElementById('missionsView').classList.add('hidden');
+    document.getElementById('missionDetailView').classList.remove('hidden');
+
+    // Populate Intel
+    document.getElementById('intelTitle').textContent = m.title;
+    document.getElementById('intelStreamer').textContent = `@${m.streamer}`;
+    document.getElementById('intelPrice').textContent = `$${m.price}`;
+    document.getElementById('intelSlots').textContent = `${m.slots} Slots`;
+    document.getElementById('intelDesc').textContent = m.description;
+
+    // Render Messages
+    renderMessages();
+};
+
+function renderMessages() {
+    const container = document.getElementById('bridgeMessages');
+    if (!container) return;
+    container.innerHTML = '<div class="system-msg">Uplink established. Awaiting handshake.</div>';
+
+    currentMission.messages.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `msg-bubble ${msg.type}`;
+        div.textContent = msg.text;
+        container.appendChild(div);
+    });
+    container.scrollTop = container.scrollHeight;
+}
+
+window.sendMessage = () => {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    // Add to local state
+    currentMission.messages.push({ sender: 'ME', text, type: 'sent' });
+    renderMessages();
+    input.value = '';
+    
+    // Future: POST to Netlify function
+};
+
+window.sendQuickMsg = (text) => {
+    document.getElementById('chatInput').value = text;
+    window.sendMessage();
+};
+
+window.acceptMission = () => {
+    alert("Contract Negotiated. Flipping slots to RENTED...");
+    // Logic to update DB and status
+};
+
+window.rejectMission = () => {
+    if (confirm("Terminate negotiation session?")) {
+        window.showMissionsView();
+    }
+};
 
 window.createNewVirginChannel = () => {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
