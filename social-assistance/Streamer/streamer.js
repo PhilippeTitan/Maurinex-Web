@@ -97,14 +97,61 @@ function renderAllChannels(channels) {
     });
 }
 
+// Search & Filter State
+let currentSearchQuery = "";
+let currentActiveTag = "All";
+
 window.handleSearch = (query) => {
-    const filtered = allChannelsData.filter(chan => 
-        chan.name.toLowerCase().includes(query.toLowerCase()) ||
-        chan.owner.username.toLowerCase().includes(query.toLowerCase()) ||
-        (chan.tags || []).some(t => t.toLowerCase().includes(query.toLowerCase()))
-    );
-    renderAllChannels(filtered);
+    currentSearchQuery = query.toLowerCase();
+    applyFilters();
 };
+
+function applyFilters() {
+    let filtered = allChannelsData;
+
+    // 1. Text Search (Name, Owner, Tags, Platforms)
+    if (currentSearchQuery) {
+        filtered = filtered.filter(chan => 
+            chan.name.toLowerCase().includes(currentSearchQuery) ||
+            chan.owner.username.toLowerCase().includes(currentSearchQuery) ||
+            (chan.tags || []).some(t => t.toLowerCase().includes(currentSearchQuery)) ||
+            (chan.platforms || []).some(p => p.title && p.title.toLowerCase().includes(currentSearchQuery))
+        );
+    }
+
+    // 2. Chip / Tag Filtering
+    if (currentActiveTag !== "All") {
+        if (currentActiveTag === "High Reach") {
+            filtered = filtered.filter(chan => {
+                const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
+                return totalReach > 5000; // Threshold for "High Reach"
+            });
+        } else if (currentActiveTag === "Available Now") {
+            // Placeholder: currently checks if they have ANY slots. 
+            // Real implementation would check current time vs slot windows.
+            filtered = filtered.filter(chan => chan.slots && chan.slots.length > 0);
+        } else {
+            // General Category Match
+            filtered = filtered.filter(chan => 
+                (chan.tags || []).some(t => t.toLowerCase() === currentActiveTag.toLowerCase())
+            );
+        }
+    }
+
+    renderAllChannels(filtered);
+}
+
+// Initialize Chips
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.filter-chips .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.filter-chips .chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentActiveTag = chip.textContent;
+            applyFilters();
+        });
+    });
+});
 
 window.switchStreamerView = (viewId) => {
     // 1. Update Sidebar Active State (only for main items)
