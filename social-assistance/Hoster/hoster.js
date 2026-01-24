@@ -3,6 +3,15 @@
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Studio Online.');
   loadOwnedChannels();
+
+  // Global click-outside for modals
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+              closeModal(overlay.id);
+          }
+      });
+  });
 });
 
 let ownedChannelsData = [];
