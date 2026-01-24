@@ -8,6 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
 let allChannelsData = [];
 
 async function loadAllChannels() {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if(!auth || !auth.token) {
+        if (window.hideGlobalLoader) window.hideGlobalLoader();
+    }
+
     try {
         const res = await fetch('/.netlify/functions/get-all-channels');
         const data = await res.json();

@@ -12,7 +12,12 @@ let currentTags = [];
 
 async function loadOwnedChannels() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    if(!auth || !auth.token) return;
+    if(!auth || !auth.token) {
+        console.warn("No active session found. Redirecting...");
+        if (window.hideGlobalLoader) window.hideGlobalLoader();
+        window.location.href = '/login/';
+        return;
+    }
 
     try {
         const res = await fetch('/.netlify/functions/get-my-channels', {
