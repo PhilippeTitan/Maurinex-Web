@@ -92,7 +92,7 @@ function selectChannelForWork(id, directData = null) {
     if (editorTitle) editorTitle.textContent = chan.name;
 
     // Populate Identity
-    const sideIconBox = document.getElementById('sidebarNodeIcon');
+    const sideIconBox = document.getElementById('workspaceNodeIcon');
     
     if (chan.platforms && chan.platforms.length > 0) {
         try {
