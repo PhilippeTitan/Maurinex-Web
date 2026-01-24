@@ -227,6 +227,16 @@ body.page-hoster.studio-layout::before { display: none !important; }
 
 .host-card-meta .val { color: var(--studio-accent); }
 
+.no-channels-msg {
+    grid-column: 1 / -1;
+    padding: 4rem;
+    text-align: center;
+    color: var(--studio-text-dim);
+    background: rgba(255,255,255,0.01);
+    border: 1px dashed var(--studio-border);
+    border-radius: 12px;
+}
+
 /* Node Editor Specifics */
 .editor-top-nav { margin-bottom: 1.5rem; }
 .back-btn {
