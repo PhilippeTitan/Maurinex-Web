@@ -307,6 +307,7 @@ body.page-hoster.studio-layout::before { display: none !important; }
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    align-items: center;
 }
 
 .tag-bubble {
@@ -331,6 +332,41 @@ body.page-hoster.studio-layout::before { display: none !important; }
 }
 
 .tag-bubble span:hover { opacity: 1; color: #fff; }
+
+.add-tag-trigger {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px dashed var(--studio-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--studio-text-dim);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+.add-tag-trigger:hover { border-color: var(--studio-accent); color: var(--studio-accent); background: rgba(255,215,0,0.05); }
+
+.tag-input-bubble {
+    display: none;
+    background: #0a0a0a;
+    border: 1px solid var(--studio-accent);
+    border-radius: 20px;
+    padding: 0.2rem 0.8rem;
+}
+
+.tag-input-bubble input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    outline: none;
+    width: 100px;
+}
+
+.tag-input-bubble.active { display: flex; }
 
 .calendar-wrapper { border: 1px solid var(--studio-border); border-radius: 12px; overflow: hidden; margin-top: 1rem; }
 .calendar-grid-header { display: grid; grid-template-columns: repeat(7, 1fr); background: rgba(255,255,255,0.02); text-align: center; padding: 0.8rem 0; border-bottom: 1px solid var(--studio-border); }

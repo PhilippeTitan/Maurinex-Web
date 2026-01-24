@@ -130,16 +130,38 @@ function renderTags() {
     });
 }
 
-window.addContentBubble = () => {
+window.showTagInput = () => {
+    document.getElementById('addTagBtn').style.display = 'none';
+    const wrap = document.getElementById('tagInputWrap');
+    wrap.classList.add('active');
     const input = document.getElementById('tagInput');
-    const val = input.value.trim();
-    if (!val) return;
-    if (currentTags.includes(val)) return alert('Tag already exists');
-    if (val.length > 25) return alert('Max 25 characters');
-    
-    currentTags.push(val);
-    renderTags();
-    input.value = '';
+    input.focus();
+};
+
+window.hideTagInput = () => {
+    // Timeout to allow Enter key to process before blur hides
+    setTimeout(() => {
+        document.getElementById('tagInputWrap').classList.remove('active');
+        document.getElementById('addTagBtn').style.display = 'flex';
+        document.getElementById('tagInput').value = '';
+    }, 150);
+};
+
+window.handleTagKey = (e) => {
+    if (e.key === 'Enter') {
+        const input = document.getElementById('tagInput');
+        const val = input.value.trim();
+        if (val) {
+            if (!currentTags.includes(val)) {
+                currentTags.push(val);
+                renderTags();
+            }
+        }
+        hideTagInput();
+    }
+    if (e.key === 'Escape') {
+        hideTagInput();
+    }
 };
 
 window.removeTag = (tag) => {
