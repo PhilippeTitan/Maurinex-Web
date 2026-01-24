@@ -228,8 +228,23 @@ window.closeModal = (id) => {
   document.body.style.overflow = '';
 };
 
+// Mission State (Draft)
+let currentMissionRequest = {
+    channelId: null,
+    basePrice: 0,
+    selectedSlots: [],
+    title: "",
+    category: "",
+    description: "",
+    counterOffer: 0
+};
+
 // --- STAGE 0: STATIC DISCOVERY ---
 window.openChannelInfo = (chan, avatarHtml) => {
+  currentMissionRequest.channelId = chan.id;
+  currentMissionRequest.basePrice = chan.price || 0;
+  currentMissionRequest.selectedSlots = []; // Reset for new selection
+
   document.getElementById('modalName').textContent = chan.name;
   document.getElementById('modalIcon').innerHTML = avatarHtml;
   document.getElementById('modalPrice').textContent = `$${Math.round(chan.price)}`;
@@ -307,8 +322,25 @@ window.startRequestFlow = () => {
     document.getElementById('hostDetailModal').classList.remove('active');
     document.getElementById('requestStep1Modal').classList.add('active');
     
-    generateScheduler('interactiveSchedulerGrid', true);
+    // Reset Summary
+    updateMissionSummary();
+
+    const chan = allChannelsData.find(c => c.id === currentMissionRequest.channelId);
+    generateScheduler('interactiveSchedulerGrid', true, chan.slots);
 };
+
+function updateMissionSummary() {
+    const count = currentMissionRequest.selectedSlots.length;
+    const total = count * currentMissionRequest.basePrice;
+    
+    document.getElementById('summarySlotCount').textContent = count;
+    document.getElementById('summaryTotalCost').textContent = `$${Math.round(total)}`;
+    
+    const proceedBtn = document.getElementById('step1ProceedBtn');
+    if (proceedBtn) {
+        proceedBtn.disabled = count === 0;
+    }
+}
 
 window.goToStep2 = () => {
     document.getElementById('requestStep1Modal').classList.remove('active');
@@ -323,7 +355,7 @@ window.backToStep1 = () => {
 
 window.submitMissionRequest = () => {
   alert('Mission Request dispatched to Hoster & SERVER. Awaiting approval for payment uplink.');
-  closeModal('requestStep2Modal');
+  window.closeModal('requestStep2Modal');
 };
 
 // Dynamic Socials
@@ -383,14 +415,23 @@ function generateScheduler(containerId, isInteractive, existingSlots = null) {
             
             if (isInteractive && s.status === 'available') {
                 slot.onclick = () => {
-                    slot.classList.toggle('selected');
-                    if(slot.classList.contains('selected')) {
+                    const slotId = `${day}-${s.start}-${s.end}`;
+                    const idx = currentMissionRequest.selectedSlots.findIndex(item => item.id === slotId);
+
+                    if (idx === -1) {
+                        // Select
+                        slot.classList.add('selected');
                         slot.style.borderColor = '#ffd700';
                         slot.style.background = 'rgba(212, 133, 15, 0.15)';
+                        currentMissionRequest.selectedSlots.push({ id: slotId, day, start: s.start, end: s.end });
                     } else {
+                        // Deselect
+                        slot.classList.remove('selected');
                         slot.style.borderColor = '';
                         slot.style.background = '';
+                        currentMissionRequest.selectedSlots.splice(idx, 1);
                     }
+                    updateMissionSummary();
                 };
             }
             col.appendChild(slot);

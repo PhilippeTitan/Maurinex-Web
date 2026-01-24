@@ -188,10 +188,11 @@
 
     <div id="requestStep1Modal" class="modal-overlay">
         <div class="modal-card studio-card compact-modal">
-            <button class="modal-close" onclick="closeModal('requestStep1Modal')">×</button>
+            <button class="modal-close" onclick="closeModal('requestStep1Modal')" aria-label="Close Modal">×</button>
             <div class="setup-header">
-                <span class="step-indicator">Step 1 of 2</span>
+                <span class="step-indicator">Step 1 of 3</span>
                 <h2>Select Mission Windows</h2>
+                <p>Choose the time slots you wish to secure on <span id="requestTargetName" class="text-gold">...</span>.</p>
             </div>
             <div class="calendar-wrapper">
                 <div class="calendar-grid-header">
@@ -199,7 +200,20 @@
                 </div>
                 <div class="calendar-grid-body interactive-view" id="interactiveSchedulerGrid"></div>
             </div>
-            <button class="primary-gold-btn" onclick="goToStep2()">PROCEED TO SETUP →</button>
+
+            <!-- Price Summary Bar -->
+            <div class="mission-price-summary">
+                <div class="summary-item">
+                    <span class="label">Slots Selected</span>
+                    <span class="value" id="summarySlotCount">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Total Est. Cost</span>
+                    <span class="value text-gold" id="summaryTotalCost">$0</span>
+                </div>
+            </div>
+
+            <button class="primary-gold-btn" id="step1ProceedBtn" onclick="goToStep2()" disabled>PROCEED TO SETUP →</button>
         </div>
     </div>
 
