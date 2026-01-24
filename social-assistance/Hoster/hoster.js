@@ -401,6 +401,14 @@ function formatCount(num) {
     return num.toString();
 }
 
+function parseAbbreviatedNumber(str) {
+    let num = parseFloat(str.replace(/,/g, ''));
+    if (str.toUpperCase().includes('K')) num *= 1000;
+    if (str.toUpperCase().includes('M')) num *= 1000000;
+    if (str.toUpperCase().includes('B')) num *= 1000000000;
+    return Math.floor(num);
+}
+
 window.showInfrastructureGrid = showInfrastructureGrid;
 window.selectChannelForWork = selectChannelForWork;
 window.saveHosterConfig = saveHosterConfig;
