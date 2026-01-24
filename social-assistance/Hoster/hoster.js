@@ -34,13 +34,16 @@ function renderMainChannelsGrid(channels) {
     const grid = document.getElementById('mainChannelsGrid');
     if (!grid) return;
 
-    if (!channels || channels.length === 0) {
-        grid.innerHTML = '<div class="no-channels-msg" style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active channels. Click "+ ADD NODE" to begin.</div>';
+    // Only show channels that HAVE a schedule (Active Listings)
+    const activeListings = channels.filter(c => c.slots && c.slots.length > 0);
+
+    if (!activeListings || activeListings.length === 0) {
+        grid.innerHTML = '<div class="no-channels-msg" style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active channel schedules. Click "+ ADD NODE" to create your first airtime listing.</div>';
         return;
     }
 
     grid.innerHTML = '';
-    channels.forEach(chan => {
+    activeListings.forEach(chan => {
         const card = document.createElement('div');
         card.className = 'host-channel-card';
         card.onclick = () => selectChannelForWork(chan.id);
