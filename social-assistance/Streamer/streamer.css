@@ -47,23 +47,21 @@ body.page-streamer.studio-layout::before { display: none !important; }
     position: relative;
     width: 100%;
     max-width: 500px;
-}
-
-.search-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: -1.5px;
-    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+    padding: 1.5px; /* Create space for the border */
+    background: linear-gradient(90deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+    background-size: 200% auto;
     border-radius: 50px;
-    animation: rotateHex 3s linear infinite;
+    animation: staticGlow 4s linear infinite;
     z-index: 0;
 }
+
+.search-wrapper::before { display: none; } /* Remove the spinning square */
 
 .search-input {
     position: relative;
     width: 100%;
     padding: 0.6rem 3.5rem 0.6rem 1.5rem;
-    background: rgba(10, 10, 10, 0.95);
+    background: #0a0a0a; /* Solid background to cover gradient */
     border: none;
     border-radius: 50px;
     color: #ffd700;
@@ -82,6 +80,12 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .search-input:focus {
     color: #ff8c00;
     box-shadow: 0 0 20px rgba(255, 140, 0, 0.2);
+}
+
+@keyframes staticGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .hex-search-btn {
