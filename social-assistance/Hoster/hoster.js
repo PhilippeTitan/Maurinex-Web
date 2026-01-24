@@ -54,10 +54,11 @@ function renderMainChannelsGrid(channels) {
         
         let iconHtml = chan.name.charAt(0).toUpperCase();
         if (chan.platforms && chan.platforms.length > 0) {
-            try {
-                const domain = new URL(chan.platforms[0].url).hostname;
-                iconHtml = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" alt="Icon">`;
-            } catch(e) {}
+            // Display actual PFP (thumbnail) from the platform
+            const pfp = chan.platforms[0].thumbnail;
+            if (pfp) {
+                iconHtml = `<img src="${pfp}" alt="PFP" style="width:100%; height:100%; object-fit:cover; border-radius:inherit;">`;
+            }
         }
 
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
@@ -96,18 +97,6 @@ function selectChannelForWork(id, directData = null) {
     // Update Workspace Title
     const editorTitle = document.querySelector('#nodeEditor h1');
     if (editorTitle) editorTitle.textContent = chan.name;
-
-    // Populate Identity
-    const sideIconBox = document.getElementById('workspaceNodeIcon');
-    
-    if (chan.platforms && chan.platforms.length > 0) {
-        try {
-            const domain = new URL(chan.platforms[0].url).hostname;
-            sideIconBox.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:60%; height:60%; opacity:0.9;">`;
-        } catch(e) { sideIconBox.innerHTML = chan.name.charAt(0).toUpperCase(); }
-    } else {
-        sideIconBox.innerHTML = chan.name.charAt(0).toUpperCase();
-    }
 
     // Populate Rate
     document.getElementById('cfgPrice').value = Math.round(chan.price || 25);
