@@ -37,6 +37,8 @@ window.selectRole = (role) => {
         window.location.href = '/social-assistance/Hoster/';
       } else if (role === 'streamer') {
         window.location.href = '/social-assistance/Streamer/';
+      } else if (role === 'manager') {
+        window.location.href = '/social-assistance/Manager/';
       }
     }, 150);
   }

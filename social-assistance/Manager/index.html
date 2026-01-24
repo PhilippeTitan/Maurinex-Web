@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manager Cockpit — Maurinex</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="../Hoster/hoster.css"> <!-- Reuse Studio Base -->
+  <style>
+      .page-manager { --studio-accent: #ffd700; }
+      .grid-stat-card { background: var(--studio-sidebar); border: 1px solid var(--studio-border); border-radius: 12px; padding: 1.5rem; }
+      .mission-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--studio-border); }
+      .mission-row:hover { background: rgba(255,215,0,0.02); }
+      .status-pill { font-size: 0.6rem; font-weight: 900; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; }
+      .status-pill.pending { background: rgba(255,215,0,0.1); color: #ffd700; }
+      .status-pill.approved { background: rgba(46,204,113,0.1); color: #2ecc71; }
+  </style>
+</head>
+<body class="page-manager studio-layout">
+
+    <nav class="site-header">
+        <div class="brand">
+            <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex" onclick="window.location.href='/'">
+            <span class="logo">Maurinex Core</span>
+        </div>
+        <div class="header-selectors">
+            <div class="account-selector">
+                <button onclick="handleAccountNavigation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/></svg></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-main">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="location.reload()">
+                    <span class="nav-icon">🛡️</span>
+                    <span class="nav-label">Global Grid</span>
+                </div>
+                <div class="nav-item" onclick="window.location.href='/'">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Hub Exit</span>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div style="padding: 2rem;">
+                <div class="section-header-studio">
+                    <div class="header-text">
+                        <h1>Network Oversight</h1>
+                        <p>Real-time telemetry of all active and pending handshakes.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 2rem;">
+                    <div class="grid-stat-card">
+                        <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Total Missions</div>
+                        <div id="totalMissions" style="font-size: 2rem; font-weight: 900; color: #fff;">0</div>
+                    </div>
+                    <div class="grid-stat-card">
+                        <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Active Uplinks</div>
+                        <div id="activeUplinks" style="font-size: 2rem; font-weight: 900; color: #2ecc71;">0</div>
+                    </div>
+                </div>
+
+                <section class="studio-card">
+                    <div class="card-header"><h3>📡 Global Mission Monitor</h3></div>
+                    <div id="globalMissionList">
+                        <div style="padding: 4rem; text-align: center; color: #444;">Loading grid data...</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.markComponentLoaded('ManagerInit');
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            if (!auth || !auth.token) { window.location.href = '/login/'; return; }
+
+            try {
+                // Future: Create a dedicated 'get-all-missions' admin function
+                // For now, let's reuse get-my-missions to show we're connected
+                const res = await fetch('/.netlify/functions/get-my-missions', {
+                    headers: { 'Authorization': `Bearer ${auth.token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    renderGlobalMonitor(data.missions);
+                }
+            } catch (err) { console.error(err); }
+            
+            window.markPageReady(['ManagerInit']);
+        });
+
+        function renderGlobalMonitor(missions) {
+            const list = document.getElementById('globalMissionList');
+            document.getElementById('totalMissions').textContent = missions.length;
+            document.getElementById('activeUplinks').textContent = missions.filter(m => m.status === 'APPROVED').length;
+
+            if (missions.length === 0) {
+                list.innerHTML = '<div style="padding:4rem; text-align:center;">No activity detected in the network.</div>';
+                return;
+            }
+
+            list.innerHTML = '';
+            missions.forEach(m => {
+                const row = document.createElement('div');
+                row.className = 'mission-row';
+                row.innerHTML = `
+                    <div style="font-weight:800; color:#fff;">${m.title}</div>
+                    <div style="font-size:0.75rem; color:#888;">Streamer: <span style="color:var(--studio-accent);">@${m.streamer}</span></div>
+                    <div style="font-size:0.75rem; color:#888;">Hoster: <span style="color:var(--studio-accent);">@${m.hoster}</span></div>
+                    <div><span class="status-pill ${m.status.toLowerCase()}">${m.status}</span></div>
+                    <button class="action-btn-mini" style="width:auto;" onclick="alert('Accessing Bridge...')">INTERVENE</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

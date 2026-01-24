@@ -160,8 +160,8 @@
                     </p>
                 </section>
             
-                <!-- 2. The Two Paths (Hoster / Streamer) -->
-                <section class="role-selector">
+                <!-- 2. The Three Paths (Hoster / Manager / Streamer) -->
+                <section class="role-selector" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
             
                     <!-- Hoster Pill -->
                     <button class="role-pill hoster" onclick="selectRole('hoster')">
@@ -169,6 +169,15 @@
                     <div class="role-content">
                         <h2>Hoster</h2>
                         <p>I have the setup & audience.<br>Rent my time.</p>
+                    </div>
+                    </button>
+
+                    <!-- Manager Pill (Maurinex Core) -->
+                    <button class="role-pill manager" onclick="selectRole('manager')" style="border-color: var(--studio-accent); background: rgba(255, 215, 0, 0.03);">
+                    <div class="role-icon">🛡️</div>
+                    <div class="role-content">
+                        <h2>Manager</h2>
+                        <p>I oversee the technical bridge.<br>Secure the handshake.</p>
                     </div>
                     </button>
             
