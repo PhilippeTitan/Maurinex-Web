@@ -18,12 +18,11 @@ exports.handler = async (event) => {
   try {
     await client.connect();
 
-    // Fetch all channels that HAVE at least one schedule slot (meaning they are ready for booking)
+    // Fetch all channels from active users
     const channelsRes = await client.query(`
       SELECT DISTINCT c.*, u.username as owner_name, u.avatar_url as owner_avatar
       FROM channels c
       JOIN users u ON c.owner_id = u.id
-      JOIN channel_schedules cs ON c.id = cs.channel_id
       ORDER BY c.created_at DESC
     `);
 

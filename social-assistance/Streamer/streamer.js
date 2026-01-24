@@ -27,8 +27,18 @@ async function loadAllChannels() {
 function renderAllChannels(channels) {
     const grid = document.getElementById('allChannelsGrid');
     if (!grid) return;
-    grid.innerHTML = '';
+    
+    console.log(`[Streamer] Rendering ${channels.length} channels.`);
 
+    if (!channels || channels.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">
+                No active airtime listings found. Check back later or use the search to find specific hosts.
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = '';
     channels.forEach(chan => {
         const card = document.createElement('div');
         card.className = 'channel-video-card';
