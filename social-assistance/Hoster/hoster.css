@@ -21,14 +21,13 @@ body.page-hoster.studio-layout {
 
 body.page-hoster.studio-layout::before { display: none !important; }
 
-/* --- HEADER --- */
+/* --- GLOBAL HEADER OVERRIDE --- */
 .site-header {
-    background: #1a1a1a !important;
+    background: #000000 !important;
     border-bottom: 2px solid #d4850f !important;
-    display: grid !important;
-    grid-template-columns: 240px 1fr 240px;
+    display: flex !important;
     align-items: center;
-    padding: 0 1rem !important;
+    padding: 0 2rem !important;
     z-index: 2000;
     height: 75px;
     position: relative !important;
@@ -57,6 +56,8 @@ body.page-hoster.studio-layout::before { display: none !important; }
     flex-shrink: 0;
     scrollbar-width: none;
 }
+
+.sidebar::-webkit-scrollbar { display: none; }
 
 .sidebar-nav { flex: 1; padding: 0; overflow-y: auto; }
 
@@ -180,7 +181,7 @@ body.page-hoster.studio-layout::before { display: none !important; }
 
 .host-card-meta .val { color: var(--studio-accent); }
 
-/* Node Editor Specifics (RE-DESIGNED COMPACT) */
+/* Node Editor Specifics */
 .editor-top-nav { margin-bottom: 1.5rem; }
 .back-btn {
     background: rgba(255,255,255,0.03);
