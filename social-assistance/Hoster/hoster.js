@@ -154,7 +154,7 @@ function renderPlatformGrid() {
             switchQuickTab(p.id);
         };
         
-        slot.innerHTML = `<img src="${p.icon}" style="width:18px; height:18px; filter: ${isConnected ? 'none' : 'grayscale(1)'}; opacity: ${isConnected ? '1' : '0.2'};">`;
+        slot.innerHTML = `<img src="${p.icon}" style="width:24px; height:24px; filter: ${isConnected ? 'none' : 'grayscale(1)'}; opacity: ${isConnected ? '1' : '0.2'};">`;
         if (isConnected) {
             slot.innerHTML += '<div style="position:absolute; bottom:-2px; right:-2px; width:10px; height:10px; background:#2ecc71; border-radius:50%; border:1px solid #0a0a0a;"></div>';
         }
