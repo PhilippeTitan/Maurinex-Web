@@ -383,6 +383,33 @@ body.page-streamer.studio-layout::before { display: none !important; }
     position: relative; 
 }
 
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: var(--studio-text-dim);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.2s;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-close:hover { background: #ff4b4b; color: #fff; }
+
+/* Modal Content Grid */
+.modal-content-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100%;
+}
+
 .modal-sidebar {
     background: rgba(0,0,0,0.2);
     border-right: 1px solid var(--studio-border);
