@@ -107,12 +107,6 @@ function switchTab(tabId) {
     });
 }
 
-function closeModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('active');
-    document.body.style.overflow = '';
-}
-
 let currentExtractedPlatform = null;
 
 function openQuickConnector() {
@@ -513,7 +507,6 @@ function parseAbbreviatedNumber(str) {
 
 // Make functions globally accessible
 window.switchTab = switchTab;
-window.closeModal = closeModal;
 window.openQuickConnector = openQuickConnector;
 window.saveProfile = saveProfile;
 window.logout = logout;

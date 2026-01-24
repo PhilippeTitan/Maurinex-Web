@@ -3,15 +3,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   console.log('Hoster Studio Online.');
   loadOwnedChannels();
-
-  // Global click-outside for modals
-  document.querySelectorAll('.modal-overlay').forEach(overlay => {
-      overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) {
-              closeModal(overlay.id);
-          }
-      });
-  });
 });
 
 let ownedChannelsData = [];
@@ -222,12 +213,8 @@ window.saveTimeSlot = () => {
     const col = document.getElementById(currentTargetDayColumn);
     if(!start || !end) return;
     renderSlotElement(col, start, end, status);
-    closeModal('timeSlotModal');
+    window.closeModal('timeSlotModal');
 };
-
-function closeModal(id) {
-    document.getElementById(id).classList.remove('active');
-}
 
 // --- Platform Connector Logic ---
 let currentExtractedPlatform = null;
@@ -317,7 +304,7 @@ function confirmQuickAdd() {
     connectedPlatforms = Object.values(stagedPlatforms);
     
     renderPlatformGrid();
-    closeModal('quickConnectorModal');
+    window.closeModal('quickConnectorModal');
     
     // Reset dots for next time
     document.querySelectorAll('.stage-dot').forEach(dot => dot.classList.remove('visible'));
@@ -361,7 +348,7 @@ function handleFBMagicPaste(event) {
 
             stagedPlatforms['facebook'] = extracted;
             
-            const dot = document.getElementById('dot-facebook');
+            const dot = document.querySelector(`.connector-quick-tabs button[data-platform="facebook"] .stage-dot`);
             if (dot) dot.classList.add('visible');
 
             renderQuickPreview(extracted);
@@ -417,7 +404,6 @@ function formatCount(num) {
 window.showInfrastructureGrid = showInfrastructureGrid;
 window.selectChannelForWork = selectChannelForWork;
 window.saveHosterConfig = saveHosterConfig;
-window.closeModal = closeModal;
 window.openQuickConnector = openQuickConnector;
 window.switchQuickTab = switchQuickTab;
 window.quickExtract = quickExtract;

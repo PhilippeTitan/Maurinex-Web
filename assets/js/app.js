@@ -1010,6 +1010,69 @@
   window.syncAuthState = syncAuthState;
 })();
 
+// --- Global Modal Logic ---
+(function(){
+  window.closeModal = function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    
+    // Page-specific teardown logic
+    if (id === 'detailPanel' && typeof window.closeDetail === 'function') {
+        window.closeDetail();
+        return;
+    }
+    if (id === 'priceModal' && typeof window.closePriceModal === 'function') {
+        window.closePriceModal();
+        return;
+    }
+
+    el.classList.remove('active');
+    // Also check for associated backdrops
+    const backdropId = id + 'Backdrop';
+    const backdrop = document.getElementById(backdropId);
+    if (backdrop) backdrop.classList.remove('active');
+    
+    // Explicit services backdrop check
+    if (id === 'detailPanel') {
+        const db = document.getElementById('detailBackdrop');
+        if (db) db.classList.remove('active');
+    }
+    if (id === 'priceModal') {
+        const pb = document.getElementById('priceModalBackdrop');
+        if (pb) pb.classList.remove('active');
+    }
+    
+    // Unlock body scroll if no active modals remain
+    setTimeout(() => {
+        if (!document.querySelector('.modal-overlay.active')) {
+            document.body.style.overflow = '';
+        }
+    }, 100);
+  };
+
+  document.addEventListener('click', (e) => {
+    // If we click directly on an overlay, close it
+    if (e.target.classList.contains('modal-overlay')) {
+      const modalId = e.target.id;
+      // In services.js, some overlays might NOT have IDs but their children do
+      if (modalId) {
+          window.closeModal(modalId);
+      } else {
+          // Fallback for ID-less overlays (like in services)
+          const activeOverlay = document.querySelector('.modal-overlay.active');
+          if (activeOverlay) window.closeModal(activeOverlay.id);
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const activeModal = document.querySelector('.modal-overlay.active');
+      if (activeModal) window.closeModal(activeModal.id);
+    }
+  });
+})();
+
 // --- Admin Panel Easter Egg ---
 (function() {
     document.addEventListener('DOMContentLoaded', () => {
