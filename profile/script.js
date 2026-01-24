@@ -92,22 +92,12 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
 function switchTab(tabId) {
     // 1. Update Sidebar Active State
     document.querySelectorAll('.sidebar .nav-item').forEach(item => {
-        // More robust check: does the onclick contain the tabId?
         const clickAttr = item.getAttribute('onclick') || "";
         const isMatch = clickAttr.includes(`'${tabId}'`);
         item.classList.toggle('active', isMatch);
     });
 
-    // 2. Update Header Title (Context)
-    const titleMap = {
-        'overview': 'Channel Dashboard',
-        'channels': 'Network Infrastructure',
-        'settings': 'System Configuration'
-    };
-    const titleEl = document.getElementById('contextTitle');
-    if (titleEl && titleMap[tabId]) titleEl.textContent = titleMap[tabId];
-
-    // 3. Switch Content Visibility
+    // 2. Switch Content Visibility
     document.querySelectorAll('.tab-content').forEach(content => {
         content.classList.toggle('active', content.id === `${tabId}Tab`);
     });
@@ -189,7 +179,7 @@ function renderOwnedChannels(channels) {
         const isLive = chan.slots && chan.slots.length > 0;
         const groupName = chan.name || `Node Group ${index + 1}`;
 
-        card.innerHTML = "`
+        card.innerHTML = `
             <div class="chan-info-main">
                 <div class="mini-icon">
                     <img src="https://www.google.com/s2/favicons?domain=${firstDomain}&sz=64" style="width: 24px; height: 24px; opacity: 0.9;" alt="Group Icon">
@@ -207,7 +197,7 @@ function renderOwnedChannels(channels) {
                 <button class="edit-node-btn" onclick="openQuickConnector('${chan.id}'); switchQuickTab('${firstPlatform}')">EDIT</button>
                 <button class="delete-node-btn" onclick="deleteChannel('${chan.id}')">DELETE</button>
             </div>
-        ";
+        `;
         list.appendChild(card);
     });
 }
@@ -292,7 +282,7 @@ function formatCount(num) {
 }
 
 function logout() {
-  if (confirm('Authorize session termination?')) {
+  if (confirm('Authorize log out?')) {
     localStorage.removeItem('maurinex_auth');
     window.location.href = '/';
   }
@@ -301,7 +291,7 @@ function logout() {
 function deleteAccount() {
   if (confirm('CRITICAL: Delete your Maurinex account? This cannot be undone.')) {
     localStorage.removeItem('maurinex_auth');
-    alert('Account purged. Session terminated.');
+    alert('Account purged. Logged out.');
     window.location.href = '/';
   }
 }
@@ -365,7 +355,7 @@ function renderQuickPreview(platform) {
   const preview = document.getElementById('quickPreview');
   const label = (platform.platform === 'youtube') ? 'subscribers' : 'followers';
   
-  preview.innerHTML = "`
+  preview.innerHTML = `
     <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
       <img src="${platform.thumbnail}" 
            style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid #ffd700;" 
@@ -380,7 +370,7 @@ function renderQuickPreview(platform) {
         ✓ Verified
       </div>
     </div>
-  ";
+  `;
 }
 
 async function confirmProfileChannelAdd() {
