@@ -20,13 +20,24 @@ body.page-profile.studio-layout {
     background: var(--studio-bg) !important;
     color: var(--studio-text);
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     height: 100vh;
     width: 100vw;
     overflow: hidden;
 }
 
 body.page-profile.studio-layout::before { display: none !important; }
+
+/* --- LAYOUT FLOW --- */
+.dashboard-main {
+    display: flex;
+    flex-direction: row;
+    height: calc(100vh - 75px);
+    width: 100%;
+    margin-top: 0 !important;
+    overflow: hidden;
+    background: var(--studio-bg);
+}
 
 /* Sidebar */
 .sidebar {
@@ -35,7 +46,7 @@ body.page-profile.studio-layout::before { display: none !important; }
     border-right: 1px solid var(--studio-border);
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    height: 100%;
     flex-shrink: 0;
     z-index: 100;
 }
@@ -61,7 +72,7 @@ body.page-profile.studio-layout::before { display: none !important; }
 }
 
 .sidebar-identity {
-    padding: 2.5rem 1.5rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -73,9 +84,9 @@ body.page-profile.studio-layout::before { display: none !important; }
 
 .avatar-hexagon-wrapper {
     position: relative;
-    width: 90px;
-    height: 90px;
-    margin-bottom: 1.2rem;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     background: var(--studio-accent);
     display: flex;
@@ -86,13 +97,13 @@ body.page-profile.studio-layout::before { display: none !important; }
 
 .avatar-hexagon {
     position: absolute;
-    inset: 2.5px;
+    inset: 2px;
     background: #0a0a0a;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
+    font-size: 1.5rem;
     font-weight: 900;
     color: var(--studio-accent);
 }
@@ -104,15 +115,15 @@ body.page-profile.studio-layout::before { display: none !important; }
 }
 
 .identity-text h2 { 
-    font-size: 1.1rem; 
+    font-size: 1rem; 
     margin: 0; 
     color: #fff; 
 }
 
 .user-handle { 
-    font-size: 0.8rem; 
+    font-size: 0.75rem; 
     color: var(--studio-text-dim); 
-    margin-top: 0.25rem; 
+    margin-top: 0.2rem; 
 }
 
 .sidebar-nav {
@@ -200,7 +211,7 @@ body.page-profile.studio-layout::before { display: none !important; }
     flex: 1;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    height: 100%;
     background: var(--studio-bg);
     min-width: 0;
 }
