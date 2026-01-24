@@ -43,15 +43,20 @@ function renderAllChannels(channels) {
         const card = document.createElement('div');
         card.className = 'channel-video-card';
         
-        // 1. Determine the Channel's Primary Identity (PFP from first platform)
-        let channelPFP = chan.owner.avatarUrl || '';
+        // 1. Determine the Channel's Primary Identity (Smart PFP)
+        const accountPFP = chan.owner.avatarUrl;
+        let platformPFP = null;
         if (chan.platforms && chan.platforms.length > 0) {
             const p = chan.platforms[0];
-            if (p.thumbnail) channelPFP = p.thumbnail;
+            if (p.thumbnail && !p.thumbnail.includes('favicon')) {
+                platformPFP = p.thumbnail;
+            }
         }
 
-        const hosterAvatar = channelPFP ? 
-            `<img src="${channelPFP}" alt="${chan.name}">` : 
+        const finalPFP = platformPFP || accountPFP;
+
+        const hosterAvatar = finalPFP ? 
+            `<img src="${finalPFP}" alt="${chan.name}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">` : 
             `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#ffd700; color:#000; font-weight:900;">${chan.name.charAt(0).toUpperCase()}</div>`;
 
         card.onclick = () => openChannelInfo(chan, hosterAvatar);
@@ -70,7 +75,7 @@ function renderAllChannels(channels) {
 
         card.innerHTML = `
             <div class="thumbnail-area">
-                ${channelPFP ? `<img src="${channelPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">📡</div>'}
+                ${finalPFP ? `<img src="${finalPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">📡</div>'}
             </div>
             <div class="card-info-row">
                 <div class="hoster-avatar">
