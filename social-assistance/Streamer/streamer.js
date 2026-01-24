@@ -178,6 +178,11 @@ window.openChannelInfo = (chan, avatarHtml) => {
   document.getElementById('modalPrice').textContent = `$${Math.round(chan.price)}`;
   document.getElementById('modalOwner').textContent = `@${chan.owner.username}`;
   
+  const priceUnitEl = document.querySelector('.price-unit');
+  if (priceUnitEl) {
+      priceUnitEl.textContent = `per ${chan.duration}${chan.unit}`;
+  }
+  
   // Render Detailed Platform Stats
   const platContainer = document.getElementById('modalPlatforms');
   platContainer.innerHTML = '';
