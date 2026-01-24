@@ -525,6 +525,8 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .intel-description label { font-size: 0.6rem; font-weight: 800; color: var(--studio-accent); text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
 .intel-description p { font-size: 0.8rem; color: var(--studio-text-dim); line-height: 1.5; text-align: left; }
 
+.negotiation-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+
 /* Neural Bridge (Chat) */
 .neural-bridge-container {
     background: var(--studio-sidebar);

@@ -289,29 +289,37 @@ async function openMissionDetail(id) {
     document.getElementById('intelFinalPrice').textContent = `$${Math.round(m.price)}`;
     document.getElementById('intelStatus').textContent = m.status;
     document.getElementById('intelMissionTitle').textContent = m.title;
-    document.getElementById('intelMissionDesc').textContent = m.description;
 
-    // Display Slots
-    const intelDesc = document.getElementById('intelMissionDesc');
-    if (intelDesc) {
+    // Compact Stats Grid
+    const statsGrid = document.querySelector('#missionDetailView .intel-stats');
+    if (statsGrid) {
         const slotsText = m.slots && m.slots.length > 0 
             ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
-            : 'No windows defined';
+            : 'None';
         
-        const durationText = m.duration || '1 Week';
-        
-        intelDesc.innerHTML = `
-            <div style="margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05);">
-                <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Mission Horizon</div>
-                <div style="color:var(--studio-accent); font-weight:800;">${durationText}</div>
+        statsGrid.innerHTML = `
+            <div class="intel-stat-item">
+                <span class="label">Contract Price</span>
+                <span class="value text-gold">$${Math.round(m.price)}</span>
             </div>
-            <div style="margin-bottom:1rem;">
-                <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Allocated Windows</div>
-                <div style="color:#fff; font-weight:600; font-size:0.75rem;">${slotsText}</div>
+            <div class="intel-stat-item">
+                <span class="label">Status</span>
+                <span class="value">${m.status}</span>
             </div>
-            <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Operational description</div>
-            <div style="color:#ccc; font-size:0.8rem; line-height:1.5;">${m.description}</div>
+            <div class="intel-stat-item">
+                <span class="label">Horizon</span>
+                <span class="value" style="font-size:0.75rem; color:var(--studio-accent);">${m.duration || '1 Week'}</span>
+            </div>
+            <div class="intel-stat-item">
+                <span class="label">Windows</span>
+                <span class="value" style="font-size:0.6rem; color:#fff; white-space:normal; line-height:1.2;">${slotsText}</span>
+            </div>
         `;
+    }
+
+    const intelDesc = document.getElementById('intelMissionDesc');
+    if (intelDesc) {
+        intelDesc.innerHTML = `<p style="font-size:0.75rem; color:var(--studio-text-dim); line-height:1.4;">${m.description}</p>`;
     }
 
     // Update Action Buttons based on status
@@ -319,9 +327,8 @@ async function openMissionDetail(id) {
     if (actionContainer) {
         actionContainer.innerHTML = '';
         if (m.status === 'PENDING') {
-            // Check if there was a counter-offer (we could add logic to see who offered last)
             actionContainer.innerHTML = `
-                <div style="color:var(--studio-text-dim); font-size:0.6rem; font-weight:800; text-align:center; margin-bottom:0.5rem;">AWAITING HOSTER ACTION</div>
+                <div style="color:var(--studio-text-dim); font-size:0.55rem; font-weight:800; text-align:center; margin-bottom:0.25rem; text-transform:uppercase;">Awaiting Hoster</div>
                 <button class="action-btn-mini danger" onclick="rejectMission()">CANCEL REQUEST</button>
             `;
         } else if (m.status === 'APPROVED') {
@@ -330,8 +337,8 @@ async function openMissionDetail(id) {
             `;
         } else if (m.status === 'TERMINATION_PENDING') {
             actionContainer.innerHTML = `
-                <div style="color:var(--studio-accent); font-size:0.7rem; font-weight:800; margin-bottom:0.5rem; text-align:center;">TERMINATION REQUESTED</div>
-                <button class="action-btn-mini danger" onclick="confirmTermination()">CONFIRM & RELEASE SLOTS</button>
+                <div style="color:var(--studio-accent); font-size:0.6rem; font-weight:800; margin-bottom:0.25rem; text-align:center; text-transform:uppercase;">TERMINATION REQUESTED</div>
+                <button class="action-btn-mini danger" onclick="confirmTermination()">CONFIRM TERMINATION</button>
             `;
         }
     }

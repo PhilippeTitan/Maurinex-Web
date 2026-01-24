@@ -643,6 +643,31 @@ footer {
 }
 .dropdown-footer button { background: none; border: none; color: #ffd700; font-size: 0.7rem; font-weight: 800; cursor: pointer; text-transform: uppercase; }
 
+/* Action Buttons Mini (Studio) */
+.action-btn-mini {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--studio-border, #3f3f3f);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+.action-btn-mini:hover { background: var(--studio-border, #3f3f3f); }
+.action-btn-mini.success { border-color: #2ecc71; color: #2ecc71; background: rgba(46, 204, 113, 0.05); }
+.action-btn-mini.success:hover { background: #2ecc71; color: #000; }
+.action-btn-mini.danger { border-color: #ff4b4b; color: #ff4b4b; background: rgba(255, 75, 75, 0.05); }
+.action-btn-mini.danger:hover { background: #ff4b4b; color: #fff; }
+.action-btn-mini.gold { border-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.05); }
+.action-btn-mini.gold:hover { background: #ffd700; color: #000; }
+
 /* Neural Dialog Styles */
 .neural-overlay { z-index: 15000 !important; background: rgba(0,0,0,0.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .neural-dialog-card { max-width: 400px !important; text-align: center; border-top: 3px solid #ffd700 !important; padding: 2.5rem !important; }
