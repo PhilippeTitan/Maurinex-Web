@@ -431,12 +431,48 @@
     loader.id = 'loadingOverlay';
     loader.className = 'loading-overlay';
     loader.innerHTML = `
-      <div class="loader-content">
-        <div class="loader-hexagon"></div>
-        <p>Synchronizing with Cloud...</p>
+      <div class="hex-grid-loader"></div>
+      <div class="loader-particles" id="loaderParticles"></div>
+      <div class="loader-container">
+          <div class="loader-rings">
+              <div class="energy-rays">
+                  <div class="ray" style="animation-delay:0s"></div>
+                  <div class="ray" style="animation-delay:-0.5s"></div>
+                  <div class="ray" style="animation-delay:-1s"></div>
+                  <div class="ray" style="animation-delay:-1.5s"></div>
+                  <div class="ray" style="animation-delay:-2s"></div>
+                  <div class="ray" style="animation-delay:-2.5s"></div>
+                  <div class="ray" style="animation-delay:-3s"></div>
+                  <div class="ray" style="animation-delay:-3.5s"></div>
+              </div>
+              <div class="loader-ring ring-1"></div>
+              <div class="loader-ring ring-2"></div>
+              <div class="loader-ring ring-3"></div>
+              <div class="loader-ring ring-4"></div>
+              <div class="loader-ring ring-5"></div>
+              <div class="center-orb"></div>
+          </div>
+          <div class="loader-text" data-text="SYNCHRONIZING">SYNCHRONIZING</div>
       </div>
     `;
     document.body.prepend(loader);
+
+    // Particle Generation
+    const pContainer = loader.querySelector('#loaderParticles');
+    if (pContainer) {
+        for (let i = 0; i < 60; i++) {
+            const p = document.createElement('div');
+            p.className = 'loader-particle';
+            const size = Math.random() * 3 + 1;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+            p.style.animationDelay = Math.random() * 5 + 's';
+            p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            pContainer.appendChild(p);
+        }
+    }
 
     // Safety Timeout: Hide after 5 seconds no matter what to prevent getting stuck
     setTimeout(() => {
