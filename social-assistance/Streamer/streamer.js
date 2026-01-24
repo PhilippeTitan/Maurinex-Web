@@ -32,9 +32,16 @@ function renderAllChannels(channels) {
         const card = document.createElement('div');
         card.className = 'channel-video-card';
         
-        const hosterAvatar = chan.owner.avatarUrl ? 
-            `<img src="${chan.owner.avatarUrl}" alt="${chan.owner.username}">` : 
-            `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#ffd700; color:#000; font-weight:900;">${chan.owner.username.charAt(0).toUpperCase()}</div>`;
+        // 1. Determine the Channel's Primary Identity (PFP from first platform)
+        let channelPFP = chan.owner.avatarUrl || '';
+        if (chan.platforms && chan.platforms.length > 0) {
+            const p = chan.platforms[0];
+            if (p.thumbnail) channelPFP = p.thumbnail;
+        }
+
+        const hosterAvatar = channelPFP ? 
+            `<img src="${channelPFP}" alt="${chan.name}">` : 
+            `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#ffd700; color:#000; font-weight:900;">${chan.name.charAt(0).toUpperCase()}</div>`;
 
         card.onclick = () => openChannelInfo(chan, hosterAvatar);
         
@@ -42,7 +49,7 @@ function renderAllChannels(channels) {
             const url = typeof p === 'string' ? p : p.url;
             try {
                 const domain = new URL(url.startsWith('http') ? url : 'https://'+url).hostname;
-                return `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">`;
+                return `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" alt="Social">`;
             } catch(e) { return ''; }
         }).join('');
 
@@ -52,7 +59,7 @@ function renderAllChannels(channels) {
 
         card.innerHTML = `
             <div class="thumbnail-area">
-                ${chan.owner.avatarUrl ? `<img src="${chan.owner.avatarUrl}" class="thumbnail-profile">` : '<div class="thumbnail-placeholder">📡</div>'}
+                ${channelPFP ? `<img src="${channelPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">📡</div>'}
             </div>
             <div class="card-info-row">
                 <div class="hoster-avatar">

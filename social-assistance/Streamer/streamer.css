@@ -232,10 +232,10 @@ body.page-streamer.studio-layout::before { display: none !important; }
     border: 1px solid var(--studio-border);
 }
 
-.thumbnail-profile { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+.thumbnail-profile { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); transition: 0.3s; }
 
 .card-info-row { display: flex; gap: 0.75rem; }
-.hoster-avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0; margin-top: 2px; }
+.hoster-avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #1a1a1a; border: 1px solid var(--studio-border); }
 .hoster-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .card-text { flex: 1; min-width: 0; }
