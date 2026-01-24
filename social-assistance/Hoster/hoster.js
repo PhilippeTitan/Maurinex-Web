@@ -276,7 +276,13 @@ window.openMissionDetail = (id) => {
     currentMission = m;
 
     document.getElementById('missionsView').classList.add('hidden');
+    document.getElementById('infrastructureView').classList.add('hidden');
+    document.getElementById('nodeEditor').classList.add('hidden');
     document.getElementById('missionDetailView').classList.remove('hidden');
+
+    // Update Nav State
+    document.getElementById('nav-infra').classList.remove('active');
+    document.getElementById('nav-missions').classList.add('active');
 
     // Populate Intel
     document.getElementById('intelTitle').textContent = m.title;

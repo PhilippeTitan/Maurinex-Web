@@ -268,8 +268,13 @@ async function openMissionDetail(id) {
     if (!m) return;
     currentActiveMission = m;
 
+    document.getElementById('homeView').classList.add('hidden');
     document.getElementById('missionsView').classList.add('hidden');
     document.getElementById('missionDetailView').classList.remove('hidden');
+
+    // Update Nav State
+    document.getElementById('nav-home').classList.remove('active');
+    document.getElementById('nav-missions').classList.add('active');
 
     // Populate Intel
     document.getElementById('intelHostName').textContent = m.hoster;
