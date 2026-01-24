@@ -1,3 +1,10 @@
+// Hoster Studio - Management Logic
+
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('Hoster Studio Online.');
+  loadOwnedChannels();
+});
+
 let ownedChannelsData = [];
 let currentSelectedChannel = null;
 let connectedPlatforms = [];
@@ -14,7 +21,7 @@ async function loadOwnedChannels() {
 
         if (data.success) {
             ownedChannelsData = data.channels;
-            renderSidebarChannels(data.channels);
+            renderMainChannelsGrid(data.channels);
         }
         if (window.hideGlobalLoader) window.hideGlobalLoader();
     } catch (err) {
@@ -23,54 +30,44 @@ async function loadOwnedChannels() {
     }
 }
 
-function renderSidebarChannels(channels) {
-    const list = document.getElementById('sidebarChannelsList');
-    if (!list) return;
+function renderMainChannelsGrid(channels) {
+    const grid = document.getElementById('mainChannelsGrid');
+    if (!grid) return;
 
     if (!channels || channels.length === 0) {
-        list.innerHTML = '<div class="sidebar-list-empty">No channels linked</div>';
+        grid.innerHTML = '<div class="no-channels-msg" style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active channels. Click "+ ADD NODE" to begin.</div>';
         return;
     }
 
-    list.innerHTML = '';
+    grid.innerHTML = '';
     channels.forEach(chan => {
-        const item = document.createElement('div');
-        item.className = 'sidebar-host-item'; // Use the class from CSS if defined, or style inline
-        item.style.cssText = "display:flex; align-items:center; gap:1rem; padding:0.6rem 1.5rem; color:var(--studio-text-dim); cursor:pointer; transition:0.2s; font-size:0.85rem; font-weight:500;";
-        item.onclick = () => selectChannelForWork(chan.id);
+        const card = document.createElement('div');
+        card.className = 'host-channel-card';
+        card.onclick = () => selectChannelForWork(chan.id);
         
-        const avatar = chan.platforms && chan.platforms.length > 0 ? 
-            `<img src="https://www.google.com/s2/favicons?domain=${new URL(chan.platforms[0].url).hostname}&sz=64" style="width:100%; height:100%;">` : 
-            chan.name.charAt(0).toUpperCase();
+        let iconHtml = chan.name.charAt(0).toUpperCase();
+        if (chan.platforms && chan.platforms.length > 0) {
+            try {
+                const domain = new URL(chan.platforms[0].url).hostname;
+                iconHtml = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64">`;
+            } catch(e) {}
+        }
 
-        item.innerHTML = `
-            <div style="width:24px; height:24px; border-radius:50%; background:var(--studio-border); display:flex; align-items:center; justify-content:center; font-size:0.6rem; font-weight:900; color:var(--studio-accent); overflow:hidden;">
-                ${avatar}
+        const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
+
+        card.innerHTML = `
+            <div class="host-card-main">
+                <div class="host-card-icon">${iconHtml}</div>
+                <div class="host-card-name">${chan.name}</div>
             </div>
-            <div class="sidebar-host-name">${chan.name}</div>
+            <div class="host-card-meta">
+                <span>Reach: <span class="val">${formatCount(totalReach)}</span></span>
+                <span>Rate: <span class="val">$${Math.round(chan.price || 0)}</span></span>
+            </div>
         `;
-        list.appendChild(item);
+        grid.appendChild(card);
     });
 }
-
-window.createNewVirginChannel = () => {
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    const user = auth?.user || {};
-    
-    // Create a dummy channel object
-    const newChan = {
-        id: null,
-        name: user.username || "New Channel Node",
-        price: 25,
-        duration: 30,
-        unit: 'min',
-        platforms: [],
-        slots: []
-    };
-
-    ownedChannelsData.push(newChan); // Temporary add to local list
-    selectChannelForWork(null, newChan);
-};
 
 function selectChannelForWork(id, directData = null) {
     const chan = directData || ownedChannelsData.find(c => c.id === id);
@@ -79,19 +76,18 @@ function selectChannelForWork(id, directData = null) {
     currentSelectedChannel = chan;
     connectedPlatforms = chan.platforms || [];
 
-    // Toggle Workspace
-    document.getElementById('emptyState').style.display = 'none';
+    // Switch View
+    document.getElementById('infrastructureView').style.display = 'none';
     document.getElementById('nodeEditor').style.display = 'block';
 
     // Populate Identity
     document.getElementById('workspaceNodeName').textContent = chan.name;
     const iconBox = document.getElementById('workspaceNodeIcon');
-    
     if (chan.platforms && chan.platforms.length > 0) {
         try {
             const domain = new URL(chan.platforms[0].url).hostname;
             iconBox.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:60%; height:60%; opacity:0.9;">`;
-        } catch(e) { iconBox.textContent = chan.name.charAt(0).toUpperCase(); }
+        } catch(e) { iconBox.innerHTML = chan.name.charAt(0).toUpperCase(); }
     } else {
         iconBox.innerHTML = chan.name.charAt(0).toUpperCase();
     }
@@ -106,20 +102,41 @@ function selectChannelForWork(id, directData = null) {
     generateEditableScheduler(chan.slots);
 }
 
+function showInfrastructureGrid() {
+    document.getElementById('nodeEditor').style.display = 'none';
+    document.getElementById('infrastructureView').style.display = 'block';
+    renderMainChannelsGrid(ownedChannelsData);
+}
+
+window.createNewVirginChannel = () => {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const user = auth?.user || {};
+    
+    const newChan = {
+        id: null,
+        name: user.username || "New Node",
+        price: 25,
+        duration: 30,
+        unit: 'min',
+        platforms: [],
+        slots: []
+    };
+
+    selectChannelForWork(null, newChan);
+};
+
+// --- Platform & Scheduler helpers ---
 function renderPlatformGrid() {
     const grid = document.getElementById('platformsCompactGrid');
     if (!grid) return;
     grid.innerHTML = '';
-    
-    connectedPlatforms.forEach((p, idx) => {
+    connectedPlatforms.forEach(p => {
         const slot = document.createElement('div');
         slot.className = 'platform-slot filled';
         const domain = new URL(p.url).hostname;
-        slot.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:24px; height:24px;">`;
+        slot.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:24px;">`;
         grid.appendChild(slot);
     });
-
-    // Empty slots up to 4
     for (let i = connectedPlatforms.length; i < 4; i++) {
         const slot = document.createElement('div');
         slot.className = 'platform-slot empty';
@@ -129,27 +146,20 @@ function renderPlatformGrid() {
     }
 }
 
-// --- Scheduler Port ---
 let currentTargetDayColumn = null;
-
 function generateEditableScheduler(existingSlots = null) {
   const grid = document.getElementById('editableSchedulerGrid');
   if (!grid) return;
   grid.innerHTML = '';
-  
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  
-  days.forEach(day => {
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(day => {
     const col = document.createElement('div');
     col.className = 'calendar-day-column';
     col.id = `col-${day}`;
-    
     const addBtn = document.createElement('button');
     addBtn.className = 'add-slot-btn';
     addBtn.innerHTML = '+';
     addBtn.onclick = () => openAddSlot(day);
     col.appendChild(addBtn);
-
     if (existingSlots) {
         existingSlots.filter(s => s.day === day).forEach(s => {
             renderSlotElement(col, s.start, s.end, s.status);
@@ -190,31 +200,17 @@ function closeModal(id) {
     document.getElementById(id).classList.remove('active');
 }
 
-// --- Platform Connector Logic ---
 let currentExtractedPlatform = null;
-
-function openQuickConnector() {
-    document.getElementById('quickConnectorModal').classList.add('active');
-}
-
+function openQuickConnector() { document.getElementById('quickConnectorModal').classList.add('active'); }
 function switchQuickTab(platform) {
-    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.platform === platform);
-    });
-    document.querySelectorAll('.connector-input-section').forEach(section => {
-        section.style.display = section.id === `quick-input-${platform}` ? 'block' : 'none';
-    });
+    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => btn.classList.toggle('active', btn.dataset.platform === platform));
+    document.querySelectorAll('.connector-input-section').forEach(section => section.style.display = section.id === `quick-input-${platform}` ? 'block' : 'none');
 }
 
 async function quickExtract(platformType) {
     const urlInput = document.getElementById(`quick-url-${platformType}`);
     const url = urlInput?.value.trim();
     if (!url) return alert('Please enter a valid URL');
-
-    const extractBtn = urlInput.parentElement.querySelector('button');
-    extractBtn.disabled = true;
-    extractBtn.textContent = '...';
-
     try {
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         const res = await fetch('/.netlify/functions/extract-social-info', {
@@ -226,39 +222,20 @@ async function quickExtract(platformType) {
         if (data.success) {
             currentExtractedPlatform = { ...data.channel, platform: platformType, url, verified: true };
             renderQuickPreview(currentExtractedPlatform);
-        } else {
-            alert('Extraction failed: ' + data.message);
-        }
-    } catch (err) {
-        console.error(err);
-    } finally {
-        extractBtn.disabled = false;
-        extractBtn.textContent = 'Scan';
-    }
+        } else { alert('Extraction failed: ' + data.message); }
+    } catch (err) { console.error(err); }
 }
 
 function renderQuickPreview(p) {
     const preview = document.getElementById('quickPreview');
-    preview.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
-            <img src="${p.thumbnail}" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ffd700;">
-            <div style="flex: 1; text-align: left;">
-                <div style="font-weight: 800; font-size: 0.85rem; color: #fff;">${p.title}</div>
-                <div style="font-size: 0.7rem; color: #71717a;">${p.subCount} Followers</div>
-            </div>
-            <div style="color: #22c55e; font-weight: 900; font-size: 0.7rem;">VERIFIED</div>
-        </div>
-    `;
+    preview.innerHTML = `<div style="display:flex; align-items:center; gap:1rem; width:100%;"><img src="${p.thumbnail}" style="width:40px; height:40px; border-radius:50%; border:2px solid #ffd700;"><div style="flex:1; text-align:left;"><div style="font-weight:800; font-size:0.85rem; color:#fff;">${p.title}</div><div style="font-size:0.7rem; color:#71717a;">${p.subCount} Followers</div></div><div style="color:#22c55e; font-weight:900; font-size:0.7rem;">VERIFIED</div></div>`;
 }
 
 function confirmQuickAdd() {
     if (!currentExtractedPlatform) return alert('Scan a platform first');
-    
-    // Add to local array
     const existing = connectedPlatforms.findIndex(pl => pl.platform === currentExtractedPlatform.platform);
     if (existing >= 0) connectedPlatforms[existing] = currentExtractedPlatform;
     else connectedPlatforms.push(currentExtractedPlatform);
-
     renderPlatformGrid();
     closeModal('quickConnectorModal');
 }
@@ -268,7 +245,6 @@ async function saveHosterConfig() {
     const submitBtn = document.querySelector('.primary-gold-btn');
     submitBtn.disabled = true;
     submitBtn.textContent = 'COMMITTING...';
-
     const channelData = {
         id: currentSelectedChannel.id,
         name: currentSelectedChannel.name,
@@ -283,7 +259,6 @@ async function saveHosterConfig() {
             status: box.classList.contains('available') ? 'available' : (box.classList.contains('rented') ? 'rented' : 'private')
         }))
     };
-
     try {
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         const res = await fetch('/.netlify/functions/save-channel', {
@@ -292,17 +267,18 @@ async function saveHosterConfig() {
             body: JSON.stringify(channelData)
         });
         const data = await res.json();
-        if (data.success) {
-            alert('Node configuration synchronized.');
-            location.reload();
-        }
-    } catch (err) {
-        console.error(err);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'COMMIT CONFIGURATION';
-    }
+        if (data.success) { alert('Node configuration synchronized.'); location.reload(); }
+    } catch (err) { console.error(err); submitBtn.disabled = false; submitBtn.textContent = 'COMMIT CONFIGURATION'; }
 }
 
+function formatCount(num) {
+    if (!num) return '0';
+    if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+    if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+    return num.toString();
+}
+
+window.showInfrastructureGrid = showInfrastructureGrid;
 window.selectChannelForWork = selectChannelForWork;
 window.saveHosterConfig = saveHosterConfig;
 window.closeModal = closeModal;

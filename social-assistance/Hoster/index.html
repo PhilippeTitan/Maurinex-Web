@@ -44,26 +44,40 @@
                 
                 <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
 
-                <div class="sidebar-section-header" style="display: flex; justify-content: space-between; align-items: center;">
-                    <span>My Channels</span>
-                    <button class="action-btn-mini" onclick="createNewVirginChannel()" title="Create New Channel Node">+</button>
-                </div>
-                <div id="sidebarChannelsList" class="sidebar-host-list">
-                    <div class="sidebar-list-empty">Loading...</div>
+                <div class="nav-item active" onclick="showInfrastructureGrid()">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-label">Infrastructure</span>
                 </div>
 
-                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
-
-                <div class="nav-item active">
+                <div class="nav-item" onclick="window.location.href='/profile/'">
                     <span class="nav-icon">👤</span>
-                    <span class="nav-label">Studio</span>
+                    <span class="nav-label">Profile</span>
                 </div>
             </nav>
         </aside>
 
         <!-- MAIN WORKSPACE -->
         <main class="main-content">
-            <div id="nodeEditor" class="node-editor-workspace" style="display: none;">
+            <!-- VIEW: Infrastructure Grid -->
+            <div id="infrastructureView" class="studio-view">
+                <div class="section-header-studio">
+                    <div class="header-text">
+                        <h1>My Channels</h1>
+                        <p>Manage and promote your active infrastructure nodes.</p>
+                    </div>
+                    <button class="primary-gold-btn compact" onclick="createNewVirginChannel()">+ ADD NODE</button>
+                </div>
+
+                <div class="channels-grid-studio" id="mainChannelsGrid">
+                    <!-- Dynamic Grid Cards -->
+                </div>
+            </div>
+
+            <!-- VIEW: Node Editor -->
+            <div id="nodeEditor" class="studio-view" style="display: none;">
+                <div class="editor-top-nav">
+                    <button class="back-btn" onclick="showInfrastructureGrid()">← Back to Grid</button>
+                </div>
                 <!-- Workspace Header: Identity -->
                 <header class="workspace-header">
                     <div class="avatar-hexagon-wrapper large">
