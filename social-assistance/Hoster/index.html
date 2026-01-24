@@ -173,12 +173,12 @@
             </div>
             <div class="slot-config-form" style="display:grid; gap:1.5rem; margin-top:2rem;">
                 <div class="form-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-                    <div class="input-group-v2"><label>Start</label><input type="time" id="slotStartTime" value="09:00"></div>
-                    <div class="input-group-v2"><label>End</label><input type="time" id="slotEndTime" value="11:00"></div>
+                    <div class="input-group-v2"><label for="slotStartTime">Start</label><input type="time" id="slotStartTime" value="09:00" title="Start Time"></div>
+                    <div class="input-group-v2"><label for="slotEndTime">End</label><input type="time" id="slotEndTime" value="11:00" title="End Time"></div>
                 </div>
                 <div class="input-group-v2">
-                    <label>Status</label>
-                    <select id="slotStatus">
+                    <label for="slotStatus">Status</label>
+                    <select id="slotStatus" title="Time Slot Status">
                         <option value="available">Free (Rentable)</option>
                         <option value="private">Private (Blocked)</option>
                     </select>
@@ -190,25 +190,25 @@
 
     <div id="quickConnectorModal" class="modal-overlay">
         <div class="modal-card studio-card compact-modal">
-            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')" aria-label="Close Modal">×</button>
             <div class="setup-header">
                 <h2>Connect Platforms</h2>
             </div>
             <div class="connector-quick-tabs" style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:1.5rem;">
-                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
-                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" style="width:24px;">
+                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')" title="YouTube">
+                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" style="width:24px;" alt="YouTube Icon">
                     <div class="stage-dot" id="dot-youtube"></div>
                 </button>
-                <button data-platform="twitch" onclick="switchQuickTab('twitch')">
-                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" style="width:24px;">
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')" title="Twitch">
+                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" style="width:24px;" alt="Twitch Icon">
                     <div class="stage-dot" id="dot-twitch"></div>
                 </button>
-                <button data-platform="facebook" onclick="switchQuickTab('facebook')">
-                    <img src="https://www.facebook.com/favicon.ico" style="width:24px;">
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')" title="Facebook">
+                    <img src="https://www.facebook.com/favicon.ico" style="width:24px;" alt="Facebook Icon">
                     <div class="stage-dot" id="dot-facebook"></div>
                 </button>
-                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
-                    <img src="https://www.tiktok.com/favicon.ico" style="width:24px;">
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')" title="TikTok">
+                    <img src="https://www.tiktok.com/favicon.ico" style="width:24px;" alt="TikTok Icon">
                     <div class="stage-dot" id="dot-tiktok"></div>
                 </button>
             </div>
@@ -216,25 +216,25 @@
             <!-- Input Sections -->
             <div class="connector-input-section active" id="quick-input-youtube">
                 <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="YouTube Channel URL" id="quick-url-youtube" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <input type="text" placeholder="YouTube Channel URL" id="quick-url-youtube" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="YouTube Channel URL">
                     <button class="action-btn-mini" onclick="quickExtract('youtube')">Scan</button>
                 </div>
             </div>
             <div class="connector-input-section" id="quick-input-twitch" style="display:none;">
                 <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="Twitch URL" id="quick-url-twitch" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <input type="text" placeholder="Twitch URL" id="quick-url-twitch" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="Twitch URL">
                     <button class="action-btn-mini" onclick="quickExtract('twitch')">Scan</button>
                 </div>
             </div>
             <div class="connector-input-section" id="quick-input-facebook" style="display:none;">
                 <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="Facebook Profile URL" id="quick-url-facebook" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <input type="text" placeholder="Facebook Profile URL" id="quick-url-facebook" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="Facebook URL">
                     <button class="action-btn-mini" onclick="quickExtract('facebook')">Scan</button>
                 </div>
             </div>
             <div class="connector-input-section" id="quick-input-tiktok" style="display:none;">
                 <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="TikTok URL" id="quick-url-tiktok" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;">
+                    <input type="text" placeholder="TikTok URL" id="quick-url-tiktok" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="TikTok URL">
                     <button class="action-btn-mini" onclick="quickExtract('tiktok')">Scan</button>
                 </div>
             </div>

@@ -159,6 +159,29 @@ body.page-hoster.studio-layout::before { display: none !important; }
     font-size: 0.75rem;
 }
 
+.action-btn-mini {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid var(--studio-accent);
+    color: var(--studio-accent);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.action-btn-mini:hover {
+    background: var(--studio-accent);
+    color: #000;
+}
+
+.action-btn-mini:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 /* Infrastructure Grid */
 .channels-grid-studio {
     display: grid;
