@@ -106,16 +106,26 @@ window.handleSearch = (query) => {
     applyFilters();
 };
 
+// Global click handler for the search hex-button
+document.addEventListener('DOMContentLoaded', () => {
+    const searchBtn = document.querySelector('.hex-search-btn');
+    const searchInput = document.getElementById('nodeSearch');
+    
+    if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', () => {
+            window.handleSearch(searchInput.value);
+        });
+    }
+});
+
 function applyFilters() {
     let filtered = allChannelsData;
 
-    // 1. Text Search (Name, Owner, Tags, Platforms)
+    // 1. Text Search (Primary: Name & Owner Username)
     if (currentSearchQuery) {
         filtered = filtered.filter(chan => 
             chan.name.toLowerCase().includes(currentSearchQuery) ||
-            chan.owner.username.toLowerCase().includes(currentSearchQuery) ||
-            (chan.tags || []).some(t => t.toLowerCase().includes(currentSearchQuery)) ||
-            (chan.platforms || []).some(p => p.title && p.title.toLowerCase().includes(currentSearchQuery))
+            chan.owner.username.toLowerCase().includes(currentSearchQuery)
         );
     }
 
