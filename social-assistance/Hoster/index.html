@@ -44,7 +44,10 @@
                 
                 <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
 
-                <div class="sidebar-section-header">My Channels</div>
+                <div class="sidebar-section-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>My Channels</span>
+                    <button class="action-btn-mini" onclick="createNewVirginChannel()" title="Create New Channel Node">+</button>
+                </div>
                 <div id="sidebarChannelsList" class="sidebar-host-list">
                     <div class="sidebar-list-empty">Loading...</div>
                 </div>

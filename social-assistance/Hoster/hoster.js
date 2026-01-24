@@ -53,8 +53,27 @@ function renderSidebarChannels(channels) {
     });
 }
 
-function selectChannelForWork(id) {
-    const chan = ownedChannelsData.find(c => c.id === id);
+window.createNewVirginChannel = () => {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const user = auth?.user || {};
+    
+    // Create a dummy channel object
+    const newChan = {
+        id: null,
+        name: user.username || "New Channel Node",
+        price: 25,
+        duration: 30,
+        unit: 'min',
+        platforms: [],
+        slots: []
+    };
+
+    ownedChannelsData.push(newChan); // Temporary add to local list
+    selectChannelForWork(null, newChan);
+};
+
+function selectChannelForWork(id, directData = null) {
+    const chan = directData || ownedChannelsData.find(c => c.id === id);
     if (!chan) return;
 
     currentSelectedChannel = chan;
@@ -67,11 +86,14 @@ function selectChannelForWork(id) {
     // Populate Identity
     document.getElementById('workspaceNodeName').textContent = chan.name;
     const iconBox = document.getElementById('workspaceNodeIcon');
+    
     if (chan.platforms && chan.platforms.length > 0) {
-        const domain = new URL(chan.platforms[0].url).hostname;
-        iconBox.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:60%; height:60%; opacity:0.9;">`;
+        try {
+            const domain = new URL(chan.platforms[0].url).hostname;
+            iconBox.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" style="width:60%; height:60%; opacity:0.9;">`;
+        } catch(e) { iconBox.textContent = chan.name.charAt(0).toUpperCase(); }
     } else {
-        iconBox.textContent = chan.name.charAt(0).toUpperCase();
+        iconBox.innerHTML = chan.name.charAt(0).toUpperCase();
     }
 
     // Populate Rate
