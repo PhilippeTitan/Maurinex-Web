@@ -295,6 +295,15 @@
                         <label>Description</label>
                         <textarea id="missionDesc" class="input-studio" rows="3" placeholder="Define operational objectives..." required></textarea>
                     </div>
+                    <div class="input-group-studio">
+                        <label>Mission Horizon (Duration)</label>
+                        <select id="missionDuration" class="input-studio" required>
+                            <option value="Single Session">Single Session (1 Week)</option>
+                            <option value="Standard Cycle">Standard Cycle (4 Weeks)</option>
+                            <option value="Extended Uplink">Extended Uplink (3 Months)</option>
+                            <option value="Indefinite">Indefinite (Ongoing)</option>
+                        </select>
+                    </div>
                 </div>
                 <button type="submit" class="primary-gold-btn">REVIEW STRATEGIC OFFER →</button>
             </form>
@@ -307,23 +316,27 @@
             <div class="setup-header">
                 <button class="back-stage-btn" onclick="backToStep2()">← PREVIOUS STAGE</button>
                 <span class="step-indicator">Operational Protocol: Stage 3</span>
-                <h2>Financial Uplink Finalization</h2>
+                <h2>Financial & Legal Finalization</h2>
                 <p>Authorize dispatch for <span id="finalSlotCount">0</span> windows.</p>
             </div>
 
-            <div class="offer-review-box" style="background:rgba(0,0,0,0.3); padding:1.5rem; border-radius:12px; border:1px solid var(--studio-border); margin-bottom:1.5rem;">
+            <div class="offer-review-box" style="background:rgba(0,0,0,0.3); padding:1.5rem; border-radius:12px; border:1px solid var(--studio-border); margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid #222; padding-bottom:0.5rem;">
                     <span style="color:var(--studio-text-dim); font-size:0.6rem; font-weight:800; text-transform:uppercase;">Standard Rate</span>
                     <span id="standardPriceDisplay" style="font-weight:800; color:#fff;">$0</span>
                 </div>
                 <div class="input-group-studio">
                     <label>Strategic Counter-Offer ($)</label>
-                    <input type="number" id="counterOfferInput" class="input-studio" style="font-size:1.5rem; font-weight:900; color:var(--studio-accent); border-color:var(--studio-accent); border-width:2px; height:auto;">
-                    <p style="font-size:0.65rem; color:var(--studio-text-dim); margin-top:0.5rem; font-style:italic;">Adjust the valuation to initiate negotiation protocol with the hoster.</p>
+                    <input type="number" id="counterOfferInput" class="input-studio" style="font-size:1.2rem; font-weight:900; color:var(--studio-accent); border-color:var(--studio-accent); border-width:2px; height:auto;">
                 </div>
             </div>
 
-            <button class="primary-gold-btn" onclick="submitMissionRequest()">AUTHORIZE DISPATCH</button>
+            <div class="contract-preview-box" style="font-size: 0.65rem; color: #888; background: rgba(255,215,0,0.02); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,215,0,0.1); margin-bottom: 1.5rem; line-height: 1.4;">
+                <strong style="color: var(--studio-accent); display: block; margin-bottom: 0.5rem; text-transform: uppercase;">Neural Uplink Agreement</strong>
+                By authorizing this dispatch, the Hoster grants the Streamer a non-exclusive license to transmit digital content to the identified Channel Node(s). Both parties acknowledge that Maurinex acts only as the technical bridge and that content must adhere to platform-specific guidelines. Uplink is binding for the selected Horizon.
+            </div>
+
+            <button class="primary-gold-btn" onclick="submitMissionRequest()">AUTHORIZE DISPATCH & SIGN</button>
         </div>
     </div>
 

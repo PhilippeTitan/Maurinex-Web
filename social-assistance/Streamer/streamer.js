@@ -290,7 +290,21 @@ async function openMissionDetail(id) {
         const slotsText = m.slots && m.slots.length > 0 
             ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
             : 'No windows defined';
-        intelDesc.innerHTML = `<div style="color:var(--studio-accent); margin-bottom:1rem; font-weight:800;">Windows: ${slotsText}</div>` + m.description;
+        
+        const durationText = m.duration || '1 Week';
+        
+        intelDesc.innerHTML = `
+            <div style="margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Mission Horizon</div>
+                <div style="color:var(--studio-accent); font-weight:800;">${durationText}</div>
+            </div>
+            <div style="margin-bottom:1rem;">
+                <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Allocated Windows</div>
+                <div style="color:#fff; font-weight:600; font-size:0.75rem;">${slotsText}</div>
+            </div>
+            <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Operational description</div>
+            <div style="color:#ccc; font-size:0.8rem; line-height:1.5;">${m.description}</div>
+        `;
     }
 
     renderMessages();
@@ -594,6 +608,7 @@ window.goToStep3 = () => {
     currentMissionRequest.title = document.getElementById('missionTitle').value;
     currentMissionRequest.category = document.getElementById('missionCategory').value;
     currentMissionRequest.description = document.getElementById('missionDesc').value;
+    currentMissionRequest.duration = document.getElementById('missionDuration').value;
 
     // Transition
     document.getElementById('requestStep2Modal').classList.remove('active');
@@ -624,6 +639,7 @@ window.submitMissionRequest = async () => {
   currentMissionRequest.title = document.getElementById('missionTitle').value;
   currentMissionRequest.category = document.getElementById('missionCategory').value;
   currentMissionRequest.description = document.getElementById('missionDesc').value;
+  currentMissionRequest.duration = document.getElementById('missionDuration').value;
   
   const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
   if (!auth || !auth.token) {

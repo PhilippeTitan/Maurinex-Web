@@ -340,12 +340,24 @@ window.openMissionDetail = (id) => {
     document.getElementById('intelStreamer').textContent = `@${m.streamer}`;
     document.getElementById('intelPrice').textContent = `$${Math.round(m.price)}`;
     
-    // Display Slots
+    // Display Slots & Duration
     const slotsText = m.slots && m.slots.length > 0 
         ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
         : 'No windows defined';
     document.getElementById('intelSlots').textContent = slotsText;
-    document.getElementById('intelDesc').textContent = m.description;
+    
+    const intelDesc = document.getElementById('intelDesc');
+    if (intelDesc) {
+        const durationText = m.duration || '1 Week';
+        intelDesc.innerHTML = `
+            <div style="margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Mission Horizon</div>
+                <div style="color:var(--studio-accent); font-weight:800;">${durationText}</div>
+            </div>
+            <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.25rem;">Operational description</div>
+            <div style="color:#ccc; font-size:0.8rem; line-height:1.5;">${m.description}</div>
+        `;
+    }
 
     // Render Messages
     renderMessages();
@@ -513,9 +525,10 @@ window.sendQuickMsg = (text) => {
 
 window.acceptMission = () => {
     if (!currentMission) return;
+    const duration = currentMission.duration || '1 Week';
     window.showNeuralDialog(
         "Authorize Handshake",
-        `Finalize contract at $${Math.round(currentMission.price)} and flip slots to RENTED?`,
+        `By authorizing this handshake for the '${duration}' horizon, you grant the Streamer a non-exclusive license to transmit digital content to your Node(s). Finalize contract at $${Math.round(currentMission.price)}?`,
         "confirm",
         async () => {
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));

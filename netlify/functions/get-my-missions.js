@@ -71,6 +71,7 @@ exports.handler = async (event) => {
             channelName: mission.channel_name,
             lastMessage: msgRes.rows[0] ? msgRes.rows[0].content : null,
             updatedAt: mission.updated_at,
+            duration: mission.contract_duration,
             slots: slotsRes.rows.map(r => ({
                 day: r.day_of_week,
                 start: r.start_time.slice(0, 5),

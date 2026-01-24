@@ -25,7 +25,7 @@ exports.handler = async (event) => {
     const decoded = jwt.verify(token, JWT_SECRET);
     const streamerId = decoded.id;
     const body = JSON.parse(event.body);
-    const { channelId, title, category, description, counterOffer, selectedSlots } = body;
+    const { channelId, title, category, description, counterOffer, selectedSlots, duration } = body;
 
     await client.connect();
     await client.query('BEGIN');
@@ -43,10 +43,10 @@ exports.handler = async (event) => {
 
     // 2. Insert Mission
     const missionRes = await client.query(`
-        INSERT INTO missions (streamer_id, hoster_id, channel_id, title, category, description, final_price, status)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, 'PENDING')
+        INSERT INTO missions (streamer_id, hoster_id, channel_id, title, category, description, final_price, status, contract_duration)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, 'PENDING', $8)
         RETURNING id
-    `, [streamerId, hosterId, channelId, title, category, description, counterOffer]);
+    `, [streamerId, hosterId, channelId, title, category, description, counterOffer, duration || '1 Week']);
     
     const missionId = missionRes.rows[0].id;
 
