@@ -42,18 +42,24 @@
     </nav>
 
     <div class="dashboard-main">
-    <!-- SIDEBAR: Navigation -->
     <aside class="sidebar">
         <nav class="sidebar-nav">
+                <div class="nav-item" onclick="window.location.href='/'">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-label">Return to Hub</span>
+                </div>
+
+                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+
                 <div class="nav-item" onclick="window.location.href='/social-assistance/Streamer/'">
-                    <span class="nav-icon">🏠</span>
-                    <span class="nav-label">Home</span>
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-label">Marketplace</span>
                 </div>
                 
                 <div class="sidebar-divider"></div>
 
                 <div class="nav-item active" onclick="showInfrastructureGrid()">
-                    <span class="nav-icon">📡</span>
+                    <span class="nav-icon">🔧</span>
                     <span class="nav-label">Infrastructure</span>
                 </div>
             </nav>
