@@ -80,8 +80,8 @@ function selectChannelForWork(id, directData = null) {
     connectedPlatforms = chan.platforms || [];
 
     // Switch View
-    document.getElementById('infrastructureView').style.display = 'none';
-    document.getElementById('nodeEditor').style.display = 'block';
+    document.getElementById('infrastructureView').classList.add('hidden');
+    document.getElementById('nodeEditor').classList.remove('hidden');
 
     // Update Workspace Title
     const editorTitle = document.querySelector('#nodeEditor h1');
@@ -110,8 +110,8 @@ function selectChannelForWork(id, directData = null) {
 }
 
 function showInfrastructureGrid() {
-    document.getElementById('nodeEditor').style.display = 'none';
-    document.getElementById('infrastructureView').style.display = 'block';
+    document.getElementById('nodeEditor').classList.add('hidden');
+    document.getElementById('infrastructureView').classList.remove('hidden');
     renderMainChannelsGrid(ownedChannelsData);
 }
 

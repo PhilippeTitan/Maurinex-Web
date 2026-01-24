@@ -57,7 +57,7 @@
                     <span class="nav-label">Home</span>
                 </div>
                 
-                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
+                <div class="sidebar-divider"></div>
 
                 <div class="nav-item active" onclick="showInfrastructureGrid()">
                     <span class="nav-icon">📡</span>
@@ -84,7 +84,7 @@
             </div>
 
             <!-- VIEW: Node Editor -->
-            <div id="nodeEditor" class="studio-view" style="display: none;">
+            <div id="nodeEditor" class="studio-view hidden">
                 <div class="editor-top-nav">
                     <button class="back-btn" onclick="showInfrastructureGrid()">← Back to Grid</button>
                 </div>
@@ -102,19 +102,19 @@
                                 <!-- Platform slots -->
                             </div>
 
-                            <div style="height: 1px; background: var(--studio-border); margin: 1.5rem 0;"></div>
+                            <div class="studio-divider"></div>
 
                             <!-- Rate Config -->
                             <div class="rate-config-v2">
                                 <div class="input-group-v2">
-                                    <label>Base Rate ($)</label>
-                                    <input type="number" id="cfgPrice" value="25">
+                                    <label for="cfgPrice">Base Rate ($)</label>
+                                    <input type="number" id="cfgPrice" value="25" title="Base Rate in dollars" placeholder="25">
                                 </div>
                                 <div class="input-group-v2">
-                                    <label>Duration</label>
+                                    <label for="cfgDuration">Duration</label>
                                     <div class="duration-row">
-                                        <input type="number" id="cfgDuration" value="30">
-                                        <select id="cfgUnit">
+                                        <input type="number" id="cfgDuration" value="30" title="Duration in minutes or hours" placeholder="30">
+                                        <select id="cfgUnit" title="Duration unit">
                                             <option value="min">min</option>
                                             <option value="hour">hour</option>
                                         </select>
@@ -154,7 +154,7 @@
             </div>
 
             <!-- Empty State -->
-            <div id="emptyState" class="empty-studio-state" style="display:none;">
+            <div id="emptyState" class="empty-studio-state hidden">
                 <div class="empty-icon">📡</div>
                 <h2>Node Control Offline</h2>
                 <p>Select a channel from the sidebar to initialize management uplink.</p>
@@ -171,8 +171,8 @@
                 <h2>Configure Window</h2>
                 <p>Define the airtime block for <span id="slotTargetDay" class="text-gold">...</span>.</p>
             </div>
-            <div class="slot-config-form" style="display:grid; gap:1.5rem; margin-top:2rem;">
-                <div class="form-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="slot-config-form slot-config-form-grid">
+                <div class="form-grid slot-config-grid">
                     <div class="input-group-v2"><label for="slotStartTime">Start</label><input type="time" id="slotStartTime" value="09:00" title="Start Time"></div>
                     <div class="input-group-v2"><label for="slotEndTime">End</label><input type="time" id="slotEndTime" value="11:00" title="End Time"></div>
                 </div>
@@ -199,17 +199,17 @@
             </div>
 
             <div class="connector-quick-tabs">
-                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
-                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png">
+                <button type="button" class="active" data-platform="youtube" aria-label="YouTube platform" onclick="switchQuickTab('youtube')">
+                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YouTube">
                 </button>
-                <button data-platform="twitch" onclick="switchQuickTab('twitch')">
-                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&amp;sz=64">
+                <button type="button" data-platform="twitch" aria-label="Twitch platform" onclick="switchQuickTab('twitch')">
+                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&amp;sz=64" alt="Twitch">
                 </button>
-                <button data-platform="facebook" onclick="switchQuickTab('facebook')">
-                    <img src="https://www.facebook.com/favicon.ico">
+                <button type="button" data-platform="facebook" aria-label="Facebook platform" onclick="switchQuickTab('facebook')">
+                    <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
                 </button>
-                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
-                    <img src="https://www.tiktok.com/favicon.ico">
+                <button type="button" data-platform="tiktok" aria-label="TikTok platform" onclick="switchQuickTab('tiktok')">
+                    <img src="https://www.tiktok.com/favicon.ico" alt="TikTok">
                 </button>
             </div>
 
@@ -230,9 +230,9 @@
 
             <div class="connector-input-section" id="quick-input-facebook">
                 <div class="magic-sync-container">
-                    <input type="text" id="fbLinkInput" class="form-input" placeholder="Facebook Profile URL" style="margin-bottom: 1rem; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 8px; color: #fff;">
+                    <input type="text" id="fbLinkInput" class="form-input fb-link-input" placeholder="Facebook Profile URL">
                     <div class="magic-sync-zone" id="fbSyncZone">
-                        <textarea class="magic-textarea" id="fbMagicPaste" onpaste="handleFBMagicPaste(event)"></textarea>
+                        <textarea class="magic-textarea" id="fbMagicPaste" placeholder="Paste Profile Data (Magic Sync)" onpaste="handleFBMagicPaste(event)"></textarea>
                         <p>Paste Profile Data (Magic Sync)</p>
                     </div>
                 </div>
@@ -251,7 +251,7 @@
         </div>
     </div>
 
-    <div id="hostConfigModal" style="display:none;" data-channel-id=""></div>
+    <div id="hostConfigModal" class="hidden" data-channel-id=""></div>
 
     <script src="/assets/translations/all.js" defer></script>
     <script src="/assets/js/app.js" defer></script>
