@@ -15,6 +15,7 @@ async function loadAllChannels() {
         if (data.success) {
             allChannelsData = data.channels;
             renderAllChannels(data.channels);
+            loadMyHosts(); // Sync sidebar hosts
         }
         window.hideGlobalLoader();
     } catch (err) {
@@ -102,24 +103,6 @@ window.switchStreamerView = (viewId) => {
     const homeView = document.getElementById('homeView');
     if (homeView) homeView.style.display = 'block';
 };
-
-async function loadAllChannels() {
-    try {
-        const res = await fetch('/.netlify/functions/get-all-channels');
-        const data = await res.json();
-
-        if (data.success) {
-            allChannelsData = data.channels;
-            renderAllChannels(data.channels);
-            // After loading channels, populate my hosts list in sidebar
-            loadMyHosts();
-        }
-        window.hideGlobalLoader();
-    } catch (err) {
-        console.error('Fetch error:', err);
-        window.hideGlobalLoader();
-    }
-}
 
 async function loadMyHosts() {
     const sidebarList = document.getElementById('sidebarHostsList');
