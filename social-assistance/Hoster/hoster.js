@@ -206,9 +206,21 @@ let activeMissions = [];
 let currentMission = null;
 
 async function loadMissions() {
-    // Mock data removed as decoy
-    activeMissions = [];
-    renderMissionsInbox();
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
+
+    try {
+        const res = await fetch('/.netlify/functions/get-my-missions', {
+            headers: { 'Authorization': `Bearer ${auth.token}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+            activeMissions = data.missions;
+            renderMissionsInbox();
+        }
+    } catch (err) {
+        console.error('Failed to load missions:', err);
+    }
 }
 
 function renderMissionsInbox() {
@@ -249,39 +261,69 @@ window.openMissionDetail = (id) => {
     // Populate Intel
     document.getElementById('intelTitle').textContent = m.title;
     document.getElementById('intelStreamer').textContent = `@${m.streamer}`;
-    document.getElementById('intelPrice').textContent = `$${m.price}`;
-    document.getElementById('intelSlots').textContent = `${m.slots} Slots`;
+    document.getElementById('intelPrice').textContent = `$${Math.round(m.price)}`;
+    document.getElementById('intelSlots').textContent = `Mission Active`; // Simplified for now
     document.getElementById('intelDesc').textContent = m.description;
 
     // Render Messages
     renderMessages();
 };
 
-function renderMessages() {
+async function renderMessages() {
     const container = document.getElementById('bridgeMessages');
     if (!container) return;
-    container.innerHTML = '<div class="system-msg">Uplink established. Awaiting handshake.</div>';
+    
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
 
-    currentMission.messages.forEach(msg => {
-        const div = document.createElement('div');
-        div.className = `msg-bubble ${msg.type}`;
-        div.textContent = msg.text;
-        container.appendChild(div);
-    });
-    container.scrollTop = container.scrollHeight;
+    try {
+        const res = await fetch(`/.netlify/functions/get-mission-messages?missionId=${currentMission.id}`, {
+            headers: { 'Authorization': `Bearer ${auth.token}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+            container.innerHTML = '<div class="system-msg">Uplink established. Awaiting handshake.</div>';
+            data.messages.forEach(msg => {
+                const div = document.createElement('div');
+                div.className = `msg-bubble ${msg.isMe ? 'sent' : 'received'} ${msg.type}`;
+                div.textContent = msg.content;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+    } catch (err) {
+        console.error('Failed to fetch messages:', err);
+    }
 }
 
-window.sendMessage = () => {
+window.sendMessage = async () => {
     const input = document.getElementById('chatInput');
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || !currentMission) return;
 
-    // Add to local state
-    currentMission.messages.push({ sender: 'ME', text, type: 'sent' });
-    renderMessages();
-    input.value = '';
-    
-    // Future: POST to Netlify function
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
+
+    try {
+        const res = await fetch('/.netlify/functions/send-message', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${auth.token}`
+            },
+            body: JSON.stringify({
+                missionId: currentMission.id,
+                content: text
+            })
+        });
+        const data = await res.json();
+        if (data.success) {
+            input.value = '';
+            renderMessages(); // Refresh list
+        }
+    } catch (err) {
+        console.error('Failed to send message:', err);
+    }
 };
 
 window.toggleMessagesDropdown = (e) => {

@@ -198,9 +198,21 @@ let myMissionsData = [];
 let currentActiveMission = null;
 
 async function loadMyMissions() {
-    // Mock Data removed as decoy
-    myMissionsData = [];
-    renderMyMissionsGrid();
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
+
+    try {
+        const res = await fetch('/.netlify/functions/get-my-missions', {
+            headers: { 'Authorization': `Bearer ${auth.token}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+            myMissionsData = data.missions;
+            renderMyMissionsGrid();
+        }
+    } catch (err) {
+        console.error('Failed to load missions:', err);
+    }
 }
 
 function renderMyMissionsGrid() {
@@ -231,7 +243,7 @@ function renderMyMissionsGrid() {
     });
 }
 
-function openMissionDetail(id) {
+async function openMissionDetail(id) {
     const m = myMissionsData.find(item => item.id === id);
     if (!m) return;
     currentActiveMission = m;
@@ -242,7 +254,7 @@ function openMissionDetail(id) {
     // Populate Intel
     document.getElementById('intelHostName').textContent = m.hoster;
     document.getElementById('intelHostHandle').textContent = `@${m.hoster}`;
-    document.getElementById('intelFinalPrice').textContent = `$${m.price}`;
+    document.getElementById('intelFinalPrice').textContent = `$${Math.round(m.price)}`;
     document.getElementById('intelStatus').textContent = m.status;
     document.getElementById('intelMissionTitle').textContent = m.title;
     document.getElementById('intelMissionDesc').textContent = m.description;
@@ -250,28 +262,61 @@ function openMissionDetail(id) {
     renderMessages();
 }
 
-function renderMessages() {
+async function renderMessages() {
     const container = document.getElementById('bridgeMessages');
     if (!container) return;
-    container.innerHTML = '<div class="system-msg">Uplink established. Awaiting Hoster handshake.</div>';
+    
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
 
-    currentActiveMission.messages.forEach(msg => {
-        const div = document.createElement('div');
-        div.className = `msg-bubble ${msg.type}`;
-        div.textContent = msg.text;
-        container.appendChild(div);
-    });
-    container.scrollTop = container.scrollHeight;
+    try {
+        const res = await fetch(`/.netlify/functions/get-mission-messages?missionId=${currentActiveMission.id}`, {
+            headers: { 'Authorization': `Bearer ${auth.token}` }
+        });
+        const data = await res.json();
+        if (data.success) {
+            container.innerHTML = '<div class="system-msg">Uplink established. Awaiting Hoster handshake.</div>';
+            data.messages.forEach(msg => {
+                const div = document.createElement('div');
+                div.className = `msg-bubble ${msg.isMe ? 'sent' : 'received'} ${msg.type}`;
+                div.textContent = msg.content;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+    } catch (err) {
+        console.error('Failed to fetch messages:', err);
+    }
 }
 
-window.sendMessage = () => {
+window.sendMessage = async () => {
     const input = document.getElementById('chatInput');
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || !currentActiveMission) return;
 
-    currentActiveMission.messages.push({ sender: 'ME', text, type: 'sent' });
-    renderMessages();
-    input.value = '';
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    if (!auth || !auth.token) return;
+
+    try {
+        const res = await fetch('/.netlify/functions/send-message', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${auth.token}`
+            },
+            body: JSON.stringify({
+                missionId: currentActiveMission.id,
+                content: text
+            })
+        });
+        const data = await res.json();
+        if (data.success) {
+            input.value = '';
+            renderMessages(); // Refresh list
+        }
+    } catch (err) {
+        console.error('Failed to send message:', err);
+    }
 };
 
 window.toggleMessagesDropdown = (e) => {
@@ -532,16 +577,60 @@ window.backToStep2 = () => {
     document.getElementById('requestStep2Modal').classList.add('active');
 };
 
-window.submitMissionRequest = () => {
+window.submitMissionRequest = async () => {
   currentMissionRequest.counterOffer = document.getElementById('counterOfferInput').value;
+  currentMissionRequest.title = document.getElementById('missionTitle').value;
+  currentMissionRequest.category = document.getElementById('missionCategory').value;
+  currentMissionRequest.description = document.getElementById('missionDesc').value;
   
-  console.log("FINAL MISSION DISPATCH:", currentMissionRequest);
-  window.showNeuralDialog(
-      "Mission Dispatched",
-      "Uplink established with hoster. Awaiting approval for handshake.",
-      "alert",
-      () => window.closeModal('requestStep3Modal')
-  );
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+  if (!auth || !auth.token) {
+      alert('You must be logged in to dispatch a mission.');
+      return;
+  }
+
+  const submitBtn = document.querySelector('#requestStep3Modal .primary-gold-btn');
+  if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'DISPATCHING...';
+  }
+
+  try {
+      const res = await fetch('/.netlify/functions/create-mission', {
+          method: 'POST',
+          headers: { 
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${auth.token}`
+          },
+          body: JSON.stringify(currentMissionRequest)
+      });
+
+      const data = await res.json();
+      if (data.success) {
+          window.showNeuralDialog(
+              "Mission Dispatched",
+              "Uplink established with hoster. Awaiting approval for handshake.",
+              "alert",
+              () => {
+                  window.closeModal('requestStep3Modal');
+                  window.switchStreamerView('missions');
+              }
+          );
+      } else {
+          window.showNeuralDialog("Dispatch Failure", "Error: " + data.message);
+          if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'INITIALIZE HANDSHAKE';
+          }
+      }
+  } catch (err) {
+      console.error('Dispatch error:', err);
+      window.showNeuralDialog("Critical Error", "Neural uplink timed out during dispatch.");
+      if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'INITIALIZE HANDSHAKE';
+      }
+  }
 };
 
 // Dynamic Socials
