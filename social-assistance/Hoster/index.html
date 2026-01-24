@@ -189,61 +189,65 @@
     </div>
 
     <div id="quickConnectorModal" class="modal-overlay">
-        <div class="modal-card studio-card compact-modal">
-            <button class="modal-close" onclick="closeModal('quickConnectorModal')" aria-label="Close Modal">×</button>
+        <div class="modal-card studio-card connector-modal">
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            
             <div class="setup-header">
-                <h2>Connect Platforms</h2>
+                <span class="step-indicator">Infrastructure Link</span>
+                <h2>Connect Platform</h2>
+                <p>Verify your reach metrics to initialize node.</p>
             </div>
-            <div class="connector-quick-tabs" style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-bottom:1.5rem;">
-                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')" title="YouTube">
-                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" style="width:24px;" alt="YouTube Icon">
-                    <div class="stage-dot" id="dot-youtube"></div>
+
+            <div class="connector-quick-tabs">
+                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
+                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png">
                 </button>
-                <button data-platform="twitch" onclick="switchQuickTab('twitch')" title="Twitch">
-                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" style="width:24px;" alt="Twitch Icon">
-                    <div class="stage-dot" id="dot-twitch"></div>
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')">
+                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&amp;sz=64">
                 </button>
-                <button data-platform="facebook" onclick="switchQuickTab('facebook')" title="Facebook">
-                    <img src="https://www.facebook.com/favicon.ico" style="width:24px;" alt="Facebook Icon">
-                    <div class="stage-dot" id="dot-facebook"></div>
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')">
+                    <img src="https://www.facebook.com/favicon.ico">
                 </button>
-                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')" title="TikTok">
-                    <img src="https://www.tiktok.com/favicon.ico" style="width:24px;" alt="TikTok Icon">
-                    <div class="stage-dot" id="dot-tiktok"></div>
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
+                    <img src="https://www.tiktok.com/favicon.ico">
                 </button>
             </div>
 
             <!-- Input Sections -->
             <div class="connector-input-section active" id="quick-input-youtube">
-                <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="YouTube Channel URL" id="quick-url-youtube" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="YouTube Channel URL">
-                    <button class="action-btn-mini" onclick="quickExtract('youtube')">Scan</button>
-                </div>
-            </div>
-            <div class="connector-input-section" id="quick-input-twitch" style="display:none;">
-                <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="Twitch URL" id="quick-url-twitch" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="Twitch URL">
-                    <button class="action-btn-mini" onclick="quickExtract('twitch')">Scan</button>
-                </div>
-            </div>
-            <div class="connector-input-section" id="quick-input-facebook" style="display:none;">
-                <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="Facebook Profile URL" id="quick-url-facebook" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="Facebook URL">
-                    <button class="action-btn-mini" onclick="quickExtract('facebook')">Scan</button>
-                </div>
-            </div>
-            <div class="connector-input-section" id="quick-input-tiktok" style="display:none;">
-                <div style="display:flex; gap:0.5rem;">
-                    <input type="text" placeholder="TikTok URL" id="quick-url-tiktok" style="flex:1; background:#0a0a0a; border:1px solid #3f3f3f; padding:0.8rem; border-radius:8px; color:#fff;" title="TikTok URL">
-                    <button class="action-btn-mini" onclick="quickExtract('tiktok')">Scan</button>
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="https://youtube.com/@channel" id="quick-url-youtube">
+                    <button class="connector-extract-btn" onclick="quickExtract('youtube')">Scan</button>
                 </div>
             </div>
 
-            <div id="quickPreview" style="margin-top:1.5rem; background:rgba(255,215,0,0.02); border:1px solid rgba(255,215,0,0.1); border-radius:12px; padding:1.25rem; min-height:80px; display:flex; align-items:center; justify-content:center; color:#71717a; font-size:0.75rem;">
-                Scan a platform to see preview
+            <div class="connector-input-section" id="quick-input-twitch">
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="https://twitch.tv/username" id="quick-url-twitch">
+                    <button class="connector-extract-btn" onclick="quickExtract('twitch')">Scan</button>
+                </div>
             </div>
 
-            <button class="primary-gold-btn" id="confirmLinkBtn" onclick="confirmQuickAdd()">Initialize Staged Links</button>
+            <div class="connector-input-section" id="quick-input-facebook">
+                <div class="magic-sync-container">
+                    <input type="text" id="fbLinkInput" class="form-input" placeholder="Facebook Profile URL" style="margin-bottom: 1rem; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem; border-radius: 8px; color: #fff;">
+                    <div class="magic-sync-zone" id="fbSyncZone">
+                        <textarea class="magic-textarea" id="fbMagicPaste" onpaste="handleFBMagicPaste(event)"></textarea>
+                        <p>Paste Profile Data (Magic Sync)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector-input-section" id="quick-input-tiktok">
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="https://tiktok.com/@username" id="quick-url-tiktok">
+                    <button class="connector-extract-btn" onclick="quickExtract('tiktok')">Scan</button>
+                </div>
+            </div>
+
+            <div class="connector-preview-area" id="quickPreview"><div class="connector-preview-empty">Data will appear after extraction</div></div>
+
+            <button class="primary-gold-btn" onclick="confirmProfileChannelAdd()">Initialize Node</button>
         </div>
     </div>
 

@@ -309,6 +309,59 @@ function confirmQuickAdd() {
     document.querySelectorAll('.stage-dot').forEach(dot => dot.classList.remove('visible'));
 }
 
+window.confirmProfileChannelAdd = confirmQuickAdd;
+
+function handleFBMagicPaste(event) {
+    const zone = document.getElementById('fbSyncZone');
+    if (!zone) return;
+    zone.classList.add('syncing');
+    
+    const text = (event.clipboardData || window.clipboardData).getData('text');
+    
+    setTimeout(() => {
+        try {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            const followIdx = lines.findIndex(l => l.toLowerCase().match(/([0-9.,KMB]+)\s+(followers|suivis|abonnés)/i));
+            
+            let followerCount = 0;
+            let title = "Facebook User";
+
+            if (followIdx !== -1) {
+                const match = lines[followIdx].match(/([0-9.,KMB]+)/i);
+                followerCount = match ? parseAbbreviatedNumber(match[1]) : 0;
+                if (followIdx > 0) title = lines[followIdx - 1];
+            }
+            title = title.replace(/Profile photo of /i, "");
+
+            const fbLinkInput = document.getElementById('fbLinkInput');
+            const targetUrl = (fbLinkInput && fbLinkInput.value) || "https://facebook.com";
+
+            const extracted = {
+                title: title,
+                subCount: followerCount,
+                thumbnail: "https://www.facebook.com/favicon.ico",
+                platform: 'facebook',
+                url: targetUrl,
+                verified: true
+            };
+
+            stagedPlatforms['facebook'] = extracted;
+            
+            const dot = document.getElementById('dot-facebook');
+            if (dot) dot.classList.add('visible');
+
+            renderQuickPreview(extracted);
+        } catch (err) {
+            console.error(err);
+            alert("Neural sync failed.");
+        } finally {
+            zone.classList.remove('syncing');
+            const magicPasteEl = document.getElementById('fbMagicPaste');
+            if (magicPasteEl) magicPasteEl.value = '';
+        }
+    }, 800);
+}
+
 async function saveHosterConfig() {
     if (!currentSelectedChannel) return;
     const submitBtn = document.querySelector('.primary-gold-btn');
