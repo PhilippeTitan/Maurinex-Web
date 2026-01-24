@@ -189,7 +189,7 @@ function renderSlotElement(column, start, end, status) {
     const slot = document.createElement('div');
     slot.className = `time-slot-box ${status}`;
     slot.innerHTML = `
-        <button style="position:absolute; top:2px; right:2px; background:none; border:none; color:inherit; cursor:pointer; opacity:0.5;" onclick="this.parentElement.remove()">×</button>
+        <button class="remove-slot-btn" onclick="this.parentElement.remove()">×</button>
         <span class="slot-time" style="display:block; font-weight:800;">${start} - ${end}</span>
         <span class="slot-status" style="font-size:0.6rem; text-transform:uppercase;">${status}</span>
     `;

@@ -285,6 +285,29 @@ body.page-hoster.studio-layout::before { display: none !important; }
 .add-slot-btn:hover { background: rgba(255,215,0,0.05); }
 
 .time-slot-box { padding: 0.5rem; border-radius: 6px; font-size: 0.65rem; position: relative; border: 1px solid var(--studio-border); }
+
+.remove-slot-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    color: var(--studio-text-dim);
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.remove-slot-btn:hover {
+    background: #ff4b4b;
+    color: #fff;
+}
 .time-slot-box.available { background: rgba(46, 204, 113, 0.1); color: #2ecc71; border-color: rgba(46, 204, 113, 0.2); }
 .time-slot-box.private { background: rgba(255, 255, 255, 0.03); color: var(--studio-text-dim); }
 .time-slot-box.rented { background: rgba(231, 76, 60, 0.1); color: #e74c3c; border-color: rgba(231, 76, 60, 0.2); }
