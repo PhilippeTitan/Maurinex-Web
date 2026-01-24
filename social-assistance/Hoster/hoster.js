@@ -83,8 +83,11 @@ function selectChannelForWork(id, directData = null) {
     document.getElementById('infrastructureView').style.display = 'none';
     document.getElementById('nodeEditor').style.display = 'block';
 
+    // Update Workspace Title
+    const editorTitle = document.querySelector('#nodeEditor h1');
+    if (editorTitle) editorTitle.textContent = chan.name;
+
     // Populate Identity
-    document.getElementById('workspaceNodeName').textContent = chan.name;
     const sideIconBox = document.getElementById('sidebarNodeIcon');
     
     if (chan.platforms && chan.platforms.length > 0) {
