@@ -273,42 +273,20 @@
         <div class="modal-card studio-card compact-modal">
             <button class="modal-close" onclick="closeModal('requestStep2Modal')" aria-label="Close Modal">×</button>
             <div class="setup-header">
-                <button class="back-to-step1" onclick="backToStep1()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer; font-size:0.7rem; font-weight:800; margin-bottom:0.5rem; display:block;">← PREVIOUS STAGE</button>
+                <button class="back-stage-btn" onclick="backToStep1()">← PREVIOUS STAGE</button>
                 <span class="step-indicator">Operational Protocol: Stage 2</span>
                 <h2>Mission Parameter Brief</h2>
             </div>
             <form class="request-form" onsubmit="event.preventDefault(); goToStep3();">
-                <div class="form-grid-compact">
-                    <div class="input-group-studio">
-                        <label>Mission Title</label>
-                        <input type="text" id="missionTitle" class="input-studio" placeholder="e.g., Tactical Uplink" required>
-                    </div>
-                    <div class="input-group-studio">
-                        <label>Category</label>
-                        <select id="missionCategory" class="input-studio" required>
-                            <option value="gaming">Gaming</option>
-                            <option value="talk">Talk Show</option>
-                            <option value="events">Special Event</option>
-                        </select>
-                    </div>
-                    <div class="input-group-studio">
-                        <label>Description</label>
-                        <textarea id="missionDesc" class="input-studio" rows="3" placeholder="Define operational objectives..." required></textarea>
-                    </div>
-                </div>
-                <button type="submit" class="primary-gold-btn">REVIEW STRATEGIC OFFER →</button>
-            </form>
-        </div>
-    </div>
-
+...
     <div id="requestStep3Modal" class="modal-overlay">
         <div class="modal-card studio-card compact-modal">
             <button class="modal-close" onclick="closeModal('requestStep3Modal')" aria-label="Close Modal">×</button>
             <div class="setup-header">
-                <button class="back-to-step2" onclick="backToStep2()" style="background:none; border:none; color:var(--studio-accent); cursor:pointer; font-size:0.7rem; font-weight:800; margin-bottom:0.5rem; display:block;">← PREVIOUS STAGE</button>
+                <button class="back-stage-btn" onclick="backToStep2()">← PREVIOUS STAGE</button>
                 <span class="step-indicator">Operational Protocol: Stage 3</span>
                 <h2>Financial Uplink Finalization</h2>
-                <p>Review and authorize dispatch for <span id="finalSlotCount">0</span> selected windows.</p>
+                <p>Authorize dispatch for <span id="finalSlotCount">0</span> windows.</p>
             </div>
 
             <div class="offer-review-box" style="background:rgba(0,0,0,0.3); padding:1.5rem; border-radius:12px; border:1px solid var(--studio-border); margin-bottom:1.5rem;">
