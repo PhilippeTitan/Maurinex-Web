@@ -55,93 +55,124 @@
             <!-- SIDEBAR: Navigation -->
 
             <aside class="sidebar">
-
                 <nav class="sidebar-nav">
-
-                    <div class="nav-item active" onclick="switchStreamerView('home')">
-
+                    <div class="nav-item active" id="nav-home" onclick="switchStreamerView('home')">
                         <span class="nav-icon">🏠</span>
-
                         <span class="nav-label">Home</span>
-
                     </div>
 
+                    <div class="nav-item" id="nav-missions" onclick="switchStreamerView('missions')">
+                        <span class="nav-icon">📨</span>
+                        <span class="nav-label">Missions</span>
+                    </div>
                     
-
                     <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
-
-    
 
                     <div class="sidebar-section-header">My Hosts</div>
-
                     <div id="sidebarHostsList" class="sidebar-host-list">
-
                         <div class="sidebar-list-empty">No active deals</div>
-
                     </div>
-
-    
 
                     <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
 
-    
-
-                                    <div class="nav-item" onclick="window.location.href='/social-assistance/Hoster/'">
-
-    
-
-                                        <span class="nav-icon">👤</span>
-
-    
-
-                                        <span class="nav-label">Studio</span>
-
-    
-
-                                    </div>
-
+                    <div class="nav-item" onclick="window.location.href='/social-assistance/Hoster/'">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-label">Studio</span>
+                    </div>
                 </nav>
-
             </aside>
 
-    
-
             <!-- MAIN WORKSPACE -->
-
             <main class="main-content">
-
                 <div id="homeView" class="streamer-view active">
-
                     <!-- Filter Chips (YouTube Style) -->
-
                     <div class="filter-chips">
-
                         <button class="chip active">All</button>
-
                         <button class="chip">Gaming</button>
-
                         <button class="chip">Talk Shows</button>
-
                         <button class="chip">IRL</button>
-
                         <button class="chip">High Reach</button>
-
                         <button class="chip">Available Now</button>
-
                     </div>
-
-    
 
                     <!-- CHANNEL GRID -->
-
                     <div class="channels-feed-grid" id="allChannelsGrid">
-
                         <!-- Cards injected by JS -->
-
                     </div>
-
                 </div>
 
+                <!-- VIEW: Missions Inbox -->
+                <div id="missionsView" class="streamer-view hidden">
+                    <div style="padding: 2rem;">
+                        <h1 style="text-align:left; margin-bottom: 1rem;">My Missions</h1>
+                        <p style="text-align:left; color: var(--studio-text-dim); margin-bottom: 2rem;">Track your sent uplink requests and active contracts.</p>
+                        
+                        <div class="missions-inbox-grid" id="myMissionsGrid">
+                            <div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">
+                                No active missions found.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: Mission Detail (Negotiation Bridge) -->
+                <div id="missionDetailView" class="streamer-view hidden">
+                    <div style="padding: 2rem;">
+                        <div class="editor-top-nav" style="margin-bottom: 2rem;">
+                            <button class="back-btn" onclick="switchStreamerView('missions')" style="background: rgba(255,255,255,0.03); border: 1px solid var(--studio-border); color: var(--studio-text-dim); padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: 700;">← Back to Missions</button>
+                        </div>
+
+                        <div class="mission-negotiation-grid">
+                            <!-- Left: Host Intel -->
+                            <div class="mission-intel-sidebar">
+                                <section class="studio-card" style="padding: 1.5rem;">
+                                    <div class="intel-header">
+                                        <div class="streamer-pfp-large" id="intelHostPFP">M</div>
+                                        <h2 id="intelHostName">Host Name</h2>
+                                        <p id="intelHostHandle">@hoster</p>
+                                    </div>
+                                    <div class="intel-stats">
+                                        <div class="intel-stat-item">
+                                            <span class="label">Contract Price</span>
+                                            <span class="value text-gold" id="intelFinalPrice">$0</span>
+                                        </div>
+                                        <div class="intel-stat-item">
+                                            <span class="label">Status</span>
+                                            <span class="value" id="intelStatus">PENDING</span>
+                                        </div>
+                                    </div>
+                                    <div class="intel-description">
+                                        <label>Mission Brief</label>
+                                        <p id="intelMissionTitle" style="font-weight: 800; color: #fff; margin-bottom: 0.5rem;"></p>
+                                        <p id="intelMissionDesc"></p>
+                                    </div>
+                                </section>
+                            </div>
+
+                            <!-- Right: Neural Bridge (Chat) -->
+                            <div class="neural-bridge-container">
+                                <div class="bridge-header">
+                                    <h3>📡 Neural Bridge (Encrypted)</h3>
+                                    <span class="status-dot"></span>
+                                </div>
+                                <div class="bridge-messages" id="bridgeMessages">
+                                    <div class="system-msg">Uplink established. Awaiting Hoster handshake.</div>
+                                </div>
+                                <div class="bridge-input-area">
+                                    <div class="quick-responses">
+                                        <button onclick="sendQuickMsg('I am ready to pay.')">Ready to Pay</button>
+                                        <button onclick="sendQuickMsg('Can we adjust the time?')">Change Time?</button>
+                                        <button onclick="sendQuickMsg('Sent the RTMP keys.')">RTMP Sent</button>
+                                    </div>
+                                    <div class="chat-input-wrapper">
+                                        <input type="text" id="chatInput" placeholder="Transmit message..." onkeydown="if(event.key==='Enter') sendMessage()">
+                                        <button class="send-btn" onclick="sendMessage()">→</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </main>
 
         </div>

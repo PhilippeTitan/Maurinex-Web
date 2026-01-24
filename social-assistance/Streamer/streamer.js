@@ -164,16 +164,121 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.switchStreamerView = (viewId) => {
-    // 1. Update Sidebar Active State (only for main items)
-    document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
-        btn.classList.remove('active');
-        const labelEl = btn.querySelector('.nav-label');
-        if (labelEl && viewId === 'home' && labelEl.textContent.toLowerCase().includes('home')) btn.classList.add('active');
-    });
+    // 1. Reset Views
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('missionsView').classList.add('hidden');
+    document.getElementById('missionDetailView').classList.add('hidden');
 
-    // Toggle main views if we add more in future, currently only homeView
-    const homeView = document.getElementById('homeView');
-    if (homeView) homeView.style.display = 'block';
+    // 2. Reset Nav
+    document.getElementById('nav-home').classList.remove('active');
+    document.getElementById('nav-missions').classList.remove('active');
+
+    // 3. Activate Target
+    if (viewId === 'home') {
+        document.getElementById('homeView').classList.remove('hidden');
+        document.getElementById('nav-home').classList.add('active');
+    } else if (viewId === 'missions') {
+        document.getElementById('missionsView').classList.remove('hidden');
+        document.getElementById('nav-missions').classList.add('active');
+        loadMyMissions();
+    }
+};
+
+let myMissionsData = [];
+let currentActiveMission = null;
+
+async function loadMyMissions() {
+    // Mock Data for Streamer (Mirror of Hoster Mock)
+    myMissionsData = [
+        {
+            id: 'm1',
+            title: 'Late Night Gaming Session',
+            hoster: 'dratomicslicer829',
+            price: 100,
+            status: 'PENDING',
+            description: 'Looping high-quality Valorant gameplay for 4 hours.',
+            messages: [
+                { sender: 'ME', text: 'Hey, I am ready to secure these slots!', type: 'sent' }
+            ]
+        }
+    ];
+    renderMyMissionsGrid();
+}
+
+function renderMyMissionsGrid() {
+    const grid = document.getElementById('myMissionsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    if (myMissionsData.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active missions found.</div>';
+        return;
+    }
+
+    myMissionsData.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'mission-request-card';
+        card.onclick = () => openMissionDetail(m.id);
+        card.innerHTML = `
+            <div class="mission-info">
+                <div style="font-weight:800; color:#fff; font-size:1.1rem;">${m.title}</div>
+                <div style="font-size:0.8rem; color:var(--studio-text-dim);">Contract with @${m.hoster}</div>
+            </div>
+            <div class="mission-meta" style="text-align:right;">
+                <div style="font-weight:900; color:var(--studio-accent);">$${m.price}</div>
+                <div style="font-size:0.6rem; color:var(--studio-text-dim); margin-top:0.5rem;">STATUS: ${m.status}</div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function openMissionDetail(id) {
+    const m = myMissionsData.find(item => item.id === id);
+    if (!m) return;
+    currentActiveMission = m;
+
+    document.getElementById('missionsView').classList.add('hidden');
+    document.getElementById('missionDetailView').classList.remove('hidden');
+
+    // Populate Intel
+    document.getElementById('intelHostName').textContent = m.hoster;
+    document.getElementById('intelHostHandle').textContent = `@${m.hoster}`;
+    document.getElementById('intelFinalPrice').textContent = `$${m.price}`;
+    document.getElementById('intelStatus').textContent = m.status;
+    document.getElementById('intelMissionTitle').textContent = m.title;
+    document.getElementById('intelMissionDesc').textContent = m.description;
+
+    renderMessages();
+}
+
+function renderMessages() {
+    const container = document.getElementById('bridgeMessages');
+    if (!container) return;
+    container.innerHTML = '<div class="system-msg">Uplink established. Awaiting Hoster handshake.</div>';
+
+    currentActiveMission.messages.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `msg-bubble ${msg.type}`;
+        div.textContent = msg.text;
+        container.appendChild(div);
+    });
+    container.scrollTop = container.scrollHeight;
+}
+
+window.sendMessage = () => {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    currentActiveMission.messages.push({ sender: 'ME', text, type: 'sent' });
+    renderMessages();
+    input.value = '';
+};
+
+window.sendQuickMsg = (text) => {
+    document.getElementById('chatInput').value = text;
+    window.sendMessage();
 };
 
 async function loadMyHosts() {
