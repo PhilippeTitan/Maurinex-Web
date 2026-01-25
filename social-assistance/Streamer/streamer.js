@@ -1,10 +1,19 @@
 // Streamer Portal - 3-Stage Booking Flow Logic
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   console.log('Streamer Cockpit 3-Stage Flow Initialized.');
   window.markComponentLoaded('StreamerInit');
-  loadAllChannels();
-  loadMyMissions(); // Ensure badges update immediately
+  await loadAllChannels();
+  await loadMyMissions(); // Ensure badges update immediately
+
+  // Deep Link Check
+  const urlParams = new URLSearchParams(window.location.search);
+  const missionId = urlParams.get('missionId');
+  if (missionId) {
+      setTimeout(() => openMissionDetail(missionId), 200);
+  }
+
+  window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
 });
 
 let allChannelsData = [];
@@ -202,62 +211,70 @@ window.switchStreamerView = (viewId) => {
 };
 
 function renderActiveContracts() {
-    const grid = document.getElementById('activeContractsGrid');
-    if (!grid) return;
+    const grid = document.getElementById('contractsSchedulerGrid');
+    const bar = document.getElementById('activeHostsBar');
+    if (!grid || !bar) return;
 
     const approvedMissions = myMissionsData.filter(m => m.status === 'APPROVED');
 
+    // 1. Render Host Bar
     if (approvedMissions.length === 0) {
-        grid.innerHTML = '<div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active handshakes detected.</div>';
-        return;
+        bar.innerHTML = '<div style="font-size:0.75rem; color:#444;">No active technical links.</div>';
+    } else {
+        const uniqueHosts = [...new Set(approvedMissions.map(m => m.hoster))];
+        bar.innerHTML = uniqueHosts.map(h => `
+            <div class="streamer-pfp-mini" title="@${h}" style="width:40px; height:40px; border-radius:50%; background:#000; border:2px solid var(--studio-accent); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.8rem; cursor:pointer;" onclick="handleSearch('@${h}')">
+                ${h.charAt(0).toUpperCase()}
+            </div>
+        `).join('');
     }
 
+    // 2. Render Matrix
     grid.innerHTML = '';
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    
+    const rentedMap = new Map();
     approvedMissions.forEach(m => {
-        const card = document.createElement('div');
-        card.className = 'studio-card contract-card';
-        card.style.padding = '1.5rem';
-        card.style.marginBottom = '1rem';
+        (m.slots || []).forEach(s => {
+            const key = `${s.day}-${s.start}-${s.end}`;
+            rentedMap.set(key, m);
+        });
+    });
+
+    days.forEach(day => {
+        const col = document.createElement('div');
+        col.className = 'calendar-day-column';
         
-        const slotsText = m.slots && m.slots.length > 0 
-            ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
-            : 'Custom Schedule';
+        // For Streamer, we only show slots that THEY have rented
+        const daySlots = [];
+        approvedMissions.forEach(m => {
+            (m.slots || []).filter(s => s.day === day).forEach(s => {
+                daySlots.push({ ...s, missionId: m.id, hoster: m.hoster });
+            });
+        });
 
-        const daysLeft = m.daysRemaining !== 'N/A' ? `${m.daysRemaining} Days Left` : m.duration;
-
-        card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
-                <div>
-                    <h3 style="color:#fff; font-weight:900;">${m.channelName}</h3>
-                    <div style="font-size:0.7rem; color:var(--studio-accent); font-weight:800;">HOSTED BY: @${m.hoster}</div>
-                </div>
-                <div style="text-align:right;">
-                    <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase;">Contract Price</div>
-                    <div style="font-size:1.2rem; font-weight:900; color:#fff;">$${Math.round(m.price)}</div>
-                </div>
-            </div>
-            
-            <div style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:8px; border:1px solid var(--studio-border); margin-bottom:1rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                    <span style="font-size:0.55rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800;">Contract Horizon</span>
-                    <span style="font-size:0.65rem; color:var(--studio-accent); font-weight:800;">${daysLeft}</span>
-                </div>
-                <div style="height:4px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden;">
-                    <div style="height:100%; width:75%; background:var(--studio-accent); box-shadow:0 0 10px var(--studio-accent);"></div>
-                </div>
-            </div>
-
-            <div style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:8px; border:1px solid var(--studio-border); margin-bottom:1rem;">
-                <div style="font-size:0.55rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.5rem;">Allocated Airtime</div>
-                <div style="font-size:0.75rem; color:#ccc;">${slotsText}</div>
-            </div>
-
-            <div style="display:flex; gap:1rem;">
-                <button class="action-btn-mini active" onclick="openMissionDetail('${m.id}')" style="width:auto;">Manage Bridge</button>
-                <button class="action-btn-mini" onclick="window.location.href='/services/'" style="width:auto; border-color:#555;">Browse Nodes</button>
-            </div>
-        `;
-        grid.appendChild(card);
+        if (daySlots.length === 0) {
+            const none = document.createElement('div');
+            none.className = 'none-label';
+            none.textContent = 'None';
+            col.appendChild(none);
+        } else {
+            daySlots.sort((a,b) => a.start.localeCompare(b.start)).forEach(s => {
+                const slot = document.createElement('div');
+                slot.className = `time-slot-box rented`;
+                slot.style.borderColor = 'var(--studio-accent)';
+                slot.style.background = 'rgba(255,215,0,0.05)';
+                slot.innerHTML = `
+                    <div style="font-size:0.5rem; color:var(--studio-accent); font-weight:900; margin-bottom:2px;">@${s.hoster}</div>
+                    <span class="slot-time" style="font-size:0.6rem; font-weight:800;">${s.start}</span>
+                    <div style="margin-top:auto; font-size:0.45rem; color:#888;">Manage Bridge</div>
+                `;
+                slot.onclick = () => openMissionDetail(s.missionId);
+                slot.style.cursor = 'pointer';
+                col.appendChild(slot);
+            });
+        }
+        grid.appendChild(col);
     });
 }
 

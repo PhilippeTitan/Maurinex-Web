@@ -131,12 +131,24 @@
                 <div id="contractsView" class="streamer-view hidden">
                     <div style="padding: 2rem;">
                         <h1 style="text-align:left; margin-bottom: 1rem;">Active Handshakes</h1>
-                        <p style="text-align:left; color: var(--studio-text-dim); margin-bottom: 2rem;">Nodes you currently control and technical bridge status.</p>
+                        <p style="text-align:left; color: var(--studio-text-dim); margin-bottom: 2rem;">Visual occupancy of your rented airtime across the network.</p>
                         
-                        <div class="contracts-grid" id="activeContractsGrid">
-                            <div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: #444; border: 1px dashed var(--studio-border); border-radius: 12px;">
-                                Scanning for active nodes...
+                        <!-- Active Host Bar -->
+                        <div class="studio-card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+                            <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 1rem; letter-spacing: 1px;">Partner Nodes</div>
+                            <div id="activeHostsBar" style="display: flex; gap: 1rem; flex-wrap: wrap;"></div>
+                        </div>
+
+                        <div class="calendar-wrapper contracts-matrix">
+                            <div class="calendar-grid-header">
+                                <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
                             </div>
+                            <div class="calendar-grid-body" id="contractsSchedulerGrid"></div>
+                        </div>
+
+                        <div class="patch-legend" style="margin-top: 1.5rem;">
+                            <span class="leg-item"><i class="v"></i> Free</span>
+                            <span class="leg-item"><i class="x" style="background:var(--studio-accent);"></i> Your Rented Uptime</span>
                         </div>
                     </div>
                 </div>

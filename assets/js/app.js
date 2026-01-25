@@ -1194,10 +1194,10 @@
                     const item = document.createElement('div');
                     item.className = 'dropdown-item';
                     
-                    // Logic to jump to the right portal
+                    // Logic to jump to the right portal with a deep link
                     const isHoster = m.hoster === auth.user.username;
                     const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
-                    item.onclick = () => window.location.href = portalUrl;
+                    item.onclick = () => window.location.href = `${portalUrl}?missionId=${m.id}`;
 
                     const statusColor = m.status === 'APPROVED' ? '#2ecc71' : (m.status === 'PENDING' ? '#ffd700' : '#888');
 

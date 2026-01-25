@@ -126,12 +126,32 @@
             <div id="contractsView" class="studio-view hidden">
                 <div class="section-header-studio">
                     <div class="header-text">
-                        <h1>Active Handshakes</h1>
-                        <p>Detailed oversight of your leased infrastructure and active streamers.</p>
+                        <h1>Infrastructure Occupancy</h1>
+                        <p>Visual monitor of your network links and active streamers.</p>
                     </div>
                 </div>
-                <div class="contracts-grid" id="activeContractsGrid">
-                    <div class="no-channels-msg">Scanning for active contracts...</div>
+
+                <!-- Active Streamer Bar -->
+                <div class="studio-card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+                    <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 1rem; letter-spacing: 1px;">Active Handshakes</div>
+                    <div id="activeStreamersBar" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <!-- PFPs injected here -->
+                    </div>
+                </div>
+
+                <div class="calendar-wrapper contracts-matrix">
+                    <div class="calendar-grid-header">
+                        <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                    </div>
+                    <div class="calendar-grid-body" id="contractsSchedulerGrid">
+                        <!-- Matrix injected by JS -->
+                    </div>
+                </div>
+
+                <div class="patch-legend" style="margin-top: 1.5rem;">
+                    <span class="leg-item"><i class="v"></i> Available</span>
+                    <span class="leg-item"><i class="p" style="background:#ff4b4b;"></i> Private</span>
+                    <span class="leg-item"><i class="x" style="background:var(--studio-accent);"></i> Occupied</span>
                 </div>
             </div>
 
