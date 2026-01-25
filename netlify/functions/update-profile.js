@@ -45,11 +45,6 @@ exports.handler = async (event) => {
 
     const result = await client.query(query + ' RETURNING *', params);
 
-    // 3. Update Profile Protocol
-    await client.query(`
-      UPDATE profiles SET default_support_protocol = $1 WHERE user_id = $2
-    `, [protocol || 'MANUAL', decoded.id]);
-
     await client.query('COMMIT');
 
     return {
@@ -61,8 +56,7 @@ exports.handler = async (event) => {
         user: {
           username: result.rows[0].username,
           email: result.rows[0].email,
-          avatarUrl: result.rows[0].avatar_url,
-          protocol: protocol
+          avatarUrl: result.rows[0].avatar_url
         }
       })
     };

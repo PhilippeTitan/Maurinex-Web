@@ -27,7 +27,7 @@ exports.handler = async (event) => {
 
     const result = await client.query(`
       SELECT u.username, u.email, u.avatar_url,
-             p.bookings_count, p.stream_hours, p.joined_date, p.account_type, p.status, p.default_support_protocol
+             p.bookings_count, p.stream_hours, p.joined_date, p.account_type, p.status
       FROM users u
       JOIN profiles p ON u.id = p.user_id
       WHERE u.id = $1
@@ -49,8 +49,7 @@ exports.handler = async (event) => {
           streamHours: result.rows[0].stream_hours,
           joinedDate: result.rows[0].joined_date,
           accountType: result.rows[0].account_type,
-          status: result.rows[0].status,
-          protocol: result.rows[0].default_support_protocol
+          status: result.rows[0].status
         }
       })
     };
