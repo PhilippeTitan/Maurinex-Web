@@ -32,13 +32,34 @@ exports.handler = async (event) => {
     await client.query('BEGIN');
 
     // 1. Verify user is the Hoster of this mission
-    const missionCheck = await client.query('SELECT hoster_id, title, final_price FROM missions WHERE id = $1', [missionId]);
+    const missionCheck = await client.query('SELECT hoster_id, title, final_price, status, proposed_custom_slots, channel_id FROM missions WHERE id = $1', [missionId]);
     if (missionCheck.rows.length === 0) throw new Error('Mission not found');
     
     const mission = missionCheck.rows[0];
     if (mission.hoster_id !== userId) return { statusCode: 403, headers, body: JSON.stringify({ message: 'Only hosters can update status' }) };
 
-    // 2. Update Mission Status and potentially Protocol
+    // 2. ATOMIC MINTING: If this was a proposal and is being approved, create the actual slots first
+    if (mission.status === 'PROPOSAL' && status === 'APPROVED') {
+        const customSlots = mission.proposed_custom_slots || [];
+        for (const slot of customSlots) {
+            // Create in channel_schedules
+            const schedRes = await client.query(`
+                INSERT INTO channel_schedules (channel_id, day_of_week, start_time, end_time, status)
+                VALUES ($1, $2, $3, $4, 'rented')
+                RETURNING id
+            `, [mission.channel_id, slot.day, slot.start, slot.end]);
+            
+            const newSchedId = schedRes.rows[0].id;
+
+            // Link to mission
+            await client.query(`
+                INSERT INTO mission_slots (mission_id, schedule_id)
+                VALUES ($1, $2)
+            `, [missionId, newSchedId]);
+        }
+    }
+
+    // 3. Update Mission Status and potentially Protocol
     let updateQuery = 'UPDATE missions SET status = $1, updated_at = CURRENT_TIMESTAMP';
     let params = [status, missionId];
 
@@ -49,7 +70,7 @@ exports.handler = async (event) => {
 
     await client.query(updateQuery + ' WHERE id = $2', params);
 
-    // 3. If APPROVED, Lock the associated schedules
+    // 4. If APPROVED (and not already handled by proposal minting), Lock the associated schedules
     if (status === 'APPROVED') {
         await client.query(`
             UPDATE channel_schedules 

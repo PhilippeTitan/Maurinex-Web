@@ -748,6 +748,18 @@ window.openChannelInfo = (chan, avatarHtml) => {
   const actionBtn = document.querySelector('#hostDetailModal .primary-gold-btn');
   const existingMission = myMissionsData.find(m => String(m.channelId) === String(chan.id) && m.status === 'APPROVED');
 
+  // Add Custom Proposal Button if not enough slots
+  let customPropBtn = document.getElementById('customPropBtn');
+  if(!customPropBtn) {
+      customPropBtn = document.createElement('button');
+      customPropBtn.id = 'customPropBtn';
+      customPropBtn.className = 'action-btn-mini';
+      customPropBtn.style.cssText = 'width:100%; margin-top:0.5rem; border-color:#444; color:#888;';
+      customPropBtn.textContent = 'PROPOSE CUSTOM UPLINK';
+      actionBtn.parentElement.appendChild(customPropBtn);
+  }
+  customPropBtn.onclick = () => openCustomProposal(chan);
+
   if (isMyChannel) {
       actionBtn.textContent = 'EDIT MY NODE';
       actionBtn.onclick = () => window.location.href = `/social-assistance/Hoster/?edit=${chan.id}`;
@@ -931,7 +943,48 @@ window.removeSocialField = (btn) => {
     setTimeout(() => row.remove(), 300);
 };
 
-// Unified Scheduler Generator
+function openCustomProposal(chan) {
+    currentMissionRequest.channelId = chan.id;
+    document.getElementById('hostDetailModal').classList.remove('active');
+    document.getElementById('customProposalModal').classList.add('active');
+}
+
+document.getElementById('customProposalForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const day = document.getElementById('propDay').value;
+    const start = document.getElementById('propStart').value;
+    const end = document.getElementById('propEnd').value;
+    const price = document.getElementById('propPrice').value;
+    const desc = document.getElementById('propDesc').value;
+
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'DISPATCHING...';
+
+    try {
+        const res = await fetch('/.netlify/functions/create-mission', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({
+                channelId: currentMissionRequest.channelId,
+                title: `Custom Window: ${day} ${start}`,
+                description: desc,
+                counterOffer: price,
+                status: 'PROPOSAL', // Signal this is a proposal
+                proposedCustomSlots: [{ day, start, end }]
+            })
+        });
+        const data = await res.json();
+        if (data.success) {
+            window.showNeuralDialog("Proposal Sent", "Custom window request dispatched to Hoster.", "alert", () => {
+                location.reload();
+            });
+        }
+    } catch (err) { console.error(err); submitBtn.disabled = false; }
+};
+
+//Unified Scheduler Generator
 function generateScheduler(containerId, isInteractive, existingSlots = null) {
   const grid = document.getElementById(containerId);
   if (!grid) return;

@@ -90,6 +90,7 @@ exports.handler = async (event) => {
             supportProtocol: mission.support_protocol,
             managementStatus: mission.management_access_status,
             daysRemaining: daysRemaining,
+            proposedCustomSlots: mission.proposed_custom_slots || [],
             slots: slotsRes.rows.map(r => ({
                 day: r.day_of_week,
                 start: r.start_time.slice(0, 5),

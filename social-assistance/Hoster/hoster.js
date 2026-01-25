@@ -430,11 +430,25 @@ function renderMissionsInbox() {
     }
 
     activeMissions.forEach(m => {
+        // Find if this is an extension
+        const isExtension = activeMissions.some(prev => 
+            prev.id !== m.id && 
+            prev.streamer === m.streamer && 
+            prev.channelId === m.channelId && 
+            prev.status === 'APPROVED'
+        );
+
         const card = document.createElement('div');
         card.className = 'mission-request-card';
+        
+        const isProposal = m.status === 'PROPOSAL';
+        const badgeColor = isProposal ? '#9b59b6' : (isExtension ? '#2ecc71' : 'transparent');
+        const badgeText = isProposal ? 'CUSTOM PROPOSAL' : (isExtension ? 'CAPACITY EXTENSION' : '');
+        const badgeHtml = badgeText ? `<span style="background:rgba(255,255,255,0.05); color:${badgeColor}; border:1px solid ${badgeColor}; padding:0.2rem 0.5rem; border-radius:4px; font-size:0.55rem; font-weight:900; margin-left:0.5rem;">${badgeText}</span>` : '';
+
         card.innerHTML = `
             <div class="mission-info">
-                <div style="font-weight:800; color:#fff; font-size:1.1rem;">${m.title}</div>
+                <div style="font-weight:800; color:#fff; font-size:1.1rem;">${m.title} ${badgeHtml}</div>
                 <div style="font-size:0.8rem; color:var(--studio-text-dim);">Requested by @${m.streamer}</div>
             </div>
             <div class="mission-meta" style="text-align:right;">
@@ -470,7 +484,9 @@ window.openMissionDetail = (id) => {
     if (statsGrid) {
         const slotsText = m.slots && m.slots.length > 0 
             ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
-            : 'None';
+            : (m.proposedCustomSlots && m.proposedCustomSlots.length > 0 
+                ? m.proposedCustomSlots.map(s => `NEW: ${s.day} ${s.start}-${s.end}`).join(', ')
+                : 'None');
         
         statsGrid.innerHTML = `
             <div class="intel-stat-item">
@@ -479,7 +495,7 @@ window.openMissionDetail = (id) => {
             </div>
             <div class="intel-stat-item">
                 <span class="label">Status</span>
-                <span class="value">${m.status}</span>
+                <span class="value" style="color: ${m.status === 'PROPOSAL' ? '#9b59b6' : '#fff'}">${m.status}</span>
             </div>
             <div class="intel-stat-item">
                 <span class="label">Horizon</span>
@@ -489,8 +505,8 @@ window.openMissionDetail = (id) => {
                 <span class="label">Protocol</span>
                 <span class="value" style="font-size:0.65rem; color:#fff;">${m.supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual'}</span>
             </div>
-            <div class="intel-stat-item">
-                <span class="label">Windows</span>
+            <div class="intel-stat-item" style="grid-column: span 2;">
+                <span class="label">Windows Requested</span>
                 <span class="value" style="font-size:0.6rem; color:#fff; white-space:normal; line-height:1.2;">${slotsText}</span>
             </div>
         `;
@@ -498,10 +514,9 @@ window.openMissionDetail = (id) => {
 
     const intelDesc = document.getElementById('intelDesc');
     if (intelDesc) {
-        const durationText = m.duration || '1 Week';
         const protocolAlert = m.supportProtocol === 'MANAGED' 
             ? `<div style="background:rgba(255,215,0,0.1); border:1px solid var(--studio-accent); padding:0.75rem; border-radius:8px; margin-bottom:1rem; font-size:0.65rem; color:#fff;">
-                <strong style="color:var(--studio-accent);">NEURAL ASSIST ENABLED:</strong> Manager oversight requested for OBS/Wirecast configuration.
+                <strong style="color:var(--studio-accent);">NEURAL ASSIST ENABLED:</strong> Manager oversight requested.
                </div>` : '';
 
         intelDesc.innerHTML = protocolAlert + `<p style="font-size:0.75rem; color:var(--studio-text-dim); line-height:1.4;">${m.description}</p>`;
@@ -511,9 +526,10 @@ window.openMissionDetail = (id) => {
     const actionContainer = document.querySelector('.negotiation-actions');
     if (actionContainer) {
         actionContainer.innerHTML = '';
-        if (m.status === 'PENDING') {
+        if (m.status === 'PENDING' || m.status === 'PROPOSAL') {
+            const acceptLabel = m.status === 'PROPOSAL' ? 'ACCEPT & MINT SLOT' : 'ACCEPT OFFER';
             actionContainer.innerHTML = `
-                <button class="action-btn-mini success" onclick="acceptMission()">ACCEPT OFFER</button>
+                <button class="action-btn-mini success" onclick="acceptMission()">${acceptLabel}</button>
                 <button class="action-btn-mini gold" onclick="initiateCounterOffer()">COUNTER</button>
                 <button class="action-btn-mini danger" onclick="rejectMission()">REJECT</button>
             `;
@@ -529,7 +545,6 @@ window.openMissionDetail = (id) => {
         }
     }
 
-    // Render Messages
     renderMessages();
 };
 
