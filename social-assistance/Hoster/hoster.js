@@ -135,9 +135,8 @@ function selectChannelForWork(id, directData = null) {
     if (editorTitle) editorTitle.textContent = chan.name;
 
     // Populate Rate
-    document.getElementById('cfgPrice').value = Math.round(chan.price || 25);
-    document.getElementById('cfgDuration').value = chan.duration || 30;
-    document.getElementById('cfgUnit').value = chan.unit || 'min';
+    const priceEl = document.getElementById('cfgPrice');
+    if (priceEl) priceEl.value = Math.round(chan.price || 25);
 
     // Render Platforms & Scheduler
     renderPlatformGrid();
