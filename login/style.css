@@ -60,6 +60,7 @@ main {
   display: flex;
   height: 100%;
   width: 100%;
+  pointer-events: auto;
 }
 
 /* Panels */
@@ -188,6 +189,7 @@ main {
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 1rem;
+  user-select: none;
 }
 
 .btn-submit:hover {
