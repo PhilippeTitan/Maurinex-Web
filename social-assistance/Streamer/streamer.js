@@ -229,52 +229,59 @@ function renderActiveContracts() {
         `).join('');
     }
 
-    // 2. Render Matrix
+    // 2. Render Matrix (Row-Based)
     grid.innerHTML = '';
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     
-    const rentedMap = new Map();
+    // Determine all unique time blocks that the streamer has rented
+    const allUniqueTimes = new Set();
     approvedMissions.forEach(m => {
-        (m.slots || []).forEach(s => {
-            const key = `${s.day}-${s.start}-${s.end}`;
-            rentedMap.set(key, m);
-        });
+        (m.slots || []).forEach(s => allUniqueTimes.add(`${s.start}-${s.end}`));
     });
+    
+    const sortedTimeBlocks = Array.from(allUniqueTimes).sort();
 
-    days.forEach(day => {
-        const col = document.createElement('div');
-        col.className = 'calendar-day-column';
+    // Header Row
+    const headerRow = document.createElement('div');
+    headerRow.className = 'calendar-row-grid calendar-header-row';
+    headerRow.innerHTML = `<div class="calendar-time-cell">TIME</div>` + days.map(d => `<div style="text-align:center;">${d}</div>`).join('');
+    grid.appendChild(headerRow);
+
+    if (sortedTimeBlocks.length === 0) {
+        grid.innerHTML += '<div style="padding:4rem; text-align:center; color:#444;">Initialize a mission request to see your occupancy matrix.</div>';
+        return;
+    }
+
+    // Body Rows
+    sortedTimeBlocks.forEach(timeBlock => {
+        const [start, end] = timeBlock.split('-');
+        const row = document.createElement('div');
+        row.className = 'calendar-row-grid';
         
-        // For Streamer, we only show slots that THEY have rented
-        const daySlots = [];
-        approvedMissions.forEach(m => {
-            (m.slots || []).filter(s => s.day === day).forEach(s => {
-                daySlots.push({ ...s, missionId: m.id, hoster: m.hoster });
-            });
-        });
+        // Time Column
+        row.innerHTML = `<div class="calendar-time-cell">${start}</div>`;
 
-        if (daySlots.length === 0) {
-            const none = document.createElement('div');
-            none.className = 'none-label';
-            none.textContent = 'None';
-            col.appendChild(none);
-        } else {
-            daySlots.sort((a,b) => a.start.localeCompare(b.start)).forEach(s => {
-                const slot = document.createElement('div');
-                slot.className = `time-slot-box rented`;
-                slot.style.borderColor = 'var(--studio-accent)';
-                slot.style.background = 'rgba(255,215,0,0.05)';
-                slot.innerHTML = `
-                    <div style="font-size:0.5rem; color:var(--studio-accent); font-weight:900; margin-bottom:2px;">@${s.hoster}</div>
-                    <span class="slot-time" style="font-size:0.6rem; font-weight:800;">${s.start}</span>
-                    <div style="margin-top:auto; font-size:0.45rem; color:#888;">Manage Bridge</div>
+        // Day Columns
+        days.forEach(day => {
+            // Find if streamer has a mission for this day/time
+            const mission = approvedMissions.find(m => 
+                (m.slots || []).some(s => s.day === day && s.start === start && s.end === end)
+            );
+
+            const cell = document.createElement('div');
+            cell.className = 'calendar-day-cell';
+            
+            if (mission) {
+                cell.classList.add('rented');
+                cell.innerHTML = `
+                    <div class="mini-occupancy-avatar" title="Hoster: @${mission.hoster}" onclick="openMissionDetail('${mission.id}')">
+                        ${mission.hoster.charAt(0).toUpperCase()}
+                    </div>
                 `;
-                slot.onclick = () => openMissionDetail(s.missionId);
-                slot.style.cursor = 'pointer';
-                col.appendChild(slot);
-            });
-        }
-        grid.appendChild(col);
+            }
+            row.appendChild(cell);
+        });
+        grid.appendChild(row);
     });
 }
 
