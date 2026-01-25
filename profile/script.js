@@ -32,7 +32,7 @@ async function loadUserData() {
       // Handle profile data
       if (profileData.success) {
         const user = profileData.user;
-        renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate, user.avatarUrl, user.protocol);
+        renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate, user.avatarUrl);
       } else if (profileData.message === "Invalid or expired session") {
         localStorage.removeItem('maurinex_auth');
         window.location.href = '/login/';
@@ -51,19 +51,19 @@ async function loadUserData() {
     } catch (err) {
       console.error('Failed to sync with live database:', err);
       const u = auth.user;
-      renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026', u.avatarUrl, u.protocol);
+      renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026', u.avatarUrl);
       window.markComponentLoaded('ProfileDataLoaded'); // Mark loaded even on error
       window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
     }
   } else {
     // FALLBACK: Edit/Demo Mode
-    renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', '2026', null, 'MANUAL');
+    renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', '2026', null);
     window.markComponentLoaded('ProfileDataLoaded'); // Mark loaded for fallback
     window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
   }
 }
 
-function renderProfile(username, email, bookings, hours, joined, avatarUrl = null, protocol = 'MANUAL') {
+function renderProfile(username, email, bookings, hours, joined, avatarUrl = null) {
     const usernameEl = document.getElementById('displayUsername');
     const emailEl = document.getElementById('displayEmail');
     const bookingsEl = document.getElementById('statBookings');
@@ -88,10 +88,8 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
 
     const editUsernameEl = document.getElementById('editUsername');
     const editEmailEl = document.getElementById('editEmail');
-    const editProtocolEl = document.getElementById('editProtocol');
     if (editUsernameEl) editUsernameEl.value = username;
     if (editEmailEl) editEmailEl.value = email;
-    if (editProtocolEl) editProtocolEl.value = protocol;
 }
 
 function switchTab(tabId) {
@@ -246,7 +244,6 @@ async function saveProfile() {
 
   const newName = document.getElementById('editUsername').value;
   const newEmail = document.getElementById('editEmail').value;
-  const newProtocol = document.getElementById('editProtocol').value;
 
   const hint = document.querySelector('.auto-save-hint');
   if(hint) hint.textContent = 'Syncing with cloud...';
@@ -260,8 +257,7 @@ async function saveProfile() {
       },
       body: JSON.stringify({
         username: newName, 
-        email: newEmail,
-        protocol: newProtocol
+        email: newEmail
       })
     });
 
@@ -270,7 +266,6 @@ async function saveProfile() {
     if (data.success) {
       auth.user.username = data.user.username;
       auth.user.email = data.user.email;
-      auth.user.protocol = data.user.protocol;
       localStorage.setItem('maurinex_auth', JSON.stringify(auth));
       
       if(hint) hint.textContent = 'Profile synchronized.';

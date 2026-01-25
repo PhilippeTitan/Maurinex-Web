@@ -24,7 +24,7 @@ exports.handler = async (event) => {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
     const userId = decoded.id;
-    const { missionId, status } = JSON.parse(event.body);
+    const { missionId, status, supportProtocol } = JSON.parse(event.body);
 
     if (!missionId || !status) return { statusCode: 400, headers, body: JSON.stringify({ message: 'Missing fields' }) };
 
@@ -38,8 +38,16 @@ exports.handler = async (event) => {
     const mission = missionCheck.rows[0];
     if (mission.hoster_id !== userId) return { statusCode: 403, headers, body: JSON.stringify({ message: 'Only hosters can update status' }) };
 
-    // 2. Update Mission Status
-    await client.query('UPDATE missions SET status = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2', [status, missionId]);
+    // 2. Update Mission Status and potentially Protocol
+    let updateQuery = 'UPDATE missions SET status = $1, updated_at = CURRENT_TIMESTAMP';
+    let params = [status, missionId];
+
+    if (supportProtocol) {
+        updateQuery += ', support_protocol = $3';
+        params.push(supportProtocol);
+    }
+
+    await client.query(updateQuery + ' WHERE id = $2', params);
 
     // 3. If APPROVED, Lock the associated schedules
     if (status === 'APPROVED') {
@@ -49,11 +57,13 @@ exports.handler = async (event) => {
             WHERE id IN (SELECT schedule_id FROM mission_slots WHERE mission_id = $1)
         `, [missionId]);
 
+        const protocolName = supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual';
+
         // Add System Message
         await client.query(`
             INSERT INTO messages (mission_id, sender_id, content, type)
             VALUES ($1, $2, $3, 'system')
-        `, [missionId, userId, `Handshake Authorized. Uplink established at $${mission.final_price}.`]);
+        `, [missionId, userId, `Handshake Authorized. Protocol: ${protocolName}. Uplink established at $${mission.final_price}.`]);
     } else if (status === 'REJECTED') {
         // Add System Message
         await client.query(`

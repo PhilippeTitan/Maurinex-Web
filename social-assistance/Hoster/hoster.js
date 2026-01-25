@@ -645,22 +645,34 @@ window.sendQuickMsg = (text) => {
 window.acceptMission = () => {
     if (!currentMission) return;
     const duration = currentMission.duration || '1 Week';
+    
+    // Check if Streamer requested assistance
+    const streamerPref = currentMission.supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual';
+
     window.showNeuralDialog(
-        "Authorize Handshake",
-        `By authorizing this handshake for the '${duration}' horizon, you grant the Streamer a non-exclusive license to transmit digital content to your Node(s). Finalize contract at $${Math.round(currentMission.price)}?`,
+        "Finalize Technical Protocol",
+        `Handshake requested for '${duration}' at $${Math.round(currentMission.price)}. Streamer preference: ${streamerPref}. How will you manage this node?`,
         "confirm",
         async () => {
+            // We use confirm for binary choice? No, let's use a simpler prompt logic for now or custom buttons
+            // Better: Show a specific protocol selection dialog or just ask if they AGREE to the streamer's preference
+            const hosterProtocol = confirm(`Authorize NEURAL ASSIST (Managed by Maurinex)?\n\nOK = Yes, Manage it for me.\nCancel = No, I will handle OBS manually.`) ? 'MANAGED' : 'MANUAL';
+
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
             try {
                 const res = await fetch('/.netlify/functions/update-mission-status', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
-                    body: JSON.stringify({ missionId: currentMission.id, status: 'APPROVED' })
+                    body: JSON.stringify({ 
+                        missionId: currentMission.id, 
+                        status: 'APPROVED',
+                        supportProtocol: hosterProtocol 
+                    })
                 });
                 const data = await res.json();
                 if (data.success) {
-                    window.showNeuralDialog("Contract Locked", "Mission synchronized. Telemetry established.", "alert", () => {
-                        window.location.reload(); // Refresh to update statuses and sidebar
+                    window.showNeuralDialog("Contract Locked", "Handshake synchronized. Telemetry established.", "alert", () => {
+                        window.location.reload();
                     });
                 } else {
                     alert('Handshake failed: ' + data.message);
