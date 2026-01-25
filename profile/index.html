@@ -171,6 +171,19 @@
                     </div>
                     <div class="settings-container studio-card">
                         <form class="edit-form" onsubmit="event.preventDefault()">
+                            <!-- Avatar Section -->
+                            <div style="display:flex; align-items:center; gap:2rem; margin-bottom:2.5rem; padding-bottom:2rem; border-bottom:1px solid var(--studio-border);">
+                                <div id="settingsAvatarPreview" class="avatar-hexagon-wrapper" style="width:100px; height:100px; cursor:pointer;" onclick="document.getElementById('avatarInput').click()">
+                                    <div class="avatar-hexagon" style="inset:4px;">M</div>
+                                </div>
+                                <div>
+                                    <h3 style="font-size:0.9rem; font-weight:900; margin-bottom:0.5rem;">Network Identity</h3>
+                                    <p style="font-size:0.7rem; color:#888; margin-bottom:1rem;">Upload a custom PFP to represent your node or brand.</p>
+                                    <button type="button" class="action-btn-mini" style="width:auto;" onclick="document.getElementById('avatarInput').click()">Upload New Image</button>
+                                    <input type="file" id="avatarInput" hidden accept="image/*" onchange="handleAvatarSelection(event)">
+                                </div>
+                            </div>
+
                             <div class="form-grid">
                                 <div class="form-group">
                                     <label>Display Identity</label>

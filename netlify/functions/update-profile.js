@@ -24,7 +24,7 @@ exports.handler = async (event) => {
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    const { username, email, newPassword, protocol } = JSON.parse(event.body);
+    const { username, email, newPassword, avatarUrl } = JSON.parse(event.body);
 
     await client.connect();
     await client.query('BEGIN');
@@ -33,11 +33,17 @@ exports.handler = async (event) => {
     let query = 'UPDATE users SET username = $1, email = $2';
     let params = [username, email, decoded.id];
 
-    // 2. If providing a new password (upgrading Google account or changing existing)
+    if (avatarUrl) {
+        query += ', avatar_url = $4';
+        params.push(avatarUrl);
+    }
+
+    // 2. If providing a new password
     if (newPassword && newPassword.trim() !== "") {
       const salt = await bcrypt.genSalt(10);
       const hash = await bcrypt.hash(newPassword, salt);
-      query += ', password_hash = $4 WHERE id = $3';
+      const passIdx = params.length + 1;
+      query += `, password_hash = $${passIdx} WHERE id = $3`;
       params.push(hash);
     } else {
       query += ' WHERE id = $3';

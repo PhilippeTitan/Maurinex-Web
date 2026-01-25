@@ -245,6 +245,58 @@
   window.applyLang = applyLang;
 })();
 
+// --- Neural Toast System (Global Notifications) ---
+(function(){
+    let container = null;
+
+    function initContainer() {
+        if (container) return;
+        container = document.createElement('div');
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+    }
+
+    window.showNeuralToast = function(title, message, type = 'info') {
+        initContainer();
+        
+        const toast = document.createElement('div');
+        toast.className = `neural-toast ${type}`;
+        
+        const icons = {
+            'success': '✓',
+            'error': '✕',
+            'info': 'ℹ'
+        };
+
+        toast.innerHTML = `
+            <div class="toast-icon">${icons[type] || 'ℹ'}</div>
+            <div class="toast-content">
+                <div class="toast-title">${title}</div>
+                <div class="toast-message">${message}</div>
+            </div>
+            <button class="toast-close">✕</button>
+        `;
+
+        container.appendChild(toast);
+
+        // Animate in
+        setTimeout(() => toast.classList.add('active'), 10);
+
+        // Auto-remove
+        const timer = setTimeout(() => removeToast(toast), 5000);
+
+        toast.querySelector('.toast-close').onclick = () => {
+            clearTimeout(timer);
+            removeToast(toast);
+        };
+    };
+
+    function removeToast(toast) {
+        toast.classList.remove('active');
+        setTimeout(() => toast.remove(), 500);
+    }
+})();
+
 // --- Site Brand Name & Logo Character Animation ---
 (function(){
   window.siteBrandName = window.siteBrandName || 'Maurinex';
