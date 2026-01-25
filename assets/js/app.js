@@ -222,7 +222,7 @@
         applyLang(initialLang); 
       } else {
         // Fallback or retry if translations not immediately available
-        const retryCount = 0;
+        let retryCount = 0;
         const maxRetries = 10;
         const checkTranslations = setInterval(() => {
           if (window.MaurinexTranslations) {
@@ -329,6 +329,7 @@
 
   function populateNavigation() {
     const containers = document.querySelectorAll('.site-nav');
+    const currentPath = getCurrentPath();
     
     // Safety check: if no nav items, don't wipe the container (preserves centered logo)
     if (navItems.length === 0) return;

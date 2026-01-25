@@ -155,6 +155,19 @@
                     </section>
                 </div>
 
+                <!-- SUB-VIEW: Contracts -->
+                <div id="adminContractsGrid" class="hidden">
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="grid-stat-card">
+                            <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Managed Deals</div>
+                            <div id="totalManagedDeals" style="font-size: 2rem; font-weight: 900; color: #fff;">0</div>
+                        </div>
+                    </div>
+                    <div class="contracts-grid" id="globalContractsList">
+                        <!-- Global contracts injected here -->
+                    </div>
+                </div>
+
                 <!-- SUB-VIEW: Mind Map -->
                 <div id="adminMindMap" class="hidden" style="position: relative; height: calc(100vh - 250px); background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid var(--studio-border); overflow: hidden;">
                     <svg id="mapSvg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></svg>
@@ -441,20 +454,66 @@
         function switchAdminSubView(view) {
             const list = document.getElementById('adminListGrid');
             const map = document.getElementById('adminMindMap');
+            const contracts = document.getElementById('adminContractsGrid');
+            
             const btnList = document.getElementById('btnListView');
             const btnMap = document.getElementById('btnMapView');
+            
+            const navTopology = document.getElementById('nav-topology');
+            const navContracts = document.getElementById('nav-contracts');
+
+            // Reset all
+            [list, map, contracts].forEach(el => el && el.classList.add('hidden'));
+            [btnList, btnMap, navTopology, navContracts].forEach(el => el && el.classList.remove('active'));
 
             if (view === 'list') {
                 list.classList.remove('hidden');
-                map.classList.add('hidden');
                 btnList.classList.add('active');
-                btnMap.classList.remove('active');
-            } else {
-                list.classList.add('hidden');
+                navTopology.classList.add('active');
+                renderListView();
+            } else if (view === 'map') {
                 map.classList.remove('hidden');
-                btnList.classList.remove('active');
                 btnMap.classList.add('active');
+                navTopology.classList.add('active');
+            } else if (view === 'contracts') {
+                contracts.classList.remove('hidden');
+                navContracts.classList.add('active');
+                renderGlobalContracts();
             }
+        }
+
+        function renderGlobalContracts() {
+            const container = document.getElementById('globalContractsList');
+            const allMissions = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
+            const approved = allMissions.filter(m => m.status === 'APPROVED');
+            
+            document.getElementById('totalManagedDeals').textContent = approved.length;
+
+            if (approved.length === 0) {
+                container.innerHTML = '<div style="padding:4rem; text-align:center;">No active handshakes found in the network.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            approved.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'studio-card';
+                card.style.padding = '1.5rem';
+                card.style.marginBottom = '1rem';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between;">
+                        <div>
+                            <h3 style="color:#fff;">${m.channelName}</h3>
+                            <div style="font-size:0.7rem; color:var(--studio-accent);">Hoster: @${m.hosterName} | Streamer: @${m.streamerName}</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:1.2rem; font-weight:900;">$${Math.round(m.price)}</div>
+                            <div style="font-size:0.6rem; color:#888;">${m.protocol}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
         }
 
         function renderListView() {
