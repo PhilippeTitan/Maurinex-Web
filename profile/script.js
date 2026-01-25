@@ -46,6 +46,7 @@ async function loadUserData() {
         renderOwnedChannels(channelsData.channels);
       }
       
+      initPerformanceChart();
       window.markComponentLoaded('ProfileDataLoaded');
       window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
 
@@ -255,3 +256,92 @@ window.logout = logout;
 window.deleteAccount = deleteAccount;
 window.handleAvatarSelection = handleAvatarSelection;
 window.confirmProfileChannelAdd = confirmProfileChannelAdd;
+
+function initPerformanceChart() {
+    const ctx = document.getElementById('performanceChart');
+    if (!ctx) return;
+
+    // Standard high-end studio theme for charts
+    const chartTheme = {
+        accent: '#ffd700',
+        accentDim: 'rgba(255, 215, 0, 0.1)',
+        grid: 'rgba(255, 255, 255, 0.05)',
+        text: '#888'
+    };
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Network Reach',
+                data: [12, 19, 15, 25, 22, 30],
+                borderColor: chartTheme.accent,
+                backgroundColor: chartTheme.accentDim,
+                fill: true,
+                tension: 0.4,
+                borderWidth: 3,
+                pointRadius: 0,
+                pointHoverRadius: 6,
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: chartTheme.accent,
+                pointHoverBorderWidth: 3
+            }, {
+                label: 'Uptime Integrity',
+                data: [98, 99, 97, 100, 99, 100],
+                borderColor: '#3ea6ff',
+                backgroundColor: 'rgba(62, 166, 255, 0.05)',
+                fill: false,
+                tension: 0.4,
+                borderWidth: 2,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                yAxisID: 'y1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                intersect: false,
+                mode: 'index',
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                        color: chartTheme.text,
+                        boxWidth: 12,
+                        usePointStyle: true,
+                        font: { size: 10, weight: '800' }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.9)',
+                    titleFont: { size: 12, weight: '900' },
+                    padding: 12,
+                    cornerRadius: 8,
+                    borderColor: 'rgba(255,215,0,0.2)',
+                    borderWidth: 1
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: chartTheme.text, font: { size: 10 } }
+                },
+                y: {
+                    grid: { color: chartTheme.grid },
+                    ticks: { color: chartTheme.text, font: { size: 10 } }
+                },
+                y1: {
+                    position: 'right',
+                    grid: { display: false },
+                    ticks: { display: false }
+                }
+            }
+        }
+    });
+}
