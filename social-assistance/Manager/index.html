@@ -313,7 +313,7 @@
                 await loadAdminData(auth.token);
                 await loadTopology(auth.token);
                 loadMissions(); 
-                switchAdminSubView('list');
+                switchAdminSubView('contracts');
             } else {
                 publicView.classList.remove('hidden');
                 loadPublicProtocolData(auth.token);
