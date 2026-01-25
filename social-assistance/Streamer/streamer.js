@@ -746,11 +746,18 @@ window.openChannelInfo = (chan, avatarHtml) => {
   generateScheduler('staticSchedulerGrid', false, chan.slots);
   
   const actionBtn = document.querySelector('#hostDetailModal .primary-gold-btn');
+  const existingMission = myMissionsData.find(m => String(m.channelId) === String(chan.id) && m.status === 'APPROVED');
+
   if (isMyChannel) {
       actionBtn.textContent = 'EDIT MY NODE';
       actionBtn.onclick = () => window.location.href = `/social-assistance/Hoster/?edit=${chan.id}`;
+  } else if (existingMission) {
+      actionBtn.textContent = 'EXTEND ACTIVE UPLINK';
+      actionBtn.style.background = 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)'; // Green for extension
+      actionBtn.onclick = () => startRequestFlow();
   } else {
       actionBtn.textContent = 'INITIALIZE UPLINK REQUEST';
+      actionBtn.style.background = ''; // reset
       actionBtn.onclick = () => startRequestFlow();
   }
 
