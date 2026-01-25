@@ -760,20 +760,29 @@ function generateEditableScheduler(existingSlots = null) {
     col.appendChild(addBtn);
     if (existingSlots) {
         existingSlots.filter(s => s.day === day).forEach(s => {
-            renderSlotElement(col, s.start, s.end, s.status);
+            renderSlotElement(col, s.start, s.end, s.status, s.renter, s.missionId);
         });
     }
     grid.appendChild(col);
   });
 }
 
-function renderSlotElement(column, start, end, status) {
+function renderSlotElement(column, start, end, status, renter = null, missionId = null) {
     const slot = document.createElement('div');
     slot.className = `time-slot-box ${status}`;
+    
+    let renterInfo = '';
+    if (status === 'rented' && renter) {
+        renterInfo = `<span class="slot-renter" style="display:block; font-size:0.5rem; color:var(--studio-accent); margin-top:2px;">@${renter}</span>`;
+        slot.onclick = () => { if(missionId) openMissionDetail(missionId); };
+        slot.style.cursor = 'pointer';
+    }
+
     slot.innerHTML = `
         <button class="remove-slot-btn" onclick="this.parentElement.remove()">×</button>
         <span class="slot-time" style="display:block; font-weight:800;">${start} - ${end}</span>
         <span class="slot-status" style="font-size:0.6rem; text-transform:uppercase;">${status}</span>
+        ${renterInfo}
     `;
     column.appendChild(slot);
 }

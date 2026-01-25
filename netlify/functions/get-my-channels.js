@@ -33,12 +33,18 @@ exports.handler = async (event) => {
     const channels = [];
 
     for (let chan of channelsRes.rows) {
-      // Get Tags
       const tagsRes = await client.query('SELECT tag_name FROM channel_tags WHERE channel_id = $1', [chan.id]);
-      // Get Platforms with verification data
       const platformsRes = await client.query('SELECT * FROM channel_platforms WHERE channel_id = $1', [chan.id]);
-      // Get Slots
-      const slotsRes = await client.query('SELECT day_of_week, start_time, end_time, status FROM channel_schedules WHERE channel_id = $1', [chan.id]);
+      
+      // Fetch slots with renter info
+      const slotsRes = await client.query(`
+        SELECT cs.*, u.username as renter_name, m.id as mission_id
+        FROM channel_schedules cs
+        LEFT JOIN mission_slots ms ON cs.id = ms.schedule_id
+        LEFT JOIN missions m ON ms.mission_id = m.id AND m.status = 'APPROVED'
+        LEFT JOIN users u ON m.streamer_id = u.id
+        WHERE cs.channel_id = $1
+      `, [chan.id]);
 
       channels.push({
         id: chan.id,
@@ -48,6 +54,10 @@ exports.handler = async (event) => {
         duration: chan.duration,
         unit: chan.unit,
         status: chan.status,
+        owner: {
+            username: chan.owner_name,
+            avatarUrl: chan.owner_avatar
+        },
         tags: tagsRes.rows.map(r => r.tag_name),
         platforms: platformsRes.rows.map(r => ({
             url: r.url,
@@ -60,9 +70,11 @@ exports.handler = async (event) => {
         })),
         slots: slotsRes.rows.map(r => ({
           day: r.day_of_week,
-          start: r.start_time.slice(0, 5), // HH:MM
+          start: r.start_time.slice(0, 5),
           end: r.end_time.slice(0, 5),
-          status: r.status
+          status: r.status,
+          renter: r.renter_name,
+          missionId: r.mission_id
         }))
       });
     }
