@@ -236,6 +236,8 @@ function renderActiveContracts() {
             ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
             : 'Custom Schedule';
 
+        const daysLeft = m.daysRemaining !== 'N/A' ? `${m.daysRemaining} Days Left` : m.duration;
+
         card.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
                 <div>
@@ -248,6 +250,16 @@ function renderActiveContracts() {
                 </div>
             </div>
             
+            <div style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:8px; border:1px solid var(--studio-border); margin-bottom:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                    <span style="font-size:0.55rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800;">Contract Horizon</span>
+                    <span style="font-size:0.65rem; color:var(--studio-accent); font-weight:800;">${daysLeft}</span>
+                </div>
+                <div style="height:4px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden;">
+                    <div style="height:100%; width:75%; background:var(--studio-accent); box-shadow:0 0 10px var(--studio-accent);"></div>
+                </div>
+            </div>
+
             <div style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:8px; border:1px solid var(--studio-border); margin-bottom:1rem;">
                 <div style="font-size:0.55rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.5rem;">Allocated Airtime</div>
                 <div style="font-size:0.75rem; color:#ccc;">${slotsText}</div>
@@ -1081,6 +1093,7 @@ function parseAbbreviatedNumber(str) {
 }
 
 window.showInfrastructureGrid = showInfrastructureGrid;
+window.showContractsView = showContractsView;
 window.selectChannelForWork = selectChannelForWork;
 window.saveHosterConfig = saveHosterConfig;
 window.openQuickConnector = openQuickConnector;

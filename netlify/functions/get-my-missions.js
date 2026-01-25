@@ -59,6 +59,20 @@ exports.handler = async (event) => {
             WHERE ms.mission_id = $1
         `, [mission.id]);
 
+        // Calculate Days Remaining (Simplified logic)
+        let daysRemaining = 'N/A';
+        if (mission.start_date && mission.contract_duration && mission.status === 'APPROVED') {
+            const start = new Date(mission.start_date);
+            let durationDays = 7;
+            if (mission.contract_duration === 'Standard Cycle') durationDays = 28;
+            if (mission.contract_duration === 'Extended Uplink') durationDays = 90;
+            if (mission.contract_duration === 'Indefinite') durationDays = 365; // Placeholder
+
+            const end = new Date(start.getTime() + durationDays * 24 * 60 * 60 * 1000);
+            const diff = end - new Date();
+            daysRemaining = Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+        }
+
         missions.push({
             id: mission.id,
             channelId: mission.channel_id,
@@ -75,6 +89,7 @@ exports.handler = async (event) => {
             duration: mission.contract_duration,
             supportProtocol: mission.support_protocol,
             managementStatus: mission.management_access_status,
+            daysRemaining: daysRemaining,
             slots: slotsRes.rows.map(r => ({
                 day: r.day_of_week,
                 start: r.start_time.slice(0, 5),

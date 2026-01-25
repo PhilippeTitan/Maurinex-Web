@@ -170,6 +170,14 @@
 
             <!-- PUBLIC VIEW: Operational Protocol -->
             <div id="publicView" class="hidden" style="padding: 2rem; max-width: 1100px; margin: 0 auto;">
+                <!-- NEW: Personalized Status Hub -->
+                <div id="userProtocolStatus" class="studio-card" style="margin-bottom: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, transparent 100%);">
+                    <h3 style="font-size: 0.7rem; color: var(--studio-accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Your Active Bridge Telemetry</h3>
+                    <div id="userMissionsSummary" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div style="color: #555; font-size: 0.8rem;">Scanning for active uplink protocols...</div>
+                    </div>
+                </div>
+
                 <div class="protocol-hero" style="text-align:center; margin-bottom: 4rem; padding: 4rem 2rem; background: linear-gradient(180deg, rgba(255,215,0,0.05) 0%, transparent 100%); border-radius: 20px; border: 1px solid rgba(255,215,0,0.1);">
                     <div style="font-size: 0.75rem; color: var(--studio-accent); font-weight: 900; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1rem;">Network Infrastructure</div>
                     <h1 style="font-size: 3rem; font-weight: 900; letter-spacing: -1px;">The Bridge Protocol</h1>
@@ -292,10 +300,51 @@
                 loadMissions(); // Support header badges
             } else {
                 publicView.classList.remove('hidden');
+                loadPublicProtocolData(auth.token);
             }
             
             window.markPageReady(['ManagerInit']);
         });
+
+        async function loadPublicProtocolData(token) {
+            try {
+                const res = await fetch('/.netlify/functions/get-my-missions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    renderUserMissions(data.missions);
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        function renderUserMissions(missions) {
+            const container = document.getElementById('userMissionsSummary');
+            const activeMissions = missions.filter(m => m.status === 'APPROVED' || m.status === 'PENDING');
+
+            if (activeMissions.length === 0) {
+                container.innerHTML = '<div style="color: #555; font-size: 0.8rem;">No active mission protocols detected. Visit the Marketplace to initialize an uplink.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            activeMissions.forEach(m => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px; border: 1px solid var(--studio-border);';
+                
+                const protocolText = m.supportProtocol === 'MANAGED' ? 'Neural Assist (Managed)' : 'Manual Setup';
+                const protocolColor = m.supportProtocol === 'MANAGED' ? 'var(--studio-accent)' : '#fff';
+
+                card.innerHTML = `
+                    <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 0.5rem;">${m.channelName}</div>
+                    <div style="font-weight: 800; color: ${protocolColor}; font-size: 0.85rem; margin-bottom: 0.25rem;">${protocolText}</div>
+                    <div style="font-size: 0.7rem; color: #888;">Status: <span style="color:#fff;">${m.status}</span></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function loadAdminData(token) {
 
         async function loadMissions(silent = false) {
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
