@@ -585,6 +585,9 @@
         if (document.body.classList.contains('page-streamer') && typeof window.loadMyMissions === 'function') {
             window.loadMyMissions(true); // silent update
         }
+        if (document.body.classList.contains('page-manager') && typeof window.loadMissions === 'function') {
+            window.loadMissions(true); // silent update
+        }
     }, 10000);
   });
 })();

@@ -57,11 +57,47 @@
     <nav class="site-header">
         <div class="brand">
             <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex" onclick="window.location.href='/'">
-            <span class="logo">Maurinex Core</span>
         </div>
+        <div class="site-nav">
+            <span class="logo" data-i18n="nav.brand">Maurinex Core</span>
+        </div>
+        
         <div class="header-selectors">
-            <div class="account-selector">
-                <button onclick="handleAccountNavigation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/></svg></button>
+            <div class="lang-selector" id="langSelector">
+                <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
+                <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
+                    <button data-lang="fr"><span>FR</span></button>
+                    <button data-lang="en"><span>EN</span></button>
+                    <button data-lang="es"><span>ES</span></button>
+                </div>
+            </div>
+
+            <div class="messages-selector" id="messagesSelector">
+                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                    </svg>
+                    <div id="headerMissionBadge" class="header-badge hidden">0</div>
+                </button>
+                <div class="messages-dropdown" id="messagesDropdown">
+                    <div class="dropdown-header">
+                        <h4>Network Alerts</h4>
+                    </div>
+                    <div class="dropdown-list" id="headerMissionsList">
+                        <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No active requests</div>
+                    </div>
+                    <div class="dropdown-footer">
+                        <button onclick="switchAdminSubView('list'); toggleMessagesDropdown();">View Global Feed</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="account-selector" id="accountSelector">
+                <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </button>
             </div>
         </div>
     </nav>
@@ -236,6 +272,7 @@
     <script>
         const MANAGER_WHITELIST = ['maurinexus.contact@gmail.com', 'dratomicslicer@gmail.com'];
         let networkTopology = [];
+        let activeMissions = []; // For header notifications
 
         document.addEventListener('DOMContentLoaded', async () => {
             window.markComponentLoaded('ManagerInit');
@@ -252,11 +289,90 @@
             if (MANAGER_WHITELIST.includes(auth.user.email)) {
                 adminView.classList.remove('hidden');
                 loadTopology(auth.token);
+                loadMissions(); // Support header badges
             } else {
                 publicView.classList.remove('hidden');
             }
             
             window.markPageReady(['ManagerInit']);
+        });
+
+        async function loadMissions(silent = false) {
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            if (!auth || !auth.token) return;
+
+            try {
+                const res = await fetch('/.netlify/functions/get-my-missions', {
+                    headers: { 'Authorization': `Bearer ${auth.token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    activeMissions = data.missions;
+                    updateMissionBadges();
+                }
+            } catch (err) {
+                if (!silent) console.error('Failed to load missions:', err);
+            }
+        }
+        window.loadMissions = loadMissions;
+
+        function updateMissionBadges() {
+            const pendingCount = activeMissions.filter(m => m.status === 'PENDING').length;
+            const headerBadge = document.getElementById('headerMissionBadge');
+            if (headerBadge) {
+                if (pendingCount > 0) {
+                    headerBadge.textContent = pendingCount;
+                    headerBadge.classList.remove('hidden');
+                } else {
+                    headerBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        window.toggleMessagesDropdown = (e) => {
+            if (e) e.stopPropagation();
+            const dd = document.getElementById('messagesDropdown');
+            if (!dd) return;
+            const isActive = dd.classList.contains('active');
+            document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
+            if (!isActive) {
+                dd.classList.add('active');
+                renderHeaderMissions();
+            }
+        };
+
+        function renderHeaderMissions() {
+            const list = document.getElementById('headerMissionsList');
+            if (!list) return;
+            if (activeMissions.length === 0) {
+                list.innerHTML = '<div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No active requests</div>';
+                return;
+            }
+            list.innerHTML = '';
+            activeMissions.slice(0, 5).forEach(m => {
+                const item = document.createElement('div');
+                item.className = 'dropdown-item';
+                item.onclick = () => {
+                    switchAdminSubView('list');
+                    toggleMessagesDropdown();
+                };
+                item.innerHTML = `
+                    <div class="item-avatar">${m.streamer.charAt(0).toUpperCase()}</div>
+                    <div class="item-info">
+                        <div class="item-title">${m.title}</div>
+                        <div class="item-meta">Streamer: @${m.streamer} • ${m.status}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#messagesSelector')) {
+                const dd = document.getElementById('messagesDropdown');
+                if (dd) dd.classList.remove('active');
+            }
         });
 
         async function loadTopology(token) {
