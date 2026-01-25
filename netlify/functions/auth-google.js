@@ -61,15 +61,22 @@ exports.handler = async (event) => {
                 headers,
                 body: JSON.stringify({ 
                     success: false, 
-                    message: "Account not found. Please sign up first." 
+                    message: "Account not found. Please switch to the Sign Up tab to establish a new profile with this Google account." 
                 })
             };
         }
 
-        const username = email.split('@')[0] + Math.floor(Math.random() * 1000); 
+        // Use Google Name as base for username, ensure it's unique-ish
+        const baseName = (name || email.split('@')[0]).replace(/\s+/g, '_');
+        const username = baseName + Math.floor(Math.random() * 1000); 
+        
+        // IMPORTANT: We need to provide a placeholder password_hash because the column is NOT NULL
+        // We'll use a random string since they'll likely use Google to log in anyway.
+        const placeholderHash = 'GOOGLE_AUTH_ACCOUNT_' + Math.random().toString(36).substring(7);
+
         const newUser = await client.query(
-          'INSERT INTO users (username, email, google_id, avatar_url) VALUES ($1, $2, $3, $4) RETURNING *',
-          [username, email, googleId, picture]
+          'INSERT INTO users (username, email, google_id, avatar_url, password_hash) VALUES ($1, $2, $3, $4, $5) RETURNING *',
+          [username, email, googleId, picture, placeholderHash]
         );
         user = newUser.rows[0];
         
