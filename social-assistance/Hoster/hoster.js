@@ -920,20 +920,36 @@ function renderSlotElement(column, start, end, status, renter = null, missionId 
     slot.className = `time-slot-box ${status}`;
     
     let renterInfo = '';
+    let removeAction = `this.parentElement.remove()`;
+
     if (status === 'rented' && renter) {
         renterInfo = `<span class="slot-renter" style="display:block; font-size:0.5rem; color:var(--studio-accent); margin-top:2px;">@${renter}</span>`;
         slot.onclick = () => { if(missionId) openMissionDetail(missionId); };
         slot.style.cursor = 'pointer';
+        
+        // Override remove action for rented slots
+        removeAction = `window.initiateSlotDispute('${missionId}', '${start}', '${renter}')`;
     }
 
     slot.innerHTML = `
-        <button class="remove-slot-btn" onclick="this.parentElement.remove()">×</button>
+        <button class="remove-slot-btn" onclick="${removeAction}">×</button>
         <span class="slot-time" style="display:block; font-weight:800;">${start} - ${end}</span>
         <span class="slot-status" style="font-size:0.6rem; text-transform:uppercase;">${status}</span>
         ${renterInfo}
     `;
     column.appendChild(slot);
 }
+
+window.initiateSlotDispute = (missionId, time, streamer) => {
+    window.showNeuralDialog(
+        "Active Contract Breach",
+        `You are attempting to remove a rented slot (${time}). This requires a formal negotiation with @${streamer}. Open the Bridge to propose a buyout or relocation?`,
+        "confirm",
+        () => {
+            window.openMissionDetail(missionId);
+        }
+    );
+};
 
 window.openAddSlot = (day) => {
     document.getElementById('slotTargetDay').textContent = day;
