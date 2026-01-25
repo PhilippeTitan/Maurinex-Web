@@ -275,7 +275,15 @@ async function loadMyMissions(silent = false) {
         const data = await res.json();
         if (data.success) {
             myMissionsData = data.missions;
-            if (!silent) renderMyMissionsGrid();
+            
+            // UI Refresh logic for active sub-views
+            if (!document.getElementById('missionsView').classList.contains('hidden')) {
+                renderMyMissionsGrid();
+            }
+            if (!document.getElementById('contractsView').classList.contains('hidden')) {
+                renderActiveContracts();
+            }
+
             updateMissionBadges();
             loadMyHosts();
 

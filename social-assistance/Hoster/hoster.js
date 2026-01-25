@@ -303,7 +303,15 @@ async function loadMissions(silent = false) {
         const data = await res.json();
         if (data.success) {
             activeMissions = data.missions;
-            if (!silent) renderMissionsInbox();
+            
+            // Refresh logic: update UI if the specific view is currently open
+            if (!document.getElementById('missionsView').classList.contains('hidden')) {
+                renderMissionsInbox();
+            }
+            if (!document.getElementById('contractsView').classList.contains('hidden')) {
+                renderActiveContracts();
+            }
+
             updateMissionBadges();
             loadMyStreamers();
             
