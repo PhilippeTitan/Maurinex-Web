@@ -1109,8 +1109,8 @@ async function saveHosterConfig() {
         id: currentSelectedChannel.id,
         name: currentSelectedChannel.name,
         price: document.getElementById('cfgPrice').value,
-        duration: document.getElementById('cfgDuration').value,
-        unit: document.getElementById('cfgUnit').value,
+        duration: 1, // Fixed to 1 hour
+        unit: 'hour', // Fixed to hour
         tags: currentTags,
         platforms: connectedPlatforms,
         slots: Array.from(document.querySelectorAll('.time-slot-box')).map(box => ({
