@@ -217,7 +217,7 @@ function renderActiveContracts() {
 
     const approvedMissions = myMissionsData.filter(m => m.status === 'APPROVED');
 
-    // 1. Render Host Bar
+    // 1. Render Host Bar (Summary)
     if (approvedMissions.length === 0) {
         bar.innerHTML = '<div style="font-size:0.75rem; color:#444;">No active technical links.</div>';
     } else {
@@ -229,7 +229,7 @@ function renderActiveContracts() {
         `).join('');
     }
 
-    // 2. Render Matrix (Column-Based)
+    // 2. Render Matrix (Vertical Column Structure)
     grid.innerHTML = '';
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     
@@ -238,36 +238,31 @@ function renderActiveContracts() {
         col.className = 'calendar-day-column';
         
         // Find all slots the streamer has rented for this day
-        const dayMissions = approvedMissions.filter(m => 
-            (m.slots || []).some(s => s.day === day)
-        );
+        const daySlots = [];
+        approvedMissions.forEach(m => {
+            (m.slots || []).filter(s => s.day === day).forEach(s => {
+                daySlots.push({ ...s, missionId: m.id, hoster: m.hoster });
+            });
+        });
 
-        if (dayMissions.length === 0) {
+        if (daySlots.length === 0) {
             const none = document.createElement('div');
             none.className = 'none-label';
+            none.style.cssText = 'padding: 1rem; color: #444; font-size: 0.6rem; text-align: center;';
             none.textContent = 'None';
             col.appendChild(none);
         } else {
-            // Flatten slots from all missions for this day
-            const slots = [];
-            dayMissions.forEach(m => {
-                (m.slots || []).filter(s => s.day === day).forEach(s => {
-                    slots.push({ ...s, missionId: m.id, hoster: m.hoster });
-                });
-            });
-
-            slots.sort((a,b) => a.start.localeCompare(b.start)).forEach(s => {
+            daySlots.sort((a,b) => a.start.localeCompare(b.start)).forEach(s => {
                 const slot = document.createElement('div');
                 slot.className = `time-slot-box rented`;
-                slot.style.borderColor = 'var(--studio-accent)';
-                slot.style.background = 'rgba(255,215,0,0.05)';
-                const initial = (s.hoster || 'H').charAt(0).toUpperCase();
-                slot.innerHTML = `
-                    <div class="mini-occupancy-avatar" style="width:24px; height:24px; font-size:0.6rem; margin-bottom:4px;">${initial}</div>
-                    <span class="slot-time" style="font-size:0.55rem; font-weight:800;">${s.start}</span>
-                `;
-                slot.onclick = () => openMissionDetail(s.missionId);
                 slot.style.cursor = 'pointer';
+                slot.onclick = () => openMissionDetail(s.missionId);
+
+                slot.innerHTML = `
+                    <span class="slot-time" style="display:block; font-weight:800;">${s.start} - ${s.end}</span>
+                    <span class="slot-status" style="font-size:0.6rem; text-transform:uppercase;">rented</span>
+                    <span class="slot-renter" style="display:block; font-size:0.5rem; color:var(--studio-accent); margin-top:2px;">@${s.hoster}</span>
+                `;
                 col.appendChild(slot);
             });
         }

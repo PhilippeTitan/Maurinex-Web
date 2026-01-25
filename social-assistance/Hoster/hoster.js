@@ -234,7 +234,7 @@ function renderActiveContracts() {
 
     const approvedMissions = activeMissions.filter(m => m.status === 'APPROVED');
 
-    // 1. Render Streamer Bar
+    // 1. Render Streamer Bar (Summary)
     if (approvedMissions.length === 0) {
         bar.innerHTML = '<div style="font-size:0.75rem; color:#444;">No active technical links.</div>';
     } else {
@@ -246,7 +246,7 @@ function renderActiveContracts() {
         `).join('');
     }
 
-    // 2. Render Matrix (Column-Based)
+    // 2. Render Matrix (Vertical Column Structure)
     grid.innerHTML = '';
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     
@@ -266,13 +266,19 @@ function renderActiveContracts() {
         // Collect ALL slots from all channels for this day
         const daySlots = [];
         ownedChannelsData.forEach(chan => {
-            (chan.slots || []).filter(s => s.day === day).forEach(s => daySlots.push(s));
+            (chan.slots || []).filter(s => s.day === day).forEach(s => {
+                // Ensure unique time blocks for the matrix
+                if (!daySlots.find(existing => existing.start === s.start && existing.end === s.end)) {
+                    daySlots.push(s);
+                }
+            });
         });
 
         if (daySlots.length === 0) {
             const none = document.createElement('div');
             none.className = 'none-label';
-            none.textContent = 'None';
+            none.style.cssText = 'padding: 1rem; color: #444; font-size: 0.6rem; text-align: center;';
+            none.textContent = 'No Slots';
             col.appendChild(none);
         } else {
             daySlots.sort((a,b) => a.start.localeCompare(b.start)).forEach(s => {
@@ -282,22 +288,19 @@ function renderActiveContracts() {
                 const slot = document.createElement('div');
                 slot.className = `time-slot-box ${mission ? 'rented' : s.status}`;
                 
+                // Construct Content
+                let renterInfo = '';
                 if (mission) {
-                    slot.style.borderColor = 'var(--studio-accent)';
-                    slot.style.background = 'rgba(255,215,0,0.05)';
-                    const initial = (mission.streamer || 'U').charAt(0).toUpperCase();
-                    slot.innerHTML = `
-                        <div class="mini-occupancy-avatar" style="width:24px; height:24px; font-size:0.6rem; margin-bottom:4px;">${initial}</div>
-                        <span class="slot-time" style="font-size:0.55rem; font-weight:800;">${s.start}</span>
-                    `;
-                    slot.onclick = () => openMissionDetail(mission.id);
                     slot.style.cursor = 'pointer';
-                } else {
-                    slot.innerHTML = `
-                        <span class="slot-time">${s.start}</span>
-                        <span class="slot-status" style="font-size:0.5rem;">${s.status}</span>
-                    `;
+                    slot.onclick = () => openMissionDetail(mission.id);
+                    renterInfo = `<span class="slot-renter" style="display:block; font-size:0.5rem; color:var(--studio-accent); margin-top:2px;">@${mission.streamer}</span>`;
                 }
+
+                slot.innerHTML = `
+                    <span class="slot-time" style="display:block; font-weight:800;">${s.start} - ${s.end}</span>
+                    <span class="slot-status" style="font-size:0.6rem; text-transform:uppercase;">${mission ? 'rented' : s.status}</span>
+                    ${renterInfo}
+                `;
                 col.appendChild(slot);
             });
         }
