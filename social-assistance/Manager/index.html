@@ -311,6 +311,8 @@
                 adminView.classList.remove('hidden');
                 loadAdminData(auth.token);
                 loadTopology(auth.token);
+                loadMissions(); // Support header badges
+                setTimeout(() => switchAdminSubView('list'), 100);
             } else {
                 publicView.classList.remove('hidden');
                 loadPublicProtocolData(auth.token);
