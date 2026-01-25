@@ -687,6 +687,13 @@ window.startRequestFlow = () => {
     document.getElementById('hostDetailModal').classList.remove('active');
     document.getElementById('requestStep1Modal').classList.add('active');
     
+    // Pre-select default protocol from auth
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
+    const protocolSelect = document.getElementById('supportProtocol');
+    if (protocolSelect && auth.user && auth.user.protocol) {
+        protocolSelect.value = auth.user.protocol;
+    }
+
     // Reset Summary
     updateMissionSummary();
 
