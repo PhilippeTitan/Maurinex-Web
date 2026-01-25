@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     googleBtnIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
-            google.accounts.id.renderButton(el, { theme: "outline", size: "large", width: "100%" });
+            google.accounts.id.renderButton(el, { theme: "outline", size: "large", width: 280 });
         }
     });
 
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Login Handler
   document.getElementById('loginForm').onsubmit = async (e) => {
     e.preventDefault();
-    const email = e.target.querySelector('input[type="email"]').value;
+    const email = e.target.querySelector('input[type="text"]').value;
     const password = e.target.querySelector('input[type="password"]').value;
 
     try {
