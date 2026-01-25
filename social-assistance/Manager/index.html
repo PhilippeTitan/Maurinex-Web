@@ -163,7 +163,7 @@
                             <div id="totalManagedDeals" style="font-size: 2rem; font-weight: 900; color: #fff;">0</div>
                         </div>
                     </div>
-                    <div class="contracts-grid" id="globalContractsList">
+                    <div class="contracts-grid" id="globalContractsList" style="padding: 0 1rem;">
                         <!-- Global contracts injected here -->
                     </div>
                 </div>
@@ -183,7 +183,7 @@
 
             <!-- PUBLIC VIEW: Operational Protocol -->
             <div id="publicView" class="hidden" style="padding: 2rem; max-width: 1100px; margin: 0 auto;">
-                <!-- NEW: Personalized Status Hub -->
+                <!-- Personalized Status Hub -->
                 <div id="userProtocolStatus" class="studio-card" style="margin-bottom: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, transparent 100%);">
                     <h3 style="font-size: 0.7rem; color: var(--studio-accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Your Active Bridge Telemetry</h3>
                     <div id="userMissionsSummary" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
@@ -199,7 +199,7 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 5rem;">
                     <!-- Manual Path -->
-                    <div class="protocol-card">
+                    <div class="protocol-card" style="padding: 2rem; background: var(--studio-sidebar); border: 1px solid var(--studio-border); border-radius: 12px;">
                         <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
                             <div style="width:40px; height:40px; background:rgba(255,255,255,0.05); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">🛠️</div>
                             <h2 style="font-size:1.5rem; font-weight:900;">Manual Setup</h2>
@@ -222,7 +222,7 @@
                     </div>
 
                     <!-- Managed Path -->
-                    <div class="protocol-card" style="border-color: var(--studio-accent); background: rgba(255,215,0,0.02);">
+                    <div class="protocol-card" style="padding: 2rem; background: rgba(255,215,0,0.02); border: 1px solid var(--studio-accent); border-radius: 12px;">
                         <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
                             <div style="width:40px; height:40px; background:rgba(255,215,0,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">⚡</div>
                             <h2 style="font-size:1.5rem; font-weight:900;">Neural Assist</h2>
@@ -309,8 +309,8 @@
 
             if (MANAGER_WHITELIST.includes(auth.user.email)) {
                 adminView.classList.remove('hidden');
+                loadAdminData(auth.token);
                 loadTopology(auth.token);
-                loadMissions(); // Support header badges
             } else {
                 publicView.classList.remove('hidden');
                 loadPublicProtocolData(auth.token);
@@ -481,15 +481,15 @@
             if (view === 'list') {
                 list.classList.remove('hidden');
                 btnList.classList.add('active');
-                navTopology.classList.add('active');
+                if(navTopology) navTopology.classList.add('active');
                 renderListView();
             } else if (view === 'map') {
                 map.classList.remove('hidden');
                 btnMap.classList.add('active');
-                navTopology.classList.add('active');
+                if(navTopology) navTopology.classList.add('active');
             } else if (view === 'contracts') {
                 contracts.classList.remove('hidden');
-                navContracts.classList.add('active');
+                if(navContracts) navContracts.classList.add('active');
                 renderGlobalContracts();
             }
         }
@@ -532,8 +532,10 @@
             const list = document.getElementById('globalMissionList');
             const allMissions = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
             
-            document.getElementById('totalNodes').textContent = networkTopology.length;
-            document.getElementById('activeUplinks').textContent = allMissions.filter(m => m.status === 'APPROVED').length;
+            const totalNodesEl = document.getElementById('totalNodes');
+            const activeUplinksEl = document.getElementById('activeUplinks');
+            if(totalNodesEl) totalNodesEl.textContent = networkTopology.length;
+            if(activeUplinksEl) activeUplinksEl.textContent = allMissions.filter(m => m.status === 'APPROVED').length;
 
             if (allMissions.length === 0) {
                 list.innerHTML = '<div style="padding:4rem; text-align:center;">No active network links found.</div>';
@@ -560,6 +562,7 @@
 
         function renderHosterDropdown() {
             const container = document.getElementById('hosterDropdown');
+            if(!container) return;
             container.innerHTML = '';
             networkTopology.forEach(h => {
                 const btn = document.createElement('button');
