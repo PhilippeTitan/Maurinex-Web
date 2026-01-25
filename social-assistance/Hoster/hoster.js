@@ -3,7 +3,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
     window.markComponentLoaded('HosterInit');
     
-    await loadHosterData();
+    await loadOwnedChannels();
     await loadMissions();
 
     // Deep Link Check
