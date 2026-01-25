@@ -247,7 +247,7 @@ function renderActiveContracts() {
         `).join('');
     }
 
-    // 2. Render Matrix (Row-Based)
+    // 2. Render Matrix (Column-Based)
     grid.innerHTML = '';
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     
@@ -260,65 +260,49 @@ function renderActiveContracts() {
         });
     });
 
-    // Determine all unique time blocks across all owned channels
-    const allUniqueTimes = new Set();
-    ownedChannelsData.forEach(chan => {
-        (chan.slots || []).forEach(s => allUniqueTimes.add(`${s.start}-${s.end}`));
-    });
-    
-    const sortedTimeBlocks = Array.from(allUniqueTimes).sort();
-
-    // Header Row
-    const headerRow = document.createElement('div');
-    headerRow.className = 'calendar-row-grid calendar-header-row';
-    headerRow.innerHTML = `<div class="calendar-time-cell">TIME</div>` + days.map(d => `<div style="text-align:center;">${d}</div>`).join('');
-    grid.appendChild(headerRow);
-
-    if (sortedTimeBlocks.length === 0) {
-        grid.innerHTML += '<div style="padding:4rem; text-align:center; color:#444;">Initialize a channel to see occupancy matrix.</div>';
-        return;
-    }
-
-    // Body Rows
-    sortedTimeBlocks.forEach(timeBlock => {
-        const [start, end] = timeBlock.split('-');
-        const row = document.createElement('div');
-        row.className = 'calendar-row-grid';
+    days.forEach(day => {
+        const col = document.createElement('div');
+        col.className = 'calendar-day-column';
         
-        // Time Column
-        row.innerHTML = `<div class="calendar-time-cell">${start}</div>`;
-
-        // Day Columns
-        days.forEach(day => {
-            const key = `${day}-${start}-${end}`;
-            const mission = rentedMap.get(key);
-            
-            // Find if there is an underlying slot definition for this time/day
-            let baseSlot = null;
-            ownedChannelsData.forEach(chan => {
-                const s = (chan.slots || []).find(sl => sl.day === day && sl.start === start && sl.end === end);
-                if (s) baseSlot = s;
-            });
-
-            const cell = document.createElement('div');
-            cell.className = 'calendar-day-cell';
-            
-            if (mission) {
-                cell.classList.add('rented');
-                const initial = (mission.streamer || 'U').charAt(0).toUpperCase();
-                cell.innerHTML = `
-                    <div class="mini-occupancy-avatar" title="Managed: @${mission.streamer}" onclick="openMissionDetail('${mission.id}')">
-                        ${initial}
-                    </div>
-                `;
-            } else if (baseSlot) {
-                cell.classList.add(baseSlot.status);
-                const color = baseSlot.status === 'available' ? '#2ecc71' : '#444';
-                cell.innerHTML = `<div style="width:4px; height:4px; border-radius:50%; background:${color}; margin: auto;"></div>`;
-            }
-            row.appendChild(cell);
+        // Collect ALL slots from all channels for this day
+        const daySlots = [];
+        ownedChannelsData.forEach(chan => {
+            (chan.slots || []).filter(s => s.day === day).forEach(s => daySlots.push(s));
         });
-        grid.appendChild(row);
+
+        if (daySlots.length === 0) {
+            const none = document.createElement('div');
+            none.className = 'none-label';
+            none.textContent = 'None';
+            col.appendChild(none);
+        } else {
+            daySlots.sort((a,b) => a.start.localeCompare(b.start)).forEach(s => {
+                const key = `${day}-${s.start}-${s.end}`;
+                const mission = rentedMap.get(key);
+                
+                const slot = document.createElement('div');
+                slot.className = `time-slot-box ${mission ? 'rented' : s.status}`;
+                
+                if (mission) {
+                    slot.style.borderColor = 'var(--studio-accent)';
+                    slot.style.background = 'rgba(255,215,0,0.05)';
+                    const initial = (mission.streamer || 'U').charAt(0).toUpperCase();
+                    slot.innerHTML = `
+                        <div class="mini-occupancy-avatar" style="width:24px; height:24px; font-size:0.6rem; margin-bottom:4px;">${initial}</div>
+                        <span class="slot-time" style="font-size:0.55rem; font-weight:800;">${s.start}</span>
+                    `;
+                    slot.onclick = () => openMissionDetail(mission.id);
+                    slot.style.cursor = 'pointer';
+                } else {
+                    slot.innerHTML = `
+                        <span class="slot-time">${s.start}</span>
+                        <span class="slot-status" style="font-size:0.5rem;">${s.status}</span>
+                    `;
+                }
+                col.appendChild(slot);
+            });
+        }
+        grid.appendChild(col);
     });
 }
 
