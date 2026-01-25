@@ -87,13 +87,13 @@
                         <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No active requests</div>
                     </div>
                     <div class="dropdown-footer">
-                        <button onclick="switchAdminSubView('list'); toggleMessagesDropdown();">View Global Feed</button>
+                        <button onclick="switchView('list'); toggleMessagesDropdown();">View Feed</button>
                     </div>
                 </div>
             </div>
 
             <div class="account-selector" id="accountSelector">
-                <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+                <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation()" aria-label="Account settings">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
                     </svg>
@@ -105,13 +105,13 @@
     <div class="dashboard-main">
         <aside class="sidebar">
             <nav class="sidebar-nav">
-                <div class="nav-item" id="nav-contracts" onclick="switchAdminSubView('contracts')">
+                <div class="nav-item" id="nav-contracts" onclick="switchView('contracts')">
                     <span class="nav-icon">📜</span>
                     <span class="nav-label">Contracts</span>
                 </div>
-                <div class="nav-item active" id="nav-topology" onclick="switchAdminSubView('list')">
+                <div class="nav-item" id="nav-topology" onclick="switchView('list')">
                     <span class="nav-icon">🛡️</span>
-                    <span class="nav-label">Topology</span>
+                    <span class="nav-label" id="nav-topology-label">Topology</span>
                 </div>
                 <div class="nav-item" onclick="window.location.href='/'">
                     <span class="nav-icon">🏠</span>
@@ -121,21 +121,15 @@
         </aside>
 
         <main class="main-content">
-            <!-- ADMIN VIEW: Oversight Telemetry -->
+            
+            <!-- VIEW: ADMIN OVERSIGHT -->
             <div id="adminView" class="hidden" style="padding: 2rem;">
-                <div class="section-header-studio">
-                    <div class="header-text">
-                        <h1>Network Topology</h1>
-                        <p>Oversight of Hoster-Streamer neural links and technical bridges.</p>
+                <!-- Same Sub-Views as before, just better wrapped -->
+                <div id="adminListGrid" class="hidden">
+                    <div class="section-header-studio">
+                        <div class="header-text"><h1>Network Feed</h1></div>
+                        <button class="action-btn-mini" onclick="switchView('map')">SWITCH TO MAP</button>
                     </div>
-                    <div class="view-controls" style="display:flex; gap:1rem;">
-                        <button class="action-btn-mini active" id="btnListView" onclick="switchAdminSubView('list')" style="width: auto; padding: 0.5rem 1.5rem;">Grid List</button>
-                        <button class="action-btn-mini" id="btnMapView" onclick="switchAdminSubView('map')" style="width: auto; padding: 0.5rem 1.5rem;">Neural Map</button>
-                    </div>
-                </div>
-
-                <!-- SUB-VIEW: List Grid -->
-                <div id="adminListGrid">
                     <div class="stats-grid" style="margin-bottom: 2rem;">
                         <div class="grid-stat-card">
                             <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Managed Nodes</div>
@@ -146,34 +140,19 @@
                             <div id="activeUplinks" style="font-size: 2rem; font-weight: 900; color: #2ecc71;">0</div>
                         </div>
                     </div>
-
                     <section class="studio-card">
-                        <div class="card-header"><h3>📡 Global Network Feed</h3></div>
-                        <div id="globalMissionList">
-                            <div style="padding: 4rem; text-align: center; color: #444;">Loading telemetry...</div>
-                        </div>
+                        <div id="globalMissionList"><div style="padding: 4rem; text-align: center;">Syncing...</div></div>
                     </section>
                 </div>
 
-                <!-- SUB-VIEW: Contracts -->
                 <div id="adminContractsGrid" class="hidden">
-                    <div class="stats-grid" style="margin-bottom: 2rem;">
-                        <div class="grid-stat-card">
-                            <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Managed Deals</div>
-                            <div id="totalManagedDeals" style="font-size: 2rem; font-weight: 900; color: #fff;">0</div>
-                        </div>
-                    </div>
-                    <div class="contracts-grid" id="globalContractsList" style="padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
-                        <!-- Global contracts injected here -->
-                    </div>
+                    <div class="section-header-studio"><div class="header-text"><h1>Global Managed Deals</h1></div></div>
+                    <div class="contracts-grid" id="globalContractsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;"></div>
                 </div>
 
-                <!-- SUB-VIEW: Mind Map -->
-                <div id="adminMindMap" class="hidden" style="position: relative; height: calc(100vh - 250px); background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid var(--studio-border); overflow: hidden;">
+                <div id="adminMindMap" class="hidden" style="position: relative; height: calc(100vh - 200px); background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid var(--studio-border); overflow: hidden;">
                     <svg id="mapSvg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></svg>
-                    <div id="mapCanvas" style="width: 100%; height: 100%; position: relative; z-index: 2;">
-                        <div style="padding: 4rem; text-align: center; color: #444;">Select a Hoster to map connections...</div>
-                    </div>
+                    <div id="mapCanvas" style="width: 100%; height: 100%; position: relative; z-index: 2;"></div>
                     <div id="hosterSelector" style="position: absolute; top: 1rem; left: 1rem; background: var(--studio-sidebar); padding: 1rem; border-radius: 8px; border: 1px solid var(--studio-border); z-index: 10;">
                         <h4 style="font-size: 0.6rem; color: var(--studio-accent); text-transform: uppercase; margin-bottom: 0.5rem;">Select Node</h4>
                         <div id="hosterDropdown" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
@@ -181,109 +160,51 @@
                 </div>
             </div>
 
-            <!-- PUBLIC VIEW: Operational Protocol -->
+            <!-- VIEW: PUBLIC / USER VIEW -->
             <div id="publicView" class="hidden" style="padding: 2rem; max-width: 1100px; margin: 0 auto;">
-                <!-- Personalized Status Hub -->
-                <div id="userProtocolStatus" class="studio-card" style="margin-bottom: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, transparent 100%);">
-                    <h3 style="font-size: 0.7rem; color: var(--studio-accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Your Active Bridge Telemetry</h3>
-                    <div id="userMissionsSummary" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
-                        <div style="color: #555; font-size: 0.8rem;">Scanning for active uplink protocols...</div>
+                
+                <!-- PUBLIC SUB-VIEW: Personalized Hub -->
+                <div id="publicContractsView" class="hidden">
+                    <div class="section-header-studio">
+                        <div class="header-text">
+                            <h1>Your Bridge Telemetry</h1>
+                            <p>Real-time status of your active mission protocols.</p>
+                        </div>
+                    </div>
+                    <div id="userMissionsSummary" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div style="color: #555; font-size: 0.8rem;">Syncing your uplink data...</div>
                     </div>
                 </div>
 
-                <div class="protocol-hero" style="text-align:center; margin-bottom: 4rem; padding: 4rem 2rem; background: linear-gradient(180deg, rgba(255,215,0,0.05) 0%, transparent 100%); border-radius: 20px; border: 1px solid rgba(255,215,0,0.1);">
-                    <div style="font-size: 0.75rem; color: var(--studio-accent); font-weight: 900; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1rem;">Network Infrastructure</div>
-                    <h1 style="font-size: 3rem; font-weight: 900; letter-spacing: -1px;">The Bridge Protocol</h1>
-                    <p style="color: var(--studio-text-dim); max-width: 700px; margin: 1.5rem auto; font-size: 1.1rem; line-height: 1.6;">Maurinex acts as the technical escrow between Hoster hardware and Streamer content. Choose your integration depth.</p>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 5rem;">
-                    <!-- Manual Path -->
-                    <div class="protocol-card" style="padding: 2rem; background: var(--studio-sidebar); border: 1px solid var(--studio-border); border-radius: 12px;">
-                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
-                            <div style="width:40px; height:40px; background:rgba(255,255,255,0.05); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">🛠️</div>
-                            <h2 style="font-size:1.5rem; font-weight:900;">Manual Setup</h2>
-                        </div>
-                        <p style="color:#888; font-size:0.9rem; line-height:1.7; margin-bottom:2rem;">Designed for technical operators who prefer direct control over their stack.</p>
-                        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:1.2rem;">
-                            <li style="display:flex; gap:1rem;">
-                                <span style="color:var(--studio-accent); font-weight:900;">01</span>
-                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">RTMP Handshake</strong> Streamer provides unique ingest keys via the encrypted Neural Bridge.</div>
-                            </li>
-                            <li style="display:flex; gap:1rem;">
-                                <span style="color:var(--studio-accent); font-weight:900;">02</span>
-                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Local Ingest</strong> Hoster manually configures OBS/Wirecast scenes to receive the remote signal.</div>
-                            </li>
-                            <li style="display:flex; gap:1rem;">
-                                <span style="color:var(--studio-accent); font-weight:900;">03</span>
-                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Independent Monitoring</strong> Both parties manage bitrates and health telemetry independently.</div>
-                            </li>
-                        </ul>
+                <!-- PUBLIC SUB-VIEW: Protocol Guide -->
+                <div id="publicProtocolView" class="hidden">
+                    <div class="protocol-hero" style="text-align:center; margin-bottom: 4rem; padding: 4rem 2rem; background: linear-gradient(180deg, rgba(255,215,0,0.05) 0%, transparent 100%); border-radius: 20px; border: 1px solid rgba(255,215,0,0.1);">
+                        <div style="font-size: 0.75rem; color: var(--studio-accent); font-weight: 900; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1rem;">Network Infrastructure</div>
+                        <h1 style="font-size: 3rem; font-weight: 900; letter-spacing: -1px;">The Bridge Protocol</h1>
+                        <p style="color: var(--studio-text-dim); max-width: 700px; margin: 1.5rem auto; font-size: 1.1rem; line-height: 1.6;">Maurinex acts as the technical escrow between Hoster hardware and Streamer content.</p>
                     </div>
 
-                    <!-- Managed Path -->
-                    <div class="protocol-card" style="padding: 2rem; background: rgba(255,215,0,0.02); border: 1px solid var(--studio-accent); border-radius: 12px;">
-                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
-                            <div style="width:40px; height:40px; background:rgba(255,215,0,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">⚡</div>
-                            <h2 style="font-size:1.5rem; font-weight:900;">Neural Assist</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 5rem;">
+                        <!-- Manual/Managed Cards -->
+                        <div class="protocol-card" style="padding: 2rem; background: var(--studio-sidebar); border: 1px solid var(--studio-border); border-radius: 12px;">
+                            <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:1rem;">🛠️ Manual Setup</h2>
+                            <p style="color:#888; font-size:0.85rem; line-height:1.6;">You handle OBS manually. We provide encrypted bridge keys for the RTMP handshake.</p>
                         </div>
-                        <p style="color:#888; font-size:0.9rem; line-height:1.7; margin-bottom:2rem;">The premium standard. Maurinex Core manages the entire technical bridge for you.</p>
-                        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:1.2rem;">
-                            <li style="display:flex; gap:1rem;">
-                                <span style="color:var(--studio-accent); font-weight:900;">01</span>
-                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Core Link</strong> Manager accesses a dedicated non-admin account on the Hoster's PC.</div>
-                            </li>
-                            <li style="display:flex; gap:1rem;">
-                                <span style="color:var(--studio-accent); font-weight:900;">02</span>
-                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Optimization</strong> We configure bitrates, multi-stream distribution, and scene overlays for peak quality.</div>
-                            </li>
-                            <li style="display:flex; gap:1rem;">
-                                <span style="color:var(--studio-accent); font-weight:900;">03</span>
-                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Live Oversight</strong> We monitor the bridge 24/7 during the session to resolve any technical dips.</div>
-                            </li>
-                        </ul>
+                        <div class="protocol-card" style="padding: 2rem; background: rgba(255,215,0,0.02); border: 1px solid var(--studio-accent); border-radius: 12px;">
+                            <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:1rem;">⚡ Neural Assist</h2>
+                            <p style="color:#888; font-size:0.85rem; line-height:1.6;">The Gold Standard. Maurinex Core manages the entire technical bridge for you.</p>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Privacy Section -->
-                <section class="studio-card" style="margin-bottom: 5rem; border-top: 4px solid var(--studio-accent);">
-                    <div class="card-header" style="padding: 2.5rem 3rem 1rem 3rem;">
-                        <div style="color:var(--studio-accent); font-size:0.7rem; font-weight:900; text-transform:uppercase; letter-spacing:2px; margin-bottom:0.5rem;">The Gold Standard</div>
-                        <h2 style="font-size:2rem; font-weight:900;">Zero-Trust Privacy Protocol</h2>
-                    </div>
-                    <div style="padding: 0 3rem 3rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
-                        <div style="font-size: 1rem; color: #ccc; line-height: 1.8;">
-                            Maurinex operates on a <strong>Sandbox Isolation</strong> model. To utilize Neural Assist, users must strictly adhere to our Security Handshake.
-                            <br><br>
-                            This isn't just about safety—it's about operational clarity. By isolating the streaming node from your personal data, we ensure a professional bridge that cannot be compromised.
+                    <!-- Privacy checklist -->
+                    <section class="studio-card" style="padding: 3rem; border-top: 4px solid var(--studio-accent);">
+                        <h2 style="font-size:2rem; font-weight:900; margin-bottom:1rem;">Zero-Trust Privacy Protocol</h2>
+                        <p style="color:#ccc; margin-bottom:2rem;">Strict Sandbox Isolation ensures your personal data remains private while we manage your node.</p>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div style="font-size:0.8rem; color:#888;">[✓] Separate Non-Admin Local Account</div>
+                            <div style="font-size:0.8rem; color:#888;">[✓] No Cloud Sync Enabled</div>
                         </div>
-                        <div style="background: rgba(0,0,0,0.3); padding: 2rem; border-radius: 12px; border: 1px solid var(--studio-border);">
-                            <h4 style="font-size:0.8rem; color:#fff; text-transform:uppercase; margin-bottom:1.5rem; letter-spacing:1px;">Security Checklist</h4>
-                            <div style="display:flex; flex-direction:column; gap:1rem;">
-                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
-                                    <span style="color:#2ecc71;">[✓]</span> <span>New Standard User Account (Non-Admin)</span>
-                                </div>
-                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
-                                    <span style="color:#2ecc71;">[✓]</span> <span>Password unique to this mission node</span>
-                                </div>
-                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
-                                    <span style="color:#2ecc71;">[✓]</span> <span>No browser passwords or cloud sync enabled</span>
-                                </div>
-                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
-                                    <span style="color:#2ecc71;">[✓]</span> <span>OBS/Wirecast only installation</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <div class="protocol-agreement" style="padding: 3rem; text-align: center; border-radius: 20px; background: rgba(255,215,0,0.03); border: 1px dashed rgba(255,215,0,0.2);">
-                    <h3 style="font-size:1.5rem; font-weight:900; margin-bottom: 1rem;">System Integrity Confirmed</h3>
-                    <p style="font-size: 0.9rem; color: #888; max-width: 600px; margin: 0 auto 2rem auto;">By engaging with the Marketplace, both parties consent to these technical standards. Maurinex Core reserves the right to terminate links that violate the Zero-Trust Protocol.</p>
-                    <div style="display:flex; justify-content:center; gap:1.5rem;">
-                        <button class="primary-gold-btn" style="width: auto; padding: 0.8rem 3rem;" onclick="window.location.href='/social-assistance/Streamer/'">Find a Node</button>
-                        <button class="action-btn-mini" style="width: auto; padding: 0.8rem 3rem; border-color:#555;" onclick="window.location.href='/social-assistance/Hoster/'">Register My Node</button>
-                    </div>
+                    </section>
                 </div>
             </div>
         </main>
@@ -293,32 +214,29 @@
     <script>
         const MANAGER_WHITELIST = ['maurinexus.contact@gmail.com', 'dratomicslicer@gmail.com'];
         let networkTopology = [];
-        let activeMissions = []; // For header notifications
+        let activeMissions = [];
+        let isManager = false;
 
         document.addEventListener('DOMContentLoaded', async () => {
             window.markComponentLoaded('ManagerInit');
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-            
-            if (!auth || !auth.token) { 
-                window.location.href = '/login/'; 
-                return; 
-            }
+            if (!auth || !auth.token) { window.location.href = '/login/'; return; }
 
-            const adminView = document.getElementById('adminView');
-            const publicView = document.getElementById('publicView');
+            isManager = MANAGER_WHITELIST.includes(auth.user.email);
+            const topologyLabel = document.getElementById('nav-topology-label');
 
-            if (MANAGER_WHITELIST.includes(auth.user.email)) {
-                console.log("[Manager] Whitelisted access granted.");
-                adminView.classList.remove('hidden');
+            if (isManager) {
+                document.getElementById('adminView').classList.remove('hidden');
+                if(topologyLabel) topologyLabel.textContent = "Topology";
                 await loadAdminData(auth.token);
                 await loadTopology(auth.token);
-                loadMissions(); 
-                switchAdminSubView('contracts');
+                switchView('contracts');
             } else {
-                publicView.classList.remove('hidden');
-                loadPublicProtocolData(auth.token);
+                document.getElementById('publicView').classList.remove('hidden');
+                if(topologyLabel) topologyLabel.textContent = "Guide";
+                await loadPublicProtocolData(auth.token);
+                switchView('contracts'); // Default to their deals
             }
-            
             window.markPageReady(['ManagerInit']);
         });
 
@@ -328,35 +246,29 @@
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
-                if (data.success) {
-                    renderUserMissions(data.missions);
-                }
+                if (data.success) renderUserMissions(data.missions);
             } catch (err) { console.error(err); }
         }
 
         function renderUserMissions(missions) {
             const container = document.getElementById('userMissionsSummary');
             if(!container) return;
-            const activeMissions = missions.filter(m => m.status === 'APPROVED' || m.status === 'PENDING');
-
-            if (activeMissions.length === 0) {
-                container.innerHTML = '<div style="color: #555; font-size: 0.8rem;">No active mission protocols detected.</div>';
+            const filtered = missions.filter(m => m.status === 'APPROVED' || m.status === 'PENDING');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="grid-column: 1/-1; padding:4rem; text-align:center; color:#555; border:1px dashed var(--studio-border); border-radius:12px;">No active mission protocols detected.</div>';
                 return;
             }
-
             container.innerHTML = '';
-            activeMissions.forEach(m => {
+            filtered.forEach(m => {
                 const card = document.createElement('div');
                 card.className = 'studio-card';
-                card.style.padding = '1rem';
-                
+                card.style.padding = '1.5rem';
                 const protocolText = m.supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual Setup';
                 const protocolColor = m.supportProtocol === 'MANAGED' ? 'var(--studio-accent)' : '#fff';
-
                 card.innerHTML = `
                     <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 0.5rem;">${m.channelName}</div>
-                    <div style="font-weight: 800; color: ${protocolColor}; font-size: 0.85rem;">${protocolText}</div>
-                    <div style="font-size: 0.7rem; color: #888;">Status: ${m.status}</div>
+                    <div style="font-weight: 800; color: ${protocolColor}; font-size: 1.1rem; margin-bottom: 0.5rem;">${protocolText}</div>
+                    <div style="font-size: 0.75rem; color: #888;">Contract Status: <span style="color:#fff;">${m.status}</span></div>
                 `;
                 container.appendChild(card);
             });
@@ -368,76 +280,8 @@
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
-                if (data.success) {
-                    activeMissions = data.missions;
-                    updateMissionBadges();
-                }
+                if (data.success) { activeMissions = data.missions; renderListView(); }
             } catch (err) { console.error(err); }
-        }
-
-        async function loadMissions(silent = false) {
-            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-            if (!auth || !auth.token) return;
-            try {
-                const res = await fetch('/.netlify/functions/get-my-missions', {
-                    headers: { 'Authorization': `Bearer ${auth.token}` }
-                });
-                const data = await res.json();
-                if (data.success) {
-                    activeMissions = data.missions;
-                    updateMissionBadges();
-                }
-            } catch (err) { if (!silent) console.error(err); }
-        }
-        window.loadMissions = loadMissions;
-
-        function updateMissionBadges() {
-            const pendingCount = activeMissions.filter(m => m.status === 'PENDING').length;
-            const headerBadge = document.getElementById('headerMissionBadge');
-            if (headerBadge) {
-                if (pendingCount > 0) {
-                    headerBadge.textContent = pendingCount;
-                    headerBadge.classList.remove('hidden');
-                } else {
-                    headerBadge.classList.add('hidden');
-                }
-            }
-        }
-
-        window.toggleMessagesDropdown = (e) => {
-            if (e) e.stopPropagation();
-            const dd = document.getElementById('messagesDropdown');
-            if (!dd) return;
-            const isActive = dd.classList.contains('active');
-            if (!isActive) {
-                dd.classList.add('active');
-                renderHeaderMissions();
-            } else {
-                dd.classList.remove('active');
-            }
-        };
-
-        function renderHeaderMissions() {
-            const list = document.getElementById('headerMissionsList');
-            if (!list) return;
-            if (activeMissions.length === 0) {
-                list.innerHTML = '<div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No active requests</div>';
-                return;
-            }
-            list.innerHTML = '';
-            activeMissions.slice(0, 5).forEach(m => {
-                const item = document.createElement('div');
-                item.className = 'dropdown-item';
-                item.onclick = () => { switchAdminSubView('list'); toggleMessagesDropdown(); };
-                item.innerHTML = `
-                    <div class="item-avatar">${m.streamer.charAt(0).toUpperCase()}</div>
-                    <div class="item-info">
-                        <div class="item-title">${m.title}</div>
-                        <div class="item-meta">Streamer: @${m.streamer} • ${m.status}</div>
-                    </div>
-                `;
-                list.appendChild(item);
-            });
         }
 
         async function loadTopology(token) {
@@ -446,85 +290,71 @@
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
-                if (data.success) {
-                    networkTopology = data.topology;
-                    renderListView();
-                    renderHosterDropdown();
-                }
+                if (data.success) { networkTopology = data.topology; renderListView(); renderHosterDropdown(); }
             } catch (err) { console.error(err); }
         }
 
-        function switchAdminSubView(view) {
-            console.log("[Manager] Switching to sub-view:", view);
-            const list = document.getElementById('adminListGrid');
-            const map = document.getElementById('adminMindMap');
-            const contracts = document.getElementById('adminContractsGrid');
+        function switchView(viewId) {
+            console.log("[Manager] Switching view to:", viewId, "Role:", isManager ? "Admin" : "User");
             
-            const btnList = document.getElementById('btnListView');
-            const btnMap = document.getElementById('btnMapView');
+            // 1. Reset Nav Highlighting
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             
-            const navTopology = document.getElementById('nav-topology');
-            const navContracts = document.getElementById('nav-contracts');
+            if (isManager) {
+                // ADMIN TOGGLES
+                const list = document.getElementById('adminListGrid');
+                const map = document.getElementById('adminMindMap');
+                const contracts = document.getElementById('adminContractsGrid');
+                
+                [list, map, contracts].forEach(el => el && el.classList.add('hidden'));
 
-            // Reset all
-            if(list) list.classList.add('hidden');
-            if(map) map.classList.add('hidden');
-            if(contracts) contracts.classList.add('hidden');
-            
-            if(btnList) btnList.classList.remove('active');
-            if(btnMap) btnMap.classList.remove('active');
-            if(navTopology) navTopology.classList.remove('active');
-            if(navContracts) navContracts.classList.remove('active');
+                if (viewId === 'contracts') {
+                    if(contracts) contracts.classList.remove('hidden');
+                    document.getElementById('nav-contracts').classList.add('active');
+                    renderGlobalContracts();
+                } else if (viewId === 'list') {
+                    if(list) list.classList.remove('hidden');
+                    document.getElementById('nav-topology').classList.add('active');
+                    renderListView();
+                } else if (viewId === 'map') {
+                    if(map) map.classList.remove('hidden');
+                    document.getElementById('nav-topology').classList.add('active');
+                }
+            } else {
+                // PUBLIC TOGGLES
+                const hub = document.getElementById('publicContractsView');
+                const guide = document.getElementById('publicProtocolView');
+                
+                [hub, guide].forEach(el => el && el.classList.add('hidden'));
 
-            if (view === 'list') {
-                if(list) list.classList.remove('hidden');
-                if(btnList) btnList.classList.add('active');
-                if(navTopology) navTopology.classList.add('active');
-                renderListView();
-            } else if (view === 'map') {
-                if(map) map.classList.remove('hidden');
-                if(btnMap) btnMap.classList.add('active');
-                if(navTopology) navTopology.classList.add('active');
-            } else if (view === 'contracts') {
-                if(contracts) contracts.classList.remove('hidden');
-                if(navContracts) navContracts.classList.add('active');
-                renderGlobalContracts();
+                if (viewId === 'contracts') {
+                    if(hub) hub.classList.remove('hidden');
+                    document.getElementById('nav-contracts').classList.add('active');
+                } else {
+                    if(guide) guide.classList.remove('hidden');
+                    document.getElementById('nav-topology').classList.add('active');
+                }
             }
         }
 
         function renderGlobalContracts() {
             const container = document.getElementById('globalContractsList');
             if(!container) return;
-            const allMissions = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
-            const approved = allMissions.filter(m => m.status === 'APPROVED');
-            
-            const countEl = document.getElementById('totalManagedDeals');
-            if(countEl) countEl.textContent = approved.length;
-
+            const all = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
+            const approved = all.filter(m => m.status === 'APPROVED');
             if (approved.length === 0) {
-                container.innerHTML = '<div style="grid-column: 1/-1; padding:4rem; text-align:center; color:#555;">No active handshakes found in the network.</div>';
+                container.innerHTML = '<div style="grid-column: 1/-1; padding:4rem; text-align:center; color:#555;">No active handshakes found.</div>';
                 return;
             }
-
             container.innerHTML = '';
             approved.forEach(m => {
                 const card = document.createElement('div');
-                card.className = 'studio-card contract-card';
+                card.className = 'studio-card';
                 card.style.padding = '1.5rem';
-                card.innerHTML = `
-                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                        <div>
-                            <h3 style="color:#fff; font-weight:900; margin-bottom:0.5rem;">${m.channelName}</h3>
-                            <div style="font-size:0.7rem; color:var(--studio-accent); font-weight:800; text-transform:uppercase;">
-                                @${m.hosterName} <span style="color:#555;">↔</span> @${m.streamerName}
-                            </div>
-                        </div>
-                        <div style="text-align:right;">
-                            <div style="font-size:1.2rem; font-weight:900; color:#fff;">$${Math.round(m.price)}</div>
-                            <div style="font-size:0.6rem; color:#888; font-weight:800; text-transform:uppercase; margin-top:0.25rem;">${m.protocol}</div>
-                        </div>
-                    </div>
-                `;
+                card.innerHTML = `<div style="display:flex; justify-content:space-between;">
+                    <div><h3 style="color:#fff;">${m.channelName}</h3><div style="font-size:0.7rem; color:var(--studio-accent);">@${m.hosterName} ↔ @${m.streamerName}</div></div>
+                    <div style="text-align:right;"><div style="font-size:1.2rem; font-weight:900;">$${Math.round(m.price)}</div><div style="font-size:0.6rem; color:#888;">${m.protocol}</div></div>
+                </div>`;
                 container.appendChild(card);
             });
         }
@@ -532,32 +362,20 @@
         function renderListView() {
             const list = document.getElementById('globalMissionList');
             if(!list) return;
-            const allMissions = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
-            
-            const totalNodesEl = document.getElementById('totalNodes');
-            const activeUplinksEl = document.getElementById('activeUplinks');
-            if(totalNodesEl) totalNodesEl.textContent = networkTopology.length;
-            if(activeUplinksEl) activeUplinksEl.textContent = allMissions.filter(m => m.status === 'APPROVED').length;
-
-            if (allMissions.length === 0) {
-                list.innerHTML = '<div style="padding:4rem; text-align:center; color:#555;">No active network links found.</div>';
-                return;
-            }
-
+            const all = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
+            if(document.getElementById('totalNodes')) document.getElementById('totalNodes').textContent = networkTopology.length;
+            if(document.getElementById('activeUplinks')) document.getElementById('activeUplinks').textContent = all.filter(m => m.status === 'APPROVED').length;
+            if (all.length === 0) { list.innerHTML = '<div style="padding:4rem; text-align:center;">Empty Feed</div>'; return; }
             list.innerHTML = '';
-            allMissions.forEach(m => {
+            all.forEach(m => {
                 const row = document.createElement('div');
                 row.className = 'mission-row';
-                const protocolColor = m.protocol === 'MANAGED' ? 'var(--studio-accent)' : '#555';
-                
-                row.innerHTML = `
-                    <div style="font-weight:800; color:#fff;">${m.title}</div>
-                    <div style="font-size:0.75rem; color:#888;">Hoster: <span style="color:var(--studio-accent);">@${m.hosterName}</span></div>
-                    <div style="font-size:0.75rem; color:#888;">Streamer: <span style="color:var(--studio-accent);">@${m.streamerName}</span></div>
-                    <div style="font-size:0.65rem; font-weight:900; color:${protocolColor}; text-transform:uppercase;">${m.protocol}</div>
+                row.innerHTML = `<div style="font-weight:800; color:#fff;">${m.title}</div>
+                    <div style="font-size:0.75rem; color:#888;">Hoster: @${m.hosterName}</div>
+                    <div style="font-size:0.75rem; color:#888;">Streamer: @${m.streamerName}</div>
+                    <div style="font-size:0.65rem; font-weight:900; color:var(--studio-accent);">${m.protocol}</div>
                     <div><span class="status-pill ${m.status.toLowerCase()}">${m.status}</span></div>
-                    <button class="action-btn-mini" style="width:auto;" onclick="switchAdminSubView('map'); renderMindMap('${m.hosterName}')">MAP</button>
-                `;
+                    <button class="action-btn-mini" onclick="switchView('map'); renderMindMap('${m.hosterName}')">MAP</button>`;
                 list.appendChild(row);
             });
         }
@@ -569,7 +387,6 @@
             networkTopology.forEach(h => {
                 const btn = document.createElement('button');
                 btn.className = 'action-btn-mini';
-                btn.style.textAlign = 'left';
                 btn.textContent = h.username;
                 btn.onclick = () => renderMindMap(h.username);
                 container.appendChild(btn);
@@ -579,44 +396,25 @@
         function renderMindMap(hosterUsername) {
             const hoster = networkTopology.find(h => h.username === hosterUsername);
             if (!hoster) return;
-
             const canvas = document.getElementById('mapCanvas');
             const svg = document.getElementById('mapSvg');
-            if(!canvas || !svg) return;
-            canvas.innerHTML = '';
-            svg.innerHTML = '';
-
+            canvas.innerHTML = ''; svg.innerHTML = '';
             const centerX = canvas.clientWidth / 2;
             const centerY = canvas.clientHeight / 2;
-
             const hNode = createNode(hoster.username, hoster.avatar, centerX, centerY, 'hoster');
             canvas.appendChild(hNode);
-
             const radius = 180;
             hoster.links.forEach((link, i) => {
                 const angle = (i / hoster.links.length) * (Math.PI * 2);
                 const x = centerX + radius * Math.cos(angle);
                 const y = centerY + radius * Math.sin(angle);
-
                 const sNode = createNode(link.streamerName, link.streamerAvatar, x, y, 'streamer');
                 canvas.appendChild(sNode);
-
                 const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-                line.setAttribute("x1", centerX);
-                line.setAttribute("y1", centerY);
-                line.setAttribute("x2", x);
-                line.setAttribute("y2", y);
+                line.setAttribute("x1", centerX); line.setAttribute("y1", centerY); line.setAttribute("x2", x); line.setAttribute("y2", y);
                 line.setAttribute("stroke", link.protocol === 'MANAGED' ? '#ffd700' : '#333');
-                line.setAttribute("stroke-width", link.protocol === 'MANAGED' ? "3" : "1");
-                line.setAttribute("stroke-dasharray", link.status === 'PENDING' ? "5,5" : "none");
+                line.setAttribute("stroke-width", "2");
                 svg.appendChild(line);
-
-                const label = document.createElement('div');
-                label.className = 'link-label';
-                label.textContent = `$${Math.round(link.price)}`;
-                label.style.left = `${(centerX + x) / 2}px`;
-                label.style.top = `${(centerY + y) / 2}px`;
-                canvas.appendChild(label);
             });
         }
 
@@ -625,15 +423,12 @@
             node.className = `neural-node ${type}`;
             node.style.left = `${x - (type === 'hoster' ? 40 : 30)}px`;
             node.style.top = `${y - (type === 'hoster' ? 40 : 30)}px`;
-            const initial = name.charAt(0).toUpperCase();
-            node.innerHTML = avatar ? `<img src="${avatar}">` : initial;
-            node.title = name;
+            node.innerHTML = avatar ? `<img src="${avatar}">` : name.charAt(0).toUpperCase();
             return node;
         }
 
-        window.switchAdminSubView = switchAdminSubView;
-        window.toggleMessagesDropdown = toggleMessagesDropdown;
-        window.renderMindMap = renderMindMap;
+        window.switchView = switchView;
+        async function loadMissions(){ /* header dummy */ }
     </script>
 </body>
 </html>
