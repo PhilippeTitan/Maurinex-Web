@@ -358,6 +358,18 @@
         }
 
         async function loadAdminData(token) {
+            try {
+                const res = await fetch('/.netlify/functions/get-my-missions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    activeMissions = data.missions;
+                    updateMissionBadges();
+                    renderListView();
+                }
+            } catch (err) { console.error(err); }
+        }
 
         async function loadMissions(silent = false) {
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
