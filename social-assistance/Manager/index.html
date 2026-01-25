@@ -129,40 +129,100 @@
             </div>
 
             <!-- PUBLIC VIEW: Operational Protocol -->
-            <div id="publicView" class="hidden" style="padding: 3rem; max-width: 900px; margin: 0 auto;">
-                <div class="protocol-header" style="text-align:center; margin-bottom: 4rem;">
-                    <div style="font-size: 0.7rem; color: var(--studio-accent); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem;">Maurinex Operations</div>
-                    <h1 style="font-size: 2.5rem; font-weight: 900;">The Bridge Protocol</h1>
-                    <p style="color: var(--studio-text-dim); max-width: 600px; margin: 1.5rem auto;">Understanding the technical link between Hosters and Streamers.</p>
+            <div id="publicView" class="hidden" style="padding: 2rem; max-width: 1100px; margin: 0 auto;">
+                <div class="protocol-hero" style="text-align:center; margin-bottom: 4rem; padding: 4rem 2rem; background: linear-gradient(180deg, rgba(255,215,0,0.05) 0%, transparent 100%); border-radius: 20px; border: 1px solid rgba(255,215,0,0.1);">
+                    <div style="font-size: 0.75rem; color: var(--studio-accent); font-weight: 900; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1rem;">Network Infrastructure</div>
+                    <h1 style="font-size: 3rem; font-weight: 900; letter-spacing: -1px;">The Bridge Protocol</h1>
+                    <p style="color: var(--studio-text-dim); max-width: 700px; margin: 1.5rem auto; font-size: 1.1rem; line-height: 1.6;">Maurinex acts as the technical escrow between Hoster hardware and Streamer content. Choose your integration depth.</p>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem;">
-                    <div class="studio-card" style="padding: 2rem;">
-                        <h3 style="color:var(--studio-accent); margin-bottom: 1rem;">Manual Setup</h3>
-                        <p style="font-size: 0.8rem; color: #888; line-height: 1.6;">For expert nodes. The Hoster manually configures OBS/Wirecast ingest and manages the Restream/Uplink flow independently. Streamers provide RTMP keys via the neural bridge.</p>
-                    </div>
-                    <div class="studio-card" style="padding: 2rem; border-color: var(--studio-accent);">
-                        <h3 style="color:var(--studio-accent); margin-bottom: 1rem;">Neural Assist</h3>
-                        <p style="font-size: 0.8rem; color: #888; line-height: 1.6;">Managed by Maurinex Core. Our team handles the intricate technical bridging, ensuring optimal bitrates, scenes, and multi-stream sync for both parties.</p>
-                    </div>
-                </div>
-
-                <section class="studio-card" style="margin-bottom: 4rem;">
-                    <div class="card-header"><h3>🔒 Security & Privacy Protocol</h3></div>
-                    <div style="padding: 2rem; font-size: 0.85rem; color: #ccc; line-height: 1.8;">
-                        <p style="margin-bottom: 1.5rem;">To authorize <strong>Neural Assist</strong>, users must adhere to the <strong>Separate Local Account</strong> standard:</p>
-                        <ul style="padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
-                            <li><strong>Create standard user:</strong> Create a new, non-admin local account on your machine (e.g. "Maurinex_Bridge").</li>
-                            <li><strong>Isolation:</strong> This ensures the Manager cannot access your personal files, private browser data, or system settings.</li>
-                            <li><strong>Tooling:</strong> Install only the required streaming software within this isolated environment.</li>
-                            <li><strong>Control:</strong> You can terminate this local account's access at any time.</li>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 5rem;">
+                    <!-- Manual Path -->
+                    <div class="protocol-card">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
+                            <div style="width:40px; height:40px; background:rgba(255,255,255,0.05); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">🛠️</div>
+                            <h2 style="font-size:1.5rem; font-weight:900;">Manual Setup</h2>
+                        </div>
+                        <p style="color:#888; font-size:0.9rem; line-height:1.7; margin-bottom:2rem;">Designed for technical operators who prefer direct control over their stack.</p>
+                        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:1.2rem;">
+                            <li style="display:flex; gap:1rem;">
+                                <span style="color:var(--studio-accent); font-weight:900;">01</span>
+                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">RTMP Handshake</strong> Streamer provides unique ingest keys via the encrypted Neural Bridge.</div>
+                            </li>
+                            <li style="display:flex; gap:1rem;">
+                                <span style="color:var(--studio-accent); font-weight:900;">02</span>
+                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Local Ingest</strong> Hoster manually configures OBS/Wirecast scenes to receive the remote signal.</div>
+                            </li>
+                            <li style="display:flex; gap:1rem;">
+                                <span style="color:var(--studio-accent); font-weight:900;">03</span>
+                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Independent Monitoring</strong> Both parties manage bitrates and health telemetry independently.</div>
+                            </li>
                         </ul>
+                    </div>
+
+                    <!-- Managed Path -->
+                    <div class="protocol-card" style="border-color: var(--studio-accent); background: rgba(255,215,0,0.02);">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:2rem;">
+                            <div style="width:40px; height:40px; background:rgba(255,215,0,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">⚡</div>
+                            <h2 style="font-size:1.5rem; font-weight:900;">Neural Assist</h2>
+                        </div>
+                        <p style="color:#888; font-size:0.9rem; line-height:1.7; margin-bottom:2rem;">The premium standard. Maurinex Core manages the entire technical bridge for you.</p>
+                        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:1.2rem;">
+                            <li style="display:flex; gap:1rem;">
+                                <span style="color:var(--studio-accent); font-weight:900;">01</span>
+                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Core Link</strong> Manager accesses a dedicated non-admin account on the Hoster's PC.</div>
+                            </li>
+                            <li style="display:flex; gap:1rem;">
+                                <span style="color:var(--studio-accent); font-weight:900;">02</span>
+                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Optimization</strong> We configure bitrates, multi-stream distribution, and scene overlays for peak quality.</div>
+                            </li>
+                            <li style="display:flex; gap:1rem;">
+                                <span style="color:var(--studio-accent); font-weight:900;">03</span>
+                                <div style="font-size:0.85rem; color:#ccc;"><strong style="color:#fff; display:block;">Live Oversight</strong> We monitor the bridge 24/7 during the session to resolve any technical dips.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Privacy Section -->
+                <section class="studio-card" style="margin-bottom: 5rem; border-top: 4px solid var(--studio-accent);">
+                    <div class="card-header" style="padding: 2.5rem 3rem 1rem 3rem;">
+                        <div style="color:var(--studio-accent); font-size:0.7rem; font-weight:900; text-transform:uppercase; letter-spacing:2px; margin-bottom:0.5rem;">The Gold Standard</div>
+                        <h2 style="font-size:2rem; font-weight:900;">Zero-Trust Privacy Protocol</h2>
+                    </div>
+                    <div style="padding: 0 3rem 3rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+                        <div style="font-size: 1rem; color: #ccc; line-height: 1.8;">
+                            Maurinex operates on a <strong>Sandbox Isolation</strong> model. To utilize Neural Assist, users must strictly adhere to our Security Handshake.
+                            <br><br>
+                            This isn't just about safety—it's about operational clarity. By isolating the streaming node from your personal data, we ensure a professional bridge that cannot be compromised.
+                        </div>
+                        <div style="background: rgba(0,0,0,0.3); padding: 2rem; border-radius: 12px; border: 1px solid var(--studio-border);">
+                            <h4 style="font-size:0.8rem; color:#fff; text-transform:uppercase; margin-bottom:1.5rem; letter-spacing:1px;">Security Checklist</h4>
+                            <div style="display:flex; flex-direction:column; gap:1rem;">
+                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
+                                    <span style="color:#2ecc71;">[✓]</span> <span>New Standard User Account (Non-Admin)</span>
+                                </div>
+                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
+                                    <span style="color:#2ecc71;">[✓]</span> <span>Password unique to this mission node</span>
+                                </div>
+                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
+                                    <span style="color:#2ecc71;">[✓]</span> <span>No browser passwords or cloud sync enabled</span>
+                                </div>
+                                <div style="display:flex; gap:1rem; font-size:0.8rem; color:#888;">
+                                    <span style="color:#2ecc71;">[✓]</span> <span>OBS/Wirecast only installation</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                <div class="studio-card" style="padding: 2rem; text-align: center; background: rgba(255,215,0,0.03);">
-                    <h3 style="margin-bottom: 1rem;">Protocol Agreement</h3>
-                    <p style="font-size: 0.75rem; color: #888;">By using the Maurinex Marketplace, you agree to these technical standards to ensure network integrity and user safety.</p>
+                <div class="protocol-agreement" style="padding: 3rem; text-align: center; border-radius: 20px; background: rgba(255,215,0,0.03); border: 1px dashed rgba(255,215,0,0.2);">
+                    <h3 style="font-size:1.5rem; font-weight:900; margin-bottom: 1rem;">System Integrity Confirmed</h3>
+                    <p style="font-size: 0.9rem; color: #888; max-width: 600px; margin: 0 auto 2rem auto;">By engaging with the Marketplace, both parties consent to these technical standards. Maurinex Core reserves the right to terminate links that violate the Zero-Trust Protocol.</p>
+                    <div style="display:flex; justify-content:center; gap:1.5rem;">
+                        <button class="primary-gold-btn" style="width: auto; padding: 0.8rem 3rem;" onclick="window.location.href='/social-assistance/Streamer/'">Find a Node</button>
+                        <button class="action-btn-mini" style="width: auto; padding: 0.8rem 3rem; border-color:#555;" onclick="window.location.href='/social-assistance/Hoster/'">Register My Node</button>
+                    </div>
                 </div>
             </div>
         </main>
