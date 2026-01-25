@@ -33,10 +33,11 @@ async function loadUserData() {
       if (profileData.success) {
         const user = profileData.user;
         renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate, user.avatarUrl);
-      } else if (profileData.message === "Invalid or expired session") {
+      } else {
+        console.error('Session mismatch detected. Purging neural link.');
         localStorage.removeItem('maurinex_auth');
         window.location.href = '/login/';
-        return; // Exit early as page will redirect
+        return;
       }
 
       // Handle channels data
@@ -50,9 +51,8 @@ async function loadUserData() {
 
     } catch (err) {
       console.error('Failed to sync with live database:', err);
-      const u = auth.user;
-      renderProfile(u.username, u.email, u.bookingsCount || 0, u.streamHours || 0, u.joinedDate || '2026', u.avatarUrl);
-      window.markComponentLoaded('ProfileDataLoaded'); // Mark loaded even on error
+      // If we can't sync at all, we should probably stay in 'Syncing...' state or show a real error
+      window.markComponentLoaded('ProfileDataLoaded');
       window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
     }
   } else {

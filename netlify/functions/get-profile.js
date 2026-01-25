@@ -29,7 +29,7 @@ exports.handler = async (event) => {
       SELECT u.username, u.email, u.avatar_url,
              p.bookings_count, p.stream_hours, p.joined_date, p.account_type, p.status
       FROM users u
-      JOIN profiles p ON u.id = p.user_id
+      LEFT JOIN profiles p ON u.id = p.user_id
       WHERE u.id = $1
     `, [decoded.id]);
 
@@ -37,19 +37,32 @@ exports.handler = async (event) => {
       return { statusCode: 404, body: JSON.stringify({ message: 'User not found' }) };
     }
 
+    const row = result.rows[0];
+
+    // If profile columns are null, it means the profile record is missing. Create it now.
+    if (row.bookings_count === null) {
+        await client.query('INSERT INTO profiles (user_id) VALUES ($1) ON CONFLICT DO NOTHING', [decoded.id]);
+        // Re-fetch to get defaults or just use defaults
+        row.bookings_count = 0;
+        row.stream_hours = 0;
+        row.joined_date = new Date();
+        row.account_type = 'viewer';
+        row.status = 'OFFLINE';
+    }
+
     return {
       statusCode: 200,
       body: JSON.stringify({
         success: true,
         user: {
-          username: result.rows[0].username,
-          email: result.rows[0].email,
-          avatarUrl: result.rows[0].avatar_url,
-          bookingsCount: result.rows[0].bookings_count,
-          streamHours: result.rows[0].stream_hours,
-          joinedDate: result.rows[0].joined_date,
-          accountType: result.rows[0].account_type,
-          status: result.rows[0].status
+          username: row.username,
+          email: row.email,
+          avatarUrl: row.avatar_url,
+          bookingsCount: row.bookings_count,
+          streamHours: row.stream_hours,
+          joinedDate: row.joined_date,
+          accountType: row.account_type,
+          status: row.status
         }
       })
     };
