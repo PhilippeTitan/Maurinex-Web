@@ -11,11 +11,45 @@
   <style>
       .page-manager { --studio-accent: #ffd700; }
       .grid-stat-card { background: var(--studio-sidebar); border: 1px solid var(--studio-border); border-radius: 12px; padding: 1.5rem; }
-      .mission-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--studio-border); }
+      .mission-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--studio-border); }
       .mission-row:hover { background: rgba(255,215,0,0.02); }
       .status-pill { font-size: 0.6rem; font-weight: 900; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; }
       .status-pill.pending { background: rgba(255,215,0,0.1); color: #ffd700; }
       .status-pill.approved { background: rgba(46,204,113,0.1); color: #2ecc71; }
+      .status-pill.termination_pending { background: rgba(255,75,75,0.1); color: #ff4b4b; }
+
+      /* Mind Map Styles */
+      .neural-node {
+          position: absolute;
+          width: 60px; height: 60px;
+          border-radius: 50%;
+          background: #000;
+          border: 2px solid var(--studio-border);
+          display: flex; align-items: center; justify-content: center;
+          font-weight: 900; font-size: 0.7rem; color: #fff;
+          z-index: 5;
+          transition: 0.3s;
+          cursor: pointer;
+          box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      }
+      .neural-node.hoster { width: 80px; height: 80px; border-color: var(--studio-accent); font-size: 0.9rem; box-shadow: 0 0 30px rgba(255,215,0,0.2); }
+      .neural-node.streamer { border-color: #fff; }
+      .neural-node:hover { transform: scale(1.1); z-index: 10; }
+      .neural-node img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+      
+      .link-label {
+          position: absolute;
+          background: rgba(0,0,0,0.8);
+          color: var(--studio-accent);
+          padding: 0.2rem 0.5rem;
+          border-radius: 4px;
+          font-size: 0.55rem;
+          font-weight: 800;
+          white-space: nowrap;
+          pointer-events: none;
+          z-index: 6;
+          transform: translate(-50%, -50%);
+      }
   </style>
 </head>
 <body class="page-manager studio-layout">
@@ -35,9 +69,9 @@
     <div class="dashboard-main">
         <aside class="sidebar">
             <nav class="sidebar-nav">
-                <div class="nav-item active" onclick="location.reload()">
+                <div class="nav-item active" id="nav-topology" onclick="switchAdminSubView('list')">
                     <span class="nav-icon">🛡️</span>
-                    <span class="nav-label">Status Hub</span>
+                    <span class="nav-label">Topology</span>
                 </div>
                 <div class="nav-item" onclick="window.location.href='/'">
                     <span class="nav-icon">🏠</span>
@@ -51,28 +85,47 @@
             <div id="adminView" class="hidden" style="padding: 2rem;">
                 <div class="section-header-studio">
                     <div class="header-text">
-                        <h1>Network Oversight</h1>
-                        <p>Real-time telemetry of all active and pending handshakes.</p>
+                        <h1>Network Topology</h1>
+                        <p>Oversight of Hoster-Streamer neural links and technical bridges.</p>
+                    </div>
+                    <div class="view-controls" style="display:flex; gap:1rem;">
+                        <button class="action-btn-mini active" id="btnListView" onclick="switchAdminSubView('list')" style="width: auto; padding: 0.5rem 1.5rem;">Grid List</button>
+                        <button class="action-btn-mini" id="btnMapView" onclick="switchAdminSubView('map')" style="width: auto; padding: 0.5rem 1.5rem;">Neural Map</button>
                     </div>
                 </div>
 
-                <div class="stats-grid" style="margin-bottom: 2rem;">
-                    <div class="grid-stat-card">
-                        <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Total Missions</div>
-                        <div id="totalMissions" style="font-size: 2rem; font-weight: 900; color: #fff;">0</div>
+                <!-- SUB-VIEW: List Grid -->
+                <div id="adminListGrid">
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="grid-stat-card">
+                            <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Managed Nodes</div>
+                            <div id="totalNodes" style="font-size: 2rem; font-weight: 900; color: #fff;">0</div>
+                        </div>
+                        <div class="grid-stat-card">
+                            <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Active Uplinks</div>
+                            <div id="activeUplinks" style="font-size: 2rem; font-weight: 900; color: #2ecc71;">0</div>
+                        </div>
                     </div>
-                    <div class="grid-stat-card">
-                        <div style="font-size: 0.6rem; color: var(--studio-text-dim); text-transform: uppercase; font-weight: 800;">Active Uplinks</div>
-                        <div id="activeUplinks" style="font-size: 2rem; font-weight: 900; color: #2ecc71;">0</div>
-                    </div>
+
+                    <section class="studio-card">
+                        <div class="card-header"><h3>📡 Global Network Feed</h3></div>
+                        <div id="globalMissionList">
+                            <div style="padding: 4rem; text-align: center; color: #444;">Loading telemetry...</div>
+                        </div>
+                    </section>
                 </div>
 
-                <section class="studio-card">
-                    <div class="card-header"><h3>📡 Global Mission Monitor</h3></div>
-                    <div id="globalMissionList">
-                        <div style="padding: 4rem; text-align: center; color: #444;">Loading grid data...</div>
+                <!-- SUB-VIEW: Mind Map -->
+                <div id="adminMindMap" class="hidden" style="position: relative; height: calc(100vh - 250px); background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid var(--studio-border); overflow: hidden;">
+                    <svg id="mapSvg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></svg>
+                    <div id="mapCanvas" style="width: 100%; height: 100%; position: relative; z-index: 2;">
+                        <div style="padding: 4rem; text-align: center; color: #444;">Select a Hoster to map connections...</div>
                     </div>
-                </section>
+                    <div id="hosterSelector" style="position: absolute; top: 1rem; left: 1rem; background: var(--studio-sidebar); padding: 1rem; border-radius: 8px; border: 1px solid var(--studio-border); z-index: 10;">
+                        <h4 style="font-size: 0.6rem; color: var(--studio-accent); text-transform: uppercase; margin-bottom: 0.5rem;">Select Node</h4>
+                        <div id="hosterDropdown" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- PUBLIC VIEW: Operational Protocol -->
@@ -119,6 +172,7 @@
     <script src="/assets/js/app.js"></script>
     <script>
         const MANAGER_WHITELIST = ['maurinexus.contact@gmail.com', 'dratomicslicer@gmail.com'];
+        let networkTopology = [];
 
         document.addEventListener('DOMContentLoaded', async () => {
             window.markComponentLoaded('ManagerInit');
@@ -134,7 +188,7 @@
 
             if (MANAGER_WHITELIST.includes(auth.user.email)) {
                 adminView.classList.remove('hidden');
-                loadAdminData(auth.token);
+                loadTopology(auth.token);
             } else {
                 publicView.classList.remove('hidden');
             }
@@ -142,44 +196,140 @@
             window.markPageReady(['ManagerInit']);
         });
 
-        async function loadAdminData(token) {
+        async function loadTopology(token) {
             try {
-                const res = await fetch('/.netlify/functions/get-my-missions', {
+                const res = await fetch('/.netlify/functions/get-network-topology', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
                 if (data.success) {
-                    renderGlobalMonitor(data.missions);
+                    networkTopology = data.topology;
+                    renderListView();
+                    renderHosterDropdown();
                 }
             } catch (err) { console.error(err); }
         }
 
-        function renderGlobalMonitor(missions) {
-            const list = document.getElementById('globalMissionList');
-            document.getElementById('totalMissions').textContent = missions.length;
-            document.getElementById('activeUplinks').textContent = missions.filter(m => m.status === 'APPROVED').length;
+        function switchAdminSubView(view) {
+            const list = document.getElementById('adminListGrid');
+            const map = document.getElementById('adminMindMap');
+            const btnList = document.getElementById('btnListView');
+            const btnMap = document.getElementById('btnMapView');
 
-            if (missions.length === 0) {
-                list.innerHTML = '<div style="padding:4rem; text-align:center;">No activity detected in the network.</div>';
+            if (view === 'list') {
+                list.classList.remove('hidden');
+                map.classList.add('hidden');
+                btnList.classList.add('active');
+                btnMap.classList.remove('active');
+            } else {
+                list.classList.add('hidden');
+                map.classList.remove('hidden');
+                btnList.classList.remove('active');
+                btnMap.classList.add('active');
+            }
+        }
+
+        function renderListView() {
+            const list = document.getElementById('globalMissionList');
+            const allMissions = networkTopology.flatMap(h => h.links.map(l => ({ ...l, hosterName: h.username })));
+            
+            document.getElementById('totalNodes').textContent = networkTopology.length;
+            document.getElementById('activeUplinks').textContent = allMissions.filter(m => m.status === 'APPROVED').length;
+
+            if (allMissions.length === 0) {
+                list.innerHTML = '<div style="padding:4rem; text-align:center;">No active network links found.</div>';
                 return;
             }
 
             list.innerHTML = '';
-            missions.forEach(m => {
+            allMissions.forEach(m => {
                 const row = document.createElement('div');
                 row.className = 'mission-row';
-                const protocolColor = m.supportProtocol === 'MANAGED' ? 'var(--studio-accent)' : '#555';
+                const protocolColor = m.protocol === 'MANAGED' ? 'var(--studio-accent)' : '#555';
                 
                 row.innerHTML = `
                     <div style="font-weight:800; color:#fff;">${m.title}</div>
-                    <div style="font-size:0.75rem; color:#888;">Streamer: <span style="color:var(--studio-accent);">@${m.streamer}</span></div>
-                    <div style="font-size:0.75rem; color:#888;">Hoster: <span style="color:var(--studio-accent);">@${m.hoster}</span></div>
-                    <div style="font-size:0.65rem; font-weight:900; color:${protocolColor};">${m.supportProtocol}</div>
+                    <div style="font-size:0.75rem; color:#888;">Hoster: <span style="color:var(--studio-accent);">@${m.hosterName}</span></div>
+                    <div style="font-size:0.75rem; color:#888;">Streamer: <span style="color:var(--studio-accent);">@${m.streamerName}</span></div>
+                    <div style="font-size:0.65rem; font-weight:900; color:${protocolColor};">${m.protocol}</div>
                     <div><span class="status-pill ${m.status.toLowerCase()}">${m.status}</span></div>
-                    <button class="action-btn-mini" style="width:auto;" onclick="alert('Accessing Bridge...')">INTERVENE</button>
+                    <button class="action-btn-mini" style="width:auto;" onclick="switchAdminSubView('map'); renderMindMap('${m.hosterName}')">MAP</button>
                 `;
                 list.appendChild(row);
             });
+        }
+
+        function renderHosterDropdown() {
+            const container = document.getElementById('hosterDropdown');
+            container.innerHTML = '';
+            networkTopology.forEach(h => {
+                const btn = document.createElement('button');
+                btn.className = 'action-btn-mini';
+                btn.style.textAlign = 'left';
+                btn.textContent = h.username;
+                btn.onclick = () => renderMindMap(h.username);
+                container.appendChild(btn);
+            });
+        }
+
+        function renderMindMap(hosterUsername) {
+            const hoster = networkTopology.find(h => h.username === hosterUsername);
+            if (!hoster) return;
+
+            const canvas = document.getElementById('mapCanvas');
+            const svg = document.getElementById('mapSvg');
+            canvas.innerHTML = '';
+            svg.innerHTML = '';
+
+            const centerX = canvas.clientWidth / 2;
+            const centerY = canvas.clientHeight / 2;
+
+            // 1. Render Hoster (Center)
+            const hNode = createNode(hoster.username, hoster.avatar, centerX, centerY, 'hoster');
+            canvas.appendChild(hNode);
+
+            // 2. Render Streamers (Orbit)
+            const radius = 180;
+            hoster.links.forEach((link, i) => {
+                const angle = (i / hoster.links.length) * (Math.PI * 2);
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+
+                // Create Node
+                const sNode = createNode(link.streamerName, link.streamerAvatar, x, y, 'streamer');
+                canvas.appendChild(sNode);
+
+                // Draw Line
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", centerX);
+                line.setAttribute("y1", centerY);
+                line.setAttribute("x2", x);
+                line.setAttribute("y2", y);
+                line.setAttribute("stroke", link.protocol === 'MANAGED' ? '#ffd700' : '#333');
+                line.setAttribute("stroke-width", link.protocol === 'MANAGED' ? "3" : "1");
+                line.setAttribute("stroke-dasharray", link.status === 'PENDING' ? "5,5" : "none");
+                svg.appendChild(line);
+
+                // Add Label
+                const label = document.createElement('div');
+                label.className = 'link-label';
+                label.textContent = `$${Math.round(link.price)} • ${link.protocol}`;
+                label.style.left = `${(centerX + x) / 2}px`;
+                label.style.top = `${(centerY + y) / 2}px`;
+                canvas.appendChild(label);
+            });
+        }
+
+        function createNode(name, avatar, x, y, type) {
+            const node = document.createElement('div');
+            node.className = `neural-node ${type}`;
+            node.style.left = `${x - (type === 'hoster' ? 40 : 30)}px`;
+            node.style.top = `${y - (type === 'hoster' ? 40 : 30)}px`;
+            
+            const initial = name.charAt(0).toUpperCase();
+            node.innerHTML = avatar ? `<img src="${avatar}">` : initial;
+            node.title = name;
+            return node;
         }
     </script>
 </body>
