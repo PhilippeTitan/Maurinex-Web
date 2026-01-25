@@ -205,6 +205,17 @@
                         <div class="negotiation-actions" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
                             <!-- Dynamic buttons -->
                         </div>
+
+                        <!-- NEW: Auction Management -->
+                        <div id="auctionManager" class="studio-card" style="margin-top: 1rem; border-color: #9b59b6; background: rgba(155, 89, 182, 0.03);">
+                            <div style="color: #9b59b6; font-size: 0.6rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem;">Priority Auction</div>
+                            <p style="font-size: 0.65rem; color: #888; margin-bottom: 1rem;">Receive an external offer? Invite a challenger to bid for this airtime.</p>
+                            <button class="action-btn-mini" style="border-color: #9b59b6; color: #9b59b6; width: 100%;" onclick="generateGuestLink()">INVITE CHALLENGER</button>
+                            <div id="guestLinkContainer" class="hidden" style="margin-top: 1rem; padding: 0.75rem; background: #000; border-radius: 6px; border: 1px solid #333;">
+                                <div style="font-size: 0.55rem; color: #555; margin-bottom: 0.4rem;">GUEST ACCESS LINK (24H)</div>
+                                <input type="text" id="guestLinkInput" readonly style="width: 100%; background: transparent; border: none; color: var(--studio-accent); font-size: 0.65rem; font-family: monospace;">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Right: Neural Bridge (Chat) -->

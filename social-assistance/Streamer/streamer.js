@@ -9,12 +9,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Deep Link Check
   const urlParams = new URLSearchParams(window.location.search);
   const missionId = urlParams.get('missionId');
-  if (missionId) {
+  const isGuest = urlParams.get('guest');
+
+  if (isGuest && missionId) {
+      // Pause initialization and ask for identity
+      document.getElementById('guestIdentityModal').classList.add('active');
+  } else if (missionId) {
       setTimeout(() => openMissionDetail(missionId), 200);
   }
 
   window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
 });
+
+window.confirmGuestIdentity = () => {
+    const name = document.getElementById('guestNameInput').value.trim();
+    const avatar = document.getElementById('guestAvatarInput').value.trim();
+    if (!name) return alert("Identity required.");
+
+    localStorage.setItem('maurinex_guest_identity', JSON.stringify({ name, avatar }));
+    document.getElementById('guestIdentityModal').classList.remove('active');
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const missionId = urlParams.get('missionId');
+    if (missionId) openMissionDetail(missionId);
+};
 
 let allChannelsData = [];
 
@@ -520,8 +538,18 @@ async function renderMessages() {
             container.innerHTML = '<div class="system-msg">Uplink established. Awaiting Hoster handshake.</div>';
             data.messages.forEach(msg => {
                 const div = document.createElement('div');
+                const isGuest = msg.type === 'guest';
                 div.className = `msg-bubble ${msg.isMe ? 'sent' : 'received'} ${msg.type}`;
-                div.textContent = msg.content;
+                
+                if (isGuest) {
+                    const guestData = msg.metadata || { name: 'Challenger' };
+                    div.innerHTML = `
+                        <div style="font-size:0.5rem; color:var(--studio-accent); font-weight:900; margin-bottom:4px; text-transform:uppercase;">CHALLENGER: ${guestData.name}</div>
+                        ${msg.content}
+                    `;
+                } else {
+                    div.textContent = msg.content;
+                }
                 container.appendChild(div);
             });
             container.scrollTop = container.scrollHeight;
@@ -537,24 +565,30 @@ window.sendMessage = async () => {
     if (!text || !currentActiveMission) return;
 
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    if (!auth || !auth.token) return;
+    const guest = JSON.parse(localStorage.getItem('maurinex_guest_identity'));
+    
+    if (!auth?.token && !guest) return;
 
     try {
+        const payload = {
+            missionId: currentActiveMission.id,
+            content: text,
+            type: guest ? 'guest' : 'text',
+            metadata: guest || null
+        };
+
         const res = await fetch('/.netlify/functions/send-message', {
             method: 'POST',
             headers: { 
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${auth.token}`
+                'Authorization': auth ? `Bearer ${auth.token}` : 'Guest'
             },
-            body: JSON.stringify({
-                missionId: currentActiveMission.id,
-                content: text
-            })
+            body: JSON.stringify(payload)
         });
         const data = await res.json();
         if (data.success) {
             input.value = '';
-            renderMessages(); // Refresh list
+            renderMessages();
         }
     } catch (err) {
         console.error('Failed to send message:', err);

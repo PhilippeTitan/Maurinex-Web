@@ -773,6 +773,27 @@ document.addEventListener('click', (e) => {
     }
 });
 
+window.generateGuestLink = () => {
+    if (!currentMission) return;
+    
+    // In a real system, this would call a backend to mint a unique token
+    // For now, we generate a URL with missionId and a guest flag
+    const guestId = Math.random().toString(36).substring(7);
+    const url = `${window.location.origin}/social-assistance/Streamer/?missionId=${currentMission.id}&guest=${guestId}`;
+    
+    const container = document.getElementById('guestLinkContainer');
+    const input = document.getElementById('guestLinkInput');
+    
+    if (container && input) {
+        input.value = url;
+        container.classList.remove('hidden');
+        input.select();
+        
+        // Notify the bridge
+        window.sendQuickMsg(`[SYSTEM] Hoster has initiated a Priority Auction. Guest link generated.`);
+    }
+};
+
 window.sendQuickMsg = (text) => {
     document.getElementById('chatInput').value = text;
     window.sendMessage();
