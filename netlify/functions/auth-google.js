@@ -42,31 +42,43 @@ exports.handler = async (event) => {
 
     if (userRes.rows.length > 0) {
       user = userRes.rows[0];
+      
+      // If user is in Signup mode but account ALREADY exists -> Reject
+      if (isSignup) {
+          return {
+              statusCode: 400,
+              headers,
+              body: JSON.stringify({ 
+                  success: false, 
+                  message: "This Google account is already linked to a Maurinex profile. Please switch to the Log In tab." 
+              })
+          };
+      }
     } else {
       // 3. Check if user with this EMAIL exists (Linking Logic)
       let emailRes = await client.query('SELECT * FROM users WHERE email = $1', [email]);
       
       if (emailRes.rows.length > 0) {
-        // Link Google ID to existing email account
+        // If user is in Signup mode but email ALREADY exists -> Reject
+        if (isSignup) {
+            return {
+                statusCode: 400,
+                headers,
+                body: JSON.stringify({ 
+                    success: false, 
+                    message: "An account with this email already exists. Please log in to link your Google ID." 
+                })
+            };
+        }
+
+        // Link Google ID to existing email account (This is a Login Failsafe)
         const updated = await client.query(
           'UPDATE users SET google_id = $1, avatar_url = $2 WHERE email = $3 RETURNING *',
           [googleId, picture, email]
         );
         user = updated.rows[0];
       } else {
-        // 4. Create New Account (ONLY if in Signup Mode)
-        if (!isSignup) {
-            return {
-                statusCode: 404,
-                headers,
-                body: JSON.stringify({ 
-                    success: false, 
-                    message: "Account not found. Please switch to the Sign Up tab to establish a new profile with this Google account." 
-                })
-            };
-        }
-
-        // Return data for finalization modal
+        // 4. Create New Account (Failsafe: Always allow finalization if no account found)
         return {
             statusCode: 200,
             headers,
