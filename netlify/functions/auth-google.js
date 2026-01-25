@@ -24,7 +24,7 @@ exports.handler = async (event) => {
   const JWT_SECRET = process.env.FIXED_JWT_SECRET_MAURINEX_PROD || 'dev_secret_key';
 
   try {
-    const { credential } = JSON.parse(event.body);
+    const { credential, isSignup } = JSON.parse(event.body);
     
     // 1. Verify Google Token
     const ticket = await googleClient.verifyIdToken({
@@ -54,8 +54,19 @@ exports.handler = async (event) => {
         );
         user = updated.rows[0];
       } else {
-        // 4. Create New Account
-        const username = email.split('@')[0] + Math.floor(Math.random() * 1000); // Simple auto-username
+        // 4. Create New Account (ONLY if in Signup Mode)
+        if (!isSignup) {
+            return {
+                statusCode: 404,
+                headers,
+                body: JSON.stringify({ 
+                    success: false, 
+                    message: "Account not found. Please sign up first." 
+                })
+            };
+        }
+
+        const username = email.split('@')[0] + Math.floor(Math.random() * 1000); 
         const newUser = await client.query(
           'INSERT INTO users (username, email, google_id, avatar_url) VALUES ($1, $2, $3, $4) RETURNING *',
           [username, email, googleId, picture]

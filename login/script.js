@@ -22,11 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Google Auth Integration ---
   window.handleGoogleResponse = async (response) => {
+    const isSignupMode = document.getElementById('flipCard').classList.contains('flipped');
+    
     try {
       const res = await fetch('/.netlify/functions/auth-google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ credential: response.credential })
+        body: JSON.stringify({ 
+            credential: response.credential,
+            isSignup: isSignupMode 
+        })
       });
       const data = await res.json();
 
