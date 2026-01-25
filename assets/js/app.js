@@ -1090,10 +1090,130 @@
   }
 
   // Global handler to prevent navigation flicker
-  window.handleAccountNavigation = () => {
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
-    window.location.href = auth.isLoggedIn ? '/profile/' : '/login/';
+// --- Account & Role Navigation System ---
+(function(){
+  window.handleAccountNavigation = function(e) {
+    if (e) e.stopPropagation();
+    const dropdown = document.getElementById('accountDropdown');
+    if (!dropdown) {
+        // Create it if it doesn't exist (failsafe for all pages)
+        injectAccountDropdown();
+    }
+    
+    const dd = document.getElementById('accountDropdown');
+    const isActive = dd.classList.contains('active');
+    
+    // Close other dropdowns
+    closeAllHeaderDropdowns();
+    
+    if (!isActive) dd.classList.add('active');
   };
+
+  function injectAccountDropdown() {
+    const container = document.getElementById('accountSelector');
+    if (!container) return;
+    
+    const dd = document.createElement('div');
+    dd.id = 'accountDropdown';
+    dd.className = 'messages-dropdown account-dropdown'; // Reuse dropdown styling
+    dd.innerHTML = `
+        <div class="dropdown-header"><h4>Command Center</h4></div>
+        <div class="dropdown-list">
+            <div class="dropdown-item" onclick="window.location.href='/profile/'">
+                <div class="item-avatar">👤</div>
+                <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
+            </div>
+            <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
+            <div class="dropdown-item" onclick="window.location.href='/social-assistance/Streamer/'">
+                <div class="item-avatar">🎬</div>
+                <div class="item-info"><div class="item-title">Streamer Portal</div><div class="item-meta">Manage your missions</div></div>
+            </div>
+            <div class="dropdown-item" onclick="window.location.href='/social-assistance/Hoster/'">
+                <div class="item-avatar">📡</div>
+                <div class="item-info"><div class="item-title">Hoster Portal</div><div class="item-meta">Manage your nodes</div></div>
+            </div>
+            <div class="dropdown-item" onclick="window.location.href='/social-assistance/Manager/'">
+                <div class="item-avatar">🛡️</div>
+                <div class="item-info"><div class="item-title">Manager Hub</div><div class="item-meta">Operations Manual</div></div>
+            </div>
+        </div>
+        <div class="dropdown-footer">
+            <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/';">Terminate Session</button>
+        </div>
+    `;
+    container.appendChild(dd);
+  }
+
+  window.closeAllHeaderDropdowns = function() {
+    document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
+  };
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#accountSelector') && !e.target.closest('#messagesSelector')) {
+        closeAllHeaderDropdowns();
+    }
+  });
+})();
+
+// --- Activity Feed (Enhanced Messaging Dropdown) ---
+(function(){
+    window.toggleMessagesDropdown = async function(e) {
+        if (e) e.stopPropagation();
+        const dd = document.getElementById('messagesDropdown');
+        if (!dd) return;
+        
+        const isActive = dd.classList.contains('active');
+        closeAllHeaderDropdowns();
+        
+        if (!isActive) {
+            dd.classList.add('active');
+            await refreshActivityFeed();
+        }
+    };
+
+    async function refreshActivityFeed() {
+        const list = document.getElementById('headerMissionsList');
+        if (!list) return;
+
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        if (!auth || !auth.token) return;
+
+        try {
+            const res = await fetch('/.netlify/functions/get-my-missions', {
+                headers: { 'Authorization': `Bearer ${auth.token}` }
+            });
+            const data = await res.json();
+            if (data.success && data.missions) {
+                if (data.missions.length === 0) {
+                    list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">No recent network activity</div>';
+                    return;
+                }
+                list.innerHTML = '';
+                data.missions.slice(0, 5).forEach(m => {
+                    const item = document.createElement('div');
+                    item.className = 'dropdown-item';
+                    
+                    // Logic to jump to the right portal
+                    const isHoster = m.hoster === auth.user.username;
+                    const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
+                    item.onclick = () => window.location.href = portalUrl;
+
+                    const statusColor = m.status === 'APPROVED' ? '#2ecc71' : (m.status === 'PENDING' ? '#ffd700' : '#888');
+
+                    item.innerHTML = `
+                        <div class="item-avatar" style="border-color:${statusColor}">${m.channelName.charAt(0)}</div>
+                        <div class="item-info">
+                            <div class="item-title">${m.title}</div>
+                            <div class="item-meta">${m.status} • @${isHoster ? m.streamer : m.hoster}</div>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+        } catch (err) { console.error('Feed error:', err); }
+    }
+})();
 
   document.addEventListener('DOMContentLoaded', syncAuthState);
   window.syncAuthState = syncAuthState;
