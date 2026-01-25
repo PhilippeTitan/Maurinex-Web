@@ -273,11 +273,14 @@ function renderActiveContracts() {
             
             if (mission) {
                 cell.classList.add('rented');
+                const initial = (mission.hoster || 'H').charAt(0).toUpperCase();
                 cell.innerHTML = `
                     <div class="mini-occupancy-avatar" title="Hoster: @${mission.hoster}" onclick="openMissionDetail('${mission.id}')">
-                        ${mission.hoster.charAt(0).toUpperCase()}
+                        ${initial}
                     </div>
                 `;
+            } else {
+                cell.innerHTML = `<div style="width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,0.05); margin: auto;"></div>`;
             }
             row.appendChild(cell);
         });

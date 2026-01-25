@@ -292,16 +292,29 @@ function renderActiveContracts() {
         days.forEach(day => {
             const key = `${day}-${start}-${end}`;
             const mission = rentedMap.get(key);
+            
+            // Find if there is an underlying slot definition for this time/day
+            let baseSlot = null;
+            ownedChannelsData.forEach(chan => {
+                const s = (chan.slots || []).find(sl => sl.day === day && sl.start === start && sl.end === end);
+                if (s) baseSlot = s;
+            });
+
             const cell = document.createElement('div');
             cell.className = 'calendar-day-cell';
             
             if (mission) {
                 cell.classList.add('rented');
+                const initial = (mission.streamer || 'U').charAt(0).toUpperCase();
                 cell.innerHTML = `
                     <div class="mini-occupancy-avatar" title="Managed: @${mission.streamer}" onclick="openMissionDetail('${mission.id}')">
-                        ${mission.streamer.charAt(0).toUpperCase()}
+                        ${initial}
                     </div>
                 `;
+            } else if (baseSlot) {
+                cell.classList.add(baseSlot.status);
+                const color = baseSlot.status === 'available' ? '#2ecc71' : '#444';
+                cell.innerHTML = `<div style="width:4px; height:4px; border-radius:50%; background:${color}; margin: auto;"></div>`;
             }
             row.appendChild(cell);
         });
