@@ -1208,6 +1208,93 @@
   });
 })();
 
+// --- User Dossier System (Quick Intel) ---
+(function(){
+    window.showUserDossier = async function(username) {
+        if (!username) return;
+        
+        // 1. Show Loading State or Inject Modal if missing
+        if (!document.getElementById('userDossierModal')) {
+            injectDossierModal();
+        }
+        
+        const modal = document.getElementById('userDossierModal');
+        modal.classList.add('active');
+        document.getElementById('dossierContent').classList.add('loading');
+        
+        try {
+            const res = await fetch(`/.netlify/functions/get-user-intel?username=${encodeURIComponent(username)}`);
+            const data = await res.json();
+            
+            if (data.success) {
+                renderDossier(data.intel);
+            } else {
+                window.showNeuralToast("Intel Failure", "Could not retrieve dossier for @" + username, "error");
+                modal.classList.remove('active');
+            }
+        } catch (err) { console.error(err); }
+    };
+
+    function injectDossierModal() {
+        const modal = document.createElement('div');
+        modal.id = 'userDossierModal';
+        modal.className = 'modal-overlay dossier-overlay';
+        modal.innerHTML = `
+            <div class="modal-card studio-card dossier-card" style="max-width: 380px; padding: 0; overflow: hidden; border-top: 4px solid var(--studio-accent);">
+                <div class="dossier-header" style="height: 100px; background: linear-gradient(180deg, rgba(255,215,0,0.1) 0%, transparent 100%); position: relative;">
+                    <button class="modal-close" onclick="this.closest('.modal-overlay').classList.remove('active')" style="top: 1rem; right: 1.2rem;">×</button>
+                </div>
+                <div id="dossierContent" style="padding: 0 2rem 2.5rem 2rem; margin-top: -40px; text-align: center;">
+                    <div class="dossier-pfp-wrapper" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--studio-accent); background: #000; margin: 0 auto 1rem auto; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                        <img id="dossierAvatar" src="" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <h2 id="dossierUsername" style="font-size: 1.4rem; font-weight: 900; margin-bottom: 0.25rem;">Username</h2>
+                    <div id="dossierRole" style="font-size: 0.6rem; color: var(--studio-accent); text-transform: uppercase; font-weight: 900; letter-spacing: 2px; margin-bottom: 1.5rem;">Role</div>
+                    
+                    <div class="dossier-stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; text-align: left;">
+                        <div class="dossier-stat">
+                            <label style="display:block; font-size:0.55rem; color:#555; font-weight:900; text-transform:uppercase;">Network Reach</label>
+                            <span id="dossierReach" style="font-weight:800; color:#fff; font-size:1.1rem;">0</span>
+                        </div>
+                        <div class="dossier-stat">
+                            <label style="display:block; font-size:0.55rem; color:#555; font-weight:900; text-transform:uppercase;">Stream Hours</label>
+                            <span id="dossierHours" style="font-weight:800; color:#fff; font-size:1.1rem;">0</span>
+                        </div>
+                        <div class="dossier-stat">
+                            <label style="display:block; font-size:0.55rem; color:#555; font-weight:900; text-transform:uppercase;">Total Bookings</label>
+                            <span id="dossierBookings" style="font-weight:800; color:#fff; font-size:1.1rem;">0</span>
+                        </div>
+                        <div class="dossier-stat">
+                            <label style="display:block; font-size:0.55rem; color:#555; font-weight:900; text-transform:uppercase;">Node Integrity</label>
+                            <span style="font-weight:800; color:#2ecc71; font-size:1.1rem;">Elite</span>
+                        </div>
+                    </div>
+                    
+                    <button class="action-btn-mini gold" style="width:100%; padding: 0.8rem;" onclick="window.showNeuralToast('Link Dispatched', 'Connection request sent.', 'success')">ESTABLISH UPLINK</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function renderDossier(intel) {
+        document.getElementById('dossierContent').classList.remove('loading');
+        document.getElementById('dossierAvatar').src = intel.avatarUrl || `https://ui-avatars.com/api/?name=${intel.username}&background=000&color=ffd700`;
+        document.getElementById('dossierUsername').textContent = intel.username;
+        document.getElementById('dossierRole').textContent = intel.role;
+        document.getElementById('dossierReach').textContent = formatCount(intel.reach);
+        document.getElementById('dossierHours').textContent = intel.hours;
+        document.getElementById('dossierBookings').textContent = intel.bookings;
+    }
+
+    function formatCount(num) {
+        if (!num) return '0';
+        if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+        return num.toString();
+    }
+})();
+
 // --- Activity Feed (Enhanced Messaging Dropdown) ---
 (function(){
     window.toggleMessagesDropdown = async function(e) {
