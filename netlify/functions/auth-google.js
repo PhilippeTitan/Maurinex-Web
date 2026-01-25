@@ -66,22 +66,21 @@ exports.handler = async (event) => {
             };
         }
 
-        // Use Google Name as base for username, ensure it's unique-ish
-        const baseName = (name || email.split('@')[0]).replace(/\s+/g, '_');
-        const username = baseName + Math.floor(Math.random() * 1000); 
-        
-        // IMPORTANT: We need to provide a placeholder password_hash because the column is NOT NULL
-        // We'll use a random string since they'll likely use Google to log in anyway.
-        const placeholderHash = 'GOOGLE_AUTH_ACCOUNT_' + Math.random().toString(36).substring(7);
-
-        const newUser = await client.query(
-          'INSERT INTO users (username, email, google_id, avatar_url, password_hash) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-          [username, email, googleId, picture, placeholderHash]
-        );
-        user = newUser.rows[0];
-        
-        // Initialize Profile
-        await client.query('INSERT INTO profiles (user_id) VALUES ($1)', [user.id]);
+        // Return data for finalization modal
+        return {
+            statusCode: 200,
+            headers,
+            body: JSON.stringify({
+                success: true,
+                status: 'NEED_FINALIZATION',
+                googleData: {
+                    email,
+                    googleId,
+                    name,
+                    picture
+                }
+            })
+        };
       }
     }
 

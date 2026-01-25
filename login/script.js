@@ -36,6 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
 
       if (data.success) {
+        if (data.status === 'NEED_FINALIZATION') {
+            openGoogleFinalize(data.googleData);
+            return;
+        }
+
         localStorage.setItem('maurinex_auth', JSON.stringify({
           isLoggedIn: true,
           token: data.token,
@@ -48,6 +53,69 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       console.error('Google error:', err);
     }
+  };
+
+  let pendingGoogleData = null;
+
+  function openGoogleFinalize(data) {
+      pendingGoogleData = data;
+      const modal = document.getElementById('googleFinalizeModal');
+      document.getElementById('finalizeEmail').value = data.email;
+      document.getElementById('finalizeUsername').value = (data.name || '').replace(/\s+/g, '_').toLowerCase();
+      
+      const pfpImg = document.getElementById('googlePFPImg');
+      const pfpInitial = document.getElementById('googleInitial');
+      if (data.picture) {
+          pfpImg.src = data.picture;
+          pfpImg.style.display = 'block';
+          pfpInitial.style.display = 'none';
+      } else {
+          pfpImg.style.display = 'none';
+          pfpInitial.style.display = 'block';
+      }
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+  }
+
+  // Handle Finalization Form
+  document.getElementById('finalizeGoogleForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!pendingGoogleData) return;
+
+      const username = document.getElementById('finalizeUsername').value;
+      const password = document.getElementById('finalizePassword').value;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'FINALIZING...';
+
+      try {
+          const res = await fetch('/.netlify/functions/signup', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                  username,
+                  email: pendingGoogleData.email,
+                  password,
+                  googleId: pendingGoogleData.googleId,
+                  avatarUrl: pendingGoogleData.picture
+              })
+          });
+          const data = await res.json();
+          if (data.success) {
+              alert('Account established. Please login using your new credentials or Google.');
+              location.reload();
+          } else {
+              alert('Finalization failed: ' + data.message);
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'FINALIZE ACCOUNT';
+          }
+      } catch (err) {
+          console.error(err);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'FINALIZE ACCOUNT';
+      }
   };
 
   // --- Facebook Auth Integration ---

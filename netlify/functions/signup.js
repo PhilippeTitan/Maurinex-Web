@@ -31,7 +31,7 @@ exports.handler = async (event) => {
   });
 
   try {
-    const { username, email, password } = JSON.parse(event.body);
+    const { username, email, password, googleId, avatarUrl } = JSON.parse(event.body);
 
     if (!username || !email || !password) {
       return { statusCode: 400, headers, body: JSON.stringify({ message: 'Missing required fields' }) };
@@ -49,10 +49,10 @@ exports.handler = async (event) => {
     const salt = await bcrypt.genSalt(10);
     const hash = await bcrypt.hash(password, salt);
 
-    // Insert user
+    // Insert user with optional Google fields
     const newUser = await client.query(
-      'INSERT INTO users (username, email, password_hash) VALUES ($1, $2, $3) RETURNING id, username, email',
-      [username, email, hash]
+      'INSERT INTO users (username, email, password_hash, google_id, avatar_url) VALUES ($1, $2, $3, $4, $5) RETURNING id, username, email',
+      [username, email, hash, googleId || null, avatarUrl || null]
     );
 
     const userId = newUser.rows[0].id;
