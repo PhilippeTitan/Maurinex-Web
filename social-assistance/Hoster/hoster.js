@@ -188,23 +188,90 @@ window.removeTag = (tag) => {
 function showInfrastructureGrid() {
     document.getElementById('nodeEditor').classList.add('hidden');
     document.getElementById('missionsView').classList.add('hidden');
+    document.getElementById('contractsView').classList.add('hidden');
     document.getElementById('infrastructureView').classList.remove('hidden');
     
     // Update Nav
     document.getElementById('nav-infra').classList.add('active');
     document.getElementById('nav-missions').classList.remove('active');
+    document.getElementById('nav-contracts').classList.remove('active');
     
     renderMainChannelsGrid(ownedChannelsData);
+}
+
+function showContractsView() {
+    document.getElementById('nodeEditor').classList.add('hidden');
+    document.getElementById('infrastructureView').classList.add('hidden');
+    document.getElementById('missionsView').classList.add('hidden');
+    document.getElementById('missionDetailView').classList.add('hidden');
+    document.getElementById('contractsView').classList.remove('hidden');
+
+    // Update Nav
+    document.getElementById('nav-infra').classList.remove('active');
+    document.getElementById('nav-missions').classList.remove('active');
+    document.getElementById('nav-contracts').classList.add('active');
+
+    renderActiveContracts();
+}
+
+function renderActiveContracts() {
+    const grid = document.getElementById('activeContractsGrid');
+    if (!grid) return;
+
+    const approvedMissions = activeMissions.filter(m => m.status === 'APPROVED');
+
+    if (approvedMissions.length === 0) {
+        grid.innerHTML = '<div class="no-channels-msg">No active business relationships found.</div>';
+        return;
+    }
+
+    grid.innerHTML = '';
+    approvedMissions.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'studio-card contract-card';
+        card.style.padding = '1.5rem';
+        card.style.marginBottom = '1rem';
+        
+        const slotsText = m.slots && m.slots.length > 0 
+            ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
+            : 'Custom Schedule';
+
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                <div>
+                    <h3 style="color:#fff; font-weight:900;">${m.channelName}</h3>
+                    <div style="font-size:0.7rem; color:var(--studio-accent); font-weight:800;">CONTROLLING: @${m.streamer}</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase;">Contract Value</div>
+                    <div style="font-size:1.2rem; font-weight:900; color:#fff;">$${Math.round(m.price)}</div>
+                </div>
+            </div>
+            
+            <div style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:8px; border:1px solid var(--studio-border); margin-bottom:1rem;">
+                <div style="font-size:0.55rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.5rem;">Allocated Airtime</div>
+                <div style="font-size:0.75rem; color:#ccc;">${slotsText}</div>
+            </div>
+
+            <div style="display:flex; gap:1rem;">
+                <button class="action-btn-mini active" onclick="openMissionDetail('${m.id}')" style="width:auto;">Manage Bridge</button>
+                <button class="action-btn-mini" onclick="selectChannelForWork('${m.channelId}')" style="width:auto; border-color:#555;">View Node</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
 }
 
 window.showMissionsView = () => {
     document.getElementById('nodeEditor').classList.add('hidden');
     document.getElementById('infrastructureView').classList.add('hidden');
+    document.getElementById('contractsView').classList.add('hidden');
     document.getElementById('missionDetailView').classList.add('hidden');
     document.getElementById('missionsView').classList.remove('hidden');
 
     // Update Nav
     document.getElementById('nav-infra').classList.remove('active');
+    document.getElementById('nav-contracts').classList.remove('active');
     document.getElementById('nav-missions').classList.add('active');
 
     loadMissions();

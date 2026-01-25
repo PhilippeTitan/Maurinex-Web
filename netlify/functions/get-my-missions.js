@@ -61,6 +61,7 @@ exports.handler = async (event) => {
 
         missions.push({
             id: mission.id,
+            channelId: mission.channel_id,
             title: mission.title,
             description: mission.description,
             category: mission.category,

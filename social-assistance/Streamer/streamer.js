@@ -177,23 +177,77 @@ document.addEventListener('DOMContentLoaded', () => {
 window.switchStreamerView = (viewId) => {
     // 1. Reset Views
     document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('contractsView').classList.add('hidden');
     document.getElementById('missionsView').classList.add('hidden');
     document.getElementById('missionDetailView').classList.add('hidden');
 
     // 2. Reset Nav
     document.getElementById('nav-home').classList.remove('active');
+    document.getElementById('nav-contracts').classList.remove('active');
     document.getElementById('nav-missions').classList.remove('active');
 
     // 3. Activate Target
     if (viewId === 'home') {
         document.getElementById('homeView').classList.remove('hidden');
         document.getElementById('nav-home').classList.add('active');
+    } else if (viewId === 'contracts') {
+        document.getElementById('contractsView').classList.remove('hidden');
+        document.getElementById('nav-contracts').classList.add('active');
+        renderActiveContracts();
     } else if (viewId === 'missions') {
         document.getElementById('missionsView').classList.remove('hidden');
         document.getElementById('nav-missions').classList.add('active');
         loadMyMissions();
     }
 };
+
+function renderActiveContracts() {
+    const grid = document.getElementById('activeContractsGrid');
+    if (!grid) return;
+
+    const approvedMissions = myMissionsData.filter(m => m.status === 'APPROVED');
+
+    if (approvedMissions.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--studio-text-dim); background: rgba(255,255,255,0.01); border: 1px dashed var(--studio-border); border-radius: 12px;">No active handshakes detected.</div>';
+        return;
+    }
+
+    grid.innerHTML = '';
+    approvedMissions.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'studio-card contract-card';
+        card.style.padding = '1.5rem';
+        card.style.marginBottom = '1rem';
+        
+        const slotsText = m.slots && m.slots.length > 0 
+            ? m.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ')
+            : 'Custom Schedule';
+
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+                <div>
+                    <h3 style="color:#fff; font-weight:900;">${m.channelName}</h3>
+                    <div style="font-size:0.7rem; color:var(--studio-accent); font-weight:800;">HOSTED BY: @${m.hoster}</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:0.6rem; color:var(--studio-text-dim); text-transform:uppercase;">Contract Price</div>
+                    <div style="font-size:1.2rem; font-weight:900; color:#fff;">$${Math.round(m.price)}</div>
+                </div>
+            </div>
+            
+            <div style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:8px; border:1px solid var(--studio-border); margin-bottom:1rem;">
+                <div style="font-size:0.55rem; color:var(--studio-text-dim); text-transform:uppercase; font-weight:800; margin-bottom:0.5rem;">Allocated Airtime</div>
+                <div style="font-size:0.75rem; color:#ccc;">${slotsText}</div>
+            </div>
+
+            <div style="display:flex; gap:1rem;">
+                <button class="action-btn-mini active" onclick="openMissionDetail('${m.id}')" style="width:auto;">Manage Bridge</button>
+                <button class="action-btn-mini" onclick="window.location.href='/services/'" style="width:auto; border-color:#555;">Browse Nodes</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
 
 let myMissionsData = [];
 let currentActiveMission = null;

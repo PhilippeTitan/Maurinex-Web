@@ -81,6 +81,11 @@
                         <span class="nav-label">Home</span>
                     </div>
 
+                    <div class="nav-item" id="nav-contracts" onclick="switchStreamerView('contracts')">
+                        <span class="nav-icon">📜</span>
+                        <span class="nav-label">Contracts</span>
+                    </div>
+
                     <div class="nav-item" id="nav-missions" onclick="switchStreamerView('missions')">
                         <span class="nav-icon">📨</span>
                         <span class="nav-label">Missions</span>
@@ -119,6 +124,20 @@
                     <!-- CHANNEL GRID -->
                     <div class="channels-feed-grid" id="allChannelsGrid">
                         <!-- Cards injected by JS -->
+                    </div>
+                </div>
+
+                <!-- VIEW: Contracts View -->
+                <div id="contractsView" class="streamer-view hidden">
+                    <div style="padding: 2rem;">
+                        <h1 style="text-align:left; margin-bottom: 1rem;">Active Handshakes</h1>
+                        <p style="text-align:left; color: var(--studio-text-dim); margin-bottom: 2rem;">Nodes you currently control and technical bridge status.</p>
+                        
+                        <div class="contracts-grid" id="activeContractsGrid">
+                            <div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: #444; border: 1px dashed var(--studio-border); border-radius: 12px;">
+                                Scanning for active nodes...
+                            </div>
+                        </div>
                     </div>
                 </div>
 

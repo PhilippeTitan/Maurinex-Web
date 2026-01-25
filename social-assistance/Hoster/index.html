@@ -78,6 +78,11 @@
                 
                 <div class="sidebar-divider"></div>
 
+                <div class="nav-item" id="nav-contracts" onclick="showContractsView()">
+                    <span class="nav-icon">📜</span>
+                    <span class="nav-label">Contracts</span>
+                </div>
+
                 <div class="nav-item active" id="nav-infra" onclick="showInfrastructureGrid()">
                     <span class="nav-icon">🔧</span>
                     <span class="nav-label">Infrastructure</span>
@@ -114,6 +119,19 @@
                         <p>No active channel schedules.</p>
                         <button class="primary-gold-btn compact" onclick="createNewVirginChannel()">+ ADD NODE</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- VIEW: Contracts View -->
+            <div id="contractsView" class="studio-view hidden">
+                <div class="section-header-studio">
+                    <div class="header-text">
+                        <h1>Active Handshakes</h1>
+                        <p>Detailed oversight of your leased infrastructure and active streamers.</p>
+                    </div>
+                </div>
+                <div class="contracts-grid" id="activeContractsGrid">
+                    <div class="no-channels-msg">Scanning for active contracts...</div>
                 </div>
             </div>
 
