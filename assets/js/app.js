@@ -493,6 +493,7 @@
     loader.className = 'loading-overlay';
     loader.innerHTML = `
       <div class="hex-grid-loader"></div>
+      <div class="loader-scanline"></div>
       <div class="loader-particles" id="loaderParticles"></div>
       <div class="loader-container">
           <div class="loader-rings">
@@ -513,9 +514,31 @@
               <div class="loader-ring ring-5"></div>
               <div class="center-orb"></div>
           </div>
+          <div class="reconfig-text" id="loaderStatusText">INITIALIZING NEURAL LINK...</div>
+          <div class="loader-data-stream" id="loaderDataStream"></div>
       </div>
     `;
     document.body.prepend(loader);
+
+    // Dynamic Data Stream Effect
+    const stream = loader.querySelector('#loaderDataStream');
+    if (stream) {
+        setInterval(() => {
+            const code = Math.random().toString(16).substring(2, 8).toUpperCase();
+            const bit = document.createElement('div');
+            bit.textContent = `0x${code} CONFIG_SYNC... OK`;
+            stream.prepend(bit);
+            if(stream.children.length > 5) stream.lastChild.remove();
+        }, 150);
+    }
+
+    const statusText = loader.querySelector('#loaderStatusText');
+    const statusMessages = ["RECONFIGURING HARDWARE...", "STABILIZING UPLINK...", "CALIBRATING MATRIX...", "SYNCING IDENTITY..."];
+    let msgIdx = 0;
+    setInterval(() => {
+        if(statusText) statusText.textContent = statusMessages[msgIdx % statusMessages.length];
+        msgIdx++;
+    }, 1500);
 
     // Particle Generation
     const pContainer = loader.querySelector('#loaderParticles');
