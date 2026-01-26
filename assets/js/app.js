@@ -406,8 +406,65 @@
     if (window.syncAuthState) window.syncAuthState();
   }
 
-  document.addEventListener('DOMContentLoaded', populateNavigation);
+  document.addEventListener('DOMContentLoaded', () => {
+    populateNavigation();
+    if (window.innerWidth <= 768) {
+        injectMobileBottomNav();
+    }
+  });
   window.populateNavigation = populateNavigation; // Expose globally
+
+  function injectMobileBottomNav() {
+    // Determine Role
+    const body = document.body;
+    let navItems = [];
+
+    if (body.classList.contains('page-hoster')) {
+        navItems = [
+            { icon: '🏠', label: 'Nodes', action: 'showInfrastructureGrid()' },
+            { icon: '📜', label: 'Contracts', action: 'showContractsView()' },
+            { icon: '📨', label: 'Missions', action: 'showMissionsView()' },
+            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" }
+        ];
+    } else if (body.classList.contains('page-streamer')) {
+        navItems = [
+            { icon: '🏠', label: 'Market', action: "switchStreamerView('home')" },
+            { icon: '📜', label: 'Contracts', action: "switchStreamerView('contracts')" },
+            { icon: '📨', label: 'Missions', action: "switchStreamerView('missions')" },
+            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" }
+        ];
+    } else if (body.classList.contains('page-profile')) {
+        navItems = [
+            { icon: '📊', label: 'Stats', action: "switchTab('overview')" },
+            { icon: '📡', label: 'Hoster', action: "window.location.href='/social-assistance/Hoster/'" },
+            { icon: '🎬', label: 'Streamer', action: "window.location.href='/social-assistance/Streamer/'" },
+            { icon: '⚙️', label: 'Settings', action: "switchTab('settings')" }
+        ];
+    }
+
+    if (navItems.length === 0) return;
+
+    const nav = document.createElement('div');
+    nav.className = 'mobile-bottom-nav';
+    navItems.forEach(item => {
+        const btn = document.createElement('a');
+        btn.className = 'mobile-nav-item';
+        btn.href = '#';
+        btn.onclick = (e) => {
+            e.preventDefault();
+            // Remove active from all
+            document.querySelectorAll('.mobile-nav-item').forEach(i => i.classList.remove('active'));
+            btn.classList.add('active');
+            eval(item.action);
+        };
+        btn.innerHTML = `
+            <span class="mobile-nav-icon">${item.icon}</span>
+            <span class="mobile-nav-label">${item.label}</span>
+        `;
+        nav.appendChild(btn);
+    });
+    document.body.appendChild(nav);
+  }
 
   // Add to mobile menu system
   document.addEventListener('DOMContentLoaded', function() {
