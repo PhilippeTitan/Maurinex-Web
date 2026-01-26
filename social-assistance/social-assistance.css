@@ -176,33 +176,35 @@ main, .dashboard-main {
 /* Mobile Tweak for Hub */
 @media (max-width: 768px) {
   .role-selector {
-    gap: 1.2rem; /* Reduced from 1.5rem (-20%) */
-    max-width: 720px; /* Reduced from 900px (-20%) */
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.75rem !important;
+    width: 95% !important;
+    margin: 0 auto !important;
   }
 
   .role-pill {
-    min-width: 100%;
-    padding: 1.6rem; /* Reduced from 2rem (-20%) */
-    flex-direction: row;
-    text-align: left;
-    align-items: center;
-    gap: 0.8rem; /* Reduced from 1rem (-20%) */
+    min-width: 0 !important;
+    padding: 1.25rem 0.5rem !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    border-radius: 12px !important;
+    gap: 0.5rem !important;
   }
 
   .role-icon {
-    font-size: 2rem; /* Reduced from 2.5rem (-20%) */
+    font-size: 1.8rem !important;
+    margin: 0 !important;
   }
 
-  .role-content h2 {
-    font-size: 1.1rem; /* Reduced from 1.4rem (~ -20%) */
-  }
-
-  .role-content p {
-    font-size: 0.75rem; /* Reduced from 0.9rem (~ -20%) */
+  /* Hide text content on mobile to keep it side-by-side boxes */
+  .role-content {
+    display: none !important;
   }
   
   .intro-card {
-    margin-top: 60px; /* Offset for fixed mobile header */
+    margin-top: 60px;
     padding: 1rem;
+    margin-bottom: 2rem;
   }
 }
