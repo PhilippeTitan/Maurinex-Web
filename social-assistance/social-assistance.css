@@ -7,8 +7,8 @@ main, .dashboard-main {
   align-items: center;
   justify-content: flex-start; 
   min-height: auto; 
-  width: 100%; /* Ensure container fills viewport width */
-  padding: 0; /* Remove padding that might shrink the header */
+  width: 100%;
+  padding: 0;
   gap: 1rem; 
 }
 
@@ -33,7 +33,7 @@ main, .dashboard-main {
   text-align: center;
   position: relative;
   overflow: hidden;
-  margin: 0 auto 3.5rem auto; /* Increased margin to push pills lower */
+  margin: 0 auto 3.5rem auto;
 }
 
 .intro-card .accent-bar {
@@ -63,10 +63,10 @@ main, .dashboard-main {
   margin: 0 auto;
 }
 
-/* Hub Role Selector (The Two Pills) */
+/* Hub Role Selector */
 .role-selector {
   display: flex;
-  gap: 1.5rem; /* Reduced gap */
+  gap: 1.5rem;
   width: 100%;
   max-width: 900px;
   justify-content: center;
@@ -106,7 +106,7 @@ main, .dashboard-main {
 }
 
 .role-content h2 {
-  font-size: 1.4rem; /* Reduced from 1.8rem */
+  font-size: 1.4rem;
   color: #fff;
   margin-bottom: 0.25rem;
   font-weight: 800;
@@ -116,107 +116,54 @@ main, .dashboard-main {
 
 .role-content p {
   color: #a1a1aa;
-  font-size: 0.9rem; /* Reduced from 1rem */
+  font-size: 0.9rem;
   line-height: 1.4;
 }
 
-/* Verified Channel & Hoster PFP Styles */
-.verified-badge {
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  background: #22c55e;
-  color: #fff;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #0a0a0a;
-  font-weight: 900;
-}
-
-.platform-pfp-frame.verified {
-  border-color: #22c55e;
-  box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
-}
-
-.platform-pfp-frame.verified.twitch { border-color: #9146ff; }
-.platform-pfp-frame.verified.facebook { border-color: #1877f2; }
-.platform-pfp-frame.verified.tiktok { border-color: #ff0050; }
-
-.hoster-pfp-overlay {
-  position: absolute;
-  top: -12px;
-  left: -12px;
-  z-index: 10;
-}
-
-.hoster-mini-pfp {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid #ffd700;
-  background: #0a0a0a;
-  object-fit: cover;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hoster-mini-pfp.initial {
-  color: #ffd700;
-  font-weight: 900;
-  font-size: 1.2rem;
-}
-
-/* Mobile Tweak for Hub */
+/* Mobile Overrides */
 @media (max-width: 768px) {
+  .intro-card {
+    margin-top: 120px !important; /* Lowered significantly */
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
   .role-selector {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 0.75rem !important;
     width: 95% !important;
     margin: 0 auto !important;
+    padding-top: 2rem !important; /* Push boxes lower */
   }
 
   .role-pill {
     min-width: 0 !important;
-    padding: 1.25rem 0.5rem !important;
+    padding: 1rem 0.5rem !important;
     flex-direction: column !important;
     text-align: center !important;
     border-radius: 12px !important;
-    gap: 0.5rem !important;
+    gap: 0.25rem !important;
   }
 
   .role-icon {
-    font-size: 1.8rem !important;
+    font-size: 1.6rem !important;
     margin: 0 !important;
   }
 
-  /* Show only the title under the emoji on mobile */
   .role-content {
     display: block !important;
   }
   .role-content h2 {
     display: block !important;
-    font-size: 0.65rem !important;
+    font-size: 0.55rem !important;
     font-weight: 900 !important;
     margin: 0 !important;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #fff;
+    color: #888;
   }
   .role-content p {
     display: none !important;
-  }
-  
-  .intro-card {
-    margin-top: 60px;
-    padding: 1rem;
-    margin-bottom: 2rem;
   }
 }
