@@ -1133,12 +1133,13 @@
                          window.location.pathname.includes('/Hoster/') ||
                          window.location.pathname.includes('/Streamer/');
     
-    // Background animation
-    if (!isStudioPage) {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
+
+    // Background animation - ONLY if not mobile and not a studio page
+    if (!isStudioPage && !isMobile) {
         initLiquidBackground();
     }
     
-    const isMobile = window.matchMedia('(max-width: 600px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
       

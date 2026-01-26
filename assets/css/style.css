@@ -1688,3 +1688,11 @@ body::before {
 
 /* Ensure mobile nav is hidden on desktop */
 .mobile-bottom-nav { display: none; }
+
+/* Disable ripples on mobile */
+@media (max-width: 768px) {
+    #liquid-canvas, #liquid-canvas-2, canvas[id*="liquid"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+}
