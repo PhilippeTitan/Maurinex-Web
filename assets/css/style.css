@@ -489,7 +489,7 @@ footer {
 }
 
 /* Language Selector */
-.lang-selector, .account-selector, .services-selector, .messages-selector {
+.lang-selector, .account-selector, .services-selector, .messages-selector, .support-selector {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -501,7 +501,8 @@ footer {
 .lang-selector button#langToggle,
 .services-selector button#servicesToggle,
 .settings-selector button#settingsToggle,
-.messages-selector button#messagesToggle {
+.messages-selector button#messagesToggle,
+.support-selector button#supportToggle {
   position: relative;
   width: 44px; 
   height: 50px;
@@ -520,7 +521,8 @@ footer {
 .lang-selector button#langToggle::before,
 .services-selector button#servicesToggle::before,
 .settings-selector button#settingsToggle::before,
-.messages-selector button#messagesToggle::before {
+.messages-selector button#messagesToggle::before,
+.support-selector button#supportToggle::before {
   content: '';
   position: absolute;
   inset: -100%;
@@ -535,7 +537,8 @@ footer {
 .lang-selector button#langToggle::after,
 .services-selector button#servicesToggle::after,
 .settings-selector button#settingsToggle::after,
-.messages-selector button#messagesToggle::after {
+.messages-selector button#messagesToggle::after,
+.support-selector button#supportToggle::after {
   content: '';
   position: absolute;
   inset: 3px;
@@ -548,7 +551,8 @@ footer {
 .account-selector button#accountToggle svg,
 .services-selector button#servicesToggle svg,
 .settings-selector button#settingsToggle svg,
-.messages-selector button#messagesToggle svg {
+.messages-selector button#messagesToggle svg,
+.support-selector button#supportToggle svg {
   position: relative;
   z-index: 10;
   width: 24px;
@@ -1608,6 +1612,26 @@ body::before {
     .site-header {
         padding: 0 1rem !important;
         height: 65px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+    
+    .brand {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        flex: none !important;
+    }
+
+    .support-selector {
+        display: flex !important;
+        order: -1; /* Far left */
+    }
+
+    .services-selector {
+        display: flex !important;
+        order: 1; /* Far right */
     }
     
     .site-nav { display: none !important; } /* Hide text nav */
