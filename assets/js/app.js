@@ -440,6 +440,14 @@
             { icon: '🎬', label: 'Streamer', action: "window.location.href='/social-assistance/Streamer/'" },
             { icon: '⚙️', label: 'Settings', action: "switchTab('settings')" }
         ];
+    } else if (body.classList.contains('page-index')) {
+        navItems = [
+            { icon: '⬢', label: 'Home', action: "window.location.href='/'", id: 'nav-home-hexa' },
+            { icon: '🛒', label: 'Stream', action: "window.location.href='/social-assistance/Streamer/'" },
+            { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
+            { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
+            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
+        ];
     }
 
     if (navItems.length === 0) return;
@@ -449,12 +457,10 @@
     navItems.forEach(item => {
         const btn = document.createElement('a');
         btn.className = 'mobile-nav-item';
+        if (item.id) btn.id = item.id;
         btn.href = '#';
         btn.onclick = (e) => {
             e.preventDefault();
-            // Remove active from all
-            document.querySelectorAll('.mobile-nav-item').forEach(i => i.classList.remove('active'));
-            btn.classList.add('active');
             eval(item.action);
         };
         btn.innerHTML = `
