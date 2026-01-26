@@ -1231,6 +1231,110 @@
   });
 })();
 
+// --- Neural Uplink Certificate System ---
+(function(){
+    window.generateUplinkCertificate = function(mission) {
+        if (!mission || mission.status !== 'APPROVED') {
+            window.showNeuralToast("Access Denied", "Certificates are only available for APPROVED uplinks.", "error");
+            return;
+        }
+
+        if (!document.getElementById('certificateModal')) {
+            injectCertificateModal();
+        }
+
+        const modal = document.getElementById('certificateModal');
+        modal.classList.add('active');
+        renderCertificateData(mission);
+    };
+
+    function injectCertificateModal() {
+        const modal = document.createElement('div');
+        modal.id = 'certificateModal';
+        modal.className = 'modal-overlay cert-overlay';
+        modal.innerHTML = `
+            <div class="modal-card certificate-document" id="certDoc">
+                <div class="cert-watermark">MAURINEX</div>
+                
+                <header class="cert-header">
+                    <img src="/assets/img/Maurinex_Logo_optimized.png" class="cert-logo">
+                    <div class="cert-id-box">
+                        <label>UPLINK ID</label>
+                        <div id="certMissionId">--</div>
+                    </div>
+                </header>
+
+                <h1 class="cert-title">Neural Uplink Authorization</h1>
+                
+                <div class="cert-grid">
+                    <div class="cert-section">
+                        <label>Infrastructure Node</label>
+                        <div class="cert-value" id="certChannel">--</div>
+                    </div>
+                    <div class="cert-section">
+                        <label>Mission Horizon</label>
+                        <div class="cert-value" id="certHorizon">--</div>
+                    </div>
+                    <div class="cert-section">
+                        <label>Primary Hoster</label>
+                        <div class="cert-value" id="certHoster">--</div>
+                    </div>
+                    <div class="cert-section">
+                        <label>Authorized Streamer</label>
+                        <div class="cert-value" id="certStreamer">--</div>
+                    </div>
+                </div>
+
+                <div class="cert-divider"></div>
+
+                <div class="cert-windows">
+                    <label>Allocated Time Windows</label>
+                    <div id="certSlotsList" class="cert-slots-grid"></div>
+                </div>
+
+                <div class="cert-footer">
+                    <div class="cert-legal">
+                        <p>This document certifies a technical handshake between the identified parties. Maurinex Core serves as the technical escrow and bridge management team. This link is binding under the Neural Uplink Agreement.</p>
+                    </div>
+                    <div class="cert-signatures">
+                        <div class="sig-box">
+                            <div class="sig-line">✓ AUTHORIZED</div>
+                            <label>Hoster Validation</label>
+                        </div>
+                        <div class="sig-box">
+                            <div class="sig-line">✓ ENCRYPTED</div>
+                            <label>Manager Protocol</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-actions no-print">
+                    <button class="primary-gold-btn" onclick="window.print()">PRINT TO PDF</button>
+                    <button class="action-btn-mini" onclick="document.getElementById('certificateModal').classList.remove('active')">Close</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+
+    function renderCertificateData(m) {
+        document.getElementById('certMissionId').textContent = m.id.substring(0, 13).toUpperCase();
+        document.getElementById('certChannel').textContent = m.channelName || 'Active Node';
+        document.getElementById('certHorizon').textContent = m.duration || '1 Week';
+        document.getElementById('certHoster').textContent = `@${m.hoster}`;
+        document.getElementById('certStreamer').textContent = `@${m.streamer}`;
+
+        const slotsList = document.getElementById('certSlotsList');
+        slotsList.innerHTML = '';
+        (m.slots || []).forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'cert-slot-item';
+            div.textContent = `${s.day} ${s.start} - ${s.end}`;
+            slotsList.appendChild(div);
+        });
+    }
+})();
+
 // --- User Dossier System (Quick Intel) ---
 (function(){
     window.showUserDossier = async function(username) {
