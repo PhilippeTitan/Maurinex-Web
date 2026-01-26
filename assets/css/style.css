@@ -1630,8 +1630,7 @@ body::before {
     }
 
     .services-selector {
-        display: flex !important;
-        order: 1; /* Far right */
+        display: none !important; /* Removed as requested */
     }
     
     .site-nav { display: none !important; } /* Hide text nav */
