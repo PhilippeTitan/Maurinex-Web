@@ -442,7 +442,7 @@
         ];
     } else if (body.classList.contains('page-index')) {
         navItems = [
-            { icon: '⬢', label: 'Home', action: "window.location.href='/'", id: 'nav-home-hexa' },
+            { icon: '✉️', label: 'Inbox', action: "toggleMessagesDropdown()", id: 'nav-messages-hexa' },
             { icon: '🛒', label: 'Stream', action: "window.location.href='/social-assistance/Streamer/'" },
             { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
             { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },

@@ -1680,7 +1680,7 @@ body::before {
     }
 
     /* Special Icon Styling */
-    #nav-home-hexa .mobile-nav-icon {
+    #nav-messages-hexa .mobile-nav-icon {
         color: var(--studio-accent);
         text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         font-size: 1.8rem;
