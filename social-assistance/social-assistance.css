@@ -197,8 +197,20 @@ main, .dashboard-main {
     margin: 0 !important;
   }
 
-  /* Hide text content on mobile to keep it side-by-side boxes */
+  /* Show only the title under the emoji on mobile */
   .role-content {
+    display: block !important;
+  }
+  .role-content h2 {
+    display: block !important;
+    font-size: 0.65rem !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  .role-content p {
     display: none !important;
   }
   
