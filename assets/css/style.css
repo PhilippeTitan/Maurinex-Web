@@ -1613,8 +1613,12 @@ body::before {
     .site-nav { display: none !important; } /* Hide text nav */
     
     /* Keep only critical icons in header */
-    .lang-selector, .settings-selector, .account-selector {
+    .lang-selector, .settings-selector, .account-selector, .messages-selector {
         display: none !important;
+    }
+    
+    .services-selector {
+        display: flex !important;
     }
     
     .header-selectors {
