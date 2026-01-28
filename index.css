@@ -329,6 +329,11 @@ body.view-social-active .slide-trigger.left {
         height: auto !important;
         transform: none !important;
         transition: none !important;
+        display: block !important;
+    }
+
+    .scroll-view.social-scroll {
+        display: none !important; /* Hide MaurXpo on mobile */
     }
 
     .scroll-view {
