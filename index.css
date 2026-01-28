@@ -305,6 +305,64 @@ body.view-social-active .slide-trigger.left {
     pointer-events: auto;
 }
 
+@media (max-width: 768px) {
+    /* 1. Kill the slide triggers */
+    .slide-trigger {
+        display: none !important;
+    }
+
+    /* 2. Reset the window to allow normal scrolling */
+    html, body {
+        overflow-y: auto !important;
+        height: auto !important;
+    }
+
+    .slide-window {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* 3. Stack the pages vertically instead of horizontally */
+    #appMain {
+        flex-direction: column !important;
+        width: 100vw !important;
+        height: auto !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .scroll-view {
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible !important;
+    }
+
+    /* 4. Remove the artificial scroll spacing used for the desktop effect */
+    .scroll-section {
+        height: auto !important;
+    }
+
+    .sticky-container {
+        position: relative !important;
+        height: auto !important;
+    }
+
+    .scroll-spacer-top, .scroll-spacer-bottom {
+        display: none !important;
+    }
+
+    .content-overlay {
+        position: relative !important;
+        height: auto !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    .text-content {
+        transform: none !important;
+    }
+}
+
 .slide-trigger:hover {
     width: 60px;
     background: rgba(212, 133, 15, 0.2);
