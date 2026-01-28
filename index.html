@@ -221,6 +221,47 @@
             </div>
           </div>
       </main>
+
+      <!-- MOBILE MESSAGING HUB (Full Screen) -->
+      <div id="mobileInboxHub" class="mobile-only-view">
+          <div class="inbox-search-wrap">
+              <input type="text" placeholder="Search operators..." id="inboxSearch">
+          </div>
+          
+          <!-- Recent Connections (Hexagon Bar) -->
+          <div class="inbox-stories-bar">
+              <div id="inboxHexagonGrid" class="hex-stories-scroll">
+                  <!-- Hexagons injected by JS -->
+              </div>
+          </div>
+
+          <!-- Chat List -->
+          <div class="inbox-list-container">
+              <h3 class="inbox-section-title">Messages</h3>
+              <div id="mobileChatList" class="mobile-chat-list">
+                  <!-- Chat rows injected by JS -->
+              </div>
+          </div>
+      </div>
+
+      <!-- MOBILE ACTIVE CHAT (Overlay) -->
+      <div id="mobileActiveChat" class="mobile-only-view chat-overlay">
+          <header class="chat-header">
+              <button class="chat-back-btn" onclick="closeMobileChat()">←</button>
+              <div class="chat-user-info">
+                  <div class="chat-pfp-mini" id="chatHeaderPfp"></div>
+                  <div class="chat-header-text">
+                      <span id="chatHeaderName">Operator</span>
+                      <small id="chatHeaderStatus">Online</small>
+                  </div>
+              </div>
+          </header>
+          <div id="mobileMessageStream" class="message-stream"></div>
+          <div class="chat-input-footer">
+              <input type="text" id="mobileChatInput" placeholder="Message...">
+              <button onclick="sendMobileMessage()">Send</button>
+          </div>
+      </div>
   </div>
 
   <!-- TRIGGERS (Outside container to stay fixed) -->

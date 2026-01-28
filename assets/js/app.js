@@ -1490,6 +1490,13 @@
 (function(){
     window.toggleMessagesDropdown = async function(e) {
         if (e) e.stopPropagation();
+        
+        // Detect Mobile
+        if (window.innerWidth <= 768) {
+            openMobileInbox();
+            return;
+        }
+
         const dd = document.getElementById('messagesDropdown');
         if (!dd) return;
         
@@ -1501,6 +1508,79 @@
             await refreshActivityFeed();
         }
     };
+
+    window.openMobileInbox = async function() {
+        document.body.classList.add('mobile-inbox-active');
+        const grid = document.getElementById('inboxHexagonGrid');
+        const list = document.getElementById('mobileChatList');
+        
+        if (!grid || !list) return;
+
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        if (!auth || !auth.token) return window.location.href='/login/';
+
+        try {
+            const res = await fetch('/.netlify/functions/get-my-missions', {
+                headers: { 'Authorization': `Bearer ${auth.token}` }
+            });
+            const data = await res.json();
+            if (data.success && data.missions) {
+                // 1. Render Hexagon Stories (Approved/Recent only)
+                grid.innerHTML = data.missions.slice(0, 8).map(m => `
+                    <div class="story-hex-wrap" onclick="openMobileChat('${m.id}')">
+                        <div class="story-hex">
+                            <div style="font-weight:900; color:#fff;">${m.channelName.charAt(0)}</div>
+                        </div>
+                        <span class="story-name">${m.channelName.split(' ')[0]}</span>
+                    </div>
+                `).join('');
+
+                // 2. Render Chat List
+                list.innerHTML = data.missions.map(m => `
+                    <div class="mobile-chat-row" onclick="openMobileChat('${m.id}')">
+                        <div class="row-pfp">
+                            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#111; color:var(--studio-accent); font-weight:900;">${m.channelName.charAt(0)}</div>
+                        </div>
+                        <div class="row-info">
+                            <span class="row-name">${m.channelName}</span>
+                            <span class="row-msg">${m.status}: ${m.title}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        } catch (err) { console.error(err); }
+    };
+
+    window.openMobileChat = async function(missionId) {
+        const overlay = document.getElementById('mobileActiveChat');
+        overlay.style.display = 'block';
+        
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        try {
+            const res = await fetch(`/.netlify/functions/get-mission-messages?missionId=${missionId}`, {
+                headers: { 'Authorization': `Bearer ${auth.token}` }
+            });
+            const data = await res.json();
+            if (data.success) {
+                renderMobileMessages(data.messages);
+                document.getElementById('chatHeaderName').textContent = missionId.substring(0,8).toUpperCase();
+            }
+        } catch (err) { console.error(err); }
+    };
+
+    window.closeMobileChat = () => {
+        document.getElementById('mobileActiveChat').style.display = 'none';
+    };
+
+    function renderMobileMessages(messages) {
+        const container = document.getElementById('mobileMessageStream');
+        container.innerHTML = messages.map(msg => `
+            <div class="msg-bubble ${msg.isMe ? 'sent' : 'received'}" style="align-self: ${msg.isMe ? 'flex-end' : 'flex-start'}; background: ${msg.isMe ? 'var(--studio-accent)' : '#1a1a1a'}; color: ${msg.isMe ? '#000' : '#fff'}; padding: 0.75rem 1rem; border-radius: 15px; max-width: 80%; font-size: 0.85rem;">
+                ${msg.content}
+            </div>
+        `).join('');
+        container.scrollTop = container.scrollHeight;
+    }
 
     async function refreshActivityFeed() {
         const list = document.getElementById('headerMissionsList');
