@@ -314,44 +314,47 @@ body.page-streamer.studio-layout::before { display: none !important; }
 
 @media (max-width: 768px) {
     .main-content {
-        height: calc(100vh - 135px) !important; /* Force visibility of bottom */
+        height: auto !important; /* Allow natural scroll height */
+        min-height: 100vh;
+        padding-bottom: 120px !important; /* Space for elevated shield footer */
         overflow-y: auto !important;
-        padding-bottom: 100px !important;
     }
 
     .channels-feed-grid {
-        grid-template-columns: repeat(2, 1fr) !important; /* 2-column grid for smaller boxes */
-        gap: 0.75rem !important;
-        padding: 0.75rem !important;
+        grid-template-columns: 1fr !important; /* Back to single column YouTube style */
+        gap: 1.5rem !important;
+        padding: 1rem !important;
     }
 
     .channel-video-card {
-        margin-bottom: 0.5rem !important;
+        width: 100% !important;
+        max-width: 450px;
+        margin: 0 auto 1.5rem auto !important;
     }
 
     .thumbnail-area {
-        height: 100px !important; /* Much smaller thumbnails */
+        height: 200px !important; /* Optimized YouTube ratio */
     }
 
     .card-info-row {
-        padding: 0.5rem !important;
-        gap: 0.5rem !important;
+        padding: 0.75rem !important;
+        gap: 0.75rem !important;
     }
 
     .hoster-avatar {
-        width: 24px !important; height: 24px !important;
+        width: 36px !important; height: 36px !important;
     }
 
     .card-title {
-        font-size: 0.75rem !important;
-        line-height: 1.2 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.3 !important;
     }
 
     .card-meta {
-        font-size: 0.55rem !important;
+        font-size: 0.7rem !important;
     }
 
-    .platform-icons-mini { display: none !important; } /* Hide icons to save space */
+    .platform-icons-mini { display: flex !important; } 
 }
 
 .channel-video-card {
