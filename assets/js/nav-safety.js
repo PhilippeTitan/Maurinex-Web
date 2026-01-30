@@ -13,11 +13,18 @@
         
         console.log(`[nav-safety] Deep Diag | Found: ${!!nav} | Classes: [${currentClasses}] | Width: ${window.innerWidth}px | PathMatch (S/H): ${isStreamerPath}/${isHosterPath}`);
 
-        // FORCE INJECTION for Marketplace/Hoster if missing
-        const isMarketplacePage = body.classList.contains('page-streamer') || isStreamerPath || body.classList.contains('page-hoster') || isHosterPath;
+        // FORCE INJECTION for All Portals if missing
+        const isMajorPortal = body.classList.contains('page-index') || 
+                             body.classList.contains('page-streamer') || 
+                             body.classList.contains('page-hoster') || 
+                             body.classList.contains('page-profile') ||
+                             body.classList.contains('page-contact') ||
+                             body.classList.contains('page-services') ||
+                             body.classList.contains('page-login') ||
+                             isStreamerPath || isHosterPath;
 
-        if (isMarketplacePage && (!nav || nav.innerHTML.trim() === '')) {
-            console.log('[nav-safety] Injected Triggered for Marketplace/Hoster');
+        if (isMajorPortal && (!nav || nav.innerHTML.trim() === '')) {
+            console.log('[nav-safety] Injected Triggered for Portal Page');
             if (!nav) {
                 nav = document.createElement('div');
                 nav.className = 'mobile-bottom-nav';
@@ -27,7 +34,7 @@
             nav.innerHTML = `<a class="mobile-nav-item" id="nav-messages-hexa" href="#" onclick="if(window.toggleMessagesDropdown) window.toggleMessagesDropdown(); return false;">
             <span class="mobile-nav-icon">✉️</span>
             <span class="mobile-nav-label">Inbox</span>
-        </a><a class="mobile-nav-item" href="#" onclick="if(window.switchStreamerView) window.switchStreamerView('home'); return false;">
+        </a><a class="mobile-nav-item" href="#" onclick="if(window.switchStreamerView) window.switchStreamerView('home'); else window.location.href='/social-assistance/Streamer/'; return false;">
             <span class="mobile-nav-icon">🛒</span>
             <span class="mobile-nav-label">Stream</span>
         </a><a class="mobile-nav-item" id="nav-manager-shield" href="#" onclick="window.location.href='/social-assistance/Manager/'; return false;">

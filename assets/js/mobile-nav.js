@@ -4,39 +4,18 @@
     const nav = document.querySelector('.mobile-bottom-nav');
     if (!nav) return;
 
-    let navItems = [];
-    if (set === 'home') {
-        navItems = [
-            { icon: '🛒', label: 'Services', action: "window.location.href='/services/'" },
-            { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()" },
-            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" },
-            { icon: '⚙️', label: 'Settings', action: "window.toggleSettingsDropdown()" }
-        ];
-    } else if (set === 'marketplace') {
-        navItems = [
-            { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()", id: 'nav-messages-hexa' },
-            { icon: '🛒', label: 'Stream', action: "window.switchStreamerView('home')" },
-            { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
-            { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
-            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
-        ];
-    } else if (set === 'social') {
-        navItems = [
-            { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()", id: 'nav-messages-hexa' },
-            { icon: '🛒', label: 'Stream', action: "window.location.href='/social-assistance/Streamer/'" },
-            { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
-            { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
-            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
-        ];
+    const marketplaceItems = [
+        { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()", id: 'nav-messages-hexa' },
+        { icon: '🛒', label: 'Stream', action: "if(window.switchStreamerView) window.switchStreamerView('home'); else window.location.href='/social-assistance/Streamer/';" },
+        { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
+        { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
+        { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
+    ];
+
+    if (set === 'home' || set === 'marketplace' || set === 'social') {
+        navItems = marketplaceItems;
     } else {
-        // Social Assistance / Hoster set
-        navItems = [
-            { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()" },
-            { icon: '🎬', label: 'Streamer', action: "window.location.href='/social-assistance/Streamer/'" },
-            { icon: '🛡️', label: 'Manager', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
-            { icon: '📡', label: 'Hoster', action: "window.location.href='/social-assistance/Hoster/'" },
-            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
-        ];
+        navItems = marketplaceItems;
     }
 
     nav.innerHTML = '';
@@ -81,6 +60,19 @@
         }
 
         if (body.classList.contains('page-hoster')) {
+            if (!document.querySelector('.mobile-bottom-nav')) {
+                const nav = document.createElement('div');
+                nav.className = 'mobile-bottom-nav';
+                document.body.prepend(nav); // PREPEND
+                window.switchMobileNav('marketplace');
+            }
+            return;
+        }
+
+        if (body.classList.contains('page-profile') || 
+            body.classList.contains('page-contact') || 
+            body.classList.contains('page-services') || 
+            body.classList.contains('page-login')) {
             if (!document.querySelector('.mobile-bottom-nav')) {
                 const nav = document.createElement('div');
                 nav.className = 'mobile-bottom-nav';
