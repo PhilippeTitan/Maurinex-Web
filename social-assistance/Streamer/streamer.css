@@ -304,13 +304,54 @@ body.page-streamer.studio-layout::before { display: none !important; }
 .chip:hover { background: rgba(255,255,255,0.2); }
 .chip.active { background: #fff; color: #000; }
 
-/* Feed Grid */
+/* --- Marketplace Feed Optimization --- */
 .channels-feed-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 2rem 1rem;
-    width: 100%;
-    padding: 1rem 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        height: calc(100vh - 135px) !important; /* Force visibility of bottom */
+        overflow-y: auto !important;
+        padding-bottom: 100px !important;
+    }
+
+    .channels-feed-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* 2-column grid for smaller boxes */
+        gap: 0.75rem !important;
+        padding: 0.75rem !important;
+    }
+
+    .channel-video-card {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .thumbnail-area {
+        height: 100px !important; /* Much smaller thumbnails */
+    }
+
+    .card-info-row {
+        padding: 0.5rem !important;
+        gap: 0.5rem !important;
+    }
+
+    .hoster-avatar {
+        width: 24px !important; height: 24px !important;
+    }
+
+    .card-title {
+        font-size: 0.75rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .card-meta {
+        font-size: 0.55rem !important;
+    }
+
+    .platform-icons-mini { display: none !important; } /* Hide icons to save space */
 }
 
 .channel-video-card {
