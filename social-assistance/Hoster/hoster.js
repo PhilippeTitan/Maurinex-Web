@@ -833,9 +833,182 @@ function formatCount(num) {
     return num.toString();
 }
 
+// --- Platform Connector Logic ---
+let stagedPlatforms = {}; 
+
+function openQuickConnector() {
+    const modal = document.getElementById('quickConnectorModal');
+    if (modal) modal.classList.add('active');
+    
+    stagedPlatforms = {};
+    connectedPlatforms.forEach(p => {
+        stagedPlatforms[p.platform] = { ...p };
+        const dot = document.querySelector(`.connector-quick-tabs button[data-platform="${p.platform}"] .stage-dot`);
+        if (dot) dot.classList.add('visible');
+    });
+}
+
+function switchQuickTab(platform) {
+    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.platform === platform);
+    });
+    document.querySelectorAll('.connector-input-section').forEach(section => {
+        section.style.display = section.id === `quick-input-${platform}` ? 'block' : 'none';
+    });
+
+    if (stagedPlatforms[platform]) {
+        renderQuickPreview(stagedPlatforms[platform]);
+    } else {
+        const preview = document.getElementById('quickPreview');
+        if (preview) preview.innerHTML = '<div class="connector-preview-empty">Data will appear after extraction</div>';
+    }
+}
+
+async function quickExtract(platformType) {
+    const urlInput = document.getElementById(`quick-url-${platformType}`);
+    const url = urlInput?.value.trim();
+    if (!url) return alert('Please enter a valid URL');
+
+    const extractBtn = urlInput.parentElement.querySelector('button');
+    if (extractBtn) {
+        extractBtn.disabled = true;
+        extractBtn.textContent = '...';
+    }
+
+    try {
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        const res = await fetch('/.netlify/functions/extract-social-info', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ url, platform: platformType })
+        });
+        const data = await res.json();
+        if (data.success) {
+            const extracted = { ...data.channel, platform: platformType, url, verified: true };
+            stagedPlatforms[platformType] = extracted;
+
+            const dot = document.querySelector(`.connector-quick-tabs button[data-platform="${platformType}"] .stage-dot`);
+            if (dot) dot.classList.add('visible');
+
+            renderQuickPreview(extracted);
+        } else {
+            alert('Extraction failed: ' + data.message);
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        if (extractBtn) {
+            extractBtn.disabled = false;
+            extractBtn.textContent = 'Scan';
+        }
+    }
+}
+
+function renderQuickPreview(p) {
+    const preview = document.getElementById('quickPreview');
+    if (!preview) return;
+    preview.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
+            <img src="${p.thumbnail}" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ffd700;">
+            <div style="flex: 1; text-align: left;">
+                <div style="font-weight: 800; font-size: 0.85rem; color: #fff;">${p.title}</div>
+                <div style="font-size: 0.7rem; color: #71717a;">${formatCount(p.subCount)} Followers</div>
+            </div>
+            <div style="color: #22c55e; font-weight: 900; font-size: 0.7rem;">STAGED</div>
+        </div>
+    `;
+}
+
+function confirmQuickAdd() {
+    connectedPlatforms = Object.values(stagedPlatforms);
+    renderPlatformGrid();
+    window.closeModal('quickConnectorModal');
+    document.querySelectorAll('.stage-dot').forEach(dot => dot.classList.remove('visible'));
+}
+
+window.handleFBMagicPaste = (event) => {
+    const zone = document.getElementById('fbSyncZone');
+    if (!zone) return;
+    zone.classList.add('syncing');
+    
+    const text = (event.clipboardData || window.clipboardData).getData('text');
+    
+    setTimeout(() => {
+        try {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            const followIdx = lines.findIndex(l => l.toLowerCase().match(/([0-9.,KMB]+)\s+(followers|suivis|abonnés)/i));
+
+            let followerCount = 0;
+            let title = "Facebook User";
+
+            if (followIdx !== -1) {
+                const match = lines[followIdx].match(/([0-9.,KMB]+)/i);
+                followerCount = match ? parseAbbreviatedNumber(match[1]) : 0;
+                if (followIdx > 0) title = lines[followIdx - 1];
+            }
+            title = title.replace(/Profile photo of /i, "");
+
+            const fbLinkInput = document.getElementById('fbLinkInput');
+            const targetUrl = (fbLinkInput && fbLinkInput.value) || "https://facebook.com";
+
+            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+            const userPfp = auth?.user?.avatarUrl || "https://www.facebook.com/favicon.ico";
+
+            const extracted = {
+                title: title,
+                subCount: followerCount,
+                thumbnail: userPfp,
+                platform: 'facebook',
+                url: targetUrl,
+                verified: true
+            };
+
+            stagedPlatforms['facebook'] = extracted;
+            const dot = document.querySelector(`.connector-quick-tabs button[data-platform="facebook"] .stage-dot`);
+            if (dot) dot.classList.add('visible');
+            renderQuickPreview(extracted);
+        } catch (err) {
+            console.error(err);
+            alert("Neural sync failed.");
+        } finally {
+            zone.classList.remove('syncing');
+            const magicPasteEl = document.getElementById('fbMagicPaste');
+            if (magicPasteEl) magicPasteEl.value = '';
+        }
+    }, 800);
+};
+
+function parseAbbreviatedNumber(str) {
+    let num = parseFloat(str.replace(/,/g, ''));
+    if (str.toUpperCase().includes('K')) num *= 1000;
+    if (str.toUpperCase().includes('M')) num *= 1000000;
+    if (str.toUpperCase().includes('B')) num *= 1000000000;
+    return Math.floor(num);
+}
+
+window.createNewVirginChannel = () => {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const user = auth?.user || {};
+    
+    const newChan = {
+        id: null,
+        name: user.username || "New Node",
+        price: 25,
+        duration: 1,
+        unit: 'hour',
+        platforms: [],
+        slots: []
+    };
+
+    selectChannelForWork(null, newChan);
+};
+
 window.showInfrastructureGrid = showInfrastructureGrid;
 window.showContractsView = showContractsView;
 window.selectChannelForWork = selectChannelForWork;
 window.saveHosterConfig = saveHosterConfig;
 window.openQuickConnector = openQuickConnector;
+window.switchQuickTab = switchQuickTab;
+window.quickExtract = quickExtract;
 window.confirmQuickAdd = confirmQuickAdd;
+window.confirmProfileChannelAdd = confirmQuickAdd;
