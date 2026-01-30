@@ -113,17 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
 });
 
-function handleAccountNavigation() {
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    if (auth && auth.token) {
-        // User is logged in, redirect to profile
-        window.location.href = '/profile/';
-    } else {
-        // User is not logged in, redirect to login
-        window.location.href = '/login/';
-    }
-}
-
 // --- Page Specific Translations ---
 window.applyPageSpecificTranslations = (lang, translations) => {
     const aboutText = translations['about.lead'];

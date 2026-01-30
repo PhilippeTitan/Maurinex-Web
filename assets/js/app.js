@@ -1173,6 +1173,13 @@
 (function(){
   window.handleAccountNavigation = function(e) {
     if (e) e.stopPropagation();
+    
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+    if (!auth.isLoggedIn || !auth.token) {
+        window.location.href = '/login/';
+        return;
+    }
+
     const dropdown = document.getElementById('accountDropdown');
     if (!dropdown) {
         // Create it if it doesn't exist (failsafe for all pages)
