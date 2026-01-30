@@ -79,6 +79,16 @@
             }
             return;
         }
+
+        if (body.classList.contains('page-hoster')) {
+            if (!document.querySelector('.mobile-bottom-nav')) {
+                const nav = document.createElement('div');
+                nav.className = 'mobile-bottom-nav';
+                document.body.prepend(nav); // PREPEND
+                window.switchMobileNav('marketplace');
+            }
+            return;
+        }
     
         // ... (rest of portals)
         if (navItems.length === 0) return;
