@@ -15,6 +15,14 @@
 
     <!-- UNIFIED HEADER (Sticky) -->
     <nav class="site-header">
+        <div class="support-selector" id="supportSelector">
+            <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/'">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
+                </svg>
+            </button>
+        </div>
+
         <div class="brand">
             <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
         </div>
@@ -26,26 +34,6 @@
                     <button data-lang="fr"><span>FR</span></button>
                     <button data-lang="en"><span>EN</span></button>
                     <button data-lang="es"><span>ES</span></button>
-                </div>
-            </div>
-
-            <div class="messages-selector" id="messagesSelector">
-                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-                    </svg>
-                    <div id="headerMissionBadge" class="header-badge hidden">0</div>
-                </button>
-                <div class="messages-dropdown" id="messagesDropdown">
-                    <div class="dropdown-header">
-                        <h4>Active Missions</h4>
-                    </div>
-                    <div class="dropdown-list" id="headerMissionsList">
-                        <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No new alerts</div>
-                    </div>
-                    <div class="dropdown-footer">
-                        <button onclick="switchStreamerView('missions'); toggleMessagesDropdown();">View All Briefings</button>
-                    </div>
                 </div>
             </div>
 
@@ -100,14 +88,20 @@
             <!-- MAIN WORKSPACE -->
             <main class="main-content">
                 <div id="homeView" class="streamer-view active">
-                    <!-- Filter Chips (YouTube Style) -->
-                    <div class="filter-chips">
-                        <button class="chip active">All</button>
-                        <button class="chip">Gaming</button>
-                        <button class="chip">Talk Shows</button>
-                        <button class="chip">IRL</button>
-                        <button class="chip">High Reach</button>
-                        <button class="chip">Available Now</button>
+                    <!-- Category Selector (Dropdown) -->
+                    <div class="filter-dropdown-container">
+                        <button id="categoryTrigger" class="category-trigger" onclick="toggleCategoryDropdown()">
+                            <span>All</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div id="categoryDropdown" class="category-dropdown hidden">
+                            <button class="cat-option active" onclick="selectCategory('All')">All</button>
+                            <button class="cat-option" onclick="selectCategory('Gaming')">Gaming</button>
+                            <button class="cat-option" onclick="selectCategory('Talk Shows')">Talk Shows</button>
+                            <button class="cat-option" onclick="selectCategory('IRL')">IRL</button>
+                            <button class="cat-option" onclick="selectCategory('High Reach')">High Reach</button>
+                            <button class="cat-option" onclick="selectCategory('Available Now')">Available Now</button>
+                        </div>
                     </div>
 
                     <!-- CHANNEL GRID -->
@@ -441,6 +435,8 @@
     <script src="/assets/translations/all.js" defer></script>
     <script src="/assets/js/app.js" defer></script>
     <script src="/assets/js/mobile-nav.js" defer></script>
+    <script src="/assets/js/nav-safety.js" defer></script>
+    <script src="/assets/js/overflow-debug.js" defer></script>
     <script src="streamer.js" defer></script>
 </body>
 </html>

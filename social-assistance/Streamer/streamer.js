@@ -95,6 +95,73 @@ function renderAllChannels(channels) {
     });
 }
 
+window.toggleCategoryDropdown = () => {
+    const dropdown = document.getElementById('categoryDropdown');
+    dropdown.classList.toggle('active');
+};
+
+window.selectCategory = (category) => {
+    const trigger = document.getElementById('categoryTrigger');
+    const span = trigger.querySelector('span');
+    span.textContent = category;
+    
+    // Update active state in dropdown
+    document.querySelectorAll('.cat-option').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === category);
+    });
+
+    document.getElementById('categoryDropdown').classList.remove('active');
+    console.log('Filtering by:', category);
+    // Add real filtering logic here if needed
+};
+
+async function loadMyHosts() {
+    const sidebarList = document.getElementById('sidebarHostsList');
+    if (!sidebarList) return;
+
+    const uniqueHosts = [];
+    const hostMap = new Map();
+
+    myMissionsData.filter(m => m.status === 'APPROVED').forEach(m => {
+        if (!hostMap.has(m.hoster)) {
+            hostMap.set(m.hoster, true);
+            uniqueHosts.push({ username: m.hoster });
+        }
+    });
+
+    if (uniqueHosts.length === 0) {
+        sidebarList.innerHTML = '<div class="sidebar-list-empty">No active deals</div>';
+        return;
+    }
+
+    sidebarList.innerHTML = '';
+    uniqueHosts.slice(0, 8).forEach(host => {
+        const item = document.createElement('div');
+        item.className = 'sidebar-host-item';
+        item.onclick = () => window.showUserDossier(host.username);
+
+        const initial = host.username.charAt(0).toUpperCase();
+        item.innerHTML = `
+            <div class="sidebar-host-avatar">${initial}</div>
+            <div class="sidebar-host-name">${host.username}</div>
+        `;
+        sidebarList.appendChild(item);
+    });
+}
+
+function updateMissionBadges() {
+    const pendingCount = myMissionsData.filter(m => m.status === 'PENDING' || m.status === 'PROPOSAL').length;
+    const badge = document.getElementById('missionBadge');
+    if (badge) {
+        if (pendingCount > 0) {
+            badge.textContent = pendingCount;
+            badge.classList.remove('hidden');
+        } else {
+            badge.classList.add('hidden');
+        }
+    }
+}
+
 window.switchStreamerView = (viewId) => {
     document.getElementById('homeView').classList.add('hidden');
     document.getElementById('contractsView').classList.add('hidden');

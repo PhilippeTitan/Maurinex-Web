@@ -7,7 +7,7 @@ html, body {
 body {
     margin: 0;
     padding: 0;
-    width: 100vw;
+    width: 100%;
 }
 
 /* STICKY HEADER FIX */
@@ -22,7 +22,7 @@ body {
 
 /* SLIDE WINDOW (Outer Wrapper) */
 .slide-window {
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     overflow: hidden;
     position: relative;
@@ -32,7 +32,7 @@ body {
 #appMain {
     display: flex;
     flex-direction: row; /* Force row layout */
-    width: 200vw;
+    width: 200%;
     height: 100vh;
     transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
     will-change: transform;
@@ -43,12 +43,12 @@ body {
 
 /* Slide to left when active */
 body.view-social-active #appMain {
-    transform: translateX(-100vw);
+    transform: translateX(-100%);
 }
 
 /* INDEPENDENT SCROLL VIEWS */
 .scroll-view {
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
@@ -313,19 +313,22 @@ body.view-social-active .slide-trigger.left {
 
     /* 2. Reset the window to allow normal scrolling */
     html, body {
+        overflow-x: hidden !important;
         overflow-y: auto !important;
         height: auto !important;
+        width: 100% !important;
     }
 
     .slide-window {
         height: auto !important;
+        width: 100% !important;
         overflow: visible !important;
     }
 
     /* 3. Stack the pages vertically instead of horizontally */
     #appMain {
         flex-direction: column !important;
-        width: 100vw !important;
+        width: 100% !important;
         height: auto !important;
         transform: none !important;
         transition: none !important;
@@ -342,7 +345,17 @@ body.view-social-active .slide-trigger.left {
         overflow: visible !important;
     }
 
-    /* 4. Remove the artificial scroll spacing used for the desktop effect */
+    /* 4. Fix for "In your face" text blocks - enabling natural flow */
+    .initial-view-content {
+        height: auto !important;
+        min-height: 100vh;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 120px !important;
+        padding-bottom: 4rem;
+    }
+
     .scroll-section {
         height: auto !important;
     }
@@ -361,10 +374,22 @@ body.view-social-active .slide-trigger.left {
         height: auto !important;
         opacity: 1 !important;
         pointer-events: auto !important;
+        padding: 4rem 0;
+    }
+
+    .scroll-text {
+        position: relative !important;
+        transform: none !important;
+        opacity: 1 !important;
     }
 
     .text-content {
         transform: none !important;
+    }
+
+    .text-block p {
+        opacity: 1 !important;
+        filter: none !important;
     }
 }
 

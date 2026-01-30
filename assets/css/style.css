@@ -52,13 +52,15 @@
 .loading-overlay {
   position: fixed;
   inset: 0;
+  width: 100% !important;
+  height: 100% !important;
   background: #000;
   z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: opacity 0.5s ease, visibility 0.5s;
-  overflow: hidden;
+  overflow: hidden !important;
   perspective: 1000px;
 }
 
@@ -86,10 +88,11 @@
 
 .loader-particles {
     position: absolute;
-    width: 100%;
+    width: 100% !important;
     height: 100%;
-    overflow: hidden;
+    overflow: hidden !important;
     pointer-events: none;
+    box-sizing: border-box !important;
 }
 
 .loader-particle {
@@ -296,7 +299,13 @@ input, textarea, select, button, a[href], [contenteditable="true"] {
 }
 
 /* Layout */
-html, body { overflow-x: hidden; }
+html, body { 
+    overflow-x: hidden !important; 
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative;
+    box-sizing: border-box !important;
+}
 nav, main, footer { position: relative; z-index: 1; }
 
 /* Navigation */
@@ -1667,28 +1676,32 @@ body::before {
         left: 0 !important;
         width: 100% !important;
         height: 75px !important;
-        background: rgba(5, 5, 5, 0.95) !important;
+        background: rgba(5, 5, 5, 0.98) !important; /* Slightly more solid for visibility */
         backdrop-filter: blur(25px) !important;
-        border-top: 1px solid rgba(255, 215, 0, 0.2) !important;
+        border-top: 1px solid rgba(255, 215, 0, 0.3) !important;
         display: flex !important;
         justify-content: space-around !important;
         align-items: center !important;
-        z-index: 9999 !important; /* Above everything */
+        z-index: 2147483647 !important; /* MAXIMUM Z-INDEX */
         padding-bottom: env(safe-area-inset-bottom);
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     .mobile-nav-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        color: #888;
-        text-decoration: none;
-        font-size: 0.6rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        transition: 0.3s;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+        color: #fff !important; /* Force white for clarity */
+        text-decoration: none !important;
+        font-size: 0.65rem !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        flex: 1 !important;
+        height: 100% !important;
     }
 
     .mobile-nav-item.active {

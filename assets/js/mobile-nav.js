@@ -14,10 +14,19 @@
         ];
     } else if (set === 'marketplace') {
         navItems = [
-            { icon: '🛒', label: 'Market', action: "window.switchStreamerView('home')" },
-            { icon: '✉️', label: 'Bridges', action: "window.toggleMessagesDropdown()" },
-            { icon: '🛡️', label: 'Manager', action: "window.location.href='/social-assistance/Manager/'" },
-            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" }
+            { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()", id: 'nav-messages-hexa' },
+            { icon: '🛒', label: 'Stream', action: "window.switchStreamerView('home')" },
+            { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
+            { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
+            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
+        ];
+    } else if (set === 'social') {
+        navItems = [
+            { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()", id: 'nav-messages-hexa' },
+            { icon: '🛒', label: 'Stream', action: "window.location.href='/social-assistance/Streamer/'" },
+            { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
+            { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
+            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
         ];
     } else {
         // Social Assistance / Hoster set
@@ -57,6 +66,16 @@
                 nav.className = 'mobile-bottom-nav';
                 document.body.prepend(nav); // PREPEND
                 window.switchMobileNav('home');
+            }
+            return;
+        }
+
+        if (body.classList.contains('page-streamer')) {
+            if (!document.querySelector('.mobile-bottom-nav')) {
+                const nav = document.createElement('div');
+                nav.className = 'mobile-bottom-nav';
+                document.body.prepend(nav); // PREPEND
+                window.switchMobileNav('marketplace');
             }
             return;
         }

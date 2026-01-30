@@ -406,71 +406,11 @@
     if (window.syncAuthState) window.syncAuthState();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    populateNavigation();
-    if (window.innerWidth <= 768) {
-        injectMobileBottomNav();
-    }
-  });
   window.populateNavigation = populateNavigation; // Expose globally
 
-  function injectMobileBottomNav() {
-    // Determine Role
-    const body = document.body;
-    let navItems = [];
-
-    if (body.classList.contains('page-hoster')) {
-        navItems = [
-            { icon: '🏠', label: 'Nodes', action: 'showInfrastructureGrid()' },
-            { icon: '📜', label: 'Contracts', action: 'showContractsView()' },
-            { icon: '📨', label: 'Missions', action: 'showMissionsView()' },
-            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" }
-        ];
-    } else if (body.classList.contains('page-streamer')) {
-        navItems = [
-            { icon: '🏠', label: 'Market', action: "switchStreamerView('home')" },
-            { icon: '📜', label: 'Contracts', action: "switchStreamerView('contracts')" },
-            { icon: '📨', label: 'Missions', action: "switchStreamerView('missions')" },
-            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" }
-        ];
-    } else if (body.classList.contains('page-profile')) {
-        navItems = [
-            { icon: '📊', label: 'Stats', action: "switchTab('overview')" },
-            { icon: '📡', label: 'Hoster', action: "window.location.href='/social-assistance/Hoster/'" },
-            { icon: '🎬', label: 'Streamer', action: "window.location.href='/social-assistance/Streamer/'" },
-            { icon: '⚙️', label: 'Settings', action: "switchTab('settings')" }
-        ];
-    } else if (body.classList.contains('page-index')) {
-        navItems = [
-            { icon: '✉️', label: 'Inbox', action: "toggleMessagesDropdown()", id: 'nav-messages-hexa' },
-            { icon: '🛒', label: 'Stream', action: "window.location.href='/social-assistance/Streamer/'" },
-            { icon: '🛡️', label: 'Core', action: "window.location.href='/social-assistance/Manager/'", id: 'nav-manager-shield' },
-            { icon: '📡', label: 'Host', action: "window.location.href='/social-assistance/Hoster/'" },
-            { icon: '👤', label: 'You', action: "window.location.href='/profile/'" }
-        ];
-    }
-
-    if (navItems.length === 0) return;
-
-    const nav = document.createElement('div');
-    nav.className = 'mobile-bottom-nav';
-    navItems.forEach(item => {
-        const btn = document.createElement('a');
-        btn.className = 'mobile-nav-item';
-        if (item.id) btn.id = item.id;
-        btn.href = '#';
-        btn.onclick = (e) => {
-            e.preventDefault();
-            eval(item.action);
-        };
-        btn.innerHTML = `
-            <span class="mobile-nav-icon">${item.icon}</span>
-            <span class="mobile-nav-label">${item.label}</span>
-        `;
-        nav.appendChild(btn);
-    });
-    document.body.appendChild(nav);
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    populateNavigation();
+  });
 
   // Add to mobile menu system
   document.addEventListener('DOMContentLoaded', function() {
@@ -612,8 +552,8 @@
             const size = Math.random() * 3 + 1;
             p.style.width = size + 'px';
             p.style.height = size + 'px';
-            p.style.left = Math.random() * 100 + '%';
-            p.style.setProperty('--drift', (Math.random() - 0.5) * 200 + 'px');
+            p.style.left = (Math.random() * 80 + 10) + '%'; // Constrain to safe inner width
+            p.style.setProperty('--drift', (Math.random() - 0.5) * 50 + 'px'); // Reduce drift to 25px max
             p.style.animationDelay = Math.random() * 5 + 's';
             p.style.animationDuration = (Math.random() * 3 + 2) + 's';
             pContainer.appendChild(p);
@@ -1163,8 +1103,8 @@
       document.body.classList.forEach(cls => { if(cls.startsWith('page-')) classesToRemove.push(cls); });
       classesToRemove.forEach(cls => document.body.classList.remove(cls));
       
-      document.body.classList.add('page-' + pageName);
-      console.log("[app.js] Page identified:", pageName, "from path:", window.location.pathname);
+      document.body.classList.add('page-' + pageName.toLowerCase());
+      console.log("[app.js] Page identified:", pageName.toLowerCase(), "from path:", window.location.pathname);
     }
   }
   // Immediately check if DOMContentLoaded has already fired

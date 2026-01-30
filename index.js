@@ -213,17 +213,26 @@ window.applyPageSpecificTranslations = (lang, translations) => {
     }
 
     function updateThumbPosition() {
+        const isMobile = window.innerWidth <= 768;
         const isSocial = document.body.classList.contains('view-social-active');
         const activeContainer = isSocial ? socialScroll : homeScroll;
         
         const windowHeight = window.innerHeight;
-        const scrollHeight = activeContainer.scrollHeight;
-        const scrollTop = activeContainer.scrollTop;
+        let scrollHeight, scrollTop;
+
+        if (isMobile) {
+            // Use document-level scrolling for mobile
+            scrollHeight = document.documentElement.scrollHeight;
+            scrollTop = window.scrollY;
+        } else {
+            // Use container-level scrolling for desktop
+            scrollHeight = activeContainer.scrollHeight;
+            scrollTop = activeContainer.scrollTop;
+        }
+
         const scrollProgress = scrollHeight > windowHeight ? (scrollTop / (scrollHeight - windowHeight)) : 0;
         
         const thumbHeight = 60;
-        // Slide the dash along the path range
-        // The path now starts at headerHeight, so Progress 0 = Offset 0 (top of path)
         const offset = -scrollProgress * (totalPathLength - thumbHeight);
         thumbPath.style.strokeDashoffset = offset;
     }
@@ -231,6 +240,9 @@ window.applyPageSpecificTranslations = (lang, translations) => {
     const scrollOptions = { passive: true };
     homeScroll.addEventListener('scroll', () => updateThumbPosition(), scrollOptions);
     socialScroll.addEventListener('scroll', () => updateThumbPosition(), scrollOptions);
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth <= 768) updateThumbPosition();
+    }, scrollOptions);
     
     window.addEventListener('resize', () => {
         generateStaticPath();

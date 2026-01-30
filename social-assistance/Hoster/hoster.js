@@ -344,7 +344,8 @@ window.loadMissions = loadMissions;
 
 async function loadMyStreamers() {
     const sidebarList = document.getElementById('sidebarStreamersList');
-    if (!sidebarList) return;
+    const mobileHorizon = document.getElementById('mobileStreamersList');
+    if (!sidebarList && !mobileHorizon) return;
 
     const uniqueStreamers = [];
     const streamerMap = new Map();
@@ -357,29 +358,40 @@ async function loadMyStreamers() {
     });
 
     if (uniqueStreamers.length === 0) {
-        sidebarList.innerHTML = '<div class="sidebar-list-empty" style="padding: 1rem; text-align: center; color: #444; font-size: 0.75rem;">No active deals</div>';
+        if (sidebarList) sidebarList.innerHTML = '<div class="sidebar-list-empty" style="padding: 1rem; text-align: center; color: #444; font-size: 0.75rem;">No active deals</div>';
+        if (mobileHorizon) mobileHorizon.innerHTML = '<div style="font-size:0.6rem; color:#444; padding:1rem;">No active handshakes</div>';
         return;
     }
 
-    sidebarList.innerHTML = '';
-    uniqueStreamers.slice(0, 8).forEach(streamer => {
-        const item = document.createElement('div');
-        item.className = 'sidebar-host-item'; 
-        item.style.cssText = 'display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1.5rem; border-radius: 8px; cursor: pointer; transition: 0.2s;';
-        
-        item.onmouseenter = () => item.style.background = 'var(--studio-border)';
-        item.onmouseleave = () => item.style.background = 'transparent';
-        
-        item.onclick = () => {
-            window.showUserDossier(streamer.username);
-        };
+    if (sidebarList) sidebarList.innerHTML = '';
+    if (mobileHorizon) mobileHorizon.innerHTML = '';
 
+    uniqueStreamers.slice(0, 8).forEach(streamer => {
         const initial = streamer.username.charAt(0).toUpperCase();
-        item.innerHTML = `
-            <div class="sidebar-host-avatar" style="width: 24px; height: 24px; border-radius: 50%; background: #000; border: 1px solid var(--studio-accent); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; color: #fff; flex-shrink: 0;">${initial}</div>
-            <div class="sidebar-host-name" style="font-size: 0.8rem; color: #ccc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${streamer.username}</div>
-        `;
-        sidebarList.appendChild(item);
+        
+        // 1. Sidebar Item (Desktop)
+        if (sidebarList) {
+            const item = document.createElement('div');
+            item.className = 'sidebar-host-item'; 
+            item.style.cssText = 'display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1.5rem; border-radius: 8px; cursor: pointer; transition: 0.2s;';
+            item.onmouseenter = () => item.style.background = 'var(--studio-border)';
+            item.onmouseleave = () => item.style.background = 'transparent';
+            item.onclick = () => window.showUserDossier(streamer.username);
+            item.innerHTML = `
+                <div class="sidebar-host-avatar" style="width: 24px; height: 24px; border-radius: 50%; background: #000; border: 1px solid var(--studio-accent); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; color: #fff; flex-shrink: 0;">${initial}</div>
+                <div class="sidebar-host-name" style="font-size: 0.8rem; color: #ccc; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${streamer.username}</div>
+            `;
+            sidebarList.appendChild(item);
+        }
+
+        // 2. Horizon Bubble (Mobile)
+        if (mobileHorizon) {
+            const bubble = document.createElement('div');
+            bubble.className = 'mobile-streamer-bubble';
+            bubble.onclick = () => window.showUserDossier(streamer.username);
+            bubble.innerHTML = initial;
+            mobileHorizon.appendChild(bubble);
+        }
     });
 }
 

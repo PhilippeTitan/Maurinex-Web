@@ -15,7 +15,7 @@ body.page-hoster.studio-layout {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     overflow: hidden;
 }
 
@@ -524,21 +524,126 @@ body.page-hoster.studio-layout::before { display: none !important; }
     box-shadow: 0 0 20px rgba(255,215,0,0.3);
 }
 
-@keyframes studioFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+/* Mobile Infrastructure Hub Optimization */
+@media (max-width: 768px) {
+    .sidebar { display: none !important; }
+    
+    .site-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        padding: 0 1rem !important;
+    }
 
-/* Modals */
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    z-index: 5000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
+    .brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .site-nav { display: none !important; }
+
+    .main-content {
+        padding-bottom: 120px !important; /* Space for FAB and Nav */
+    }
+
+    .studio-view {
+        padding: 1rem !important;
+    }
+
+    /* 1. Mobile Streamers Horizon */
+    .mobile-streamers-horizon {
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .horizon-header {
+        font-size: 0.65rem;
+        font-weight: 900;
+        color: var(--studio-text-dim);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 0.75rem;
+        padding-left: 0.5rem;
+    }
+
+    .horizon-scroll {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding: 0.5rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        /* Mask effect for fade-to-edge */
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+    }
+
+    .horizon-scroll::-webkit-scrollbar { display: none; }
+
+    .mobile-streamer-bubble {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid var(--studio-accent);
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-weight: 900;
+        font-size: 1.1rem;
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    /* 2. Optimized Channel Grid */
+    .channels-grid-studio {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .host-channel-card {
+        padding: 1rem !important;
+    }
+
+    /* 3. Mobile Floating Add Button */
+    .mobile-add-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .mobile-fab-add {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--studio-accent), #ff8c00);
+        border: none;
+        color: #000;
+        font-size: 2rem;
+        font-weight: 300;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(212, 133, 15, 0.4);
+        cursor: pointer;
+        z-index: 100;
+        transition: transform 0.2s;
+    }
+
+    .mobile-fab-add:active {
+        transform: scale(0.9) translateY(5px);
+    }
+
+    /* Hide Desktop Elements on Mobile */
+    .hidden-desktop { display: block !important; }
+    .section-header-studio h1 { font-size: 1.25rem !important; }
+    #headerAddBtn { display: none !important; }
 }
+
+/* Base Utility */
+.hidden-desktop { display: none; }
 
 .modal-overlay.active { display: flex; }
 

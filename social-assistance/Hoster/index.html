@@ -65,11 +65,9 @@
     <aside class="sidebar">
         <nav class="sidebar-nav">
                 <div class="nav-item" onclick="window.location.href='/'">
-                    <span class="nav-icon">📡</span>
+                    <span class="nav-icon">🏠</span>
                     <span class="nav-label">Return to Hub</span>
                 </div>
-
-                <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
 
                 <div class="nav-item" onclick="window.location.href='/social-assistance/Streamer/'">
                     <span class="nav-icon">🛒</span>
@@ -78,20 +76,9 @@
                 
                 <div class="sidebar-divider"></div>
 
-                <div class="nav-item" id="nav-contracts" onclick="showContractsView()">
-                    <span class="nav-icon">📜</span>
-                    <span class="nav-label">Contracts</span>
-                </div>
-
                 <div class="nav-item active" id="nav-infra" onclick="showInfrastructureGrid()">
                     <span class="nav-icon">🔧</span>
                     <span class="nav-label">Infrastructure</span>
-                </div>
-
-                <div class="nav-item" id="nav-missions" onclick="showMissionsView()">
-                    <span class="nav-icon">📨</span>
-                    <span class="nav-label">Missions</span>
-                    <div id="missionBadge" class="side-badge hidden">0</div>
                 </div>
 
                 <div style="margin: 1rem 1.5rem; height: 1px; background: var(--studio-border);"></div>
@@ -107,6 +94,15 @@
         <main class="main-content">
             <!-- VIEW: Infrastructure Grid -->
             <div id="infrastructureView" class="studio-view">
+                
+                <!-- NEW: Mobile Streamers Horizon -->
+                <div class="mobile-streamers-horizon hidden-desktop">
+                    <div class="horizon-header">My Streamers</div>
+                    <div id="mobileStreamersList" class="horizon-scroll">
+                        <!-- PFPs injected here -->
+                    </div>
+                </div>
+
                 <div class="section-header-studio">
                     <div class="header-text">
                         <h1>My Channels</h1>
@@ -119,6 +115,11 @@
                         <p>No active channel schedules.</p>
                         <button class="primary-gold-btn compact" onclick="createNewVirginChannel()">+ ADD NODE</button>
                     </div>
+                </div>
+
+                <!-- NEW: Mobile Floating Add Button -->
+                <div class="mobile-add-container hidden-desktop">
+                    <button class="mobile-fab-add" onclick="createNewVirginChannel()">+</button>
                 </div>
             </div>
 
