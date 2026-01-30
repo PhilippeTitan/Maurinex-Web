@@ -12,7 +12,15 @@
             { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" },
             { icon: '⚙️', label: 'Settings', action: "window.toggleSettingsDropdown()" }
         ];
+    } else if (set === 'marketplace') {
+        navItems = [
+            { icon: '🛒', label: 'Market', action: "window.switchStreamerView('home')" },
+            { icon: '✉️', label: 'Bridges', action: "window.toggleMessagesDropdown()" },
+            { icon: '🛡️', label: 'Manager', action: "window.location.href='/social-assistance/Manager/'" },
+            { icon: '👤', label: 'Profile', action: "window.location.href='/profile/'" }
+        ];
     } else {
+        // Social Assistance / Hoster set
         navItems = [
             { icon: '✉️', label: 'Inbox', action: "window.toggleMessagesDropdown()" },
             { icon: '🎬', label: 'Streamer', action: "window.location.href='/social-assistance/Streamer/'" },

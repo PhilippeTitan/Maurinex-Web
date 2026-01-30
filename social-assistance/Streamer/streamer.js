@@ -17,6 +17,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       setTimeout(() => openMissionDetail(missionId), 200);
   }
 
+  if (window.innerWidth <= 768 && window.switchMobileNav) {
+      window.switchMobileNav('marketplace');
+  }
+
   window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
 });
 
@@ -96,6 +100,13 @@ window.switchStreamerView = (viewId) => {
     document.getElementById('contractsView').classList.add('hidden');
     document.getElementById('missionsView').classList.add('hidden');
     document.getElementById('missionDetailView').classList.add('hidden');
+    
+    // Mobile Nav Flipping
+    if (window.innerWidth <= 768 && window.switchMobileNav) {
+        if (viewId === 'home') window.switchMobileNav('marketplace');
+        else window.switchMobileNav('social');
+    }
+
     document.getElementById('nav-home').classList.remove('active');
     document.getElementById('nav-contracts').classList.remove('active');
     document.getElementById('nav-missions').classList.remove('active');
