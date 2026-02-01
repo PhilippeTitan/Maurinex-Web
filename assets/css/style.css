@@ -418,15 +418,20 @@ h1 {
 
 .h1-brand {
   display: block;
-  width: 100%; /* Force full width */
+  width: 100%;
   font-family: 'Montserrat', sans-serif;
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 1.2em; 
-  font-size: clamp(1.2rem, 5vw, 3rem);
-  padding-left: 1.2em; /* Centering Offset to compensate for letter-spacing */
   margin-top: 0.2rem;
   text-align: center;
+  letter-spacing: 0.5em; /* Reduced for mobile */
+}
+
+@media (min-width: 769px) {
+  .h1-brand {
+    letter-spacing: 1.2em; 
+    padding-left: 1.2em; /* Centering Offset for desktop only */
+  }
 }
 
 .h1-brand .accent-letter {

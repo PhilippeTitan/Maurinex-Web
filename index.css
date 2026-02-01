@@ -449,7 +449,7 @@ h1 {
   font-style: normal; /* Removed italic */
   font-size: clamp(0.9rem, 2vw, 1.3rem); /* Slightly smaller for wide tracking */
   line-height: 1.4;
-  letter-spacing: 0.4em; /* Heavy tracking (approx 400 in tracking units) */
+  letter-spacing: 0.1em; /* Shrunk for mobile */
   text-transform: uppercase; /* Looks better with heavy tracking */
   background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
   -webkit-background-clip: text;
@@ -460,7 +460,13 @@ h1 {
   opacity: 1 !important;
   transform: none !important;
   text-align: center;
-  padding-left: 0.4em; /* Center compensation for letter-spacing */
+}
+
+@media (min-width: 769px) {
+  #section-lead .fade-text {
+    letter-spacing: 0.4em;
+    padding-left: 0.4em;
+  }
 }
 
 .cta-button {
