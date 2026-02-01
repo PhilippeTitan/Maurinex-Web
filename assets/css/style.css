@@ -424,7 +424,8 @@ h1 {
   text-transform: uppercase;
   margin-top: 0.2rem;
   text-align: center;
-  letter-spacing: 0.5em; /* Reduced for mobile */
+  letter-spacing: 0.3em; /* Reduced further to prevent mobile overflow */
+  padding-left: 0.3em; /* Offset for centering */
 }
 
 @media (min-width: 769px) {
