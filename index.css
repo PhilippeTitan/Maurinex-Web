@@ -460,6 +460,9 @@ h1 {
   opacity: 1 !important;
   transform: none !important;
   text-align: center;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (min-width: 769px) {
