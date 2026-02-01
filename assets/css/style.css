@@ -327,7 +327,10 @@ nav.site-header {
 .brand { 
   display: flex; 
   align-items: center;
-  flex: 1;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
 }
 
 .logo-img {
@@ -343,42 +346,11 @@ nav.site-header {
 }
 
 .site-header .logo { 
-  font-weight:800; 
-  font-size:1.15rem; 
-  letter-spacing:1px; 
-  background: linear-gradient(90deg,#ffd700,#ff8c00); 
-  -webkit-background-clip:text; 
-  background-clip:text; 
-  -webkit-text-fill-color:transparent; 
-  cursor: default; 
-  text-transform:uppercase; 
-  text-decoration: none;
-}
-
-/* per-letter colored glow for brand */
-.site-header .logo { 
-  background: none !important; 
-  -webkit-background-clip: initial !important; 
-  background-clip: initial !important; 
-  -webkit-text-fill-color: initial !important; 
-  color: #ffd700; 
-  opacity: 1 !important; /* Ensure visibility */
-  transform: none !important;
-}
-
-.site-header .logo .char { 
-  display:inline-block; 
-  font-weight:800; 
-  text-transform:uppercase; 
-  -webkit-text-fill-color: unset; 
+  display: none !important;
 }
 
 .site-nav { 
-  display:flex; 
-  align-items:center; 
-  justify-content:center; 
-  gap:1.25rem; 
-  flex: 2;
+  display: none !important;
 }
 
 .header-selectors {
