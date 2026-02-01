@@ -197,34 +197,16 @@ main {
   box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
 }
 
-.btn-google {
+.google-btn-container {
   width: 100%;
-  max-width: 280px;
-  padding: 0.9rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 600;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  cursor: pointer;
-  transition: all 0.3s;
+  min-height: 44px; /* Standard Google button height */
+  overflow: visible;
 }
 
-.btn-google img {
-  width: 20px;
-  height: 20px;
-}
-
-.btn-google:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(212, 133, 15, 0.4);
-  transform: scale(1.02);
-}
+/* Optional: if you want to keep some hover effect on the container, 
+   but Google usually handles its own hover inside the iframe. */
 
 /* Card Back Button */
 .card-back-btn {
