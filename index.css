@@ -449,13 +449,13 @@ h1 {
   font-style: normal; /* Removed italic */
   font-size: clamp(0.9rem, 2vw, 1.3rem); /* Slightly smaller for wide tracking */
   line-height: 1.4;
-  letter-spacing: 0.1em; /* Shrunk for mobile */
+  letter-spacing: 2px; /* Restored mobile tracking */
   text-transform: uppercase; /* Looks better with heavy tracking */
   background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.15), 0 4px 10px rgba(0,0,0,0.2);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.15), 0 4px 10px rgba(0,0,0,0.20);
   
   opacity: 1 !important;
   transform: none !important;
