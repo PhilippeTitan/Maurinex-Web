@@ -557,8 +557,8 @@ main {
 /* Responsive */
 @media (max-width: 800px) {
   main {
-    padding-top: 100px; /* Bring the case down to clear sticky header */
-    justify-content: flex-start; /* Ensure it scrolls down naturally if needed */
+    padding-top: 200px; /* Further clearance */
+    justify-content: center; 
   }
 
   .auth-container {
