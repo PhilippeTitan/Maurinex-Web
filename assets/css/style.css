@@ -427,9 +427,9 @@ h1 {
   margin-top: 0.2rem;
   text-align: center;
   /* Restore mobile-specific tracking and position from 5 commits ago */
-  letter-spacing: 6px;
-  padding-left: 6px; /* Centering offset for 6px letter-spacing */
-  font-size: clamp(2rem, 10vw, 3rem); /* Increased for mobile visibility */
+  letter-spacing: 11px;
+  padding-left: 11px; /* Centering offset for 11px letter-spacing */
+  font-size: clamp(1.8rem, 8vw, 2.8rem); /* Slightly shrunk for balance */
 }
 @media (min-width: 769px) {
   .h1-brand {
