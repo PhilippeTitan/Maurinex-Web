@@ -666,6 +666,11 @@ main {
   .social-login-zone {
     gap: 0.8rem;
   }
+
+  /* Disable heavy animations for mobile performance */
+  body::before, body::after, .main-brand-logo, .auth-panel-left::before, .auth-panel-left::after, .auth-logo p {
+    animation: none !important;
+  }
 }
 
 /* Modals with premium styling */
