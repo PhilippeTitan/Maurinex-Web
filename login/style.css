@@ -557,7 +557,7 @@ main {
 /* Responsive */
 @media (max-width: 800px) {
   main {
-    padding-top: 200px; /* Further clearance */
+    padding-top: 150px; /* Reduced from 200px */
     justify-content: flex-start; 
   }
 
