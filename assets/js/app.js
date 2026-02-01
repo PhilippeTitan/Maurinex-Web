@@ -1155,15 +1155,34 @@
   function syncAuthState(){
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
     const accountToggle = document.getElementById('accountToggle');
+    const langSelector = document.getElementById('langSelector');
+    const messagesSelector = document.getElementById('messagesSelector');
+    const supportSelector = document.getElementById('supportSelector');
     
     if (auth.isLoggedIn && accountToggle) {
-      // Display User PFP or Initial
+      // 1. Display User PFP or Initial
       const user = auth.user || {};
       if (user.avatarUrl) {
         accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" class="account-avatar">`;
       } else if (user.username) {
         const initial = user.username.charAt(0).toUpperCase();
         accountToggle.innerHTML = `<div class="account-avatar user-initial-avatar">${initial}</div>`;
+      }
+
+      // 2. Disable/Replace standalone Lang Switcher with Golden Cart
+      if (langSelector) {
+          langSelector.className = 'services-selector'; // Change class to target for cart.js
+          langSelector.id = 'servicesSelector';
+          const currentLang = document.documentElement.lang.toUpperCase() || 'FR';
+          langSelector.innerHTML = `
+            <button id="servicesToggle" aria-label="View Services">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+            </button>
+          `;
+          // Trigger cart UI sync
+          if (window.cart && window.dispatchEvent) window.dispatchEvent(new Event('cartUpdated'));
       }
     }
   }
@@ -1199,6 +1218,13 @@
     const container = document.getElementById('accountSelector');
     if (!container) return;
     
+    const currentLang = (document.documentElement.lang || 'fr').toUpperCase();
+    const availableLangs = [
+        { code: 'en', label: 'EN' },
+        { code: 'fr', label: 'FR' },
+        { code: 'es', label: 'ES' }
+    ].filter(l => l.code !== currentLang.toLowerCase());
+
     const dd = document.createElement('div');
     dd.id = 'accountDropdown';
     dd.className = 'messages-dropdown account-dropdown'; // Reuse dropdown styling
@@ -1210,6 +1236,20 @@
                 <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
             </div>
             <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
+            
+            <!-- Language Switcher Section -->
+            <div style="padding: 0.5rem 1rem; font-size: 0.65rem; color: #555; text-transform: uppercase; font-weight: 900; letter-spacing: 1px;">Switch Language</div>
+            <div style="display: flex; gap: 0.5rem; padding: 0 1rem 0.5rem 1rem;">
+                ${availableLangs.map(l => `
+                    <button onclick="if(window.applyLang) window.applyLang('${l.code}'); event.stopPropagation();" 
+                            style="flex: 1; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); color: var(--studio-accent); padding: 0.4rem; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 0.75rem;">
+                        ${l.label}
+                    </button>
+                `).join('')}
+            </div>
+
+            <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
+            
             <div class="dropdown-item" onclick="window.location.href='/social-assistance/Streamer/'">
                 <div class="item-avatar">🎬</div>
                 <div class="item-info"><div class="item-title">Streamer Portal</div><div class="item-meta">Manage your missions</div></div>
