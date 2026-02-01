@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     googleBtnIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) {
-            google.accounts.id.renderButton(el, { theme: "outline", size: "large", width: 300 });
+            google.accounts.id.renderButton(el, { theme: "outline", size: "large", width: 240 });
         }
     });
 

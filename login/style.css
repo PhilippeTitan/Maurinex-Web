@@ -199,9 +199,11 @@ main {
 
 .google-btn-container {
   width: 100%;
+  max-width: 240px; /* Restrict width to avoid taking whole horizontal length */
+  margin: 0 auto;
   display: flex;
   justify-content: center;
-  min-height: 44px; /* Standard Google button height */
+  min-height: 44px;
   overflow: visible;
 }
 
