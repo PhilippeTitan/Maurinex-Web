@@ -1171,10 +1171,10 @@
 
       // 2. Disable/Replace standalone Lang Switcher with Golden Cart
       if (langSelector) {
-          langSelector.className = 'services-selector hex-icon'; // Added hex-icon for premium border
+          langSelector.className = 'services-selector'; // Reverted to standard size
           langSelector.id = 'servicesSelector';
           langSelector.innerHTML = `
-            <button id="servicesToggle" aria-label="View Services" style="background:none; border:none; width:100%; height:100%; cursor:pointer;">
+            <button id="servicesToggle" aria-label="View Services">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
                 </svg>
@@ -1231,9 +1231,15 @@
     dd.innerHTML = `
         <div class="dropdown-header"><h4>Command Center</h4></div>
         <div class="dropdown-list">
-            <div class="dropdown-item" onclick="window.location.href='/profile/'">
-                <div class="item-avatar">👤</div>
-                <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
+            <div class="dropdown-item" style="display:flex; justify-content:space-between; align-items:center; cursor:default;">
+                <div style="display:flex; align-items:center; gap:0.75rem; cursor:pointer; flex:1;" onclick="window.location.href='/profile/'">
+                    <div class="item-avatar">👤</div>
+                    <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
+                </div>
+                <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/'; event.stopPropagation();" 
+                        style="background:rgba(255,75,75,0.15); color:#ff4b4b; border:1px solid #ff4b4b; padding:0.35rem 0.7rem; border-radius:6px; font-size:0.6rem; font-weight:900; text-transform:uppercase; cursor:pointer; letter-spacing:0.5px; transition:0.2s; white-space:nowrap;">
+                    Logout
+                </button>
             </div>
             <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
             
@@ -1262,9 +1268,6 @@
                 <div class="item-avatar">🛡️</div>
                 <div class="item-info"><div class="item-title">Manager Hub</div><div class="item-meta">Operations Manual</div></div>
             </div>
-        </div>
-        <div class="dropdown-footer">
-            <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/';">Terminate Session</button>
         </div>
     `;
     container.appendChild(dd);
