@@ -107,21 +107,20 @@ main {
   height: 480px;
   transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   transform-style: preserve-3d;
-  filter: drop-shadow(0 30px 80px rgba(255, 215, 0, 0.15));
 }
 
 .flip-card.flipped {
   transform: rotateY(180deg);
 }
 
-/* Card faces with premium glass effect */
+/* Card faces with premium glass effect - RESTORED CORE LOGIC */
 .card-face {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  transform: rotateX(0deg); /* Force acceleration */
   background: linear-gradient(
     135deg,
     rgba(26, 26, 26, 0.95) 0%,
@@ -129,6 +128,7 @@ main {
   );
   border: 1px solid rgba(255, 215, 0, 0.25);
   border-radius: 24px;
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
   backdrop-filter: blur(40px) saturate(150%);
   box-shadow: 
     0 30px 80px rgba(0, 0, 0, 0.9),
@@ -136,7 +136,24 @@ main {
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     inset 0 -1px 0 rgba(255, 215, 0, 0.1);
   overflow: hidden;
-  position: relative;
+}
+
+.card-front {
+  z-index: 2;
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.card-back {
+  transform: rotateY(180deg) translateZ(1px);
+  z-index: 1;
+}
+
+.flip-card.flipped .card-front {
+  z-index: 1;
+}
+
+.flip-card.flipped .card-back {
+  z-index: 2;
 }
 
 /* Golden accent border animation */
@@ -192,11 +209,6 @@ main {
   display: flex;
   height: 100%;
   width: 100%;
-  pointer-events: auto;
-  position: relative;
-  z-index: 1;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 /* Panels */
@@ -215,8 +227,6 @@ main {
   );
   border-right: 1px solid rgba(255, 215, 0, 0.15);
   position: relative;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 /* Premium vertical divider effect */
@@ -248,31 +258,12 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  position: relative;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.card-back {
-  transform: rotateY(-180deg);
 }
 
 /* Logo Section with enhanced effects */
 .auth-logo {
   text-align: center;
   width: 100%;
-  animation: logoFloat 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
-}
-
-@keyframes logoFloat {
-  0% {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .auth-logo .main-brand-logo {
@@ -330,18 +321,6 @@ main {
   flex-direction: column;
   gap: 1.5rem;
   align-items: center;
-  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
-}
-
-@keyframes fadeSlideUp {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .auth-footer {
@@ -381,41 +360,30 @@ main {
   transform: translateX(3px);
 }
 
-/* Forms with staggered animations */
+/* Forms with floating labels */
 .form-group {
   margin-bottom: 1.5rem;
+  position: relative; /* Base for floating label */
   animation: formFieldSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.form-group:nth-child(1) { animation-delay: 0.1s; }
-.form-group:nth-child(2) { animation-delay: 0.2s; }
-.form-group:nth-child(3) { animation-delay: 0.3s; }
-
-@keyframes formFieldSlide {
-  0% {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 .form-label {
-  display: block;
-  color: rgba(255, 215, 0, 0.8);
-  font-size: 0.75rem;
+  position: absolute;
+  left: 1.2rem;
+  top: 1rem;
+  color: rgba(255, 215, 0, 0.5);
+  font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 0.6rem;
-  font-weight: 800;
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+  letter-spacing: 1px;
+  font-weight: 700;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
 }
 
 .form-input {
   width: 100%;
-  padding: 1rem 1.2rem;
+  padding: 1.2rem 1.2rem 0.8rem 1.2rem; /* Adjusted for floating label */
   background: rgba(255, 255, 255, 0.03);
   border: 1.5px solid rgba(255, 215, 0, 0.2);
   border-radius: 12px;
@@ -423,7 +391,15 @@ main {
   font-size: 1rem;
   font-family: 'Montserrat', sans-serif;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
+}
+
+/* Floating logic: When focused or not empty (using placeholder-shown hack) */
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label {
+  top: 0.4rem;
+  font-size: 0.65rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
 }
 
 .form-input:focus {
@@ -455,13 +431,13 @@ main {
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 1rem;
+  -webkit-user-select: none;
   user-select: none;
   position: relative;
   overflow: hidden;
   box-shadow: 
     0 10px 30px rgba(255, 215, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  animation: formFieldSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
 }
 
 .btn-submit::before {
@@ -568,7 +544,6 @@ main {
   letter-spacing: 1.5px;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   width: max-content;
-  animation: formFieldSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
 }
 
 .card-back-btn:hover {
@@ -581,13 +556,18 @@ main {
 
 /* Responsive */
 @media (max-width: 800px) {
+  main {
+    padding-top: 100px; /* Bring the case down to clear sticky header */
+    justify-content: flex-start; /* Ensure it scrolls down naturally if needed */
+  }
+
   .auth-container {
     max-width: 440px;
     padding: 0 1rem;
   }
   
   .flip-card {
-    height: 640px; /* Reduced from 750px for better fit */
+    height: 580px; /* Reduced from 640px for better fit */
   }
 
   .auth-split {
@@ -628,16 +608,24 @@ main {
   }
 
   .form-group {
-    margin-bottom: 1rem; /* Shrunk from 1.5rem */
+    margin-bottom: 0.8rem; /* Shrunk further */
   }
 
   .form-label {
-    font-size: 0.65rem;
-    margin-bottom: 0.4rem;
+    left: 1rem;
+    top: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  /* Mobile floating adjustment */
+  .form-input:focus ~ .form-label,
+  .form-input:not(:placeholder-shown) ~ .form-label {
+    top: 0.25rem;
+    font-size: 0.6rem;
   }
 
   .form-input {
-    padding: 0.75rem 1rem; /* Shrunk from 1rem 1.2rem */
+    padding: 1rem 1rem 0.6rem 1rem; /* Shrunk for mobile */
     font-size: 0.9rem;
     border-radius: 10px;
   }
@@ -688,6 +676,7 @@ main {
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   display: none;
   align-items: center;
