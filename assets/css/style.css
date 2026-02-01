@@ -429,9 +429,8 @@ h1 {
   /* Restore mobile-specific tracking and position from 5 commits ago */
   letter-spacing: 4px;
   padding-left: 4px; /* Centering offset for 4px letter-spacing */
-  font-size: clamp(1.1rem, 4.5vw, 2rem); /* Scaled down for mobile */
+  font-size: clamp(1.8rem, 8vw, 2.8rem); /* Increased for mobile visibility */
 }
-
 @media (min-width: 769px) {
   .h1-brand {
     letter-spacing: 1.2em; 
