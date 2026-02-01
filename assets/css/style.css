@@ -408,9 +408,13 @@ h1 {
   text-transform:uppercase;
   font-weight:700;
   line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
-.h1-top { display:block; }
+.h1-top { display:block; text-align: center; }
 
 .h1-brand {
   display: block;
@@ -420,7 +424,7 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 1.2em; 
   font-size: clamp(1.2rem, 5vw, 3rem);
-  padding-left: 1.2em; /* Centering Offset */
+  padding-left: 1.2em; /* Centering Offset to compensate for letter-spacing */
   margin-top: 0.2rem;
   text-align: center;
 }

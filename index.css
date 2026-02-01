@@ -447,6 +447,8 @@ h1 {
   
   opacity: 1 !important;
   transform: none !important;
+  text-align: center;
+  padding-left: 0.4em; /* Center compensation for letter-spacing */
 }
 
 .cta-button {
@@ -463,6 +465,9 @@ h1 {
   cursor: pointer;
   transition: all 0.3s ease;
   z-index: 10;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .cta-button:hover {
