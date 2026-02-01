@@ -48,7 +48,7 @@ body.view-social-active #appMain {
 
 /* INDEPENDENT SCROLL VIEWS */
 .scroll-view {
-    width: 100%;
+    width: 50%; /* exactly half of 200% parent */
     height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
@@ -229,11 +229,17 @@ body.view-social-active #appMain {
 /* OVERRIDE SOCIAL CSS LEAK */
 .page-index main {
     min-height: initial !important;
+    max-width: none !important;
+    width: 200% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
 }
 
 /* CONTENT WRAPPERS */
 .initial-view-content {
     width: 100% !important;
+    min-width: 100% !important;
     max-width: none !important; /* Allow full width centering */
     display: flex;
     flex-direction: column;
@@ -241,6 +247,8 @@ body.view-social-active #appMain {
     justify-content: center;
     padding: 2rem;
     box-sizing: border-box;
+    text-align: center;
+    min-height: 100vh;
 }
 
 .social-content-wrapper {
@@ -347,13 +355,17 @@ body.view-social-active .slide-trigger.left {
 
     /* 4. Fix for "In your face" text blocks - enabling natural flow */
     .initial-view-content {
+        width: 100% !important;
+        min-width: 100% !important;
         height: auto !important;
         min-height: 100vh;
         display: flex !important;
         flex-direction: column;
+        align-items: center;
         justify-content: center;
         padding-top: 120px !important;
         padding-bottom: 4rem;
+        text-align: center;
     }
 
     .scroll-section {
