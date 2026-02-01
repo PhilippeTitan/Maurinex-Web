@@ -1620,11 +1620,11 @@ body::before {
     }
 
     /* Keep only critical icons in header */
-    .settings-selector {
+    .settings-selector, .messages-selector {
         display: none !important;
     }
     
-    .lang-selector, .account-selector, .messages-selector, .services-selector {
+    .lang-selector, .account-selector, .services-selector {
         display: flex !important;
     }
     
