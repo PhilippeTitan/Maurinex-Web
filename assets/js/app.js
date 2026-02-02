@@ -495,73 +495,12 @@
     loader.id = 'loadingOverlay';
     loader.className = 'loading-overlay';
     loader.innerHTML = `
-      <div class="hex-grid-loader"></div>
-      <div class="loader-scanline"></div>
-      <div class="loader-particles" id="loaderParticles"></div>
-      <div class="loader-container">
-          <div class="loader-rings">
-              <div class="energy-rays">
-                  <div class="ray" style="animation-delay:0s"></div>
-                  <div class="ray" style="animation-delay:-0.5s"></div>
-                  <div class="ray" style="animation-delay:-1s"></div>
-                  <div class="ray" style="animation-delay:-1.5s"></div>
-                  <div class="ray" style="animation-delay:-2s"></div>
-                  <div class="ray" style="animation-delay:-2.5s"></div>
-                  <div class="ray" style="animation-delay:-3s"></div>
-                  <div class="ray" style="animation-delay:-3.5s"></div>
-              </div>
-              <div class="loader-ring ring-1"></div>
-              <div class="loader-ring ring-2"></div>
-              <div class="loader-ring ring-3"></div>
-              <div class="loader-ring ring-4"></div>
-              <div class="loader-ring ring-5"></div>
-              <div class="center-orb"></div>
-          </div>
-          <div class="reconfig-text" id="loaderStatusText">INITIALIZING NEURAL LINK...</div>
-          <div class="loader-data-stream" id="loaderDataStream"></div>
-      </div>
+        <div class="spinner-1"></div>
+        <div class="text">Loading</div>
     `;
     document.body.prepend(loader);
 
-    // Dynamic Data Stream Effect
-    const stream = loader.querySelector('#loaderDataStream');
-    if (stream) {
-        setInterval(() => {
-            const code = Math.random().toString(16).substring(2, 8).toUpperCase();
-            const bit = document.createElement('div');
-            bit.textContent = `0x${code} CONFIG_SYNC... OK`;
-            stream.prepend(bit);
-            if(stream.children.length > 5) stream.lastChild.remove();
-        }, 150);
-    }
-
-    const statusText = loader.querySelector('#loaderStatusText');
-    const statusMessages = ["RECONFIGURING HARDWARE...", "STABILIZING UPLINK...", "CALIBRATING MATRIX...", "SYNCING IDENTITY..."];
-    let msgIdx = 0;
-    setInterval(() => {
-        if(statusText) statusText.textContent = statusMessages[msgIdx % statusMessages.length];
-        msgIdx++;
-    }, 1500);
-
-    // Particle Generation
-    const pContainer = loader.querySelector('#loaderParticles');
-    if (pContainer) {
-        for (let i = 0; i < 60; i++) {
-            const p = document.createElement('div');
-            p.className = 'loader-particle';
-            const size = Math.random() * 3 + 1;
-            p.style.width = size + 'px';
-            p.style.height = size + 'px';
-            p.style.left = (Math.random() * 80 + 10) + '%'; // Constrain to safe inner width
-            p.style.setProperty('--drift', (Math.random() - 0.5) * 50 + 'px'); // Reduce drift to 25px max
-            p.style.animationDelay = Math.random() * 5 + 's';
-            p.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            pContainer.appendChild(p);
-        }
-    }
-
     // Set a timeout to force hide if pageReady is never called
-    // This acts as the new safety timeout, but much longer
     pageReadyTimeout = setTimeout(() => {
         console.warn('Loader: Forcing hide due to maxWaitTime exceeding.');
         window.hideGlobalLoader();
@@ -570,31 +509,24 @@
 
   window.markComponentLoaded = function(componentName) {
     loadingStates[componentName] = true;
-    // console.log(`[Loader] Component loaded: ${componentName}`, loadingStates);
-    // If a page ready callback is set, check if all components are loaded
     if (pageReadyCallback) {
       pageReadyCallback();
     }
   };
 
   window.markPageReady = function(requiredComponents = []) {
-    // Clear the force hide timeout as pageReady is now managing it
     clearTimeout(pageReadyTimeout);
-
-    // Add new requirements to the global set
     requiredComponents.forEach(comp => globalRequiredComponents.add(comp));
 
     const checkReadiness = () => {
       const allComponentsLoaded = Array.from(globalRequiredComponents).every(comp => loadingStates[comp]);
       if (allComponentsLoaded) {
-        // console.log('[Loader] All required components reported loaded. Hiding loader.');
+        // STAY 1s more than whole page load
         setTimeout(() => {
           window.hideGlobalLoader();
-        }, initialDelay); // Ensure minimum display time
+        }, 1000); 
       } else {
-        // If not all components are loaded, re-check later
-        // console.log('[Loader] Waiting for components:', Array.from(globalRequiredComponents).filter(comp => !loadingStates[comp]));
-        pageReadyCallback = checkReadiness; // Store callback for when components load
+        pageReadyCallback = checkReadiness;
       }
     };
     checkReadiness();
@@ -603,18 +535,17 @@
   window.hideGlobalLoader = function() {
     const loader = document.getElementById('loadingOverlay');
     if (loader) {
-        if (loader.classList.contains('fade-out')) return; // Already hiding
+        if (loader.classList.contains('fade-out')) return;
         loader.classList.add('fade-out');
-        clearTimeout(pageReadyTimeout); // Clear any pending timeouts
-        setTimeout(() => { if(loader.parentNode) loader.remove(); }, 600); 
+        clearTimeout(pageReadyTimeout);
+        setTimeout(() => { if(loader.parentNode) loader.remove(); }, 800); 
     } else {
-        // If called before injection, we wait and try once more
         setTimeout(() => {
             const retry = document.getElementById('loadingOverlay');
             if (retry) {
                 retry.classList.add('fade-out');
-                clearTimeout(pageReadyTimeout); // Clear any pending timeouts
-                setTimeout(() => { if(retry.parentNode) retry.remove(); }, 600);
+                clearTimeout(pageReadyTimeout);
+                setTimeout(() => { if(retry.parentNode) retry.remove(); }, 800);
             }
         }, 100);
     }
@@ -1199,11 +1130,8 @@
         return;
     }
 
-    const dropdown = document.getElementById('accountDropdown');
-    if (!dropdown) {
-        // Create it if it doesn't exist (failsafe for all pages)
-        injectAccountDropdown();
-    }
+    // Always re-inject to ensure language states and dynamic data are fresh
+    injectAccountDropdown();
     
     const dd = document.getElementById('accountDropdown');
     const isActive = dd.classList.contains('active');
@@ -1217,13 +1145,20 @@
   function injectAccountDropdown() {
     const container = document.getElementById('accountSelector');
     if (!container) return;
+
+    // Remove existing to force refresh
+    const old = document.getElementById('accountDropdown');
+    if (old) old.remove();
     
-    const currentLang = (document.documentElement.lang || 'fr').toUpperCase();
-    const availableLangs = [
+    const currentLang = (document.documentElement.lang || 'fr').toLowerCase();
+    const allLangs = [
         { code: 'en', label: 'EN' },
         { code: 'fr', label: 'FR' },
         { code: 'es', label: 'ES' }
-    ].filter(l => l.code !== currentLang.toLowerCase());
+    ];
+    
+    const availableLangs = allLangs.filter(l => l.code !== currentLang);
+    const currentLabel = (allLangs.find(l => l.code === currentLang) || {label: 'FR'}).label;
 
     const dd = document.createElement('div');
     dd.id = 'accountDropdown';
@@ -1244,12 +1179,15 @@
             <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
             
             <!-- Language Switcher Section -->
-            <div style="padding: 0.5rem 1rem; font-size: 0.65rem; color: #555; text-transform: uppercase; font-weight: 900; letter-spacing: 1px;">Switch Language</div>
+            <div style="padding: 0.5rem 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.65rem; color: #555; text-transform: uppercase; font-weight: 900; letter-spacing: 1px;">Language</span>
+                <span style="font-size: 0.6rem; background: var(--studio-accent); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 900;">LIVE: ${currentLabel}</span>
+            </div>
             <div style="display: flex; gap: 0.5rem; padding: 0 1rem 0.5rem 1rem;">
                 ${availableLangs.map(l => `
                     <button onclick="if(window.applyLang) window.applyLang('${l.code}'); event.stopPropagation();" 
                             style="flex: 1; background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); color: var(--studio-accent); padding: 0.4rem; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 0.75rem;">
-                        ${l.label}
+                        Switch to ${l.label}
                     </button>
                 `).join('')}
             </div>
