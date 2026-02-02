@@ -215,12 +215,12 @@ main {
 /* Mobile Responsive */
 @media (max-width: 768px) {
   main {
-    padding-top: 80px; /* Reduced from 100px */
+    padding-top: 70px; /* Tighter top clearance */
   }
 
   .hub-card {
     height: auto;
-    max-width: 380px; /* Shrunk from 440px */
+    max-width: 320px; /* Scaled down to ~70% of desktop width */
   }
 
   .hub-grid {
@@ -230,83 +230,87 @@ main {
   .hub-info {
     border-right: none;
     border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-    padding: 1.5rem 1rem; /* Tightened padding */
+    padding: 1.2rem 0.8rem; /* Ultra tight padding */
   }
 
   .hub-social-sidebar .main-brand-logo {
-    max-width: 100px; /* Shrunk from 140px */
-    margin-bottom: 1rem;
+    max-width: 80px; /* Proportional shrink */
+    margin-bottom: 0.8rem;
   }
 
   .hub-social-sidebar h3 {
-    font-size: 1.1rem; /* Shrunk from 1.4rem */
-    margin-bottom: 1rem;
+    font-size: 1rem; /* Proportional shrink */
+    margin-bottom: 0.8rem;
   }
 
   .social-btn {
-    width: 75px; /* Shrunk from 85px */
-    height: 75px;
-    padding: 0.8rem;
-    border-radius: 14px;
+    width: 65px; /* Proportional shrink */
+    height: 65px;
+    padding: 0.6rem;
+    border-radius: 12px;
+    gap: 0.4rem;
   }
 
   .social-btn .social-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .social-label {
-    font-size: 0.55rem;
+    font-size: 0.5rem;
   }
 
   .contact-lead-bottom {
-    margin-top: 1.2rem;
-    font-size: 0.65rem;
+    margin-top: 1rem;
+    font-size: 0.6rem;
   }
 
   .hub-form-wrapper {
-    padding: 1.5rem 1.2rem; /* Tightened padding */
+    padding: 1.2rem 1rem; /* Ultra tight padding */
   }
 
   .modal-header h2 {
-    font-size: 1.2rem; /* Shrunk from 1.6rem */
-    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
   }
 
   .modal-header p {
-    font-size: 0.75rem;
-    margin-bottom: 1.2rem;
+    font-size: 0.7rem;
+    margin-bottom: 1rem;
   }
 
   .form-group {
-    margin-bottom: 0.7rem; /* Shrunk from 0.8rem */
+    margin-bottom: 0.6rem; /* Tighter vertical stack */
   }
 
   .form-input, .form-textarea {
-    padding: 0.9rem 0.8rem 0.5rem 0.8rem;
-    font-size: 0.85rem;
+    padding: 0.85rem 0.7rem 0.45rem 0.7rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
   }
 
   .form-label {
-    left: 0.8rem;
-    top: 0.75rem;
-    font-size: 0.75rem;
+    left: 0.7rem;
+    top: 0.7rem;
+    font-size: 0.7rem;
   }
 
+  /* Mobile floating adjustment */
   .form-input:focus ~ .form-label,
   .form-input:not(:placeholder-shown) ~ .form-label,
   .form-textarea:focus ~ .form-label,
   .form-textarea:not(:placeholder-shown) ~ .form-label {
-    top: 0.2rem;
-    font-size: 0.55rem;
+    top: 0.15rem;
+    font-size: 0.5rem;
   }
 
   .form-textarea {
-    min-height: 80px; /* Reduced height */
+    min-height: 70px; /* Even more compact */
   }
 
   .submit-btn {
-    padding: 0.8rem;
-    font-size: 0.85rem;
+    padding: 0.7rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
   }
 }
