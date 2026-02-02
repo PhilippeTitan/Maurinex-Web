@@ -1181,7 +1181,7 @@
             <!-- Language Switcher Section -->
             <div style="padding: 0.5rem 1rem; display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.65rem; color: #555; text-transform: uppercase; font-weight: 900; letter-spacing: 1px;">Language</span>
-                <span style="font-size: 0.6rem; background: var(--studio-accent); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 900;">LIVE: ${currentLabel}</span>
+                <span style="font-size: 0.6rem; border: 1px solid var(--studio-accent); color: var(--studio-accent); padding: 2px 6px; border-radius: 4px; font-weight: 900;">LIVE: ${currentLabel}</span>
             </div>
             <div style="display: flex; gap: 0.5rem; padding: 0 1rem 0.5rem 1rem;">
                 ${availableLangs.map(l => `
