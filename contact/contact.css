@@ -214,23 +214,42 @@ main {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
+  body.page-contact {
+    overflow: hidden !important;
+    height: 100vh !important;
+  }
+
   main {
-    padding-top: 70px; /* Tighter top clearance */
+    padding: 0 !important;
+    height: calc(100vh - 140px); /* 65px Header + 75px Bottom Nav */
+    margin-top: 65px; /* Offset for sticky header */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
   }
 
   .hub-card {
+    max-width: 320px;
+    max-height: 95%; /* Prevents clipping on very short phones */
+    display: flex;
+    flex-direction: column;
     height: auto;
-    max-width: 320px; /* Scaled down to ~70% of desktop width */
   }
 
   .hub-grid {
     grid-template-columns: 1fr;
+    height: 100%;
+    overflow-y: auto; /* Internal fallback if absolutely needed */
+    scrollbar-width: none;
   }
+  .hub-grid::-webkit-scrollbar { display: none; }
 
   .hub-info {
     border-right: none;
     border-bottom: 1px solid rgba(255, 215, 0, 0.1);
     padding: 1.2rem 0.8rem; /* Ultra tight padding */
+    flex-shrink: 0;
   }
 
   .hub-social-sidebar .main-brand-logo {
