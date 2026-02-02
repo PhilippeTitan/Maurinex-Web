@@ -1115,21 +1115,45 @@ body.page-profile.studio-layout::before { display: none !important; }
 .avatar-upload-plus {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.3); /* Subtle dim */
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2rem;
     font-weight: 300;
     color: #fff;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    opacity: 1; /* ALWAYS VISIBLE */
+    transition: all 0.3s ease;
     z-index: 5;
     pointer-events: none;
+    border-radius: 50%;
+}
+
+.avatar-edit-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--studio-accent);
+    border: 2px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
 }
 
 .avatar-preview-wrapper:hover .avatar-upload-plus {
-    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    font-size: 2.2rem;
+}
+
+.avatar-preview-wrapper:hover .avatar-edit-badge {
+    transform: scale(1.2);
 }
 
 /* Floating Labels for Profile Modal */
