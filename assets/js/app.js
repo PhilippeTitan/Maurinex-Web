@@ -123,7 +123,10 @@
               }
           });
 
-            setSavedLang(lang); // New language is saved here BEFORE potential reload
+          // UPDATE HTML LANG ATTRIBUTE
+          document.documentElement.lang = lang;
+
+          setSavedLang(lang); // New language is saved here BEFORE potential reload
           const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = (lang==='fr' ? 'FR' : (lang === 'es' ? 'ES' : 'EN')); }
           
           // Now, if it's a mobile view and not an initial load after lang change, trigger reload
@@ -141,7 +144,9 @@
   
           // Refresh Navigation to ensure translated text and filtered items
           if (window.populateNavigation) window.populateNavigation();
-          if (window.syncAuthState) window.syncAuthState(); // UPDATE ICON HERE TOO
+          
+          // CRITICAL: SYNC AUTH STATE SO DROPDOWN REFRESHES
+          if (window.syncAuthState) window.syncAuthState(); 
 
           try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
         }
