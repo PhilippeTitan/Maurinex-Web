@@ -34,7 +34,7 @@ body.page-profile.studio-layout::before { display: none !important; }
     flex-direction: row;
     height: calc(100vh - 75px);
     width: 100%;
-    margin-top: 0 !important;
+    margin-top: 75px !important; /* CLEAR FIXED HEADER */
     overflow: hidden;
     background: var(--studio-bg);
 }
@@ -87,25 +87,28 @@ body.page-profile.studio-layout::before { display: none !important; }
     width: 60px;
     height: 60px;
     margin-bottom: 1rem;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    background: var(--studio-accent);
+    border-radius: 50%; /* Traditional Circle */
+    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+    animation: rotateHex 3s linear infinite;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: transform 0.3s ease;
+    overflow: hidden; /* Ensure inner content doesn't bleed */
 }
 
 .avatar-hexagon {
     position: absolute;
     inset: 2px;
     background: #0a0a0a;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border-radius: 50%; /* Traditional Circle */
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
     font-weight: 900;
     color: var(--studio-accent);
+    overflow: hidden;
 }
 
 .avatar-image-fill { 
@@ -245,7 +248,212 @@ body.page-profile.studio-layout::before { display: none !important; }
     to { opacity: 1; } 
 }
 
-/* Stats Grid */
+/* --- INSTAGRAM STYLE HEADER --- */
+.profile-insta-header {
+    margin-bottom: 2.5rem;
+    width: 100%;
+    animation: studioFade 0.5s ease-out;
+}
+
+.profile-header-main {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.profile-avatar-zone {
+    flex-shrink: 0;
+}
+
+.profile-avatar-zone .avatar-hexagon-wrapper {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+    animation: rotateHex 3s linear infinite;
+}
+
+.profile-avatar-zone .avatar-hexagon {
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+.profile-stats-zone {
+    display: flex;
+    gap: 2rem;
+    flex: 1;
+}
+
+.insta-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 60px;
+}
+
+.stat-num {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--studio-text-dim);
+    font-weight: 600;
+}
+
+.profile-bio-zone {
+    padding-left: 0.5rem;
+}
+
+.profile-actions-zone {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.insta-btn {
+    flex: 1;
+    background: #313131;
+    border: none;
+    color: #fff;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.insta-btn:hover {
+    background: #3f3f3f;
+}
+
+/* Schedule View */
+.schedule-mini-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.schedule-item-row {
+    display: grid;
+    grid-template-columns: 80px 140px 1fr;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--studio-border);
+    border-radius: 10px;
+    gap: 1rem;
+}
+
+.sch-day {
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: var(--studio-accent);
+    text-transform: uppercase;
+}
+
+.sch-time {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.sch-target {
+    font-size: 0.75rem;
+    color: #888;
+    text-align: right;
+}
+
+/* Partner Rows */
+.partner-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--studio-border);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.partner-row:hover {
+    background: rgba(255,215,0,0.05);
+}
+
+.partner-pfp {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--studio-accent);
+}
+
+.partner-pfp img { width: 100%; height: 100%; object-fit: cover; }
+
+.partner-name {
+    flex: 1;
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.partner-link {
+    font-size: 0.7rem;
+    color: var(--studio-accent);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.profile-display-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.1rem;
+}
+
+.profile-handle {
+    font-size: 0.8rem;
+    color: var(--studio-accent);
+    font-weight: 600;
+}
+
+/* Mobile Adjustments for Insta Header */
+@media (max-width: 768px) {
+    .profile-header-main {
+        gap: 1.5rem;
+    }
+
+    .profile-avatar-zone .avatar-hexagon-wrapper {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-stats-zone {
+        gap: 1rem;
+        justify-content: space-around;
+    }
+
+    .stat-num {
+        font-size: 1.1rem;
+    }
+
+    .stat-label {
+        font-size: 0.65rem;
+    }
+
+    .profile-insta-header {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Stats Grid (Keep for desktop sidebar if needed, but removed from overview) */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -761,6 +969,7 @@ body.page-profile.studio-layout::before { display: none !important; }
         flex-direction: column;
         height: auto;
         padding-bottom: 80px; /* Space for bottom nav */
+        margin-top: 65px !important; /* CLEAR FIXED HEADER */
     }
 
     .sidebar {
@@ -772,7 +981,11 @@ body.page-profile.studio-layout::before { display: none !important; }
     }
 
     .content-wrapper {
-        padding: 1.5rem 1rem;
+        padding: 1rem 0.75rem; /* Tightened from 1.5rem 1rem */
+    }
+
+    .studio-card {
+        padding: 1.25rem; /* Tightened from 2rem */
     }
 
     /* 1. Remove Gateway Grid on Mobile */
@@ -780,27 +993,41 @@ body.page-profile.studio-layout::before { display: none !important; }
         display: none !important;
     }
 
-    /* 2. Compact Stats Grid */
     .stats-grid {
         grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
-        margin-bottom: 1.5rem;
+        gap: 0.5rem; /* Even tighter gap */
+        margin-bottom: 1rem;
+    }
+
+    .stats-grid > div:nth-child(3) {
+        grid-column: span 2;
     }
 
     .stat-card {
-        padding: 1rem;
+        padding: 0.75rem; /* Shrunk padding */
+        border-radius: 12px;
     }
 
     .stat-value {
-        font-size: 1.5rem;
+        font-size: 1.3rem; /* Scaled down */
     }
 
     .stat-label {
-        font-size: 0.6rem;
+        font-size: 0.55rem;
+        letter-spacing: 0.5px;
     }
 
     .stat-icon {
-        font-size: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .stat-header {
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-change {
+        font-size: 0.65rem;
+        margin-top: 0.4rem;
     }
 
     /* 3. Refined Channel Cards for Mobile */
@@ -848,6 +1075,124 @@ body.page-profile.studio-layout::before { display: none !important; }
         align-items: center;
         text-align: center;
         gap: 1rem;
+    }
+
+    /* 5. Compact Modals */
+    .modal-card {
+        max-width: 320px !important;
+        padding: 1.5rem !important;
+    }
+
+    .modal-card .avatar-hexagon-wrapper {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    .modal-card .avatar-hexagon {
+        font-size: 1.2rem !important;
+    }
+
+    .modal-card .setup-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .modal-card .form-input {
+        padding: 0.8rem 1rem 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .modal-card .form-label {
+        font-size: 0.75rem;
+    }
+
+    .modal-card .primary-gold-btn {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* --- MODAL FORM LOGIC --- */
+.avatar-upload-plus {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 300;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.avatar-preview-wrapper:hover .avatar-upload-plus {
+    opacity: 1;
+}
+
+/* Floating Labels for Profile Modal */
+.form-group {
+    position: relative;
+    width: 100%;
+}
+
+.form-label {
+    position: absolute;
+    left: 1.2rem;
+    top: 1rem;
+    color: rgba(255, 215, 0, 0.4);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1.2rem 1.2rem 0.8rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid rgba(255, 215, 0, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label {
+    top: 0.4rem;
+    font-size: 0.65rem;
+    color: var(--studio-accent);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--studio-accent);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .modal-card .form-label {
+        top: 0.85rem;
+        left: 1rem;
+        font-size: 0.8rem;
+    }
+
+    .modal-card .form-input:focus ~ .form-label,
+    .modal-card .form-input:not(:placeholder-shown) ~ .form-label {
+        top: 0.25rem;
+        font-size: 0.6rem;
+    }
+
+    .modal-card .form-input {
+        padding: 1.1rem 1rem 0.6rem 1rem;
     }
 }
 

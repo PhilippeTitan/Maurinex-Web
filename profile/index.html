@@ -67,7 +67,7 @@
                         <h4>Incoming Briefings</h4>
                     </div>
                     <div class="dropdown-list" id="headerMissionsList">
-                        <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No new requests</div>
+                        <div class="no-requests-message">No new requests</div>
                     </div>
                     <div class="dropdown-footer">
                         <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
@@ -122,76 +122,56 @@
         <main class="main-content">
             <div class="content-wrapper">
                 
+                <!-- NEW: Instagram-style Header -->
+                <div class="profile-insta-header">
+                    <div class="profile-header-main">
+                        <div class="profile-avatar-zone">
+                            <div class="avatar-hexagon-wrapper">
+                                <div class="avatar-hexagon" id="headerUserAvatar">M</div>
+                            </div>
+                        </div>
+                        <div class="profile-stats-zone">
+                            <div class="insta-stat">
+                                <span class="stat-num" id="instaStatBookings">0</span>
+                                <span class="stat-label">Bookings</span>
+                            </div>
+                            <div class="insta-stat">
+                                <span class="stat-num" id="instaStatMissions">0</span>
+                                <span class="stat-label">Missions</span>
+                            </div>
+                            <div class="insta-stat" onclick="switchTab('channels')" style="cursor: pointer;">
+                                <span class="stat-num" id="instaStatChannels">0</span>
+                                <span class="stat-label">Channels</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-bio-zone">
+                        <h2 class="profile-display-name" id="instaUsername">Syncing...</h2>
+                        <p class="profile-handle" id="instaHandle">@uplink_pending</p>
+                        
+                        <div class="profile-actions-zone">
+                            <button class="insta-btn" id="editProfileBtn">Edit Profile</button>
+                            <button class="insta-btn">Share Profile</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- SECTION: OVERVIEW -->
                 <section id="overviewTab" class="tab-content active">
-                    <!-- Operation Gateway -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-                        <div class="studio-card gateway-card" onclick="window.location.href='/social-assistance/Streamer/'">
-                            <div class="gateway-icon">🎬</div>
-                            <div class="gateway-text">
-                                <h3>Streamer Portal</h3>
-                                <p>Initialize missions and manage content handshakes.</p>
-                            </div>
-                            <div class="gateway-arrow">→</div>
-                        </div>
-                        <div class="studio-card gateway-card" onclick="window.location.href='/social-assistance/Hoster/'">
-                            <div class="gateway-icon">📡</div>
-                            <div class="gateway-text">
-                                <h3>Hoster Portal</h3>
-                                <p>Manage node infrastructure and technical uptime.</p>
-                            </div>
-                            <div class="gateway-arrow">→</div>
-                        </div>
-                    </div>
-
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-header">
-                                <span class="stat-label">Active Bookings</span>
-                                <span class="stat-icon">👁️</span>
-                            </div>
-                            <div class="stat-value" id="statBookings">0</div>
-                            <div class="stat-change positive">
-                                <span>System Status: Optimal</span>
-                            </div>
-                        </div>
-
-                        <div class="stat-card">
-                            <div class="stat-header">
-                                <span class="stat-label">Stream Airtime (Hrs)</span>
-                                <span class="stat-icon">⏱️</span>
-                            </div>
-                            <div class="stat-value" id="statHours">0</div>
-                            <div class="stat-change positive">
-                                <span>Uplink verified</span>
-                            </div>
-                        </div>
-
-                        <div class="stat-card">
-                            <div class="stat-header">
-                                <span class="stat-label">Node Integrity</span>
-                                <span class="stat-icon">🛡️</span>
-                            </div>
-                            <div class="stat-value">Elite</div>
-                            <div class="stat-change">
-                                <span>Joined <span id="statMemberSince">2026</span></span>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="analytics-row">
                         <div class="analytics-card studio-card">
-                            <div class="analytics-header">
-                                <h2 class="section-title">Performance Telemetry</h2>
+                            <div class="analytics-header" style="margin-bottom: 1.5rem;">
+                                <h2 class="section-title">Neural Schedule</h2>
+                                <p style="font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 1px;">Active Time Windows</p>
                             </div>
-                            <div style="position: relative; height: 300px; width: 100%;">
-                                <canvas id="performanceChart"></canvas>
+                            <div id="scheduleContainer" class="schedule-grid-view">
+                                <!-- Calendar/Schedule logic injected here -->
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- SECTION: CHANNELS -->
+                <!-- SECTION: CHANNELS (Moved to modal but kept for desktop legacy if needed) -->
                 <section id="channelsTab" class="tab-content">
                     <div class="section-header">
                         <h2 class="section-title">Network Infrastructure</h2>
@@ -202,49 +182,93 @@
                     </div>
                 </section>
 
-                <!-- SECTION: SETTINGS -->
+                <!-- SECTION: SETTINGS (CLEANED UP) -->
                 <section id="settingsTab" class="tab-content">
                     <div class="section-header">
                         <h2 class="section-title">System Configuration</h2>
                     </div>
-                    <div class="settings-container studio-card">
-                        <form class="edit-form" onsubmit="event.preventDefault()">
-                            <!-- Avatar Section -->
-                            <div style="display:flex; align-items:center; gap:2rem; margin-bottom:2.5rem; padding-bottom:2rem; border-bottom:1px solid var(--studio-border);">
-                                <div id="settingsAvatarPreview" class="avatar-hexagon-wrapper" style="width:100px; height:100px; cursor:pointer;" onclick="document.getElementById('avatarInput').click()">
-                                    <div class="avatar-hexagon" style="inset:4px;">M</div>
-                                </div>
-                                <div>
-                                    <h3 style="font-size:0.9rem; font-weight:900; margin-bottom:0.5rem;">Network Identity</h3>
-                                    <p style="font-size:0.7rem; color:#888; margin-bottom:1rem;">Upload a custom PFP to represent your node or brand.</p>
-                                    <button type="button" class="action-btn-mini" style="width:auto;" onclick="document.getElementById('avatarInput').click()">Upload New Image</button>
-                                    <input type="file" id="avatarInput" hidden accept="image/*" onchange="handleAvatarSelection(event)">
-                                </div>
-                            </div>
-
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label>Display Identity</label>
-                                    <input type="text" id="editUsername" onblur="saveProfile()" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>Communications Uplink</label>
-                                    <input type="email" id="editEmail" onblur="saveProfile()" required>
-                                </div>
-                            </div>
-                            <div class="settings-footer" style="display:flex; justify-content:space-between; align-items:center;">
-                                <div class="settings-actions" style="display:flex; gap:1rem;">
-                                    <button type="button" class="sidebar-action-btn" onclick="logout()" style="width: auto; padding: 0.6rem 1.5rem; color: #ff4b4b; border-color: rgba(255, 75, 75, 0.2);">Log Out</button>
-                                    <button type="button" class="delete-account-btn" onclick="deleteAccount()">Purge Account</button>
-                                </div>
-                                <p class="auto-save-hint">Changes are synced automatically.</p>
-                            </div>
-                        </form>
-                    </div>
+                    <div style="padding: 2rem; text-align: center; color: #555;">Use 'Edit Profile' in the header to modify your neural identity.</div>
                 </section>
 
             </div>
         </main>
+    </div>
+
+    <!-- MODAL: Edit Profile -->
+    <div id="editProfileModal" class="modal-overlay">
+        <div class="modal-card studio-card" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeModal('editProfileModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Neural Settings</span>
+                <h2>Modify Identity</h2>
+            </div>
+            
+            <form class="edit-form" onsubmit="event.preventDefault()">
+                <!-- Avatar Section -->
+                <div class="avatar-upload-section" style="display: flex; justify-content: center; margin-bottom: 2rem;">
+                    <div id="settingsAvatarPreview" class="avatar-hexagon-wrapper avatar-preview-wrapper" onclick="document.getElementById('avatarInput').click()" style="cursor: pointer; position: relative;">
+                        <div class="avatar-hexagon">M</div>
+                        <div class="avatar-upload-plus">+</div>
+                        <input type="file" id="avatarInput" hidden accept="image/*" onchange="handleAvatarSelection(event)">
+                    </div>
+                </div>
+
+                <div class="form-grid" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                    <div class="form-group" style="position: relative;">
+                        <input type="text" id="editUsername" class="form-input" placeholder=" " required>
+                        <label class="form-label">Display ID</label>
+                    </div>
+                    <div class="form-group" style="position: relative;">
+                        <input type="email" id="editEmail" class="form-input" placeholder=" " required>
+                        <label class="form-label">Comm Uplink</label>
+                    </div>
+                </div>
+
+                <button type="button" class="primary-gold-btn" onclick="saveProfile()" style="margin-top: 0;">SYNCHRONIZE PROFILE</button>
+                <p class="auto-save-hint" style="text-align: center; margin-top: 1rem; opacity: 0.5;">Identity will be updated across all nodes.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Bookings (Partners) -->
+    <div id="bookingsModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('bookingsModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Uplink Directory</span>
+                <h2>Active Partners</h2>
+            </div>
+            <div class="partner-list" id="modalPartnerList">
+                <div class="no-channels-msg" style="padding: 2rem;">Searching for active deals...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Missions (Placeholder) -->
+    <div id="missionsModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('missionsModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Protocol</span>
+                <h2>Mission Status</h2>
+            </div>
+            <div style="padding: 2rem; text-align: center; color: #555;">No active mission directives.</div>
+        </div>
+    </div>
+
+    <!-- MODAL: Channels (Infrastructure) -->
+    <div id="channelsModal" class="modal-overlay">
+        <div class="modal-card studio-card">
+            <button class="modal-close" onclick="closeModal('channelsModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Inventory</span>
+                <h2>Node Infrastructure</h2>
+            </div>
+            <div class="channels-grid-studio" id="modalChannelsList">
+                <!-- Row based node display -->
+            </div>
+            <button class="action-btn-mini gold" style="margin-top: 1.5rem; width: 100%;" onclick="openQuickConnector()">+ LINK NEW NODE</button>
+        </div>
     </div>
 
     <!-- MODAL: Quick Connector -->
