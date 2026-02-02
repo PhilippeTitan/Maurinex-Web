@@ -1,10 +1,312 @@
+/* Contact Page Styles - Hub Edition */
 
+:root {
+  --gold: #ffd700;
+  --gold-dark: #d4850f;
+  --studio-accent: #ffd700;
+  --studio-border: rgba(255, 215, 0, 0.2);
+}
 
+main {
+  padding: 2rem 1rem;
+}
 
-.contact-info { margin-top: 1.4rem; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding: 1.15rem 1.25rem; border-radius: 12px; border: 1px solid rgba(212,133,15,0.06); width: 100%; max-width:720px; text-align:left; box-shadow: 0 14px 40px rgba(0,0,0,0.55); }
-.contact-info .contact-row { display:flex; gap:1rem; align-items:center; margin:0.45rem 0; font-size:1.06rem; color:#efe6c2; }
-.contact-info .contact-label { color:#ffd700; min-width:86px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
-.contact-info a { color: #ffd700; text-decoration: none; font-weight:700; }
-.contact-info a:hover { text-decoration: underline; color:#ffb347; }
-main h1 { font-size: clamp(2.4rem, 10vw, 3.4rem); }
-main p[data-i18n="main.lead"] { font-size:1.05rem; color:#e8d48a; margin-top:0.6rem; }
+/* Hub Card Styling */
+.hub-card {
+  background: rgba(10, 10, 10, 0.95);
+  border: 1px solid var(--studio-border);
+  border-radius: 24px;
+  backdrop-filter: blur(30px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  width: 100%;
+  max-width: 780px; /* Matched to Login */
+  height: 480px;    /* Matched to Login */
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+  animation: containerEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes containerEnter {
+  0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Balanced 1:1 like Login */
+  height: 100%;
+}
+
+/* Left: Social sidebar */
+.hub-info {
+  padding: 2rem; /* Reduced padding */
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.05) 0%, transparent 100%);
+  border-right: 1px solid rgba(255, 215, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hub-social-sidebar h3 {
+  font-size: 1.4rem; /* Reduced to fit logo better */
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hub-social-sidebar .main-brand-logo {
+  max-width: 140px;
+  height: auto;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+}
+
+.contact-lead-bottom {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+  margin-top: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.socials-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  width: 85px; /* Compact size */
+  height: 85px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 215, 0, 0.1);
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-btn .social-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social-label {
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.social-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  border-color: var(--gold);
+}
+
+.social-btn.whatsapp:hover { color: #25D366; border-color: #25D366; background: rgba(37, 211, 102, 0.1); }
+.social-btn.facebook:hover { color: #1877F2; border-color: #1877F2; background: rgba(24, 119, 242, 0.1); }
+.social-btn.instagram:hover { color: #E4405F; border-color: #E4405F; background: rgba(228, 64, 95, 0.1); }
+
+/* Right: Form */
+.hub-form-wrapper {
+  padding: 2rem; /* Reduced padding */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.modal-header h2 {
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-header p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Floating labels */
+.form-group {
+  margin-bottom: 1rem; /* Tighter spacing */
+  position: relative;
+}
+
+.form-label {
+  position: absolute;
+  left: 1rem;
+  top: 0.8rem;
+  color: rgba(255, 215, 0, 0.4);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 1.1rem 1rem 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 215, 0, 0.15);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.3s;
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: none;
+}
+
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label,
+.form-textarea:focus ~ .form-label,
+.form-textarea:not(:placeholder-shown) ~ .form-label {
+  top: 0.3rem;
+  font-size: 0.6rem;
+  color: var(--gold);
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border: none;
+  border-radius: 12px;
+  color: #000;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  main {
+    padding-top: 80px; /* Reduced from 100px */
+  }
+
+  .hub-card {
+    height: auto;
+    max-width: 380px; /* Shrunk from 440px */
+  }
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-info {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    padding: 1.5rem 1rem; /* Tightened padding */
+  }
+
+  .hub-social-sidebar .main-brand-logo {
+    max-width: 100px; /* Shrunk from 140px */
+    margin-bottom: 1rem;
+  }
+
+  .hub-social-sidebar h3 {
+    font-size: 1.1rem; /* Shrunk from 1.4rem */
+    margin-bottom: 1rem;
+  }
+
+  .social-btn {
+    width: 75px; /* Shrunk from 85px */
+    height: 75px;
+    padding: 0.8rem;
+    border-radius: 14px;
+  }
+
+  .social-btn .social-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .social-label {
+    font-size: 0.55rem;
+  }
+
+  .contact-lead-bottom {
+    margin-top: 1.2rem;
+    font-size: 0.65rem;
+  }
+
+  .hub-form-wrapper {
+    padding: 1.5rem 1.2rem; /* Tightened padding */
+  }
+
+  .modal-header h2 {
+    font-size: 1.2rem; /* Shrunk from 1.6rem */
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-header p {
+    font-size: 0.75rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group {
+    margin-bottom: 0.7rem; /* Shrunk from 0.8rem */
+  }
+
+  .form-input, .form-textarea {
+    padding: 0.9rem 0.8rem 0.5rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .form-label {
+    left: 0.8rem;
+    top: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .form-input:focus ~ .form-label,
+  .form-input:not(:placeholder-shown) ~ .form-label,
+  .form-textarea:focus ~ .form-label,
+  .form-textarea:not(:placeholder-shown) ~ .form-label {
+    top: 0.2rem;
+    font-size: 0.55rem;
+  }
+
+  .form-textarea {
+    min-height: 80px; /* Reduced height */
+  }
+
+  .submit-btn {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+  }
+}
