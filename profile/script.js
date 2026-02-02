@@ -390,17 +390,7 @@ function closeModal(id) {
     document.body.style.overflow = '';
 }
 
-window.switchTab = switchTab;
-window.openQuickConnector = openQuickConnector;
-window.saveProfile = saveProfile;
-window.logout = logout;
-window.deleteAccount = deleteAccount;
-window.handleAvatarSelection = handleAvatarSelection;
-window.confirmProfileChannelAdd = confirmProfileChannelAdd;
-window.switchQuickTab = switchQuickTab;
-window.quickExtract = quickExtract;
-window.handleFBMagicPaste = handleFBMagicPaste;
-window.closeModal = closeModal;
+function renderOwnedChannels(channels) {
     const list = document.getElementById('ownedChannelsList');
     if (!list) return;
     if (!channels || !channels.length) {
@@ -461,6 +451,7 @@ function formatCount(num) {
 function logout() { window.showNeuralDialog("Session Termination", "Log out and close link?", "confirm", () => { localStorage.removeItem('maurinex_auth'); window.location.href = '/'; }); }
 function deleteAccount() { window.showNeuralDialog("CRITICAL ALERT", "Purge account permanently?", "confirm", () => { localStorage.removeItem('maurinex_auth'); window.location.href = '/'; }); }
 
+// Global Exports
 window.switchTab = switchTab;
 window.openQuickConnector = openQuickConnector;
 window.saveProfile = saveProfile;
@@ -468,6 +459,10 @@ window.logout = logout;
 window.deleteAccount = deleteAccount;
 window.handleAvatarSelection = handleAvatarSelection;
 window.confirmProfileChannelAdd = confirmProfileChannelAdd;
+window.switchQuickTab = switchQuickTab;
+window.quickExtract = quickExtract;
+window.handleFBMagicPaste = handleFBMagicPaste;
+window.closeModal = closeModal;
 
 function initPerformanceChart() {
     const ctx = document.getElementById('performanceChart');
