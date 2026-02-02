@@ -255,12 +255,18 @@ body.page-profile.studio-layout::before { display: none !important; }
 }
 
 .stat-card {
-    background: var(--studio-sidebar);
+    background: linear-gradient(145deg, var(--studio-sidebar), #1a1a1a);
     border: 1px solid var(--studio-border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 215, 0, 0.3);
 }
 
 .stat-header { 
@@ -275,18 +281,21 @@ body.page-profile.studio-layout::before { display: none !important; }
     color: var(--studio-text-dim); 
     font-weight: 700; 
     text-transform: uppercase; 
+    letter-spacing: 1px;
 }
 
 .stat-value { 
-    font-size: 2.2rem; 
-    font-weight: 500; 
+    font-size: 2.4rem; 
+    font-weight: 800; 
     color: #fff; 
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
 }
 
 .stat-change { 
     font-size: 0.8rem; 
     margin-top: 0.75rem; 
     color: var(--studio-text-dim); 
+    font-weight: 600;
 }
 
 .stat-change.positive { 
@@ -294,10 +303,11 @@ body.page-profile.studio-layout::before { display: none !important; }
 }
 
 .studio-card {
-    background: var(--studio-sidebar);
+    background: linear-gradient(145deg, var(--studio-sidebar), #1a1a1a);
     border: 1px solid var(--studio-border);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
 .section-header {
@@ -739,25 +749,105 @@ body.page-profile.studio-layout::before { display: none !important; }
     background: rgba(255, 215, 0, 0.05); 
 }
 
-/* Mobile */
-@media (max-width: 1024px) {
-    .sidebar { 
-        width: 72px; 
-    }
-    
-    .sidebar-identity, 
-    .nav-label, 
-    .sidebar-header { 
-        display: none; 
-    }
-    
-    .nav-item { 
-        justify-content: center; 
-        padding: 1.2rem; 
+/* Mobile Responsive Overhaul */
+@media (max-width: 768px) {
+    body.page-profile.studio-layout {
+        overflow-y: auto; /* Allow scrolling on mobile */
+        height: auto;
+        min-height: 100vh;
     }
 
-    .channels-grid-studio {
-        grid-template-columns: 1fr;
+    .dashboard-main {
+        flex-direction: column;
+        height: auto;
+        padding-bottom: 80px; /* Space for bottom nav */
+    }
+
+    .sidebar {
+        display: none !important; /* Hide desktop sidebar entirely */
+    }
+
+    .main-content {
+        padding: 0 !important;
+    }
+
+    .content-wrapper {
+        padding: 1.5rem 1rem;
+    }
+
+    /* 1. Remove Gateway Grid on Mobile */
+    .gateway-grid {
+        display: none !important;
+    }
+
+    /* 2. Compact Stats Grid */
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.6rem;
+    }
+
+    .stat-icon {
+        font-size: 1rem;
+    }
+
+    /* 3. Refined Channel Cards for Mobile */
+    .channel-card-mini {
+        grid-template-columns: 1fr; /* Stack vertically */
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+
+    .chan-mini-metrics {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--studio-border);
+        padding-top: 0.75rem;
+        flex-direction: row !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chan-mini-status {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .edit-node-btn, .delete-node-btn {
+        max-width: none;
+    }
+
+    /* 4. Section Headers */
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .view-all {
+        font-size: 0.75rem;
+    }
+
+    /* Settings optimization */
+    .settings-container {
+        padding: 1.25rem;
+    }
+
+    .avatar-upload-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
     }
 }
 
