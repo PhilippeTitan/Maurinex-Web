@@ -94,7 +94,7 @@ body.page-profile.studio-layout::before { display: none !important; }
     align-items: center;
     justify-content: center;
     transition: transform 0.3s ease;
-    overflow: hidden; /* Ensure inner content doesn't bleed */
+    /* Removed overflow: hidden to allow outward badge */
 }
 
 .avatar-hexagon {
@@ -1127,12 +1127,13 @@ body.page-profile.studio-layout::before { display: none !important; }
     z-index: 5;
     pointer-events: none;
     border-radius: 50%;
+    overflow: hidden; /* Clip the overlay logic only */
 }
 
 .avatar-edit-badge {
     position: absolute;
-    bottom: 0;
-    right: 0;
+    bottom: -5px; /* Stick out outward */
+    right: -5px;  /* Stick out outward */
     width: 24px;
     height: 24px;
     background: var(--studio-accent);
