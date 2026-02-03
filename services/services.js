@@ -1142,112 +1142,15 @@
     const currentLang = window.getSavedLang() || 'fr';
     console.log("[services.js] Triggering initial render for:", currentLang);
     
-    // 1. Render the main carousel cards
+    // Render the main carousel cards (Unified for all devices)
     renderServiceCards(currentLang);
     
-    // 2. NEW: Render Mobile Bento Grid
-    if (window.matchMedia('(max-width: 600px)').matches) {
-        renderMobileBentoGrid('all', currentLang);
-        initCategoryFilter();
-    }
-
     window.markComponentLoaded('ServicesRendered');
     window.markPageReady(['ServicesInit', 'ServicesRendered']);
   }
 
-  function renderMobileBentoGrid(activeCategory = 'all', lang) {
-    const grid = document.getElementById('mobileGrid');
-    if (!grid) return;
-
-    const dets = window.MaurinexTranslations.serviceDetails[lang || window.getSavedLang() || 'fr'];
-    if (!dets) return;
-
-    grid.innerHTML = '';
-    
-    // Group Services by Meta-Category
-    const groups = {
-        creative: { label: 'Creative', services: [] },
-        tech: { label: 'Development', services: [] },
-        event: { label: 'Events', services: [] }
-    };
-
-    dets.forEach((cat, catIdx) => {
-        const title = (cat.title || cat.category_title || '').toLowerCase();
-        let targetGroup = 'tech';
-        
-        if (title.includes('creative') || title.includes('editing') || title.includes('identity')) targetGroup = 'creative';
-        else if (title.includes('event') || title.includes('streaming') || title.includes('av module')) targetGroup = 'event';
-        else if (title.includes('web') || title.includes('app') || title.includes('support')) targetGroup = 'tech';
-
-        cat.services.forEach(svc => {
-            groups[targetGroup].services.push({
-                ...svc,
-                parentIndex: catIdx,
-                icon: svc.icon || cat.icon
-            });
-        });
-    });
-
-    // Render Grid
-    Object.keys(groups).forEach(key => {
-        const group = groups[key];
-        const isMatch = activeCategory === 'all' || activeCategory === key;
-        if (!isMatch || group.services.length === 0) return;
-
-        // Add Category Header in Grid
-        if (activeCategory === 'all') {
-            const header = document.createElement('div');
-            header.className = 'bento-category-header';
-            header.innerHTML = `<span>${group.label}</span> <div class="bento-header-line"></div>`;
-            header.style.gridColumn = 'span 2';
-            grid.appendChild(header);
-        }
-
-        // Limit to 2 if 'all' is selected
-        const displayList = activeCategory === 'all' ? group.services.slice(0, 2) : group.services;
-
-        displayList.forEach(svc => {
-            const tile = document.createElement('div');
-            tile.className = 'bento-tile';
-            if (svc.badge) tile.innerHTML += `<div class="bento-badge">${svc.badge}</div>`;
-            
-            tile.innerHTML += `
-                <div class="bento-icon-hex">
-                    <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
-                </div>
-                <div class="bento-title">${svc.h3 || svc.title}</div>
-            `;
-
-            tile.onclick = () => openDetail(svc.parentIndex);
-            grid.appendChild(tile);
-        });
-
-        // Add "See Maur" button if truncated
-        if (activeCategory === 'all' && group.services.length > 2) {
-            const seeMore = document.createElement('div');
-            seeMore.className = 'bento-see-more';
-            seeMore.innerHTML = `Explore Maur ${group.label} →`;
-            seeMore.style.gridColumn = 'span 2';
-            seeMore.onclick = () => {
-                const btn = document.querySelector(`.cat-btn[data-category="${key}"]`);
-                if (btn) btn.click();
-            };
-            grid.appendChild(seeMore);
-        }
-    });
-  }
-
-  function initCategoryFilter() {
-      const btns = document.querySelectorAll('.cat-btn');
-      btns.forEach(btn => {
-          btn.onclick = () => {
-              btns.forEach(b => b.classList.remove('active'));
-              btn.classList.add('active');
-              renderMobileBentoGrid(btn.dataset.category);
-          };
-      });
-  }
-
+  // Removed renderMobileBentoGrid and initCategoryFilter logic
+  
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initialRender);
   } else {
