@@ -1157,47 +1157,106 @@
 
   function renderMobileBentoGrid(activeCategory = 'all', lang) {
     const grid = document.getElementById('mobileGrid');
+    const catBar = document.getElementById('categoryBar');
     if (!grid) return;
 
     const dets = window.MaurinexTranslations.serviceDetails[lang || window.getSavedLang() || 'fr'];
     if (!dets) return;
 
-    grid.innerHTML = '';
-    
-    // Filter and Flatten
-    let filteredServices = [];
-    dets.forEach(cat => {
-        const catKey = (cat.title || cat.category_title || '').toLowerCase();
-        const isMatch = activeCategory === 'all' || 
-                        (activeCategory === 'creative' && (catKey.includes('creative') || catKey.includes('identity') || catKey.includes('editing'))) ||
-                        (activeCategory === 'tech' && (catKey.includes('development') || catKey.includes('web') || catKey.includes('infrastructure') || catKey.includes('support'))) ||
-                        (activeCategory === 'event' && (catKey.includes('event') || catKey.includes('streaming') || catKey.includes('module')));
+    // 1. DYNAMICALLY MAP GROUPS FROM DATA
+    const groups = {};
+    dets.forEach((cat, catIdx) => {
+        const rawTitle = (cat.title || cat.category_title || 'Other');
+        // Clean Title for display (e.g. "WEB & APP PACKS" -> "Starter")
+        let displayTitle = rawTitle.replace('BUNDLE', '').replace('SUITE', '').replace('PACKS', '').replace('MODULE', '').trim();
+        if (displayTitle.includes('WEB & APP')) displayTitle = 'Starter';
+        if (displayTitle.includes('TECH SUPPORT')) displayTitle = 'Support';
 
-        if (isMatch) {
-            cat.services.forEach(svc => {
-                filteredServices.push({
-                    ...svc,
-                    parentIndex: dets.indexOf(cat),
-                    icon: svc.icon || cat.icon
-                });
-            });
+        if (!groups[displayTitle]) {
+            groups[displayTitle] = { label: displayTitle, services: [], originalIndex: catIdx };
         }
+
+        cat.services.forEach(svc => {
+            groups[displayTitle].services.push({
+                ...svc,
+                parentIndex: catIdx,
+                icon: svc.icon || cat.icon
+            });
+        });
     });
 
-    filteredServices.forEach(svc => {
-        const tile = document.createElement('div');
-        tile.className = 'bento-tile';
-        if (svc.badge) tile.innerHTML += `<div class="bento-badge">${svc.badge}</div>`;
+    // 2. RE-RENDER CATEGORY BAR (If "All" view or first load)
+    if (activeCategory === 'all' && catBar) {
+        const existingCats = Array.from(catBar.querySelectorAll('.cat-btn')).map(b => b.dataset.category);
+        const dataCats = Object.keys(groups);
         
-        tile.innerHTML += `
-            <div class="bento-icon-hex">
-                <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
-            </div>
-            <div class="bento-title">${svc.h3 || svc.title}</div>
-        `;
+        // If the buttons don't match data, rebuild
+        if (existingCats.length <= 1) {
+            catBar.innerHTML = `<button class="cat-btn active" data-category="all">All</button>`;
+            dataCats.forEach(catName => {
+                const btn = document.createElement('button');
+                btn.className = 'cat-btn';
+                btn.dataset.category = catName;
+                btn.textContent = catName;
+                catBar.appendChild(btn);
+            });
+            initCategoryFilter(); // Re-bind
+        }
+    }
 
-        tile.onclick = () => openDetail(svc.parentIndex);
-        grid.appendChild(tile);
+    grid.innerHTML = '';
+    
+    // 3. RENDER GRID
+    Object.keys(groups).forEach(key => {
+        const group = groups[key];
+        const isMatch = activeCategory === 'all' || activeCategory === key;
+        if (!isMatch || group.services.length === 0) return;
+
+        // Add Category Header in Grid (Only in ALL view)
+        if (activeCategory === 'all') {
+            const header = document.createElement('div');
+            header.className = 'bento-category-header';
+            header.innerHTML = `<span>${group.label}</span> <div class="bento-header-line"></div>`;
+            header.style.gridColumn = 'span 2';
+            grid.appendChild(header);
+        }
+
+        // Limit to 2 if 'all' is selected
+        const displayList = activeCategory === 'all' ? group.services.slice(0, 2) : group.services;
+
+        displayList.forEach(svc => {
+            const tile = document.createElement('div');
+            tile.className = 'bento-tile';
+            if (svc.badge) {
+                const badge = document.createElement('div');
+                badge.className = 'bento-badge';
+                badge.textContent = svc.badge;
+                tile.appendChild(badge);
+            }
+            
+            tile.innerHTML += `
+                <div class="bento-icon-hex">
+                    <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
+                </div>
+                <div class="bento-title">${svc.h3 || svc.title}</div>
+            `;
+
+            tile.onclick = () => openDetail(svc.parentIndex);
+            grid.appendChild(tile);
+        });
+
+        // Add "See Maur" button if truncated
+        if (activeCategory === 'all' && group.services.length > 2) {
+            const seeMore = document.createElement('div');
+            seeMore.className = 'bento-see-more';
+            seeMore.innerHTML = `Maur ${group.label} →`;
+            seeMore.style.gridColumn = 'span 2';
+            seeMore.onclick = () => {
+                const btn = document.querySelector(`.cat-btn[data-category="${key}"]`);
+                if (btn) btn.click();
+            };
+            grid.appendChild(seeMore);
+        }
     });
   }
 
