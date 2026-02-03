@@ -1164,41 +1164,76 @@
 
     grid.innerHTML = '';
     
-    // Filter and Flatten
-    let filteredServices = [];
-    dets.forEach(cat => {
-        // Map our internal titles to standard category keys
-        const catKey = cat.title?.toLowerCase() || '';
-        const isMatch = activeCategory === 'all' || 
-                        (activeCategory === 'creative' && catKey.includes('creative')) ||
-                        (activeCategory === 'tech' && catKey.includes('development')) ||
-                        (activeCategory === 'event' && catKey.includes('content'));
+    // Group Services by Meta-Category
+    const groups = {
+        creative: { label: 'Creative', services: [] },
+        tech: { label: 'Development', services: [] },
+        event: { label: 'Events', services: [] }
+    };
 
-        if (isMatch) {
-            cat.services.forEach(svc => {
-                filteredServices.push({
-                    ...svc,
-                    parentIndex: dets.indexOf(cat),
-                    icon: cat.icon // Use parent icon
-                });
+    dets.forEach((cat, catIdx) => {
+        const title = (cat.title || cat.category_title || '').toLowerCase();
+        let targetGroup = 'tech';
+        
+        if (title.includes('creative') || title.includes('editing') || title.includes('identity')) targetGroup = 'creative';
+        else if (title.includes('event') || title.includes('streaming') || title.includes('av module')) targetGroup = 'event';
+        else if (title.includes('web') || title.includes('app') || title.includes('support')) targetGroup = 'tech';
+
+        cat.services.forEach(svc => {
+            groups[targetGroup].services.push({
+                ...svc,
+                parentIndex: catIdx,
+                icon: svc.icon || cat.icon
             });
-        }
+        });
     });
 
-    filteredServices.forEach(svc => {
-        const tile = document.createElement('div');
-        tile.className = 'bento-tile';
-        if (svc.badge) tile.innerHTML += `<div class="bento-badge">${svc.badge}</div>`;
-        
-        tile.innerHTML += `
-            <div class="bento-icon-hex">
-                <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
-            </div>
-            <div class="bento-title">${svc.h3 || svc.title}</div>
-        `;
+    // Render Grid
+    Object.keys(groups).forEach(key => {
+        const group = groups[key];
+        const isMatch = activeCategory === 'all' || activeCategory === key;
+        if (!isMatch || group.services.length === 0) return;
 
-        tile.onclick = () => openDetail(svc.parentIndex); // Reuse existing detail logic
-        grid.appendChild(tile);
+        // Add Category Header in Grid
+        if (activeCategory === 'all') {
+            const header = document.createElement('div');
+            header.className = 'bento-category-header';
+            header.innerHTML = `<span>${group.label}</span> <div class="bento-header-line"></div>`;
+            header.style.gridColumn = 'span 2';
+            grid.appendChild(header);
+        }
+
+        // Limit to 2 if 'all' is selected
+        const displayList = activeCategory === 'all' ? group.services.slice(0, 2) : group.services;
+
+        displayList.forEach(svc => {
+            const tile = document.createElement('div');
+            tile.className = 'bento-tile';
+            if (svc.badge) tile.innerHTML += `<div class="bento-badge">${svc.badge}</div>`;
+            
+            tile.innerHTML += `
+                <div class="bento-icon-hex">
+                    <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
+                </div>
+                <div class="bento-title">${svc.h3 || svc.title}</div>
+            `;
+
+            tile.onclick = () => openDetail(svc.parentIndex);
+            grid.appendChild(tile);
+        });
+
+        // Add "See Maur" button if truncated
+        if (activeCategory === 'all' && group.services.length > 2) {
+            const seeMore = document.createElement('div');
+            seeMore.className = 'bento-see-more';
+            seeMore.innerHTML = `Explore Maur ${group.label} →`;
+            seeMore.style.gridColumn = 'span 2';
+            seeMore.onclick = () => {
+                const btn = document.querySelector(`.cat-btn[data-category="${key}"]`);
+                if (btn) btn.click();
+            };
+            grid.appendChild(seeMore);
+        }
     });
   }
 
