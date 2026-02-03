@@ -233,7 +233,7 @@ nav.site-header {
   position: fixed; /* Changed from sticky to fixed */
   top: 0;
   left: 0;
-  z-index: 2000;
+  z-index: 5000; /* Increased to stay on top */
   display:flex;
   align-items:center;
   justify-content: space-between;
