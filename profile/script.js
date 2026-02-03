@@ -1,62 +1,77 @@
-//Maurinex Profile Logic
+// Maurinex Profile Logic
 
 document.addEventListener('DOMContentLoaded', () => {
   loadUserData();
   console.log('Profile Studio Online.');
   window.markComponentLoaded('ProfileInit');
+  
+  // Bind Actions
+  const editBtn = document.getElementById('editProfileBtn');
+  if(editBtn) editBtn.onclick = () => openEditProfileModal();
+
+  // Bind Stats Click
+  const statBookings = document.getElementById('instaStatBookings');
+  if(statBookings) statBookings.parentElement.onclick = () => openBookingsModal();
+
+  const statMissions = document.getElementById('instaStatMissions');
+  if(statMissions) statMissions.parentElement.onclick = () => openMissionsModal();
+
+  const statChannels = document.getElementById('instaStatChannels');
+  if(statChannels) statChannels.parentElement.onclick = () => openChannelsModal();
 });
 
 let ownedChannelsData = []; 
-let currentEditingChannelId = null; // Track which group we are targeting
+let currentEditingChannelId = null;
 
 async function loadUserData() {
   const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
   
   if (auth.isLoggedIn && auth.token && auth.user) {
     try {
-      // Fetch both profile and channels in parallel
-      const [profileRes, channelsRes] = await Promise.all([
-        fetch('/.netlify/functions/get-profile', {
-          headers: { 'Authorization': `Bearer ${auth.token}` }
-        }),
-        fetch('/.netlify/functions/get-my-channels', {
-          headers: { 'Authorization': `Bearer ${auth.token}` }
-        })
+      const [profileRes, channelsRes, missionsRes] = await Promise.all([
+        fetch('/.netlify/functions/get-profile', { headers: { 'Authorization': `Bearer ${auth.token}` } }),
+        fetch('/.netlify/functions/get-my-channels', { headers: { 'Authorization': `Bearer ${auth.token}` } }),
+        fetch('/.netlify/functions/get-my-missions', { headers: { 'Authorization': `Bearer ${auth.token}` } })
       ]);
 
-      const [profileData, channelsData] = await Promise.all([
-        profileRes.json(),
-        channelsRes.json()
-      ]);
+      // Handle Authentication Failure (Expired Token)
+      if (profileRes.status === 401 || channelsRes.status === 401 || missionsRes.status === 401) {
+          console.error('Session expired. Purging neural link.');
+          localStorage.removeItem('maurinex_auth');
+          window.location.href = '/login/';
+          return;
+      }
 
-      // Handle profile data
+      const profileData = await profileRes.json();
+      const channelsData = await channelsRes.json();
+      const missionsData = await missionsRes.json();
+
       if (profileData.success) {
         const user = profileData.user;
         renderProfile(user.username, user.email, user.bookingsCount, user.streamHours, user.joinedDate, user.avatarUrl);
-      } else {
-        console.error('Session mismatch detected. Purging neural link.');
-        localStorage.removeItem('maurinex_auth');
-        window.location.href = '/login/';
-        return;
       }
 
-      // Handle channels data
       if (channelsData.success) {
         ownedChannelsData = channelsData.channels;
         renderOwnedChannels(channelsData.channels);
       }
+
+      if (missionsData.success) {
+          const missions = missionsData.missions || [];
+          document.getElementById('instaStatMissions').textContent = missions.filter(m => m.status === 'APPROVED').length;
+          renderSchedule(missions);
+          renderPartners(missions);
+      }
       
-      initPerformanceChart();
       window.markComponentLoaded('ProfileDataLoaded');
       window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
 
     } catch (err) {
-      console.error('Failed to sync with live database:', err);
+      console.error('Failed to sync:', err);
       window.markComponentLoaded('ProfileDataLoaded');
       window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
     }
   } else {
-    // FALLBACK: Edit/Demo Mode
     renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', '2026', null);
     window.markComponentLoaded('ProfileDataLoaded');
     window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
@@ -66,19 +81,26 @@ async function loadUserData() {
 function renderProfile(username, email, bookings, hours, joined, avatarUrl = null) {
     const usernameEl = document.getElementById('displayUsername');
     const emailEl = document.getElementById('displayEmail');
-    const bookingsEl = document.getElementById('statBookings');
-    const hoursEl = document.getElementById('statHours');
-    const joinedEl = document.getElementById('statMemberSince');
+    
+    const instaUsernameEl = document.getElementById('instaUsername');
+    const instaHandleEl = document.getElementById('instaHandle');
+    const instaBookingsEl = document.getElementById('instaStatBookings');
+    const instaChannelsEl = document.getElementById('instaStatChannels');
 
     if (usernameEl) usernameEl.textContent = username;
     if (emailEl) emailEl.textContent = email;
-    if (bookingsEl) bookingsEl.textContent = bookings;
-    if (hoursEl) hoursEl.textContent = hours;
-    if (joinedEl) joinedEl.textContent = joined;
     
-    // Update all avatar hex containers
+    if (instaUsernameEl) instaUsernameEl.textContent = username;
+    if (instaHandleEl) instaHandleEl.textContent = `@${username.toLowerCase().replace(/\s+/g, '_')}`;
+    if (instaBookingsEl) instaBookingsEl.textContent = bookings || '0';
+    
+    if (instaChannelsEl) {
+        instaChannelsEl.textContent = ownedChannelsData.length;
+    }
+    
     const containers = [
         document.getElementById('userAvatar'),
+        document.getElementById('headerUserAvatar'),
         document.getElementById('settingsAvatarPreview')
     ];
 
@@ -88,7 +110,7 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
             if (avatarUrl) {
                 hex.innerHTML = `<img src="${avatarUrl}" alt="Profile" class="avatar-image-fill">`;
             } else {
-                hex.textContent = username.charAt(0).toUpperCase();
+                hex.textContent = (username||'M').charAt(0).toUpperCase();
             }
         }
     });
@@ -99,295 +121,78 @@ function renderProfile(username, email, bookings, hours, joined, avatarUrl = nul
     if (editEmailEl) editEmailEl.value = email;
 }
 
-let currentBase64Avatar = null;
+function renderSchedule(missions) {
+    const container = document.getElementById('scheduleContainer');
+    if (!container) return;
 
-async function handleAvatarSelection(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    if (file.size > 500000) {
-        window.showNeuralToast("Uplink Error", "Image too large (Max 500KB)", "error");
+    const approvedMissions = missions.filter(m => m.status === 'APPROVED');
+    if (approvedMissions.length === 0) {
+        container.innerHTML = '<div style="padding: 3rem; text-align: center; color: #444;">No active technical windows scheduled.</div>';
         return;
     }
 
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-        currentBase64Avatar = e.target.result;
-        // Update Preview immediately
-        const settingsHex = document.querySelector('#settingsAvatarPreview .avatar-hexagon');
-        if(settingsHex) settingsHex.innerHTML = `<img src="${currentBase64Avatar}" class="avatar-image-fill">`;
-        
-        // Auto-save
-        await saveProfile();
-    };
-    reader.readAsDataURL(file);
-}
-
-async function saveProfile() {
-  const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-  if(!auth || !auth.token) return;
-
-  const newName = document.getElementById('editUsername').value;
-  const newEmail = document.getElementById('editEmail').value;
-
-  try {
-    const response = await fetch('/.netlify/functions/update-profile', {
-      method: 'POST',
-      headers: { 
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${auth.token}`
-      },
-      body: JSON.stringify({
-        username: newName, 
-        email: newEmail,
-        avatarUrl: currentBase64Avatar
-      })
-    });
-
-    const data = await response.json();
-
-    if (data.success) {
-      auth.user.username = data.user.username;
-      auth.user.email = data.user.email;
-      if(data.user.avatarUrl) auth.user.avatarUrl = data.user.avatarUrl;
-      localStorage.setItem('maurinex_auth', JSON.stringify(auth));
-      
-      window.showNeuralToast("Sync Successful", "Identity profile synchronized.", "success");
-      
-      renderProfile(data.user.username, data.user.email, auth.user.bookingsCount || 0, auth.user.streamHours || 0, auth.user.joinedDate || '2026', data.user.avatarUrl);
-      currentBase64Avatar = null; // Clear staging
-    }
-  } catch (err) {
-    console.error('Update error:', err);
-    window.showNeuralToast("Uplink Failure", "Neural link dropped during sync.", "error");
-  }
-}
-
-function switchTab(tabId) {
-    document.querySelectorAll('.sidebar .nav-item').forEach(item => {
-        const clickAttr = item.getAttribute('onclick') || "";
-        const isMatch = clickAttr.includes(`'${tabId}'`);
-        item.classList.toggle('active', isMatch);
-    });
-    document.querySelectorAll('.tab-content').forEach(content => {
-        content.classList.toggle('active', content.id === `${tabId}Tab`);
-    });
-}
-
-let currentExtractedPlatform = null;
-let stagedPlatforms = {}; 
-
-function openQuickConnector(channelId = null) {
-    currentEditingChannelId = channelId;
-    const modal = document.getElementById('quickConnectorModal');
-    if (!modal) return;
-    const headerTitle = modal.querySelector('.setup-header h2');
-    if (headerTitle) headerTitle.textContent = channelId ? 'Modify Node Group' : 'Initialize New Group';
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    
-    stagedPlatforms = {};
-    if (channelId) {
-        const chan = ownedChannelsData.find(c => c.id === channelId);
-        if (chan && chan.platforms) {
-            chan.platforms.forEach(p => {
-                stagedPlatforms[p.platform] = { ...p };
-            });
-        }
-    }
-
-    currentExtractedPlatform = null;
-    document.getElementById('quickPreview').innerHTML = '<div class="connector-preview-empty">Data will appear after extraction</div>';
-}
-
-function switchQuickTab(platform) {
-    document.querySelectorAll('.connector-quick-tabs button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.platform === platform);
-    });
-    document.querySelectorAll('.connector-input-section').forEach(section => {
-        section.classList.toggle('active', section.id === `quick-input-${platform}`);
-    });
-
-    if (stagedPlatforms[platform]) {
-        renderQuickPreview(stagedPlatforms[platform]);
-    } else {
-        document.getElementById('quickPreview').innerHTML = '<div class="connector-preview-empty">Data will appear after extraction</div>';
-    }
-}
-
-async function quickExtract(platformType) {
-    const urlInput = document.getElementById(`quick-url-${platformType}`);
-    const url = urlInput?.value.trim();
-    if (!url) return alert('Please enter a valid URL');
-
-    const extractBtn = urlInput.parentElement.querySelector('.connector-extract-btn');
-    if (extractBtn) {
-        extractBtn.disabled = true;
-        extractBtn.textContent = '...';
-    }
-
-    try {
-        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-        const res = await fetch('/.netlify/functions/extract-social-info', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
-            body: JSON.stringify({ url, platform: platformType })
-        });
-        const data = await res.json();
-        if (data.success) {
-            const extracted = { ...data.channel, platform: platformType, url, verified: true };
-            stagedPlatforms[platformType] = extracted;
-            currentExtractedPlatform = extracted;
-            renderQuickPreview(extracted);
-        } else {
-            alert('Extraction failed: ' + data.message);
-        }
-    } catch (err) {
-        console.error(err);
-    } finally {
-        if (extractBtn) {
-            extractBtn.disabled = false;
-            extractBtn.textContent = 'Scan';
-        }
-    }
-}
-
-function renderQuickPreview(p) {
-    const preview = document.getElementById('quickPreview');
-    if (!preview) return;
-    preview.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
-            <img src="${p.thumbnail}" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid #ffd700;">
-            <div style="flex: 1;">
-                <div style="font-weight: 800; font-size: 0.9rem; color: #fff;">${p.title}</div>
-                <div style="font-size: 0.7rem; color: #71717a; font-weight: 700;">
-                    ${formatCount(p.subCount)} Followers
+    let html = '<div class="schedule-mini-grid">';
+    approvedMissions.forEach(m => {
+        const slots = m.slots || [];
+        slots.forEach(s => {
+            html += `
+                <div class="schedule-item-row">
+                    <div class="sch-day">${s.day}</div>
+                    <div class="sch-time">${s.start} - ${s.end}</div>
+                    <div class="sch-target">@${m.streamer} ↔ @${m.hoster}</div>
                 </div>
-            </div>
-            <div style="background: #22c55e; color: #fff; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800;">   
-                ✓ Verified
-            </div>
-        </div>
-    `;
-}
-
-async function confirmProfileChannelAdd() {
-    const platforms = Object.values(stagedPlatforms);
-    if (platforms.length === 0) return alert('Extract data first');
-
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    const submitBtn = document.querySelector('#quickConnectorModal .primary-gold-btn');
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'INITIALIZING...';
-    }
-
-    let existingChannel = null;
-    if (currentEditingChannelId) {
-        existingChannel = ownedChannelsData.find(c => c.id === currentEditingChannelId);
-    }
-
-    const channelData = {
-        id: existingChannel ? existingChannel.id : null,
-        name: existingChannel ? existingChannel.name : (platforms[0].title || "New Node"),
-        price: existingChannel ? existingChannel.price : 25, 
-        duration: existingChannel ? existingChannel.duration : 1,
-        unit: existingChannel ? existingChannel.unit : 'hour',
-        platforms: platforms,
-        slots: existingChannel ? existingChannel.slots : []
-    };
-
-    try {
-        const res = await fetch('/.netlify/functions/save-channel', {
-            method: 'POST',
-            headers: { 
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${auth.token}`
-            },
-            body: JSON.stringify(channelData)
+            `;
         });
-        const data = await res.json();
-        if (data.success) {
-            window.location.reload();
-        } else {
-            alert('Sync failed: ' + data.message);
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Initialize Node';
-            }
-        }
-    } catch (err) {
-        console.error(err);
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Initialize Node';
-        }
+    });
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function renderPartners(missions) {
+    const container = document.getElementById('modalPartnerList');
+    if (!container) return;
+
+    const partners = new Set();
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    const myName = auth?.user?.username;
+
+    missions.forEach(m => {
+        if (m.streamer !== myName) partners.add(m.streamer);
+        if (m.hoster !== myName) partners.add(m.hoster);
+    });
+
+    if (partners.size === 0) {
+        container.innerHTML = '<div class="no-channels-msg" style="padding: 2rem;">No active partners linked.</div>';
+        return;
     }
+
+    container.innerHTML = '';
+    partners.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'partner-row';
+        div.onclick = () => window.showUserDossier(p);
+        div.innerHTML = `
+            <div class="partner-pfp">
+                <img src="https://ui-avatars.com/api/?name=${p}&background=000&color=ffd700" alt="${p}">
+            </div>
+            <div class="partner-name">@${p}</div>
+            <div class="partner-link">View Intel →</div>
+        `;
+        container.appendChild(div);
+    });
 }
 
-function handleFBMagicPaste(event) {
-    const zone = document.getElementById('fbSyncZone');
-    if (!zone) return;
-    zone.classList.add('syncing');
-    
-    const text = (event.clipboardData || window.clipboardData).getData('text');
-    
-    setTimeout(() => {
-        try {
-            const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-            const followIdx = lines.findIndex(l => l.toLowerCase().match(/([0-9.,KMB]+)\s+(followers|suivis|abonnés)/i));
-
-            let followerCount = 0;
-            let title = "Facebook User";
-
-            if (followIdx !== -1) {
-                const match = lines[followIdx].match(/([0-9.,KMB]+)/i);
-                followerCount = match ? parseAbbreviatedNumber(match[1]) : 0;
-                if (followIdx > 0) title = lines[followIdx - 1];
-            }
-            title = title.replace(/Profile photo of /i, "");
-
-            const fbLinkInput = document.getElementById('fbLinkInput');
-            const targetUrl = (fbLinkInput && fbLinkInput.value) || "https://facebook.com";
-
-            const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-            const userPfp = auth?.user?.avatarUrl || "https://www.facebook.com/favicon.ico";
-
-            const extracted = {
-                title: title,
-                subCount: followerCount,
-                thumbnail: userPfp,
-                platform: 'facebook',
-                url: targetUrl,
-                verified: true
-            };
-
-            stagedPlatforms['facebook'] = extracted;
-            currentExtractedPlatform = extracted;
-            renderQuickPreview(extracted);
-        } catch (err) {
-            console.error(err);
-            alert("Neural sync failed.");
-        } finally {
-            zone.classList.remove('syncing');
-            const magicPasteEl = document.getElementById('fbMagicPaste');
-            if (magicPasteEl) magicPasteEl.value = '';
-        }
-    }, 800);
+function openBookingsModal() { document.getElementById('bookingsModal').classList.add('active'); }
+function openMissionsModal() { document.getElementById('missionsModal').classList.add('active'); }
+function openEditProfileModal() { 
+    document.getElementById('editProfileModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
 }
-
-function parseAbbreviatedNumber(str) {
-    let num = parseFloat(str.replace(/,/g, ''));
-    if (str.toUpperCase().includes('K')) num *= 1000;
-    if (str.toUpperCase().includes('M')) num *= 1000000;
-    if (str.toUpperCase().includes('B')) num *= 1000000000;
-    return Math.floor(num);
-}
-
-function closeModal(id) {
-    const modal = document.getElementById(id);
-    if (modal) modal.classList.remove('active');
-    document.body.style.overflow = '';
+function openChannelsModal() { 
+    document.getElementById('channelsModal').classList.add('active');
+    const modalList = document.getElementById('modalChannelsList');
+    const mainList = document.getElementById('ownedChannelsList');
+    if (modalList && mainList) modalList.innerHTML = mainList.innerHTML;
 }
 
 function renderOwnedChannels(channels) {
@@ -430,13 +235,12 @@ async function deleteChannel(channelId) {
     window.showNeuralDialog("Infrastructure Purge", "Delete this channel? This cannot be undone.", "confirm", async () => {
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         try {
-            const response = await fetch('/.netlify/functions/save-channel', {
+            await fetch('/.netlify/functions/save-channel', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
                 body: JSON.stringify({ id: channelId, delete: true })
             });
-            const data = await response.json();
-            if (data.success) window.location.reload();
+            window.location.reload();
         } catch (err) { console.error(err); }
     });
 }
@@ -451,104 +255,56 @@ function formatCount(num) {
 function logout() { window.showNeuralDialog("Session Termination", "Log out and close link?", "confirm", () => { localStorage.removeItem('maurinex_auth'); window.location.href = '/'; }); }
 function deleteAccount() { window.showNeuralDialog("CRITICAL ALERT", "Purge account permanently?", "confirm", () => { localStorage.removeItem('maurinex_auth'); window.location.href = '/'; }); }
 
-// Global Exports
+async function handleAvatarSelection(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (file.size > 500000) return window.showNeuralToast("Error", "Image too large", "error");
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+        currentBase64Avatar = e.target.result;
+        await saveProfile();
+    };
+    reader.readAsDataURL(file);
+}
+
+async function saveProfile() {
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+  const newName = document.getElementById('editUsername').value;
+  const newEmail = document.getElementById('editEmail').value;
+  try {
+    const response = await fetch('/.netlify/functions/update-profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+      body: JSON.stringify({ username: newName, email: newEmail, avatarUrl: currentBase64Avatar })
+    });
+    const data = await response.json();
+    if (data.success) {
+      auth.user = data.user;
+      localStorage.setItem('maurinex_auth', JSON.stringify(auth));
+      closeModal('editProfileModal');
+      window.location.reload();
+    }
+  } catch (err) { console.error(err); }
+}
+
+function switchTab(tabId) {
+    document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+        const clickAttr = item.getAttribute('onclick') || "";
+        item.classList.toggle('active', clickAttr.includes(`'${tabId}'`));
+    });
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.toggle('active', content.id === `${tabId}Tab`);
+    });
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+}
+
 window.switchTab = switchTab;
 window.openQuickConnector = openQuickConnector;
-window.saveProfile = saveProfile;
 window.logout = logout;
 window.deleteAccount = deleteAccount;
 window.handleAvatarSelection = handleAvatarSelection;
-window.confirmProfileChannelAdd = confirmProfileChannelAdd;
-window.switchQuickTab = switchQuickTab;
-window.quickExtract = quickExtract;
-window.handleFBMagicPaste = handleFBMagicPaste;
 window.closeModal = closeModal;
-
-function initPerformanceChart() {
-    const ctx = document.getElementById('performanceChart');
-    if (!ctx) return;
-
-    // Standard high-end studio theme for charts
-    const chartTheme = {
-        accent: '#ffd700',
-        accentDim: 'rgba(255, 215, 0, 0.1)',
-        grid: 'rgba(255, 255, 255, 0.05)',
-        text: '#888'
-    };
-
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-            datasets: [{
-                label: 'Network Reach',
-                data: [12, 19, 15, 25, 22, 30],
-                borderColor: chartTheme.accent,
-                backgroundColor: chartTheme.accentDim,
-                fill: true,
-                tension: 0.4,
-                borderWidth: 3,
-                pointRadius: 0,
-                pointHoverRadius: 6,
-                pointHoverBackgroundColor: '#fff',
-                pointHoverBorderColor: chartTheme.accent,
-                pointHoverBorderWidth: 3
-            }, {
-                label: 'Uptime Integrity',
-                data: [98, 99, 97, 100, 99, 100],
-                borderColor: '#3ea6ff',
-                backgroundColor: 'rgba(62, 166, 255, 0.05)',
-                fill: false,
-                tension: 0.4,
-                borderWidth: 2,
-                borderDash: [5, 5],
-                pointRadius: 0,
-                yAxisID: 'y1'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: {
-                intersect: false,
-                mode: 'index',
-            },
-            plugins: {
-                legend: {
-                    display: true,
-                    position: 'top',
-                    align: 'end',
-                    labels: {
-                        color: chartTheme.text,
-                        boxWidth: 12,
-                        usePointStyle: true,
-                        font: { size: 10, weight: '800' }
-                    }
-                },
-                tooltip: {
-                    backgroundColor: 'rgba(0,0,0,0.9)',
-                    titleFont: { size: 12, weight: '900' },
-                    padding: 12,
-                    cornerRadius: 8,
-                    borderColor: 'rgba(255,215,0,0.2)',
-                    borderWidth: 1
-                }
-            },
-            scales: {
-                x: {
-                    grid: { display: false },
-                    ticks: { color: chartTheme.text, font: { size: 10 } }
-                },
-                y: {
-                    grid: { color: chartTheme.grid },
-                    ticks: { color: chartTheme.text, font: { size: 10 } }
-                },
-                y1: {
-                    position: 'right',
-                    grid: { display: false },
-                    ticks: { display: false }
-                }
-            }
-        }
-    });
-}

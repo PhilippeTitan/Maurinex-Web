@@ -101,7 +101,7 @@ exports.handler = async (event) => {
     const p = profRes.rows[0] || {};
 
     // 6. Generate Session Token
-    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '24h' });
+    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '30d' });
 
     return {
       statusCode: 200,

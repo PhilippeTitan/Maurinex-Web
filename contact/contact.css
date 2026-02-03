@@ -214,24 +214,28 @@ main {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
+  html:has(body.page-contact),
   body.page-contact {
     overflow: hidden !important;
-    height: 100vh !important;
+    height: 100% !important;
+    position: fixed; /* Force fix to prevent any bounce or scroll */
+    width: 100%;
   }
 
   main {
     padding: 0 !important;
-    height: calc(100vh - 140px); /* 65px Header + 75px Bottom Nav */
+    height: calc(100dvh - 140px); /* 65px Header + 75px Bottom Nav */
     margin-top: 65px; /* Offset for sticky header */
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* Align to top instead of center */
+    padding-top: 0 !important; /* Touch the header */
     justify-content: center;
     overflow: hidden;
   }
 
   .hub-card {
-    max-width: 290px; /* Reduced from 320px */
-    max-height: 95%; /* Prevents clipping on very short phones */
+    max-width: 310px; /* Increased from 290px */
+    max-height: 90%; /* Tightened max-height */
     display: flex;
     flex-direction: column;
     height: auto;
@@ -248,70 +252,70 @@ main {
   .hub-info {
     border-right: none;
     border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-    padding: 1rem 0.7rem; /* Further tightened padding */
+    padding: 1.1rem 0.8rem; /* Slightly more breathing room */
     flex-shrink: 0;
   }
 
   .hub-social-sidebar .main-brand-logo {
-    max-width: 70px; /* Further shrunk from 80px */
-    margin-bottom: 0.6rem;
+    max-width: 75px; /* Scaled up from 70px */
+    margin-bottom: 0.7rem;
   }
 
   .hub-social-sidebar h3 {
-    font-size: 0.95rem; /* Further shrunk from 1rem */
-    margin-bottom: 0.6rem;
+    font-size: 1rem; /* Scaled up from 0.95rem */
+    margin-bottom: 0.7rem;
   }
 
   .social-btn {
-    width: 60px; /* Further shrunk from 65px */
-    height: 60px;
-    padding: 0.5rem;
-    border-radius: 10px;
-    gap: 0.3rem;
+    width: 64px; /* Scaled up from 60px */
+    height: 64px;
+    padding: 0.55rem;
+    border-radius: 11px;
+    gap: 0.35rem;
   }
 
   .social-btn .social-icon svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
 
   .social-label {
-    font-size: 0.45rem;
+    font-size: 0.48rem;
   }
 
   .contact-lead-bottom {
-    margin-top: 0.8rem;
-    font-size: 0.55rem;
+    margin-top: 1rem;
+    font-size: 0.58rem;
   }
 
   .hub-form-wrapper {
-    padding: 1rem 0.8rem; /* Further tightened padding */
+    padding: 1.1rem 0.9rem 0.5rem 0.9rem; /* Slightly more padding */
   }
 
   .modal-header h2 {
-    font-size: 1rem;
-    margin-bottom: 0.15rem;
+    font-size: 1.05rem;
+    margin-bottom: 0.18rem;
   }
 
   .modal-header p {
-    font-size: 0.65rem;
-    margin-bottom: 0.8rem;
+    font-size: 0.68rem;
+    margin-bottom: 0.9rem;
   }
 
   .form-group {
-    margin-bottom: 0.5rem; /* Further tightened */
+    margin-bottom: 0.55rem;
   }
 
   .form-input, .form-textarea {
-    padding: 0.8rem 0.6rem 0.4rem 0.6rem;
-    font-size: 0.75rem;
-    border-radius: 6px;
+    padding: 0.85rem 0.65rem 0.45rem 0.65rem;
+    font-size: 0.78rem;
+    border-radius: 7px;
   }
 
   .form-label {
-    left: 0.6rem;
-    top: 0.6rem;
-    font-size: 0.65rem;
+    left: 0.65rem;
+    top: 0.65rem;
+    font-size: 0.68rem;
   }
 
   /* Mobile floating adjustment */
@@ -319,17 +323,17 @@ main {
   .form-input:not(:placeholder-shown) ~ .form-label,
   .form-textarea:focus ~ .form-label,
   .form-textarea:not(:placeholder-shown) ~ .form-label {
-    top: 0.1rem;
-    font-size: 0.45rem;
+    top: 0.12rem;
+    font-size: 0.48rem;
   }
 
   .form-textarea {
-    min-height: 60px; /* Even more compact */
+    min-height: 65px; /* Slightly taller */
   }
 
   .submit-btn {
-    padding: 0.6rem;
-    font-size: 0.75rem;
-    border-radius: 6px;
+    padding: 0.65rem;
+    font-size: 0.78rem;
+    border-radius: 7px;
   }
 }

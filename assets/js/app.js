@@ -1095,6 +1095,14 @@
     const messagesSelector = document.getElementById('messagesSelector');
     const supportSelector = document.getElementById('supportSelector');
     
+    // Globally Inject Hexagonal 'H' Logo
+    const brandContainer = document.querySelector('.site-header .brand');
+    if (brandContainer) {
+        brandContainer.innerHTML = `
+            <div class="brand-hex" onclick="window.location.href='/'"></div>
+        `;
+    }
+
     if (auth.isLoggedIn && accountToggle) {
       // 1. Display User PFP or Initial
       const user = auth.user || {};
@@ -1105,20 +1113,44 @@
         accountToggle.innerHTML = `<div class="account-avatar user-initial-avatar">${initial}</div>`;
       }
 
-      // 2. Disable/Replace standalone Lang Switcher with Golden Cart
+      // 2. Replace standalone Lang Switcher with Golden Cart (Always)
       if (langSelector) {
-          langSelector.className = 'services-selector'; // Reverted to standard size
+          langSelector.className = 'services-selector';
           langSelector.id = 'servicesSelector';
+          langSelector.style.display = 'flex';
           langSelector.innerHTML = `
-            <button id="servicesToggle" aria-label="View Services">
+            <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
                 </svg>
                 <div class="cart-badge" style="display: none;">0</div>
             </button>
           `;
-          // Trigger cart UI sync
           if (window.cart && window.dispatchEvent) window.dispatchEvent(new Event('cartUpdated'));
+      }
+    } else {
+      // NOT LOGGED IN: Restore Default Profile Icon
+      if (accountToggle) {
+          accountToggle.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+            </svg>
+          `;
+      }
+      // ALSO SHOW GOLDEN CART FOR GUESTS
+      if (langSelector || document.getElementById('servicesSelector')) {
+          const target = langSelector || document.getElementById('servicesSelector');
+          target.className = 'services-selector';
+          target.id = 'servicesSelector';
+          target.style.display = 'flex';
+          target.innerHTML = `
+            <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+                <div class="cart-badge" style="display: none;">0</div>
+            </button>
+          `;
       }
     }
   }
@@ -1129,13 +1161,7 @@
   window.handleAccountNavigation = function(e) {
     if (e) e.stopPropagation();
     
-    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
-    if (!auth.isLoggedIn || !auth.token) {
-        window.location.href = '/login/';
-        return;
-    }
-
-    // Always re-inject to ensure language states and dynamic data are fresh
+    // Always show dropdown - guests use it for Language switching
     injectAccountDropdown();
     
     const dd = document.getElementById('accountDropdown');
@@ -1155,6 +1181,9 @@
     const old = document.getElementById('accountDropdown');
     if (old) old.remove();
     
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+    const isLoggedIn = auth.isLoggedIn && auth.token;
+
     const currentLang = (document.documentElement.lang || 'fr').toLowerCase();
     const allLangs = [
         { code: 'en', label: 'EN' },
@@ -1168,19 +1197,35 @@
     const dd = document.createElement('div');
     dd.id = 'accountDropdown';
     dd.className = 'messages-dropdown account-dropdown'; // Reuse dropdown styling
-    dd.innerHTML = `
+    
+    let content = `
         <div class="dropdown-header"><h4>Command Center</h4></div>
         <div class="dropdown-list">
+    `;
+
+    if (isLoggedIn) {
+        content += `
             <div class="dropdown-item" style="display:flex; justify-content:space-between; align-items:center; cursor:default;">
                 <div style="display:flex; align-items:center; gap:0.75rem; cursor:pointer; flex:1;" onclick="window.location.href='/profile/'">
                     <div class="item-avatar">👤</div>
                     <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
                 </div>
-                <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/'; event.stopPropagation();" 
-                        style="background:rgba(255,75,75,0.15); color:#ff4b4b; border:1px solid #ff4b4b; padding:0.35rem 0.7rem; border-radius:6px; font-size:0.6rem; font-weight:900; text-transform:uppercase; cursor:pointer; letter-spacing:0.5px; transition:0.2s; white-space:nowrap;">
+                <button class="logout-btn-dropdown" onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/'; event.stopPropagation();" 
+                        style="background:rgba(255,75,75,0.15); color:#ff4b4b; border:1px solid #ff4b4b; padding:0.35rem 0.7rem; border-radius:6px; font-size:0.6rem; font-weight:900; text-transform:uppercase; cursor:pointer; letter-spacing:0.5px; transition:0.3s; white-space:nowrap;">
                     Logout
                 </button>
             </div>
+        `;
+    } else {
+        content += `
+            <div class="dropdown-item" onclick="window.location.href='/login/'">
+                <div class="item-avatar">🔑</div>
+                <div class="item-info"><div class="item-title">Log In / Sign Up</div><div class="item-meta">Establish Neural Link</div></div>
+            </div>
+        `;
+    }
+
+    content += `
             <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
             
             <!-- Language Switcher Section -->
@@ -1196,9 +1241,11 @@
                     </button>
                 `).join('')}
             </div>
+    `;
 
+    if (isLoggedIn) {
+        content += `
             <div class="dropdown-divider" style="height:1px; background:var(--studio-border); margin:0.5rem 0;"></div>
-            
             <div class="dropdown-item" onclick="window.location.href='/social-assistance/Streamer/'">
                 <div class="item-avatar">🎬</div>
                 <div class="item-info"><div class="item-title">Streamer Portal</div><div class="item-meta">Manage your missions</div></div>
@@ -1211,8 +1258,11 @@
                 <div class="item-avatar">🛡️</div>
                 <div class="item-info"><div class="item-title">Manager Hub</div><div class="item-meta">Operations Manual</div></div>
             </div>
-        </div>
-    `;
+        `;
+    }
+
+    content += `</div>`;
+    dd.innerHTML = content;
     container.appendChild(dd);
   }
 

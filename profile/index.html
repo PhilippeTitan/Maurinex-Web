@@ -28,7 +28,7 @@
             <span class="mobile-nav-label">You</span>
         </a></div>
 
-    <!-- GLOBAL HEADER (Sticky) -->
+    <!-- GLOBAL HEADER (Fixed) -->
     <nav class="site-header">
         <div class="support-selector" id="supportSelector">
             <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
@@ -45,18 +45,17 @@
             <span class="logo" data-i18n="nav.brand">Maurinex</span>
         </div>
         
-        <div class="header-selectors">
-            <div class="lang-selector" id="langSelector">
-                <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-                <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-                    <button data-lang="fr"><span>FR</span></button>
-                    <button data-lang="en"><span>EN</span></button>
-                    <button data-lang="es"><span>ES</span></button>
-                </div>
-            </div>
-
-            <div class="messages-selector" id="messagesSelector">
-                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
+            <div class="header-selectors">
+              <div class="services-selector" id="servicesSelector">
+                <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
+                </button>
+              </div>
+        
+              <div class="messages-selector" id="messagesSelector">                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
                     </svg>
@@ -122,7 +121,7 @@
         <main class="main-content">
             <div class="content-wrapper">
                 
-                <!-- NEW: Instagram-style Header -->
+                <!-- Instagram-style Header -->
                 <div class="profile-insta-header">
                     <div class="profile-header-main">
                         <div class="profile-avatar-zone">
@@ -139,7 +138,7 @@
                                 <span class="stat-num" id="instaStatMissions">0</span>
                                 <span class="stat-label">Missions</span>
                             </div>
-                            <div class="insta-stat" onclick="switchTab('channels')" style="cursor: pointer;">
+                            <div class="insta-stat" onclick="switchTab('channels')">
                                 <span class="stat-num" id="instaStatChannels">0</span>
                                 <span class="stat-label">Channels</span>
                             </div>
@@ -160,9 +159,9 @@
                 <section id="overviewTab" class="tab-content active">
                     <div class="analytics-row">
                         <div class="analytics-card studio-card">
-                            <div class="analytics-header" style="margin-bottom: 1.5rem;">
+                            <div class="analytics-header analytics-header-compact">
                                 <h2 class="section-title">Neural Schedule</h2>
-                                <p style="font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 1px;">Active Time Windows</p>
+                                <p class="sch-telemetry-label">Active Time Windows</p>
                             </div>
                             <div id="scheduleContainer" class="schedule-grid-view">
                                 <!-- Calendar/Schedule logic injected here -->
@@ -187,48 +186,11 @@
                     <div class="section-header">
                         <h2 class="section-title">System Configuration</h2>
                     </div>
-                    <div style="padding: 2rem; text-align: center; color: #555;">Use 'Edit Profile' in the header to modify your neural identity.</div>
+                    <div class="no-mission-directive">Use 'Edit Profile' in the header to modify your neural identity.</div>
                 </section>
 
             </div>
         </main>
-    </div>
-
-    <!-- MODAL: Edit Profile -->
-    <div id="editProfileModal" class="modal-overlay">
-        <div class="modal-card studio-card" style="max-width: 500px;">
-            <button class="modal-close" onclick="closeModal('editProfileModal')">×</button>
-            <div class="setup-header">
-                <span class="step-indicator">Neural Settings</span>
-                <h2>Modify Identity</h2>
-            </div>
-            
-            <form class="edit-form" onsubmit="event.preventDefault()">
-                <!-- Avatar Section -->
-                <div class="avatar-upload-section" style="display: flex; justify-content: center; margin-bottom: 2rem;">
-                    <div id="settingsAvatarPreview" class="avatar-hexagon-wrapper avatar-preview-wrapper" onclick="document.getElementById('avatarInput').click()" style="cursor: pointer; position: relative;">
-                        <div class="avatar-hexagon">M</div>
-                        <div class="avatar-upload-plus">+</div>
-                        <div class="avatar-edit-badge">✏️</div>
-                        <input type="file" id="avatarInput" hidden accept="image/*" onchange="handleAvatarSelection(event)">
-                    </div>
-                </div>
-
-                <div class="form-grid" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
-                    <div class="form-group" style="position: relative;">
-                        <input type="text" id="editUsername" class="form-input" placeholder=" " required>
-                        <label class="form-label">Display ID</label>
-                    </div>
-                    <div class="form-group" style="position: relative;">
-                        <input type="email" id="editEmail" class="form-input" placeholder=" " required>
-                        <label class="form-label">Comm Uplink</label>
-                    </div>
-                </div>
-
-                <button type="button" class="primary-gold-btn" onclick="saveProfile()" style="margin-top: 0;">SYNCHRONIZE PROFILE</button>
-                <p class="auto-save-hint" style="text-align: center; margin-top: 1rem; opacity: 0.5;">Identity will be updated across all nodes.</p>
-            </form>
-        </div>
     </div>
 
     <!-- MODAL: Bookings (Partners) -->
@@ -240,7 +202,7 @@
                 <h2>Active Partners</h2>
             </div>
             <div class="partner-list" id="modalPartnerList">
-                <div class="no-channels-msg" style="padding: 2rem;">Searching for active deals...</div>
+                <div class="no-channels-msg no-partners-linked">Searching for active deals...</div>
             </div>
         </div>
     </div>
@@ -253,7 +215,7 @@
                 <span class="step-indicator">Protocol</span>
                 <h2>Mission Status</h2>
             </div>
-            <div style="padding: 2rem; text-align: center; color: #555;">No active mission directives.</div>
+            <div class="no-mission-directive">No active mission directives.</div>
         </div>
     </div>
 
@@ -268,7 +230,7 @@
             <div class="channels-grid-studio" id="modalChannelsList">
                 <!-- Row based node display -->
             </div>
-            <button class="action-btn-mini gold" style="margin-top: 1.5rem; width: 100%;" onclick="openQuickConnector()">+ LINK NEW NODE</button>
+            <button class="action-btn-mini gold btn-link-node" onclick="openQuickConnector()">+ LINK NEW NODE</button>
         </div>
     </div>
 
@@ -276,7 +238,6 @@
     <div id="quickConnectorModal" class="modal-overlay">
         <div class="modal-card studio-card connector-modal">
             <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
-            
             <div class="setup-header">
                 <span class="step-indicator">Infrastructure Link</span>
                 <h2>Connect Platform</h2>
@@ -315,9 +276,9 @@
 
             <div class="connector-input-section" id="quick-input-facebook">
                 <div class="magic-sync-container">
-                    <input type="text" id="fbLinkInput" class="form-input fb-link-input" placeholder="Facebook Profile URL">
+                    <input type="text" id="fbLinkInput" class="form-input fb-link-input" placeholder="Facebook Profile URL" title="Facebook Profile URL">
                     <div class="magic-sync-zone" id="fbSyncZone">
-                        <textarea class="magic-textarea" id="fbMagicPaste" placeholder="Paste Profile Data (Magic Sync)" onpaste="handleFBMagicPaste(event)"></textarea>
+                        <textarea class="magic-textarea" id="fbMagicPaste" placeholder="Paste Profile Data (Magic Sync)" onpaste="handleFBMagicPaste(event)" title="Magic Sync Paste Zone"></textarea>
                         <p>Paste Profile Data (Magic Sync)</p>
                     </div>
                 </div>
@@ -335,6 +296,42 @@
             </div>
 
             <button class="primary-gold-btn" onclick="confirmProfileChannelAdd()">Initialize Node</button>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Profile -->
+    <div id="editProfileModal" class="modal-overlay">
+        <div class="modal-card studio-card modal-card-identity">
+            <button class="modal-close" onclick="closeModal('editProfileModal')">×</button>
+            <div class="setup-header">
+                <h2>Modify Identity</h2>
+            </div>
+            
+            <form class="edit-form" onsubmit="event.preventDefault()">
+                <!-- Avatar Section -->
+                <div class="avatar-upload-trigger">
+                    <div id="settingsAvatarPreview" class="avatar-hexagon-wrapper avatar-preview-wrapper avatar-preview-interactive" onclick="document.getElementById('avatarInput').click()">
+                        <div class="avatar-hexagon">M</div>
+                        <div class="avatar-upload-plus">+</div>
+                        <div class="avatar-edit-badge">✏️</div>
+                        <input type="file" id="avatarInput" hidden accept="image/*" onchange="handleAvatarSelection(event)" title="Avatar Image Upload">
+                    </div>
+                </div>
+
+                <div class="form-group-stack">
+                    <div class="form-group">
+                        <input type="text" id="editUsername" class="form-input" placeholder=" " required title="Edit Display Name">
+                        <label for="editUsername" class="form-label">Display ID</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="editEmail" class="form-input" placeholder=" " required title="Edit Communication Email">
+                        <label for="editEmail" class="form-label">Comm Uplink</label>
+                    </div>
+                </div>
+
+                <button type="button" class="primary-gold-btn btn-sync-profile" onclick="saveProfile()">SYNCHRONIZE PROFILE</button>
+                <p class="auto-save-hint auto-save-footer">Identity will be updated across all nodes.</p>
+            </form>
         </div>
     </div>
 

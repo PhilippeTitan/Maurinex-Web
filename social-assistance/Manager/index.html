@@ -62,18 +62,17 @@
             <span class="logo" data-i18n="nav.brand">Maurinex Core</span>
         </div>
         
-        <div class="header-selectors">
-            <div class="lang-selector" id="langSelector">
-                <button id="langToggle" aria-haspopup="true" aria-expanded="false"><span>FR</span></button>
-                <div id="langDropdown" class="lang-dropdown" aria-hidden="true">
-                    <button data-lang="fr"><span>FR</span></button>
-                    <button data-lang="en"><span>EN</span></button>
-                    <button data-lang="es"><span>ES</span></button>
-                </div>
-            </div>
-
-            <div class="messages-selector" id="messagesSelector">
-                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
+            <div class="header-selectors">
+              <div class="services-selector" id="servicesSelector">
+                <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
+                </button>
+              </div>
+        
+              <div class="messages-selector" id="messagesSelector">                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
                     </svg>

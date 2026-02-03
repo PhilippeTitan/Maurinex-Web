@@ -107,6 +107,15 @@ exports.handler = async (event) => {
 
   } catch (error) {
     console.error('Get My Missions Error:', error);
+    
+    if (error.name === 'TokenExpiredError') {
+        return {
+            statusCode: 401,
+            headers,
+            body: JSON.stringify({ success: false, message: 'Neural link expired. Please re-authenticate.' })
+        };
+    }
+
     return {
       statusCode: 500,
       headers,

@@ -43,7 +43,7 @@ body {
 
 /* Slide to left when active */
 body.view-social-active #appMain {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
 }
 
 /* INDEPENDENT SCROLL VIEWS */
