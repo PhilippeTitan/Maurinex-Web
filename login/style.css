@@ -715,12 +715,3 @@ main {
     opacity: 1;
   }
 }
-
-/* Close modal helper */
-window.closeModal = function(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-};
