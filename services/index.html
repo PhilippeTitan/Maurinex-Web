@@ -102,8 +102,19 @@
   <main>
     <h1 class="visually-hidden">Maurinex Services</h1>
     
-    <!-- Unified Carousel -->
+    <!-- Category Bar (Mobile Only) -->
+    <div class="category-bar" id="categoryBar">
+      <button class="cat-btn active" data-category="all" data-i18n="cat.all">All</button>
+      <button class="cat-btn" data-category="creative" data-i18n="cat.creative">Creative</button>
+      <button class="cat-btn" data-category="tech" data-i18n="cat.tech">Tech</button>
+      <button class="cat-btn" data-category="event" data-i18n="cat.event">Event</button>
+    </div>
+
+    <!-- Desktop Carousel -->
     <div class="cards-container"></div>
+
+    <!-- Mobile Bento Grid -->
+    <div class="services-bento-grid" id="mobileGrid"></div>
   </main>
 
   <aside class="detail-panel" id="detailPanel" aria-hidden="true">

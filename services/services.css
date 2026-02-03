@@ -888,38 +888,125 @@
     /* --- MOBILE RESPONSIVE OVERHAUL --- */
     @media (max-width: 600px) {
       body.page-services {
-        overflow: hidden !important; /* Lock background like desktop */
-        height: 100vh !important;
+        overflow-y: auto !important;
+        height: auto !important;
       }
 
       main {
         padding: 0 !important;
-        justify-content: center !important;
-        align-items: center !important;
+        padding-top: 65px !important; /* ONLY CLEAR HEADER */
+        justify-content: flex-start !important;
+        align-items: stretch !important;
       }
 
-      /* Category Bar & Bento Grid Disabled */
-      .category-bar, .services-bento-grid { display: none !important; }
-
-      .cards-container { 
-        display: flex !important;
-        transform: scale(0.7) translateY(0); /* Zoomed out carousel for mobile */
+      /* Category Bar Styling */
+      .category-bar {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+        scrollbar-width: none;
+        position: sticky;
+        top: 65px; /* Snap directly under header */
+        z-index: 1000;
+        background: transparent;
+        backdrop-filter: none;
+        border-bottom: none;
       }
 
-      .service-card {
-        width: 90% !important;
-        height: 480px !important;
-        padding: 2rem !important;
+      .cat-btn {
+        padding: 0.5rem 1.2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #888;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: 0.3s;
       }
 
-      /* Bottom Sheet Details (Kept for modal popup) */
+      .cat-btn.active {
+        background: var(--studio-accent, #ffd700);
+        color: #000;
+        border-color: var(--studio-accent, #ffd700);
+      }
+
+      /* Bento Grid Styling */
+      .services-bento-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        padding: 1rem;
+        width: 100%;
+        margin-top: 1rem;
+      }
+
+      .bento-tile {
+        background: rgba(10, 10, 10, 0.95);
+        border: 1.5px solid rgba(255, 215, 0, 0.15);
+        border-radius: 16px;
+        padding: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.8rem;
+        transition: transform 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bento-icon-hex {
+        width: 44px;
+        height: 50px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      }
+
+      .bento-icon-hex::before {
+        content: '';
+        position: absolute;
+        inset: -100%;
+        background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
+        animation: langRotate 3s linear infinite;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      }
+
+      .bento-icon-hex::after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        background: #0a0a0a;
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      }
+
+      .bento-icon-symbol {
+        position: relative;
+        z-index: 5;
+        font-size: 1.2rem;
+      }
+
+      .bento-title {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Bottom Sheet Details */
       .detail-panel {
         left: 0 !important;
         right: 0 !important;
         top: auto !important;
         bottom: 0 !important;
         width: 100% !important;
-        max-width: none !important;
         height: 85vh !important;
         border-left: none !important;
         border-top: 3px solid #d4850f !important;
@@ -935,6 +1022,7 @@
         transform: translateY(0) !important;
       }
 
+      .cards-container { display: none !important; }
       .mobile-detail-cards { display: none !important; }
     }
 

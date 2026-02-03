@@ -1142,15 +1142,76 @@
     const currentLang = window.getSavedLang() || 'fr';
     console.log("[services.js] Triggering initial render for:", currentLang);
     
-    // Render the main carousel cards (Unified for all devices)
+    // Render the main carousel cards
     renderServiceCards(currentLang);
     
+    // Restore Mobile Bento Grid
+    if (window.matchMedia('(max-width: 600px)').matches) {
+        renderMobileBentoGrid('all', currentLang);
+        initCategoryFilter();
+    }
+
     window.markComponentLoaded('ServicesRendered');
     window.markPageReady(['ServicesInit', 'ServicesRendered']);
   }
 
-  // Removed renderMobileBentoGrid and initCategoryFilter logic
-  
+  function renderMobileBentoGrid(activeCategory = 'all', lang) {
+    const grid = document.getElementById('mobileGrid');
+    if (!grid) return;
+
+    const dets = window.MaurinexTranslations.serviceDetails[lang || window.getSavedLang() || 'fr'];
+    if (!dets) return;
+
+    grid.innerHTML = '';
+    
+    // Filter and Flatten
+    let filteredServices = [];
+    dets.forEach(cat => {
+        const catKey = (cat.title || cat.category_title || '').toLowerCase();
+        const isMatch = activeCategory === 'all' || 
+                        (activeCategory === 'creative' && (catKey.includes('creative') || catKey.includes('identity') || catKey.includes('editing'))) ||
+                        (activeCategory === 'tech' && (catKey.includes('development') || catKey.includes('web') || catKey.includes('infrastructure') || catKey.includes('support'))) ||
+                        (activeCategory === 'event' && (catKey.includes('event') || catKey.includes('streaming') || catKey.includes('module')));
+
+        if (isMatch) {
+            cat.services.forEach(svc => {
+                filteredServices.push({
+                    ...svc,
+                    parentIndex: dets.indexOf(cat),
+                    icon: svc.icon || cat.icon
+                });
+            });
+        }
+    });
+
+    filteredServices.forEach(svc => {
+        const tile = document.createElement('div');
+        tile.className = 'bento-tile';
+        if (svc.badge) tile.innerHTML += `<div class="bento-badge">${svc.badge}</div>`;
+        
+        tile.innerHTML += `
+            <div class="bento-icon-hex">
+                <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
+            </div>
+            <div class="bento-title">${svc.h3 || svc.title}</div>
+        `;
+
+        tile.onclick = () => openDetail(svc.parentIndex);
+        grid.appendChild(tile);
+    });
+  }
+
+  function initCategoryFilter() {
+      const btns = document.querySelectorAll('.cat-btn');
+      btns.forEach(btn => {
+          btn.onclick = () => {
+              btns.forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderMobileBentoGrid(btn.dataset.category);
+          };
+      });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initialRender);
   } else {
