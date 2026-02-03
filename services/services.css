@@ -894,6 +894,7 @@
 
       main {
         padding: 0 !important;
+        padding-top: 125px !important; /* 75px Header + 50px Category Bar */
         justify-content: flex-start !important;
         align-items: stretch !important;
       }
@@ -939,6 +940,7 @@
         gap: 0.75rem;
         padding: 1rem;
         width: 100%;
+        margin-top: 1rem; /* Spacing below sticky category bar */
       }
 
       .bento-tile {
