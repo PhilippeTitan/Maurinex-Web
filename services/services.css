@@ -1030,3 +1030,160 @@
     @keyframes langRotate { to { transform: rotate(360deg); } }
 
     /* Gateway Cards */
+  /* Mobile detail cards styling - Option 3 Compact Inline */
+  .mobile-detail-cards {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .mobile-detail-cards .detail-card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+
+    /* Compact inline styling */
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 0.8rem 1rem !important;
+    margin-bottom: 0.8rem !important;
+    border-left: 3px solid #ff8c00 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove decorative dot on mobile */
+  .mobile-detail-cards .detail-card::before {
+    display: none !important;
+  }
+
+  /* Compact header layout */
+  .mobile-detail-cards .detail-card-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0.6rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  .mobile-detail-cards .detail-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 1rem !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-detail-cards .detail-title-section {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .mobile-detail-cards .detail-card h3 {
+    font-size: 0.9rem !important;
+    margin-bottom: 0.1rem !important;
+    font-weight: 700 !important;
+    color: #ffd700 !important;
+  }
+
+  .mobile-detail-cards .detail-subtitle {
+    font-size: 0.65rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #ff8c00 !important;
+  }
+
+  .mobile-detail-cards .detail-badge {
+    padding: 0.2rem 0.5rem !important;
+    border-radius: 10px !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    align-self: flex-start !important;
+    margin-left: auto !important;
+  }
+
+  /* Compact description */
+  .mobile-detail-cards .detail-card p {
+    color: #d4af37 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+    margin: 0 0 0.6rem 0 !important;
+  }
+
+  /* Inline row for features */
+  .mobile-detail-cards .detail-features {
+    display: flex !important;
+    gap: 0.3rem !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .mobile-detail-cards .detail-tag {
+    background: rgba(255, 215, 0, 0.1) !important;
+    border: 1px solid rgba(212, 133, 15, 0.3) !important;
+    padding: 0.2rem 0.4rem !important;
+    border-radius: 10px !important;
+    color: #ffd700 !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* Compact price box */
+  .mobile-detail-cards .price-box {
+    margin-top: 0.6rem !important;
+    background: rgba(255, 140, 52, 0.08) !important;
+    border-radius: 6px !important;
+    padding: 0.5rem !important;
+    border: 1px solid rgba(255, 140, 52, 0.16) !important;
+  }
+
+  .mobile-detail-cards .price-box .price-range {
+    color: #ff8c00 !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    display: block !important;
+    margin-bottom: 0.3rem !important;
+  }
+
+  .mobile-detail-cards .price-box .price-range:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Flatten nested carousel content */
+  .mobile-detail-cards .nested-carousel {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin-top: 0.6rem !important;
+  }
+
+  .mobile-detail-cards .nested-slide {
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    margin-bottom: 0.6rem !important;
+    width: 100% !important;
+  }
+
+  .mobile-detail-cards .nested-slide h4 {
+    color: #ffa500 !important;
+    font-size: 0.85rem !important;
+    margin: 0.8rem 0 0.3rem 0 !important;
+  }
+
+  .mobile-detail-cards .nested-slide p {
+    font-size: 0.75rem !important;
+    color: #d4af37 !important;
+  }
+
+  /* Hide nested carousel indicators */
+  .mobile-detail-cards .nested-carousel-indicators {
+    display: none !important;
+  }
