@@ -278,6 +278,23 @@
     if (detailTitle) {
       detailTitle.focus();
     }
+
+    // --- DEBUG: Log Positions after panel is active ---
+    setTimeout(() => {
+      const container = document.querySelector('.detail-carousel-indicators');
+      if (container) {
+        const rect = container.getBoundingClientRect();
+        const activeDot = container.querySelector('.dot.active');
+        const dotRect = activeDot ? activeDot.getBoundingClientRect() : null;
+
+        console.log("[DEBUG] INDICATORS SPAWNED:", {
+          container: { top: rect.top, left: rect.left, width: rect.width },
+          activeDot: dotRect ? { top: dotRect.top, left: dotRect.left } : "NOT FOUND"
+        });
+      } else {
+        console.log("[DEBUG] INDICATORS CONTAINER NOT FOUND IN DOM");
+      }
+    }, 600); // Wait for transition
   }
 
   function closeDetail() {
@@ -444,7 +461,71 @@
         });
         detailBody.appendChild(fwrap);
       }
-      
+      if (card.pages && card.pages.length) {
+        const nested = document.createElement('div');
+        nested.className = 'nested-carousel';
+        const sections = [];
+        const introNodes = [];
+        card.pages.forEach(page => {
+          if (page.type === 'h4') {
+            const sec = {
+              nodes: []
+            };
+            const h = document.createElement('h4');
+            h.textContent = page.text;
+            sec.nodes.push(h);
+            sections.push(sec);
+          } else {
+            let el;
+            if (page.type === 'p') {
+              el = document.createElement('p');
+              el.textContent = page.text;
+            } else if (page.type === 'div') {
+              el = document.createElement('div');
+              if (page.class) el.className = page.class;
+              el.textContent = page.text;
+            } else {
+              el = document.createElement('div');
+              el.textContent = page.text || '';
+            }
+            if (sections.length === 0) introNodes.push(el);
+            else sections[sections.length - 1].nodes.push(el);
+          }
+        });
+        if (sections.length > 0) {
+          if (introNodes.length) sections[0].nodes = introNodes.concat(sections[0].nodes);
+        } else {
+          sections.push({
+            nodes: introNodes.length ? introNodes : card.pages.map(p => {
+              const el = document.createElement('div');
+              el.textContent = p.text || '';
+              return el;
+            })
+          });
+        }
+        sections.forEach(sec => {
+          const slideDiv = document.createElement('div');
+          slideDiv.className = 'nested-slide';
+          sec.nodes.forEach(n => slideDiv.appendChild(n));
+          nested.appendChild(slideDiv);
+        });
+        const inds = document.createElement('div');
+        inds.className = 'nested-carousel-indicators';
+        for (let i = 0; i < sections.length; i++) {
+          const d = document.createElement('div');
+          d.className = 'dot';
+          if (i === 0) d.classList.add('active');
+          d.dataset.index = i;
+          inds.appendChild(d);
+        }
+        nested.appendChild(inds);
+        detailBody.appendChild(nested);
+        const pagesCount = Math.max(1, sections.length);
+        art.dataset.nestedCount = pagesCount;
+        art.dataset.nestedIndex = 0;
+        if (pagesCount > 1) art.classList.add('has-nested');
+      }
+
       art.appendChild(detailBody);
 
       // Selected Indicator (Golden Check)
@@ -687,6 +768,11 @@
     if (backdrop) backdrop.onclick = closePriceModal;
   });
 
+  // Re-map the old function name to the new one for compatibility
+  function updateFloatingPrice(priceHtml) {
+    // This is now handled by updatePricingUI which is called from updateDetailVisuals
+  }
+
   function showDetailSlide(i, source = 'key') {
     detailCarouselIndex = (i + detailCarouselCount) % detailCarouselCount;
     updateDetailVisuals();
@@ -694,6 +780,12 @@
       const dt = document.getElementById('detailTitle');
       if (dt) dt.focus();
     }
+    try {
+      const slides = Array.from(document.querySelectorAll('#detailContent .detail-card'));
+      slides.forEach(s => {
+        if (s.classList.contains('has-nested')) showNestedSlide(s, 0);
+      });
+    } catch (err) {}
   }
 
   function nextDetailSlide(source = 'key') {
@@ -789,6 +881,9 @@
     const content = document.getElementById('detailContent');
     if (content) {
       content.appendChild(wrap);
+      console.log("[DEBUG] createIndicators: Appended to #detailContent", wrap.getBoundingClientRect());
+    } else {
+      console.error("[DEBUG] createIndicators: #detailContent not found!");
     }
   }
 
@@ -802,6 +897,15 @@
     dots.forEach(d => {
       const isActive = Number(d.dataset.index) === idx;
       d.classList.toggle('active', isActive);
+
+      if (isActive) {
+        const dotRect = d.getBoundingClientRect();
+        const parentRect = d.parentElement.getBoundingClientRect();
+        console.log("[DEBUG] INDICATORS UPDATED:", {
+          container: { top: parentRect.top, left: parentRect.left, width: parentRect.width },
+          activeDot: { index: idx, top: dotRect.top, left: dotRect.left }
+        });
+      }
     });
   }
   if (detailCloseBottom) {
@@ -832,6 +936,7 @@
     window.renderServiceCards(lang);
     const detailPanel = document.getElementById('detailPanel');
     if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex !== null) {
+      console.log("[applyPageSpecificTranslations] Refreshing detail panel for language '" + lang + "'");
       const detailTitleEl = document.getElementById('detailTitle');
       const detailContentEl = document.getElementById('detailContent');
       const dets = window.MaurinexTranslations.serviceDetails[lang];
@@ -851,41 +956,74 @@
         }
       }
     }
-    
-    // Call mobile specific renderers if on mobile
-    const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+    const isMobileView = window.matchMedia && window.matchMedia('(max-width: 600px)').matches || window.matchMedia('(max-width: 600px)').matches;
     if (isMobileView && window.renderMobileDetailCards) {
+      console.log("[applyPageSpecificTranslations] Mobile view detected, calling renderMobileDetailCards with '" + lang + "'");
       window.renderMobileDetailCards(lang);
-    }
-    if (isMobileView && typeof renderMobileBentoGrid === 'function') {
-      renderMobileBentoGrid('all', lang);
+    } else {
+      console.log("[applyPageSpecificTranslations] Not mobile view or renderMobileDetailCards not available. isMobileView: " + isMobileView);
     }
   };
 
   (function() {
+    let mobileDetailContainer = null;
+    window.detached = {
+      cards: null,
+      cardsParent: null,
+      cardsNext: null,
+      panel: null,
+      panelParent: null,
+      panelNext: null,
+      backdrop: null,
+      backdropParent: null,
+      backdropNext: null
+    };
     let lastRenderedLang = null;
 
     async function renderMobileDetailCards(lang) {
+      console.log("[renderMobileDetailCards] START: Rendering for language '" + lang + "'");
+
+      // STRICT WIDTH CHECK: Ignore body class to avoid touch-laptop false positives
       const isMobile = window.matchMedia('(max-width: 600px)').matches;
+      console.log("[renderMobileDetailCards] isMobile (width-based): " + isMobile);
+
       if (!isMobile) {
+        console.log("[renderMobileDetailCards] Desktop detected. Cleaning up mobile view.");
+        // Remove mobile container if present
         const existingMobile = document.querySelector('.mobile-detail-cards');
         if (existingMobile) existingMobile.remove();
+
+        // Force desktop carousel re-render to ensure it's active
         window.renderServiceCards(lang);
         return;
       }
 
+      // If we are here, we are in Mobile Mode
+
+      // FORCE CLOSE PANEL if active (prevents stuck overlay)
       const panel = document.getElementById('detailPanel');
       if (panel && panel.classList.contains('active')) {
-        window.closeDetail();
+        console.log("[renderMobileDetailCards] Closing stuck detail panel on mobile switch.");
+        window.closeDetail(); // Use the exposed global function if available
       }
 
+      // Check if already rendered to avoid thrashing
       const existing = document.querySelector('.mobile-detail-cards');
-      if (existing && lang === lastRenderedLang) return;
+      if (existing && lang === lastRenderedLang) {
+        console.log("[renderMobileDetailCards] Already rendered for " + lang + ", skipping rebuild.");
+        return;
+      }
+
+      // Teardown existing mobile cards to rebuild
       if (existing) existing.remove();
 
       const dets = window.MaurinexTranslations.serviceDetails[lang];
-      if (!Array.isArray(dets) || dets.length === 0) return;
-      
+      if (!Array.isArray(dets) || dets.length === 0) {
+        console.log("[renderMobileDetailCards] No details available for '" + lang + "', exiting.");
+        return;
+      }
+
+      // Flatten data for mobile list
       const cardsFlat = [];
       dets.forEach(section => {
         if (!section) return;
@@ -899,28 +1037,38 @@
         });
       });
 
+      // Render new mobile container
       const mobileDetailContainer = document.createElement('div');
       mobileDetailContainer.className = 'mobile-detail-cards';
       mobileDetailContainer.style.padding = '1rem';
-      
+
       try {
         mobileDetailContainer.innerHTML = window.renderDetailCardsFromData(cardsFlat);
       } catch (e) {
         mobileDetailContainer.textContent = 'Services unavailable.';
+        console.error("[renderMobileDetailCards] Error rendering mobile cards:", e);
       }
 
       const main = document.querySelector('main') || document.body;
       main.appendChild(mobileDetailContainer);
-      
+
       lastRenderedLang = lang;
+      console.log("[renderMobileDetailCards] END: Rendered mobile view for language '" + lang + "'");
     }
 
+    // Deprecated but kept empty for safety if called externally
+    function teardownMobileDetailCards() {
+      const existing = document.querySelector('.mobile-detail-cards');
+      if (existing) existing.remove();
+      lastRenderedLang = null;
+    }
     let lastWidth = window.innerWidth;
     let resizeTimer;
     window.addEventListener('resize', () => {
       const currentWidth = window.innerWidth;
-      if (currentWidth === lastWidth) return;
+      if (currentWidth === lastWidth) return; // Ignore height-only resizes (like URL bar toggling)
       lastWidth = currentWidth;
+
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         const currentLang = window.getSavedLang() || 'fr';
@@ -932,7 +1080,85 @@
       window.renderMobileDetailCards(currentLang);
     });
     window.renderMobileDetailCards = renderMobileDetailCards;
+    window.teardownMobileDetailCards = teardownMobileDetailCards;
   })();
+
+  // --- Scroll Wheel Navigation ---
+  (function() {
+    let scrollTimeout;
+
+    function handleWheel(e) {
+      // Ignore on mobile
+      if (window.matchMedia('(max-width: 600px)').matches) return;
+
+      const isDetailActive = detailPanel && detailPanel.classList.contains('active');
+
+      // --- STRICT PANEL LOCK ---
+      // If the panel is open, we "FREEZE" everything except the internal text scroll.
+      if (isDetailActive) {
+          const scrollableBody = e.target.closest('.detail-body');
+          if (scrollableBody) {
+              const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
+              if (hasScrollableContent) {
+                  const isAtTop = scrollableBody.scrollTop === 0;
+                  const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
+
+                  // Let it scroll text naturally if not at an edge
+                  if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
+                      return; 
+                  }
+              }
+          }
+          // If we are NOT over text, or we hit the end of the text, FREEZE THE WHEEL
+          e.preventDefault(); 
+          return;
+      }
+
+      // --- MAIN CAROUSEL NAVIGATION (Only if panel is closed) ---
+      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        return;
+      }
+
+      // Prevent whole-page scrolling during carousel navigation
+      e.preventDefault();
+
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        // Final safety check: don't navigate categories if panel opened during timeout
+        if (detailPanel && detailPanel.classList.contains('active')) return;
+
+        if (e.deltaY > 0) nextCard('wheel');
+        else prevCard('wheel');
+      }, 50); 
+    }
+
+    // Attach listener to the whole document with passive:false to allow preventDefault()
+    document.addEventListener('wheel', handleWheel, { passive: false });
+  })();
+
+  // --- Late Script Loader / Initial Render ---
+  function initialRender() {
+    window.markComponentLoaded('ServicesInit');
+    const currentLang = window.getSavedLang() || 'fr';
+    console.log("[services.js] Triggering initial render for:", currentLang);
+
+    // 1. Render the main carousel cards
+    renderServiceCards(currentLang);
+    window.markComponentLoaded('ServicesRendered');
+
+    // 2. Render mobile detail list if needed
+    if (window.renderMobileDetailCards) {
+      window.renderMobileDetailCards(currentLang);
+    }
+    
+    // NEW: Restore Bento Grid
+    if (window.matchMedia('(max-width: 600px)').matches) {
+        renderMobileBentoGrid('all', currentLang);
+        initCategoryFilter();
+    }
+
+    window.markPageReady(['ServicesInit', 'ServicesRendered']);
+  }
 
   function renderMobileBentoGrid(activeCategory = 'all', lang) {
     const grid = document.getElementById('mobileGrid');
@@ -942,9 +1168,11 @@
     const dets = window.MaurinexTranslations.serviceDetails[lang || window.getSavedLang() || 'fr'];
     if (!dets) return;
 
+    // 1. DYNAMICALLY MAP GROUPS FROM DATA
     const groups = {};
     dets.forEach((cat, catIdx) => {
         const rawTitle = (cat.title || cat.category_title || 'Other');
+        // Clean Title for display (e.g. "WEB & APP PACKS" -> "Starter")
         let displayTitle = rawTitle.replace('BUNDLE', '').replace('SUITE', '').replace('PACKS', '').replace('MODULE', '').trim();
         if (displayTitle.includes('WEB & APP')) displayTitle = 'Starter';
         if (displayTitle.includes('TECH SUPPORT')) displayTitle = 'Support';
@@ -962,9 +1190,12 @@
         });
     });
 
+    // 2. RE-RENDER CATEGORY BAR (If "All" view or first load)
     if (activeCategory === 'all' && catBar) {
         const existingCats = Array.from(catBar.querySelectorAll('.cat-btn')).map(b => b.dataset.category);
         const dataCats = Object.keys(groups);
+        
+        // If the buttons don't match data, rebuild
         if (existingCats.length <= 1) {
             catBar.innerHTML = `<button class="cat-btn active" data-category="all">All</button>`;
             dataCats.forEach(catName => {
@@ -974,16 +1205,19 @@
                 btn.textContent = catName;
                 catBar.appendChild(btn);
             });
-            initCategoryFilter();
+            initCategoryFilter(); // Re-bind
         }
     }
 
     grid.innerHTML = '';
+    
+    // 3. RENDER GRID
     Object.keys(groups).forEach(key => {
         const group = groups[key];
         const isMatch = activeCategory === 'all' || activeCategory === key;
         if (!isMatch || group.services.length === 0) return;
 
+        // Add Category Header in Grid (Only in ALL view)
         if (activeCategory === 'all') {
             const header = document.createElement('div');
             header.className = 'bento-category-header';
@@ -992,7 +1226,9 @@
             grid.appendChild(header);
         }
 
+        // Limit to 2 if 'all' is selected
         const displayList = activeCategory === 'all' ? group.services.slice(0, 2) : group.services;
+
         displayList.forEach(svc => {
             const tile = document.createElement('div');
             tile.className = 'bento-tile';
@@ -1002,16 +1238,19 @@
                 badge.textContent = svc.badge;
                 tile.appendChild(badge);
             }
+            
             tile.innerHTML += `
                 <div class="bento-icon-hex">
                     <span class="bento-icon-symbol">${svc.icon || '✨'}</span>
                 </div>
                 <div class="bento-title">${svc.h3 || svc.title}</div>
             `;
+
             tile.onclick = () => openDetail(svc.parentIndex);
             grid.appendChild(tile);
         });
 
+        // Add "See Maur" button if truncated
         if (activeCategory === 'all' && group.services.length > 2) {
             const seeMore = document.createElement('div');
             seeMore.className = 'bento-see-more';
@@ -1035,49 +1274,6 @@
               renderMobileBentoGrid(btn.dataset.category);
           };
       });
-  }
-
-  // --- Scroll Wheel Navigation ---
-  (function() {
-    let scrollTimeout;
-    function handleWheel(e) {
-      if (window.matchMedia('(max-width: 600px)').matches) return;
-      const isDetailActive = detailPanel && detailPanel.classList.contains('active');
-      if (isDetailActive) {
-          const scrollableBody = e.target.closest('.detail-body');
-          if (scrollableBody) {
-              const hasScrollableContent = scrollableBody.scrollHeight > scrollableBody.clientHeight;
-              if (hasScrollableContent) {
-                  const isAtTop = scrollableBody.scrollTop === 0;
-                  const isAtBottom = Math.abs(scrollableBody.scrollHeight - scrollableBody.scrollTop - scrollableBody.clientHeight) < 1;
-                  if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) return; 
-              }
-          }
-          e.preventDefault(); 
-          return;
-      }
-      if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-      e.preventDefault();
-      if (scrollTimeout) clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        if (detailPanel && detailPanel.classList.contains('active')) return;
-        if (e.deltaY > 0) nextCard('wheel');
-        else prevCard('wheel');
-      }, 50); 
-    }
-    document.addEventListener('wheel', handleWheel, { passive: false });
-  })();
-
-  function initialRender() {
-    window.markComponentLoaded('ServicesInit');
-    const currentLang = window.getSavedLang() || 'fr';
-    renderServiceCards(currentLang);
-    if (window.matchMedia('(max-width: 600px)').matches) {
-        renderMobileBentoGrid('all', currentLang);
-        initCategoryFilter();
-    }
-    window.markComponentLoaded('ServicesRendered');
-    window.markPageReady(['ServicesInit', 'ServicesRendered']);
   }
 
   if (document.readyState === 'loading') {
