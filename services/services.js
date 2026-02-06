@@ -20,6 +20,8 @@
   let detailTouchStartX = 0;
   
   let isInitialRenderDone = false;
+  // Store the pricing data for all slides in the current detail view
+  let currentSlideData = [];
 
   function renderServiceCards(forcedLang) {
     if (isInitialRenderDone && !forcedLang) return;
@@ -115,13 +117,33 @@
     if (!data) return;
 
     detailTitle.textContent = data.title;
+    // Store data for dynamic cart updates
+    currentSlideData = data.services || [];
+    
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
+    
+    // Inject Persistent Cart Button into Panel (not content)
+    let cartBtn = document.getElementById('persistentCartBtn');
+    if (!cartBtn) {
+        cartBtn = document.createElement('div');
+        cartBtn.id = 'persistentCartBtn';
+        cartBtn.className = 'hex-cart-btn';
+        cartBtn.innerHTML = `
+            <div class="hex-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </div>
+        `;
+        detailPanel.appendChild(cartBtn);
+    }
     
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
 
-    // CRITICAL: Re-init carousel logic for the internal slides
     initDetailCarouselLogic();
 
     detailPanel.setAttribute('aria-hidden', 'false');
@@ -134,8 +156,13 @@
     if (detailBackdrop) detailBackdrop.classList.remove('active');
     detailPanel.classList.remove('active');
     document.body.style.overflow = '';
+    
+    // Cleanup indicators and cart
     const ind = detailPanel.querySelector('.detail-indicators');
     if(ind) ind.remove();
+    const cart = document.getElementById('persistentCartBtn');
+    if(cart) cart.remove();
+
     openDetailIndex = null;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
     document.removeEventListener('keydown', detailCarouselKeydown);
@@ -151,7 +178,7 @@
     detailCarouselIndex = 0;
 
     createIndicators(detailCarouselCount);
-    updateDetailVisuals();
+    updateDetailVisuals(); // This will also update the cart button
 
     detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, { passive: true });
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
@@ -180,9 +207,6 @@
           `).join('')}
         </div>` : '';
 
-      const priceJson = JSON.stringify(card.priceRanges || []);
-      const titleEscaped = serviceName.replace(/'/g, "\\'");
-
       art.innerHTML = `
         ${badgeHtml}
         <div class="detail-scroll-area">
@@ -200,21 +224,29 @@
             </div>
         </div>
         <div class="detail-fixed-bottom">
-            <div class="hex-cart-btn">
-                <div class="hex-icon" onclick="openPriceSheet('${titleEscaped}', ${priceJson.replace(/"/g, '&quot;')})">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                    </svg>
-                </div>
-            </div>
+            <!-- Indicators will live here via absolute positioning in CSS or JS append -->
             <div class="item-selected-check ${window.cart && window.cart.has(serviceName) ? 'visible' : ''}">✓</div>
         </div>
       `;
       wrap.appendChild(art);
     });
     return wrap.outerHTML;
+  }
+
+  // Update the single persistent cart button based on current slide index
+  function updateCartButton() {
+    const cartBtn = document.getElementById('persistentCartBtn');
+    if (!cartBtn || !currentSlideData[detailCarouselIndex]) return;
+
+    const data = currentSlideData[detailCarouselIndex];
+    const serviceName = data.h3 || data.title || 'Service';
+    const prices = data.priceRanges || [];
+    
+    // Attach new click handler with current data
+    // We use a closure here to capture current state
+    cartBtn.onclick = () => {
+        openPriceSheet(serviceName, prices);
+    };
   }
 
   window.openPriceSheet = function(title, prices) {
@@ -240,7 +272,9 @@
     });
     const offset = -(detailCarouselIndex * 100);
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
+    
     updateIndicators(detailCarouselIndex);
+    updateCartButton(); // Sync cart button data
   }
 
   function showDetailSlide(i) {
