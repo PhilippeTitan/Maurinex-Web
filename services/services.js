@@ -14,9 +14,6 @@
   const priceSheetBackdrop = document.getElementById('priceSheetBackdrop');
 
   const pageMain = document.querySelector('main');
-  const previouslyFocused = { el: null };
-  const panelFocusableSelector = 'a[href], area[href], input, select, textarea, button, [tabindex]';
-  const savedTabIndices = new Map();
   let detailCarouselIndex = 0;
   let detailCarouselCount = 0;
   let detailCardsContainer = null;
@@ -26,7 +23,6 @@
 
   function renderServiceCards(forcedLang) {
     if (isInitialRenderDone && !forcedLang) return;
-
     const lang = forcedLang || window.getSavedLang() || 'fr';
     const serviceDetails = (window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails[lang]) || [];
     const container = document.querySelector('.cards-container');
@@ -60,21 +56,15 @@
     
     isInitialRenderDone = true;
     initServiceCarousel();
-    
     if (window.markComponentLoaded) window.markComponentLoaded('services-cards');
   }
   window.renderServiceCards = renderServiceCards;
 
   function initServiceCarousel() {
-    // FIX STATIC CARD ISSUE: Don't clone if we just cleared the container
-    // Instead, find current cards and attach listeners directly
     const currentCards = Array.from(document.querySelectorAll('.service-card'));
     currentCards.forEach((card, i) => {
       card.setAttribute('tabindex', '0');
       card.style.cursor = 'pointer';
-      
-      // Remove old listener if any (by replacing with clone only once if needed, 
-      // but since we clear innerHTML in renderServiceCards, these are fresh)
       card.onclick = () => handleCardActivation(i);
       card.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -83,10 +73,8 @@
         }
       };
     });
-
     cards = currentCards;
     totalCards = cards.length;
-    currentIndex = 0;
     updateCards();
   }
 
@@ -102,36 +90,21 @@
     if (!cards.length) return;
     cards.forEach((card, index) => {
       card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
-      if (index === currentIndex) {
-        card.classList.add('active');
-      } else if (index === (currentIndex - 1 + totalCards) % totalCards) {
-        card.classList.add('prev');
-      } else if (index === (currentIndex + 1) % totalCards) {
-        card.classList.add('next');
-      } else if (index < currentIndex) {
-        card.classList.add('hidden');
-      } else {
-        card.classList.add('hidden-right');
-      }
+      if (index === currentIndex) card.classList.add('active');
+      else if (index === (currentIndex - 1 + totalCards) % totalCards) card.classList.add('prev');
+      else if (index === (currentIndex + 1) % totalCards) card.classList.add('next');
+      else if (index < currentIndex) card.classList.add('hidden');
+      else card.classList.add('hidden-right');
     });
   }
 
-  function nextCard(source = 'key') {
-    if (!cards.length) return;
-    currentIndex = (currentIndex + 1) % totalCards;
-    updateCards();
-  }
-
-  function prevCard(source = 'key') {
-    if (!cards.length) return;
-    currentIndex = (currentIndex - 1 + totalCards) % totalCards;
-    updateCards();
-  }
+  function nextCard() { currentIndex = (currentIndex + 1) % totalCards; updateCards(); }
+  function prevCard() { currentIndex = (currentIndex - 1 + totalCards) % totalCards; updateCards(); }
 
   document.addEventListener('keydown', (e) => {
     if (detailPanel && detailPanel.classList.contains('active')) return; 
-    if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
+    if (e.key === 'ArrowLeft') prevCard();
+    if (e.key === 'ArrowRight') nextCard();
   });
 
   async function openDetail(index) {
@@ -148,7 +121,8 @@
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
 
-    initDetailCarousel();
+    // CRITICAL: Re-init carousel logic for the internal slides
+    initDetailCarouselLogic();
 
     detailPanel.setAttribute('aria-hidden', 'false');
     openDetailIndex = index;
@@ -160,17 +134,15 @@
     if (detailBackdrop) detailBackdrop.classList.remove('active');
     detailPanel.classList.remove('active');
     document.body.style.overflow = '';
-
     const ind = detailPanel.querySelector('.detail-indicators');
     if(ind) ind.remove();
-
     openDetailIndex = null;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
+    document.removeEventListener('keydown', detailCarouselKeydown);
   }
   window.closeDetail = closeDetail;
 
-  function initDetailCarousel() {
-    destroyDetailCarousel();
+  function initDetailCarouselLogic() {
     detailCardsContainer = document.querySelector('.detail-cards-track');
     if (!detailCardsContainer) return;
     
@@ -183,6 +155,7 @@
 
     detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, { passive: true });
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
+    document.addEventListener('keydown', detailCarouselKeydown);
   }
 
   function renderDetailCardsFromData(cardsData) {
@@ -207,7 +180,6 @@
           `).join('')}
         </div>` : '';
 
-      // JSON stringify the price ranges for the onclick handler
       const priceJson = JSON.stringify(card.priceRanges || []);
       const titleEscaped = serviceName.replace(/'/g, "\\'");
 
@@ -228,7 +200,6 @@
             </div>
         </div>
         <div class="detail-fixed-bottom">
-            <!-- HEXAGON SHOPPING CART -->
             <div class="hex-cart-btn">
                 <div class="hex-icon" onclick="openPriceSheet('${titleEscaped}', ${priceJson.replace(/"/g, '&quot;')})">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -252,7 +223,6 @@
     priceSheetContent.innerHTML = (prices && prices.length) 
         ? prices.map(p => `<div class="price-value">${p}</div>`).join('')
         : '<p>Standard Pricing Architecture Applies</p>';
-    
     priceSheet.classList.add('active');
     if (priceSheetBackdrop) priceSheetBackdrop.classList.add('active');
   };
@@ -261,10 +231,6 @@
     if (priceSheet) priceSheet.classList.remove('active');
     if (priceSheetBackdrop) priceSheetBackdrop.classList.remove('active');
   };
-
-  function destroyDetailCarousel() {
-    detailCardsContainer = null;
-  }
 
   function updateDetailVisuals() {
     if (!detailCardsContainer) return;

@@ -310,9 +310,8 @@ h1 {
 /* HEXAGON CART BUTTON */
 .hex-cart-btn {
   position: absolute;
-  bottom: 4rem; /* Floating above the indicators */
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 1.5rem; 
+  right: 1.5rem; /* Moved to bottom right */
   z-index: 30;
 }
 
@@ -320,6 +319,7 @@ h1 {
   display: flex;
   justify-content: center;
   gap: 8px;
+  width: 100%; /* Ensure centering */
 }
 
 .detail-indicators .dot {
