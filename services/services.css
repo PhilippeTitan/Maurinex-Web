@@ -470,6 +470,11 @@ h1 {
   .detail-scroll-area { padding-right: 1.25rem; justify-content: flex-start; padding-bottom: 10rem; } 
 }
 
+/* Hide category bar on desktop */
+.category-bar {
+  display: none;
+}
+
 /* PRESERVED MOBILE OVERRIDES */
 @media (max-width: 600px) {
   body.page-services { overflow-y: auto !important; height: auto !important; }
