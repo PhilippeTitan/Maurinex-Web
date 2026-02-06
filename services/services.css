@@ -182,12 +182,13 @@ h1 {
 .detail-scroll-area {
   flex: 1;
   overflow-y: auto;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem;
   padding-right: 5rem; /* Space for right-center cart */
-  padding-bottom: 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-evenly; /* Distribute items vertically */
+  min-height: 100%; /* Ensure it takes full height to allow even spacing */
 }
 
 .detail-scroll-area::-webkit-scrollbar { width: 4px; }
@@ -215,8 +216,8 @@ h1 {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1rem;
   width: 100%;
+  flex-shrink: 0;
 }
 
 .detail-icon {
@@ -233,7 +234,7 @@ h1 {
 }
 
 .detail-card h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: #fff;
   margin: 0;
   font-weight: 800;
@@ -242,7 +243,7 @@ h1 {
 
 .detail-subtitle {
   color: #d4af37;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -250,20 +251,22 @@ h1 {
 
 .detail-summary {
   color: #bbb;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   line-height: 1.4;
-  margin: 0 auto 1.5rem auto;
+  margin: 0.75rem auto;
   max-width: 90%;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .detail-features-list {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
   align-items: center;
   width: 100%;
-  margin-bottom: 1.5rem;
+  margin: 0.75rem 0;
+  flex-shrink: 0;
 }
 
 .feature-item {
@@ -289,9 +292,10 @@ h1 {
   color: #888;
   font-size: 0.75rem;
   line-height: 1.5;
-  margin-bottom: 1rem;
   max-width: 95%;
   text-align: center;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
 }
 
 /* FIXED BOTTOM SECTION (Indicators) */
@@ -306,15 +310,18 @@ h1 {
   justify-content: center;
   align-items: center;
   z-index: 20;
+  pointer-events: none; /* Allow clicks through to scroll area if needed */
 }
+
+.detail-fixed-bottom > * { pointer-events: auto; }
 
 /* HEXAGON CART BUTTON (Persistent Right-Center) */
 .hex-cart-btn {
   position: absolute;
   top: 50%;
-  right: 1.5rem; /* Right-center */
+  right: 1.5rem; 
   transform: translateY(-50%);
-  z-index: 40; /* Above cards */
+  z-index: 40;
 }
 
 .detail-indicators {
@@ -439,7 +446,7 @@ h1 {
     right: 1.5rem;
     transform: none;
   }
-  .detail-scroll-area { padding-right: 1.25rem; } /* Restore padding on mobile */
+  .detail-scroll-area { padding-right: 1.25rem; justify-content: flex-start; } 
 }
 
 /* PRESERVED MOBILE OVERRIDES */
