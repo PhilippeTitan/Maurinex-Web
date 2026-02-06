@@ -6,7 +6,6 @@
   const detailPanel = document.getElementById('detailPanel');
   const detailContent = document.getElementById('detailContent');
   const detailTitle = document.getElementById('detailTitle');
-  const detailCloseBottom = document.getElementById('detailCloseBottom');
   const detailBackdrop = document.getElementById('detailBackdrop');
   const pageMain = document.querySelector('main');
   const previouslyFocused = {
@@ -300,10 +299,7 @@
       wrap.appendChild(art);
     });
     
-    const viewport = document.createElement('div');
-    viewport.className = 'detail-carousel-viewport';
-    viewport.appendChild(wrap);
-    return viewport.outerHTML;
+    return wrap.outerHTML;
   }
 
   function destroyDetailCarousel() {
@@ -374,7 +370,6 @@
     dots.forEach((d, i) => d.classList.toggle('active', i === idx));
   }
 
-  if (detailCloseBottom) detailCloseBottom.onclick = closeDetail;
   if (detailBackdrop) detailBackdrop.onclick = closeDetail;
 
   window.applyPageSpecificTranslations = async (lang, translations) => {
@@ -412,7 +407,7 @@
     });
   }
 
-  function initCategoryFilter() { /* Logic preserved from previous turn */ }
+  function initCategoryFilter() { /* Logic preserved */ }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialRender);
   else initialRender();
