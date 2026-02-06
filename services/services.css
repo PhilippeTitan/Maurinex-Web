@@ -90,7 +90,7 @@ h1 {
   transform: translate(-50%, -50%) scale(0.95);
   width: 85%;
   max-width: 800px;
-  height: 75vh; /* Fixed height for scrolling */
+  height: 75vh;
   background: rgba(10, 10, 10, 0.98);
   backdrop-filter: blur(30px);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -103,7 +103,7 @@ h1 {
   flex-direction: column;
   box-shadow: 0 40px 100px rgba(0,0,0,0.8);
   padding: 0;
-  overflow: hidden; /* Important */
+  overflow: hidden;
 }
 
 .detail-panel.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
@@ -133,12 +133,12 @@ h1 {
 
 /* NESTED CAROUSEL STRUCTURE (Linear) */
 #detailContent {
-  flex: 1; /* Take remaining space */
+  flex: 1;
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden; /* Contain cards */
-  min-height: 0; /* Enable shrinking */
+  overflow: hidden;
+  min-height: 0;
 }
 
 .detail-carousel-viewport {
@@ -157,7 +157,7 @@ h1 {
 
 .detail-card {
   min-width: 100%;
-  height: 100%; /* Fill viewport */
+  height: 100%;
   background: transparent;
   border: none;
   border-radius: 0;
@@ -179,18 +179,16 @@ h1 {
 }
 
 /* SCROLLABLE BODY AREA */
-/* This area will scroll if content is too long */
 .detail-scroll-area {
   flex: 1;
   overflow-y: auto;
   padding: 1rem 1.25rem;
-  padding-bottom: 4rem; /* Space for fixed pricing/indicators */
+  padding-bottom: 6rem; /* Extra space for fixed bottom and cart icon */
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Scrollbar styling */
 .detail-scroll-area::-webkit-scrollbar { width: 4px; }
 .detail-scroll-area::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
 .detail-scroll-area::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.2); border-radius: 10px; }
@@ -273,7 +271,7 @@ h1 {
   gap: 0.75rem;
   text-align: left;
   max-width: 85%;
-  width: 85%; /* Ensure consistency */
+  width: 85%;
 }
 
 .feature-check { 
@@ -295,41 +293,28 @@ h1 {
   text-align: center;
 }
 
-/* FIXED BOTTOM SECTION (Price & Indicators) */
+/* FIXED BOTTOM SECTION (Indicators) */
 .detail-fixed-bottom {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 1rem;
+  padding: 1.5rem;
   background: linear-gradient(0deg, rgba(10,10,10,1) 40%, rgba(10,10,10,0.8) 80%, transparent 100%);
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 0.75rem;
   z-index: 20;
 }
 
-.detail-pricing-box {
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  border-radius: 10px;
-  padding: 0.5rem 1.5rem;
-  text-align: center;
-  min-width: 200px;
-  backdrop-filter: blur(10px);
+/* HEXAGON CART BUTTON */
+.hex-cart-btn {
+  position: absolute;
+  bottom: 4rem; /* Floating above the indicators */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
 }
-
-.pricing-label {
-  font-size: 0.5rem;
-  text-transform: uppercase;
-  color: #d4af37;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 0.15rem;
-}
-
-.price-value { font-size: 1.1rem; font-weight: 900; color: #fff; }
 
 .detail-indicators {
   display: flex;
@@ -348,6 +333,88 @@ h1 {
 
 .detail-indicators .dot.active { background: #d4af37; transform: scale(1.2); }
 
+/* PRICE SHEET MODAL */
+.price-sheet {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 90%;
+  max-width: 450px;
+  background: rgba(15, 15, 15, 0.98);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  z-index: 6000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 50px 120px rgba(0,0,0,1);
+}
+
+.price-sheet.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+
+.price-sheet-header {
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price-sheet-label { font-size: 0.6rem; text-transform: uppercase; color: #d4af37; font-weight: 900; letter-spacing: 2px; margin-bottom: 0.5rem; }
+.price-sheet h2 { font-size: 1.2rem; color: #fff; font-weight: 800; margin: 0; }
+
+.price-sheet-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.price-sheet-content .price-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.price-sheet-footer {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.price-sheet-close {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.price-sheet-close:hover { background: #dc143c; border-color: #dc143c; }
+
+.price-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  z-index: 5900;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s;
+}
+.price-sheet-backdrop.active { opacity: 1; visibility: visible; }
+
 /* BACKDROP */
 .detail-backdrop {
   position: fixed;
@@ -364,9 +431,6 @@ h1 {
 /* MOBILE REFINEMENTS */
 @media (max-width: 1024px) {
   .detail-panel { width: 100%; height: 100vh; border-radius: 0; }
-  .detail-card h3 { font-size: 1.3rem; }
-  .price-value { font-size: 1.3rem; }
-  .detail-scroll-area { padding-bottom: 6rem; } /* More space on mobile */
 }
 
 /* PRESERVED MOBILE OVERRIDES */

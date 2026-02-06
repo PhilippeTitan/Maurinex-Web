@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/hexagon-icons.css">
   <link rel="stylesheet" href="services.css">
   
   <link rel="preload" as="image" href="/assets/img/download (6).jpg" fetchpriority="high">
@@ -120,6 +121,19 @@
     <div id="detailContent"></div>
   </aside>
   <div id="detailBackdrop" class="detail-backdrop" aria-hidden="true"></div>
+
+  <!-- New Price Architecture Sheet (Phase 2) -->
+  <aside class="price-sheet" id="priceSheet" aria-hidden="true">
+    <div class="price-sheet-header">
+      <div class="price-sheet-label">Cost Architecture</div>
+      <h2 id="priceSheetTitle">Service</h2>
+    </div>
+    <div id="priceSheetContent" class="price-sheet-content"></div>
+    <div class="price-sheet-footer">
+      <button class="price-sheet-close" id="priceSheetClose">Close Cost Sheet</button>
+    </div>
+  </aside>
+  <div id="priceSheetBackdrop" class="price-sheet-backdrop" aria-hidden="true"></div>
 
   <script src="/assets/translations/all.js" defer></script>
   <script src="/assets/js/app.js" defer></script>

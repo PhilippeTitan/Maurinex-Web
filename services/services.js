@@ -7,6 +7,12 @@
   const detailContent = document.getElementById('detailContent');
   const detailTitle = document.getElementById('detailTitle');
   const detailBackdrop = document.getElementById('detailBackdrop');
+  
+  const priceSheet = document.getElementById('priceSheet');
+  const priceSheetTitle = document.getElementById('priceSheetTitle');
+  const priceSheetContent = document.getElementById('priceSheetContent');
+  const priceSheetBackdrop = document.getElementById('priceSheetBackdrop');
+
   const pageMain = document.querySelector('main');
   const previouslyFocused = { el: null };
   const panelFocusableSelector = 'a[href], area[href], input, select, textarea, button, [tabindex]';
@@ -60,22 +66,25 @@
   window.renderServiceCards = renderServiceCards;
 
   function initServiceCarousel() {
-    const staticCards = Array.from(document.querySelectorAll('.service-card'));
-    staticCards.forEach((card, i) => {
-      const newCard = card.cloneNode(true);
-      card.parentNode.replaceChild(newCard, card);
-      newCard.setAttribute('tabindex', '0');
-      newCard.style.cursor = 'pointer';
-      newCard.addEventListener('click', () => handleCardActivation(i));
-      newCard.addEventListener('keydown', (e) => {
+    // FIX STATIC CARD ISSUE: Don't clone if we just cleared the container
+    // Instead, find current cards and attach listeners directly
+    const currentCards = Array.from(document.querySelectorAll('.service-card'));
+    currentCards.forEach((card, i) => {
+      card.setAttribute('tabindex', '0');
+      card.style.cursor = 'pointer';
+      
+      // Remove old listener if any (by replacing with clone only once if needed, 
+      // but since we clear innerHTML in renderServiceCards, these are fresh)
+      card.onclick = () => handleCardActivation(i);
+      card.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           handleCardActivation(i);
         }
-      });
+      };
     });
 
-    cards = document.querySelectorAll('.service-card');
+    cards = currentCards;
     totalCards = cards.length;
     currentIndex = 0;
     updateCards();
@@ -111,45 +120,19 @@
     if (!cards.length) return;
     currentIndex = (currentIndex + 1) % totalCards;
     updateCards();
-    if (source !== 'wheel' && source !== 'test') {
-      const newActive = document.querySelector('.service-card.active');
-      if (newActive && typeof newActive.focus === 'function') newActive.focus();
-    }
   }
 
   function prevCard(source = 'key') {
     if (!cards.length) return;
     currentIndex = (currentIndex - 1 + totalCards) % totalCards;
     updateCards();
-    if (source !== 'wheel' && source !== 'test') {
-      const newActive = document.querySelector('.service-card.active');
-      if (newActive && typeof newActive.focus === 'function') newActive.focus();
-    }
   }
+
   document.addEventListener('keydown', (e) => {
-    if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active')) return; 
+    if (detailPanel && detailPanel.classList.contains('active')) return; 
     if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
     if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
   });
-
-  function disablePanelFocus() {
-    detailPanel.setAttribute('inert', '');
-    const focusables = Array.from(detailPanel.querySelectorAll(panelFocusableSelector));
-    focusables.forEach(el => {
-      savedTabIndices.set(el, el.hasAttribute('tabindex') ? el.getAttribute('tabindex') : null);
-      try { el.setAttribute('tabindex', '-1'); } catch (e) {}
-    });
-  }
-
-  function enablePanelFocus() {
-    detailPanel.removeAttribute('inert');
-    const focusables = Array.from(detailPanel.querySelectorAll(panelFocusableSelector));
-    focusables.forEach(el => {
-      const orig = savedTabIndices.get(el);
-      if (orig === null || orig === undefined) { el.removeAttribute('tabindex'); } 
-      else { el.setAttribute('tabindex', orig); }
-    });
-  }
 
   async function openDetail(index) {
     if (!detailPanel) return;
@@ -161,11 +144,6 @@
     detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     
-    // Inject Indicators Holder (absolute bottom)
-    const indicatorsWrap = document.createElement('div');
-    indicatorsWrap.className = 'detail-indicators-wrap'; // Wrapper for absolute positioning if needed
-    detailPanel.appendChild(indicatorsWrap); // Append to panel, not content
-
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -175,8 +153,6 @@
     detailPanel.setAttribute('aria-hidden', 'false');
     openDetailIndex = index;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'true');
-    enablePanelFocus();
-    if (detailTitle) detailTitle.focus();
   }
 
   function closeDetail() {
@@ -185,21 +161,11 @@
     detailPanel.classList.remove('active');
     document.body.style.overflow = '';
 
-    // Remove indicators wrap
     const ind = detailPanel.querySelector('.detail-indicators');
     if(ind) ind.remove();
 
-    const onTransitionEnd = (e) => {
-      if (e.target !== detailPanel) return;
-      detailPanel.removeEventListener('transitionend', onTransitionEnd);
-      detailPanel.setAttribute('aria-hidden', 'true');
-      disablePanelFocus();
-      destroyDetailCarousel();
-      if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
-      if (previouslyFocused.el) previouslyFocused.el.focus();
-      openDetailIndex = null;
-    };
-    detailPanel.addEventListener('transitionend', onTransitionEnd);
+    openDetailIndex = null;
+    if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
   }
   window.closeDetail = closeDetail;
 
@@ -217,7 +183,6 @@
 
     detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, { passive: true });
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
-    document.addEventListener('keydown', detailCarouselKeydown);
   }
 
   function renderDetailCardsFromData(cardsData) {
@@ -225,7 +190,7 @@
     const wrap = document.createElement('div');
     wrap.className = 'detail-cards-track'; 
     
-    cardsData.forEach(card => {
+    cardsData.forEach((card, idx) => {
       const art = document.createElement('article');
       art.className = 'detail-card';
       const serviceName = card.h3 || card.title || 'Service';
@@ -242,22 +207,19 @@
           `).join('')}
         </div>` : '';
 
-      let pricingHtml = (card.priceRanges && card.priceRanges.length) ? `
-        <div class="detail-pricing-box">
-          <div class="pricing-label">Investment Architecture</div>
-          ${card.priceRanges.map(r => `<div class="price-value">${r}</div>`).join('')}
-        </div>` : '';
+      // JSON stringify the price ranges for the onclick handler
+      const priceJson = JSON.stringify(card.priceRanges || []);
+      const titleEscaped = serviceName.replace(/'/g, "\\'");
 
-      // New Structure: Scroll Area vs Fixed Bottom
       art.innerHTML = `
         ${badgeHtml}
         <div class="detail-scroll-area">
             <div class="detail-card-header">
-            <div class="detail-icon">${card.icon || '✨'}</div>
-            <div class="detail-title-section">
-                <h3>${card.h3 || ''}</h3>
-                <div class="detail-subtitle">${card.subtitle || ''}</div>
-            </div>
+                <div class="detail-icon">${card.icon || '✨'}</div>
+                <div class="detail-title-section">
+                    <h3>${card.h3 || ''}</h3>
+                    <div class="detail-subtitle">${card.subtitle || ''}</div>
+                </div>
             </div>
             <p class="detail-summary">${card.summary || ''}</p>
             ${featuresHtml}
@@ -266,7 +228,16 @@
             </div>
         </div>
         <div class="detail-fixed-bottom">
-            ${pricingHtml}
+            <!-- HEXAGON SHOPPING CART -->
+            <div class="hex-cart-btn">
+                <div class="hex-icon" onclick="openPriceSheet('${titleEscaped}', ${priceJson.replace(/"/g, '&quot;')})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </div>
+            </div>
             <div class="item-selected-check ${window.cart && window.cart.has(serviceName) ? 'visible' : ''}">✓</div>
         </div>
       `;
@@ -275,26 +246,34 @@
     return wrap.outerHTML;
   }
 
+  window.openPriceSheet = function(title, prices) {
+    if (!priceSheet) return;
+    priceSheetTitle.textContent = title;
+    priceSheetContent.innerHTML = (prices && prices.length) 
+        ? prices.map(p => `<div class="price-value">${p}</div>`).join('')
+        : '<p>Standard Pricing Architecture Applies</p>';
+    
+    priceSheet.classList.add('active');
+    if (priceSheetBackdrop) priceSheetBackdrop.classList.add('active');
+  };
+
+  window.closePriceSheet = function() {
+    if (priceSheet) priceSheet.classList.remove('active');
+    if (priceSheetBackdrop) priceSheetBackdrop.classList.remove('active');
+  };
+
   function destroyDetailCarousel() {
-    document.removeEventListener('keydown', detailCarouselKeydown);
     detailCardsContainer = null;
   }
 
   function updateDetailVisuals() {
     if (!detailCardsContainer) return;
     const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
-    
     slides.forEach((slide, index) => {
-      slide.classList.remove('active');
-      if (index === detailCarouselIndex) {
-        slide.classList.add('active');
-      }
+      slide.classList.toggle('active', index === detailCarouselIndex);
     });
-
-    const cardWidth = 100;
-    const offset = -(detailCarouselIndex * cardWidth);
+    const offset = -(detailCarouselIndex * 100);
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
-    
     updateIndicators(detailCarouselIndex);
   }
 
@@ -320,21 +299,8 @@
   function createIndicators(count) {
     const existing = document.querySelector('.detail-indicators');
     if (existing) existing.remove();
-    
-    // Inject into the Fixed Bottom of the ACTIVE card (or centrally if shared)
-    // Actually, indicators should be global to the panel, not inside card
-    // We'll inject them into the Fixed Bottom of the panel structure if we had one
-    // But since `renderDetailCardsFromData` builds cards, let's inject indicators into the panel's special container
-    
     const wrap = document.createElement('div');
     wrap.className = 'detail-indicators';
-    // Style it to float over everything at bottom
-    wrap.style.position = 'absolute';
-    wrap.style.bottom = '1.5rem';
-    wrap.style.left = '50%';
-    wrap.style.transform = 'translateX(-50%)';
-    wrap.style.zIndex = '100';
-
     for (let i = 0; i < count; i++) {
       const d = document.createElement('div');
       d.className = 'dot';
@@ -342,10 +308,7 @@
       d.onclick = () => showDetailSlide(i);
       wrap.appendChild(d);
     }
-    
-    // Append to detailContent or Panel
-    const panel = document.getElementById('detailPanel');
-    panel.appendChild(wrap);
+    detailPanel.appendChild(wrap);
   }
 
   function updateIndicators(idx) {
@@ -354,12 +317,11 @@
   }
 
   if (detailBackdrop) detailBackdrop.onclick = closeDetail;
+  if (priceSheetBackdrop) priceSheetBackdrop.onclick = closePriceSheet;
 
   window.applyPageSpecificTranslations = async (lang, translations) => {
     window.renderServiceCards(lang);
     if (openDetailIndex !== null) openDetail(openDetailIndex);
-    const isMobileView = window.matchMedia('(max-width: 600px)').matches;
-    if (isMobileView && window.renderMobileDetailCards) window.renderMobileDetailCards(lang);
   };
 
   function initialRender() {
