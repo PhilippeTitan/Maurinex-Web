@@ -40,6 +40,11 @@ h1 {
   font-weight: 700;
 }
 
+/* Hide category bar on desktop */
+.category-bar {
+  display: none;
+}
+
 /* PARENT CAROUSEL (Desktop) */
 .cards-container {
   perspective: 2000px;
