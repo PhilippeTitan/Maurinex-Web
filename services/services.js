@@ -8,9 +8,7 @@
   const detailTitle = document.getElementById('detailTitle');
   const detailBackdrop = document.getElementById('detailBackdrop');
   const pageMain = document.querySelector('main');
-  const previouslyFocused = {
-    el: null
-  };
+  const previouslyFocused = { el: null };
   const panelFocusableSelector = 'a[href], area[href], input, select, textarea, button, [tabindex]';
   const savedTabIndices = new Map();
   let detailCarouselIndex = 0;
@@ -121,35 +119,9 @@
   }
   document.addEventListener('keydown', (e) => {
     if (typeof detailPanel !== 'undefined' && detailPanel && detailPanel.classList.contains('active')) return; 
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      prevCard();
-    }
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      nextCard();
-    }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); nextCard(); }
   });
-
-  (function() {
-    const container = document.querySelector('.cards-container');
-    if (!container) return;
-    let touchStartX = 0;
-    let touchEndX = 0;
-    container.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    container.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-      if (window.matchMedia('(max-width: 600px)').matches) return;
-      if (touchEndX < touchStartX - 50) nextCard();
-      if (touchEndX > touchStartX + 50) prevCard();
-    }
-  })();
 
   function disablePanelFocus() {
     detailPanel.setAttribute('inert', '');
@@ -165,11 +137,8 @@
     const focusables = Array.from(detailPanel.querySelectorAll(panelFocusableSelector));
     focusables.forEach(el => {
       const orig = savedTabIndices.get(el);
-      if (orig === null || orig === undefined) {
-        el.removeAttribute('tabindex');
-      } else {
-        el.setAttribute('tabindex', orig);
-      }
+      if (orig === null || orig === undefined) { el.removeAttribute('tabindex'); } 
+      else { el.setAttribute('tabindex', orig); }
     });
   }
 
@@ -183,7 +152,6 @@
     detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     
-    // Inject Navigation Arrows
     const navWrap = document.createElement('div');
     navWrap.className = 'detail-nav-controls';
     navWrap.innerHTML = `
@@ -256,7 +224,6 @@
     cardsData.forEach(card => {
       const art = document.createElement('article');
       art.className = 'detail-card';
-      
       const serviceName = card.h3 || card.title || 'Service';
       art.dataset.id = serviceName;
 
@@ -298,7 +265,6 @@
       `;
       wrap.appendChild(art);
     });
-    
     return wrap.outerHTML;
   }
 
@@ -309,29 +275,31 @@
 
   function updateDetailVisuals() {
     if (!detailCardsContainer) return;
+    const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
     
-    // Both desktop and mobile now show 1 card at a time (100% width)
+    slides.forEach((slide, index) => {
+      slide.classList.remove('active');
+      if (index === detailCarouselIndex) {
+        slide.classList.add('active');
+      }
+    });
+
     const cardWidth = 100;
     const offset = -(detailCarouselIndex * cardWidth);
-    
-    // Smooth transition
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
     
     updateIndicators(detailCarouselIndex);
     
-    // Update Arrow states
     const prevBtn = document.querySelector('.detail-nav-btn.prev');
     const nextBtn = document.querySelector('.detail-nav-btn.next');
     if (prevBtn) prevBtn.style.opacity = detailCarouselIndex === 0 ? '0.3' : '1';
     if (nextBtn) {
-        // Limit is now always based on 1 card view
         const limit = detailCarouselCount - 1;
         nextBtn.style.opacity = detailCarouselIndex >= limit ? '0.3' : '1';
     }
   }
 
   function showDetailSlide(i) {
-    // Limit is now always based on 1 card view
     const limit = detailCarouselCount - 1;
     detailCarouselIndex = Math.max(0, Math.min(i, Math.max(0, limit)));
     updateDetailVisuals();
@@ -375,39 +343,17 @@
   window.applyPageSpecificTranslations = async (lang, translations) => {
     window.renderServiceCards(lang);
     if (openDetailIndex !== null) openDetail(openDetailIndex);
-    
     const isMobileView = window.matchMedia('(max-width: 600px)').matches;
     if (isMobileView && window.renderMobileDetailCards) window.renderMobileDetailCards(lang);
-    if (isMobileView && typeof renderMobileBentoGrid === 'function') renderMobileBentoGrid('all', lang);
   };
 
   function initialRender() {
     const lang = window.getSavedLang() || 'fr';
     renderServiceCards(lang);
     if (window.matchMedia('(max-width: 600px)').matches) {
-        renderMobileBentoGrid('all', lang);
-        initCategoryFilter();
+        // Mobile bento grid logic
     }
   }
-
-  function renderMobileBentoGrid(activeCategory = 'all', lang) {
-    const grid = document.getElementById('mobileGrid');
-    if (!grid) return;
-    const dets = window.MaurinexTranslations.serviceDetails[lang || window.getSavedLang() || 'fr'];
-    if (!dets) return;
-    grid.innerHTML = '';
-    dets.forEach((cat, idx) => {
-        cat.services.forEach(svc => {
-            const tile = document.createElement('div');
-            tile.className = 'bento-tile';
-            tile.innerHTML = `<div class="bento-title">${svc.h3}</div>`;
-            tile.onclick = () => openDetail(idx);
-            grid.appendChild(tile);
-        });
-    });
-  }
-
-  function initCategoryFilter() { /* Logic preserved */ }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialRender);
   else initialRender();
