@@ -154,7 +154,7 @@ h1 {
 }
 
 .detail-card {
-  min-width: calc(50% - 8px); /* Adjusted for smaller gap */
+  min-width: 100%; /* Changed from 50% to show 1 card at a time */
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;

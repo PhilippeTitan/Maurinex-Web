@@ -313,16 +313,10 @@
 
   function updateDetailVisuals() {
     if (!detailCardsContainer) return;
-    const isDesktop = window.innerWidth > 1024;
-    const isMobile = window.innerWidth <= 600;
     
-    let cardWidth;
-    if (isMobile) cardWidth = 100;
-    else if (isDesktop) cardWidth = 50; 
-    else cardWidth = 100; // Tablet fallback
-
-    const gap = 20;
-    const offset = -(detailCarouselIndex * (cardWidth));
+    // Both desktop and mobile now show 1 card at a time (100% width)
+    const cardWidth = 100;
+    const offset = -(detailCarouselIndex * cardWidth);
     
     // Smooth transition
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
@@ -334,14 +328,15 @@
     const nextBtn = document.querySelector('.detail-nav-btn.next');
     if (prevBtn) prevBtn.style.opacity = detailCarouselIndex === 0 ? '0.3' : '1';
     if (nextBtn) {
-        const limit = isDesktop ? detailCarouselCount - 2 : detailCarouselCount - 1;
+        // Limit is now always based on 1 card view
+        const limit = detailCarouselCount - 1;
         nextBtn.style.opacity = detailCarouselIndex >= limit ? '0.3' : '1';
     }
   }
 
   function showDetailSlide(i) {
-    const isDesktop = window.innerWidth > 1024;
-    const limit = isDesktop ? detailCarouselCount - 2 : detailCarouselCount - 1;
+    // Limit is now always based on 1 card view
+    const limit = detailCarouselCount - 1;
     detailCarouselIndex = Math.max(0, Math.min(i, Math.max(0, limit)));
     updateDetailVisuals();
   }
