@@ -199,11 +199,14 @@ h1 {
   gap: 1.5rem; 
   min-height: 100%; 
   text-align: center; /* PERFECT CENTER */
+  /* Hide Scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
 }
 
-.detail-scroll-area::-webkit-scrollbar { width: 4px; }
-.detail-scroll-area::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
-.detail-scroll-area::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.2); border-radius: 10px; }
+.detail-scroll-area::-webkit-scrollbar { 
+  display: none; /* Chrome/Safari/Webkit */
+}
 
 /* CARD CONTENT INTERNALS */
 .detail-badge {
