@@ -71,14 +71,18 @@ h1 {
   flex-direction: column;
   overflow: hidden;
   cursor: pointer;
-  pointer-events: auto !important; /* ALLOW CLICKING ON ANY CARD */
+  pointer-events: auto !important;
 }
 
 .service-card.active { transform: translateX(0) translateZ(0) scale(1); opacity: 1; z-index: 3; }
 .service-card.prev { transform: translateX(-40%) translateZ(-200px) scale(0.85); opacity: 0.4; filter: blur(3px); z-index: 1; }
 .service-card.next { transform: translateX(40%) translateZ(-200px) scale(0.85); opacity: 0.4; filter: blur(3px); z-index: 1; }
-.service-card.hidden { transform: translateX(-100%) translateZ(-500px); opacity: 0; }
-.service-card.hidden-right { transform: translateX(100%) translateZ(-500px); opacity: 0; }
+
+.service-card.hidden, .service-card.hidden-right { 
+  opacity: 0; 
+  pointer-events: none !important;
+  visibility: hidden;
+}
 
 .service-category { font-size: 1.8rem; color: #ffd700; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
 .service-item { margin-bottom: 1.5rem; padding: 1.2rem; background: rgba(0, 0, 0, 0.4); border-left: 3px solid #ff8c00; border-radius: 8px; }
@@ -117,9 +121,9 @@ h1 {
   transform: translateX(-50%) scale(1); 
 }
 
-/* CATEGORY HEADER (Centered Moral Anchor) */
+/* CATEGORY HEADER (Top-Left inside scroll) */
 .detail-category-header {
-  align-self: center;
+  align-self: flex-start;
   padding: 1rem 1.5rem;
   font-family: 'Montserrat', sans-serif;
   font-size: 1.2rem;
@@ -131,7 +135,7 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   width: 100%;
-  text-align: center;
+  text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   margin-bottom: 1.5rem;
   flex-shrink: 0;
@@ -177,7 +181,6 @@ h1 {
   pointer-events: auto;
 }
 
-/* ACTIVE CARD z-index ONLY */
 .detail-card.active {
   z-index: 2;
 }
@@ -194,7 +197,6 @@ h1 {
   gap: 1.5rem; 
   min-height: 100%; 
   text-align: center;
-  /* Hide Scrollbar */
   scrollbar-width: none; 
   -ms-overflow-style: none;
 }
@@ -206,7 +208,7 @@ h1 {
 /* CARD CONTENT INTERNALS */
 .detail-badge {
   position: absolute;
-  top: 4.5rem; /* Avoid header */
+  top: 4.5rem; 
   right: 1.25rem;
   background: linear-gradient(135deg, #dc143c, #8b0000);
   color: #fff;

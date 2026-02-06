@@ -14,7 +14,7 @@
   const priceSheetBackdrop = document.getElementById('priceSheetBackdrop');
 
   const pageMain = document.querySelector('main');
-  let detailCarouselIndex = 0;
+  let detailCarouselIndex = 1; // Start at first real slide (clones handled)
   let detailCarouselCount = 0;
   let detailCardsContainer = null;
   let detailTouchStartX = 0;
@@ -70,8 +70,11 @@
     currentCards.forEach((card, i) => {
       card.setAttribute('tabindex', '0');
       card.style.cursor = 'pointer';
-      // Use direct assignment to overwrite and ensure only one listener
-      card.onclick = () => handleCardActivation(i);
+      // OVERWRITE existing listeners
+      card.onclick = (e) => {
+          e.stopPropagation();
+          handleCardActivation(i);
+      };
       card.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -79,18 +82,21 @@
         }
       };
     });
+    
     cards = currentCards;
     totalCards = cards.length;
-    currentIndex = 0;
+    // DO NOT reset currentIndex if it's within bounds
+    if (currentIndex >= totalCards) currentIndex = 0;
     updateCards();
   }
 
   function handleCardActivation(index) {
-    // If the panel is active and we clicked the same card, close it.
-    // Otherwise, open the new one.
     if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === index) {
       closeDetail();
     } else {
+      // SEAMLESS JUMP: Update parent carousel visuals to match selection
+      currentIndex = index;
+      updateCards();
       openDetail(index);
     }
   }
@@ -100,8 +106,8 @@
     cards.forEach((card, index) => {
       card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
       
+      // Calculate circular distance for shortest path wraparound
       let diff = index - currentIndex;
-      // Adjust for wraparound to find shortest path
       if (diff > totalCards / 2) diff -= totalCards;
       if (diff < -totalCards / 2) diff += totalCards;
 
@@ -130,18 +136,18 @@
     if (!data) return;
 
     currentSlideData = data.services || [];
-    
     detailContent.innerHTML = renderDetailCardsFromData(data.services, data.title);
     
     let cartBtn = document.getElementById('persistentCartBtn');
     if (cartBtn) cartBtn.style.display = 'block';
     
-    // Set index BEFORE adding active class to avoid race conditions
     openDetailIndex = index;
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
 
+    // Reset Transition State
+    isTransitioning = false;
     initDetailCarouselLogic();
 
     detailPanel.setAttribute('aria-hidden', 'false');
@@ -151,7 +157,6 @@
   function closeDetail() {
     if (!detailPanel) return;
     
-    // Reset State Immediately to allow re-opening
     openDetailIndex = null;
     isTransitioning = false; 
 
@@ -192,6 +197,7 @@
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
     document.addEventListener('keydown', detailCarouselKeydown);
     
+    // Named listener for proper cleanup
     detailCardsContainer.addEventListener('transitionend', handleDetailTransitionEnd);
   }
 
@@ -324,8 +330,6 @@
   }
 
   function showDetailSlide(i) {
-    // Basic boundary check for non-wraparound cases or safety
-    // But since we have clones, we let it go to 0 or length-1
     if (isTransitioning) return;
     isTransitioning = true;
     detailCarouselIndex = i;
