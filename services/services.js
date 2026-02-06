@@ -5,7 +5,6 @@
   let openDetailIndex = null;
   const detailPanel = document.getElementById('detailPanel');
   const detailContent = document.getElementById('detailContent');
-  const detailTitle = document.getElementById('detailTitle');
   const detailBackdrop = document.getElementById('detailBackdrop');
   
   const priceSheet = document.getElementById('priceSheet');
@@ -119,25 +118,13 @@
     const data = (langBucket && langBucket[index]) || null;
     if (!data) return;
 
-    detailTitle.textContent = data.title;
     currentSlideData = data.services || [];
     
-    detailContent.innerHTML = renderDetailCardsFromData(data.services);
+    // Pass category title to card renderer
+    detailContent.innerHTML = renderDetailCardsFromData(data.services, data.title);
     
     let cartBtn = document.getElementById('persistentCartBtn');
-    if (!cartBtn) {
-        cartBtn = document.createElement('div');
-        cartBtn.id = 'persistentCartBtn';
-        cartBtn.className = 'hex-cart-btn';
-        cartBtn.innerHTML = `
-            <div class="hex-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-                </svg>
-            </div>
-        `;
-        detailPanel.appendChild(cartBtn);
-    }
+    if (cartBtn) cartBtn.style.display = 'block';
     
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
@@ -158,8 +145,8 @@
     
     const ind = detailPanel.querySelector('.detail-indicators');
     if(ind) ind.remove();
-    const cart = document.getElementById('persistentCartBtn');
-    if(cart) cart.remove();
+    let cartBtn = document.getElementById('persistentCartBtn');
+    if (cartBtn) cartBtn.style.display = 'none';
 
     openDetailIndex = null;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
@@ -183,7 +170,7 @@
     document.addEventListener('keydown', detailCarouselKeydown);
   }
 
-  function renderDetailCardsFromData(cardsData) {
+  function renderDetailCardsFromData(cardsData, categoryTitle) {
     if (!Array.isArray(cardsData)) return '<p>No content</p>';
     const wrap = document.createElement('div');
     wrap.className = 'detail-cards-track'; 
@@ -208,6 +195,7 @@
       art.innerHTML = `
         ${badgeHtml}
         <div class="detail-scroll-area">
+            <div class="detail-category-header">${categoryTitle || ''}</div>
             <div class="detail-card-header">
                 <div class="detail-icon">${card.icon || '✨'}</div>
                 <div class="detail-title-section">
@@ -272,8 +260,10 @@
   }
 
   function showDetailSlide(i) {
-    const limit = detailCarouselCount - 1;
-    detailCarouselIndex = Math.max(0, Math.min(i, Math.max(0, limit)));
+    if (i >= detailCarouselCount) detailCarouselIndex = 0;
+    else if (i < 0) detailCarouselIndex = detailCarouselCount - 1;
+    else detailCarouselIndex = i;
+    
     updateDetailVisuals();
   }
 
