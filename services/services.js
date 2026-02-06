@@ -5,6 +5,7 @@
   let openDetailIndex = null;
   const detailPanel = document.getElementById('detailPanel');
   const detailContent = document.getElementById('detailContent');
+  const detailTitle = document.getElementById('detailTitle');
   const detailBackdrop = document.getElementById('detailBackdrop');
   
   const priceSheet = document.getElementById('priceSheet');
@@ -17,6 +18,7 @@
   let detailCarouselCount = 0;
   let detailCardsContainer = null;
   let detailTouchStartX = 0;
+  let isTransitioning = false;
   
   let isInitialRenderDone = false;
   let currentSlideData = [];
@@ -94,10 +96,17 @@
     if (!cards.length) return;
     cards.forEach((card, index) => {
       card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
-      if (index === currentIndex) card.classList.add('active');
-      else if (index === (currentIndex - 1 + totalCards) % totalCards) card.classList.add('prev');
-      else if (index === (currentIndex + 1) % totalCards) card.classList.add('next');
-      else if (index < currentIndex) card.classList.add('hidden');
+      
+      // Calculate circular distance
+      let diff = index - currentIndex;
+      // Adjust for wraparound to find shortest path
+      if (diff > totalCards / 2) diff -= totalCards;
+      if (diff < -totalCards / 2) diff += totalCards;
+
+      if (diff === 0) card.classList.add('active');
+      else if (diff === -1) card.classList.add('prev');
+      else if (diff === 1) card.classList.add('next');
+      else if (diff < 0) card.classList.add('hidden');
       else card.classList.add('hidden-right');
     });
   }
@@ -120,7 +129,6 @@
 
     currentSlideData = data.services || [];
     
-    // Pass category title to card renderer
     detailContent.innerHTML = renderDetailCardsFromData(data.services, data.title);
     
     let cartBtn = document.getElementById('persistentCartBtn');
@@ -158,24 +166,65 @@
     detailCardsContainer = document.querySelector('.detail-cards-track');
     if (!detailCardsContainer) return;
     
-    const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
-    detailCarouselCount = slides.length;
-    detailCarouselIndex = 0;
+    // In infinite mode with clones, we have [LastClone, 1, 2, 3, FirstClone]
+    const actualSlides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
+    detailCarouselCount = actualSlides.length - 2; // Subtract clones
+    detailCarouselIndex = 1; // Start at first real slide
 
     createIndicators(detailCarouselCount);
+    
+    // Position instantly without transition
+    detailCardsContainer.style.transition = 'none';
     updateDetailVisuals();
+    // Force reflow
+    detailCardsContainer.offsetHeight;
+    detailCardsContainer.style.transition = '';
 
     detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, { passive: true });
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
     document.addEventListener('keydown', detailCarouselKeydown);
+    
+    // Add transitionend listener for seamless jump
+    detailCardsContainer.addEventListener('transitionend', handleDetailTransitionEnd);
+  }
+
+  function handleDetailTransitionEnd() {
+    isTransitioning = false;
+    const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
+    const totalWithClones = slides.length;
+
+    if (detailCarouselIndex === 0) {
+      // Jump to real last
+      detailCardsContainer.style.transition = 'none';
+      detailCarouselIndex = totalWithClones - 2;
+      updateDetailVisuals();
+      detailCardsContainer.offsetHeight;
+      detailCardsContainer.style.transition = '';
+    } else if (detailCarouselIndex === totalWithClones - 1) {
+      // Jump to real first
+      detailCardsContainer.style.transition = 'none';
+      detailCarouselIndex = 1;
+      updateDetailVisuals();
+      detailCardsContainer.offsetHeight;
+      detailCardsContainer.style.transition = '';
+    }
   }
 
   function renderDetailCardsFromData(cardsData, categoryTitle) {
     if (!Array.isArray(cardsData)) return '<p>No content</p>';
+    
+    // SEAMLESS INFINITE: Prepare data with clones
+    const originalCount = cardsData.length;
+    const slidesWithClones = [
+        cardsData[originalCount - 1], // Clone of last at start
+        ...cardsData,
+        cardsData[0] // Clone of first at end
+    ];
+
     const wrap = document.createElement('div');
     wrap.className = 'detail-cards-track'; 
     
-    cardsData.forEach((card, idx) => {
+    slidesWithClones.forEach((card, idx) => {
       const art = document.createElement('article');
       art.className = 'detail-card';
       const serviceName = card.h3 || card.title || 'Service';
@@ -220,9 +269,18 @@
 
   function updateCartButton() {
     const cartBtn = document.getElementById('persistentCartBtn');
-    if (!cartBtn || !currentSlideData[detailCarouselIndex]) return;
+    if (!cartBtn) return;
 
-    const data = currentSlideData[detailCarouselIndex];
+    // Adjust index for cloned data access
+    // Indices are [CloneLast, 0, 1, 2, CloneFirst]
+    // detailCarouselIndex 1 maps to original index 0
+    let dataIdx = detailCarouselIndex - 1;
+    if (dataIdx < 0) dataIdx = currentSlideData.length - 1;
+    if (dataIdx >= currentSlideData.length) dataIdx = 0;
+
+    const data = currentSlideData[dataIdx];
+    if (!data) return;
+
     const serviceName = data.h3 || data.title || 'Service';
     const prices = data.priceRanges || [];
     
@@ -255,15 +313,19 @@
     const offset = -(detailCarouselIndex * 100);
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
     
-    updateIndicators(detailCarouselIndex);
+    // Update Indicators using real index
+    let indicatorIdx = detailCarouselIndex - 1;
+    if (indicatorIdx < 0) indicatorIdx = detailCarouselCount - 1;
+    if (indicatorIdx >= detailCarouselCount) indicatorIdx = 0;
+    
+    updateIndicators(indicatorIdx);
     updateCartButton();
   }
 
   function showDetailSlide(i) {
-    if (i >= detailCarouselCount) detailCarouselIndex = 0;
-    else if (i < 0) detailCarouselIndex = detailCarouselCount - 1;
-    else detailCarouselIndex = i;
-    
+    if (isTransitioning) return;
+    isTransitioning = true;
+    detailCarouselIndex = i;
     updateDetailVisuals();
   }
 
@@ -275,6 +337,7 @@
   }
 
   function detailCarouselKeydown(e) {
+    if (isTransitioning) return;
     if (e.key === 'ArrowLeft') showDetailSlide(detailCarouselIndex - 1);
     if (e.key === 'ArrowRight') showDetailSlide(detailCarouselIndex + 1);
     if (e.key === 'Escape') closeDetail();
@@ -289,7 +352,8 @@
       const d = document.createElement('div');
       d.className = 'dot';
       if (i === 0) d.classList.add('active');
-      d.onclick = () => showDetailSlide(i);
+      // Indicator click maps to real index + 1
+      d.onclick = () => showDetailSlide(i + 1);
       wrap.appendChild(d);
     }
     detailPanel.appendChild(wrap);
