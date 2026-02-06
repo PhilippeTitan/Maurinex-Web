@@ -40,11 +40,6 @@ h1 {
   font-weight: 700;
 }
 
-/* Hide category bar on desktop */
-.category-bar {
-  display: none;
-}
-
 /* PARENT CAROUSEL (Desktop) */
 .cards-container {
   perspective: 2000px;
@@ -76,13 +71,14 @@ h1 {
   flex-direction: column;
   overflow: hidden;
   cursor: pointer;
+  pointer-events: auto !important; /* ALLOW CLICKING ON ANY CARD */
 }
 
 .service-card.active { transform: translateX(0) translateZ(0) scale(1); opacity: 1; z-index: 3; }
-.service-card.prev { transform: translateX(-40%) translateZ(-200px) scale(0.85); opacity: 0.4; filter: blur(3px); z-index: 1; pointer-events: none; }
-.service-card.next { transform: translateX(40%) translateZ(-200px) scale(0.85); opacity: 0.4; filter: blur(3px); z-index: 1; pointer-events: none; }
-.service-card.hidden { transform: translateX(-100%) translateZ(-500px); opacity: 0; pointer-events: none; }
-.service-card.hidden-right { transform: translateX(100%) translateZ(-500px); opacity: 0; pointer-events: none; }
+.service-card.prev { transform: translateX(-40%) translateZ(-200px) scale(0.85); opacity: 0.4; filter: blur(3px); z-index: 1; }
+.service-card.next { transform: translateX(40%) translateZ(-200px) scale(0.85); opacity: 0.4; filter: blur(3px); z-index: 1; }
+.service-card.hidden { transform: translateX(-100%) translateZ(-500px); opacity: 0; }
+.service-card.hidden-right { transform: translateX(100%) translateZ(-500px); opacity: 0; }
 
 .service-category { font-size: 1.8rem; color: #ffd700; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
 .service-item { margin-bottom: 1.5rem; padding: 1.2rem; background: rgba(0, 0, 0, 0.4); border-left: 3px solid #ff8c00; border-radius: 8px; }
@@ -121,12 +117,12 @@ h1 {
   transform: translateX(-50%) scale(1); 
 }
 
-/* CATEGORY HEADER (Top Left inside scroll) */
+/* CATEGORY HEADER (Centered Moral Anchor) */
 .detail-category-header {
-  align-self: flex-start;
+  align-self: center;
   padding: 1rem 1.5rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.2rem; /* BIGGER */
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -135,7 +131,7 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   width: 100%;
-  text-align: left;
+  text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   margin-bottom: 1.5rem;
   flex-shrink: 0;
@@ -176,12 +172,12 @@ h1 {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  opacity: 1; /* Always visible for seamless sliding */
+  opacity: 1; 
   visibility: visible;
   pointer-events: auto;
 }
 
-/* Active class can still be used for internal animations if needed, but not for visibility */
+/* ACTIVE CARD z-index ONLY */
 .detail-card.active {
   z-index: 2;
 }
@@ -197,7 +193,7 @@ h1 {
   justify-content: flex-start; 
   gap: 1.5rem; 
   min-height: 100%; 
-  text-align: center; /* PERFECT CENTER for body */
+  text-align: center;
   /* Hide Scrollbar */
   scrollbar-width: none; 
   -ms-overflow-style: none;
@@ -210,7 +206,7 @@ h1 {
 /* CARD CONTENT INTERNALS */
 .detail-badge {
   position: absolute;
-  top: 4.5rem; /* Pushed down to avoid overlapping category header */
+  top: 4.5rem; /* Avoid header */
   right: 1.25rem;
   background: linear-gradient(135deg, #dc143c, #8b0000);
   color: #fff;
@@ -233,7 +229,7 @@ h1 {
 }
 
 .detail-icon {
-  width: 54px; /* Increased from 44 */
+  width: 54px;
   height: 54px;
   background: rgba(212, 175, 55, 0.1);
   border: 1.5px solid #d4af37;
@@ -241,7 +237,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem; /* Increased from 1.4 */
+  font-size: 1.8rem;
   margin-bottom: 0.25rem;
 }
 
@@ -333,7 +329,7 @@ h1 {
 /* HEXAGON CART BUTTON (Persistent Right-Center) */
 .hex-cart-btn {
   position: absolute;
-  top: 70%; /* Nudged down from 50% */
+  top: 55%;
   right: 1.5rem; 
   transform: translateY(-50%);
   z-index: 100;
@@ -386,65 +382,6 @@ h1 {
 
 .price-sheet.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 
-.price-sheet-header {
-  padding: 1.5rem;
-  text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.price-sheet-label { font-size: 0.6rem; text-transform: uppercase; color: #d4af37; font-weight: 900; letter-spacing: 2px; margin-bottom: 0.5rem; }
-.price-sheet h2 { font-size: 1.2rem; color: #fff; font-weight: 800; margin: 0; }
-
-.price-sheet-content {
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-height: 50vh;
-  overflow-y: auto;
-  text-align: center;
-}
-
-.price-sheet-content .price-value {
-  font-size: 2rem;
-  font-weight: 900;
-  color: #fff;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-}
-
-.price-sheet-footer {
-  padding: 1.5rem;
-  display: flex;
-  justify-content: center;
-}
-
-.price-sheet-close {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  padding: 0.75rem 2rem;
-  border-radius: 50px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.price-sheet-close:hover { background: #dc143c; border-color: #dc143c; }
-
-.price-sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(5px);
-  z-index: 5900;
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.4s;
-}
-.price-sheet-backdrop.active { opacity: 1; visibility: visible; }
-
 /* BACKDROP */
 .detail-backdrop {
   position: fixed;
@@ -457,6 +394,11 @@ h1 {
   transition: 0.4s;
 }
 .detail-backdrop.active { opacity: 1; visibility: visible; }
+
+/* Hide category bar on desktop */
+.category-bar {
+  display: none;
+}
 
 /* MOBILE REFINEMENTS */
 @media (max-width: 1024px) {

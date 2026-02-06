@@ -70,6 +70,7 @@
     currentCards.forEach((card, i) => {
       card.setAttribute('tabindex', '0');
       card.style.cursor = 'pointer';
+      // Use direct assignment to overwrite and ensure only one listener
       card.onclick = () => handleCardActivation(i);
       card.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -85,6 +86,8 @@
   }
 
   function handleCardActivation(index) {
+    // If the panel is active and we clicked the same card, close it.
+    // Otherwise, open the new one.
     if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === index) {
       closeDetail();
     } else {
@@ -98,6 +101,7 @@
       card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
       
       let diff = index - currentIndex;
+      // Adjust for wraparound to find shortest path
       if (diff > totalCards / 2) diff -= totalCards;
       if (diff < -totalCards / 2) diff += totalCards;
 
@@ -126,11 +130,14 @@
     if (!data) return;
 
     currentSlideData = data.services || [];
+    
     detailContent.innerHTML = renderDetailCardsFromData(data.services, data.title);
     
     let cartBtn = document.getElementById('persistentCartBtn');
     if (cartBtn) cartBtn.style.display = 'block';
     
+    // Set index BEFORE adding active class to avoid race conditions
+    openDetailIndex = index;
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -138,12 +145,16 @@
     initDetailCarouselLogic();
 
     detailPanel.setAttribute('aria-hidden', 'false');
-    openDetailIndex = index;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'true');
   }
 
   function closeDetail() {
     if (!detailPanel) return;
+    
+    // Reset State Immediately to allow re-opening
+    openDetailIndex = null;
+    isTransitioning = false; 
+
     if (detailBackdrop) detailBackdrop.classList.remove('active');
     detailPanel.classList.remove('active');
     document.body.style.overflow = '';
@@ -153,8 +164,8 @@
     let cartBtn = document.getElementById('persistentCartBtn');
     if (cartBtn) cartBtn.style.display = 'none';
 
-    openDetailIndex = null;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
+    
     if (detailCardsContainer) {
         detailCardsContainer.removeEventListener('transitionend', handleDetailTransitionEnd);
     }
@@ -184,7 +195,8 @@
     detailCardsContainer.addEventListener('transitionend', handleDetailTransitionEnd);
   }
 
-  function handleDetailTransitionEnd() {
+  function handleDetailTransitionEnd(e) {
+    if (e.target !== detailCardsContainer) return;
     isTransitioning = false;
     const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
     const totalWithClones = slides.length;
@@ -312,6 +324,8 @@
   }
 
   function showDetailSlide(i) {
+    // Basic boundary check for non-wraparound cases or safety
+    // But since we have clones, we let it go to 0 or length-1
     if (isTransitioning) return;
     isTransitioning = true;
     detailCarouselIndex = i;
