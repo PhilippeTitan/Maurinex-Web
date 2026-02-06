@@ -152,14 +152,6 @@
     detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     
-    const navWrap = document.createElement('div');
-    navWrap.className = 'detail-nav-controls';
-    navWrap.innerHTML = `
-      <button class="detail-nav-btn prev" aria-label="Previous Service">‹</button>
-      <button class="detail-nav-btn next" aria-label="Next Service">›</button>
-    `;
-    detailContent.appendChild(navWrap);
-
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -201,12 +193,6 @@
     const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
     detailCarouselCount = slides.length;
     detailCarouselIndex = 0;
-
-    const prevBtn = document.querySelector('.detail-nav-btn.prev');
-    const nextBtn = document.querySelector('.detail-nav-btn.next');
-
-    if (prevBtn) prevBtn.onclick = () => showDetailSlide(detailCarouselIndex - 1);
-    if (nextBtn) nextBtn.onclick = () => showDetailSlide(detailCarouselIndex + 1);
 
     createIndicators(detailCarouselCount);
     updateDetailVisuals();
@@ -289,14 +275,6 @@
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
     
     updateIndicators(detailCarouselIndex);
-    
-    const prevBtn = document.querySelector('.detail-nav-btn.prev');
-    const nextBtn = document.querySelector('.detail-nav-btn.next');
-    if (prevBtn) prevBtn.style.opacity = detailCarouselIndex === 0 ? '0.3' : '1';
-    if (nextBtn) {
-        const limit = detailCarouselCount - 1;
-        nextBtn.style.opacity = detailCarouselIndex >= limit ? '0.3' : '1';
-    }
   }
 
   function showDetailSlide(i) {
