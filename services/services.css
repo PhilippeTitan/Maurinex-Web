@@ -249,6 +249,7 @@ h1 {
   margin: 0;
   font-weight: 800;
   line-height: 1.2;
+  text-align: center;
 }
 
 .detail-subtitle {
@@ -257,6 +258,7 @@ h1 {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  text-align: center;
 }
 
 .detail-summary {
@@ -276,26 +278,27 @@ h1 {
   align-items: center;
   width: 100%;
   flex-shrink: 0;
+  text-align: center;
 }
 
 .feature-item {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  text-align: left;
-  max-width: 85%;
-  width: 85%;
+  flex-direction: column; /* Stack check above text for true centering */
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  max-width: 95%;
+  width: 100%;
 }
 
 .feature-check { 
   color: #d4af37; 
   font-weight: 900; 
-  font-size: 1rem;
+  font-size: 1.1rem;
   flex-shrink: 0; 
-  margin-top: 0.1rem; 
 }
 
-.feature-text { color: #ddd; font-size: 0.9rem; line-height: 1.4; }
+.feature-text { color: #ddd; font-size: 0.9rem; line-height: 1.4; text-align: center; }
 
 .detail-full-description {
   color: #888;
