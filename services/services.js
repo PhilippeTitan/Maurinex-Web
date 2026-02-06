@@ -20,7 +20,6 @@
   let detailTouchStartX = 0;
   
   let isInitialRenderDone = false;
-  // Store the pricing data for all slides in the current detail view
   let currentSlideData = [];
 
   function renderServiceCards(forcedLang) {
@@ -63,7 +62,10 @@
   window.renderServiceCards = renderServiceCards;
 
   function initServiceCarousel() {
-    const currentCards = Array.from(document.querySelectorAll('.service-card'));
+    const container = document.querySelector('.cards-container');
+    if (!container) return;
+    
+    const currentCards = Array.from(container.querySelectorAll('.service-card'));
     currentCards.forEach((card, i) => {
       card.setAttribute('tabindex', '0');
       card.style.cursor = 'pointer';
@@ -77,6 +79,7 @@
     });
     cards = currentCards;
     totalCards = cards.length;
+    currentIndex = 0;
     updateCards();
   }
 
@@ -117,7 +120,6 @@
     if (!data) return;
 
     detailTitle.textContent = data.title;
-    // Store data for dynamic cart updates
     currentSlideData = data.services || [];
     
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
@@ -154,7 +156,6 @@
     detailPanel.classList.remove('active');
     document.body.style.overflow = '';
     
-    // Cleanup indicators and cart
     const ind = detailPanel.querySelector('.detail-indicators');
     if(ind) ind.remove();
     const cart = document.getElementById('persistentCartBtn');
@@ -175,7 +176,7 @@
     detailCarouselIndex = 0;
 
     createIndicators(detailCarouselCount);
-    updateDetailVisuals(); // This will also update the cart button
+    updateDetailVisuals();
 
     detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, { passive: true });
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
@@ -221,7 +222,6 @@
             </div>
         </div>
         <div class="detail-fixed-bottom">
-            <!-- Indicators will live here via absolute positioning in CSS or JS append -->
             <div class="item-selected-check ${window.cart && window.cart.has(serviceName) ? 'visible' : ''}">✓</div>
         </div>
       `;
@@ -230,7 +230,6 @@
     return wrap.outerHTML;
   }
 
-  // Update the single persistent cart button based on current slide index
   function updateCartButton() {
     const cartBtn = document.getElementById('persistentCartBtn');
     if (!cartBtn || !currentSlideData[detailCarouselIndex]) return;
@@ -239,8 +238,6 @@
     const serviceName = data.h3 || data.title || 'Service';
     const prices = data.priceRanges || [];
     
-    // Attach new click handler with current data
-    // We use a closure here to capture current state
     cartBtn.onclick = () => {
         openPriceSheet(serviceName, prices);
     };
@@ -271,7 +268,7 @@
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
     
     updateIndicators(detailCarouselIndex);
-    updateCartButton(); // Sync cart button data
+    updateCartButton();
   }
 
   function showDetailSlide(i) {
