@@ -189,7 +189,7 @@ h1 {
   flex: 1;
   overflow-y: auto;
   padding: 1.5rem;
-  padding-right: 5.5rem; 
+  padding-right: 6.5rem; /* Increased from 5.5rem for larger cart */
   padding-bottom: 10rem; 
   display: flex;
   flex-direction: column;
