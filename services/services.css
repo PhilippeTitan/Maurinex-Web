@@ -175,17 +175,15 @@ h1 {
   position: relative;
   display: flex;
   flex-direction: column;
-  transition: opacity 0.5s ease;
   box-sizing: border-box;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.detail-card.active {
-  opacity: 1;
+  opacity: 1; /* Always visible for seamless sliding */
   visibility: visible;
   pointer-events: auto;
+}
+
+/* Active class can still be used for internal animations if needed, but not for visibility */
+.detail-card.active {
+  z-index: 2;
 }
 
 /* SCROLLABLE BODY AREA */
@@ -335,7 +333,7 @@ h1 {
 /* HEXAGON CART BUTTON (Persistent Right-Center) */
 .hex-cart-btn {
   position: absolute;
-  top: 55%; /* Nudged down from 50% */
+  top: 70%; /* Nudged down from 50% */
   right: 1.5rem; 
   transform: translateY(-50%);
   z-index: 100;

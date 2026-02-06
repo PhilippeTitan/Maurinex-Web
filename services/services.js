@@ -97,9 +97,7 @@
     cards.forEach((card, index) => {
       card.classList.remove('active', 'prev', 'next', 'hidden', 'hidden-right');
       
-      // Calculate circular distance
       let diff = index - currentIndex;
-      // Adjust for wraparound to find shortest path
       if (diff > totalCards / 2) diff -= totalCards;
       if (diff < -totalCards / 2) diff += totalCards;
 
@@ -128,7 +126,6 @@
     if (!data) return;
 
     currentSlideData = data.services || [];
-    
     detailContent.innerHTML = renderDetailCardsFromData(data.services, data.title);
     
     let cartBtn = document.getElementById('persistentCartBtn');
@@ -158,6 +155,9 @@
 
     openDetailIndex = null;
     if (pageMain) pageMain.setAttribute('aria-hidden', 'false');
+    if (detailCardsContainer) {
+        detailCardsContainer.removeEventListener('transitionend', handleDetailTransitionEnd);
+    }
     document.removeEventListener('keydown', detailCarouselKeydown);
   }
   window.closeDetail = closeDetail;
@@ -166,25 +166,21 @@
     detailCardsContainer = document.querySelector('.detail-cards-track');
     if (!detailCardsContainer) return;
     
-    // In infinite mode with clones, we have [LastClone, 1, 2, 3, FirstClone]
-    const actualSlides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
-    detailCarouselCount = actualSlides.length - 2; // Subtract clones
-    detailCarouselIndex = 1; // Start at first real slide
+    const slides = Array.from(detailCardsContainer.querySelectorAll('.detail-card'));
+    detailCarouselCount = slides.length - 2; 
+    detailCarouselIndex = 1;
 
     createIndicators(detailCarouselCount);
     
-    // Position instantly without transition
     detailCardsContainer.style.transition = 'none';
     updateDetailVisuals();
-    // Force reflow
-    detailCardsContainer.offsetHeight;
+    detailCardsContainer.offsetHeight; 
     detailCardsContainer.style.transition = '';
 
     detailCardsContainer.addEventListener('touchstart', onDetailTouchStart, { passive: true });
     detailCardsContainer.addEventListener('touchend', onDetailTouchEnd, { passive: true });
     document.addEventListener('keydown', detailCarouselKeydown);
     
-    // Add transitionend listener for seamless jump
     detailCardsContainer.addEventListener('transitionend', handleDetailTransitionEnd);
   }
 
@@ -194,14 +190,12 @@
     const totalWithClones = slides.length;
 
     if (detailCarouselIndex === 0) {
-      // Jump to real last
       detailCardsContainer.style.transition = 'none';
       detailCarouselIndex = totalWithClones - 2;
       updateDetailVisuals();
       detailCardsContainer.offsetHeight;
       detailCardsContainer.style.transition = '';
     } else if (detailCarouselIndex === totalWithClones - 1) {
-      // Jump to real first
       detailCardsContainer.style.transition = 'none';
       detailCarouselIndex = 1;
       updateDetailVisuals();
@@ -213,12 +207,11 @@
   function renderDetailCardsFromData(cardsData, categoryTitle) {
     if (!Array.isArray(cardsData)) return '<p>No content</p>';
     
-    // SEAMLESS INFINITE: Prepare data with clones
     const originalCount = cardsData.length;
     const slidesWithClones = [
-        cardsData[originalCount - 1], // Clone of last at start
+        cardsData[originalCount - 1], 
         ...cardsData,
-        cardsData[0] // Clone of first at end
+        cardsData[0]
     ];
 
     const wrap = document.createElement('div');
@@ -271,9 +264,6 @@
     const cartBtn = document.getElementById('persistentCartBtn');
     if (!cartBtn) return;
 
-    // Adjust index for cloned data access
-    // Indices are [CloneLast, 0, 1, 2, CloneFirst]
-    // detailCarouselIndex 1 maps to original index 0
     let dataIdx = detailCarouselIndex - 1;
     if (dataIdx < 0) dataIdx = currentSlideData.length - 1;
     if (dataIdx >= currentSlideData.length) dataIdx = 0;
@@ -313,7 +303,6 @@
     const offset = -(detailCarouselIndex * 100);
     detailCardsContainer.style.transform = `translateX(${offset}%)`;
     
-    // Update Indicators using real index
     let indicatorIdx = detailCarouselIndex - 1;
     if (indicatorIdx < 0) indicatorIdx = detailCarouselCount - 1;
     if (indicatorIdx >= detailCarouselCount) indicatorIdx = 0;
@@ -352,7 +341,6 @@
       const d = document.createElement('div');
       d.className = 'dot';
       if (i === 0) d.classList.add('active');
-      // Indicator click maps to real index + 1
       d.onclick = () => showDetailSlide(i + 1);
       wrap.appendChild(d);
     }
