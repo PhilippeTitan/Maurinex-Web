@@ -15,12 +15,17 @@
   let detailCarouselCount = 0;
   let detailCardsContainer = null;
   let detailTouchStartX = 0;
+  
+  let isInitialRenderDone = false;
 
   function renderServiceCards(forcedLang) {
+    if (isInitialRenderDone && !forcedLang) return;
+
     const lang = forcedLang || window.getSavedLang() || 'fr';
     const serviceDetails = (window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails[lang]) || [];
     const container = document.querySelector('.cards-container');
     if (!container) return;
+    
     container.innerHTML = '';
     serviceDetails.forEach((category, index) => {
       if (!category) return;
@@ -46,7 +51,11 @@
       `;
       container.appendChild(cardEl);
     });
+    
+    isInitialRenderDone = true;
     initServiceCarousel();
+    
+    if (window.markComponentLoaded) window.markComponentLoaded('services-cards');
   }
   window.renderServiceCards = renderServiceCards;
 
@@ -152,6 +161,11 @@
     detailTitle.textContent = data.title;
     detailContent.innerHTML = renderDetailCardsFromData(data.services);
     
+    // Inject Indicators Holder (absolute bottom)
+    const indicatorsWrap = document.createElement('div');
+    indicatorsWrap.className = 'detail-indicators-wrap'; // Wrapper for absolute positioning if needed
+    detailPanel.appendChild(indicatorsWrap); // Append to panel, not content
+
     detailPanel.classList.add('active');
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -170,6 +184,10 @@
     if (detailBackdrop) detailBackdrop.classList.remove('active');
     detailPanel.classList.remove('active');
     document.body.style.overflow = '';
+
+    // Remove indicators wrap
+    const ind = detailPanel.querySelector('.detail-indicators');
+    if(ind) ind.remove();
 
     const onTransitionEnd = (e) => {
       if (e.target !== detailPanel) return;
@@ -230,24 +248,27 @@
           ${card.priceRanges.map(r => `<div class="price-value">${r}</div>`).join('')}
         </div>` : '';
 
+      // New Structure: Scroll Area vs Fixed Bottom
       art.innerHTML = `
         ${badgeHtml}
-        <div class="detail-card-header">
-          <div class="detail-icon">${card.icon || '✨'}</div>
-          <div class="detail-title-section">
-            <h3>${card.h3 || ''}</h3>
-            <div class="detail-subtitle">${card.subtitle || ''}</div>
-          </div>
+        <div class="detail-scroll-area">
+            <div class="detail-card-header">
+            <div class="detail-icon">${card.icon || '✨'}</div>
+            <div class="detail-title-section">
+                <h3>${card.h3 || ''}</h3>
+                <div class="detail-subtitle">${card.subtitle || ''}</div>
+            </div>
+            </div>
+            <p class="detail-summary">${card.summary || ''}</p>
+            ${featuresHtml}
+            <div class="detail-full-description">
+                <p>${card.description || ''}</p>
+            </div>
         </div>
-        <div class="detail-body">
-          <p class="detail-summary">${card.summary || ''}</p>
-          ${featuresHtml}
-          ${pricingHtml}
-          <div class="detail-full-description">
-            <p>${card.description || ''}</p>
-          </div>
+        <div class="detail-fixed-bottom">
+            ${pricingHtml}
+            <div class="item-selected-check ${window.cart && window.cart.has(serviceName) ? 'visible' : ''}">✓</div>
         </div>
-        <div class="item-selected-check ${window.cart && window.cart.has(serviceName) ? 'visible' : ''}">✓</div>
       `;
       wrap.appendChild(art);
     });
@@ -299,8 +320,21 @@
   function createIndicators(count) {
     const existing = document.querySelector('.detail-indicators');
     if (existing) existing.remove();
+    
+    // Inject into the Fixed Bottom of the ACTIVE card (or centrally if shared)
+    // Actually, indicators should be global to the panel, not inside card
+    // We'll inject them into the Fixed Bottom of the panel structure if we had one
+    // But since `renderDetailCardsFromData` builds cards, let's inject indicators into the panel's special container
+    
     const wrap = document.createElement('div');
     wrap.className = 'detail-indicators';
+    // Style it to float over everything at bottom
+    wrap.style.position = 'absolute';
+    wrap.style.bottom = '1.5rem';
+    wrap.style.left = '50%';
+    wrap.style.transform = 'translateX(-50%)';
+    wrap.style.zIndex = '100';
+
     for (let i = 0; i < count; i++) {
       const d = document.createElement('div');
       d.className = 'dot';
@@ -308,7 +342,10 @@
       d.onclick = () => showDetailSlide(i);
       wrap.appendChild(d);
     }
-    detailContent.appendChild(wrap);
+    
+    // Append to detailContent or Panel
+    const panel = document.getElementById('detailPanel');
+    panel.appendChild(wrap);
   }
 
   function updateIndicators(idx) {
@@ -327,10 +364,8 @@
 
   function initialRender() {
     const lang = window.getSavedLang() || 'fr';
+    if (window.markPageReady) window.markPageReady(['services-cards']);
     renderServiceCards(lang);
-    if (window.matchMedia('(max-width: 600px)').matches) {
-        // Mobile bento grid logic
-    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialRender);
