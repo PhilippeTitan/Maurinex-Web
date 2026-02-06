@@ -86,11 +86,11 @@ h1 {
 .detail-panel {
   position: fixed;
   left: 50%;
-  top: 50%;
+  top: calc(50% + 37.5px); /* Shifted down to account for 75px header */
   transform: translate(-50%, -50%) scale(0.95);
   width: 85%;
   max-width: 800px;
-  height: 75vh;
+  height: calc(85vh - 75px); /* Reduced to stay within body area */
   background: rgba(10, 10, 10, 0.98);
   backdrop-filter: blur(30px);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -184,12 +184,13 @@ h1 {
   overflow-y: auto;
   padding: 1.5rem;
   padding-right: 5.5rem; 
-  padding-bottom: 8rem; /* INCREASED to clear indicators and gradient fully */
+  padding-bottom: 10rem; /* INCREASED to clear everything */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start; 
   gap: 1.5rem; 
+  min-height: 100%; 
 }
 
 .detail-scroll-area::-webkit-scrollbar { width: 4px; }
@@ -303,8 +304,8 @@ h1 {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 1rem;
-  background: linear-gradient(0deg, rgba(10,10,10,1) 15%, rgba(10,10,10,0.4) 50%, transparent 100%);
+  padding: 1.25rem;
+  background: linear-gradient(0deg, rgba(10,10,10,1) 20%, rgba(10,10,10,0.5) 60%, transparent 100%);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -328,6 +329,10 @@ h1 {
   justify-content: center;
   gap: 8px;
   width: 100%;
+  position: absolute;
+  bottom: 1.5rem; /* Pushed further down inside the panel */
+  left: 0;
+  z-index: 100;
 }
 
 .detail-indicators .dot {
@@ -438,14 +443,14 @@ h1 {
 
 /* MOBILE REFINEMENTS */
 @media (max-width: 1024px) {
-  .detail-panel { width: 100%; height: 100vh; border-radius: 0; }
+  .detail-panel { width: 100%; height: 100vh; border-radius: 0; top: 50%; height: 100vh; }
   .hex-cart-btn {
     top: auto;
     bottom: 4rem;
     right: 1.25rem;
     transform: none;
   }
-  .detail-scroll-area { padding-right: 1.25rem; justify-content: flex-start; padding-bottom: 10rem; } 
+  .detail-scroll-area { padding-right: 1.25rem; justify-content: flex-start; padding-bottom: 12rem; } 
 }
 
 /* PRESERVED MOBILE OVERRIDES */
