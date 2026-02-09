@@ -28,35 +28,34 @@ document.querySelectorAll('.scroll-fade-section').forEach(section => {
   observer.observe(section);
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-    window.markComponentLoaded('IndexInit');
-    if (window.MaurinexTranslations) {
-        window.markComponentLoaded('TranslationsLoaded');
-    } else {
-        const retryTranslations = setInterval(() => {
-          if (window.MaurinexTranslations) {
-            window.markComponentLoaded('TranslationsLoaded');
-            clearInterval(retryTranslations);
-            window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
-          }
-        }, 100);
-    }
-    window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
-});
-
 // --- Page Specific Translations ---
+function forceTranslateAbout() {
+    const lang = window.getSavedLang() || 'fr';
+    if (window.MaurinexTranslations && window.MaurinexTranslations.translations[lang]) {
+        const translations = window.MaurinexTranslations.translations[lang];
+        const aboutText = translations['about.lead'];
+        if (aboutText) {
+            const homeAbout = document.querySelector('.text-block [data-i18n="about.lead"]');
+            if (homeAbout) {
+                homeAbout.textContent = aboutText;
+                homeAbout.style.opacity = '1';
+                console.log("[index.js] About lead text force-translated.");
+            }
+        }
+    }
+}
+
 window.applyPageSpecificTranslations = (lang, translations) => {
-    // Explicitly set About Lead text as a robust fallback
     const aboutText = translations['about.lead'];
     if (aboutText) {
         const homeAbout = document.querySelector('.text-block [data-i18n="about.lead"]');
         if (homeAbout) {
             homeAbout.textContent = aboutText;
-            homeAbout.style.opacity = 1;
+            homeAbout.style.opacity = '1';
         }
     }
 
-    // Update WhatsApp link href without affecting inner HTML
+    // Update WhatsApp link href
     const whatsappLink = document.querySelector('.social-btn.whatsapp');
     const whatsappNum = translations['contact.whatsapp'];
     if (whatsappLink && whatsappNum) {
@@ -64,6 +63,26 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         whatsappLink.href = `https://wa.me/${cleanNum}`;
     }
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+    window.markComponentLoaded('IndexInit');
+    
+    // Initial check for translations
+    if (window.MaurinexTranslations) {
+        window.markComponentLoaded('TranslationsLoaded');
+        forceTranslateAbout();
+    } else {
+        const retryTranslations = setInterval(() => {
+          if (window.MaurinexTranslations) {
+            window.markComponentLoaded('TranslationsLoaded');
+            forceTranslateAbout();
+            clearInterval(retryTranslations);
+            window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
+          }
+        }, 100);
+    }
+    window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
+});
 
 // --- Minimalist 'Hug' Scrollbar Logic ---
 (function() {
@@ -197,8 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const windowHeight = window.innerHeight;
             const sectionHeight = scrollSection.offsetHeight;
             
-            // maxTranslate should be enough to scroll the text block + spacer-top past the view
-            const maxTranslate = -250; // Increased to ensure long text clears the view
+            const maxTranslate = -250; 
 
             let scrollProgress = -sectionTop / (sectionHeight - windowHeight);
             
@@ -239,7 +257,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const h1Filter = `blur(${h1Blur}px) brightness(${h1Brightness})`;
 
-            // Phase 1: Initial Blur (0 - 0.15)
             if (scrollProgress <= 0.15) {
                 const p = scrollProgress / 0.15;
                 const blur = p * 10;
@@ -256,8 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 scrollText.style.transform = `translateY(0vh)`;
             } 
-            // Phase 2: Active Scroll (0.15 - 0.90)
-            else if (scrollProgress > 0.15 && scrollProgress <= 0.90) {
+            else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
                 const mainFilter = `blur(10px) brightness(0.4)`;
                 if (sectionLead) sectionLead.style.filter = mainFilter;
                 if (ctaButton) ctaButton.style.filter = mainFilter;
@@ -267,14 +283,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (h1Brand) h1Brand.style.filter = h1Filter;
                 
-                const p = (scrollProgress - 0.15) / 0.75;
+                const p = (scrollProgress - 0.15) / 0.70;
                 const translateY = p * maxTranslate; 
                 
                 scrollText.style.transform = `translateY(${translateY}vh)`;
             }
-            // Phase 3: Restore (0.90 - 1.0)
             else {
-                const p = (scrollProgress - 0.90) / 0.10;
+                const p = (scrollProgress - 0.85) / 0.15;
                 const blur = 10 * (1 - p);
                 const brightness = 0.4 + (p * 0.6);
                 const filter = `blur(${blur}px) brightness(${brightness})`;

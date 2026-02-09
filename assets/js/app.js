@@ -109,15 +109,13 @@
     const dd = document.getElementById('langDropdown');
     const availableLangs = ['fr', 'en', 'es'];
 
-    if (btn && dd){
-      const initialLang = getSavedLang() || 'fr';
-      const checkTranslations = setInterval(() => {
-        if (window.MaurinexTranslations) {
-          applyLang(initialLang);
-          clearInterval(checkTranslations);
-        }
-      }, 100);
-    }
+    const initialLang = getSavedLang() || 'fr';
+    const checkTranslations = setInterval(() => {
+      if (window.MaurinexTranslations) {
+        applyLang(initialLang);
+        clearInterval(checkTranslations);
+      }
+    }, 100);
   });
 
   window.setSavedLang = setSavedLang;
