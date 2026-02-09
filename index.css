@@ -38,7 +38,7 @@ body {
     will-change: transform;
     padding: 0 !important; 
     margin: 0 !important;
-    gap: 0 !important; /* Remove gap inherited from social css */
+    gap: 0 !important; 
 }
 
 /* Slide to left when active */
@@ -70,25 +70,25 @@ body.view-social-active #appMain {
 }
 
 .scroll-view.home-scroll .initial-view-content {
-    position: relative; /* Changed from absolute for better flow */
+    position: relative;
     width: 100%;
-    height: 100vh;
-    margin: 0;
+    height: calc(100vh - 75px);
+    margin-top: 75px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center !important; 
     background: transparent; 
-    z-index: 100; /* Max priority for text */
+    z-index: 5; /* Lowered to let about text scroll OVER it */
     will-change: filter, transform;
     transform: translateZ(0);
 }
 
 /* SCROLL EFFECT STYLES */
 .scroll-section {
-    height: 350vh; /* Shorter scroll area */
+    height: 450vh; 
     position: relative;
-    background: transparent; /* Changed from #050505 to show global BG */
+    background: transparent;
 }
 
 .sticky-container {
@@ -109,26 +109,30 @@ body.view-social-active #appMain {
     display: flex;
     justify-content: center;
     align-items: flex-start; 
-    z-index: 10;
-    pointer-events: none; /* CLICK THROUGH to CTA */
+    z-index: 50; /* Above initial-view-content */
+    pointer-events: none;
 }
 
-.text-content {
+.scroll-text {
     width: 100%;
-    max-width: 900px;
+    max-width: 1000px;
     padding: 0 2rem;
     will-change: transform;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: auto; /* Enable for children */
 }
 
 .scroll-spacer-top {
-    height: 90vh; /* Adjusted to 70vh */
+    height: 80vh; 
 }
 
 .scroll-logo-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
     pointer-events: auto;
 }
 
@@ -136,52 +140,45 @@ body.view-social-active #appMain {
     width: clamp(180px, 50vw, 360px);
     height: auto;
     filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.3));
-    transition: transform 0.3s ease;
 }
 
 .scroll-spacer-bottom {
-    height: 0vh;
+    height: 50vh;
 }
 
 .text-block {
     text-align: center;
     margin-bottom: 0;
-    pointer-events: auto; /* Enable text selection if desired */
-}
-
-.text-block h2 {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    margin-bottom: 1rem;
-    color: #ffd700;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    pointer-events: auto; 
+    width: 100%;
 }
 
 .text-block p {
     font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: clamp(1.1rem, 1.8vw, 1.5rem); /* Scaled down for better density */
-    line-height: 1.7;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    line-height: 1.8;
     
-    /* Golden Gradient Text */
+    color: #ffd700; 
     background: linear-gradient(135deg, #ffffff 10%, #ffd700 45%, #d4850f 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     
-    /* Premium text shadow for depth */
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
     
     font-weight: 500;
-    text-align: left; /* Fixes the 'weird space' (justification gaps) */
-    max-width: 1100px; /* Wider to fit more words per line */
+    text-align: left;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 2rem 4rem; /* More horizontal padding */
+    padding: 2rem 4rem;
     position: relative;
+    opacity: 1; /* Explicit Visibility */
     transition: opacity 0.5s ease;
 }
 
 /* Sticking out bigger initial (Drop Cap) */
 .text-block p::first-letter {
-    font-size: 4rem; /* Slightly smaller to match new text size */
+    font-size: 4.5rem;
     font-weight: 900;
     float: left;
     line-height: 0.85;
@@ -223,7 +220,7 @@ body.view-social-active #appMain {
 /* SOCIAL SCROLL CENTERED BY MARGIN */
 .scroll-view.social-scroll .social-content-wrapper {
     margin: 0 auto;
-    padding-top: 80px; /* Restore header clearance for scrolling view */
+    padding-top: 80px; 
 }
 
 /* OVERRIDE SOCIAL CSS LEAK */
@@ -240,15 +237,17 @@ body.view-social-active #appMain {
 .initial-view-content {
     width: 100% !important;
     min-width: 100% !important;
-    max-width: none !important; /* Allow full width centering */
+    max-width: none !important; 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 2rem;
+    height: calc(100vh - 75px);
+    margin-top: 75px;
     box-sizing: border-box;
     text-align: center;
-    min-height: 100vh;
+    min-height: calc(100vh - 75px);
 }
 
 .social-content-wrapper {
@@ -267,15 +266,15 @@ body.view-social-active #appMain {
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
-    width: 45px; /* Slightly wider */
-    height: 100px; /* Slightly taller */
+    width: 45px;
+    height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 5000;
     transition: all 0.3s ease, opacity 0.3s ease, visibility 0.3s;
-    background: rgba(15, 15, 15, 0.95); /* Solid dark background */
+    background: rgba(15, 15, 15, 0.95);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 215, 0, 0.3);
@@ -314,12 +313,10 @@ body.view-social-active .slide-trigger.left {
 }
 
 @media (max-width: 768px) {
-    /* 1. Kill the slide triggers */
     .slide-trigger {
         display: none !important;
     }
 
-    /* 2. Reset the window to allow normal scrolling */
     html, body {
         overflow-x: hidden !important;
         overflow-y: auto !important;
@@ -333,7 +330,6 @@ body.view-social-active .slide-trigger.left {
         overflow: visible !important;
     }
 
-    /* 3. Stack the pages vertically instead of horizontally */
     .page-index main {
         width: 100% !important;
         display: block !important;
@@ -349,7 +345,7 @@ body.view-social-active .slide-trigger.left {
     }
 
     .scroll-view.social-scroll {
-        display: none !important; /* Hide MaurXpo on mobile */
+        display: none !important; 
     }
 
     .scroll-view {
@@ -359,12 +355,12 @@ body.view-social-active .slide-trigger.left {
         overflow: visible !important;
     }
 
-    /* 4. Fix for "In your face" text blocks - enabling natural flow */
     .initial-view-content {
         width: 100% !important;
         min-width: 100% !important;
         height: auto !important;
         min-height: 100vh;
+        margin-top: 0 !important; 
         display: flex !important;
         flex-direction: column;
         align-items: center;
@@ -446,18 +442,18 @@ h1 {
   width: 100%;
   text-align: center;
   position: relative;
-  z-index: 10; /* Lower than logo */
+  z-index: 10; 
 }
 
 #section-lead .fade-text {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  font-style: normal; /* Removed italic */
-  font-size: clamp(0.8rem, 3.5vw, 1.1rem); /* Scaled down for mobile */
+  font-style: normal; 
+  font-size: clamp(0.8rem, 3.5vw, 1.1rem); 
   line-height: 1.4;
-  letter-spacing: 2px; /* Restored mobile tracking */
-  padding-left: 2px; /* Centering offset */
-  text-transform: uppercase; /* Looks better with heavy tracking */
+  letter-spacing: 2px; 
+  padding-left: 2px; 
+  text-transform: uppercase; 
   background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -510,7 +506,7 @@ h1 {
     position: fixed;
     top: 0;
     left: 0; 
-    width: 100vw; /* Full width */
+    width: 100vw; 
     height: 100vh;
     z-index: 1000;
     pointer-events: none;
@@ -519,7 +515,7 @@ h1 {
 
 .minimal-track {
     fill: none;
-    stroke: none; /* Keep invisible to hide vertical lines */
+    stroke: none; 
 }
 
 .minimal-thumb {
@@ -529,7 +525,7 @@ h1 {
     stroke-linecap: round;
     filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
     transition: stroke-width 0.3s ease, filter 0.3s ease;
-    stroke-dasharray: 60 1000; /* Will be updated by JS */
+    stroke-dasharray: 60 1000; 
     stroke-dashoffset: 0;
 }
 

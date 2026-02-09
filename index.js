@@ -1,6 +1,3 @@
-// Initialize Lucide icons
-// lucide.createIcons();
-
 // Slide Mechanism
 function slideToSocial() {
   document.body.classList.add('view-social-active');
@@ -14,59 +11,6 @@ function slideToMain() {
 window.slideToSocial = slideToSocial;
 window.slideToMain = slideToMain;
 
-// --- Existing Logic ---
-
-function openContactModal() {
-  const modal = document.getElementById('contactModal');
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
-  }
-}
-
-function closeContactModal() {
-  const modal = document.getElementById('contactModal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = ''; // Restore scrolling
-  }
-}
-
-function openSocialsModal() {
-  // Close the main contact modal first if open
-  closeContactModal();
-  
-  const modal = document.getElementById('socialsModal');
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-}
-
-function closeSocialsModal() {
-  const modal = document.getElementById('socialsModal');
-  if (modal) {
-    modal.classList.remove('active');
-    // If we came from the contact modal, maybe restore that? 
-    // For now, let's just clear the overflow lock if no other modals are open.
-    // Simpler: Just restore scrolling.
-    document.body.style.overflow = '';
-  }
-}
-
-// Close modals when clicking outside
-window.onclick = function(event) {
-  const contactModal = document.getElementById('contactModal');
-  const socialsModal = document.getElementById('socialsModal');
-  
-  if (event.target === contactModal) {
-    closeContactModal();
-  }
-  if (event.target === socialsModal) {
-    closeSocialsModal();
-  }
-}
-
 // Animate elements on scroll
 const observerOptions = {
   threshold: 0.1
@@ -76,12 +20,6 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      
-      // Specifically trigger the blur-in for the text if it's the about section
-      if (entry.target.id === 'section-about') {
-        const text = entry.target.querySelector('.fade-text');
-        if (text) text.classList.add('animate-in-blur');
-      }
     }
   });
 }, observerOptions);
@@ -92,16 +30,9 @@ document.querySelectorAll('.scroll-fade-section').forEach(section => {
 
 document.addEventListener('DOMContentLoaded', () => {
     window.markComponentLoaded('IndexInit');
-    // Ensure that page-specific actions that contribute to "loaded" state are tracked
-    // For index.js, the main DOM content is usually enough, plus translations.
-    // If there are async fetches or heavy animations, they should call markComponentLoaded.
-    
-    // As there are no explicit async data fetches mentioned here,
-    // we assume DOMContentLoaded + Translations are sufficient for initial load.
     if (window.MaurinexTranslations) {
         window.markComponentLoaded('TranslationsLoaded');
     } else {
-        // Fallback for translations if not immediately available
         const retryTranslations = setInterval(() => {
           if (window.MaurinexTranslations) {
             window.markComponentLoaded('TranslationsLoaded');
@@ -115,20 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // --- Page Specific Translations ---
 window.applyPageSpecificTranslations = (lang, translations) => {
-    const aboutText = translations['about.lead'];
-    if (aboutText) {
-        // Home Scroll About Text
-        const homeAbout = document.querySelector('.text-block [data-i18n="about.lead"]');
-        if (homeAbout) {
-            // Apply a quick fade-out/in effect manually for the whole block
-            homeAbout.style.opacity = 0;
-            setTimeout(() => {
-                homeAbout.textContent = aboutText;
-                homeAbout.style.opacity = 1;
-            }, 150);
-        }
-    }
-
+    // Redundant textContent set removed to avoid conflict with app.js translateWithFlash
+    
     // Update WhatsApp link href without affecting inner HTML
     const whatsappLink = document.querySelector('.social-btn.whatsapp');
     const whatsappNum = translations['contact.whatsapp'];
@@ -146,7 +65,6 @@ window.applyPageSpecificTranslations = (lang, translations) => {
     const trackPath = document.getElementById('minimalTrack');
     const triggerRight = document.getElementById('triggerRight');
     const triggerLeft = document.getElementById('triggerLeft');
-    const scrollContainer = document.getElementById('minimalScrollbar');
     
     if (!homeScroll || !thumbPath || !trackPath || !triggerRight) return;
 
@@ -156,26 +74,23 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         const isSocial = document.body.classList.contains('view-social-active');
         const windowHeight = window.innerHeight;
         const windowWidth = window.innerWidth;
-        const headerHeight = 75; // Header height from style.css
+        const headerHeight = 75; 
         
-        // Decide which trigger to hug
         const activeTrigger = isSocial ? triggerLeft : triggerRight;
         const rect = activeTrigger.getBoundingClientRect();
         
-        // Decide side and direction
-        const pathX = isSocial ? 2 : windowWidth - 2; // 2px from edge
-        const hugDirection = isSocial ? 1 : -1; // 1 = bulge right, -1 = bulge left
+        const pathX = isSocial ? 2 : windowWidth - 2; 
+        const hugDirection = isSocial ? 1 : -1; 
         const hugWidth = 55 * hugDirection;
         
         const obstacleY = rect.top + (rect.height / 2);
         const buttonHalfH = rect.height / 2;
         const transitionZone = 40; 
 
-        let d = `M ${pathX},${headerHeight}`; // Start path below header
+        let d = `M ${pathX},${headerHeight}`; 
         const segments = 200; 
         
         for (let i = 0; i <= segments; i++) {
-            // Distribute y across the remaining height
             const y = headerHeight + (i / segments) * (windowHeight - headerHeight);
             let x = pathX;
             
@@ -210,11 +125,9 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         let scrollHeight, scrollTop;
 
         if (isMobile) {
-            // Use document-level scrolling for mobile
             scrollHeight = document.documentElement.scrollHeight;
             scrollTop = window.scrollY;
         } else {
-            // Use container-level scrolling for desktop
             scrollHeight = activeContainer.scrollHeight;
             scrollTop = activeContainer.scrollTop;
         }
@@ -238,7 +151,6 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         updateThumbPosition();
     });
     
-    // Proximity logic
     document.addEventListener('mousemove', (e) => {
         const isSocial = document.body.classList.contains('view-social-active');
         const activeTrigger = isSocial ? triggerLeft : triggerRight;
@@ -249,7 +161,6 @@ window.applyPageSpecificTranslations = (lang, translations) => {
     });
 
     const observer = new MutationObserver(() => {
-        // Trigger path regeneration when class changes
         generateStaticPath();
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -261,7 +172,6 @@ window.applyPageSpecificTranslations = (lang, translations) => {
 document.addEventListener('DOMContentLoaded', () => {
     const homeScroll = document.getElementById('homeScroll');
     const scrollSection = document.getElementById('scrollSection');
-    // Target home elements, fixed header, and background image
     const homeElements = document.getElementById('homeElements'); 
     const h1Brand = homeElements ? homeElements.querySelector('h1') : null;
     const sectionLead = homeElements ? document.getElementById('section-lead') : null;
@@ -279,15 +189,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const windowHeight = window.innerHeight;
             const sectionHeight = scrollSection.offsetHeight;
             
-            // Calculate progress (0 when section hits top, 1 when section finishes)
             let scrollProgress = -sectionTop / (sectionHeight - windowHeight);
             
-            // Add a small buffer so it stays clear at the very top (matching header clearance)
             if (homeScroll.scrollTop < 50) {
                 scrollProgress = 0;
             }
 
-            // Function to reset filters
             const resetFilters = () => {
                 const clearFilter = `blur(0px) brightness(1)`;
                 if (h1Brand) h1Brand.style.filter = clearFilter;
@@ -298,7 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (backgroundImage) backgroundImage.style.filter = clearFilter;
             };
 
-            // Reversibility: Clamp and handle boundaries
+            const maxTranslate = -180; // VH
+
             if (scrollProgress <= 0) {
                 resetFilters();
                 scrollText.style.transform = `translateY(0vh)`;
@@ -306,13 +214,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (scrollProgress > 1) {
                 resetFilters();
-                scrollText.style.transform = `translateY(-300vh)`;
+                scrollText.style.transform = `translateY(${maxTranslate}vh)`;
                 return;
             }
 
-            // Calculate Logo Filter independently for "hanging" effect
             const h1Start = 0.22;
-            const h1End = 0.30;
+            const h1End = 0.35;
             let h1Blur = 0;
             let h1Brightness = 1;
             
@@ -323,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const h1Filter = `blur(${h1Blur}px) brightness(${h1Brightness})`;
 
-            // Phase 1: Blur & Dim Elements + Header + BG (0 - 0.15)
             if (scrollProgress <= 0.15) {
                 const p = scrollProgress / 0.15;
                 const blur = p * 10;
@@ -340,7 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 scrollText.style.transform = `translateY(0vh)`;
             } 
-            // Phase 2: Scroll About Text (0.15 - 0.85)
             else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
                 const mainFilter = `blur(10px) brightness(0.4)`;
                 if (sectionLead) sectionLead.style.filter = mainFilter;
@@ -352,11 +257,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (h1Brand) h1Brand.style.filter = h1Filter;
                 
                 const p = (scrollProgress - 0.15) / 0.70;
-                const translateY = -(p * 300); // 0 to -300vh
+                const translateY = p * maxTranslate; 
                 
                 scrollText.style.transform = `translateY(${translateY}vh)`;
             }
-            // Phase 3: Unblur & Restore (0.85 - 1.0)
             else {
                 const p = (scrollProgress - 0.85) / 0.15;
                 const blur = 10 * (1 - p);
@@ -369,10 +273,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
                 
-                // h1 follows the general restore in Phase 3
                 if (h1Brand) h1Brand.style.filter = filter;
                 
-                scrollText.style.transform = `translateY(-300vh)`;
+                scrollText.style.transform = `translateY(${maxTranslate}vh)`;
             }
         });
     }
