@@ -217,7 +217,7 @@
 
 // --- Logo Animation ---
 (function(){
-  const palette = ['#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ff4b4b', '#ffd700'];
+  const palette = ['#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ffd700'];
   function applyLogoChars(root){
     const logos = (root||document).querySelectorAll('.site-header .logo, .avatar, .h1-brand');
     logos.forEach(logo=>{
