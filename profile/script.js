@@ -1,6 +1,12 @@
 // Maurinex Profile Logic
 
 document.addEventListener('DOMContentLoaded', () => {
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+  if (!auth.isLoggedIn) {
+    window.location.href = '/login/';
+    return;
+  }
+
   loadUserData();
   console.log('Profile Studio Online.');
   window.markComponentLoaded('ProfileInit');
@@ -72,9 +78,7 @@ async function loadUserData() {
       window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
     }
   } else {
-    renderProfile('Maurinex Editor', 'editor@maurinex.com', '0', '0', '2026', null);
-    window.markComponentLoaded('ProfileDataLoaded');
-    window.markPageReady(['ProfileInit', 'ProfileDataLoaded']);
+    window.location.href = '/login/';
   }
 }
 

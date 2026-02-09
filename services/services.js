@@ -22,6 +22,312 @@
   
   let isInitialRenderDone = false;
   let currentSlideData = [];
+  let mobileListenersBound = false;
+
+  function getServiceIconSvg(name) {
+    const n = (name || '').toLowerCase();
+    const icon = (svg) => svg;
+
+    if (n.includes('multi') || n.includes('multi-source') || n.includes('multi sources') || n.includes('multi-sources')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+        <line x1="7" y1="7" x2="7" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="12" y1="7" x2="12" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="17" y1="7" x2="17" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="7" cy="14" r="2" fill="currentColor"/>
+        <circle cx="12" cy="16" r="2" fill="currentColor"/>
+        <circle cx="17" cy="13" r="2" fill="currentColor"/>
+      </svg>`);
+    }
+
+    if (n.includes('streaming') || n.includes('configuration streaming')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 14V18M12 18H8M12 18H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M5 9C5 9 5 13 8 13M19 9C19 9 19 13 16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>`);
+    }
+
+    if (n.includes('advanced') || n.includes('avancé') || n.includes('dynamique')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="6" cy="18" r="2" stroke="currentColor" stroke-width="1.5"/>
+      </svg>`);
+    }
+
+    if (n.includes('video') || n.includes('montage')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M2 9H22" stroke="currentColor" stroke-width="2"/>
+        <circle cx="6" cy="7" r="1" fill="currentColor"/>
+        <circle cx="10" cy="7" r="1" fill="currentColor"/>
+        <circle cx="14" cy="7" r="1" fill="currentColor"/>
+        <circle cx="18" cy="7" r="1" fill="currentColor"/>
+        <rect x="5" y="12" width="5" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="11" y="12" width="8" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+      </svg>`);
+    }
+
+    if (n.includes('core identity') || n.includes('identité') || n.includes('identity')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 3L21 5L9 17L4 18L5 13L17 1L19 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M15 5L19 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M5 13L9 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>`);
+    }
+
+    if (n.includes('brand') || n.includes('marque')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+        <rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+        <rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+        <rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+        <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+        <circle cx="17" cy="7" r="1.5" fill="currentColor"/>
+        <circle cx="7" cy="17" r="1.5" fill="currentColor"/>
+        <circle cx="17" cy="17" r="1.5" fill="currentColor"/>
+      </svg>`);
+    }
+
+    if (n.includes('personal') || n.includes('launch') || n.includes('personnel')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M4 9H20" stroke="currentColor" stroke-width="2"/>
+        <circle cx="7" cy="6.5" r="0.8" fill="currentColor"/>
+        <circle cx="9.5" cy="6.5" r="0.8" fill="currentColor"/>
+        <circle cx="12" cy="6.5" r="0.8" fill="currentColor"/>
+        <path d="M8 13H16M8 16H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>`);
+    }
+
+    if (n.includes('business') || n.includes('entreprise')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M3 8H21" stroke="currentColor" stroke-width="2"/>
+        <rect x="6" y="11" width="5" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="13" y="11" width="5" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="6" y="16.5" width="12" height="2" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+      </svg>`);
+    }
+
+    if (n.includes('event') || n.includes('av') || n.includes('audio') || n.includes('évent')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+        <circle cx="8" cy="12" r="2" stroke="currentColor" stroke-width="2"/>
+        <circle cx="16" cy="12" r="2" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 9V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+      </svg>`);
+    }
+
+    if (n.includes('system') || n.includes('health') || n.includes('optim') || n.includes('santé')) {
+      return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        <path d="M8 2L10 4M16 2L14 4M2 8L4 10M22 8L20 10M2 16L4 14M22 16L20 14M8 22L10 20M16 22L14 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`);
+    }
+
+    return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>`);
+  }
+
+  function renderMobileServices(forcedLang) {
+    const root = document.getElementById('mobileServices');
+    const tabsContainer = document.getElementById('mobileCategoryTabs');
+    const feedContainer = document.getElementById('mobileServicesFeed');
+    if (!root || !tabsContainer || !feedContainer) return;
+
+    const lang = forcedLang || window.getSavedLang() || 'fr';
+    const serviceDetails = (window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails[lang]) || [];
+
+    tabsContainer.innerHTML = '<button class="category-tab active" data-category="all">All</button>';
+    feedContainer.innerHTML = '';
+
+    serviceDetails.forEach((category, idx) => {
+      if (!category) return;
+
+      const tab = document.createElement('button');
+      tab.className = 'category-tab';
+      tab.dataset.category = String(idx);
+      tab.textContent = category.category_title || 'Category';
+      tabsContainer.appendChild(tab);
+
+      const section = document.createElement('div');
+      section.className = 'category-section';
+      section.dataset.category = String(idx);
+
+      const header = document.createElement('h2');
+      header.className = 'category-header';
+      header.textContent = category.category_title || 'Services';
+      section.appendChild(header);
+
+      if (category.services && category.services.length) {
+        category.services.forEach(service => {
+          const card = document.createElement('div');
+          card.className = 'service-card';
+
+          const serviceName = service.h3 || service.title || 'Service';
+          const icon = getServiceIconSvg(serviceName);
+          const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
+          const priceDisplay = priceRanges.length ? priceRanges[0] : '';
+
+          card.dataset.id = serviceName;
+          card.dataset.icon = icon;
+          card.dataset.prices = JSON.stringify(priceRanges);
+
+          const inCart = window.cart && window.cart.has(serviceName);
+          if (inCart) card.classList.add('in-cart');
+
+          const primaryBadge = priceDisplay ? '' : (service.badge || '');
+
+          card.innerHTML = `
+            <div class="card-header">
+              ${primaryBadge ? `<div class="${priceDisplay ? 'price-badge' : 'badge'}">${primaryBadge}</div>` : ''}
+              <div class="card-icon">${icon}</div>
+
+              <div class="card-header-top">
+                <div class="card-title-wrapper">
+                  <div class="card-title">${serviceName}</div>
+                  ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
+                </div>
+              </div>
+
+              <div class="card-summary-section">
+                <div class="card-summary">${service.summary || ''}</div>
+                ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
+                ${priceDisplay ? `<div class="price-arrow">&#8595;</div>` : ''}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-body-inner">
+
+                ${service.features && service.features.length ? `
+                  <div class="features-list">
+                    ${service.features.map(f => `
+                      <div class="feature-item">
+                        <span class="feature-check">&#10003;</span>
+                        <span>${f}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+                ${service.description ? `<div class="full-description">${service.description}</div>` : ''}
+                <div class="card-actions">
+                  <button class="btn-primary">${inCart ? '&#10003; In Cart' : 'Add to Cart'}</button>
+                  ${priceRanges.length > 1 ? `<button class="btn-secondary">All Prices</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+
+          section.appendChild(card);
+        });
+      }
+
+      feedContainer.appendChild(section);
+    });
+
+    initMobileInteractions();
+    syncMobileCartState();
+  }
+  window.renderMobileServices = renderMobileServices;
+
+  function syncMobileCartState() {
+    document.querySelectorAll('.mobile-services .service-card').forEach(card => {
+      const id = card.dataset.id;
+      if (!id || !window.cart) return;
+      const inCart = window.cart.has(id);
+      card.classList.toggle('in-cart', inCart);
+      const btn = card.querySelector('.btn-primary');
+      if (btn) btn.innerHTML = inCart ? '&#10003; In Cart' : 'Add to Cart';
+    });
+  }
+
+  function initMobileInteractions() {
+    if (mobileListenersBound) return;
+    mobileListenersBound = true;
+
+    const root = document.getElementById('mobileServices');
+    const tabsContainer = document.getElementById('mobileCategoryTabs');
+    const feedContainer = document.getElementById('mobileServicesFeed');
+    if (!root || !tabsContainer || !feedContainer) return;
+
+    tabsContainer.addEventListener('click', (e) => {
+      const tab = e.target.closest('.category-tab');
+      if (!tab) return;
+      tabsContainer.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const category = tab.dataset.category;
+      const sections = feedContainer.querySelectorAll('.category-section');
+
+      if (category === 'all') {
+        sections.forEach(s => { s.style.display = 'block'; });
+      } else {
+        sections.forEach(s => {
+          s.style.display = s.dataset.category === category ? 'block' : 'none';
+        });
+      }
+
+      feedContainer.querySelectorAll('.service-card.expanded').forEach(c => c.classList.remove('expanded'));
+    });
+
+    root.addEventListener('click', (e) => {
+      const header = e.target.closest('.card-header');
+      if (header) {
+        const card = header.closest('.service-card');
+        if (!card) return;
+        const wasExpanded = card.classList.contains('expanded');
+        root.querySelectorAll('.service-card.expanded').forEach(c => c.classList.remove('expanded'));
+        if (!wasExpanded) {
+          card.classList.add('expanded');
+          setTimeout(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 100);
+        }
+        return;
+      }
+
+      const primaryBtn = e.target.closest('.btn-primary');
+      if (primaryBtn) {
+        e.stopPropagation();
+        const card = primaryBtn.closest('.service-card');
+        if (!card || !window.cart) return;
+        const id = card.dataset.id;
+        const icon = card.dataset.icon || '✨';
+        const prices = (() => {
+          try { return JSON.parse(card.dataset.prices || '[]'); } catch (_) { return []; }
+        })();
+        const item = { id, name: id, price: prices[0] || null, icon };
+        const added = window.cart.toggle(item);
+        card.classList.toggle('in-cart', added);
+        primaryBtn.innerHTML = added ? '&#10003; In Cart' : 'Add to Cart';
+        return;
+      }
+
+      const secondaryBtn = e.target.closest('.btn-secondary');
+      if (secondaryBtn) {
+        e.stopPropagation();
+        const card = secondaryBtn.closest('.service-card');
+        if (!card) return;
+        const id = card.dataset.id || 'Service';
+        const prices = (() => {
+          try { return JSON.parse(card.dataset.prices || '[]'); } catch (_) { return []; }
+        })();
+        if (window.openPriceSheet) {
+          window.openPriceSheet(id, prices);
+        }
+      }
+    });
+
+    window.addEventListener('cartUpdated', syncMobileCartState);
+  }
 
   function renderServiceCards(forcedLang) {
     if (isInitialRenderDone && !forcedLang) return;
@@ -378,6 +684,7 @@
 
   window.applyPageSpecificTranslations = async (lang, translations) => {
     window.renderServiceCards(lang);
+    window.renderMobileServices(lang);
     if (openDetailIndex !== null) openDetail(openDetailIndex);
   };
 
@@ -385,6 +692,7 @@
     const lang = window.getSavedLang() || 'fr';
     if (window.markPageReady) window.markPageReady(['services-cards']);
     renderServiceCards(lang);
+    renderMobileServices(lang);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialRender);

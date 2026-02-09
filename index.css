@@ -16,7 +16,7 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 2000;
+    z-index: 5000;
     will-change: filter;
 }
 
@@ -100,8 +100,9 @@ body.view-social-active #appMain {
     background: transparent;
 }
 
+/* THE GLOBAL OVERLAY */
 .content-overlay {
-    position: fixed; /* Changed from absolute to fixed to break out of Main stacking context */
+    position: fixed; 
     top: 0;
     left: 0;
     width: 100%;
@@ -109,8 +110,8 @@ body.view-social-active #appMain {
     display: flex;
     justify-content: center;
     align-items: flex-start; 
-    z-index: 6000; /* Explicitly higher than header (5000) */
-    pointer-events: none;
+    z-index: 6000; /* Over Header */
+    pointer-events: none; /* Critical: Allow click-through to Main content */
 }
 
 .scroll-text {
@@ -121,19 +122,24 @@ body.view-social-active #appMain {
     display: flex;
     flex-direction: column;
     align-items: center;
-    pointer-events: auto; /* Enable for children */
+    pointer-events: none; /* Allow click-through to CTA */
     z-index: 6001;
 }
 
+/* Re-enable for actual interactive elements ONLY */
+.scroll-brand-logo, .text-block p {
+    pointer-events: auto;
+}
+
 .scroll-spacer-top {
-    height: 115vh; /* Pushes the whole About block further down */
+    height: 115vh; /* Starts below view */
 }
 
 .scroll-logo-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 1.5rem; /* Reduced to bring text closer */
+    margin-bottom: 1.5rem;
     pointer-events: auto;
 }
 
@@ -142,7 +148,12 @@ body.view-social-active #appMain {
     height: auto;
     filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.3));
     position: relative;
-    z-index: 6000; /* Passed ABOVE the sticky header (5000) */
+    z-index: 6000;
+    transition: transform 0.3s ease;
+}
+
+.scroll-brand-logo:hover {
+    transform: scale(1.05);
 }
 
 .scroll-spacer-bottom {
@@ -152,8 +163,8 @@ body.view-social-active #appMain {
 .text-block {
     text-align: center;
     margin-bottom: 0;
-    margin-top: 30px; /* Brining text much closer to logo */
-    pointer-events: auto; 
+    margin-top: 30px; 
+    pointer-events: none; /* Container is passthrough */
     width: 100%;
 }
 
@@ -161,23 +172,21 @@ body.view-social-active #appMain {
     font-family: 'Georgia', 'Times New Roman', serif;
     font-size: clamp(1.1rem, 2vw, 1.6rem);
     line-height: 1.8;
-    
     color: #ffd700; 
     background: linear-gradient(135deg, #ffffff 10%, #ffd700 45%, #d4850f 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
-    
     font-weight: 500;
     text-align: left;
     max-width: 1100px;
     margin: 0 auto;
     padding: 2rem 4rem;
     position: relative;
-    opacity: 1; /* Explicit Visibility */
+    opacity: 1;
     transition: opacity 0.5s ease;
+    pointer-events: auto; /* Enable selection */
 }
 
 /* Sticking out bigger initial (Drop Cap) */
@@ -392,7 +401,7 @@ body.view-social-active .slide-trigger.left {
         height: auto !important;
         opacity: 1 !important;
         pointer-events: auto !important;
-        padding: 1.5rem 0 80px 0; /* Added 80px bottom padding for nav clearance */
+        padding: 1.5rem 0 80px 0; 
     }
 
     .scroll-text {
@@ -400,6 +409,7 @@ body.view-social-active .slide-trigger.left {
         transform: none !important;
         opacity: 1 !important;
         padding: 0 1rem;
+        pointer-events: auto !important;
     }
 
     .scroll-brand-logo {
@@ -412,20 +422,20 @@ body.view-social-active .slide-trigger.left {
     }
 
     .text-block {
-        margin-top: 10px !important; /* Extremely close on mobile */
+        margin-top: 10px !important; 
     }
 
     .text-block p {
         opacity: 1 !important;
         filter: none !important;
-        font-size: 0.95rem !important; /* Shrunk font */
-        line-height: 1.5 !important; /* Tighter line height */
-        padding: 1rem !important; /* Reduced padding */
-        text-align: left; /* Fixed word spacing */
+        font-size: 0.95rem !important; 
+        line-height: 1.5 !important; 
+        padding: 1rem !important; 
+        text-align: left; 
     }
 
     .text-block p::first-letter {
-        font-size: 2.5rem !important; /* Smaller drop cap */
+        font-size: 2.5rem !important; 
         margin: 0.1rem 0.4rem 0 0 !important;
     }
 }

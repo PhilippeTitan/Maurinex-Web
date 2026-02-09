@@ -87,10 +87,17 @@
   <main>
     <h1 class="visually-hidden">Maurinex Services</h1>
     
-    <!-- Category Bar (Mobile Only) -->
-    <div class="category-bar" id="categoryBar">
-      <button class="cat-btn active" data-category="all">All</button>
-    </div>
+    <!-- Mobile Services (Independent Layout) -->
+    <section class="mobile-services" id="mobileServices" aria-label="Mobile Services">
+      <div class="mobile-header">
+        <h1>MAURINEX SERVICES</h1>
+      </div>
+      <div class="category-tabs" id="mobileCategoryTabs">
+        <button class="category-tab active" data-category="all">All</button>
+      </div>
+      <div class="services-feed" id="mobileServicesFeed"></div>
+      <div class="mobile-bottom-spacer"></div>
+    </section>
 
     <!-- Desktop Carousel -->
     <div class="cards-container"></div>
@@ -128,6 +135,8 @@
 
   <script src="/assets/translations/all.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/mobile-nav.js" defer></script>
+  <script src="/assets/js/nav-safety.js" defer></script>
   <script src="/assets/js/cart.js" defer></script>
   <script src="services.js" defer></script>
 </body>
