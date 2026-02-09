@@ -101,7 +101,7 @@ body.view-social-active #appMain {
 }
 
 .content-overlay {
-    position: absolute;
+    position: fixed; /* Changed from absolute to fixed to break out of Main stacking context */
     top: 0;
     left: 0;
     width: 100%;
@@ -109,7 +109,7 @@ body.view-social-active #appMain {
     display: flex;
     justify-content: center;
     align-items: flex-start; 
-    z-index: 6000; /* Increased to be over sticky header (5000) */
+    z-index: 6000; /* Explicitly higher than header (5000) */
     pointer-events: none;
 }
 
