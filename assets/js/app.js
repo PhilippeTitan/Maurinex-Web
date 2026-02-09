@@ -240,6 +240,145 @@
   window.applyLogoChars = applyLogoChars;
 })();
 
+// --- Activity Feed (Enhanced Messaging Dropdown) ---
+(function(){
+    window.toggleMessagesDropdown = async function(e) {
+        if (e) e.stopPropagation();
+        
+        // Detect Mobile
+        if (window.innerWidth <= 768) {
+            openMobileInbox();
+            return;
+        }
+
+        const dd = document.getElementById('messagesDropdown');
+        if (!dd) return;
+        
+        const isActive = dd.classList.contains('active');
+        window.closeAllHeaderDropdowns();
+        
+        if (!isActive) {
+            dd.classList.add('active');
+            await refreshActivityFeed();
+        }
+    };
+
+    window.openMobileInbox = async function() {
+        document.body.classList.add('mobile-inbox-active');
+        const grid = document.getElementById('inboxHexagonGrid');
+        const list = document.getElementById('mobileChatList');
+        
+        if (!grid || !list) return;
+
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        if (!auth || !auth.token) return window.location.href='/login/';
+
+        try {
+            const res = await fetch('/.netlify/functions/get-my-missions', {
+                headers: { 'Authorization': `Bearer ${auth.token}` }
+            });
+            const data = await res.json();
+            if (data.success && data.missions) {
+                // 1. Render Hexagon Stories (Approved/Recent only)
+                grid.innerHTML = data.missions.slice(0, 8).map(m => `
+                    <div class="story-hex-wrap" onclick="openMobileChat('${m.id}')">
+                        <div class="story-hex">
+                            <div style="font-weight:900; color:#fff;">${m.channelName.charAt(0)}</div>
+                        </div>
+                        <span class="story-name">${m.channelName.split(' ')[0]}</span>
+                    </div>
+                `).join('');
+
+                // 2. Render Chat List
+                list.innerHTML = data.missions.map(m => `
+                    <div class="mobile-chat-row" onclick="openMobileChat('${m.id}')">
+                        <div class="row-pfp">
+                            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#111; color:var(--studio-accent); font-weight:900;">${m.channelName.charAt(0)}</div>
+                        </div>
+                        <div class="row-info">
+                            <span class="row-name">${m.channelName}</span>
+                            <span class="row-msg">${m.status}: ${m.title}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        } catch (err) { console.error(err); }
+    };
+
+    window.openMobileChat = async function(missionId) {
+        const overlay = document.getElementById('mobileActiveChat');
+        overlay.style.display = 'block';
+        
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        try {
+            const res = await fetch(`/.netlify/functions/get-mission-messages?missionId=${missionId}`, {
+                headers: { 'Authorization': `Bearer ${auth.token}` }
+            });
+            const data = await res.json();
+            if (data.success) {
+                renderMobileMessages(data.messages);
+                document.getElementById('chatHeaderName').textContent = missionId.substring(0,8).toUpperCase();
+            }
+        } catch (err) { console.error(err); }
+    };
+
+    window.closeMobileChat = () => {
+        document.getElementById('mobileActiveChat').style.display = 'none';
+    };
+
+    function renderMobileMessages(messages) {
+        const container = document.getElementById('mobileMessageStream');
+        container.innerHTML = messages.map(msg => `
+            <div class="msg-bubble ${msg.isMe ? 'sent' : 'received'}" style="align-self: ${msg.isMe ? 'flex-end' : 'flex-start'}; background: ${msg.isMe ? 'var(--studio-accent)' : '#1a1a1a'}; color: ${msg.isMe ? '#000' : '#fff'}; padding: 0.75rem 1rem; border-radius: 15px; max-width: 80%; font-size: 0.85rem;">
+                ${msg.content}
+            </div>
+        `).join('');
+        container.scrollTop = container.scrollHeight;
+    }
+
+    async function refreshActivityFeed() {
+        const list = document.getElementById('headerMissionsList');
+        if (!list) return;
+
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+        if (!auth || !auth.token) return;
+
+        try {
+            const res = await fetch('/.netlify/functions/get-my-missions', {
+                headers: { 'Authorization': `Bearer ${auth.token}` }
+            });
+            const data = await res.json();
+            if (data.success && data.missions) {
+                if (data.missions.length === 0) {
+                    list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">No recent network activity</div>';
+                    return;
+                }
+                list.innerHTML = '';
+                data.missions.slice(0, 5).forEach(m => {
+                    const item = document.createElement('div');
+                    item.className = 'dropdown-item';
+                    
+                    // Logic to jump to the right portal with a deep link
+                    const isHoster = m.hoster === auth.user.username;
+                    const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
+                    item.onclick = () => window.location.href = `${portalUrl}?missionId=${m.id}`;
+
+                    const statusColor = m.status === 'APPROVED' ? '#2ecc71' : (m.status === 'PENDING' ? '#ffd700' : '#888');
+
+                    item.innerHTML = `
+                        <div class="item-avatar" style="border-color:${statusColor}">${m.channelName.charAt(0)}</div>
+                        <div class="item-info">
+                            <div class="item-title">${m.title}</div>
+                            <div class="item-meta">${m.status} ΓÇó @${isHoster ? m.streamer : m.hoster}</div>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+        } catch (err) { console.error('Feed error:', err); }
+    }
+})();
+
 // --- Auth Sync ---
 (function(){
   function syncAuthState(){
@@ -262,4 +401,60 @@
   window.closeAllHeaderDropdowns = () => document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
   document.addEventListener('click', (e) => { if (!e.target.closest('#accountSelector') && !e.target.closest('#messagesSelector')) window.closeAllHeaderDropdowns(); });
   window.handleAccountNavigation = (e) => { if (e) e.stopPropagation(); window.closeAllHeaderDropdowns(); document.getElementById('accountDropdown')?.classList.add('active'); };
+})();
+
+// --- Global Modal Logic ---
+(function(){
+  window.closeModal = function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    
+    // Page-specific teardown logic
+    if (id === 'detailPanel' && typeof window.closeDetail === 'function') {
+        window.closeDetail();
+        return;
+    }
+    if (id === 'priceModal' && typeof window.closePriceModal === 'function') {
+        window.closePriceModal();
+        return;
+    }
+
+    el.classList.remove('active');
+    // Also check for associated backdrops
+    const backdropId = id + 'Backdrop';
+    const backdrop = document.getElementById(backdropId);
+    if (backdrop) backdrop.classList.remove('active');
+    
+    // Explicit services backdrop check
+    if (id === 'detailPanel') {
+        const db = document.getElementById('detailBackdrop');
+        if (db) db.classList.remove('active');
+    }
+    if (id === 'priceModal') {
+        const pb = document.getElementById('priceModalBackdrop');
+        if (pb) pb.classList.remove('active');
+    }
+    
+    // Unlock body scroll if no active modals remain
+    setTimeout(() => {
+        if (!document.querySelector('.modal-overlay.active')) {
+            document.body.style.overflow = '';
+        }
+    }, 100);
+  };
+
+  document.addEventListener('click', (e) => {
+    // If we click directly on an overlay, close it
+    if (e.target.classList.contains('modal-overlay')) {
+      const modalId = e.target.id;
+      // In services.js, some overlays might NOT have IDs but their children do
+      if (modalId) {
+          window.closeModal(modalId);
+      } else {
+          // Fallback for ID-less overlays (like in services)
+          const activeOverlay = document.querySelector('.modal-overlay.active');
+          if (activeOverlay) window.closeModal(activeOverlay.id);
+      }
+    }
+  });
 })();
