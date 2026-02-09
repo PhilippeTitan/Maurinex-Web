@@ -1672,20 +1672,21 @@ body::before {
         padding-bottom: 80px !important;
     }
 
-    /* 3. The Bottom Navigation Bar */
+    /* 3. The Bottom Navigation Bar (Icon-Only Design) */
     .mobile-bottom-nav {
         position: fixed !important;
         bottom: 0 !important;
         left: 0 !important;
         width: 100% !important;
-        height: 75px !important;
-        background: rgba(5, 5, 5, 0.98) !important; /* Slightly more solid for visibility */
-        backdrop-filter: blur(25px) !important;
-        border-top: 1px solid rgba(255, 215, 0, 0.3) !important;
+        height: 60px !important; /* Reduced from 75px */
+        background: rgba(10, 10, 10, 0.8) !important; /* Sleek Transparent */
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-top: 1px solid rgba(255, 215, 0, 0.1) !important;
         display: flex !important;
         justify-content: space-around !important;
         align-items: center !important;
-        z-index: 2147483647 !important; /* MAXIMUM Z-INDEX */
+        z-index: 2147483647 !important;
         padding-bottom: env(safe-area-inset-bottom);
         visibility: visible !important;
         opacity: 1 !important;
@@ -1696,45 +1697,51 @@ body::before {
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 4px !important;
-        color: #fff !important; /* Force white for clarity */
+        color: rgba(255, 255, 255, 0.4) !important; /* Muted base */
         text-decoration: none !important;
-        font-size: 0.65rem !important;
-        font-weight: 800 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.5px !important;
         flex: 1 !important;
         height: 100% !important;
+        transition: all 0.3s ease !important;
     }
 
-    .mobile-nav-item.active {
-        color: var(--studio-accent, #ffd700);
+    .mobile-nav-item.active, .mobile-nav-item:active {
+        color: #ffd700 !important;
+        transform: translateY(-2px);
     }
 
     .mobile-nav-icon {
-        font-size: 1.4rem;
+        font-size: 1.2rem; /* Slightly smaller icons */
+        transition: transform 0.2s ease;
+        filter: grayscale(1) opacity(0.6);
     }
 
-    /* Special Icon Styling */
-    #nav-messages-hexa .mobile-nav-icon {
-        color: var(--studio-accent);
-        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-        font-size: 1.8rem;
+    .mobile-nav-item.active .mobile-nav-icon,
+    .mobile-nav-item:active .mobile-nav-icon {
+        filter: grayscale(0) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+        transform: scale(1.1);
     }
 
+    .mobile-nav-label {
+        display: none !important; /* Kill the text */
+    }
+
+    /* Special Center Icon Styling (The Shield) */
     #nav-manager-shield {
-        background: rgba(255, 215, 0, 0.05);
-        border-radius: 50%;
-        width: 60px;
-        height: 60px;
-        margin-top: -30px; /* Elevated center icon */
-        border: 1px solid rgba(255, 215, 0, 0.3);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        background: rgba(255, 215, 0, 0.03);
+        border-radius: 12px;
+        max-width: 50px;
+        height: 44px;
+        border: 1px solid rgba(255, 215, 0, 0.1);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     }
 
     #nav-manager-shield .mobile-nav-icon {
-        font-size: 1.8rem;
-        color: var(--studio-accent);
+        font-size: 1.4rem;
+        filter: grayscale(0) opacity(0.8);
+    }
+
+    #nav-messages-hexa .mobile-nav-icon {
+        color: #ffd700;
     }
 
     /* 4. Content Stack Refinement */
