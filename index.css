@@ -388,7 +388,7 @@ body.view-social-active .slide-trigger.left {
         height: auto !important;
         opacity: 1 !important;
         pointer-events: auto !important;
-        padding: 1.5rem 0; /* Reduced from 4rem */
+        padding: 1.5rem 0 80px 0; /* Added 80px bottom padding for nav clearance */
     }
 
     .scroll-text {
