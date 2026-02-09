@@ -413,7 +413,7 @@ body.view-social-active .slide-trigger.left {
         font-size: 0.95rem !important; /* Shrunk font */
         line-height: 1.5 !important; /* Tighter line height */
         padding: 1rem !important; /* Reduced padding */
-        text-align: justify;
+        text-align: left; /* Fixed word spacing */
     }
 
     .text-block p::first-letter {
