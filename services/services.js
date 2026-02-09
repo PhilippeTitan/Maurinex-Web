@@ -201,8 +201,8 @@
               <div class="card-summary-section">
                 <div class="card-summary">${service.summary || ''}</div>
                 ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
-                ${priceDisplay ? `<div class="price-arrow">&#8595;</div>` : ''}
               </div>
+              <div class="card-expand-indicator">V</div>
             </div>
             <div class="card-body">
               <div class="card-body-inner">
@@ -448,9 +448,14 @@
     if (cartBtn) cartBtn.style.display = 'block';
     
     openDetailIndex = index;
+    detailPanel.style.display = 'flex';
     detailPanel.classList.add('active');
     detailPanel.style.pointerEvents = 'auto';
-    if (detailBackdrop) detailBackdrop.classList.add('active');
+    if (detailBackdrop) {
+      detailBackdrop.style.display = 'block';
+      detailBackdrop.classList.add('active');
+      detailBackdrop.setAttribute('aria-hidden', 'false');
+    }
     document.body.style.overflow = 'hidden';
 
     // Reset Transition State
@@ -467,10 +472,15 @@
     openDetailIndex = null;
     isTransitioning = false; 
 
-    if (detailBackdrop) detailBackdrop.classList.remove('active');
+    if (detailBackdrop) {
+      detailBackdrop.classList.remove('active');
+      detailBackdrop.setAttribute('aria-hidden', 'true');
+      detailBackdrop.style.display = 'none';
+    }
     detailPanel.classList.remove('active');
     detailPanel.style.pointerEvents = 'none';
     detailPanel.setAttribute('aria-hidden', 'true');
+    detailPanel.style.display = 'none';
     document.body.style.overflow = '';
     
     const ind = detailPanel.querySelector('.detail-indicators');
