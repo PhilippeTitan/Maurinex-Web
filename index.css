@@ -125,7 +125,7 @@ body.view-social-active #appMain {
 }
 
 .scroll-spacer-top {
-    height: 80vh; 
+    height: 100vh; /* Increased to 100vh to fully hide logo on load */
 }
 
 .scroll-logo-wrapper {
@@ -149,6 +149,7 @@ body.view-social-active #appMain {
 .text-block {
     text-align: center;
     margin-bottom: 0;
+    margin-top: 100px; /* Added space between logo and text */
     pointer-events: auto; 
     width: 100%;
 }
