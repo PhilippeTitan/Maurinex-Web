@@ -129,7 +129,7 @@
   const globalRequiredComponents = new Set();
   let pageReadyCallback = null;
   let pageReadyTimeout = null;
-  const maxWaitTime = 8000; // Reduced from 10s
+  const maxWaitTime = 8000; 
 
   window.injectGlobalLoader = function() {
     if (document.getElementById('loadingOverlay')) return;
@@ -166,6 +166,57 @@
   };
 
   document.addEventListener('DOMContentLoaded', window.injectGlobalLoader);
+})();
+
+// --- Global Inbox Injection ---
+(function(){
+    window.injectGlobalInbox = function() {
+        if (document.getElementById('mobileInboxHub')) return;
+        
+        const inboxHtml = `
+            <div id="mobileInboxHub" class="mobile-only-view">
+                <div class="inbox-search-wrap">
+                    <input type="text" placeholder="Search operators..." id="inboxSearch">
+                    <button class="inbox-close-btn" onclick="window.closeMobileInbox()">✕</button>
+                </div>
+                <div class="inbox-stories-bar">
+                    <div id="inboxHexagonGrid" class="hex-stories-scroll"></div>
+                </div>
+                <div class="inbox-list-container">
+                    <h3 class="inbox-section-title">Messages</h3>
+                    <div id="mobileChatList" class="mobile-chat-list"></div>
+                </div>
+            </div>
+            <div id="mobileActiveChat" class="mobile-only-view chat-overlay">
+                <header class="chat-header">
+                    <button class="chat-back-btn" onclick="window.closeMobileChat()">←</button>
+                    <div class="chat-user-info">
+                        <div class="chat-pfp-mini" id="chatHeaderPfp"></div>
+                        <div class="chat-header-text">
+                            <span id="chatHeaderName">Operator</span>
+                            <small id="chatHeaderStatus">Online</small>
+                        </div>
+                    </div>
+                </header>
+                <div id="mobileMessageStream" class="message-stream"></div>
+                <div class="chat-input-footer">
+                    <input type="text" id="mobileChatInput" placeholder="Message...">
+                    <button onclick="window.sendMobileMessage()">Send</button>
+                </div>
+            </div>
+        `;
+        const div = document.createElement('div');
+        div.innerHTML = inboxHtml;
+        while (div.firstChild) {
+            document.body.appendChild(div.firstChild);
+        }
+    };
+
+    window.closeMobileInbox = function() {
+        document.body.classList.remove('mobile-inbox-active');
+    };
+
+    document.addEventListener('DOMContentLoaded', window.injectGlobalInbox);
 })();
 
 // --- Site Visuals & Device Tracking ---
@@ -247,7 +298,7 @@
         
         // Detect Mobile
         if (window.innerWidth <= 768) {
-            openMobileInbox();
+            window.openMobileInbox();
             return;
         }
 
@@ -264,6 +315,8 @@
     };
 
     window.openMobileInbox = async function() {
+        if (!document.getElementById('mobileInboxHub')) window.injectGlobalInbox();
+        
         document.body.classList.add('mobile-inbox-active');
         const grid = document.getElementById('inboxHexagonGrid');
         const list = document.getElementById('mobileChatList');
@@ -281,7 +334,7 @@
             if (data.success && data.missions) {
                 // 1. Render Hexagon Stories (Approved/Recent only)
                 grid.innerHTML = data.missions.slice(0, 8).map(m => `
-                    <div class="story-hex-wrap" onclick="openMobileChat('${m.id}')">
+                    <div class="story-hex-wrap" onclick="window.openMobileChat('${m.id}')">
                         <div class="story-hex">
                             <div style="font-weight:900; color:#fff;">${m.channelName.charAt(0)}</div>
                         </div>
@@ -291,7 +344,7 @@
 
                 // 2. Render Chat List
                 list.innerHTML = data.missions.map(m => `
-                    <div class="mobile-chat-row" onclick="openMobileChat('${m.id}')">
+                    <div class="mobile-chat-row" onclick="window.openMobileChat('${m.id}')">
                         <div class="row-pfp">
                             <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#111; color:var(--studio-accent); font-weight:900;">${m.channelName.charAt(0)}</div>
                         </div>
@@ -307,6 +360,7 @@
 
     window.openMobileChat = async function(missionId) {
         const overlay = document.getElementById('mobileActiveChat');
+        if (!overlay) return;
         overlay.style.display = 'block';
         
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
@@ -326,8 +380,27 @@
         document.getElementById('mobileActiveChat').style.display = 'none';
     };
 
+    window.sendMobileMessage = async function() {
+        const input = document.getElementById('mobileChatInput');
+        const content = input.value.trim();
+        if (!content) return;
+
+        // Note: Real implementation would need missionId state
+        console.log('Sending message:', content);
+        input.value = '';
+        // Mock UI update
+        const container = document.getElementById('mobileMessageStream');
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble sent';
+        bubble.style.cssText = 'align-self: flex-end; background: var(--studio-accent); color: #000; padding: 0.75rem 1rem; border-radius: 15px; max-width: 80%; font-size: 0.85rem;';
+        bubble.textContent = content;
+        container.appendChild(bubble);
+        container.scrollTop = container.scrollHeight;
+    };
+
     function renderMobileMessages(messages) {
         const container = document.getElementById('mobileMessageStream');
+        if (!container) return;
         container.innerHTML = messages.map(msg => `
             <div class="msg-bubble ${msg.isMe ? 'sent' : 'received'}" style="align-self: ${msg.isMe ? 'flex-end' : 'flex-start'}; background: ${msg.isMe ? 'var(--studio-accent)' : '#1a1a1a'}; color: ${msg.isMe ? '#000' : '#fff'}; padding: 0.75rem 1rem; border-radius: 15px; max-width: 80%; font-size: 0.85rem;">
                 ${msg.content}
@@ -358,7 +431,6 @@
                     const item = document.createElement('div');
                     item.className = 'dropdown-item';
                     
-                    // Logic to jump to the right portal with a deep link
                     const isHoster = m.hoster === auth.user.username;
                     const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
                     item.onclick = () => window.location.href = `${portalUrl}?missionId=${m.id}`;
@@ -409,7 +481,6 @@
     const el = document.getElementById(id);
     if (!el) return;
     
-    // Page-specific teardown logic
     if (id === 'detailPanel' && typeof window.closeDetail === 'function') {
         window.closeDetail();
         return;
@@ -420,12 +491,10 @@
     }
 
     el.classList.remove('active');
-    // Also check for associated backdrops
     const backdropId = id + 'Backdrop';
     const backdrop = document.getElementById(backdropId);
     if (backdrop) backdrop.classList.remove('active');
     
-    // Explicit services backdrop check
     if (id === 'detailPanel') {
         const db = document.getElementById('detailBackdrop');
         if (db) db.classList.remove('active');
@@ -435,7 +504,6 @@
         if (pb) pb.classList.remove('active');
     }
     
-    // Unlock body scroll if no active modals remain
     setTimeout(() => {
         if (!document.querySelector('.modal-overlay.active')) {
             document.body.style.overflow = '';
@@ -444,14 +512,11 @@
   };
 
   document.addEventListener('click', (e) => {
-    // If we click directly on an overlay, close it
     if (e.target.classList.contains('modal-overlay')) {
       const modalId = e.target.id;
-      // In services.js, some overlays might NOT have IDs but their children do
       if (modalId) {
           window.closeModal(modalId);
       } else {
-          // Fallback for ID-less overlays (like in services)
           const activeOverlay = document.querySelector('.modal-overlay.active');
           if (activeOverlay) window.closeModal(activeOverlay.id);
       }
