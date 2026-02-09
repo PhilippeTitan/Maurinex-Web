@@ -13,21 +13,12 @@
         const body = document.body;
         let nav = document.querySelector('.mobile-bottom-nav');
 
-        const isMajorPortal = body.classList.contains('page-index') || 
-                             body.classList.contains('page-streamer') || 
-                             body.classList.contains('page-hoster') || 
-                             body.classList.contains('page-profile') ||
-                             body.classList.contains('page-contact') ||
-                             body.classList.contains('page-services') ||
-                             body.classList.contains('page-login') ||
-                             window.location.pathname.toLowerCase().includes('streamer') || 
-                             window.location.pathname.toLowerCase().includes('hoster');
-
-        if (isMajorPortal && (!nav || nav.innerHTML.trim() === '')) {
+        // TRULY GLOBAL: Injected on every page if in mobile view
+        if (!nav || nav.innerHTML.trim() === '') {
             if (!nav) {
                 nav = document.createElement('div');
                 nav.className = 'mobile-bottom-nav';
-                document.body.prepend(nav);
+                document.body.appendChild(nav);
             }
             
             nav.innerHTML = `
@@ -59,12 +50,13 @@
             nav.style.setProperty('opacity', '1', 'important');
             
             if (nav.parentElement !== document.body) {
-                document.body.prepend(nav);
+                document.body.appendChild(nav);
             }
         }
     }
 
+    // Run heavily to ensure it stays on top and present
     window.addEventListener('load', forceMobileNav);
     window.addEventListener('resize', forceMobileNav);
-    setInterval(forceMobileNav, 1000);
+    setInterval(forceMobileNav, 1000); 
 })();
