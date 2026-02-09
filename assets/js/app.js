@@ -524,6 +524,11 @@
   function syncAuthState(){
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
     const accountToggle = document.getElementById('accountToggle');
+    
+    // Restore Home Button (Brand Hex)
+    const brandContainer = document.querySelector('.site-header .brand');
+    if (brandContainer) brandContainer.innerHTML = `<div class="brand-hex" onclick="window.location.href='/'"></div>`;
+
     if (!accountToggle) return;
 
     if (auth.isLoggedIn) {
