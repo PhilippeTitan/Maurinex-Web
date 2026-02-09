@@ -109,7 +109,7 @@ body.view-social-active #appMain {
     display: flex;
     justify-content: center;
     align-items: flex-start; 
-    z-index: 50; /* Above initial-view-content */
+    z-index: 6000; /* Increased to be over sticky header (5000) */
     pointer-events: none;
 }
 
@@ -122,6 +122,7 @@ body.view-social-active #appMain {
     flex-direction: column;
     align-items: center;
     pointer-events: auto; /* Enable for children */
+    z-index: 6001;
 }
 
 .scroll-spacer-top {
@@ -140,6 +141,8 @@ body.view-social-active #appMain {
     width: clamp(180px, 50vw, 360px);
     height: auto;
     filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.3));
+    position: relative;
+    z-index: 6000; /* Passed ABOVE the sticky header (5000) */
 }
 
 .scroll-spacer-bottom {
