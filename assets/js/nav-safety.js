@@ -8,13 +8,19 @@
     };
 
     function forceMobileNav() {
-        if (window.innerWidth > 768) return;
+        // Only run if we are actually in a mobile viewport
+        if (window.innerWidth > 768) {
+            const nav = document.querySelector('.mobile-bottom-nav');
+            if (nav) nav.style.display = 'none';
+            return;
+        }
 
         const body = document.body;
         let nav = document.querySelector('.mobile-bottom-nav');
 
-        // TRULY GLOBAL: Injected on every page if in mobile view
+        // TRULY GLOBAL: Injected on every page if in mobile view and empty
         if (!nav || nav.innerHTML.trim() === '') {
+            console.log("[nav-safety] Populating mobile nav...");
             if (!nav) {
                 nav = document.createElement('div');
                 nav.className = 'mobile-bottom-nav';
@@ -40,6 +46,24 @@
         }
 
         if (nav) {
+            // Apply current page active state
+            const path = window.location.pathname.toLowerCase();
+            const items = nav.querySelectorAll('.mobile-nav-item');
+            items.forEach(item => {
+                item.classList.remove('active');
+                const onclick = item.getAttribute('onclick') || "";
+                const aria = item.getAttribute('aria-label') || "";
+                
+                if (path.includes('streamer') && aria === 'Stream') item.classList.add('active');
+                else if (path.includes('hoster') && aria === 'Host') item.classList.add('active');
+                else if (path.includes('manager') && aria === 'Core') item.classList.add('active');
+                else if (path.includes('profile') && aria === 'Profile') item.classList.add('active');
+                else if (path === '/' || path.includes('index.html')) {
+                    if (document.body.classList.contains('view-social-active') && aria === 'Core') item.classList.add('active');
+                }
+            });
+
+            // Force visibility and positioning
             nav.style.setProperty('position', 'fixed', 'important');
             nav.style.setProperty('bottom', '0', 'important');
             nav.style.setProperty('left', '0', 'important');
@@ -48,7 +72,9 @@
             nav.style.setProperty('display', 'flex', 'important');
             nav.style.setProperty('visibility', 'visible', 'important');
             nav.style.setProperty('opacity', '1', 'important');
+            nav.style.setProperty('height', '65px', 'important');
             
+            // Re-parent to body if someone (like a framework or other script) moved it
             if (nav.parentElement !== document.body) {
                 document.body.appendChild(nav);
             }

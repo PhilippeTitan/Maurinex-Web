@@ -21,9 +21,8 @@ body.page-profile.studio-layout {
     color: var(--studio-text);
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
     width: 100vw;
-    overflow: hidden;
 }
 
 body.page-profile.studio-layout::before { display: none !important; }
