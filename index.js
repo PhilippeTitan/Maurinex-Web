@@ -46,8 +46,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // --- Page Specific Translations ---
 window.applyPageSpecificTranslations = (lang, translations) => {
-    // Redundant textContent set removed to avoid conflict with app.js translateWithFlash
-    
+    // Explicitly set About Lead text as a robust fallback
+    const aboutText = translations['about.lead'];
+    if (aboutText) {
+        const homeAbout = document.querySelector('.text-block [data-i18n="about.lead"]');
+        if (homeAbout) {
+            homeAbout.textContent = aboutText;
+            homeAbout.style.opacity = 1;
+        }
+    }
+
     // Update WhatsApp link href without affecting inner HTML
     const whatsappLink = document.querySelector('.social-btn.whatsapp');
     const whatsappNum = translations['contact.whatsapp'];
@@ -189,6 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const windowHeight = window.innerHeight;
             const sectionHeight = scrollSection.offsetHeight;
             
+            // maxTranslate should be enough to scroll the text block + spacer-top past the view
+            const maxTranslate = -250; // Increased to ensure long text clears the view
+
             let scrollProgress = -sectionTop / (sectionHeight - windowHeight);
             
             if (homeScroll.scrollTop < 50) {
@@ -205,8 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (backgroundImage) backgroundImage.style.filter = clearFilter;
             };
 
-            const maxTranslate = -180; // VH
-
             if (scrollProgress <= 0) {
                 resetFilters();
                 scrollText.style.transform = `translateY(0vh)`;
@@ -218,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const h1Start = 0.22;
+            const h1Start = 0.20;
             const h1End = 0.35;
             let h1Blur = 0;
             let h1Brightness = 1;
@@ -230,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const h1Filter = `blur(${h1Blur}px) brightness(${h1Brightness})`;
 
+            // Phase 1: Initial Blur (0 - 0.15)
             if (scrollProgress <= 0.15) {
                 const p = scrollProgress / 0.15;
                 const blur = p * 10;
@@ -246,7 +256,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 scrollText.style.transform = `translateY(0vh)`;
             } 
-            else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
+            // Phase 2: Active Scroll (0.15 - 0.90)
+            else if (scrollProgress > 0.15 && scrollProgress <= 0.90) {
                 const mainFilter = `blur(10px) brightness(0.4)`;
                 if (sectionLead) sectionLead.style.filter = mainFilter;
                 if (ctaButton) ctaButton.style.filter = mainFilter;
@@ -256,13 +267,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (h1Brand) h1Brand.style.filter = h1Filter;
                 
-                const p = (scrollProgress - 0.15) / 0.70;
+                const p = (scrollProgress - 0.15) / 0.75;
                 const translateY = p * maxTranslate; 
                 
                 scrollText.style.transform = `translateY(${translateY}vh)`;
             }
+            // Phase 3: Restore (0.90 - 1.0)
             else {
-                const p = (scrollProgress - 0.85) / 0.15;
+                const p = (scrollProgress - 0.90) / 0.10;
                 const blur = 10 * (1 - p);
                 const brightness = 0.4 + (p * 0.6);
                 const filter = `blur(${blur}px) brightness(${brightness})`;
