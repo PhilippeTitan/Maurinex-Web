@@ -388,22 +388,37 @@ body.view-social-active .slide-trigger.left {
         height: auto !important;
         opacity: 1 !important;
         pointer-events: auto !important;
-        padding: 4rem 0;
+        padding: 1.5rem 0; /* Reduced from 4rem */
     }
 
     .scroll-text {
         position: relative !important;
         transform: none !important;
         opacity: 1 !important;
+        padding: 0 1rem;
     }
 
-    .text-content {
-        transform: none !important;
+    .scroll-brand-logo {
+        width: 120px !important; /* Smaller logo on mobile */
+        margin-bottom: 1rem !important;
+    }
+
+    .scroll-logo-wrapper {
+        margin-bottom: 1rem !important;
     }
 
     .text-block p {
         opacity: 1 !important;
         filter: none !important;
+        font-size: 0.95rem !important; /* Shrunk font */
+        line-height: 1.5 !important; /* Tighter line height */
+        padding: 1rem !important; /* Reduced padding */
+        text-align: justify;
+    }
+
+    .text-block p::first-letter {
+        font-size: 2.5rem !important; /* Smaller drop cap */
+        margin: 0.1rem 0.4rem 0 0 !important;
     }
 }
 
