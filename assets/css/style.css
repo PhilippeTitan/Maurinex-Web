@@ -1672,22 +1672,25 @@ body::before {
         padding-bottom: 80px !important;
     }
 
-    /* 3. The Bottom Navigation Bar (Icon-Only Design) */
+    /* 3. The Bottom Navigation Bar (Revamped Sleek Design) */
     .mobile-bottom-nav {
         position: fixed !important;
         bottom: 0 !important;
         left: 0 !important;
         width: 100% !important;
-        height: 60px !important; /* Reduced from 75px */
-        background: rgba(10, 10, 10, 0.8) !important; /* Sleek Transparent */
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
-        border-top: 1px solid rgba(255, 215, 0, 0.1) !important;
+        height: 65px !important;
+        background: rgba(0, 0, 0, 0.65) !important;
+        backdrop-filter: blur(30px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+        border-top: 1px solid rgba(212, 175, 55, 0.2) !important;
+        box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.5), 
+                    0 -1px 0 rgba(255, 215, 0, 0.1) !important;
         display: flex !important;
-        justify-content: space-around !important;
+        justify-content: space-evenly !important;
         align-items: center !important;
         z-index: 2147483647 !important;
-        padding-bottom: env(safe-area-inset-bottom);
+        padding: 0 1rem !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
         visibility: visible !important;
         opacity: 1 !important;
     }
@@ -1697,51 +1700,114 @@ body::before {
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        color: rgba(255, 255, 255, 0.4) !important; /* Muted base */
+        color: rgba(212, 175, 55, 0.4) !important;
         text-decoration: none !important;
         flex: 1 !important;
         height: 100% !important;
-        transition: all 0.3s ease !important;
-    }
-
-    .mobile-nav-item.active, .mobile-nav-item:active {
-        color: #ffd700 !important;
-        transform: translateY(-2px);
+        max-width: 70px !important;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        position: relative !important;
+        cursor: pointer !important;
     }
 
     .mobile-nav-icon {
-        font-size: 1.2rem; /* Slightly smaller icons */
-        transition: transform 0.2s ease;
-        filter: grayscale(1) opacity(0.6);
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 28px !important;
+        height: 28px !important;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        color: rgba(212, 175, 55, 0.5) !important;
     }
 
-    .mobile-nav-item.active .mobile-nav-icon,
-    .mobile-nav-item:active .mobile-nav-icon {
-        filter: grayscale(0) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+    .mobile-nav-icon svg {
+        width: 24px;
+        height: 24px;
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    /* Active/Selected State - Stays On */
+    .mobile-nav-item.active {
+        color: #ffd700 !important;
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon {
+        color: #ffd700 !important;
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon svg {
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)) 
+                drop-shadow(0 0 12px rgba(255, 215, 0, 0.3));
         transform: scale(1.1);
     }
 
-    .mobile-nav-label {
-        display: none !important; /* Kill the text */
+    .mobile-nav-center {
+        background: linear-gradient(135deg, 
+            rgba(255, 215, 0, 0.05) 0%, 
+            rgba(212, 175, 55, 0.08) 100%) !important;
+        border-radius: 16px !important;
+        max-width: 55px !important;
+        height: 50px !important;
+        border: 1px solid rgba(255, 215, 0, 0.15) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 215, 0, 0.1) !important;
+        position: relative !important;
+        overflow: hidden !important;
     }
 
-    /* Special Center Icon Styling (The Shield) */
-    #nav-manager-shield {
-        background: rgba(255, 215, 0, 0.03);
-        border-radius: 12px;
-        max-width: 50px;
-        height: 44px;
-        border: 1px solid rgba(255, 215, 0, 0.1);
-        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    .mobile-nav-center::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(45deg, 
+            transparent 30%, 
+            rgba(255, 215, 0, 0.03) 50%, 
+            transparent 70%);
+        animation: shimmer 3s ease-in-out infinite;
     }
 
-    #nav-manager-shield .mobile-nav-icon {
-        font-size: 1.4rem;
-        filter: grayscale(0) opacity(0.8);
+    @keyframes shimmer {
+        0%, 100% { transform: translateX(-100%); }
+        50% { transform: translateX(100%); }
+    }
+
+    .mobile-nav-center .mobile-nav-icon {
+        color: rgba(255, 215, 0, 0.7) !important;
+    }
+
+    .mobile-nav-center .mobile-nav-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .mobile-nav-center:active,
+    .mobile-nav-center.active {
+        background: linear-gradient(135deg, 
+            rgba(255, 215, 0, 0.12) 0%, 
+            rgba(212, 175, 55, 0.15) 100%) !important;
+        border-color: rgba(255, 215, 0, 0.3) !important;
+        box-shadow: 0 6px 25px rgba(255, 215, 0, 0.2),
+                    inset 0 1px 0 rgba(255, 215, 0, 0.2) !important;
+    }
+
+    .mobile-nav-center:active .mobile-nav-icon,
+    .mobile-nav-center.active .mobile-nav-icon {
+        color: #ffd700 !important;
     }
 
     #nav-messages-hexa .mobile-nav-icon {
-        color: #ffd700;
+        color: rgba(255, 215, 0, 0.6) !important;
+    }
+
+    #nav-messages-hexa:active .mobile-nav-icon svg,
+    #nav-messages-hexa.active .mobile-nav-icon svg {
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7)) 
+                drop-shadow(0 0 15px rgba(255, 140, 0, 0.4));
+    }
+
+    .mobile-nav-label {
+        display: none !important;
     }
 
     /* 4. Content Stack Refinement */
