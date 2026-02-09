@@ -209,36 +209,60 @@
     };
 
     window.injectAccountDropdown = function() {
-        if (document.getElementById('accountDropdown')) return;
+        // Force re-inject to handle auth state changes
+        const existing = document.getElementById('accountDropdown');
+        if (existing) existing.remove();
+
         const container = document.getElementById('accountSelector');
         if (!container) return;
+
+        const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+        const isLoggedIn = auth.isLoggedIn;
 
         const dd = document.createElement('div');
         dd.id = 'accountDropdown';
         dd.className = 'messages-dropdown account-dropdown';
-        dd.innerHTML = `
-            <div class="dropdown-header"><h4>Command Center</h4></div>
-            <div class="dropdown-list">
-                <div class="dropdown-item" onclick="window.location.href='/profile/'">
-                    <div class="item-avatar">👤</div>
-                    <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
-                </div>
-                
+        
+        let content = '';
+        
+        if (isLoggedIn) {
+            content = `
+                <div class="dropdown-header"><h4>Command Center</h4></div>
+                <div class="dropdown-list">
+                    <div class="dropdown-item" onclick="window.location.href='/profile/'">
+                        <div class="item-avatar">👤</div>
+                        <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
+                    </div>
+                    
+                    <div class="dropdown-divider" style="height:1px; background:rgba(255,255,255,0.05); margin:0.5rem 0;"></div>
+                    
+                    <div class="dropdown-item" onclick="window.location.href='/social-assistance/Streamer/'">
+                        <div class="item-avatar">🛒</div>
+                        <div class="item-info"><div class="item-title">Streamer Portal</div><div class="item-meta">Manage missions</div></div>
+                    </div>
+                    <div class="dropdown-item" onclick="window.location.href='/social-assistance/Hoster/'">
+                        <div class="item-avatar">📡</div>
+                        <div class="item-info"><div class="item-title">Hoster Portal</div><div class="item-meta">Manage nodes</div></div>
+                    </div>
+            `;
+        } else {
+            content = `
+                <div class="dropdown-header"><h4>Welcome</h4></div>
+                <div class="dropdown-list">
+                    <div class="dropdown-item" onclick="window.location.href='/login/'">
+                        <div class="item-avatar">🔑</div>
+                        <div class="item-info"><div class="item-title" data-i18n="auth.login_btn">Login</div><div class="item-meta">Access your dashboard</div></div>
+                    </div>
+                    <div class="dropdown-item" onclick="window.location.href='/login/'">
+                        <div class="item-avatar">✨</div>
+                        <div class="item-info"><div class="item-title" data-i18n="auth.signup_btn">Sign Up</div><div class="item-meta">Create a new account</div></div>
+                    </div>
+            `;
+        }
+
+        // Shared footer (Language Switcher)
+        content += `
                 <div class="dropdown-divider" style="height:1px; background:rgba(255,255,255,0.05); margin:0.5rem 0;"></div>
-                
-                <!-- Portal Quick Links -->
-                <div class="dropdown-item" onclick="window.location.href='/social-assistance/Streamer/'">
-                    <div class="item-avatar">🛒</div>
-                    <div class="item-info"><div class="item-title">Streamer Portal</div><div class="item-meta">Manage missions</div></div>
-                </div>
-                <div class="dropdown-item" onclick="window.location.href='/social-assistance/Hoster/'">
-                    <div class="item-avatar">📡</div>
-                    <div class="item-info"><div class="item-title">Hoster Portal</div><div class="item-meta">Manage nodes</div></div>
-                </div>
-                
-                <div class="dropdown-divider" style="height:1px; background:rgba(255,255,255,0.05); margin:0.5rem 0;"></div>
-                
-                <!-- Language Switcher inside Account Dropdown -->
                 <div class="dropdown-item" style="cursor: default; pointer-events: none;">
                     <div class="item-info"><div class="item-title" style="font-size:0.7rem; opacity:0.5; text-transform:uppercase;">Select Language</div></div>
                 </div>
@@ -248,10 +272,17 @@
                     <button class="lang-pill" onclick="window.applyLang('es')">ES</button>
                 </div>
             </div>
-            <div class="dropdown-footer">
-                <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/';">Terminate Session</button>
-            </div>
         `;
+
+        if (isLoggedIn) {
+            content += `
+                <div class="dropdown-footer">
+                    <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/';">Terminate Session</button>
+                </div>
+            `;
+        }
+
+        dd.innerHTML = content;
         container.appendChild(dd);
     };
 
@@ -493,11 +524,24 @@
   function syncAuthState(){
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
     const accountToggle = document.getElementById('accountToggle');
-    if (auth.isLoggedIn && accountToggle) {
+    if (!accountToggle) return;
+
+    if (auth.isLoggedIn) {
       const user = auth.user || {};
       if (user.avatarUrl) accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" class="account-avatar">`;
       else if (user.username) accountToggle.innerHTML = `<div class="account-avatar user-initial-avatar">${user.username.charAt(0).toUpperCase()}</div>`;
+      else accountToggle.innerHTML = `<div class="account-avatar">👤</div>`;
+    } else {
+      // Default Logged Out Icon
+      accountToggle.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px; height:20px; color:#ff8c00; filter:drop-shadow(0 0 5px rgba(255,140,0,0.4));">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+      `;
     }
+    
+    // Refresh dropdown content if it exists
+    if (window.injectAccountDropdown) window.injectAccountDropdown();
   }
   document.addEventListener('DOMContentLoaded', syncAuthState);
   window.syncAuthState = syncAuthState;
