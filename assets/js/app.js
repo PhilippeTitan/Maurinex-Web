@@ -105,10 +105,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', ()=>{
-    const btn = document.getElementById('langToggle');
-    const dd = document.getElementById('langDropdown');
-    const availableLangs = ['fr', 'en', 'es'];
-
     const initialLang = getSavedLang() || 'fr';
     const checkTranslations = setInterval(() => {
       if (window.MaurinexTranslations) {
@@ -168,7 +164,7 @@
   document.addEventListener('DOMContentLoaded', window.injectGlobalLoader);
 })();
 
-// --- Global Inbox Injection ---
+// --- Global UI Injection (Inbox & Account) ---
 (function(){
     window.injectGlobalInbox = function() {
         if (document.getElementById('mobileInboxHub')) return;
@@ -212,11 +208,61 @@
         }
     };
 
+    window.injectAccountDropdown = function() {
+        if (document.getElementById('accountDropdown')) return;
+        const container = document.getElementById('accountSelector');
+        if (!container) return;
+
+        const dd = document.createElement('div');
+        dd.id = 'accountDropdown';
+        dd.className = 'messages-dropdown account-dropdown';
+        dd.innerHTML = `
+            <div class="dropdown-header"><h4>Command Center</h4></div>
+            <div class="dropdown-list">
+                <div class="dropdown-item" onclick="window.location.href='/profile/'">
+                    <div class="item-avatar">👤</div>
+                    <div class="item-info"><div class="item-title">My Studio Profile</div><div class="item-meta">Settings & Identity</div></div>
+                </div>
+                
+                <div class="dropdown-divider" style="height:1px; background:rgba(255,255,255,0.05); margin:0.5rem 0;"></div>
+                
+                <!-- Portal Quick Links -->
+                <div class="dropdown-item" onclick="window.location.href='/social-assistance/Streamer/'">
+                    <div class="item-avatar">🛒</div>
+                    <div class="item-info"><div class="item-title">Streamer Portal</div><div class="item-meta">Manage missions</div></div>
+                </div>
+                <div class="dropdown-item" onclick="window.location.href='/social-assistance/Hoster/'">
+                    <div class="item-avatar">📡</div>
+                    <div class="item-info"><div class="item-title">Hoster Portal</div><div class="item-meta">Manage nodes</div></div>
+                </div>
+                
+                <div class="dropdown-divider" style="height:1px; background:rgba(255,255,255,0.05); margin:0.5rem 0;"></div>
+                
+                <!-- Language Switcher inside Account Dropdown -->
+                <div class="dropdown-item" style="cursor: default; pointer-events: none;">
+                    <div class="item-info"><div class="item-title" style="font-size:0.7rem; opacity:0.5; text-transform:uppercase;">Select Language</div></div>
+                </div>
+                <div class="dropdown-item lang-switch-row" style="padding-top:0; display:flex; gap:0.5rem; justify-content:center;">
+                    <button class="lang-pill" onclick="window.applyLang('fr')">FR</button>
+                    <button class="lang-pill" onclick="window.applyLang('en')">EN</button>
+                    <button class="lang-pill" onclick="window.applyLang('es')">ES</button>
+                </div>
+            </div>
+            <div class="dropdown-footer">
+                <button onclick="localStorage.removeItem('maurinex_auth'); window.location.href='/';">Terminate Session</button>
+            </div>
+        `;
+        container.appendChild(dd);
+    };
+
     window.closeMobileInbox = function() {
         document.body.classList.remove('mobile-inbox-active');
     };
 
-    document.addEventListener('DOMContentLoaded', window.injectGlobalInbox);
+    document.addEventListener('DOMContentLoaded', () => {
+        window.injectGlobalInbox();
+        window.injectAccountDropdown();
+    });
 })();
 
 // --- Site Visuals & Device Tracking ---
@@ -296,7 +342,6 @@
     window.toggleMessagesDropdown = async function(e) {
         if (e) e.stopPropagation();
         
-        // Detect Mobile
         if (window.innerWidth <= 768) {
             window.openMobileInbox();
             return;
@@ -332,7 +377,6 @@
             });
             const data = await res.json();
             if (data.success && data.missions) {
-                // 1. Render Hexagon Stories (Approved/Recent only)
                 grid.innerHTML = data.missions.slice(0, 8).map(m => `
                     <div class="story-hex-wrap" onclick="window.openMobileChat('${m.id}')">
                         <div class="story-hex">
@@ -342,7 +386,6 @@
                     </div>
                 `).join('');
 
-                // 2. Render Chat List
                 list.innerHTML = data.missions.map(m => `
                     <div class="mobile-chat-row" onclick="window.openMobileChat('${m.id}')">
                         <div class="row-pfp">
@@ -384,11 +427,8 @@
         const input = document.getElementById('mobileChatInput');
         const content = input.value.trim();
         if (!content) return;
-
-        // Note: Real implementation would need missionId state
         console.log('Sending message:', content);
         input.value = '';
-        // Mock UI update
         const container = document.getElementById('mobileMessageStream');
         const bubble = document.createElement('div');
         bubble.className = 'msg-bubble sent';
@@ -430,13 +470,10 @@
                 data.missions.slice(0, 5).forEach(m => {
                     const item = document.createElement('div');
                     item.className = 'dropdown-item';
-                    
                     const isHoster = m.hoster === auth.user.username;
                     const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
                     item.onclick = () => window.location.href = `${portalUrl}?missionId=${m.id}`;
-
                     const statusColor = m.status === 'APPROVED' ? '#2ecc71' : (m.status === 'PENDING' ? '#ffd700' : '#888');
-
                     item.innerHTML = `
                         <div class="item-avatar" style="border-color:${statusColor}">${m.channelName.charAt(0)}</div>
                         <div class="item-info">
@@ -456,8 +493,6 @@
   function syncAuthState(){
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
     const accountToggle = document.getElementById('accountToggle');
-    const brandContainer = document.querySelector('.site-header .brand');
-    if (brandContainer) brandContainer.innerHTML = `<div class="brand-hex" onclick="window.location.href='/'"></div>`;
     if (auth.isLoggedIn && accountToggle) {
       const user = auth.user || {};
       if (user.avatarUrl) accountToggle.innerHTML = `<img src="${user.avatarUrl}" alt="Profile" class="account-avatar">`;
@@ -471,8 +506,19 @@
 // --- Modal & Dropdown Helpers ---
 (function(){
   window.closeAllHeaderDropdowns = () => document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
-  document.addEventListener('click', (e) => { if (!e.target.closest('#accountSelector') && !e.target.closest('#messagesSelector')) window.closeAllHeaderDropdowns(); });
-  window.handleAccountNavigation = (e) => { if (e) e.stopPropagation(); window.closeAllHeaderDropdowns(); document.getElementById('accountDropdown')?.classList.add('active'); };
+  document.addEventListener('click', (e) => { 
+    if (!e.target.closest('#accountSelector') && !e.target.closest('#messagesSelector')) {
+        window.closeAllHeaderDropdowns(); 
+    }
+  });
+  window.handleAccountNavigation = (e) => { 
+    if (e) e.stopPropagation(); 
+    const dd = document.getElementById('accountDropdown');
+    if (!dd) return;
+    const isActive = dd.classList.contains('active');
+    window.closeAllHeaderDropdowns();
+    if (!isActive) dd.classList.add('active');
+  };
 })();
 
 // --- Global Modal Logic ---
