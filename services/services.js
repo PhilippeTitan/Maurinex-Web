@@ -143,6 +143,7 @@
     
     openDetailIndex = index;
     detailPanel.classList.add('active');
+    detailPanel.style.pointerEvents = 'auto';
     if (detailBackdrop) detailBackdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
 
@@ -162,6 +163,8 @@
 
     if (detailBackdrop) detailBackdrop.classList.remove('active');
     detailPanel.classList.remove('active');
+    detailPanel.style.pointerEvents = 'none';
+    detailPanel.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     
     const ind = detailPanel.querySelector('.detail-indicators');
