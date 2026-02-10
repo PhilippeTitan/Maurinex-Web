@@ -201,6 +201,7 @@
               <div class="card-summary-section">
                 <div class="card-summary">${service.summary || ''}</div>
                 ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
+                <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
               </div>
               <div class="card-expand-indicator">V</div>
             </div>

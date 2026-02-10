@@ -697,6 +697,33 @@ h1 {
     text-align: center;
   }
 
+  .mobile-services .price-in-cart-btn {
+    display: none;
+    width: auto;
+    padding: 0.65rem 1.35rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .mobile-services .service-card.in-cart .price-pill {
+    display: none;
+  }
+
+  .mobile-services .service-card.in-cart .price-in-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-services .service-card.expanded .price-in-cart-btn {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+  }
   .mobile-services .service-card.expanded .price-pill {
     opacity: 0;
     transform: translateY(-6px);
@@ -882,16 +909,6 @@ h1 {
 
   .mobile-services .btn-secondary:active { background: rgba(255, 215, 0, 0.1); }
 
-  .mobile-services .service-card.in-cart .card-header::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-  }
-
   .mobile-bottom-spacer { height: 65px; }
 
   @keyframes slideIn {
@@ -899,3 +916,4 @@ h1 {
     to { opacity: 1; transform: translateY(0); }
   }
 }
+

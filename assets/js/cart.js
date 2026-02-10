@@ -229,6 +229,8 @@
             });
             html += `</ul>`;
             
+            html += `<button class="checkout-btn" onclick="window.location.href='/checkout/'">Checkout</button>`;
+            
             if (!isServicesPage) {
                 html += `<button class="buy-more-btn" onclick="window.location.href='/services/'">Buy More?</button>`;
             }

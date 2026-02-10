@@ -1464,6 +1464,28 @@ body::before {
   transform: scale(1.02);
 }
 
+.checkout-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 0.65rem;
+  border-radius: 8px;
+  color: #ffd700;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.02);
+  border-color: rgba(255, 215, 0, 0.6);
+  color: #fff3b0;
+}
+
 /* Selected Item Checkmark */
 .item-selected-check {
   position: absolute;

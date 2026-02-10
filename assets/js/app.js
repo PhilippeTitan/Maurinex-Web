@@ -128,6 +128,7 @@
   const maxWaitTime = 8000; 
 
   window.injectGlobalLoader = function() {
+    if (window.disableGlobalLoader || document.body.classList.contains('page-checkout')) return;
     if (document.getElementById('loadingOverlay')) return;
     const loader = document.createElement('div');
     loader.id = 'loadingOverlay';
