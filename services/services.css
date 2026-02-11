@@ -1184,20 +1184,28 @@ h1 {
     font-size: 0.92rem;
     color: #aaa;
     line-height: 1.6;
+    position: relative;
     overflow: hidden;
     white-space: nowrap;
-    position: relative;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
 
-  .mobile-service-modal .card-summary span {
+  .mobile-service-modal .summary-track {
+    display: inline-flex;
+    gap: 2rem;
+    width: max-content;
+    animation: summary-marquee 18s linear infinite;
+  }
+
+  .mobile-service-modal .summary-track span {
     display: inline-block;
-    padding-left: 100%;
-    animation: summary-marquee 16s linear infinite;
+    white-space: nowrap;
   }
 
   @keyframes summary-marquee {
     0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    100% { transform: translateX(-50%); }
   }
 
   .mobile-service-modal .price-pill {
