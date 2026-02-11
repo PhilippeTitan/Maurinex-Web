@@ -303,7 +303,10 @@
 
     content.innerHTML = `
       <div class="card-expanded">
-        <div class="card-icon">${icon}</div>
+        <div class="modal-head">
+          <div class="card-icon">${icon}</div>
+          ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
+        </div>
         <div class="card-expanded-text">
           <div class="card-title">${serviceName}</div>
           ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
@@ -319,7 +322,6 @@
             </div>
           ` : ''}
           ${service.description ? `<div class="full-description">${service.description}</div>` : ''}
-          ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
           <div class="card-actions">
             <button class="btn-primary">${inCart ? '&#10003; In Cart' : 'Add to Cart'}</button>
             ${priceRanges.length > 1 ? `<button class="btn-secondary">All Prices</button>` : ''}
