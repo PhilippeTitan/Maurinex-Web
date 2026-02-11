@@ -308,7 +308,7 @@
           ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
           <div class="card-title">${serviceName}</div>
           ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
-          ${service.summary ? `<div class="card-summary">${service.summary}</div>` : ''}
+          ${service.summary ? `<div class="card-summary"><span>${service.summary}</span></div>` : ''}
           <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
         </div>
       </div>

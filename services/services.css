@@ -1184,6 +1184,20 @@ h1 {
     font-size: 0.92rem;
     color: #aaa;
     line-height: 1.6;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .mobile-service-modal .card-summary span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: summary-marquee 16s linear infinite;
+  }
+
+  @keyframes summary-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
   }
 
   .mobile-service-modal .price-pill {
