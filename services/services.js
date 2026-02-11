@@ -324,7 +324,6 @@
             <button class="btn-primary">${inCart ? '&#10003; In Cart' : 'Add to Cart'}</button>
             ${priceRanges.length > 1 ? `<button class="btn-secondary">All Prices</button>` : ''}
           </div>
-          <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
         </div>
       </div>
     `;
