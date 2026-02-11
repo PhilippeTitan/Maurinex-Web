@@ -11,6 +11,12 @@
   const regionSelect = document.getElementById('regionSelect');
   const regionInput = document.getElementById('regionInput');
   const notesInput = document.getElementById('notesInput');
+  const requestModal = document.getElementById('requestModal');
+  const requestModalClose = document.getElementById('requestModalClose');
+  const requestSendEmail = document.getElementById('requestSendEmail');
+  const requestSendWhatsapp = document.getElementById('requestSendWhatsapp');
+  const requestCopyText = document.getElementById('requestCopyText');
+  const requestCopyBtn = document.getElementById('requestCopyBtn');
   const LOCATION_KEY = 'maurinex_checkout_location';
 
   function getCartItems() {
@@ -222,22 +228,22 @@
     return lines.join('\n');
   }
 
-  function handleConfirm() {
+  function validateCheckout() {
     const items = getCartItems();
     if (!items.length) {
       alert('Please add at least one service before checkout.');
-      return;
+      return null;
     }
     if (!firstNameInput.value.trim() || !lastNameInput.value.trim()) {
       alert('Please enter your first and last name.');
       if (!firstNameInput.value.trim()) firstNameInput.focus();
       else lastNameInput.focus();
-      return;
+      return null;
     }
     if (!userEmailInput.value.trim()) {
       alert('Please enter your email.');
       userEmailInput.focus();
-      return;
+      return null;
     }
     const countryVal = countrySelect ? countrySelect.value.trim() : '';
     const regionVal = regionSelect && !regionSelect.classList.contains('hidden') ? regionSelect.value.trim() : (regionInput ? regionInput.value.trim() : '');
@@ -246,30 +252,124 @@
       if (!countryVal && countrySelect) countrySelect.focus();
       else if (regionSelect && !regionSelect.classList.contains('hidden')) regionSelect.focus();
       else if (regionInput) regionInput.focus();
-      return;
+      return null;
     }
     if (!notesInput.value.trim()) {
       alert('Please tell us why you need this service.');
       notesInput.focus();
-      return;
+      return null;
     }
+    return items;
+  }
+
+  function isFormComplete() {
+    if (!firstNameInput || !lastNameInput || !userEmailInput || !countrySelect || !notesInput) return false;
+    if (!firstNameInput.value.trim()) return false;
+    if (!lastNameInput.value.trim()) return false;
+    if (!userEmailInput.value.trim()) return false;
+    const countryVal = countrySelect.value.trim();
+    if (!countryVal) return false;
+    const regionVal = regionSelect && !regionSelect.classList.contains('hidden')
+      ? regionSelect.value.trim()
+      : (regionInput ? regionInput.value.trim() : '');
+    if (!regionVal) return false;
+    if (!notesInput.value.trim()) return false;
+    return true;
+  }
+
+  function updateConfirmState() {
+    if (!confirmBtn) return;
+    const enabled = isFormComplete();
+    confirmBtn.disabled = !enabled;
+  }
+
+  function getContactEmail() {
+    return (window.MaurinexTranslations && window.MaurinexTranslations.contact && window.MaurinexTranslations.contact.email) || 'maurinex.contact@gmail.com';
+  }
+
+  function getWhatsappNumber() {
+    const raw = (window.MaurinexTranslations && window.MaurinexTranslations.contact && window.MaurinexTranslations.contact.whatsapp) || '+506 46056792';
+    return raw.replace(/\s+/g, '').replace(/^\+/, '');
+  }
+
+  function openRequestModal(bodyText) {
+    if (requestCopyText) requestCopyText.value = bodyText;
+    if (requestModal) {
+      requestModal.classList.add('active');
+      requestModal.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  function closeRequestModal() {
+    if (!requestModal) return;
+    requestModal.classList.remove('active');
+    requestModal.setAttribute('aria-hidden', 'true');
+  }
+
+  function handleConfirm() {
+    const items = validateCheckout();
+    if (!items) return;
 
     const subject = encodeURIComponent('Maurinex Service Request');
-    const body = encodeURIComponent(buildMailBody(items));
-    const contactEmail = (window.MaurinexTranslations && window.MaurinexTranslations.contact && window.MaurinexTranslations.contact.email) || 'maurinex.contact@gmail.com';
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    const bodyText = buildMailBody(items);
+    openRequestModal(bodyText);
+
+    if (requestSendEmail) {
+      requestSendEmail.onclick = () => {
+        const body = encodeURIComponent(bodyText);
+        const contactEmail = getContactEmail();
+        window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+        closeRequestModal();
+      };
+    }
+    if (requestSendWhatsapp) {
+      requestSendWhatsapp.onclick = () => {
+        const body = encodeURIComponent(bodyText);
+        const wa = getWhatsappNumber();
+        window.location.href = `https://wa.me/${wa}?text=${body}`;
+        closeRequestModal();
+      };
+    }
   }
 
   if (confirmBtn) confirmBtn.addEventListener('click', handleConfirm);
+  if (requestModalClose) requestModalClose.addEventListener('click', closeRequestModal);
+  if (requestModal) {
+    requestModal.addEventListener('click', (e) => {
+      if (e.target === requestModal) closeRequestModal();
+    });
+  }
+  if (requestCopyBtn) {
+    requestCopyBtn.addEventListener('click', async () => {
+      if (!requestCopyText) return;
+      const text = requestCopyText.value || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        requestCopyBtn.textContent = 'Copied';
+        setTimeout(() => { requestCopyBtn.textContent = 'Copy Message'; }, 1200);
+      } catch (_) {
+        requestCopyText.focus();
+        requestCopyText.select();
+      }
+    });
+  }
   if (countrySelect) countrySelect.addEventListener('change', () => handleCountryChange());
   if (countrySelect) countrySelect.addEventListener('change', saveLocation);
   if (regionSelect) regionSelect.addEventListener('change', saveLocation);
   if (regionInput) regionInput.addEventListener('input', saveLocation);
+  if (firstNameInput) firstNameInput.addEventListener('input', updateConfirmState);
+  if (lastNameInput) lastNameInput.addEventListener('input', updateConfirmState);
+  if (userEmailInput) userEmailInput.addEventListener('input', updateConfirmState);
+  if (countrySelect) countrySelect.addEventListener('change', updateConfirmState);
+  if (regionSelect) regionSelect.addEventListener('change', updateConfirmState);
+  if (regionInput) regionInput.addEventListener('input', updateConfirmState);
+  if (notesInput) notesInput.addEventListener('input', updateConfirmState);
 
   // Run immediately (defer scripts execute after DOM is parsed)
   renderCart();
   loadUserInfo();
   if (regionSelect) regionSelect.classList.add('select-disabled');
+  updateConfirmState();
 
   // Load countries after first paint to avoid visible delay
   initCountryFallback();

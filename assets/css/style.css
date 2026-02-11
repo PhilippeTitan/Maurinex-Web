@@ -455,6 +455,7 @@ footer {
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: visible;
 }
 
 .account-selector button#accountToggle,
@@ -1207,8 +1208,8 @@ body::before {
 /* Cart System Styles */
 .cart-badge {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: -6px;
+  right: -6px;
   background: linear-gradient(135deg, #ffffff 0%, #ffd700 45%, #ffae00 100%);
   color: #000;
   border-radius: 50%;

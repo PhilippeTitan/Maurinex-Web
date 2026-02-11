@@ -389,6 +389,111 @@ h1 {
 
 .price-sheet.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 
+.price-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 5900;
+}
+
+.price-sheet-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.price-sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.price-sheet-icon {
+  width: 54px;
+  height: 62px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(255, 140, 0, 0.08));
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  color: #ffd700;
+}
+
+.price-sheet-icon .svc-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.price-sheet-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.price-sheet-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.7);
+}
+
+#priceSheetTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1.25;
+}
+
+.price-sheet-content {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.price-value {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  color: #ffd700;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-align: center;
+}
+
+.price-sheet-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.price-sheet-action-btn {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #000;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border: none;
+  cursor: pointer;
+}
+
 /* BACKDROP */
 .detail-backdrop {
   position: fixed;
@@ -431,8 +536,7 @@ h1 {
   body, main, .mobile-services { font-family: 'Inter Tight', 'Montserrat', sans-serif !important; }
 
   .mobile-services .card-title,
-  .mobile-services .category-header,
-  .mobile-services .mobile-header h1 {
+  .mobile-services .category-title {
     font-family: 'Cinzel', 'Montserrat', serif;
     letter-spacing: 0.9px;
   }
@@ -465,31 +569,9 @@ h1 {
     background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
   }
 
-  .mobile-header {
-    position: sticky;
-    top: 65px;
-    z-index: 100;
-    background: rgba(0, 0, 0, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 2px solid #d4850f;
-    padding: 1rem;
-    text-align: center;
-  }
-
-  .mobile-header h1 {
-    font-size: 1.2rem;
-    background: linear-gradient(135deg, #ffd700, #ff8c00);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 800;
-    letter-spacing: 2px;
-  }
-
   .category-tabs {
     position: sticky;
-    top: 125px;
+    top: 65px;
     z-index: 99;
     display: flex;
     gap: 0.5rem;
@@ -530,25 +612,91 @@ h1 {
   }
 
   .category-section {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
 
-  .category-header {
-    font-size: 1.1rem;
-    font-weight: 800;
+  .category-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    background: rgba(12, 12, 12, 0.9);
     color: #ffd700;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 1rem;
-    padding-left: 0.5rem;
-    border-left: 3px solid #ff8c00;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .category-title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .category-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #ffb347;
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+
+  .category-count {
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: rgba(255, 215, 0, 0.08);
+  }
+
+  .category-caret {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #ddd;
+    transition: transform 0.2s ease;
+  }
+
+  .category-section.collapsed .category-caret {
+    transform: rotate(-90deg);
+  }
+
+  .category-body {
+    margin-top: 0.75rem;
+  }
+
+  .category-section.collapsed .category-body {
+    display: none;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mobile-services .service-card-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .mobile-services .service-card {
     background: rgba(15, 15, 15, 0.95);
     border: 1px solid rgba(255, 215, 0, 0.15);
-    border-radius: 16px;
-    margin-bottom: 0.6rem;
+    border-radius: 14px;
+    margin-bottom: 0;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     animation: slideIn 0.4s ease-out;
@@ -564,38 +712,74 @@ h1 {
   .mobile-services .service-card.expanded {
     border-color: rgba(255, 215, 0, 0.4);
     box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+    grid-column: 1 / -1;
+  }
+
+  .mobile-services .service-card.expanded + .price-pill-compact {
+    display: none;
   }
 
   .mobile-services .card-header {
-    padding: 1.2rem 1.2rem 1.1rem 1.2rem;
+    padding: 0.65rem 0.7rem 0.55rem 0.7rem;
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 0.4rem;
     cursor: pointer;
     position: relative;
     text-align: left;
   }
 
+  .mobile-services .card-compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .mobile-services .price-pill-compact {
+    width: max-content;
+    margin: 0.35rem auto 0.7rem auto;
+  }
+
+  /* compact price is now a sibling below the card */
+
+  .mobile-services .card-compact-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 64px;
+  }
+
+  .mobile-services .service-card.expanded .card-compact {
+    display: none;
+  }
+
+  .mobile-services .service-card.expanded .card-header {
+    padding-bottom: 0;
+  }
+
   .mobile-services .card-icon {
-    width: 56px;
-    height: 64px;
+    width: 46px;
+    height: 52px;
     background: transparent;
     border: none;
     clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1rem;
     flex-shrink: 0;
     color: #ff8c00;
     position: relative;
     overflow: hidden;
-    margin-left: 0.15rem;
+    margin: 0 auto;
   }
 
   .mobile-services .card-icon .svc-icon {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     position: relative;
     z-index: 3;
   }
@@ -637,14 +821,78 @@ h1 {
   }
 
   .mobile-services .card-title {
-    font-size: 1.05rem;
+    font-size: 0.86rem;
     font-weight: 800;
     color: #fff;
     margin: 0;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
     line-height: 1.2;
     white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    hyphens: auto;
+    max-width: 100%;
+  }
+
+  .mobile-services .card-subtitle {
+    font-size: 0.7rem;
+    color: #d4af37;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+  }
+
+  .mobile-services .price-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 10px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #ffd27a;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    align-self: center;
+    text-align: center;
+  }
+
+  .mobile-services .card-expanded {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    margin-bottom: 1rem;
+  }
+
+  .mobile-services .card-expanded .card-icon {
+    margin: 0;
+  }
+
+  .mobile-services .card-expanded-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-align: left;
+  }
+
+  .mobile-services .card-expanded .card-title {
+    font-size: 0.95rem;
+    text-align: left;
   }
 
   .mobile-services .card-subtitle {
@@ -656,45 +904,15 @@ h1 {
     opacity: 0.85;
   }
 
-  .mobile-services .card-summary-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-    text-align: left;
-  }
-
   .mobile-services .card-summary {
-    font-size: 0.98rem;
+    font-size: 0.92rem;
     color: #aaa;
-    line-height: 1.65;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    line-height: 1.6;
   }
 
-  .mobile-services .price-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.75rem 1.6rem;
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(255, 140, 0, 0.12));
-    border: 1.5px solid rgba(255, 215, 0, 0.55);
-    color: #ffd700;
-    font-size: 0.92rem;
-    font-weight: 900;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    flex-shrink: 0;
-    align-self: center;
-    text-align: center;
+  .mobile-services .service-card:not(.expanded) .card-subtitle,
+  .mobile-services .service-card:not(.expanded) .card-summary {
+    display: none;
   }
 
   .mobile-services .price-in-cart-btn {
@@ -734,18 +952,18 @@ h1 {
     content: '';
     position: absolute;
     inset: -120%;
-    background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
-    animation: rotateHex 3s linear infinite;
-    opacity: 0.35;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.35), transparent 60%);
+    animation: none;
+    opacity: 0.4;
     z-index: 0;
   }
 
   .mobile-services .price-pill::after {
     content: '';
     position: absolute;
-    inset: 2px;
-    background: rgba(12, 9, 7, 0.9);
-    border-radius: 999px;
+    inset: 1px;
+    background: rgba(12, 9, 7, 0.85);
+    border-radius: 8px;
     z-index: 1;
   }
 
@@ -762,30 +980,7 @@ h1 {
     align-self: center;
   }
 
-  .mobile-services .card-expand-indicator {
-    position: absolute;
-    top: 0.9rem;
-    right: 1rem;
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #b5b5b5;
-    font-size: 1.05rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    letter-spacing: 1px;
-    transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  }
-
-  .mobile-services .service-card.expanded .card-expand-indicator {
-    transform: rotate(180deg);
-    color: #e1e1e1;
-    border-color: rgba(255, 255, 255, 0.3);
-  }
+  .mobile-services .card-expand-indicator { display: none; }
 
   .mobile-services .price-badge {
     position: absolute;
@@ -825,7 +1020,7 @@ h1 {
   }
 
   .mobile-services .card-body-inner {
-    padding: 0 1.35rem 1.35rem 1.35rem;
+    padding: 0 1rem 1rem 1rem;
     text-align: left;
   }
 

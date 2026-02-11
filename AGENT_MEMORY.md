@@ -16,3 +16,11 @@
 ## Next Objective
 - Finalize remaining website components and styles.
 - Maintain persistence across server/agent restarts via this file.
+
+## Pending Commit (2026-02-11)
+- Mobile Services redesign:
+  - Removed mobile header block and tightened sticky tabs alignment.
+  - Added accordion group headers with counts and 2-column grid layout.
+  - Compact card layout now uses `icon → price → name` row; removed card dropdown indicator.
+  - Shrunk icon/title/price styling and added aggressive title wrapping.
+  - Files touched: `services/index.html`, `services/services.js`, `services/services.css`.

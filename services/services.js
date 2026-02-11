@@ -10,6 +10,7 @@
   
   const priceSheet = document.getElementById('priceSheet');
   const priceSheetTitle = document.getElementById('priceSheetTitle');
+  const priceSheetIcon = document.getElementById('priceSheetIcon');
   const priceSheetContent = document.getElementById('priceSheetContent');
   const priceSheetBackdrop = document.getElementById('priceSheetBackdrop');
 
@@ -137,6 +138,19 @@
     </svg>`);
   }
 
+  function getCompactTitle(fullTitle) {
+    const text = (fullTitle || '').trim();
+    if (!text) return 'Service';
+    const separators = [' – ', ' - ', ': '];
+    for (const sep of separators) {
+      if (text.includes(sep)) {
+        const parts = text.split(sep).map(p => p.trim()).filter(Boolean);
+        if (parts.length > 1) return parts[parts.length - 1];
+      }
+    }
+    return text;
+  }
+
   function renderMobileServices(forcedLang) {
     const root = document.getElementById('mobileServices');
     const tabsContainer = document.getElementById('mobileCategoryTabs');
@@ -162,10 +176,25 @@
       section.className = 'category-section';
       section.dataset.category = String(idx);
 
-      const header = document.createElement('h2');
-      header.className = 'category-header';
-      header.textContent = category.category_title || 'Services';
-      section.appendChild(header);
+      const toggle = document.createElement('button');
+      toggle.className = 'category-toggle';
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', 'true');
+      const titleText = category.category_title || 'Services';
+      const servicesCount = (category.services && category.services.length) ? category.services.length : 0;
+      toggle.innerHTML = `
+        <span class="category-title">${titleText}</span>
+        <span class="category-meta">
+          <span class="category-count">${servicesCount}</span>
+          <span class="category-caret">V</span>
+        </span>
+      `;
+      section.appendChild(toggle);
+
+      const body = document.createElement('div');
+      body.className = 'category-body';
+      const grid = document.createElement('div');
+      grid.className = 'category-grid';
 
       if (category.services && category.services.length) {
         category.services.forEach(service => {
@@ -173,40 +202,49 @@
           card.className = 'service-card';
 
           const serviceName = service.h3 || service.title || 'Service';
+          const compactTitle = getCompactTitle(serviceName);
           const icon = getServiceIconSvg(serviceName);
           const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
           const priceDisplay = priceRanges.length ? priceRanges[0] : '';
 
-          card.dataset.id = serviceName;
-          card.dataset.icon = icon;
-          card.dataset.prices = JSON.stringify(priceRanges);
-
-          const inCart = window.cart && window.cart.has(serviceName);
-          if (inCart) card.classList.add('in-cart');
+          cardWrap.dataset.id = serviceName;
+          cardWrap.dataset.icon = icon;
+          cardWrap.dataset.prices = JSON.stringify(priceRanges);
 
           const primaryBadge = priceDisplay ? '' : (service.badge || '');
 
-          card.innerHTML = `
-            <div class="card-header">
-              ${primaryBadge ? `<div class="${priceDisplay ? 'price-badge' : 'badge'}">${primaryBadge}</div>` : ''}
-              <div class="card-icon">${icon}</div>
+          const cardWrap = document.createElement('div');
+          cardWrap.className = 'service-card-wrap';
+          cardWrap.dataset.id = serviceName;
+          cardWrap.dataset.icon = icon;
+          cardWrap.dataset.prices = JSON.stringify(priceRanges);
 
-              <div class="card-header-top">
-                <div class="card-title-wrapper">
-                  <div class="card-title">${serviceName}</div>
-                  ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
+          const inCart = window.cart && window.cart.has(serviceName);
+          if (inCart) cardWrap.classList.add('in-cart');
+
+          cardWrap.innerHTML = `
+            <div class="service-card">
+              <div class="card-header">
+                ${primaryBadge ? `<div class="${priceDisplay ? 'price-badge' : 'badge'}">${primaryBadge}</div>` : ''}
+                <div class="card-compact">
+                  <div class="card-compact-title">
+                    <div class="card-icon">${icon}</div>
+                    <div class="card-title">${compactTitle}</div>
+                  </div>
                 </div>
               </div>
-
-              <div class="card-summary-section">
-                <div class="card-summary">${service.summary || ''}</div>
-                ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
-                <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
-              </div>
-              <div class="card-expand-indicator">V</div>
-            </div>
-            <div class="card-body">
-              <div class="card-body-inner">
+              <div class="card-body">
+                <div class="card-body-inner">
+                <div class="card-expanded">
+                  <div class="card-icon">${icon}</div>
+                  <div class="card-expanded-text">
+                    <div class="card-title">${serviceName}</div>
+                    ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
+                    ${service.summary ? `<div class="card-summary">${service.summary}</div>` : ''}
+                    ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
+                    <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
+                  </div>
+                </div>
 
                 ${service.features && service.features.length ? `
                   <div class="features-list">
@@ -225,12 +263,16 @@
                 </div>
               </div>
             </div>
+            </div>
+            ${priceDisplay ? `<div class="price-pill price-pill-compact"><span>${priceDisplay}</span></div>` : ''}
           `;
 
-          section.appendChild(card);
+          grid.appendChild(cardWrap);
         });
       }
 
+      body.appendChild(grid);
+      section.appendChild(body);
       feedContainer.appendChild(section);
     });
 
@@ -240,12 +282,12 @@
   window.renderMobileServices = renderMobileServices;
 
   function syncMobileCartState() {
-    document.querySelectorAll('.mobile-services .service-card').forEach(card => {
-      const id = card.dataset.id;
+    document.querySelectorAll('.mobile-services .service-card-wrap').forEach(cardWrap => {
+      const id = cardWrap.dataset.id;
       if (!id || !window.cart) return;
       const inCart = window.cart.has(id);
-      card.classList.toggle('in-cart', inCart);
-      const btn = card.querySelector('.btn-primary');
+      cardWrap.classList.toggle('in-cart', inCart);
+      const btn = cardWrap.querySelector('.btn-primary');
       if (btn) btn.innerHTML = inCart ? '&#10003; In Cart' : 'Add to Cart';
     });
   }
@@ -280,9 +322,50 @@
     });
 
     root.addEventListener('click', (e) => {
-      const header = e.target.closest('.card-header');
-      if (header) {
-        const card = header.closest('.service-card');
+      const toggle = e.target.closest('.category-toggle');
+      if (toggle) {
+        const section = toggle.closest('.category-section');
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isExpanded));
+        if (section) section.classList.toggle('collapsed', isExpanded);
+        return;
+      }
+
+      const primaryBtn = e.target.closest('.btn-primary');
+      if (primaryBtn) {
+        e.stopPropagation();
+        const cardWrap = primaryBtn.closest('.service-card-wrap');
+        if (!cardWrap || !window.cart) return;
+        const id = cardWrap.dataset.id;
+        const icon = cardWrap.dataset.icon || '✨';
+        const prices = (() => {
+          try { return JSON.parse(cardWrap.dataset.prices || '[]'); } catch (_) { return []; }
+        })();
+        const item = { id, name: id, price: prices[0] || null, icon };
+        const added = window.cart.toggle(item);
+        cardWrap.classList.toggle('in-cart', added);
+        primaryBtn.innerHTML = added ? '&#10003; In Cart' : 'Add to Cart';
+        return;
+      }
+
+      const secondaryBtn = e.target.closest('.btn-secondary');
+      if (secondaryBtn) {
+        e.stopPropagation();
+        const cardWrap = secondaryBtn.closest('.service-card-wrap');
+        if (!cardWrap) return;
+        const id = cardWrap.dataset.id || 'Service';
+        const prices = (() => {
+          try { return JSON.parse(cardWrap.dataset.prices || '[]'); } catch (_) { return []; }
+        })();
+        if (window.openPriceSheet) {
+          window.openPriceSheet(id, prices);
+        }
+        return;
+      }
+
+      const cardWrap = e.target.closest('.service-card-wrap');
+      if (cardWrap) {
+        const card = cardWrap.querySelector('.service-card');
         if (!card) return;
         const wasExpanded = card.classList.contains('expanded');
         root.querySelectorAll('.service-card.expanded').forEach(c => c.classList.remove('expanded'));
@@ -291,38 +374,6 @@
           setTimeout(() => {
             card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }, 100);
-        }
-        return;
-      }
-
-      const primaryBtn = e.target.closest('.btn-primary');
-      if (primaryBtn) {
-        e.stopPropagation();
-        const card = primaryBtn.closest('.service-card');
-        if (!card || !window.cart) return;
-        const id = card.dataset.id;
-        const icon = card.dataset.icon || '✨';
-        const prices = (() => {
-          try { return JSON.parse(card.dataset.prices || '[]'); } catch (_) { return []; }
-        })();
-        const item = { id, name: id, price: prices[0] || null, icon };
-        const added = window.cart.toggle(item);
-        card.classList.toggle('in-cart', added);
-        primaryBtn.innerHTML = added ? '&#10003; In Cart' : 'Add to Cart';
-        return;
-      }
-
-      const secondaryBtn = e.target.closest('.btn-secondary');
-      if (secondaryBtn) {
-        e.stopPropagation();
-        const card = secondaryBtn.closest('.service-card');
-        if (!card) return;
-        const id = card.dataset.id || 'Service';
-        const prices = (() => {
-          try { return JSON.parse(card.dataset.prices || '[]'); } catch (_) { return []; }
-        })();
-        if (window.openPriceSheet) {
-          window.openPriceSheet(id, prices);
         }
       }
     });
@@ -572,12 +623,13 @@
           `).join('')}
         </div>` : '';
 
+      const iconSvg = getServiceIconSvg(serviceName);
       art.innerHTML = `
         ${badgeHtml}
         <div class="detail-scroll-area">
             <div class="detail-category-header">${categoryTitle || ''}</div>
             <div class="detail-card-header">
-                <div class="detail-icon">${card.icon || '✨'}</div>
+                <div class="detail-icon">${iconSvg}</div>
                 <div class="detail-title-section">
                     <h3>${card.h3 || ''}</h3>
                     <div class="detail-subtitle">${card.subtitle || ''}</div>
@@ -617,20 +669,54 @@
     };
   }
 
+  function buildPriceSheetActions(serviceName, prices, icon) {
+    const inCart = window.cart && window.cart.has(serviceName);
+    const label = inCart ? '✓ In Cart' : 'Add to Cart';
+    const pricesJson = JSON.stringify(prices || []);
+    return `
+      <div class="price-sheet-actions">
+        <button class="price-sheet-action-btn" data-service="${serviceName}" data-prices='${pricesJson}' data-icon='${(icon || '').replace(/'/g, '&#39;')}'>${label}</button>
+      </div>
+    `;
+  }
+
   window.openPriceSheet = function(title, prices) {
     if (!priceSheet) return;
+    const icon = getServiceIconSvg(title);
+    if (priceSheetIcon) priceSheetIcon.innerHTML = icon;
     priceSheetTitle.textContent = title;
     priceSheetContent.innerHTML = (prices && prices.length) 
         ? prices.map(p => `<div class="price-value">${p}</div>`).join('')
         : '<p>Standard Pricing Architecture Applies</p>';
+    priceSheetContent.innerHTML += buildPriceSheetActions(title, prices, icon);
     priceSheet.classList.add('active');
     if (priceSheetBackdrop) priceSheetBackdrop.classList.add('active');
+    if (priceSheetBackdrop) priceSheetBackdrop.setAttribute('aria-hidden', 'false');
+    if (priceSheet) priceSheet.setAttribute('aria-hidden', 'false');
   };
 
   window.closePriceSheet = function() {
     if (priceSheet) priceSheet.classList.remove('active');
     if (priceSheetBackdrop) priceSheetBackdrop.classList.remove('active');
+    if (priceSheetBackdrop) priceSheetBackdrop.setAttribute('aria-hidden', 'true');
+    if (priceSheet) priceSheet.setAttribute('aria-hidden', 'true');
   };
+
+  if (priceSheet) {
+    priceSheet.addEventListener('click', (e) => {
+      const btn = e.target.closest('.price-sheet-action-btn');
+      if (!btn || !window.cart) return;
+      const id = btn.dataset.service;
+      if (!id) return;
+      const prices = (() => {
+        try { return JSON.parse(btn.dataset.prices || '[]'); } catch (_) { return []; }
+      })();
+      const icon = btn.dataset.icon || '✨';
+      const item = { id, name: id, price: prices[0] || null, icon };
+      const added = window.cart.toggle(item);
+      btn.textContent = added ? '✓ In Cart' : 'Add to Cart';
+    });
+  }
 
   function updateDetailVisuals() {
     if (!detailCardsContainer) return;

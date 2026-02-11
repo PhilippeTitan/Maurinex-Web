@@ -125,6 +125,25 @@
     </section>
   </main>
 
+  <div class="request-modal" id="requestModal" aria-hidden="true">
+    <div class="request-modal-card">
+      <div class="request-modal-header">
+        <h3>Send Request</h3>
+        <button class="modal-close" id="requestModalClose" aria-label="Close">×</button>
+      </div>
+      <p class="request-modal-subtext">Choose how you want to send this request.</p>
+      <div class="request-modal-actions">
+        <button class="modal-action-btn" id="requestSendEmail">Email</button>
+        <button class="modal-action-btn ghost" id="requestSendWhatsapp">WhatsApp</button>
+      </div>
+      <div class="request-modal-copy">
+        <div class="copy-label">If WhatsApp doesn't open, copy the request and paste it manually.</div>
+        <textarea id="requestCopyText" rows="6" readonly></textarea>
+        <button class="modal-action-btn outline" id="requestCopyBtn">Copy Message</button>
+      </div>
+    </div>
+  </div>
+
   <script src="/assets/translations/all.js" defer></script>
   <script src="/assets/js/app.js" defer></script>
   <script src="/assets/js/mobile-nav.js" defer></script>
