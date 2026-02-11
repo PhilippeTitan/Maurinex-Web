@@ -1176,6 +1176,7 @@ h1 {
     letter-spacing: 0.5px;
     opacity: 0.85;
     font-family: 'Cinzel', 'Montserrat', serif;
+    text-align: center;
   }
 
   .mobile-service-modal .card-summary {
@@ -1265,14 +1266,14 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    text-align: left;
+    text-align: center;
     width: 100%;
     min-width: 0;
   }
 
   .mobile-service-modal .card-expanded .card-title {
     font-size: 0.95rem;
-    text-align: left;
+    text-align: center;
   }
 
   .mobile-service-modal .features-list {
