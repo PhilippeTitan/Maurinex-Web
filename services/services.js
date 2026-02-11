@@ -198,18 +198,11 @@
 
       if (category.services && category.services.length) {
         category.services.forEach(service => {
-          const card = document.createElement('div');
-          card.className = 'service-card';
-
           const serviceName = service.h3 || service.title || 'Service';
           const compactTitle = getCompactTitle(serviceName);
           const icon = getServiceIconSvg(serviceName);
           const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
           const priceDisplay = priceRanges.length ? priceRanges[0] : '';
-
-          cardWrap.dataset.id = serviceName;
-          cardWrap.dataset.icon = icon;
-          cardWrap.dataset.prices = JSON.stringify(priceRanges);
 
           const primaryBadge = priceDisplay ? '' : (service.badge || '');
 
