@@ -1159,12 +1159,9 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 0.2px;
     line-height: 1.2;
+    font-family: 'Cinzel', 'Montserrat', serif;
     white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    overflow: visible;
     overflow-wrap: anywhere;
     word-break: break-word;
     hyphens: auto;
@@ -1178,6 +1175,7 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     opacity: 0.85;
+    font-family: 'Cinzel', 'Montserrat', serif;
   }
 
   .mobile-service-modal .card-summary {
@@ -1187,8 +1185,9 @@ h1 {
     position: relative;
     overflow: hidden;
     white-space: nowrap;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    max-width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   }
 
   .mobile-service-modal .summary-track {
@@ -1256,7 +1255,7 @@ h1 {
 
   .mobile-service-modal .card-expanded {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 1fr;
     gap: 0.9rem;
     align-items: start;
     margin-bottom: 1rem;
@@ -1267,6 +1266,8 @@ h1 {
     flex-direction: column;
     gap: 0.45rem;
     text-align: left;
+    width: 100%;
+    min-width: 0;
   }
 
   .mobile-service-modal .card-expanded .card-title {
@@ -1277,6 +1278,7 @@ h1 {
   .mobile-service-modal .features-list {
     margin-bottom: 1rem;
     text-align: left;
+    max-width: 100%;
   }
 
   .mobile-service-modal .feature-item {
@@ -1305,6 +1307,7 @@ h1 {
     padding-top: 0.75rem;
     border-top: 1px solid rgba(255, 215, 0, 0.1);
     text-align: left;
+    max-width: 100%;
   }
 
   .mobile-service-modal .card-actions {
@@ -1382,6 +1385,7 @@ h1 {
     padding: 1rem 1rem 2.2rem 1rem;
     max-height: 70vh;
     overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .mobile-service-modal-close {
