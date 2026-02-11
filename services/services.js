@@ -303,6 +303,7 @@
 
     content.innerHTML = `
       <div class="card-expanded">
+        <div class="card-icon">${icon}</div>
         <div class="card-expanded-text">
           <div class="card-title">${serviceName}</div>
           ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
