@@ -305,10 +305,10 @@
       <div class="card-expanded">
         <div class="card-icon">${icon}</div>
         <div class="card-expanded-text">
+          ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
           <div class="card-title">${serviceName}</div>
           ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
           ${service.summary ? `<div class="card-summary">${service.summary}</div>` : ''}
-          ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
           <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
         </div>
       </div>
