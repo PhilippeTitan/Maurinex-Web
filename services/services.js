@@ -24,6 +24,7 @@
   let isInitialRenderDone = false;
   let currentSlideData = [];
   let mobileListenersBound = false;
+  let mobileServiceLookup = new Map();
 
   function getServiceIconSvg(name) {
     const n = (name || '').toLowerCase();
@@ -163,6 +164,7 @@
     tabsContainer.innerHTML = '<button class="category-tab active" data-category="all">All</button>';
     feedContainer.innerHTML = '';
 
+    mobileServiceLookup = new Map();
     serviceDetails.forEach((category, idx) => {
       if (!category) return;
 
@@ -199,6 +201,7 @@
       if (category.services && category.services.length) {
         category.services.forEach(service => {
           const serviceName = service.h3 || service.title || 'Service';
+          mobileServiceLookup.set(serviceName, service);
           const compactTitle = getCompactTitle(serviceName);
           const icon = getServiceIconSvg(serviceName);
           const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
@@ -285,6 +288,75 @@
     });
   }
 
+  function openMobileServiceModal(serviceName) {
+    const service = mobileServiceLookup.get(serviceName);
+    if (!service) return;
+    const modal = document.getElementById('mobileServiceModal');
+    const backdrop = document.getElementById('mobileServiceModalBackdrop');
+    const content = document.getElementById('mobileServiceModalContent');
+    if (!modal || !backdrop || !content) return;
+
+    const icon = getServiceIconSvg(serviceName);
+    const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
+    const priceDisplay = priceRanges.length ? priceRanges[0] : '';
+    const inCart = window.cart && window.cart.has(serviceName);
+
+    content.innerHTML = `
+      <div class="card-expanded">
+        <div class="card-icon">${icon}</div>
+        <div class="card-expanded-text">
+          <div class="card-title">${serviceName}</div>
+          ${service.subtitle ? `<div class="card-subtitle">${service.subtitle}</div>` : ''}
+          ${service.summary ? `<div class="card-summary">${service.summary}</div>` : ''}
+          ${priceDisplay ? `<div class="price-pill"><span>${priceDisplay}</span></div>` : ''}
+          <button class="btn-primary price-in-cart-btn" type="button">✓ In Cart</button>
+        </div>
+      </div>
+      ${service.features && service.features.length ? `
+        <div class="features-list">
+          ${service.features.map(f => `
+            <div class="feature-item">
+              <span class="feature-check">&#10003;</span>
+              <span>${f}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${service.description ? `<div class="full-description">${service.description}</div>` : ''}
+      <div class="card-actions">
+        <button class="btn-primary">${inCart ? '&#10003; In Cart' : 'Add to Cart'}</button>
+        ${priceRanges.length > 1 ? `<button class="btn-secondary">All Prices</button>` : ''}
+      </div>
+    `;
+
+    content.dataset.id = serviceName;
+    content.dataset.icon = icon;
+    content.dataset.prices = JSON.stringify(priceRanges);
+
+    content.querySelector('.price-in-cart-btn')?.classList.toggle('active', inCart);
+    if (!inCart) {
+      const pill = content.querySelector('.price-in-cart-btn');
+      if (pill) pill.style.display = 'none';
+    }
+
+    modal.classList.add('active');
+    backdrop.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    backdrop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeMobileServiceModal() {
+    const modal = document.getElementById('mobileServiceModal');
+    const backdrop = document.getElementById('mobileServiceModalBackdrop');
+    if (!modal || !backdrop) return;
+    modal.classList.remove('active');
+    backdrop.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
   function initMobileInteractions() {
     if (mobileListenersBound) return;
     mobileListenersBound = true;
@@ -292,6 +364,9 @@
     const root = document.getElementById('mobileServices');
     const tabsContainer = document.getElementById('mobileCategoryTabs');
     const feedContainer = document.getElementById('mobileServicesFeed');
+    const modal = document.getElementById('mobileServiceModal');
+    const backdrop = document.getElementById('mobileServiceModalBackdrop');
+    const closeBtn = document.getElementById('mobileServiceModalClose');
     if (!root || !tabsContainer || !feedContainer) return;
 
     tabsContainer.addEventListener('click', (e) => {
@@ -358,18 +433,47 @@
 
       const cardWrap = e.target.closest('.service-card-wrap');
       if (cardWrap) {
-        const card = cardWrap.querySelector('.service-card');
-        if (!card) return;
-        const wasExpanded = card.classList.contains('expanded');
-        root.querySelectorAll('.service-card.expanded').forEach(c => c.classList.remove('expanded'));
-        if (!wasExpanded) {
-          card.classList.add('expanded');
-          setTimeout(() => {
-            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }, 100);
-        }
+        const id = cardWrap.dataset.id;
+        if (id) openMobileServiceModal(id);
       }
     });
+
+    if (backdrop) backdrop.addEventListener('click', closeMobileServiceModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeMobileServiceModal);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        const primary = e.target.closest('.btn-primary');
+        if (primary) {
+          e.stopPropagation();
+          const content = document.getElementById('mobileServiceModalContent');
+          if (!content || !window.cart) return;
+          const id = content.dataset.id;
+          const icon = content.dataset.icon || '✨';
+          const prices = (() => {
+            try { return JSON.parse(content.dataset.prices || '[]'); } catch (_) { return []; }
+          })();
+          const item = { id, name: id, price: prices[0] || null, icon };
+          const added = window.cart.toggle(item);
+          primary.innerHTML = added ? '&#10003; In Cart' : 'Add to Cart';
+          syncMobileCartState();
+          return;
+        }
+
+        const secondary = e.target.closest('.btn-secondary');
+        if (secondary) {
+          e.stopPropagation();
+          const content = document.getElementById('mobileServiceModalContent');
+          if (!content) return;
+          const id = content.dataset.id || 'Service';
+          const prices = (() => {
+            try { return JSON.parse(content.dataset.prices || '[]'); } catch (_) { return []; }
+          })();
+          if (window.openPriceSheet) {
+            window.openPriceSheet(id, prices);
+          }
+        }
+      });
+    }
 
     window.addEventListener('cartUpdated', syncMobileCartState);
   }

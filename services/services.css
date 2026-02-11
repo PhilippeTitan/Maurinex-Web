@@ -702,7 +702,7 @@ h1 {
     animation: slideIn 0.4s ease-out;
     position: relative;
     width: 100%;
-    height: auto;
+    height: 180px;
     transform: none;
     opacity: 1;
     filter: none;
@@ -727,6 +727,7 @@ h1 {
     cursor: pointer;
     position: relative;
     text-align: left;
+    height: 100%;
   }
 
   .mobile-services .card-compact {
@@ -749,7 +750,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     gap: 0.45rem;
-    min-height: 64px;
+    min-height: 86px;
   }
 
   .mobile-services .service-card.expanded .card-compact {
@@ -1105,6 +1106,79 @@ h1 {
   .mobile-services .btn-secondary:active { background: rgba(255, 215, 0, 0.1); }
 
   .mobile-bottom-spacer { height: 65px; }
+
+  .mobile-service-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1200;
+  }
+
+  .mobile-service-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1201;
+  }
+
+  .mobile-service-modal-inner {
+    width: min(92vw, 520px);
+    max-height: 82vh;
+    background: rgba(15, 15, 15, 0.98);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    position: relative;
+    transform: translateY(8px) scale(0.98);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .mobile-service-modal-content {
+    padding: 1.5rem 1.5rem 2.5rem 1.5rem;
+    max-height: 82vh;
+    overflow-y: auto;
+  }
+
+  .mobile-service-modal-close {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.9rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffd700;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  body.modal-open {
+    overflow: hidden !important;
+  }
+
+  .mobile-service-modal-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-service-modal.active {
+    pointer-events: auto;
+  }
+
+  .mobile-service-modal.active .mobile-service-modal-inner {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 
   @keyframes slideIn {
     from { opacity: 0; transform: translateY(20px); }
