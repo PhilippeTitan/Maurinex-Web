@@ -203,6 +203,7 @@
           const serviceName = service.h3 || service.title || 'Service';
           mobileServiceLookup.set(serviceName, service);
           const compactTitle = getCompactTitle(serviceName);
+          const isSimpleTier = /simple/i.test(compactTitle) || /\bSimple\b/i.test(serviceName);
           const icon = getServiceIconSvg(serviceName);
           const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
           const priceDisplay = priceRanges.length ? priceRanges[0] : '';
@@ -210,7 +211,7 @@
           const primaryBadge = priceDisplay ? '' : (service.badge || '');
 
           const cardWrap = document.createElement('div');
-          cardWrap.className = 'service-card-wrap';
+          cardWrap.className = `service-card-wrap${isSimpleTier ? ' no-shine' : ''}`;
           cardWrap.dataset.id = serviceName;
           cardWrap.dataset.icon = icon;
           cardWrap.dataset.prices = JSON.stringify(priceRanges);
