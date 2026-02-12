@@ -1371,7 +1371,7 @@ h1 {
   .mobile-service-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.35);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
@@ -1391,7 +1391,7 @@ h1 {
   .mobile-service-modal-inner {
     width: min(84vw, 380px);
     max-height: 70vh;
-    background: rgba(8, 8, 8, 0.98);
+    background: #000;
     border: 1px solid rgba(255, 215, 0, 0.25);
     border-radius: 16px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
