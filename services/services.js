@@ -199,11 +199,11 @@
       grid.className = 'category-grid';
 
       if (category.services && category.services.length) {
-        category.services.forEach(service => {
+        category.services.forEach((service, serviceIndex) => {
           const serviceName = service.h3 || service.title || 'Service';
           mobileServiceLookup.set(serviceName, service);
           const compactTitle = getCompactTitle(serviceName);
-          const isSimpleTier = /simple/i.test(compactTitle) || /\bSimple\b/i.test(serviceName);
+          const isSimpleTier = serviceIndex === 0;
           const icon = getServiceIconSvg(serviceName);
           const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
           const priceDisplay = priceRanges.length ? priceRanges[0] : '';
