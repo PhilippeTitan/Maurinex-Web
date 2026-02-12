@@ -892,7 +892,7 @@ h1 {
     flex-shrink: 0;
     align-self: center;
     text-align: center;
-    animation: pricePulse 2.8s ease-in-out infinite;
+    animation: pricePulse 3.6s ease-in-out infinite;
   }
 
   .mobile-services .card-expanded {
@@ -1251,12 +1251,12 @@ h1 {
     flex-shrink: 0;
     align-self: center;
     text-align: center;
-    animation: pricePulse 2.8s ease-in-out infinite;
+    animation: pricePulse 3.6s ease-in-out infinite;
   }
 
   @keyframes pricePulse {
-    0%, 100% { transform: scale(1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
-    50% { transform: scale(1.04); box-shadow: 0 0 14px rgba(255, 215, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 0 rgba(255, 215, 0, 0); filter: brightness(1); }
+    50% { box-shadow: 0 0 18px rgba(255, 215, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.1); filter: brightness(1.08); }
   }
 
   .mobile-service-modal .price-pill::before {
