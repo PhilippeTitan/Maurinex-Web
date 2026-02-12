@@ -104,9 +104,22 @@
     try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
   }
 
+  const TRANSLATIONS_VERSION = '2026-02-12';
+  const TRANSLATIONS_CACHE_KEY = 'maurinex_translations_cache';
+  const TRANSLATIONS_VERSION_KEY = 'maurinex_translations_version';
+
   async function loadTranslations() {
     if (window.MaurinexTranslations) return window.MaurinexTranslations;
     if (window.__maurinexTranslationsPromise) return window.__maurinexTranslationsPromise;
+
+    try {
+      const cachedVersion = localStorage.getItem(TRANSLATIONS_VERSION_KEY);
+      const cached = localStorage.getItem(TRANSLATIONS_CACHE_KEY);
+      if (cached && cachedVersion === TRANSLATIONS_VERSION) {
+        window.MaurinexTranslations = JSON.parse(cached);
+        return window.MaurinexTranslations;
+      }
+    } catch (e) {}
 
     window.__maurinexTranslationsPromise = fetch('/assets/translations/all.json', { cache: 'force-cache' })
       .then(res => {
@@ -115,6 +128,10 @@
       })
       .then(data => {
         window.MaurinexTranslations = data;
+        try {
+          localStorage.setItem(TRANSLATIONS_CACHE_KEY, JSON.stringify(data));
+          localStorage.setItem(TRANSLATIONS_VERSION_KEY, TRANSLATIONS_VERSION);
+        } catch (e) {}
         return data;
       })
       .catch(async (err) => {
