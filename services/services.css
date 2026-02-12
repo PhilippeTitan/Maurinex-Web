@@ -1404,6 +1404,21 @@ h1 {
     overflow: hidden;
   }
 
+  .mobile-service-modal-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 45%),
+      radial-gradient(120% 60% at 10% -20%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  .mobile-service-modal-content {
+    position: relative;
+    z-index: 1;
+  }
+
   .mobile-service-modal-content {
     padding: 1rem 1rem 2.2rem 1rem;
     max-height: 70vh;
