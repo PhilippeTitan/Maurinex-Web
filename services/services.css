@@ -709,6 +709,28 @@ h1 {
     box-shadow: none;
   }
 
+  .mobile-services .service-card::after {
+    content: '';
+    position: absolute;
+    inset: -120% 0;
+    background: linear-gradient(
+      120deg,
+      transparent 35%,
+      rgba(255, 215, 0, 0.18) 50%,
+      transparent 65%
+    );
+    opacity: 0.7;
+    pointer-events: none;
+    transform: translateX(-120%);
+    animation: cardShine 6s ease-in-out infinite;
+  }
+
+  @keyframes cardShine {
+    0% { transform: translateX(-120%); }
+    50% { transform: translateX(120%); }
+    100% { transform: translateX(120%); }
+  }
+
   .mobile-services .service-card.expanded {
     border-color: rgba(255, 215, 0, 0.4);
     box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
