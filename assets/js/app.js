@@ -261,6 +261,14 @@
             `;
         }
 
+        const currentLang = (window.getSavedLang && window.getSavedLang()) || document.documentElement.lang || 'fr';
+        const langOrder = ['fr', 'en', 'es'];
+        const langLabels = { fr: 'FR', en: 'EN', es: 'ES' };
+        const langButtons = langOrder
+            .filter(l => l !== currentLang)
+            .map(l => `<button class="lang-pill" onclick="window.applyLang('${l}')">${langLabels[l]}</button>`)
+            .join('');
+
         // Shared footer (Language Switcher)
         content += `
                 <div class="dropdown-divider" style="height:1px; background:rgba(255,255,255,0.05); margin:0.5rem 0;"></div>
@@ -268,9 +276,7 @@
                     <div class="item-info"><div class="item-title" style="font-size:0.7rem; opacity:0.5; text-transform:uppercase;">Select Language</div></div>
                 </div>
                 <div class="dropdown-item lang-switch-row" style="padding-top:0; display:flex; gap:0.5rem; justify-content:center;">
-                    <button class="lang-pill" onclick="window.applyLang('fr')">FR</button>
-                    <button class="lang-pill" onclick="window.applyLang('en')">EN</button>
-                    <button class="lang-pill" onclick="window.applyLang('es')">ES</button>
+                    ${langButtons}
                 </div>
             </div>
         `;
