@@ -171,6 +171,11 @@ body {
     filter: brightness(1.5); /* Brighten to reveal ripple detail */
 }
 
+/* Mobile performance: hide background image on non-home pages */
+body.is-mobile:not(.page-index) .background-image {
+    display: none;
+}
+
 /* LIQUID GLASS OVERLAY (Floats ON TOP of image) */
 #liquid-canvas, #liquid-canvas-2 {
     position: fixed;

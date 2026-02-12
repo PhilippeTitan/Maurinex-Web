@@ -133,19 +133,6 @@
           localStorage.setItem(TRANSLATIONS_VERSION_KEY, TRANSLATIONS_VERSION);
         } catch (e) {}
         return data;
-      })
-      .catch(async (err) => {
-        console.warn('[app.js] JSON translations failed, falling back to JS file.', err);
-        await new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = '/assets/translations/all.js';
-          s.defer = true;
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error('Fallback translations script failed to load'));
-          document.head.appendChild(s);
-        });
-        if (!window.MaurinexTranslations) throw err;
-        return window.MaurinexTranslations;
       });
 
     return window.__maurinexTranslationsPromise;
