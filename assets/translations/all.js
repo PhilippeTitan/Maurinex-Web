@@ -219,7 +219,7 @@ window.MaurinexTranslations = {
             "subtitle": "Single-stream, low-complexity configuration",
             "summary": "Technical evaluation of existing hardware to architect a streamlined, high-reliability streaming pipeline.",
             "badge": "Low Complexity",
-            "description": "This service is designed for creators with a straightforward setup. We evaluate your existing hardware, architect the most efficient signal flow, and configure your streaming environment for maximum stability and ease of operation.",
+            "description": "This service is designed for creators with a straightforward setup. We evaluate your existing hardware, architect the most efficient signal flow, and configure your streaming environment for maximum stability and ease of operation. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Hardware evaluation and setup architecture",
               "OBS installation and protocol configuration",
@@ -238,7 +238,7 @@ window.MaurinexTranslations = {
             "subtitle": "Streaming systems with multiple inputs",
             "summary": "Advanced multi-input signal routing and professional workflow orchestration for high-complexity live environments.",
             "badge": "Higher Complexity",
-            "description": "Designed for professional co-hosts or creators utilizing multiple audio/video streams. We analyze your technical ecosystem, design the optimal routing strategy, and configure your system to handle complex multi-source inputs with seamless reliability during live broadcasts.",
+            "description": "Designed for professional co-hosts or creators utilizing multiple audio/video streams. We analyze your technical ecosystem, design the optimal routing strategy, and configure your system to handle complex multi-source inputs with seamless reliability during live broadcasts. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Infrastructure assessment and routing strategy",
               "Advanced OBS/Wirecast environment configuration",
@@ -248,7 +248,7 @@ window.MaurinexTranslations = {
               "Operational protocol and technical best practices (PDF)"
             ],
             "priceRanges": [
-              "$300 – $350"
+              "$300 - $350"
             ],
             "_is_new": true
           }
@@ -266,7 +266,7 @@ window.MaurinexTranslations = {
             "subtitle": "High-clarity assembly & professional delivery",
             "summary": "Strategic post-production assembly, transforming raw data into polished, high-clarity visual narratives.",
             "badge": "Popular",
-            "description": "Ideal for projects requiring structured storytelling and professional polish. We focus on seamless transitions, calibrated audio balancing, and precise color correction to deliver a refined visual product optimized for internal presentations or basic public distribution.",
+            "description": "Ideal for projects requiring structured storytelling and professional polish. We focus on seamless transitions, calibrated audio balancing, and precise color correction to deliver a refined visual product optimized for internal presentations or basic public distribution. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Data organization and footage selection",
               "Foundational color grading",
@@ -276,8 +276,7 @@ window.MaurinexTranslations = {
               "High-resolution mastering (1080p/4K)"
             ],
             "priceRanges": [
-              "$30–50/hr",
-              "Project Base: $100+"
+              "$150 - $400"
             ],
             "_is_new": true
           },
@@ -287,7 +286,7 @@ window.MaurinexTranslations = {
             "subtitle": "High-impact narrative & promo content",
             "summary": "High-impact narrative editing with advanced motion graphics and dynamic audio engineering for optimized audience retention.",
             "badge": "High Engagement",
-            "description": "Architected for high-energy promotion and social media scale. This tier utilizes fast-paced narrative cutting, custom visual effects, and advanced sound design to maximize engagement. Content is specifically optimized for platform-specific algorithms (TikTok/Reels/YouTube).",
+            "description": "Architected for high-energy promotion and social media scale. This tier utilizes fast-paced narrative cutting, custom visual effects, and advanced sound design to maximize engagement. Content is specifically optimized for platform-specific algorithms (TikTok/Reels/YouTube). Pricing varies by scope; final quote after discovery.",
             "features": [
               "Multi-camera synchronization and orchestration",
               "Advanced Motion Graphics & VFX logic",
@@ -297,8 +296,7 @@ window.MaurinexTranslations = {
               "Pacing optimization for audience retention"
             ],
             "priceRanges": [
-              "Base $200 (≤5 min) +$15 / 5 min additional",
-              "Custom VFX: Quote required"
+              "$250 - $900"
             ],
             "_is_new": true
           }
@@ -319,7 +317,7 @@ window.MaurinexTranslations = {
             "subtitle": "Essential foundational assets",
             "summary": "Foundational visual architecture designed to establish brand consistency across all professional touchpoints.",
             "badge": "Popular",
-            "description": "Focuses on the critical visual pillars of your brand. We architect a versatile logo system, define a technical color palette, and select typography pairings that ensure immediate professional recognition for new projects and startups.",
+            "description": "Focuses on the critical visual pillars of your brand. We architect a versatile logo system, define a technical color palette, and select typography pairings that ensure immediate professional recognition for new projects and startups. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Primary & Secondary Logo architecture",
               "Monochrome and Icon-scale variants",
@@ -328,8 +326,7 @@ window.MaurinexTranslations = {
               "Core usage and style protocols"
             ],
             "priceRanges": [
-              "$35  - Logo",
-              "5$ per variant"
+              "$35 - $120"
             ],
             "_is_new": true
           },
@@ -339,7 +336,7 @@ window.MaurinexTranslations = {
             "subtitle": "Comprehensive visual ecosystem",
             "summary": "Comprehensive visual ecosystem and systematic guidelines for scalable brand deployment across diverse media.",
             "badge": "Full Scale",
-            "description": "A complete visual framework for brands ready for large-scale operations. We develop deep-level component libraries, marketing asset blueprints, and detailed brand documentation to ensure long-term architectural consistency across all future design iterations.",
+            "description": "A complete visual framework for brands ready for large-scale operations. We develop deep-level component libraries, marketing asset blueprints, and detailed brand documentation to ensure long-term architectural consistency across all future design iterations. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Extended Core Identity suite",
               "Comprehensive Brand Guidelines (PDF)",
@@ -348,7 +345,7 @@ window.MaurinexTranslations = {
               "Pattern and procedural texture libraries"
             ],
             "priceRanges": [
-              "Custom Quote (Starting at $300)"
+              "$300 - $900"
             ],
             "_is_new": true
           }
@@ -366,7 +363,7 @@ window.MaurinexTranslations = {
             "subtitle": "Static deployment & mobile bridging",
             "summary": "High-performance digital presence architected for individual portfolios, featuring static deployment and custom mobile application bridging.",
             "badge": "Essential Pack",
-            "description": "Engineered for speed and low-latency performance. We develop a high-clarity static landing page with a lightweight backend for maximum uptime. To ensure mobile accessibility, we provide custom APK generation for Android and deployment orchestration for iOS environments. Ideal for professional portfolios and digital business cards.",
+            "description": "Engineered for speed and low-latency performance. We develop a high-clarity static landing page with a lightweight backend for maximum uptime. To ensure mobile accessibility, we provide custom APK generation for Android and deployment orchestration for iOS environments. Ideal for professional portfolios and digital business cards. Pricing varies by scope; final quote after discovery.",
             "features": [
               "High-performance Static Landing Page",
               "Mobile-responsive UI Architecture",
@@ -375,7 +372,7 @@ window.MaurinexTranslations = {
               "Optimized Lightweight Backend"
             ],
             "priceRanges": [
-              "$250 – $300"
+              "$250 - $300"
             ],
             "_is_new": true
           },
@@ -385,7 +382,7 @@ window.MaurinexTranslations = {
             "subtitle": "Scalable web & event ecosystems",
             "summary": "Scalable business infrastructure featuring advanced web logic, interactive event modules, and comprehensive operational documentation.",
             "badge": " Popular",
-            "description": "Building on the Essential foundation, this bundle implements the deep Visual Architecture required for business growth. We integrate advanced web logic for corporate storytelling and event coordination. To ensure long-term self-sufficiency, we provide a technical PDF Operational Guide, enabling your team to maintain and scale the infrastructure.",
+            "description": "Building on the Essential foundation, this bundle implements the deep Visual Architecture required for business growth. We integrate advanced web logic for corporate storytelling and event coordination. To ensure long-term self-sufficiency, we provide a technical PDF Operational Guide, enabling your team to maintain and scale the infrastructure. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Integrated Essential Pack features",
               "Multi-modular Business UI Layout",
@@ -394,7 +391,7 @@ window.MaurinexTranslations = {
               "Technical PDF Operational Documentation"
             ],
             "priceRanges": [
-              "$350 – $500"
+              "$350 - $500"
             ],
             "_is_new": true
           }
@@ -415,7 +412,7 @@ window.MaurinexTranslations = {
             "subtitle": "Networking, Protocol & Live Directing",
             "summary": "End-to-end technical lifecycle management, featuring robust device networking and live technical direction for seamless show execution.",
             "badge": "All-In-One",
-            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting.",
+            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Device fleet orchestration and network protocol",
               "Hardware environment configuration and QA",
@@ -425,9 +422,7 @@ window.MaurinexTranslations = {
               "Real-time technical failover support"
             ],
             "priceRanges": [
-              "Custom Quote (Project-based)",
-              "Day Rate: $180 – $250",
-              "Half Day: $100 – $130"
+              "$180 - $450"
             ],
             "_is_new": true
           }
@@ -446,7 +441,7 @@ window.MaurinexTranslations = {
             "subtitle": "Architectural audit & performance tuning",
             "summary": "Proactive system architecture evaluation and OS optimization to maximize hardware performance and professional workflow reliability.",
             "badge": "Full Maintenance",
-            "description": "Comprehensive hardware assessment and OS tuning to remove workflow bottlenecks and improve system responsiveness. Each session includes a custom technical guide featuring keyboard protocols, troubleshooting commands, and optimization shortcuts.",
+            "description": "Comprehensive hardware assessment and OS tuning to remove workflow bottlenecks and improve system responsiveness. Each session includes a custom technical guide featuring keyboard protocols, troubleshooting commands, and optimization shortcuts. Pricing varies by scope; final quote after discovery.",
             "features": [
               "Hardware/Software Architectural Audit",
               "System maintenance and OS optimization",
@@ -456,7 +451,7 @@ window.MaurinexTranslations = {
               "Post-deployment technical support"
             ],
             "priceRanges": [
-              "$50 – $80 per session"
+              "$50 - $80"
             ],
             "_is_new": true
           }
@@ -475,7 +470,7 @@ window.MaurinexTranslations = {
             "subtitle": "Configuración de un solo flujo y baja complejidad",
             "summary": "Evaluación técnica del hardware existente para diseñar un flujo de streaming simplificado y de alta confiabilidad.",
             "badge": "Baja Complejidad",
-            "description": "Este servicio está diseñado para creadores con una configuración directa. Evaluamos su hardware actual, diseñamos el flujo de señal más eficiente y configuramos su entorno de streaming para maximizar la estabilidad y la facilidad de operación.",
+            "description": "Este servicio está diseñado para creadores con una configuración directa. Evaluamos su hardware actual, diseñamos el flujo de señal más eficiente y configuramos su entorno de streaming para maximizar la estabilidad y la facilidad de operación. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Evaluación de hardware y arquitectura de configuración",
               "Instalación de OBS y configuración de protocolos",
@@ -494,7 +489,7 @@ window.MaurinexTranslations = {
             "subtitle": "Sistemas de streaming con múltiples entradas",
             "summary": "Enrutamiento avanzado de señales de múltiples entradas y orquestación de flujos de trabajo profesionales para entornos en vivo de alta complejidad.",
             "badge": "Alta Complejidad",
-            "description": "Diseñado para coanfitriones o creadores profesionales que utilizan múltiples flujos de audio y video. Analizamos su ecosistema técnico, diseñamos la estrategia de enrutamiento óptima y configuramos su sistema para manejar entradas complejas con una confiabilidad impecable durante transmisiones en vivo.",
+            "description": "Diseñado para coanfitriones o creadores profesionales que utilizan múltiples flujos de audio y video. Analizamos su ecosistema técnico, diseñamos la estrategia de enrutamiento óptima y configuramos su sistema para manejar entradas complejas con una confiabilidad impecable durante transmisiones en vivo. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Evaluación de infraestructura y estrategia de enrutamiento",
               "Configuración avanzada de entornos OBS/Wirecast",
@@ -504,7 +499,7 @@ window.MaurinexTranslations = {
               "Protocolo operativo y mejores prácticas técnicas (PDF)"
             ],
             "priceRanges": [
-              "$300 – $350"
+              "$300 - $350"
             ],
             "_is_new": true
           }
@@ -522,7 +517,7 @@ window.MaurinexTranslations = {
             "subtitle": "Montaje de alta claridad y entrega profesional",
             "summary": "Montaje estratégico de postproducción, transformando datos brutos en narrativas visuales refinadas y de alta claridad.",
             "badge": "Popular",
-            "description": "Ideal para proyectos que requieren una narración estructurada y un acabado profesional. Nos centramos en transiciones fluidas, equilibrio de audio calibrado y corrección de color precisa para entregar un producto visual optimizado para presentaciones internas o distribución pública básica.",
+            "description": "Ideal para proyectos que requieren una narración estructurada y un acabado profesional. Nos centramos en transiciones fluidas, equilibrio de audio calibrado y corrección de color precisa para entregar un producto visual optimizado para presentaciones internas o distribución pública básica. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Organización de datos y selección de metraje",
               "Etalonaje de color fundacional",
@@ -532,8 +527,7 @@ window.MaurinexTranslations = {
               "Masterización en alta resolución (1080p/4K)"
             ],
             "priceRanges": [
-              "$30 – $50/hora",
-              "Base del Proyecto: $100+"
+              "$150 - $400"
             ],
             "_is_new": true
           },
@@ -543,7 +537,7 @@ window.MaurinexTranslations = {
             "subtitle": "Contenido promocional y narrativo de alto impacto",
             "summary": "Edición narrativa de alto impacto con gráficos en movimiento avanzados e ingeniería de audio dinámica para optimizar la retención de la audiencia.",
             "badge": "Alta Participación",
-            "description": "Arquitectado para promoción de alta energía y escala en redes sociales. Este nivel utiliza cortes narrativos rápidos, efectos visuales personalizados y diseño de sonido avanzado para maximizar el compromiso. El contenido se optimiza específicamente para los algoritmos de plataformas (TikTok/Reels/YouTube).",
+            "description": "Arquitectado para promoción de alta energía y escala en redes sociales. Este nivel utiliza cortes narrativos rápidos, efectos visuales personalizados y diseño de sonido avanzado para maximizar el compromiso. El contenido se optimiza específicamente para los algoritmos de plataformas (TikTok/Reels/YouTube). El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Sincronización y orquestación multicámara",
               "Gráficos en movimiento avanzados y lógica de VFX",
@@ -553,8 +547,7 @@ window.MaurinexTranslations = {
               "Optimización del ritmo para la retención de audiencia"
             ],
             "priceRanges": [
-              "Base $200 (≤5 min) +$15 / 5 min adicionales",
-              "VFX personalizado: Presupuesto requerido"
+              "$250 - $900"
             ],
             "_is_new": true
           }
@@ -575,7 +568,7 @@ window.MaurinexTranslations = {
             "subtitle": "Activos fundacionales esenciales",
             "summary": "Arquitectura visual fundacional diseñada para establecer consistencia de marca en todos los puntos de contacto profesionales.",
             "badge": "Popular",
-            "description": "Se centra en los pilares visuales críticos de su marca. Arquitectamos un sistema de logotipos versátil, definimos una paleta de colores técnica y seleccionamos combinaciones tipográficas que aseguran un reconocimiento profesional inmediato para nuevos proyectos y startups.",
+            "description": "Se centra en los pilares visuales críticos de su marca. Arquitectamos un sistema de logotipos versátil, definimos una paleta de colores técnica y seleccionamos combinaciones tipográficas que aseguran un reconocimiento profesional inmediato para nuevos proyectos y startups. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Arquitectura de logotipo principal y secundario",
               "Variantes monocromáticas y a escala de icono",
@@ -584,8 +577,7 @@ window.MaurinexTranslations = {
               "Protocolos básicos de estilo y uso"
             ],
             "priceRanges": [
-              "$35 - Logo",
-              "$5 por variante"
+              "$35 - $120"
             ],
             "_is_new": true
           },
@@ -595,7 +587,7 @@ window.MaurinexTranslations = {
             "subtitle": "Ecosistema visual integral",
             "summary": "Ecosistema visual integral y directrices sistemáticas para un despliegue de marca escalable en diversos medios.",
             "badge": "Escala Completa",
-            "description": "Un marco visual completo para marcas listas para operaciones a gran escala. Desarrollamos bibliotecas de componentes de nivel profundo, planos de activos de marketing y documentación detallada de la marca para asegurar la consistencia arquitectónica a largo plazo en todas las futuras iteraciones de diseño.",
+            "description": "Un marco visual completo para marcas listas para operaciones a gran escala. Desarrollamos bibliotecas de componentes de nivel profundo, planos de activos de marketing y documentación detallada de la marca para asegurar la consistencia arquitectónica a largo plazo en todas las futuras iteraciones de diseño. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Suite extendida de Identidad Básica",
               "Directrices de marca integrales (PDF)",
@@ -604,7 +596,7 @@ window.MaurinexTranslations = {
               "Bibliotecas de patrones y texturas procedimentales"
             ],
             "priceRanges": [
-              "Presupuesto personalizado (desde $300)"
+              "$300 - $900"
             ],
             "_is_new": true
           }
@@ -622,7 +614,7 @@ window.MaurinexTranslations = {
             "subtitle": "Despliegue estático y puente móvil",
             "summary": "Presencia digital de alto rendimiento arquitectada para portafolios individuales, con despliegue estático y puente de aplicaciones móviles personalizadas.",
             "badge": "Pack Esencial",
-            "description": "Diseñado para la velocidad y el rendimiento de baja latencia. Desarrollamos una landing page estática de alta claridad con un backend ligero para un tiempo de actividad máximo. Para asegurar la accesibilidad móvil, proporcionamos generación de APK personalizada para Android y orquestación de despliegue para entornos iOS. Ideal para portafolios profesionales y tarjetas de presentación digitales.",
+            "description": "Diseñado para la velocidad y el rendimiento de baja latencia. Desarrollamos una landing page estática de alta claridad con un backend ligero para un tiempo de actividad máximo. Para asegurar la accesibilidad móvil, proporcionamos generación de APK personalizada para Android y orquestación de despliegue para entornos iOS. Ideal para portafolios profesionales y tarjetas de presentación digitales. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Landing Page estática de alto rendimiento",
               "Arquitectura de interfaz de usuario optimizada para móviles",
@@ -631,7 +623,7 @@ window.MaurinexTranslations = {
               "Backend ligero optimizado"
             ],
             "priceRanges": [
-              "$250 – $300"
+              "$250 - $300"
             ],
             "_is_new": true
           },
@@ -641,7 +633,7 @@ window.MaurinexTranslations = {
             "subtitle": "Ecosistemas web y de eventos escalables",
             "summary": "Infraestructura empresarial escalable con lógica web avanzada, módulos interactivos para eventos y documentación operativa integral.",
             "badge": "Popular",
-            "description": "Basándose en los fundamentos del Pack Esencial, este paquete implementa la Arquitectura Visual profunda requerida para el crecimiento empresarial. Integramos lógica web avanzada para la narrativa corporativa y la coordinación de eventos. Para asegurar la autosuficiencia a largo plazo, proporcionamos una Guía Operativa técnica en PDF, permitiendo a su equipo mantener y escalar la infraestructura.",
+            "description": "Basándose en los fundamentos del Pack Esencial, este paquete implementa la Arquitectura Visual profunda requerida para el crecimiento empresarial. Integramos lógica web avanzada para la narrativa corporativa y la coordinación de eventos. Para asegurar la autosuficiencia a largo plazo, proporcionamos una Guía Operativa técnica en PDF, permitiendo a su equipo mantener y escalar la infraestructura. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Características integradas del Pack Esencial",
               "Diseño de interfaz empresarial multimodular",
@@ -650,7 +642,7 @@ window.MaurinexTranslations = {
               "Documentación operativa técnica en PDF"
             ],
             "priceRanges": [
-              "$350 – $500"
+              "$350 - $500"
             ],
             "_is_new": true
           }
@@ -671,7 +663,7 @@ window.MaurinexTranslations = {
             "subtitle": "Redes, Protocolo y Dirección en Vivo",
             "summary": "Gestión integral del ciclo de vida técnico, con redes de dispositivos robustas y dirección técnica en vivo para una ejecución de espectáculos impecable.",
             "badge": "Todo en Uno",
-            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting.",
+            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Orchestration of device fleets and network protocol",
               "Configuration of hardware environment and Quality Assurance",
@@ -681,9 +673,7 @@ window.MaurinexTranslations = {
               "Real-time technical failover support"
             ],
             "priceRanges": [
-              "Presupuesto personalizado (basado en proyecto)",
-              "Tarifa diaria: $180 – $250",
-              "Medio día: $100 – $130"
+              "$180 - $450"
             ],
             "_is_new": true
           }
@@ -702,7 +692,7 @@ window.MaurinexTranslations = {
             "subtitle": "Auditoría arquitectónica y ajuste de rendimiento",
             "summary": "Evaluación proactiva de la arquitectura del sistema y optimización del SO para maximizar el rendimiento del hardware y la confiabilidad del flujo de trabajo profesional.",
             "badge": "Mantenimiento Completo",
-            "description": "Evaluación integral del hardware y ajuste del SO para eliminar cuellos de botella en el flujo de trabajo y mejorar la capacidad de respuesta del sistema. Cada sesión incluye una guía técnica personalizada con protocolos de teclado, comandos de resolución de problemas y atajos de optimización.",
+            "description": "Evaluación integral del hardware y ajuste del SO para eliminar cuellos de botella en el flujo de trabajo y mejorar la capacidad de respuesta del sistema. Cada sesión incluye una guía técnica personalizada con protocolos de teclado, comandos de resolución de problemas y atajos de optimización. El precio var?a seg?n el alcance; cotizaci?n final tras el an?lisis.",
             "features": [
               "Auditoría arquitectónica de hardware/software",
               "Mantenimiento del sistema y optimización del SO",
@@ -712,7 +702,7 @@ window.MaurinexTranslations = {
               "Soporte técnico post-despliegue"
             ],
             "priceRanges": [
-              "$50 – $80 per session"
+              "$50 - $80"
             ],
             "_is_new": true
           }
@@ -731,7 +721,7 @@ window.MaurinexTranslations = {
             "subtitle": "Configuration à flux unique et faible complexité",
             "summary": "Évaluation technique du matériel existant pour concevoir un flux de streaming simplifié et de haute fiabilité.",
             "badge": "Faible Complexité",
-            "description": "Ce service est conçu pour les créateurs disposant d'une installation directe. Nous évaluons votre matériel actuel, concevons le flux de signal le plus efficace et configurons votre environnement de streaming pour maximiser la stabilité et la facilité d'utilisation.",
+            "description": "Ce service est conçu pour les créateurs disposant d'une installation directe. Nous évaluons votre matériel actuel, concevons le flux de signal le plus efficace et configurons votre environnement de streaming pour maximiser la stabilité et la facilité d'utilisation. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Évaluation du matériel et architecture d'installation",
               "Installation d'OBS et configuration des protocoles",
@@ -740,7 +730,7 @@ window.MaurinexTranslations = {
               "Configuration de l'enregistrement local et sauvegarde"
             ],
             "priceRanges": [
-              "140 $ - 180 $"
+              "$140 - $180"
             ],
             "_is_new": true
           },
@@ -750,7 +740,7 @@ window.MaurinexTranslations = {
             "subtitle": "Systèmes de streaming avec entrées multiples",
             "summary": "Routage avancé des signaux multi-entrées et orchestration de flux de travail professionnels pour environnements live de haute complexité.",
             "badge": "Complexité Supérieure",
-            "description": "Conçu pour les co-hôtes ou créateurs professionnels utilisant plusieurs flux audio et vidéo. Nous analysons votre écosystème technique, concevons la stratégie de routage optimale et configurons votre système pour gérer des entrées complexes avec une fiabilité parfaite lors des diffusions en direct.",
+            "description": "Conçu pour les co-hôtes ou créateurs professionnels utilisant plusieurs flux audio et vidéo. Nous analysons votre écosystème technique, concevons la stratégie de routage optimale et configurons votre système pour gérer des entrées complexes avec une fiabilité parfaite lors des diffusions en direct. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Évaluation de l'infrastructure et stratégie de routage",
               "Configuration avancée d'environnements OBS/Wirecast",
@@ -760,7 +750,7 @@ window.MaurinexTranslations = {
               "Protocole opérationnel et meilleures pratiques techniques (PDF)"
             ],
             "priceRanges": [
-              "300 $ – 350 $"
+              "$300 - $350"
             ],
             "_is_new": true
           }
@@ -778,7 +768,7 @@ window.MaurinexTranslations = {
             "subtitle": "Montage haute clarté et livraison professionnelle",
             "summary": "Assemblage stratégique post-production, transformant les rushes bruts en récits visuels raffinés et de haute clarté.",
             "badge": "Populaire",
-            "description": "Idéal pour les projets nécessitant une narration structurée et une finition professionnelle. Nous nous concentrons sur des transitions fluides, un équilibrage audio calibré et une correction colorimétrique précise pour livrer un product visuel optimisé pour les présentations internes ou la distribution publique de base.",
+            "description": "Idéal pour les projets nécessitant une narration structurée et une finition professionnelle. Nous nous concentrons sur des transitions fluides, un équilibrage audio calibré et une correction colorimétrique précise pour livrer un product visuel optimisé pour les présentations internes ou la distribution publique de base. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Organisation des données et sélection des rushes",
               "Étalonnage colorimétrique fondamental",
@@ -788,8 +778,7 @@ window.MaurinexTranslations = {
               "Mastering en haute résolution (1080p/4K)"
             ],
             "priceRanges": [
-              "30 $ - 50 $/heure",
-              "Base du projet : 100 $ +"
+              "$150 - $400"
             ],
             "_is_new": true
           },
@@ -799,7 +788,7 @@ window.MaurinexTranslations = {
             "subtitle": "Contenu promotionnel et narratif à fort impact",
             "summary": "Montage narratif à fort impact avec motion design avancé et ingénierie audio dynamique pour optimiser la rétention de l'audience.",
             "badge": "Fort Engagement",
-            "description": "Architecturé pour la promotion à haute énergie et l'échelle des réseaux sociaux. Ce niveau utilise des coupes narratives rapides, des effets visuels personnalisés et une conception sonore avancée pour maximiser l'engagement. Le contenu est spécifiquement optimisé pour les algorithmes des plateformes (TikTok/Reels/YouTube).",
+            "description": "Architecturé pour la promotion à haute énergie et l'échelle des réseaux sociaux. Ce niveau utilise des coupes narratives rapides, des effets visuels personnalisés et une conception sonore avancée pour maximiser l'engagement. Le contenu est spécifiquement optimisé pour les algorithmes des plateformes (TikTok/Reels/YouTube). Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Synchronisation et orchestration multi-caméras",
               "Motion Design avancé et logique VFX",
@@ -809,8 +798,7 @@ window.MaurinexTranslations = {
               "Optimisation du rythme pour la rétention d'audience"
             ],
             "priceRanges": [
-              "Base 200 $ (≤5 min) +15 $ / 5 min supplémentaires",
-              "VFX personnalisé : Devis requis"
+              "$250 - $900"
             ],
             "_is_new": true
           }
@@ -831,7 +819,7 @@ window.MaurinexTranslations = {
             "subtitle": "Actifs fondamentaux essentiels",
             "summary": "Architecture visuelle fondamentale conçue pour établir la cohérence de la marque sur tous les points de contacto professionnels.",
             "badge": "Populaire",
-            "description": "Se concentre sur les piliers visuels critiques de votre marque. Nous architecturons un système de logos polyvalent, définissons une palette de couleurs technique et sélectionnons des combinaisons typographiques qui garantissent une reconnaissance professionnelle immédiate pour les nouveaux projets et les startups.",
+            "description": "Se concentre sur les piliers visuels critiques de votre marque. Nous architecturons un système de logos polyvalent, définissons une palette de couleurs technique et sélectionnons des combinaisons typographiques qui garantissent une reconnaissance professionnelle immédiate pour les nouveaux projets et les startups. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Architecture de logo principal et secondaire",
               "Variantes monochromes et à l'échelle de l'icône",
@@ -840,8 +828,7 @@ window.MaurinexTranslations = {
               "Protocolos de base de style et d'utilisation"
             ],
             "priceRanges": [
-              "35 $ - Logo",
-              "5 $ par variante"
+              "$35 - $120"
             ],
             "_is_new": true
           },
@@ -851,7 +838,7 @@ window.MaurinexTranslations = {
             "subtitle": "Écosystème visuel complet",
             "summary": "Écosystème visuel complet et directives systématiques pour un despliegue de marque évolutif sur divers supports.",
             "badge": "Pleine Échelle",
-            "description": "Un cadre visuel complet pour les marques prêtes pour des opérations à grande échelle. Nous développons des bibliothèques de composants de haut niveau, des plans d'actifs marketing et une documentation détaillée de la marque pour assurer une cohérence architecturale à long terme à travers toutes les futures itérations de design.",
+            "description": "Un cadre visuel complet pour les marques prêtes pour des opérations à grande échelle. Nous développons des bibliothèques de composants de haut niveau, des plans d'actifs marketing et une documentation détaillée de la marque pour assurer une cohérence architecturale à long terme à travers toutes les futures itérations de design. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Suite étendue d'Identité Fondamentale",
               "Charte graphique complète (PDF)",
@@ -860,7 +847,7 @@ window.MaurinexTranslations = {
               "Bibliothèques de motifs et de textures procédurales"
             ],
             "priceRanges": [
-              "Devis personnalisé (à partir de 300 $)"
+              "$300 - $900"
             ],
             "_is_new": true
           }
@@ -878,7 +865,7 @@ window.MaurinexTranslations = {
             "subtitle": "Déploiement statique et pont mobile",
             "summary": "Présence numérique haute performance architecturée pour les portfolios individuels, avec déploiement statique et pont d'applications mobiles personnalisées.",
             "badge": "Pack Essentiel",
-            "description": "Conçu pour la vitesse et la performance à faible latence. Nous développons une page d'atterrissage statique de haute clarté avec un backend léger pour un temps de fonctionnement maximal. Pour assurer l'accessibilité mobile, nous fournissons la génération d'APK personnalisée pour Android et l'orchestration du déploiement pour les environnements iOS. Idéal pour les portfolios professionnels et les cartes de visite numériques.",
+            "description": "Conçu pour la vitesse et la performance à faible latence. Nous développons une page d'atterrissage statique de haute clarté avec un backend léger pour un temps de fonctionnement maximal. Pour assurer l'accessibilité mobile, nous fournissons la génération d'APK personnalisée pour Android et l'orchestration du déploiement pour les environnements iOS. Idéal pour les portfolios professionnels et les cartes de visite numériques. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Page d'atterrissage statique haute performance",
               "Architecture d'interface utilisateur optimisée pour mobile",
@@ -887,7 +874,7 @@ window.MaurinexTranslations = {
               "Backend léger optimisé"
             ],
             "priceRanges": [
-              "250 $ – 300 $"
+              "$250 - $300"
             ],
             "_is_new": true
           },
@@ -897,7 +884,7 @@ window.MaurinexTranslations = {
             "subtitle": "Écosystèmes Web et événementiels évolutifs",
             "summary": "Infrastructure commerciale évolutive avec logique Web avancée, modules interactifs pour événements et documentation opérationnelle complète.",
             "badge": "Populaire",
-            "description": "S'appuyant sur les bases du Pack Essentiel, ce pack implémente l'Architecture Visuelle profonde requise pour la croissance de l'entreprise. Nous intégrons une logique Web avancée pour le récit d'entreprise et la coordination d'événements. Pour assurer l'autosuffisance à long terme, nous fournissons un guide opérationnel technique en PDF, permettant à votre équipe de maintenir et de faire évoluer l'infrastructure.",
+            "description": "S'appuyant sur les bases du Pack Essentiel, ce pack implémente l'Architecture Visuelle profonde requise pour la croissance de l'entreprise. Nous intégrons une logique Web avancée pour le récit d'entreprise et la coordination d'événements. Pour assurer l'autosuffisance à long terme, nous fournissons un guide opérationnel technique en PDF, permettant à votre équipe de maintenir et de faire évoluer l'infrastructure. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Caractéristiques intégrées du Pack Essentiel",
               "Mise en page d'interface commerciale multi-modulaire",
@@ -906,7 +893,7 @@ window.MaurinexTranslations = {
               "Documentation opérationnelle technique en PDF"
             ],
             "priceRanges": [
-              "350 $ – 500 $"
+              "$350 - $500"
             ],
             "_is_new": true
           }
@@ -927,7 +914,7 @@ window.MaurinexTranslations = {
             "subtitle": "Réseaux, Protocole & Régie Live",
             "summary": "Gestion complète du cycle de vie technique, avec des réseaux d'appareils robustes et une direction technique en direct pour une exécution de spectacle impeccable.",
             "badge": "Tout-en-un",
-            "description": "Architecturée pour les environnements live à enjeux élevés. Ce service gère l'ensemble du cycle de vie technique de votre événement, de la construction de réseaux d'appareils stables à la direction technique en temps réel du contenu visuel et au dépannage immédiat de l'infrastructure.",
+            "description": "Architecturée pour les environnements live à enjeux élevés. Ce service gère l'ensemble du cycle de vie technique de votre événement, de la construction de réseaux d'appareils stables à la direction technique en temps réel du contenu visuel et au dépannage immédiat de l'infrastructure. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Orchestration du parc d'appareils et protocole réseau",
               "Configuration de l'environnement matériel et contrôle qualité",
@@ -937,9 +924,7 @@ window.MaurinexTranslations = {
               "Support technique de basculement en temps réel"
             ],
             "priceRanges": [
-              "Devis personnalisé (basé sur le projet)",
-              "Tarif journalier : 180 $ – 250 $",
-              "Demi-journée : 100 $ – 130 $"
+              "$180 - $450"
             ],
             "_is_new": true
           }
@@ -958,7 +943,7 @@ window.MaurinexTranslations = {
             "subtitle": "Audit architectural et optimisation des performances",
             "summary": "Évaluation proactive de l'architecture système et optimisation de l'OS pour maximiser les performances matérielles et la fiabilité du flux de travail professionnel.",
             "badge": "Maintenance Complète",
-            "description": "Évaluation complète du matériel et réglage de l'OS pour éliminer les goulots d'étranglement du flux de travail et améliorer la réactivité du système. Chaque session comprend un guide technique personnalisé avec des protocoles clavier, des commandes de dépannage et des raccourcis d'optimisation.",
+            "description": "Évaluation complète du matériel et réglage de l'OS pour éliminer les goulots d'étranglement du flux de travail et améliorer la réactivité du système. Chaque session comprend un guide technique personnalisé avec des protocoles clavier, des commandes de dépannage et des raccourcis d'optimisation. Le prix varie selon la port?e; devis final apr?s analyse.",
             "features": [
               "Audit architectural matériel/logiciel",
               "Maintenance du système et optimisation de l'OS",
@@ -968,7 +953,7 @@ window.MaurinexTranslations = {
               "Support technique post-deployment"
             ],
             "priceRanges": [
-              "50 $ – 80 $ par session"
+              "$50 - $80"
             ],
             "_is_new": true
           }
