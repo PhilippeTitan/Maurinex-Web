@@ -104,19 +104,47 @@
     try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
   }
 
+  async function loadTranslations() {
+    if (window.MaurinexTranslations) return window.MaurinexTranslations;
+    if (window.__maurinexTranslationsPromise) return window.__maurinexTranslationsPromise;
+
+    window.__maurinexTranslationsPromise = fetch('/assets/translations/all.json', { cache: 'force-cache' })
+      .then(res => {
+        if (!res.ok) throw new Error(`Translations fetch failed: ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        window.MaurinexTranslations = data;
+        return data;
+      })
+      .catch(async (err) => {
+        console.warn('[app.js] JSON translations failed, falling back to JS file.', err);
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = '/assets/translations/all.js';
+          s.defer = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error('Fallback translations script failed to load'));
+          document.head.appendChild(s);
+        });
+        if (!window.MaurinexTranslations) throw err;
+        return window.MaurinexTranslations;
+      });
+
+    return window.__maurinexTranslationsPromise;
+  }
+
   document.addEventListener('DOMContentLoaded', ()=>{
     const initialLang = getSavedLang() || 'fr';
-    const checkTranslations = setInterval(() => {
-      if (window.MaurinexTranslations) {
-        applyLang(initialLang);
-        clearInterval(checkTranslations);
-      }
-    }, 100);
+    loadTranslations().then(() => applyLang(initialLang)).catch((e) => {
+      console.error('[app.js] Failed to load translations.', e);
+    });
   });
 
   window.setSavedLang = setSavedLang;
   window.getSavedLang = getSavedLang;
   window.applyLang = applyLang;
+  window.loadTranslations = loadTranslations;
 })();
 
 // --- Global Loading System ---
