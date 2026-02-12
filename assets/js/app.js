@@ -134,6 +134,9 @@
     return window.__maurinexTranslationsPromise;
   }
 
+  // Warm the translations fetch as early as possible.
+  loadTranslations();
+
   document.addEventListener('DOMContentLoaded', ()=>{
     const initialLang = getSavedLang() || 'fr';
     loadTranslations().then(() => applyLang(initialLang)).catch((e) => {
@@ -333,6 +336,8 @@
 
 // --- Site Visuals & Device Tracking ---
 (function(){
+  let starfieldScheduled = false;
+
   function initStarfield() {
     if (document.getElementById('starfield')) return;
     const canvas = document.createElement('canvas');
@@ -361,6 +366,17 @@
     resize(); animate();
   }
 
+  function scheduleStarfield() {
+    if (starfieldScheduled) return;
+    starfieldScheduled = true;
+    const run = () => { starfieldScheduled = false; initStarfield(); };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(run, { timeout: 2000 });
+    } else {
+      setTimeout(run, 1500);
+    }
+  }
+
   function updateDeviceClass(){
     const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
@@ -369,7 +385,7 @@
       let pageName = (segments.length > 0) ? segments[segments.length - 1].replace('.html', '') : 'index';
       document.body.classList.add('page-' + pageName.toLowerCase());
     }
-    if (!isMobile) initStarfield();
+    if (!isMobile) scheduleStarfield();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateDeviceClass);
