@@ -1244,7 +1244,7 @@ h1 {
     content: '';
     position: absolute;
     inset: 1px;
-    background: rgba(12, 9, 7, 0.85);
+    background: rgba(12, 9, 7, 0.45);
     border-radius: 8px;
     z-index: 1;
   }
