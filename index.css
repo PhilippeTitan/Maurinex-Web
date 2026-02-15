@@ -548,9 +548,12 @@ body.view-social-active .slide-trigger.left {
 
     .desktop-floating-right {
         display: flex;
-        justify-self: end;
+        justify-self: center;
         align-items: center;
-        gap: 2.1rem;
+        gap: 3.2rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
     }
 
     .desktop-message-dock {
