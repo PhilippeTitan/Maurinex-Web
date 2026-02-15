@@ -62,6 +62,19 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         const cleanNum = whatsappNum.replace(/\s+/g, '').replace(/^\+/, '');
         whatsappLink.href = `https://wa.me/${cleanNum}`;
     }
+
+    const desktopLangToggle = document.getElementById('desktopLangToggle');
+    if (desktopLangToggle) {
+        desktopLangToggle.textContent = (lang || 'fr').toUpperCase();
+    }
+};
+
+window.cycleDesktopLang = () => {
+    const langOrder = ['fr', 'en', 'es'];
+    const current = (window.getSavedLang && window.getSavedLang()) || document.documentElement.lang || 'fr';
+    const currentIndex = langOrder.indexOf(current);
+    const next = langOrder[(currentIndex + 1) % langOrder.length];
+    if (window.applyLang) window.applyLang(next);
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -82,6 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 100);
     }
     window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
+
+    const desktopLangToggle = document.getElementById('desktopLangToggle');
+    if (desktopLangToggle) {
+        const lang = (window.getSavedLang && window.getSavedLang()) || 'fr';
+        desktopLangToggle.textContent = lang.toUpperCase();
+    }
 });
 
 // --- Minimalist 'Hug' Scrollbar Logic ---

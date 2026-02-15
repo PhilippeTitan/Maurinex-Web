@@ -46,7 +46,23 @@
 
   <!-- FLOATING TOP CONTROLS (Headerless) -->
   <div class="floating-top-ui" aria-label="Top controls">
-    <div class="floating-left-controls">
+    <div class="desktop-floating-left">
+      <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
+        <img src="/assets/img/Maurinex_Logo_optimized.png" class="desktop-brand-logo" alt="Maurinex Logo">
+        <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
+      </button>
+    </div>
+
+    <div class="desktop-floating-center">
+      <div class="desktop-nav-row">
+        <a href="/services/" class="desktop-nav-link">Services</a>
+        <a href="/contact/" class="desktop-nav-link">Contact</a>
+        <button id="desktopLangToggle" class="desktop-nav-link desktop-lang-btn" onclick="cycleDesktopLang()" aria-label="Change language">FR</button>
+      </div>
+      <div class="desktop-nav-line" aria-hidden="true"></div>
+    </div>
+
+    <div class="floating-left-controls mobile-only-top">
       <div class="support-selector" id="supportSelector">
           <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -56,11 +72,11 @@
       </div>
     </div>
 
-    <div class="brand floating-brand">
+    <div class="brand floating-brand mobile-only-top">
       <div class="brand-hex" onclick="window.location.href='/'"></div>
     </div>
     
-    <div class="floating-right-controls">
+    <div class="floating-right-controls mobile-only-top">
       <div class="services-selector" id="servicesSelector">
         <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -70,32 +86,34 @@
         </button>
       </div>
 
-      <div class="messages-selector" id="messagesSelector">
-        <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Missions">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-          </svg>
-          <div id="headerMissionBadge" class="header-badge hidden">0</div>
-        </button>
-        <div class="messages-dropdown" id="messagesDropdown">
-            <div class="dropdown-header">
-                <h4>Network Activity</h4>
-            </div>
-            <div class="dropdown-list" id="headerMissionsList">
-                <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">Syncing telemetry...</div>
-            </div>
-            <div class="dropdown-footer">
-                <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
-            </div>
-        </div>
-      </div>
-
       <div class="account-selector" id="accountSelector">
         <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation(event)" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
           </svg>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="desktop-message-dock">
+    <div class="messages-selector desktop-messages-selector" id="messagesSelector">
+      <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Missions">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+        <div id="headerMissionBadge" class="header-badge hidden">0</div>
+      </button>
+      <div class="messages-dropdown" id="messagesDropdown">
+          <div class="dropdown-header">
+              <h4>Network Activity</h4>
+          </div>
+          <div class="dropdown-list" id="headerMissionsList">
+              <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">Syncing telemetry...</div>
+          </div>
+          <div class="dropdown-footer">
+              <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
+          </div>
       </div>
     </div>
   </div>
