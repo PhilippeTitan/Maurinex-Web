@@ -4,6 +4,10 @@ html, body {
     overscroll-behavior: none; /* Prevent bounce effects */
 }
 
+:root {
+    --top-ui-clearance: 82px;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -18,6 +22,44 @@ body {
     width: 100%;
     z-index: 5000;
     will-change: filter;
+}
+
+.floating-top-ui {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    z-index: 5200;
+    pointer-events: none;
+}
+
+.floating-top-ui > * {
+    pointer-events: auto;
+}
+
+.floating-left-controls {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.floating-right-controls {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.floating-brand.brand {
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    justify-self: center;
 }
 
 /* SLIDE WINDOW (Outer Wrapper) */
@@ -72,8 +114,8 @@ body.view-social-active #appMain {
 .scroll-view.home-scroll .initial-view-content {
     position: relative;
     width: 100%;
-    height: calc(100vh - 75px);
-    margin-top: 75px;
+    height: calc(100vh - var(--top-ui-clearance));
+    margin-top: var(--top-ui-clearance);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -256,11 +298,11 @@ body.view-social-active #appMain {
     align-items: center;
     justify-content: center;
     padding: 2rem;
-    height: calc(100vh - 75px);
-    margin-top: 75px;
+    height: calc(100vh - var(--top-ui-clearance));
+    margin-top: var(--top-ui-clearance);
     box-sizing: border-box;
     text-align: center;
-    min-height: calc(100vh - 75px);
+    min-height: calc(100vh - var(--top-ui-clearance));
 }
 
 .social-content-wrapper {
@@ -326,6 +368,25 @@ body.view-social-active .slide-trigger.left {
 }
 
 @media (max-width: 768px) {
+    :root {
+        --top-ui-clearance: 96px;
+    }
+
+    .floating-top-ui {
+        top: 10px;
+        padding: 0 0.75rem;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+    }
+
+    .floating-right-controls {
+        gap: 0.5rem;
+    }
+
+    .floating-brand {
+        justify-self: center;
+    }
+
     .slide-trigger {
         display: none !important;
     }

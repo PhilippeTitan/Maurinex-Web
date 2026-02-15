@@ -44,24 +44,23 @@
   <!-- GLOBAL Background Image -->
   <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
 
-  <!-- HEADER OUTSIDE SLIDE (Sticky) -->
-  <nav class="site-header">
-    <div class="support-selector" id="supportSelector">
-        <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
-            </svg>
-        </button>
+  <!-- FLOATING TOP CONTROLS (Headerless) -->
+  <div class="floating-top-ui" aria-label="Top controls">
+    <div class="floating-left-controls">
+      <div class="support-selector" id="supportSelector">
+          <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
+              </svg>
+          </button>
+      </div>
     </div>
 
-    <div class="brand">
-        <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
-    </div>
-    <div class="site-nav">
-        <span class="logo" data-i18n="nav.brand">Maurinex</span>
+    <div class="brand floating-brand">
+      <div class="brand-hex" onclick="window.location.href='/'"></div>
     </div>
     
-    <div class="header-selectors">
+    <div class="floating-right-controls">
       <div class="services-selector" id="servicesSelector">
         <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -99,7 +98,7 @@
         </button>
       </div>
     </div>
-  </nav>
+  </div>
   
   <!-- UNIFIED MAIN VIEW -->
   <div id="slideWindow" class="slide-window">
