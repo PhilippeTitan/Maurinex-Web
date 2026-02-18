@@ -55,12 +55,8 @@
 
   async function applyLang(lang){
     console.log(`[app.js] applyLang: ${lang}`);
-    const isMobileView = window.matchMedia('(max-width: 600px)').matches || document.body.classList.contains('is-mobile');
     const isInitialLoadAfterLangChange = sessionStorage.getItem('reloadingForLangChange');
-
-    if (isMobileView && isInitialLoadAfterLangChange) {
-      sessionStorage.removeItem('reloadingForLangChange');
-    }
+    if (isInitialLoadAfterLangChange) sessionStorage.removeItem('reloadingForLangChange');
 
     const translations = window.MaurinexTranslations.translations[lang];
     document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -92,7 +88,7 @@
     setSavedLang(lang);
     const btn = document.getElementById('langToggle'); if (btn) { const s = btn.querySelector('span'); if (s) s.textContent = lang.toUpperCase(); }
     
-    if (isMobileView && !isInitialLoadAfterLangChange) {
+    if (!isInitialLoadAfterLangChange) {
       sessionStorage.setItem('reloadingForLangChange', 'true');
       location.reload();
       return;
@@ -385,6 +381,7 @@
     const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window && window.innerWidth <= 1024);
     if (document.body) {
       document.body.classList.toggle('is-mobile', isMobile);
+      document.documentElement.classList.toggle('is-mobile', isMobile);
       let segments = window.location.pathname.split('/').filter(Boolean);
       let pageName = (segments.length > 0) ? segments[segments.length - 1].replace('.html', '') : 'index';
       document.body.classList.add('page-' + pageName.toLowerCase());
@@ -402,7 +399,7 @@
 (function(){
   const palette = ['#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ffd700'];
   function applyLogoChars(root){
-    const logos = (root||document).querySelectorAll('.site-header .logo, .avatar, .h1-brand');
+    const logos = (root||document).querySelectorAll('.site-header .logo, .avatar, .h1-brand, .desktop-brand-text');
     logos.forEach(logo=>{
       if (logo.classList.contains('no-animate') || logo.querySelector('.char') || logo.querySelector('img')) return;
       const txt = logo.textContent.trim();

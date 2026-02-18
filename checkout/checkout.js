@@ -3,10 +3,10 @@
 
   const firstNameInput = document.getElementById('firstNameInput');
   const lastNameInput = document.getElementById('lastNameInput');
-  const userNameInput = document.getElementById('userNameInput');
   const userEmailInput = document.getElementById('userEmailInput');
-  const requestDateInput = document.getElementById('requestDateInput');
-  const servicesInput = document.getElementById('servicesInput');
+  const servicesCount = document.getElementById('servicesCount');
+  const servicesList = document.getElementById('servicesList');
+  const checkoutTotalValue = document.getElementById('checkoutTotalValue');
   const countrySelect = document.getElementById('countrySelect');
   const regionSelect = document.getElementById('regionSelect');
   const regionInput = document.getElementById('regionInput');
@@ -15,9 +15,26 @@
   const requestModalClose = document.getElementById('requestModalClose');
   const requestSendEmail = document.getElementById('requestSendEmail');
   const requestSendWhatsapp = document.getElementById('requestSendWhatsapp');
-  const requestCopyText = document.getElementById('requestCopyText');
-  const requestCopyBtn = document.getElementById('requestCopyBtn');
   const LOCATION_KEY = 'maurinex_checkout_location';
+  let pendingRequestBody = '';
+
+  function getRequestDateText() {
+    const now = new Date();
+    return now.toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  }
+
+  function getAuthUser() {
+    try {
+      const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
+      return (auth && auth.user) ? auth.user : {};
+    } catch (_) {
+      return {};
+    }
+  }
 
   function getCartItems() {
     if (window.cart && typeof window.cart.getItems === 'function') {
@@ -30,41 +47,63 @@
     }
   }
 
+  function parsePriceString(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return null;
+    const nums = text.match(/\d+(?:[.,]\d+)?/g);
+    if (!nums || !nums.length) return null;
+    const values = nums.map(n => Number.parseFloat(n.replace(',', '.'))).filter(Number.isFinite);
+    if (!values.length) return null;
+    const currencyMatch = text.match(/[$€£]|USD|EUR|CRC|CAD/i);
+    const currency = currencyMatch ? currencyMatch[0] : '$';
+    if (values.length === 1) return { min: values[0], max: values[0], currency };
+    return { min: Math.min(...values), max: Math.max(...values), currency };
+  }
+
+  function formatNumber(n) {
+    return Math.round(n).toLocaleString();
+  }
+
+  function computeTotalLabel(items) {
+    if (!items || !items.length) return 'Pending selection';
+    const parsed = items
+      .map(i => parsePriceString(i && i.price))
+      .filter(Boolean);
+
+    if (!parsed.length) return `${items.length} service${items.length > 1 ? 's' : ''}`;
+
+    const min = parsed.reduce((sum, p) => sum + p.min, 0);
+    const max = parsed.reduce((sum, p) => sum + p.max, 0);
+    const currency = parsed[0].currency || '$';
+    if (Math.round(min) === Math.round(max)) return `~ ${currency}${formatNumber(min)}`;
+    return `${currency}${formatNumber(min)} - ${currency}${formatNumber(max)}`;
+  }
+
   function renderCart() {
     const items = getCartItems();
     if (!items.length) {
-      if (servicesInput) servicesInput.value = '';
+      if (servicesCount) servicesCount.textContent = '0';
+      if (servicesList) servicesList.textContent = 'No services selected.';
+      if (checkoutTotalValue) checkoutTotalValue.textContent = 'Pending selection';
       return;
     }
 
-    if (servicesInput) servicesInput.value = items.map(i => i.name).join(', ');
+    if (servicesCount) servicesCount.textContent = String(items.length);
+    if (servicesList) {
+      servicesList.innerHTML = items
+        .map(i => `<div class="services-compact-item">${i.name}${i.price ? ` (${i.price})` : ''}</div>`)
+        .join('');
+    }
+    if (checkoutTotalValue) checkoutTotalValue.textContent = computeTotalLabel(items);
   }
 
   window.addEventListener('cartUpdated', renderCart);
 
   function loadUserInfo() {
-    let auth = {};
-    try {
-      auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
-    } catch (_) {
-      auth = {};
-    }
-    const user = auth.user || {};
-    if (user.username && userNameInput) {
-      userNameInput.value = user.username || '';
-      userNameInput.readOnly = !!user.username;
-    }
+    const user = getAuthUser();
     if (userEmailInput) {
       userEmailInput.value = user.email || '';
       userEmailInput.readOnly = !!user.email;
-    }
-    if (requestDateInput) {
-      const now = new Date();
-      requestDateInput.value = now.toLocaleDateString(undefined, {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
     }
   }
 
@@ -214,9 +253,10 @@
     lines.push('New service request from Maurinex Checkout');
     lines.push('');
     lines.push(`Name: ${firstNameInput ? firstNameInput.value.trim() : ''} ${lastNameInput ? lastNameInput.value.trim() : ''}`.trim());
-    lines.push(`Username: ${userNameInput ? userNameInput.value.trim() : ''}`);
+    const user = getAuthUser();
+    if (user && user.username) lines.push(`Username: ${user.username}`);
     lines.push(`Email: ${userEmailInput ? userEmailInput.value.trim() : ''}`);
-    lines.push(`Date: ${requestDateInput ? requestDateInput.value.trim() : ''}`);
+    lines.push(`Date: ${getRequestDateText()}`);
     const regionValue = regionSelect && !regionSelect.classList.contains('hidden') ? regionSelect.value.trim() : (regionInput ? regionInput.value.trim() : '');
     lines.push(`Location: ${countrySelect ? countrySelect.value.trim() : ''} / ${regionValue}`);
     lines.push('');
@@ -284,16 +324,21 @@
   }
 
   function getContactEmail() {
-    return (window.MaurinexTranslations && window.MaurinexTranslations.contact && window.MaurinexTranslations.contact.email) || 'maurinex.contact@gmail.com';
+    const lang = (window.getSavedLang && window.getSavedLang()) || document.documentElement.lang || 'fr';
+    const translations = window.MaurinexTranslations && window.MaurinexTranslations.translations;
+    const byLang = translations && translations[lang];
+    return (byLang && byLang['contact.email']) || 'maurinex.contact@gmail.com';
   }
 
   function getWhatsappNumber() {
-    const raw = (window.MaurinexTranslations && window.MaurinexTranslations.contact && window.MaurinexTranslations.contact.whatsapp) || '+506 46056792';
+    const lang = (window.getSavedLang && window.getSavedLang()) || document.documentElement.lang || 'fr';
+    const translations = window.MaurinexTranslations && window.MaurinexTranslations.translations;
+    const byLang = translations && translations[lang];
+    const raw = (byLang && byLang['contact.whatsapp']) || '+506 46056792';
     return raw.replace(/\s+/g, '').replace(/^\+/, '');
   }
 
   function openRequestModal(bodyText) {
-    if (requestCopyText) requestCopyText.value = bodyText;
     if (requestModal) {
       requestModal.classList.add('active');
       requestModal.setAttribute('aria-hidden', 'false');
@@ -310,47 +355,41 @@
     const items = validateCheckout();
     if (!items) return;
 
-    const subject = encodeURIComponent('Maurinex Service Request');
-    const bodyText = buildMailBody(items);
-    openRequestModal(bodyText);
-
-    if (requestSendEmail) {
-      requestSendEmail.onclick = () => {
-        const body = encodeURIComponent(bodyText);
-        const contactEmail = getContactEmail();
-        window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-        closeRequestModal();
-      };
-    }
-    if (requestSendWhatsapp) {
-      requestSendWhatsapp.onclick = () => {
-        const body = encodeURIComponent(bodyText);
-        const wa = getWhatsappNumber();
-        window.location.href = `https://wa.me/${wa}?text=${body}`;
-        closeRequestModal();
-      };
-    }
+    pendingRequestBody = buildMailBody(items);
+    openRequestModal(pendingRequestBody);
   }
 
   if (confirmBtn) confirmBtn.addEventListener('click', handleConfirm);
+  if (requestSendEmail) {
+    requestSendEmail.addEventListener('click', () => {
+      const bodyText = pendingRequestBody || '';
+      if (!bodyText) return;
+      const contactEmail = getContactEmail();
+      const subjectRaw = 'Maurinex Service Request';
+      const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(subjectRaw)}&body=${encodeURIComponent(bodyText)}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(subjectRaw)}&body=${encodeURIComponent(bodyText)}`;
+
+      // Try native mail client first; if browser stays on page, open Gmail compose fallback.
+      window.location.href = mailtoUrl;
+      window.setTimeout(() => {
+        if (document.hasFocus()) window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      }, 700);
+      closeRequestModal();
+    });
+  }
+  if (requestSendWhatsapp) {
+    requestSendWhatsapp.addEventListener('click', () => {
+      const bodyText = pendingRequestBody || '';
+      if (!bodyText) return;
+      const wa = getWhatsappNumber();
+      window.location.href = `https://wa.me/${wa}?text=${encodeURIComponent(bodyText)}`;
+      closeRequestModal();
+    });
+  }
   if (requestModalClose) requestModalClose.addEventListener('click', closeRequestModal);
   if (requestModal) {
     requestModal.addEventListener('click', (e) => {
       if (e.target === requestModal) closeRequestModal();
-    });
-  }
-  if (requestCopyBtn) {
-    requestCopyBtn.addEventListener('click', async () => {
-      if (!requestCopyText) return;
-      const text = requestCopyText.value || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        requestCopyBtn.textContent = 'Copied';
-        setTimeout(() => { requestCopyBtn.textContent = 'Copy Message'; }, 1200);
-      } catch (_) {
-        requestCopyText.focus();
-        requestCopyText.select();
-      }
     });
   }
   if (countrySelect) countrySelect.addEventListener('change', () => handleCountryChange());

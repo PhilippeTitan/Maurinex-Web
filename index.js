@@ -45,6 +45,141 @@ function forceTranslateAbout() {
     }
 }
 
+function renderDesktopServicesDropdown(lang) {
+    const dropdown = document.getElementById('desktopServicesDropdown');
+    if (!dropdown) return;
+
+    const currentLang = lang || (window.getSavedLang && window.getSavedLang()) || 'fr';
+    const detailsByLang = window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails;
+    const serviceDetails = (detailsByLang && detailsByLang[currentLang]) || [];
+
+    const allLabelByLang = { fr: 'Tous les services', en: 'All Services', es: 'Todos los servicios' };
+    const allLabel = allLabelByLang[currentLang] || allLabelByLang.en;
+    const buyMoreLabelByLang = { fr: 'Acheter plus', en: 'Buy More', es: 'Comprar más' };
+    const checkoutLabelByLang = { fr: 'Checkout', en: 'Checkout', es: 'Checkout' };
+    const buyMoreLabel = buyMoreLabelByLang[currentLang] || buyMoreLabelByLang.en;
+    const checkoutLabel = checkoutLabelByLang[currentLang] || checkoutLabelByLang.en;
+    const cartCount = (() => {
+        try {
+            if (window.cart && typeof window.cart.getItems === 'function') return window.cart.getItems().length;
+            return JSON.parse(localStorage.getItem('maurinex_cart') || '[]').length;
+        } catch (_) {
+            return 0;
+        }
+    })();
+
+    let html = `<a class="desktop-services-item desktop-services-item-all" href="/services/"><span>${allLabel}</span></a>`;
+    html += `<div class="desktop-services-dropdown-list">`;
+
+    serviceDetails.forEach((category, catIndex) => {
+        const services = Array.isArray(category && category.services) ? category.services : [];
+        if (!services.length) return;
+        const categoryTitle = (category && (category.category_title || category.title)) || 'Category';
+        html += `<section class="desktop-services-group">`;
+        html += `<h4 class="desktop-services-group-title">${categoryTitle}</h4>`;
+        services.forEach((service, serviceIndex) => {
+            const label = (service && (service.h3 || service.title)) || 'Service';
+            html += `<a class="desktop-services-item" href="/services/?cat=${catIndex}&svc=${serviceIndex}">${label}</a>`;
+        });
+        html += `</section>`;
+    });
+
+    html += `</div>`;
+    html += `
+        <div class="desktop-services-footer">
+            <a class="desktop-services-footer-pill" href="/services/">${buyMoreLabel}</a>
+            ${cartCount > 0 ? `<a class="desktop-services-footer-pill is-checkout" href="/checkout/">${checkoutLabel}<span class="desktop-services-footer-count">${cartCount}</span></a>` : ''}
+        </div>
+    `;
+    dropdown.innerHTML = html;
+}
+
+function renderDesktopUtilityMenu(lang) {
+    const dropdown = document.getElementById('desktopUtilityDropdown');
+    if (!dropdown) return;
+
+    const currentLang = lang || (window.getSavedLang && window.getSavedLang()) || 'fr';
+    const auth = (() => {
+        try { return JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}'); }
+        catch (_) { return { isLoggedIn: false }; }
+    })();
+    const user = auth && auth.user ? auth.user : {};
+    const isLoggedIn = !!(auth && auth.isLoggedIn);
+    const displayName = (user.username || 'Maurinex').toString();
+    const safeName = displayName.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const avatarCandidate = isLoggedIn
+        ? (user.avatarUrl || user.avatar || user.profilePicture || user.photoURL || user.pfp || '')
+        : '';
+    const safeAvatar = String(avatarCandidate || '').replace(/"/g, '&quot;');
+    const pfpHtml = safeAvatar
+        ? `<img src="${safeAvatar}" alt="Profile">`
+        : `<img src="/assets/img/ico.jpeg" alt="Profile">`;
+    const labels = { fr: 'FR', en: 'EN', es: 'ES' };
+    const order = ['fr', 'en', 'es'];
+    const langButtons = order.map((code) => `
+        <button class="desktop-utility-lang-btn${code === currentLang ? ' is-active' : ''}" data-lang="${code}" type="button" onclick="window.applyLang && window.applyLang('${code}'); return false;">
+            ${labels[code]}
+        </button>
+    `).join('');
+    const authActions = isLoggedIn
+        ? `
+            <div class="desktop-utility-list">
+                <a class="desktop-utility-item" href="/profile/">
+                    <span class="desktop-utility-item-icon">P</span>
+                    <span>Profile</span>
+                </a>
+                <button class="desktop-utility-item" type="button" data-action="logout">
+                    <span class="desktop-utility-item-icon">X</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+            <div class="desktop-utility-divider"></div>
+          `
+        : `
+            <div class="desktop-utility-list">
+                <a class="desktop-utility-item" href="/login/">
+                    <span class="desktop-utility-item-icon">L</span>
+                    <span>Login</span>
+                </a>
+                <a class="desktop-utility-item" href="/login/">
+                    <span class="desktop-utility-item-icon">S</span>
+                    <span>Sign Up</span>
+                </a>
+            </div>
+            <div class="desktop-utility-divider"></div>
+          `;
+
+    dropdown.innerHTML = `
+        <div class="desktop-utility-profile">
+            <div class="desktop-utility-pfp">
+                ${pfpHtml}
+            </div>
+            <div class="desktop-utility-name">${safeName}</div>
+        </div>
+        ${authActions}
+        <div class="desktop-utility-lang">
+            ${langButtons}
+        </div>
+    `;
+
+    dropdown.addEventListener('mousedown', (e) => {
+        const btn = e.target.closest('.desktop-utility-lang-btn');
+        if (!btn) return;
+        e.preventDefault();
+        const nextLang = btn.getAttribute('data-lang');
+        if (nextLang && window.applyLang) window.applyLang(nextLang);
+    });
+
+    const logoutBtn = dropdown.querySelector('[data-action="logout"]');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('maurinex_auth');
+            if (typeof window.syncAuthState === 'function') window.syncAuthState();
+            window.location.href = '/';
+        });
+    }
+}
+
 window.applyPageSpecificTranslations = (lang, translations) => {
     const aboutText = translations['about.lead'];
     if (aboutText) {
@@ -63,10 +198,8 @@ window.applyPageSpecificTranslations = (lang, translations) => {
         whatsappLink.href = `https://wa.me/${cleanNum}`;
     }
 
-    const desktopLangToggle = document.getElementById('desktopLangToggle');
-    if (desktopLangToggle) {
-        desktopLangToggle.textContent = (lang || 'fr').toUpperCase();
-    }
+    renderDesktopServicesDropdown(lang);
+    renderDesktopUtilityMenu(lang);
 };
 
 window.cycleDesktopLang = () => {
@@ -96,10 +229,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
 
-    const desktopLangToggle = document.getElementById('desktopLangToggle');
-    if (desktopLangToggle) {
-        const lang = (window.getSavedLang && window.getSavedLang()) || 'fr';
-        desktopLangToggle.textContent = lang.toUpperCase();
+    const lang = (window.getSavedLang && window.getSavedLang()) || 'fr';
+    renderDesktopServicesDropdown(lang);
+    renderDesktopUtilityMenu(lang);
+    const utilityMenu = document.getElementById('desktopUtilityMenu');
+    if (utilityMenu) {
+        const refreshUtilityMenu = () => renderDesktopUtilityMenu((window.getSavedLang && window.getSavedLang()) || 'fr');
+        utilityMenu.addEventListener('mouseenter', refreshUtilityMenu);
+    }
+
+    window.addEventListener('cartUpdated', () => {
+        renderDesktopServicesDropdown((window.getSavedLang && window.getSavedLang()) || 'fr');
+    });
+
+    const desktopNav = document.querySelector('.desktop-floating-right');
+    if (desktopNav) {
+        const navItems = Array.from(desktopNav.querySelectorAll(':scope > .desktop-nav-link, :scope > .desktop-services-menu > .desktop-nav-link, :scope > .desktop-utility-menu > .desktop-nav-link'));
+        if (navItems.length > 0) {
+            const bubble = document.createElement('span');
+            bubble.className = 'desktop-nav-bubble';
+            bubble.setAttribute('aria-hidden', 'true');
+            desktopNav.prepend(bubble);
+
+            const moveBubbleTo = (el) => {
+                const navRect = desktopNav.getBoundingClientRect();
+                const itemRect = el.getBoundingClientRect();
+                const left = itemRect.left - navRect.left;
+                bubble.style.width = `${itemRect.width}px`;
+                bubble.style.transform = `translate(${left}px, -50%)`;
+                desktopNav.classList.add('is-bubble-active');
+            };
+
+            navItems.forEach((item) => {
+                item.addEventListener('mouseenter', () => moveBubbleTo(item));
+                item.addEventListener('focus', () => moveBubbleTo(item));
+            });
+
+            desktopNav.addEventListener('mouseleave', () => {
+                desktopNav.classList.remove('is-bubble-active');
+            });
+        }
     }
 });
 
@@ -163,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateThumbPosition() {
-        const isMobile = window.innerWidth <= 768;
+        const isMobile = document.body.classList.contains('is-mobile');
         const isSocial = document.body.classList.contains('view-social-active');
         const activeContainer = isSocial ? socialScroll : homeScroll;
         
@@ -185,29 +354,64 @@ document.addEventListener('DOMContentLoaded', () => {
         thumbPath.style.strokeDashoffset = offset;
     }
 
+    let thumbTicking = false;
+    const scheduleThumbUpdate = () => {
+        if (thumbTicking) return;
+        thumbTicking = true;
+        requestAnimationFrame(() => {
+            thumbTicking = false;
+            updateThumbPosition();
+        });
+    };
+
     const scrollOptions = { passive: true };
-    homeScroll.addEventListener('scroll', () => updateThumbPosition(), scrollOptions);
-    socialScroll.addEventListener('scroll', () => updateThumbPosition(), scrollOptions);
+    homeScroll.addEventListener('scroll', scheduleThumbUpdate, scrollOptions);
+    socialScroll.addEventListener('scroll', scheduleThumbUpdate, scrollOptions);
     window.addEventListener('scroll', () => {
-        if (window.innerWidth <= 768) updateThumbPosition();
+        if (document.body.classList.contains('is-mobile')) scheduleThumbUpdate();
     }, scrollOptions);
     
     window.addEventListener('resize', () => {
         generateStaticPath();
-        updateThumbPosition();
+        scheduleThumbUpdate();
     });
-    
-    document.addEventListener('mousemove', (e) => {
+
+    let pointerTicking = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let triggerCenter = { x: 0, y: 0 };
+    const breathRadiusSq = 300 * 300;
+
+    const recalcTriggerCenter = () => {
         const isSocial = document.body.classList.contains('view-social-active');
         const activeTrigger = isSocial ? triggerLeft : triggerRight;
         const rect = activeTrigger.getBoundingClientRect();
-        const dist = Math.hypot(e.clientX - (rect.left + rect.width/2), e.clientY - (rect.top + rect.height/2));
-        if (dist < 300) thumbPath.classList.add('breathing');
-        else thumbPath.classList.remove('breathing');
-    });
+        triggerCenter = {
+            x: rect.left + (rect.width / 2),
+            y: rect.top + (rect.height / 2),
+        };
+    };
+
+    const updateBreathingState = () => {
+        pointerTicking = false;
+        const dx = lastPointerX - triggerCenter.x;
+        const dy = lastPointerY - triggerCenter.y;
+        const distSq = (dx * dx) + (dy * dy);
+        thumbPath.classList.toggle('breathing', distSq < breathRadiusSq);
+    };
+
+    recalcTriggerCenter();
+    document.addEventListener('mousemove', (e) => {
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        if (pointerTicking) return;
+        pointerTicking = true;
+        requestAnimationFrame(updateBreathingState);
+    }, { passive: true });
 
     const observer = new MutationObserver(() => {
         generateStaticPath();
+        recalcTriggerCenter();
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     
@@ -229,17 +433,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollText = document.getElementById('scrollText');
 
     if (homeScroll && scrollSection && homeElements && scrollText) {
-        homeScroll.addEventListener('scroll', () => {
-            const sectionRect = scrollSection.getBoundingClientRect();
-            const sectionTop = sectionRect.top;
-            const windowHeight = window.innerHeight;
-            const sectionHeight = scrollSection.offsetHeight;
+        const handleScroll = () => {
+            const isMobile = document.body.classList.contains('is-mobile');
+            const scrollTop = isMobile ? window.scrollY : homeScroll.scrollTop;
+            const scrollRange = isMobile
+                ? Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+                : Math.max(1, homeScroll.scrollHeight - homeScroll.clientHeight);
             
             const maxTranslate = -250; 
 
-            let scrollProgress = -sectionTop / (sectionHeight - windowHeight);
+            let scrollProgress = scrollTop / scrollRange;
+            scrollProgress = Math.max(0, Math.min(1, scrollProgress));
             
-            if (homeScroll.scrollTop < 50) {
+            if (scrollTop < 50) {
                 scrollProgress = 0;
             }
 
@@ -319,10 +525,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (siteHeader) siteHeader.style.filter = filter;
                 if (backgroundImage) backgroundImage.style.filter = filter;
                 
-                if (h1Brand) h1Brand.style.filter = filter;
+                if (h1Brand) h1Brand.style.filter = h1Filter;
                 
                 scrollText.style.transform = `translateY(${maxTranslate}vh)`;
             }
-        });
+        };
+
+        homeScroll.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('scroll', handleScroll, { passive: true });
     }
 });

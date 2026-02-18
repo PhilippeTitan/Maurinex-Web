@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="google" content="notranslate">
   <meta name="google-site-verification" content="4Xnq6JyT4EUbHOV4z_GBS_STwkB5OMNeN7yqdiE7gFI" />
   <meta name="description" content="Maurinex offers professional event planning, digital execution, and custom web solutions. We blend creativity and technology to deliver seamless experiences.">
@@ -13,8 +13,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Maurinex" />
   <link rel="manifest" href="/site.webmanifest" />
+  <script>window.disableGlobalLoader = true;</script>
 
   <!-- Montserrat 100-900 & Playfair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -31,18 +34,61 @@
       height: 100vh;
       object-fit: cover;
       z-index: -5;
-      filter: brightness(1.5);
+      filter: none;
+      pointer-events: none;
+    }
+    .background-video {
+      z-index: -6;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+    .background-fallback {
+      z-index: -6;
+      display: block;
+      opacity: 1;
+      transition: opacity 260ms ease;
+    }
+    .background-video {
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+    .background-video.is-active {
+      opacity: 1;
+    }
+    .background-brighten {
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      background: rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+    }
+    body.page-index #liquid-canvas,
+    body.page-index #liquid-canvas-2,
+    body.page-index canvas[id*="liquid"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    @media (max-width: 768px) {
+      .background-video {
+        display: none !important;
+      }
+      .background-fallback {
+        opacity: 1 !important;
+      }
     }
   </style>
 
-  <link rel="preload" as="image" href="/assets/img/download (6).jpg">
   <link rel="preload" as="image" href="/assets/img/Maurinex_Logo_optimized.png">
 
 </head>
 <body class="page-index">
   <div class="mobile-bottom-nav"></div>
-  <!-- GLOBAL Background Image -->
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="eager">
+  <!-- GLOBAL Background Video -->
+  <img id="bgFallback" class="background-image background-fallback" src="/assets/img/0217_poster.jpg" alt="" loading="eager" aria-hidden="true">
+  <video id="bgVideo" class="background-image background-video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" disableremoteplayback x-webkit-airplay="deny" tabindex="-1" draggable="false" oncontextmenu="return false" poster="/assets/img/0217_poster.jpg" data-src-main="/assets/img/720p_ultrasmooth.mp4" aria-hidden="true"></video>
+  <div class="background-brighten" aria-hidden="true"></div>
 
   <!-- FLOATING TOP CONTROLS (Headerless) -->
   <div class="floating-top-ui" aria-label="Top controls">
@@ -54,9 +100,19 @@
     </div>
 
     <div class="desktop-floating-right">
-      <a href="/services/" class="desktop-nav-link">Services</a>
-      <a href="/contact/" class="desktop-nav-link">Contact</a>
-      <button id="desktopLangToggle" class="desktop-nav-link desktop-lang-btn" onclick="cycleDesktopLang()" aria-label="Change language">FR</button>
+      <div class="desktop-services-menu" id="desktopServicesMenu">
+        <a href="/services/" class="desktop-nav-link" data-i18n="nav.services">Services</a>
+        <div class="desktop-services-dropdown" id="desktopServicesDropdown" aria-label="Service quick links"></div>
+      </div>
+      <a href="/contact/" class="desktop-nav-link" data-i18n="nav.contact">Contact</a>
+      <div class="desktop-utility-menu" id="desktopUtilityMenu">
+        <button id="desktopMenuToggle" class="desktop-nav-link desktop-menu-trigger" aria-label="Open desktop menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+        <div class="desktop-utility-dropdown" id="desktopUtilityDropdown" aria-label="Desktop quick menu"></div>
+      </div>
     </div>
 
     <div class="floating-left-controls mobile-only-top">
@@ -271,6 +327,116 @@
     <path id="minimalTrack" class="minimal-track" d="" />
     <path id="minimalThumb" class="minimal-thumb" d="" />
   </svg>
+<script>
+  (function () {
+    const v = document.getElementById('bgVideo');
+    const fallback = document.getElementById('bgFallback');
+    if (!v) return;
+    let loopFadeArmed = false;
+    const setFallbackOpacity = (value) => {
+      if (!fallback) return;
+      fallback.style.opacity = String(value);
+    };
+    const showFallback = () => {
+      setFallbackOpacity(1);
+    };
+    const hideFallback = () => {
+      setFallbackOpacity(0);
+    };
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    const lowPowerMode = prefersReduced || saveData || isMobileViewport;
+
+    if (isMobileViewport && fallback) {
+      fallback.src = '/assets/img/download (6).jpg';
+    }
+
+    const selectedSrc = v.getAttribute('data-src-main');
+
+    const safePlay = () => {
+      const p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(() => showFallback());
+    };
+
+    const attachSourceAndPlay = () => {
+      if (!selectedSrc) return;
+      if (v.dataset.loadedSrc !== selectedSrc) {
+        v.innerHTML = '';
+        const s = document.createElement('source');
+        s.src = selectedSrc;
+        s.type = 'video/mp4';
+        v.appendChild(s);
+        v.dataset.loadedSrc = selectedSrc;
+        v.load();
+      }
+      safePlay();
+    };
+
+    const boot = () => {
+      requestAnimationFrame(() => setTimeout(attachSourceAndPlay, 80));
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        try { v.pause(); } catch (e) {}
+      } else {
+        safePlay();
+      }
+    });
+    window.addEventListener('pageshow', safePlay);
+
+    v.addEventListener('error', showFallback, { once: true });
+    v.addEventListener('timeupdate', () => {
+      if (!Number.isFinite(v.duration) || v.duration <= 0) return;
+      const blendWindow = 2.0;
+      const timeToEnd = v.duration - v.currentTime;
+      if (loopFadeArmed && v.currentTime < 0.2) {
+        loopFadeArmed = false;
+        v.style.opacity = '';
+        hideFallback();
+        return;
+      }
+      if (timeToEnd <= blendWindow) {
+        loopFadeArmed = true;
+        const progress = Math.max(0, Math.min(1, 1 - (timeToEnd / blendWindow)));
+        const fallbackOpacity = 0.24 * progress;
+        const videoOpacity = 1 - (0.18 * progress);
+        setFallbackOpacity(fallbackOpacity);
+        v.style.opacity = String(videoOpacity);
+      } else if (!loopFadeArmed) {
+        setFallbackOpacity(0);
+        v.style.opacity = '';
+      }
+    });
+    v.addEventListener('playing', () => {
+      v.classList.add('is-active');
+      if (!loopFadeArmed) hideFallback();
+    });
+  })();
+</script>
+<script>
+  (function () {
+    const enforceMobileScroll = () => {
+      if (!window.matchMedia('(max-width: 1024px)').matches) return;
+      document.documentElement.style.overflowY = 'auto';
+      document.documentElement.style.height = 'auto';
+      document.body.style.overflowY = 'auto';
+      document.body.style.height = 'auto';
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', enforceMobileScroll, { once: true });
+    } else {
+      enforceMobileScroll();
+    }
+    window.addEventListener('resize', enforceMobileScroll, { passive: true });
+    window.addEventListener('orientationchange', enforceMobileScroll, { passive: true });
+    setTimeout(enforceMobileScroll, 300);
+  })();
+</script>
 <script src="/assets/js/app.js" defer></script>
   <script src="/assets/js/mobile-nav.js" defer></script>
   <script src="/assets/js/nav-safety.js" defer></script>

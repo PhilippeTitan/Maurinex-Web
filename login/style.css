@@ -198,6 +198,7 @@ main {
   transform: translate(-50%, -50%);
   pointer-events: none;
   animation: innerGlow 4s ease-in-out infinite;
+  z-index: 0;
 }
 
 @keyframes innerGlow {
@@ -209,6 +210,8 @@ main {
   display: flex;
   height: 100%;
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 /* Panels */

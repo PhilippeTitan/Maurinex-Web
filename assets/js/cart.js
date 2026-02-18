@@ -103,8 +103,13 @@
         
         const summaryContainer = document.getElementById('cart-summary');
         const hiddenInput = document.getElementById('hidden-services');
+        const servicesInput = document.getElementById('servicesInput');
+        const servicesValue = items.map(i => i.name).join(', ');
 
-        if (summaryContainer && hiddenInput) {
+        if (hiddenInput) hiddenInput.value = servicesValue;
+        if (servicesInput) servicesInput.value = servicesValue;
+
+        if (summaryContainer) {
              if (count > 0) {
                  summaryContainer.innerHTML = `
                     <div class="cart-summary-box">
@@ -119,10 +124,8 @@
                         </div>
                     </div>
                  `;
-                 hiddenInput.value = items.map(i => i.name).join(', ');
              } else {
                  summaryContainer.innerHTML = '';
-                 hiddenInput.value = '';
              }
         }
         

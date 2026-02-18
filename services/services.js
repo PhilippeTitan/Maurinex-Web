@@ -25,6 +25,55 @@
   let currentSlideData = [];
   let mobileListenersBound = false;
   let mobileServiceLookup = new Map();
+  let pendingDeepLink = null;
+
+  function parseServiceDeepLink() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      if (!params.has('cat')) return null;
+      const cat = Number.parseInt(params.get('cat') || '', 10);
+      const rawSvc = params.get('svc');
+      const svc = rawSvc === null ? null : Number.parseInt(rawSvc, 10);
+      if (!Number.isFinite(cat)) return null;
+      return { cat, svc: Number.isFinite(svc) ? svc : null };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function consumeDeepLink(lang) {
+    if (!pendingDeepLink) return;
+    const link = pendingDeepLink;
+    pendingDeepLink = null;
+
+    const detailsByLang = window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails;
+    const serviceDetails = (detailsByLang && detailsByLang[lang]) || [];
+    if (!serviceDetails.length) return;
+
+    const catIndex = Math.max(0, Math.min(serviceDetails.length - 1, link.cat));
+    const category = serviceDetails[catIndex];
+    if (!category) return;
+
+    const services = Array.isArray(category.services) ? category.services : [];
+    const hasSpecificService = Number.isFinite(link.svc) && services.length > 0;
+    const svcIndex = hasSpecificService ? Math.max(0, Math.min(services.length - 1, link.svc)) : null;
+    const isMobileView = window.matchMedia('(max-width: 1024px)').matches || document.body.classList.contains('is-mobile');
+
+    if (isMobileView) {
+      if (svcIndex === null) return;
+      const service = services[svcIndex];
+      const serviceName = service && (service.h3 || service.title);
+      if (serviceName) openMobileServiceModal(serviceName);
+      return;
+    }
+
+    openDetail(catIndex);
+    if (svcIndex !== null) {
+      setTimeout(() => {
+        showDetailSlide(svcIndex + 1);
+      }, 120);
+    }
+  }
 
   function getServiceIconSvg(name) {
     const n = (name || '').toLowerCase();
@@ -882,13 +931,16 @@
     window.renderServiceCards(lang);
     window.renderMobileServices(lang);
     if (openDetailIndex !== null) openDetail(openDetailIndex);
+    consumeDeepLink(lang);
   };
 
   function initialRender() {
     const lang = window.getSavedLang() || 'fr';
     if (window.markPageReady) window.markPageReady(['services-cards']);
+    pendingDeepLink = parseServiceDeepLink();
     renderServiceCards(lang);
     renderMobileServices(lang);
+    consumeDeepLink(lang);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialRender);

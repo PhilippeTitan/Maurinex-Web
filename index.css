@@ -1,7 +1,5 @@
 html, body {
     height: 100%;
-    overflow: hidden; /* Kill all page-level scrolling */
-    overscroll-behavior: none; /* Prevent bounce effects */
 }
 
 :root {
@@ -80,6 +78,11 @@ body {
     bottom: 62px;
     right: auto;
     left: 0;
+}
+
+.desktop-services-menu,
+.desktop-services-dropdown {
+    display: none;
 }
 
 /* SLIDE WINDOW (Outer Wrapper) */
@@ -178,8 +181,8 @@ body.view-social-active #appMain {
 
 .scroll-text {
     width: 100%;
-    max-width: 1000px;
-    padding: 0 2rem;
+    max-width: 920px;
+    padding: 0 1.5rem;
     will-change: transform;
     display: flex;
     flex-direction: column;
@@ -194,19 +197,19 @@ body.view-social-active #appMain {
 }
 
 .scroll-spacer-top {
-    height: 115vh; /* Starts below view */
+    height: 108vh; /* Starts below view */
 }
 
 .scroll-logo-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.9rem;
     pointer-events: auto;
 }
 
 .scroll-brand-logo {
-    width: clamp(180px, 50vw, 360px);
+    width: clamp(140px, 38vw, 280px);
     height: auto;
     filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.3));
     position: relative;
@@ -225,15 +228,15 @@ body.view-social-active #appMain {
 .text-block {
     text-align: center;
     margin-bottom: 0;
-    margin-top: 30px; 
+    margin-top: 14px; 
     pointer-events: none; /* Container is passthrough */
     width: 100%;
 }
 
 .text-block p {
     font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: clamp(1.1rem, 2vw, 1.6rem);
-    line-height: 1.8;
+    font-size: clamp(0.98rem, 1.55vw, 1.28rem);
+    line-height: 1.62;
     color: #ffd700; 
     background: linear-gradient(135deg, #ffffff 10%, #ffd700 45%, #d4850f 100%);
     -webkit-background-clip: text;
@@ -242,9 +245,9 @@ body.view-social-active #appMain {
     filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
     font-weight: 500;
     text-align: left;
-    max-width: 1100px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 2rem 4rem;
+    padding: 1.2rem 2.4rem;
     position: relative;
     opacity: 1;
     transition: opacity 0.5s ease;
@@ -253,11 +256,11 @@ body.view-social-active #appMain {
 
 /* Sticking out bigger initial (Drop Cap) */
 .text-block p::first-letter {
-    font-size: 4.5rem;
+    font-size: 3.4rem;
     font-weight: 900;
     float: left;
     line-height: 0.85;
-    margin: 0.2rem 0.6rem 0.1rem 0;
+    margin: 0.12rem 0.45rem 0.05rem 0;
     color: #ffd700;
     -webkit-text-fill-color: #ffd700;
     text-shadow: 0 0 20px rgba(212, 133, 15, 0.4);
@@ -387,7 +390,7 @@ body.view-social-active .slide-trigger.left {
     pointer-events: auto;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     :root {
         --top-ui-clearance: 96px;
     }
@@ -420,6 +423,9 @@ body.view-social-active .slide-trigger.left {
         overflow-y: auto !important;
         height: auto !important;
         width: 100% !important;
+        overscroll-behavior: auto !important;
+        touch-action: auto !important;
+        -webkit-overflow-scrolling: touch;
     }
 
     .slide-window {
@@ -525,7 +531,7 @@ body.view-social-active .slide-trigger.left {
     }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
     :root {
         --top-ui-clearance: 112px;
     }
@@ -536,8 +542,9 @@ body.view-social-active .slide-trigger.left {
 
     .floating-top-ui {
         top: 18px;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr auto;
         padding: 0 1.5rem;
+        align-items: center;
     }
 
     .desktop-floating-left {
@@ -548,13 +555,32 @@ body.view-social-active .slide-trigger.left {
 
     .desktop-floating-right {
         display: flex;
-        justify-self: center;
+        justify-self: end;
         align-items: center;
         gap: 4.1rem;
+        padding: 0.25rem;
+        position: relative;
+        isolation: isolate;
+    }
+
+    .desktop-nav-bubble {
         position: absolute;
-        left: 50%;
-        top: 18px;
-        transform: translateX(-50%);
+        top: 50%;
+        left: 0;
+        height: 2.1rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 196, 0, 0.16));
+        border: 1px solid rgba(255, 215, 0, 0.5);
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.24), inset 0 0 12px rgba(255, 215, 0, 0.08);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        transform: translate(0, -50%);
+        transition: transform 280ms cubic-bezier(0.22, 0.9, 0.2, 1), width 280ms cubic-bezier(0.22, 0.9, 0.2, 1), opacity 180ms ease;
+    }
+
+    .desktop-floating-right.is-bubble-active .desktop-nav-bubble {
+        opacity: 1;
     }
 
     .desktop-message-dock {
@@ -565,36 +591,35 @@ body.view-social-active .slide-trigger.left {
         display: inline-flex;
         align-items: center;
         gap: 0.7rem;
-        background: rgba(8, 8, 8, 0.52);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 999px;
-        padding: 0.42rem 0.85rem 0.42rem 0.46rem;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0.2rem 0.15rem;
         color: #f5f5f5;
         cursor: pointer;
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
-        transition: border-color 0.2s ease, transform 0.2s ease;
+        transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .desktop-brand-lockup:hover {
-        border-color: rgba(255, 215, 0, 0.55);
         transform: translateY(-1px);
+        opacity: 0.95;
     }
 
     .desktop-brand-logo {
-        width: 30px;
-        height: 30px;
+        width: 74px;
+        height: 74px;
         object-fit: contain;
         display: block;
     }
 
     .desktop-brand-text {
         font-family: 'Montserrat', sans-serif;
-        font-size: 0.84rem;
-        font-weight: 700;
-        letter-spacing: 0.22em;
+        font-size: 1.3rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: #f8f8f8;
+        color: #ffd700;
+        text-shadow: 0 0 12px rgba(255, 215, 0, 0.25), 0 6px 22px rgba(0, 0, 0, 0.25);
     }
 
     .desktop-nav-link {
@@ -611,28 +636,356 @@ body.view-social-active .slide-trigger.left {
         padding: 0.1rem 0 0.42rem 0;
         transition: color 0.2s ease;
         position: relative;
-    }
-
-    .desktop-nav-link::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: 3px;
-        background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.95), rgba(255, 215, 0, 0.2));
-        transform: scaleX(1.12);
-        transform-origin: center;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-        opacity: 0.9;
+        z-index: 1;
+        padding: 0.34rem 0.55rem 0.42rem 0.55rem;
+        border-radius: 999px;
     }
 
     .desktop-nav-link:hover {
         color: #ffd700;
     }
 
-    .desktop-nav-link:hover::after {
-        transform: scaleX(1);
+    .desktop-services-menu {
+        display: inline-flex;
+        position: relative;
+        align-items: center;
+    }
+
+    .desktop-utility-menu {
+        display: inline-flex;
+        position: relative;
+        align-items: center;
+    }
+
+    .desktop-services-dropdown {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translate(-50%, 0) scale(0.985);
+        transform-origin: top center;
+        flex-direction: column;
+        min-width: 320px;
+        --desktop-service-row-h: 2.35rem;
+        max-height: calc((var(--desktop-service-row-h) * 8) + 1.2rem);
+        overflow: hidden;
+        padding: 0.38rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 215, 0, 0.35);
+        background: linear-gradient(155deg, rgba(18, 18, 18, 0.94), rgba(24, 24, 24, 0.96));
+        backdrop-filter: blur(10px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 24px rgba(255, 215, 0, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 20;
+        transition: opacity 180ms ease, transform 220ms ease, visibility 180ms ease;
+    }
+
+    .desktop-services-menu:hover .desktop-services-dropdown,
+    .desktop-services-menu:focus-within .desktop-services-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    .desktop-services-item {
+        display: block;
+        width: 100%;
+        min-height: var(--desktop-service-row-h);
+        padding: 0.56rem 0.8rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.075em;
+        line-height: 1.35;
+        text-transform: uppercase;
+        color: rgba(250, 250, 250, 0.9);
+        transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .desktop-services-item:hover,
+    .desktop-services-item:focus-visible {
+        color: #ffd700;
+        background: rgba(255, 215, 0, 0.12);
+        transform: translateX(2px);
+        outline: none;
+    }
+
+    .desktop-services-item-all {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.22);
+        margin-bottom: 0.2rem;
+        padding-bottom: 0.62rem;
+    }
+
+    .desktop-services-footer {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        gap: 0.4rem;
+        padding-top: 0.5rem;
+        margin-top: 0.38rem;
+        border-top: 1px solid rgba(255, 215, 0, 0.15);
+        background: linear-gradient(180deg, rgba(20, 20, 20, 0.72), rgba(20, 20, 20, 0.96));
+    }
+
+    .desktop-services-footer-pill {
+        flex: 1 1 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.38rem;
+        min-height: 2rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 215, 0, 0.35);
+        background: rgba(255, 215, 0, 0.1);
+        color: #ffd700;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .desktop-services-footer-pill:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 215, 0, 0.18);
+        box-shadow: 0 0 14px rgba(255, 215, 0, 0.2);
+    }
+
+    .desktop-services-footer-pill.is-checkout {
+        border-color: rgba(255, 215, 0, 0.72);
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.24), rgba(255, 182, 0, 0.18));
+    }
+
+    .desktop-services-footer-count {
+        min-width: 1.1rem;
+        height: 1.1rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 10, 10, 0.7);
+        border: 1px solid rgba(255, 215, 0, 0.75);
+        color: #ffd700;
+        font-size: 0.62rem;
+        line-height: 1;
+        padding: 0 0.2rem;
+    }
+
+    .desktop-menu-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.1rem;
+        height: 2.95rem;
+        padding: 0;
+    }
+
+    .desktop-menu-trigger svg {
+        width: 1.45rem;
+        height: 1.45rem;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        fill: none;
+        stroke-linecap: round;
+    }
+
+    .desktop-utility-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        min-width: 220px;
+        padding: 0.45rem;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 215, 0, 0.35);
+        background: linear-gradient(155deg, rgba(18, 18, 18, 0.94), rgba(24, 24, 24, 0.96));
+        backdrop-filter: blur(10px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 24px rgba(255, 215, 0, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(0) scale(0.985);
+        transform-origin: top right;
+        transition: opacity 180ms ease, transform 220ms ease, visibility 180ms ease;
+        z-index: 30;
+    }
+
+    .desktop-utility-menu:hover .desktop-utility-dropdown,
+    .desktop-utility-menu:focus-within .desktop-utility-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+    }
+
+    .desktop-utility-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.35rem 0.4rem 0.55rem 0.4rem;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        margin-bottom: 0.45rem;
+    }
+
+    .desktop-utility-pfp {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 215, 0, 0.55);
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.22);
+        flex-shrink: 0;
+    }
+
+    .desktop-utility-pfp img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .desktop-utility-name {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(245, 245, 245, 0.95);
+    }
+
+    .desktop-utility-lang {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
+    }
+
+    .desktop-utility-lang-btn {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(245, 245, 245, 0.92);
+        padding: 0.34rem 0.48rem;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .desktop-utility-lang-btn:hover {
+        border-color: rgba(255, 215, 0, 0.65);
+        color: #ffd700;
+        background: rgba(255, 215, 0, 0.12);
+    }
+
+    .desktop-utility-lang-btn.is-active {
+        border-color: rgba(255, 215, 0, 0.8);
+        color: #ffd700;
+        background: rgba(255, 215, 0, 0.16);
+    }
+
+    .desktop-utility-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .desktop-utility-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 0.44rem 0.55rem;
+        background: rgba(255, 255, 255, 0.02);
+        color: rgba(245, 245, 245, 0.92);
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .desktop-utility-item:hover {
+        border-color: rgba(255, 215, 0, 0.45);
+        background: rgba(255, 215, 0, 0.1);
+        color: #ffd700;
+    }
+
+    .desktop-utility-item-icon {
+        width: 1.15rem;
+        height: 1.15rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+        flex-shrink: 0;
+        font-size: 0.72rem;
+    }
+
+    .desktop-utility-divider {
+        height: 1px;
+        background: rgba(255, 215, 0, 0.15);
+        margin: 0.15rem 0 0.45rem 0;
+    }
+
+    .desktop-services-dropdown-list {
+        overflow-y: auto;
+        max-height: calc((var(--desktop-service-row-h) * 8) + 0.4rem);
+        padding-right: 0.15rem;
+        scrollbar-gutter: stable;
+    }
+
+    .desktop-services-dropdown-list::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .desktop-services-dropdown-list::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+    }
+
+    .desktop-services-dropdown-list::-webkit-scrollbar-thumb {
+        background: rgba(255, 215, 0, 0.6);
+        border-radius: 999px;
+        border: 2px solid rgba(24, 24, 24, 0.95);
+    }
+
+    .desktop-services-group {
+        padding: 0.28rem 0.2rem;
+    }
+
+    .desktop-services-group + .desktop-services-group {
+        border-top: 1px solid rgba(255, 215, 0, 0.12);
+        margin-top: 0.2rem;
+    }
+
+    .desktop-services-group-title {
+        margin: 0 0 0.2rem 0;
+        padding: 0.28rem 0.6rem 0.18rem 0.6rem;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 215, 0, 0.95);
     }
 
     .desktop-lang-btn {
@@ -773,3 +1126,4 @@ h1 {
 .breathing {
     animation: scroll-breath 2s infinite ease-in-out;
 }
+@media (min-width: 1025px) { html, body { overflow: hidden !important; overscroll-behavior: none; } } html.is-mobile, body.is-mobile { overflow-y: auto !important; height: auto !important; overscroll-behavior: auto !important; }

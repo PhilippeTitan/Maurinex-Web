@@ -9,58 +9,63 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/desktop-top-ui.css">
   <link rel="stylesheet" href="checkout.css">
 </head>
 <body class="page-checkout">
   <div class="mobile-bottom-nav"></div>
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="lazy" fetchpriority="low">
+  <img id="bgFallback" class="background-image background-fallback" src="/assets/img/0217_poster.jpg" alt="" loading="eager" aria-hidden="true">
+  <video id="bgVideo" class="background-image background-video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" disableremoteplayback x-webkit-airplay="deny" tabindex="-1" draggable="false" oncontextmenu="return false" poster="/assets/img/0217_poster.jpg" src="/assets/img/720p_ultrasmooth.mp4" aria-hidden="true"></video>
+  <div class="background-brighten" aria-hidden="true"></div>
+  
 
-  <nav class="site-header">
-    <div class="support-selector" id="supportSelector">
-        <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
-            </svg>
+  <div class="floating-top-ui" aria-label="Top controls">
+    <div class="desktop-floating-left">
+      <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
+        <img src="/assets/img/Maurinex_Logo_optimized.png" class="desktop-brand-logo" alt="Maurinex Logo">
+        <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
+      </button>
+    </div>
+
+    <div class="desktop-floating-right">
+      <div class="desktop-services-menu" id="desktopServicesMenu">
+        <a href="/services/" class="desktop-nav-link" data-i18n="nav.services">Services</a>
+        <div class="desktop-services-dropdown" id="desktopServicesDropdown" aria-label="Service quick links"></div>
+      </div>
+      <a href="/contact/" class="desktop-nav-link" data-i18n="nav.contact">Contact</a>
+      <div class="desktop-utility-menu" id="desktopUtilityMenu">
+        <button id="desktopMenuToggle" class="desktop-nav-link desktop-menu-trigger" aria-label="Open desktop menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
         </button>
+        <div class="desktop-utility-dropdown" id="desktopUtilityDropdown" aria-label="Desktop quick menu"></div>
+      </div>
     </div>
 
-    <div class="brand">
-        <img src="/assets/img/Maurinex_Logo_optimized.png" class="logo-img" alt="Maurinex Logo" onclick="window.location.href='/'">
+    <div class="floating-left-controls mobile-only-top">
+      <div class="support-selector" id="supportSelector">
+        <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="site-nav">
-        <span class="logo">Maurinex</span>
+
+    <div class="brand floating-brand mobile-only-top">
+      <div class="brand-hex" onclick="window.location.href='/'"></div>
     </div>
-    
-    <div class="header-selectors">
+
+    <div class="floating-right-controls mobile-only-top">
       <div class="services-selector" id="servicesSelector">
         <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
-            </svg>
-            <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
-        </button>
-      </div>
-
-      <div class="messages-selector" id="messagesSelector">
-        <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Missions">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
           </svg>
-          <div id="headerMissionBadge" class="header-badge hidden">0</div>
+          <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
         </button>
-        <div class="messages-dropdown" id="messagesDropdown">
-            <div class="dropdown-header">
-                <h4>Network Activity</h4>
-            </div>
-            <div class="dropdown-list" id="headerMissionsList">
-                <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">Syncing telemetry...</div>
-            </div>
-            <div class="dropdown-footer">
-                <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
-            </div>
-        </div>
       </div>
-
       <div class="account-selector" id="accountSelector">
         <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation(event)" aria-label="Account settings">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -69,16 +74,37 @@
         </button>
       </div>
     </div>
-  </nav>
+  </div>
+
+  <div class="desktop-message-dock">
+    <div class="messages-selector desktop-messages-selector" id="messagesSelector">
+      <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Missions">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+        <div id="headerMissionBadge" class="header-badge hidden">0</div>
+      </button>
+      <div class="messages-dropdown" id="messagesDropdown">
+        <div class="dropdown-header">
+          <h4>Network Activity</h4>
+        </div>
+        <div class="dropdown-list" id="headerMissionsList">
+          <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">Syncing telemetry...</div>
+        </div>
+        <div class="dropdown-footer">
+          <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main class="checkout-main">
-    <section class="checkout-hero">
-      <h1>Checkout</h1>
-    </section>
+    <section class="checkout-shell">
+      <header class="checkout-shell-head">
+        <h1>Checkout</h1>
+      </header>
 
-    <section class="checkout-grid">
-      <div class="checkout-card">
-        <div class="card-title">Quick Details</div>
+      <div class="checkout-form">
         <div class="field-row">
           <div class="field">
             <input id="firstNameInput" type="text" placeholder="First name" aria-label="First name">
@@ -87,18 +113,23 @@
             <input id="lastNameInput" type="text" placeholder="Last name" aria-label="Last name">
           </div>
         </div>
-        <div class="field">
-          <input id="userNameInput" type="text" placeholder="Username" aria-label="Username">
+
+        <div class="field-row field-row-tight">
+          <div class="field">
+            <input id="userEmailInput" type="email" placeholder="Email" aria-label="Email">
+          </div>
+          <div class="field">
+            <div class="services-compact" aria-label="Services selected">
+              <span class="services-compact-label">Services Selected</span>
+              <span id="servicesCount" class="services-compact-count" tabindex="0" aria-label="Selected services count">0</span>
+              <div class="services-compact-popover" id="servicesPopover" aria-label="Selected services list">
+                <div class="services-compact-popover-title">Selected Services</div>
+                <div class="services-compact-popover-list" id="servicesList">No services selected.</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <input id="userEmailInput" type="email" placeholder="Email" aria-label="Email">
-        </div>
-        <div class="field">
-          <input id="requestDateInput" type="text" readonly aria-label="Date of request" class="locked-field">
-        </div>
-        <div class="field">
-          <textarea id="servicesInput" rows="3" readonly aria-label="Services selected" class="locked-field"></textarea>
-        </div>
+
         <div class="field-row">
           <div class="field">
             <select id="countrySelect" class="compact-select" aria-label="Country" required>
@@ -112,14 +143,16 @@
             <input id="regionInput" type="text" placeholder="State / Province" aria-label="State or Province" class="hidden">
           </div>
         </div>
-        </div>
+
         <div class="field field-note">
           <textarea id="notesInput" rows="4" placeholder="Why do you need this service? Describe the goal, context, and outcome." aria-label="Why do you need this service" required></textarea>
         </div>
-      </div>
 
-      <div class="checkout-card checkout-estimate">
-        <div class="card-title">Request</div>
+        <div class="checkout-total" id="checkoutTotal">
+          <span class="checkout-total-label">Total Package</span>
+          <strong class="checkout-total-value" id="checkoutTotalValue">Pending selection</strong>
+        </div>
+
         <button class="primary-btn" id="confirmBtn">Send Request</button>
       </div>
     </section>
@@ -131,15 +164,10 @@
         <h3>Send Request</h3>
         <button class="modal-close" id="requestModalClose" aria-label="Close">×</button>
       </div>
-      <p class="request-modal-subtext">Choose how you want to send this request.</p>
+      <p class="request-modal-subtext">Choose channel. We open it with your request prefilled.</p>
       <div class="request-modal-actions">
         <button class="modal-action-btn" id="requestSendEmail">Email</button>
         <button class="modal-action-btn ghost" id="requestSendWhatsapp">WhatsApp</button>
-      </div>
-      <div class="request-modal-copy">
-        <div class="copy-label">If WhatsApp doesn't open, copy the request and paste it manually.</div>
-        <textarea id="requestCopyText" rows="6" readonly></textarea>
-        <button class="modal-action-btn outline" id="requestCopyBtn">Copy Message</button>
       </div>
     </div>
   </div>
@@ -147,6 +175,7 @@
   <script src="/assets/js/mobile-nav.js" defer></script>
   <script src="/assets/js/nav-safety.js" defer></script>
   <script src="/assets/js/cart.js" defer></script>
+  <script src="/assets/js/desktop-top-ui.js" defer></script>
   <script src="checkout.js" defer></script>
 </body>
 </html>
