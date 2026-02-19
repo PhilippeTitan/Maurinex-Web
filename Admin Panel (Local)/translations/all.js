@@ -65,7 +65,7 @@ window.MaurinexTranslations = {
       "auth.email_placeholder": "your @email.com",
       "auth.username_placeholder": "johndoe",
       "auth.account_aria": "Account settings",
-      "auth.back_to_home": "← Back to Home",
+      "auth.back_to_home": "Back to Home",
       "nav.menu_aria": "Menu"
     },
     "es": {

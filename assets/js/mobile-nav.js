@@ -1,5 +1,7 @@
 // --- Bottom Nav Injection (Awareness Enabled) ---
 (function(){
+  let badgeIntervalId = null;
+
   const icons = {
     inbox: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     stream: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -67,7 +69,61 @@
         btn.innerHTML = `<span class="mobile-nav-icon">${item.icon}</span>`;
         nav.appendChild(btn);
     });
+
+    ensureMobileInboxBadge();
+    refreshMobileInboxBadge();
   };
+
+  function ensureMobileInboxBadge() {
+    const inboxBtn = document.getElementById('nav-messages-hexa');
+    if (!inboxBtn) return null;
+    let badge = inboxBtn.querySelector('.mobile-nav-badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'mobile-nav-badge hidden';
+      badge.textContent = '0';
+      inboxBtn.appendChild(badge);
+    }
+    return badge;
+  }
+
+  async function refreshMobileInboxBadge() {
+    const badge = ensureMobileInboxBadge();
+    if (!badge) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{}');
+    if (!auth || !auth.token) {
+      badge.classList.add('hidden');
+      return;
+    }
+
+    try {
+      const res = await fetch('/.netlify/functions/get-my-missions', {
+        headers: { Authorization: `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      const count = (data && data.success && Array.isArray(data.missions)) ? data.missions.length : 0;
+      if (count > 0) {
+        badge.textContent = String(Math.min(count, 99));
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    } catch (_) {
+      badge.classList.add('hidden');
+    }
+  }
+
+  function armInboxBadgeRefresh() {
+    if (badgeIntervalId) return;
+    badgeIntervalId = window.setInterval(refreshMobileInboxBadge, 45000);
+    window.addEventListener('focus', refreshMobileInboxBadge);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshMobileInboxBadge();
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'maurinex_auth') refreshMobileInboxBadge();
+    });
+  }
 
   function injectMobileBottomNav() {
     if (window.innerWidth > 768) return;
@@ -88,6 +144,8 @@
             document.body.prepend(nav); 
             window.switchMobileNav('marketplace');
         }
+        armInboxBadgeRefresh();
+        refreshMobileInboxBadge();
     }
   }
 

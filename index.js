@@ -251,18 +251,24 @@ document.addEventListener('DOMContentLoaded', () => {
             bubble.setAttribute('aria-hidden', 'true');
             desktopNav.prepend(bubble);
 
-            const moveBubbleTo = (el) => {
+            const moveBubbleTo = (el, instant = false) => {
                 const navRect = desktopNav.getBoundingClientRect();
                 const itemRect = el.getBoundingClientRect();
                 const left = itemRect.left - navRect.left;
+                if (instant) bubble.style.transition = 'none';
                 bubble.style.width = `${itemRect.width}px`;
                 bubble.style.transform = `translate(${left}px, -50%)`;
                 desktopNav.classList.add('is-bubble-active');
+                if (instant) {
+                    bubble.offsetHeight;
+                    bubble.style.transition = '';
+                }
             };
 
             navItems.forEach((item) => {
-                item.addEventListener('mouseenter', () => moveBubbleTo(item));
-                item.addEventListener('focus', () => moveBubbleTo(item));
+                const instant = item.classList.contains('desktop-menu-trigger');
+                item.addEventListener('mouseenter', () => moveBubbleTo(item, instant));
+                item.addEventListener('focus', () => moveBubbleTo(item, instant));
             });
 
             desktopNav.addEventListener('mouseleave', () => {
@@ -435,6 +441,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (homeScroll && scrollSection && homeElements && scrollText) {
         const handleScroll = () => {
             const isMobile = document.body.classList.contains('is-mobile');
+            if (isMobile) {
+                const clearFilter = `blur(0px) brightness(1)`;
+                if (h1Brand) h1Brand.style.filter = clearFilter;
+                if (sectionLead) sectionLead.style.filter = clearFilter;
+                if (ctaButton) ctaButton.style.filter = clearFilter;
+                if (scrollHint) scrollHint.style.filter = clearFilter;
+                if (siteHeader) siteHeader.style.filter = clearFilter;
+                if (backgroundImage) backgroundImage.style.filter = clearFilter;
+                scrollText.style.transform = `translateY(0vh)`;
+                return;
+            }
             const scrollTop = isMobile ? window.scrollY : homeScroll.scrollTop;
             const scrollRange = isMobile
                 ? Math.max(1, document.documentElement.scrollHeight - window.innerHeight)

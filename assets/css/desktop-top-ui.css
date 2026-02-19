@@ -61,6 +61,78 @@
   left: 0;
 }
 
+@media (max-width: 1024px) {
+  :root {
+    --mobile-top-anchor: 12px;
+    --mobile-logo-offset-y: -11px;
+  }
+
+  .floating-top-ui {
+    top: var(--mobile-top-anchor);
+    padding: 0 0.9rem;
+    align-items: center;
+  }
+
+  .floating-left-controls.mobile-only-top {
+    position: fixed;
+    top: var(--mobile-top-anchor);
+    left: 14px;
+    z-index: 6201;
+  }
+
+  .floating-brand.brand.mobile-only-top {
+    position: fixed !important;
+    top: calc(var(--mobile-top-anchor) + var(--mobile-logo-offset-y)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    z-index: 6200 !important;
+  }
+
+  .floating-brand.brand.mobile-only-top .mobile-header-logo {
+    width: 74px;
+    height: 74px;
+    object-fit: contain;
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .floating-right-controls.mobile-only-top {
+    position: fixed;
+    top: var(--mobile-top-anchor);
+    right: 14px;
+    justify-self: end;
+    gap: 0.65rem;
+    z-index: 6201;
+  }
+
+  .floating-right-controls.mobile-only-top .services-selector {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 2147483646;
+    pointer-events: auto;
+  }
+
+  .floating-right-controls.mobile-only-top .services-selector #servicesToggle {
+    pointer-events: auto;
+  }
+
+  body.modal-open .floating-right-controls.mobile-only-top .services-selector {
+    left: 14px;
+    transform: none;
+  }
+
+  .floating-right-controls.mobile-only-top .account-selector {
+    position: relative;
+    z-index: 6201;
+  }
+}
+
 @media (min-width: 1025px) {
   .mobile-only-top {
     display: none !important;

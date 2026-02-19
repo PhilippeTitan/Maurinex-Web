@@ -88,7 +88,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({ 
           success: true, 
           missionId, 
-          message: isExtension ? 'Capacity increase dispatched to existing uplink.' : 'Mission request dispatched successfully.' 
+          message: 'Mission request dispatched successfully.'
       })
     };
 

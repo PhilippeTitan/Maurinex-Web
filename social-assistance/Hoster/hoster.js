@@ -26,6 +26,11 @@ let currentSelectedChannel = null;
 let connectedPlatforms = [];
 let currentTags = [];
 
+function isContractMission(m) {
+    const cat = String((m && m.category) || '').toUpperCase();
+    return cat !== 'ONBOARDING' && cat !== 'DIRECT_INBOX';
+}
+
 async function loadOwnedChannels() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
     if(!auth || !auth.token) {
@@ -223,7 +228,7 @@ function renderActiveContracts() {
     const bar = document.getElementById('activeStreamersBar');
     if (!grid || !bar) return;
 
-    const approvedMissions = activeMissions.filter(m => m.status === 'APPROVED');
+    const approvedMissions = activeMissions.filter(m => isContractMission(m) && m.status === 'APPROVED');
 
     if (approvedMissions.length === 0) {
         bar.innerHTML = '<div style="font-size:0.75rem; color:#444;">No active technical links.</div>';
@@ -320,7 +325,7 @@ async function loadMissions(silent = false) {
         });
         const data = await res.json();
         if (data.success) {
-            activeMissions = data.missions;
+            activeMissions = (data.missions || []).filter(isContractMission);
             
             if (!document.getElementById('missionsView').classList.contains('hidden')) {
                 renderMissionsInbox();
@@ -350,7 +355,7 @@ async function loadMyStreamers() {
     const uniqueStreamers = [];
     const streamerMap = new Map();
 
-    activeMissions.filter(m => m.status === 'APPROVED').forEach(m => {
+    activeMissions.filter(m => isContractMission(m) && m.status === 'APPROVED').forEach(m => {
         if (!streamerMap.has(m.streamer)) {
             streamerMap.set(m.streamer, true);
             uniqueStreamers.push({ username: m.streamer });
@@ -396,7 +401,7 @@ async function loadMyStreamers() {
 }
 
 function updateMissionBadges() {
-    const pendingCount = activeMissions.filter(m => m.status === 'PENDING' || m.status === 'PROPOSAL').length;
+    const pendingCount = activeMissions.filter(m => isContractMission(m) && (m.status === 'PENDING' || m.status === 'PROPOSAL')).length;
     
     const headerBadge = document.getElementById('headerMissionBadge');
     const sideBadge = document.getElementById('missionBadge');
@@ -677,17 +682,11 @@ async function renderMessages() {
             container.innerHTML = '<div class="system-msg">Uplink established.</div>';
             data.messages.forEach(msg => {
                 const div = document.createElement('div');
-                const isGuest = msg.type === 'guest';
                 div.className = `msg-bubble ${msg.isMe ? 'sent' : 'received'} ${msg.type}`;
-                if (isGuest) {
-                    const guestData = msg.metadata || { name: 'Challenger' };
-                    div.innerHTML = `<div style="font-size:0.5rem; color:var(--studio-accent); font-weight:900; margin-bottom:4px; cursor:pointer;" onclick="window.showUserDossier('${guestData.name}')">CHALLENGER: ${guestData.name}</div>${msg.content}`;
-                } else {
-                    div.textContent = msg.content;
-                    if(!msg.isMe) {
-                        div.style.cursor = 'pointer';
-                        div.onclick = () => window.showUserDossier(currentMission.streamer);
-                    }
+                div.textContent = msg.content;
+                if(!msg.isMe) {
+                    div.style.cursor = 'pointer';
+                    div.onclick = () => window.showUserDossier(currentMission.streamer);
                 }
                 container.appendChild(div);
             });

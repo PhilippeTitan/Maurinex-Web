@@ -30,8 +30,10 @@ exports.handler = async (event) => {
     // Fetch missions where user is either streamer or hoster
     const missionsRes = await client.query(`
       SELECT m.*, 
-             u_streamer.username as streamer_name, 
+             u_streamer.username as streamer_name,
+             u_streamer.avatar_url as streamer_avatar_url,
              u_hoster.username as hoster_name,
+             u_hoster.avatar_url as hoster_avatar_url,
              c.name as channel_name
       FROM missions m
       JOIN users u_streamer ON m.streamer_id = u_streamer.id
@@ -82,7 +84,9 @@ exports.handler = async (event) => {
             price: mission.final_price,
             status: mission.status,
             streamer: mission.streamer_name,
+            streamerAvatarUrl: mission.streamer_avatar_url || null,
             hoster: mission.hoster_name,
+            hosterAvatarUrl: mission.hoster_avatar_url || null,
             channelName: mission.channel_name,
             lastMessage: msgRes.rows[0] ? msgRes.rows[0].content : null,
             updatedAt: mission.updated_at,

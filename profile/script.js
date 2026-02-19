@@ -64,9 +64,10 @@ async function loadUserData() {
 
       if (missionsData.success) {
           const missions = missionsData.missions || [];
-          document.getElementById('instaStatMissions').textContent = missions.filter(m => m.status === 'APPROVED').length;
-          renderSchedule(missions);
-          renderPartners(missions);
+          const contractMissions = missions.filter(m => String(m.category || '').toUpperCase() !== 'ONBOARDING');
+          document.getElementById('instaStatMissions').textContent = contractMissions.filter(m => m.status === 'APPROVED').length;
+          renderSchedule(contractMissions);
+          renderPartners(contractMissions);
       }
       
       window.markComponentLoaded('ProfileDataLoaded');

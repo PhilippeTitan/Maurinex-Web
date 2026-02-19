@@ -173,6 +173,51 @@ body.page-checkout {
   pointer-events: none;
 }
 
+.mobile-country-picker {
+  position: relative;
+}
+
+.mobile-country-input {
+  width: 100%;
+}
+
+.mobile-country-dropdown {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: rgba(10, 10, 10, 0.97);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55);
+  z-index: 120;
+  display: none;
+}
+
+.mobile-country-dropdown.is-open {
+  display: block;
+}
+
+.mobile-country-option {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #f5f1e8;
+  text-align: left;
+  padding: 0.62rem 0.8rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.mobile-country-option:hover,
+.mobile-country-option:focus-visible {
+  background: rgba(255, 215, 0, 0.12);
+  color: #ffd700;
+  outline: none;
+}
+
 .field input[readonly],
 .field textarea[readonly] {
   background: rgba(255, 255, 255, 0.04);
@@ -463,22 +508,55 @@ body.page-checkout {
 }
 
 .checkout-shell {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 760px;
-  background: linear-gradient(140deg, rgba(10, 10, 10, 0.94), rgba(20, 20, 20, 0.95));
-  border: 1px solid rgba(255, 215, 0, 0.24);
-  border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.92) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 24px;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.9),
+    0 0 100px rgba(255, 215, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 215, 0, 0.1);
   padding: 0.9rem;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+}
+
+.checkout-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(90deg, transparent 0%, #ffd700 20%, #ffe55c 50%, #ffd700 80%, transparent 100%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.checkout-shell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82%;
+  height: 82%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .checkout-shell-head {
   border-bottom: 1px solid rgba(255, 215, 0, 0.16);
-  padding: 0.2rem 0.2rem 0.8rem;
+  padding: 0.35rem 0.35rem 0.9rem;
   margin-bottom: 0.9rem;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .checkout-shell-head h1 {
@@ -501,6 +579,8 @@ body.page-checkout {
   display: grid;
   gap: 0.7rem;
   padding: 0.1rem 0.2rem 0.2rem;
+  position: relative;
+  z-index: 1;
 }
 
 .checkout-form .field {
@@ -511,8 +591,11 @@ body.page-checkout {
 .checkout-form .field input,
 .checkout-form .field select,
 .checkout-form .field textarea {
-  padding: 0.62rem 0.8rem;
+  padding: 0.72rem 0.92rem;
   font-size: 0.88rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 215, 0, 0.2);
+  border-radius: 12px;
 }
 
 .checkout-form .compact-select {
@@ -597,7 +680,7 @@ body.page-checkout {
   border: 1px solid rgba(255, 215, 0, 0.45);
   line-height: 1;
   flex-shrink: 0;
-  cursor: default;
+  cursor: pointer;
 }
 
 .services-compact-popover {
@@ -619,12 +702,20 @@ body.page-checkout {
   z-index: 25;
 }
 
-.services-compact:hover .services-compact-popover,
-.services-compact-count:focus + .services-compact-popover {
+.services-compact.is-open .services-compact-popover {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(-50%) translateX(2px);
+}
+
+@media (min-width: 900px) {
+  .services-compact:hover .services-compact-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(2px);
+  }
 }
 
 .services-compact-popover-title {
@@ -681,8 +772,14 @@ body.page-checkout {
   }
 
   .checkout-shell {
-    padding: 0.85rem;
-    border-radius: 15px;
+    padding: 0.95rem;
+    border-radius: 24px;
+  }
+
+  .checkout-shell,
+  .checkout-shell::before,
+  .checkout-shell::after {
+    animation: none !important;
   }
 
   .checkout-shell-head {
@@ -694,6 +791,14 @@ body.page-checkout {
     grid-template-columns: 1fr;
   }
 
+  /* Avoid iOS/Android focus zoom on form controls (causes "huge" picker feel). */
+  .checkout-form .field input,
+  .checkout-form .field select,
+  .checkout-form .field textarea,
+  .checkout-form .compact-select {
+    font-size: 16px !important;
+  }
+
   .services-compact-popover {
     left: 0;
     right: auto;
@@ -702,8 +807,7 @@ body.page-checkout {
     width: 100%;
   }
 
-  .services-compact:hover .services-compact-popover,
-  .services-compact-count:focus + .services-compact-popover {
+  .services-compact.is-open .services-compact-popover {
     transform: translateY(0);
   }
 }

@@ -9,11 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Deep Link Check
   const urlParams = new URLSearchParams(window.location.search);
   const missionId = urlParams.get('missionId');
-  const isGuest = urlParams.get('guest');
-
-  if (isGuest && missionId) {
-      document.getElementById('guestIdentityModal').classList.add('active');
-  } else if (missionId) {
+  if (missionId) {
       setTimeout(() => openMissionDetail(missionId), 200);
   }
 
@@ -24,18 +20,46 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
 });
 
-window.confirmGuestIdentity = () => {
-    const name = document.getElementById('guestNameInput').value.trim();
-    const avatar = document.getElementById('guestAvatarInput').value.trim();
-    if (!name) return alert("Identity required.");
-    localStorage.setItem('maurinex_guest_identity', JSON.stringify({ name, avatar }));
-    document.getElementById('guestIdentityModal').classList.remove('active');
-    const urlParams = new URLSearchParams(window.location.search);
-    const missionId = urlParams.get('missionId');
-    if (missionId) openMissionDetail(missionId);
+let allChannelsData = [];
+let currentSelectedChannel = null;
+const currentMissionRequest = {
+    channelId: null,
+    title: '',
+    category: 'gaming',
+    description: '',
+    counterOffer: 0,
+    selectedSlots: [],
+    duration: 'Single Session',
+    supportProtocol: 'MANUAL',
+    status: 'PENDING',
+    proposedCustomSlots: []
 };
 
-let allChannelsData = [];
+window.confirmGuestIdentity = () => {
+    window.showNeuralDialog && window.showNeuralDialog(
+        "Guest Bridge Disabled",
+        "Please log in to continue this contract conversation.",
+        "alert",
+        () => { window.location.href = '/login/'; }
+    );
+};
+
+function isContractMission(m) {
+    const cat = String((m && m.category) || '').toUpperCase();
+    return cat !== 'ONBOARDING' && cat !== 'DIRECT_INBOX';
+}
+
+function updateSelectionSummary() {
+    const count = (currentMissionRequest.selectedSlots || []).length;
+    const rate = Number(currentMissionRequest.basePrice || 0);
+    const total = Math.max(0, Math.round(rate * count));
+    const slotCountEl = document.getElementById('summarySlotCount');
+    const totalEl = document.getElementById('summaryTotalCost');
+    const proceedBtn = document.getElementById('step1ProceedBtn');
+    if (slotCountEl) slotCountEl.textContent = String(count);
+    if (totalEl) totalEl.textContent = `$${total}`;
+    if (proceedBtn) proceedBtn.disabled = count === 0;
+}
 
 async function loadAllChannels() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
@@ -122,7 +146,7 @@ async function loadMyHosts() {
     const uniqueHosts = [];
     const hostMap = new Map();
 
-    myMissionsData.filter(m => m.status === 'APPROVED').forEach(m => {
+    myMissionsData.filter(m => isContractMission(m) && m.status === 'APPROVED').forEach(m => {
         if (!hostMap.has(m.hoster)) {
             hostMap.set(m.hoster, true);
             uniqueHosts.push({ username: m.hoster });
@@ -150,7 +174,7 @@ async function loadMyHosts() {
 }
 
 function updateMissionBadges() {
-    const pendingCount = myMissionsData.filter(m => m.status === 'PENDING' || m.status === 'PROPOSAL').length;
+    const pendingCount = myMissionsData.filter(m => isContractMission(m) && (m.status === 'PENDING' || m.status === 'PROPOSAL')).length;
     const badge = document.getElementById('missionBadge');
     if (badge) {
         if (pendingCount > 0) {
@@ -195,7 +219,7 @@ function renderActiveContracts() {
     const grid = document.getElementById('contractsSchedulerGrid');
     const bar = document.getElementById('activeHostsBar');
     if (!grid || !bar) return;
-    const approvedMissions = myMissionsData.filter(m => m.status === 'APPROVED');
+    const approvedMissions = myMissionsData.filter(m => isContractMission(m) && m.status === 'APPROVED');
     if (approvedMissions.length === 0) {
         bar.innerHTML = '<div style="font-size:0.75rem; color:#444;">No active technical links.</div>';
     } else {
@@ -236,7 +260,7 @@ async function loadMyMissions(silent = false) {
         const res = await fetch('/.netlify/functions/get-my-missions', { headers: { 'Authorization': `Bearer ${auth.token}` } });
         const data = await res.json();
         if (data.success) {
-            myMissionsData = data.missions;
+            myMissionsData = (data.missions || []).filter(isContractMission);
             if (!document.getElementById('missionsView').classList.contains('hidden')) renderMyMissionsGrid();
             if (!document.getElementById('contractsView').classList.contains('hidden')) renderActiveContracts();
             updateMissionBadges(); loadMyHosts();
@@ -287,17 +311,11 @@ async function renderMessages() {
             container.innerHTML = '<div class="system-msg">Uplink established.</div>';
             data.messages.forEach(msg => {
                 const div = document.createElement('div');
-                const isGuest = msg.type === 'guest';
                 div.className = `msg-bubble ${msg.isMe ? 'sent' : 'received'} ${msg.type}`;
-                if (isGuest) {
-                    const guestData = msg.metadata || { name: 'Challenger' };
-                    div.innerHTML = `<div style="font-size:0.5rem; color:var(--studio-accent); font-weight:900; margin-bottom:4px; cursor:pointer;" onclick="window.showUserDossier('${guestData.name}')">CHALLENGER: ${guestData.name}</div>${msg.content}`;
-                } else {
-                    div.textContent = msg.content;
-                    if(!msg.isMe) {
-                        div.style.cursor = 'pointer';
-                        div.onclick = () => window.showUserDossier(currentActiveMission.hoster);
-                    }
+                div.textContent = msg.content;
+                if(!msg.isMe) {
+                    div.style.cursor = 'pointer';
+                    div.onclick = () => window.showUserDossier(currentActiveMission.hoster);
                 }
                 container.appendChild(div);
             });
@@ -311,18 +329,19 @@ window.sendMessage = async () => {
     const text = input.value.trim();
     if (!text || !currentActiveMission) return;
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-    const guest = JSON.parse(localStorage.getItem('maurinex_guest_identity'));
+    if (!auth || !auth.token) return window.location.href = '/login/';
     try {
         await fetch('/.netlify/functions/send-message', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': auth ? `Bearer ${auth.token}` : 'Guest' },
-            body: JSON.stringify({ missionId: currentActiveMission.id, content: text, type: guest ? 'guest' : 'text', metadata: guest })
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id, content: text, type: 'text' })
         });
         input.value = ''; renderMessages();
     } catch (err) { console.error(err); }
 };
 
 window.openChannelInfo = (chan, avatarHtml) => {
+  currentSelectedChannel = chan;
   currentMissionRequest.channelId = chan.id;
   currentMissionRequest.basePrice = chan.price || 0;
   currentMissionRequest.selectedSlots = [];
@@ -351,18 +370,68 @@ function formatCount(num) {
 }
 
 window.startRequestFlow = () => {
+    if (!currentSelectedChannel) return;
     document.getElementById('hostDetailModal').classList.remove('active');
+    const target = document.getElementById('requestTargetName');
+    if (target) target.textContent = currentSelectedChannel.name || 'Selected Host';
+    generateScheduler('interactiveSchedulerGrid', true, currentSelectedChannel.slots);
+    updateSelectionSummary();
     document.getElementById('requestStep1Modal').classList.add('active');
+};
+
+window.goToStep2 = () => {
+    if (!currentMissionRequest.selectedSlots.length) return;
+    closeModal('requestStep1Modal');
+    document.getElementById('requestStep2Modal').classList.add('active');
+};
+
+window.backToStep1 = () => {
+    closeModal('requestStep2Modal');
+    document.getElementById('requestStep1Modal').classList.add('active');
+};
+
+window.goToStep3 = () => {
+    currentMissionRequest.title = (document.getElementById('missionTitle')?.value || '').trim();
+    currentMissionRequest.category = document.getElementById('missionCategory')?.value || 'gaming';
+    currentMissionRequest.description = (document.getElementById('missionDesc')?.value || '').trim();
+    currentMissionRequest.duration = document.getElementById('missionDuration')?.value || 'Single Session';
+    currentMissionRequest.supportProtocol = document.getElementById('supportProtocol')?.value || 'MANUAL';
+    if (!currentMissionRequest.title || !currentMissionRequest.description) return;
+
+    const slotCount = currentMissionRequest.selectedSlots.length;
+    const baseRate = Number(currentMissionRequest.basePrice || 0);
+    const total = Math.max(0, Math.round(baseRate * slotCount));
+    const standard = document.getElementById('standardPriceDisplay');
+    const counter = document.getElementById('counterOfferInput');
+    const finalCount = document.getElementById('finalSlotCount');
+    if (standard) standard.textContent = `$${total}`;
+    if (counter) counter.value = total;
+    if (finalCount) finalCount.textContent = String(slotCount);
+
+    closeModal('requestStep2Modal');
+    document.getElementById('requestStep3Modal').classList.add('active');
+};
+
+window.backToStep2 = () => {
+    closeModal('requestStep3Modal');
+    document.getElementById('requestStep2Modal').classList.add('active');
 };
 
 window.submitMissionRequest = async () => {
   const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+  if (!auth || !auth.token) return window.location.href = '/login/';
+  const offerInput = document.getElementById('counterOfferInput');
+  const offer = Number(offerInput && offerInput.value ? offerInput.value : 0);
+  currentMissionRequest.counterOffer = offer > 0 ? Math.round(offer) : Math.round((currentMissionRequest.basePrice || 0) * (currentMissionRequest.selectedSlots || []).length);
+  currentMissionRequest.status = 'PENDING';
   try {
-      await fetch('/.netlify/functions/create-mission', {
+      const res = await fetch('/.netlify/functions/create-mission', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
           body: JSON.stringify(currentMissionRequest)
       });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error((data && data.message) || 'Failed to create mission');
       location.reload();
   } catch (err) { console.error(err); }
 };
@@ -392,6 +461,7 @@ function generateScheduler(containerId, isInteractive, existingSlots = null) {
                     const idx = currentMissionRequest.selectedSlots.findIndex(item => item.id === slotId);
                     if (idx === -1) { slot.classList.add('selected'); currentMissionRequest.selectedSlots.push({ id: slotId, day, start: s.start, end: s.end }); }
                     else { slot.classList.remove('selected'); currentMissionRequest.selectedSlots.splice(idx, 1); }
+                    updateSelectionSummary();
                 };
             }
             col.appendChild(slot);

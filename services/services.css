@@ -99,22 +99,37 @@ h1 {
   width: 85%;
   max-width: 800px;
   height: calc(100vh - 75px - 1.5rem); 
-  background: rgba(10, 10, 10, 0.98);
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(30px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: none; 
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.92) 100%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  backdrop-filter: blur(40px) saturate(150%);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 24px;
   z-index: 5000;
   opacity: 0;
   visibility: hidden;
   transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.9),
+    0 0 100px rgba(255, 215, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 215, 0, 0.1);
   padding: 0;
   overflow: hidden;
+  pointer-events: none;
+}
+
+.detail-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(90deg, transparent 0%, #ffd700 20%, #ffe55c 50%, #ffd700 80%, transparent 100%);
+  opacity: 0.8;
   pointer-events: none;
 }
 
@@ -520,6 +535,14 @@ h1 {
 
 /* MOBILE REFINEMENTS */
 @media (max-width: 1024px) {
+  body.page-services .background-image,
+  body.page-services .background-video,
+  body.page-services .background-fallback,
+  body.page-services .background-brighten {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
   .detail-panel { width: 100%; height: calc(100vh - 75px); border-radius: 0; top: 75px; transform: translateX(-50%); }
   .hex-cart-btn {
     top: auto;
@@ -691,20 +714,38 @@ h1 {
   }
 
   .mobile-services .service-card {
-    background: rgba(15, 15, 15, 0.95);
-    border: 1px solid rgba(255, 215, 0, 0.15);
-    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.92) 100%);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    border-radius: 18px;
     margin-bottom: 0;
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    animation: slideIn 0.4s ease-out;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: none;
     position: relative;
     width: 100%;
     height: 180px;
     transform: none;
     opacity: 1;
     filter: none;
-    box-shadow: none;
+    box-shadow:
+      0 16px 34px rgba(0, 0, 0, 0.62),
+      0 0 24px rgba(255, 215, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
+
+  .mobile-services .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #ffd700 20%, #ffe55c 50%, #ffd700 80%, transparent 100%);
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 2;
   }
 
   .mobile-services .service-card-wrap:not(.no-shine) .service-card::after {
@@ -770,7 +811,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     gap: 0.45rem;
-    min-height: 86px;
+    min-height: 78px;
   }
 
   .mobile-services .service-card.expanded .card-compact {
@@ -861,6 +902,22 @@ h1 {
     max-width: 100%;
   }
 
+  /* Compact rank label (Simple / Multifunctional / etc.) must always be fully visible. */
+  .mobile-services .card-compact .card-title {
+    font-size: 0.78rem;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+  }
+
   .mobile-services .card-subtitle {
     font-size: 0.7rem;
     color: #d4af37;
@@ -924,6 +981,7 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     opacity: 0.85;
+    display: none !important;
   }
 
   .mobile-services .card-summary {
@@ -1093,6 +1151,8 @@ h1 {
     display: flex;
     gap: 0.5rem;
     justify-content: flex-start;
+    position: relative;
+    z-index: 8;
   }
 
   .mobile-services .btn-primary {
@@ -1108,6 +1168,10 @@ h1 {
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: transform 0.2s ease;
+    position: relative;
+    z-index: 9;
+    pointer-events: auto;
+    touch-action: manipulation;
   }
 
   .mobile-services .btn-primary:active { transform: scale(0.95); }
@@ -1158,7 +1222,7 @@ h1 {
     position: absolute;
     inset: -100%;
     background: conic-gradient(from 0deg, #ffd700, #ff8c00, #ff6b35, #ffd700);
-    animation: rotateHex 3s linear infinite;
+    animation: none;
     opacity: 1;
     z-index: 1;
   }
@@ -1198,6 +1262,7 @@ h1 {
     opacity: 0.85;
     font-family: 'Cinzel', 'Montserrat', serif;
     text-align: center;
+    display: none !important;
   }
 
   .mobile-service-modal .card-summary {
@@ -1249,7 +1314,9 @@ h1 {
     flex-shrink: 0;
     align-self: center;
     text-align: center;
-    animation: pricePulse 8s ease-in-out infinite;
+    animation: none;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    opacity: 1;
   }
 
   @keyframes pricePulse {
@@ -1362,6 +1429,8 @@ h1 {
     display: flex;
     gap: 0.5rem;
     justify-content: flex-start;
+    position: relative;
+    z-index: 8;
   }
 
   .mobile-service-modal .btn-primary {
@@ -1377,6 +1446,10 @@ h1 {
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: transform 0.2s ease;
+    position: relative;
+    z-index: 9;
+    pointer-events: auto;
+    touch-action: manipulation;
   }
 
   .mobile-service-modal .btn-primary:active { transform: scale(0.95); }
@@ -1418,22 +1491,42 @@ h1 {
   .mobile-service-modal-inner {
     width: min(84vw, 380px);
     max-height: 70vh;
-    background: #000;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(15, 15, 15, 0.92) 100%);
     border: 1px solid rgba(255, 215, 0, 0.25);
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    border-radius: 20px;
+    box-shadow:
+      0 26px 58px rgba(0, 0, 0, 0.75),
+      0 0 44px rgba(255, 215, 0, 0.11),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(255, 215, 0, 0.1);
     position: relative;
     transform: translateY(8px) scale(0.98);
     transition: transform 0.2s ease, opacity 0.2s ease;
     opacity: 0;
     overflow: hidden;
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    backdrop-filter: blur(40px) saturate(150%);
+  }
+
+  .mobile-service-modal-inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(90deg, transparent 0%, #ffd700 20%, #ffe55c 50%, #ffd700 80%, transparent 100%);
+    opacity: 0.82;
+    pointer-events: none;
   }
 
   .mobile-service-modal-content {
-    padding: 1rem 1rem 2.2rem 1rem;
+    padding: 1rem 1rem 4.2rem 1rem;
     max-height: 70vh;
     overflow-y: auto;
     overflow-x: hidden;
+    overscroll-behavior: contain;
     background: #000;
   }
 
@@ -1443,9 +1536,14 @@ h1 {
   }
 
   .mobile-service-modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
-    right: 0.9rem;
+    left: 50%;
+    right: auto;
     bottom: 0.8rem;
+    transform: translateX(-50%);
     width: 38px;
     height: 38px;
     border-radius: 999px;
@@ -1454,11 +1552,20 @@ h1 {
     color: #ffd700;
     font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1;
+    padding: 0;
     cursor: pointer;
+  }
+
+  @media (min-width: 601px) {
+    .mobile-service-modal-close {
+      display: none !important;
+    }
   }
 
   body.modal-open {
     overflow: hidden !important;
+    overscroll-behavior: none;
   }
 
   .mobile-service-modal-backdrop.active {
@@ -1473,6 +1580,17 @@ h1 {
   .mobile-service-modal.active .mobile-service-modal-inner {
     transform: translateY(0) scale(1);
     opacity: 1;
+  }
+
+  .mobile-services {
+    transition: transform 180ms ease, opacity 180ms ease, filter 180ms ease;
+  }
+
+  .mobile-services.is-modal-open {
+    transform: translateX(-14px);
+    opacity: 0.38;
+    filter: saturate(0.85);
+    pointer-events: none;
   }
 
   @keyframes slideIn {

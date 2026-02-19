@@ -5,12 +5,18 @@
   const lastNameInput = document.getElementById('lastNameInput');
   const userEmailInput = document.getElementById('userEmailInput');
   const servicesCount = document.getElementById('servicesCount');
+  const servicesCompact = document.querySelector('.services-compact');
   const servicesList = document.getElementById('servicesList');
   const checkoutTotalValue = document.getElementById('checkoutTotalValue');
   const countrySelect = document.getElementById('countrySelect');
   const regionSelect = document.getElementById('regionSelect');
   const regionInput = document.getElementById('regionInput');
   const notesInput = document.getElementById('notesInput');
+  let mobileCountryInput = null;
+  let mobileCountryDropdown = null;
+  let mobileRegionInput = null;
+  let mobileRegionDropdown = null;
+  let mobileRegionWrap = null;
   const requestModal = document.getElementById('requestModal');
   const requestModalClose = document.getElementById('requestModalClose');
   const requestSendEmail = document.getElementById('requestSendEmail');
@@ -128,21 +134,43 @@
     'Japan','South Korea','China','Philippines','Indonesia','Australia','New Zealand'
   ];
 
+  function isMobilePicker() {
+    return window.matchMedia('(max-width: 899px)').matches;
+  }
+
+  function getRegionValue() {
+    if (isMobilePicker() && mobileRegionWrap && !mobileRegionWrap.classList.contains('hidden') && mobileRegionInput) {
+      return mobileRegionInput.value.trim();
+    }
+    return regionSelect && !regionSelect.classList.contains('hidden')
+      ? regionSelect.value.trim()
+      : (regionInput ? regionInput.value.trim() : '');
+  }
+
   function setRegionMode(mode) {
     if (!regionSelect || !regionInput) return;
     if (mode === 'select') {
-      regionSelect.classList.remove('hidden');
+      if (isMobilePicker() && mobileRegionWrap) {
+        mobileRegionWrap.classList.remove('hidden');
+        regionSelect.classList.add('hidden');
+      } else {
+        regionSelect.classList.remove('hidden');
+      }
       regionInput.classList.add('hidden');
-      regionSelect.required = true;
+      regionSelect.required = !isMobilePicker();
+      if (mobileRegionInput) mobileRegionInput.required = isMobilePicker();
       regionInput.required = false;
       regionInput.value = '';
       regionSelect.classList.remove('select-disabled');
     } else {
       regionSelect.classList.add('hidden');
+      if (mobileRegionWrap) mobileRegionWrap.classList.add('hidden');
       regionInput.classList.remove('hidden');
       regionSelect.required = false;
+      if (mobileRegionInput) mobileRegionInput.required = false;
       regionInput.required = true;
       regionSelect.value = '';
+      if (mobileRegionInput) mobileRegionInput.value = '';
     }
   }
 
@@ -192,10 +220,12 @@
   async function handleCountryChange() {
     if (!countrySelect) return;
     const selected = (countrySelect.value || '').trim();
+    if (mobileCountryInput) mobileCountryInput.value = selected;
     if (!selected) {
       setRegionMode('input');
       if (regionSelect) regionSelect.classList.add('select-disabled');
       if (regionInput) regionInput.value = '';
+      if (mobileRegionInput) mobileRegionInput.value = '';
       return;
     }
     const regions = await loadRegionsForCountry(selected);
@@ -204,9 +234,11 @@
       fillRegions(regions, label);
       setRegionMode('select');
       if (regionSelect) regionSelect.classList.remove('select-disabled');
+      if (mobileRegionInput) mobileRegionInput.value = '';
       const saved = getSavedLocation();
       if (saved && saved.region && regions.includes(saved.region)) {
         regionSelect.value = saved.region;
+        if (mobileRegionInput) mobileRegionInput.value = saved.region;
       }
     } else {
       setRegionMode('input');
@@ -228,9 +260,7 @@
   function saveLocation() {
     if (!countrySelect) return;
     const country = countrySelect.value.trim();
-    const region = regionSelect && !regionSelect.classList.contains('hidden')
-      ? regionSelect.value.trim()
-      : (regionInput ? regionInput.value.trim() : '');
+    const region = getRegionValue();
     try {
       localStorage.setItem(LOCATION_KEY, JSON.stringify({ country, region }));
     } catch (_) {
@@ -245,7 +275,163 @@
     const saved = getSavedLocation();
     if (saved && saved.country) {
       countrySelect.value = saved.country;
+      if (mobileCountryInput) mobileCountryInput.value = saved.country;
     }
+  }
+
+  function getCountryOptions() {
+    if (!countrySelect) return [];
+    return Array.from(countrySelect.options)
+      .map(o => (o && o.value ? o.value.trim() : ''))
+      .filter(Boolean);
+  }
+
+  function getRegionOptions() {
+    if (!regionSelect) return [];
+    return Array.from(regionSelect.options)
+      .map(o => (o && o.value ? o.value.trim() : ''))
+      .filter(Boolean);
+  }
+
+  function closeMobileCountryDropdown() {
+    if (mobileCountryDropdown) mobileCountryDropdown.classList.remove('is-open');
+  }
+
+  function closeMobileRegionDropdown() {
+    if (mobileRegionDropdown) mobileRegionDropdown.classList.remove('is-open');
+  }
+
+  function openMobileCountryDropdown(filterText = '') {
+    if (!mobileCountryDropdown || !mobileCountryInput || !countrySelect) return;
+    const needle = String(filterText || '').trim().toLowerCase();
+    const options = getCountryOptions().filter(name => !needle || name.toLowerCase().includes(needle)).slice(0, 120);
+    if (!options.length) {
+      mobileCountryDropdown.innerHTML = '<div class="mobile-country-option" aria-disabled="true">No match</div>';
+      mobileCountryDropdown.classList.add('is-open');
+      return;
+    }
+    mobileCountryDropdown.innerHTML = options
+      .map(name => `<button type="button" class="mobile-country-option" data-country="${name}">${name}</button>`)
+      .join('');
+    mobileCountryDropdown.classList.add('is-open');
+  }
+
+  function initMobileCountryPicker() {
+    if (!countrySelect || !isMobilePicker()) return;
+    const field = countrySelect.closest('.field');
+    if (!field) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'mobile-country-picker';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'mobileCountryInput';
+    input.className = 'mobile-country-input';
+    input.placeholder = 'Country';
+    input.autocomplete = 'off';
+    input.setAttribute('aria-label', 'Country');
+
+    const dd = document.createElement('div');
+    dd.className = 'mobile-country-dropdown';
+    dd.id = 'mobileCountryDropdown';
+    dd.setAttribute('aria-label', 'Country options');
+
+    wrap.appendChild(input);
+    wrap.appendChild(dd);
+    field.insertBefore(wrap, countrySelect);
+    countrySelect.classList.add('hidden');
+
+    mobileCountryInput = input;
+    mobileCountryDropdown = dd;
+
+    mobileCountryInput.value = (countrySelect.value || '').trim();
+
+    input.addEventListener('focus', () => openMobileCountryDropdown(input.value));
+    input.addEventListener('input', () => openMobileCountryDropdown(input.value));
+    input.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openMobileCountryDropdown(input.value);
+    });
+
+    dd.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.mobile-country-option[data-country]');
+      if (!btn) return;
+      const value = btn.dataset.country || '';
+      countrySelect.value = value;
+      input.value = value;
+      closeMobileCountryDropdown();
+      await handleCountryChange();
+      saveLocation();
+      updateConfirmState();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) closeMobileCountryDropdown();
+      if (mobileRegionWrap && !mobileRegionWrap.contains(e.target)) closeMobileRegionDropdown();
+    });
+  }
+
+  function openMobileRegionDropdown(filterText = '') {
+    if (!mobileRegionDropdown || !mobileRegionInput || !regionSelect) return;
+    const needle = String(filterText || '').trim().toLowerCase();
+    const options = getRegionOptions().filter(name => !needle || name.toLowerCase().includes(needle)).slice(0, 120);
+    if (!options.length) {
+      mobileRegionDropdown.innerHTML = '<div class="mobile-country-option" aria-disabled="true">No match</div>';
+      mobileRegionDropdown.classList.add('is-open');
+      return;
+    }
+    mobileRegionDropdown.innerHTML = options
+      .map(name => `<button type="button" class="mobile-country-option" data-region="${name}">${name}</button>`)
+      .join('');
+    mobileRegionDropdown.classList.add('is-open');
+  }
+
+  function initMobileRegionPicker() {
+    if (!regionSelect || !isMobilePicker()) return;
+    const field = regionSelect.closest('.field');
+    if (!field) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'mobile-country-picker hidden';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'mobileRegionInput';
+    input.className = 'mobile-country-input';
+    input.placeholder = 'State / Province';
+    input.autocomplete = 'off';
+    input.setAttribute('aria-label', 'State or Province');
+
+    const dd = document.createElement('div');
+    dd.className = 'mobile-country-dropdown';
+    dd.id = 'mobileRegionDropdown';
+    dd.setAttribute('aria-label', 'State or Province options');
+
+    wrap.appendChild(input);
+    wrap.appendChild(dd);
+    field.insertBefore(wrap, regionSelect);
+    regionSelect.classList.add('hidden');
+
+    mobileRegionWrap = wrap;
+    mobileRegionInput = input;
+    mobileRegionDropdown = dd;
+
+    input.addEventListener('focus', () => openMobileRegionDropdown(input.value));
+    input.addEventListener('input', () => openMobileRegionDropdown(input.value));
+    input.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openMobileRegionDropdown(input.value);
+    });
+
+    dd.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mobile-country-option[data-region]');
+      if (!btn) return;
+      const value = btn.dataset.region || '';
+      regionSelect.value = value;
+      input.value = value;
+      closeMobileRegionDropdown();
+      saveLocation();
+      updateConfirmState();
+    });
   }
 
   function buildMailBody(items) {
@@ -257,7 +443,7 @@
     if (user && user.username) lines.push(`Username: ${user.username}`);
     lines.push(`Email: ${userEmailInput ? userEmailInput.value.trim() : ''}`);
     lines.push(`Date: ${getRequestDateText()}`);
-    const regionValue = regionSelect && !regionSelect.classList.contains('hidden') ? regionSelect.value.trim() : (regionInput ? regionInput.value.trim() : '');
+    const regionValue = getRegionValue();
     lines.push(`Location: ${countrySelect ? countrySelect.value.trim() : ''} / ${regionValue}`);
     lines.push('');
     lines.push('Services Selected:');
@@ -286,7 +472,7 @@
       return null;
     }
     const countryVal = countrySelect ? countrySelect.value.trim() : '';
-    const regionVal = regionSelect && !regionSelect.classList.contains('hidden') ? regionSelect.value.trim() : (regionInput ? regionInput.value.trim() : '');
+    const regionVal = getRegionValue();
     if (!countryVal || !regionVal) {
       alert('Please enter your country and state/province.');
       if (!countryVal && countrySelect) countrySelect.focus();
@@ -309,9 +495,7 @@
     if (!userEmailInput.value.trim()) return false;
     const countryVal = countrySelect.value.trim();
     if (!countryVal) return false;
-    const regionVal = regionSelect && !regionSelect.classList.contains('hidden')
-      ? regionSelect.value.trim()
-      : (regionInput ? regionInput.value.trim() : '');
+    const regionVal = getRegionValue();
     if (!regionVal) return false;
     if (!notesInput.value.trim()) return false;
     return true;
@@ -343,6 +527,11 @@
       requestModal.classList.add('active');
       requestModal.setAttribute('aria-hidden', 'false');
     }
+  }
+
+  function setServicesPopoverOpen(open) {
+    if (!servicesCompact) return;
+    servicesCompact.classList.toggle('is-open', !!open);
   }
 
   function closeRequestModal() {
@@ -404,10 +593,44 @@
   if (regionInput) regionInput.addEventListener('input', updateConfirmState);
   if (notesInput) notesInput.addEventListener('input', updateConfirmState);
 
+  if (servicesCount && servicesCompact) {
+    const isMobilePopover = () => window.matchMedia('(max-width: 899px)').matches;
+    servicesCount.addEventListener('click', (e) => {
+      if (!isMobilePopover()) return;
+      e.stopPropagation();
+      const willOpen = !servicesCompact.classList.contains('is-open');
+      setServicesPopoverOpen(willOpen);
+      if (!willOpen) servicesCount.blur();
+    });
+    servicesCount.addEventListener('keydown', (e) => {
+      if (!isMobilePopover()) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const willOpen = !servicesCompact.classList.contains('is-open');
+        setServicesPopoverOpen(willOpen);
+        if (!willOpen) servicesCount.blur();
+      } else if (e.key === 'Escape') {
+        setServicesPopoverOpen(false);
+        servicesCount.blur();
+      }
+    });
+    servicesCompact.addEventListener('click', (e) => {
+      if (!isMobilePopover()) return;
+      e.stopPropagation();
+    });
+    document.addEventListener('click', () => {
+      if (!isMobilePopover()) return;
+      setServicesPopoverOpen(false);
+      servicesCount.blur();
+    });
+  }
+
   // Run immediately (defer scripts execute after DOM is parsed)
   renderCart();
   loadUserInfo();
+  initMobileRegionPicker();
   if (regionSelect) regionSelect.classList.add('select-disabled');
+  initMobileCountryPicker();
   updateConfirmState();
 
   // Load countries after first paint to avoid visible delay

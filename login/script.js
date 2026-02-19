@@ -57,6 +57,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let pendingGoogleData = null;
 
+  function clearGoogleFinalizeState() {
+      pendingGoogleData = null;
+      const email = document.getElementById('finalizeEmail');
+      const username = document.getElementById('finalizeUsername');
+      const password = document.getElementById('finalizePassword');
+      const pfpImg = document.getElementById('googlePFPImg');
+      const pfpInitial = document.getElementById('googleInitial');
+      const form = document.getElementById('finalizeGoogleForm');
+      const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+
+      if (email) email.value = '';
+      if (username) username.value = '';
+      if (password) password.value = '';
+      if (pfpImg) {
+          pfpImg.src = '';
+          pfpImg.style.display = 'none';
+      }
+      if (pfpInitial) pfpInitial.style.display = 'block';
+      if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'INITIALIZE PROFILE';
+      }
+  }
+  window.clearGoogleFinalizeState = clearGoogleFinalizeState;
+
   function openGoogleFinalize(data) {
       pendingGoogleData = data;
       const modal = document.getElementById('googleFinalizeModal');
@@ -255,5 +280,8 @@ window.closeModal = function(modalId) {
   if (modal) {
     modal.classList.remove('active');
     document.body.style.overflow = '';
+    if (modalId === 'googleFinalizeModal' && window.clearGoogleFinalizeState) {
+      window.clearGoogleFinalizeState();
+    }
   }
 };

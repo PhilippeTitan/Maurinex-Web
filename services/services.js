@@ -26,6 +26,25 @@
   let mobileListenersBound = false;
   let mobileServiceLookup = new Map();
   let pendingDeepLink = null;
+  let modalScrollLockY = 0;
+
+  function lockBodyScrollForModal() {
+    modalScrollLockY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${modalScrollLockY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+
+  function unlockBodyScrollForModal() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, modalScrollLockY);
+  }
 
   function parseServiceDeepLink() {
     try {
@@ -201,6 +220,22 @@
     return text;
   }
 
+  function optimizeCompactLabel(text) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return '';
+    const grouped = [];
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (w.length <= 3 && i < words.length - 1) {
+        grouped.push(`${w}\u00A0${words[i + 1]}`);
+        i++;
+      } else {
+        grouped.push(w);
+      }
+    }
+    return grouped.join(' ');
+  }
+
   function renderMobileServices(forcedLang) {
     const root = document.getElementById('mobileServices');
     const tabsContainer = document.getElementById('mobileCategoryTabs');
@@ -251,7 +286,7 @@
         category.services.forEach((service, serviceIndex) => {
           const serviceName = service.h3 || service.title || 'Service';
           mobileServiceLookup.set(serviceName, service);
-          const compactTitle = getCompactTitle(serviceName);
+          const compactTitle = optimizeCompactLabel(getCompactTitle(serviceName));
           const isSimpleTier = serviceIndex === 0;
           const icon = getServiceIconSvg(serviceName);
           const priceRanges = Array.isArray(service.priceRanges) ? service.priceRanges : [];
@@ -383,6 +418,7 @@
     content.dataset.id = serviceName;
     content.dataset.icon = icon;
     content.dataset.prices = JSON.stringify(priceRanges);
+    content.scrollTop = 0;
 
     content.querySelector('.price-in-cart-btn')?.classList.toggle('active', inCart);
     if (!inCart) {
@@ -394,7 +430,14 @@
     backdrop.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
     backdrop.setAttribute('aria-hidden', 'false');
+    const mobileRoot = document.getElementById('mobileServices');
+    if (mobileRoot) {
+      mobileRoot.classList.add('is-modal-open');
+      mobileRoot.setAttribute('aria-hidden', 'true');
+      mobileRoot.setAttribute('inert', '');
+    }
     document.body.classList.add('modal-open');
+    lockBodyScrollForModal();
   }
 
   function closeMobileServiceModal() {
@@ -405,7 +448,14 @@
     backdrop.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
     backdrop.setAttribute('aria-hidden', 'true');
+    const mobileRoot = document.getElementById('mobileServices');
+    if (mobileRoot) {
+      mobileRoot.classList.remove('is-modal-open');
+      mobileRoot.removeAttribute('aria-hidden');
+      mobileRoot.removeAttribute('inert');
+    }
     document.body.classList.remove('modal-open');
+    unlockBodyScrollForModal();
   }
 
   function initMobileInteractions() {
@@ -452,6 +502,7 @@
 
       const primaryBtn = e.target.closest('.btn-primary');
       if (primaryBtn) {
+        e.preventDefault();
         e.stopPropagation();
         const cardWrap = primaryBtn.closest('.service-card-wrap');
         if (!cardWrap || !window.cart) return;
@@ -462,6 +513,7 @@
         })();
         const item = { id, name: id, price: prices[0] || null, icon };
         const added = window.cart.toggle(item);
+        window.dispatchEvent(new Event('cartUpdated'));
         cardWrap.classList.toggle('in-cart', added);
         primaryBtn.innerHTML = added ? '&#10003; In Cart' : 'Add to Cart';
         return;
@@ -495,6 +547,7 @@
       modal.addEventListener('click', (e) => {
         const primary = e.target.closest('.btn-primary');
         if (primary) {
+          e.preventDefault();
           e.stopPropagation();
           const content = document.getElementById('mobileServiceModalContent');
           if (!content || !window.cart) return;
@@ -505,6 +558,7 @@
           })();
           const item = { id, name: id, price: prices[0] || null, icon };
           const added = window.cart.toggle(item);
+          window.dispatchEvent(new Event('cartUpdated'));
           primary.innerHTML = added ? '&#10003; In Cart' : 'Add to Cart';
           syncMobileCartState();
           return;
@@ -661,6 +715,7 @@
     // Reset Transition State
     isTransitioning = false;
     initDetailCarouselLogic();
+    detailContent.querySelectorAll('.detail-scroll-area').forEach((el) => { el.scrollTop = 0; });
 
     detailPanel.setAttribute('aria-hidden', 'false');
     if (pageMain) pageMain.setAttribute('aria-hidden', 'true');
@@ -862,7 +917,9 @@
       const icon = btn.dataset.icon || '✨';
       const item = { id, name: id, price: prices[0] || null, icon };
       const added = window.cart.toggle(item);
+      window.dispatchEvent(new Event('cartUpdated'));
       btn.textContent = added ? '✓ In Cart' : 'Add to Cart';
+      if (added) closePriceSheet();
     });
   }
 
@@ -881,6 +938,11 @@
     
     updateIndicators(indicatorIdx);
     updateCartButton();
+    const activeSlide = slides[detailCarouselIndex];
+    if (activeSlide) {
+      const area = activeSlide.querySelector('.detail-scroll-area');
+      if (area) area.scrollTop = 0;
+    }
   }
 
   function showDetailSlide(i) {

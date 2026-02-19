@@ -702,6 +702,34 @@ main {
   display: flex;
 }
 
+#googleFinalizeModal {
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+
+#googleFinalizeModal .google-finalize-card {
+  max-width: 780px;
+  padding: 0;
+  margin: auto;
+}
+
+#googleFinalizeModal .google-finalize-face {
+  position: relative;
+  height: auto;
+  min-height: 480px;
+}
+
+#googleFinalizeModal .google-finalize-face::before,
+#googleFinalizeModal .google-finalize-face::after {
+  animation: none !important;
+}
+
+@media (max-width: 800px) {
+  #googleFinalizeModal .google-finalize-face {
+    min-height: 0;
+  }
+}
+
 .modal-card {
   position: relative;
   width: 90%;

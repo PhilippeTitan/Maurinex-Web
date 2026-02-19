@@ -207,12 +207,13 @@
                     <input type="text" placeholder="Search operators..." id="inboxSearch">
                     <button class="inbox-close-btn" onclick="window.closeMobileInbox()">✕</button>
                 </div>
-                <div class="inbox-stories-bar">
-                    <div id="inboxHexagonGrid" class="hex-stories-scroll"></div>
+                <div class="inbox-tabs" role="tablist" aria-label="Inbox filters">
+                    <button class="inbox-tab is-active" id="inboxTabInbox" type="button" role="tab" aria-selected="true" onclick="window.switchMobileInboxTab('inbox')">Inbox</button>
+                    <button class="inbox-tab" id="inboxTabContracts" type="button" role="tab" aria-selected="false" onclick="window.switchMobileInboxTab('contracts')">Contracts</button>
                 </div>
                 <div class="inbox-list-container">
-                    <h3 class="inbox-section-title">Messages</h3>
-                    <div id="mobileChatList" class="mobile-chat-list"></div>
+                    <h3 class="inbox-section-title" id="mobileInboxSectionTitle">Inbox</h3>
+                    <div id="mobileInboxList" class="mobile-chat-list"></div>
                 </div>
             </div>
             <div id="mobileActiveChat" class="mobile-only-view chat-overlay">
@@ -395,6 +396,41 @@
   window.updateDeviceClass = updateDeviceClass;
 })();
 
+// --- Mobile Video Guardrail ---
+(function(){
+  function shouldDisableBackgroundVideo() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 1024px)').matches;
+    return prefersReduced || saveData || isMobileViewport;
+  }
+
+  function disableBackgroundVideosOnMobile() {
+    if (!shouldDisableBackgroundVideo()) return;
+    const videos = document.querySelectorAll('video.background-video, #bgVideo');
+    videos.forEach((video) => {
+      try { video.pause(); } catch (e) {}
+      video.removeAttribute('autoplay');
+      video.removeAttribute('src');
+      video.removeAttribute('data-src-main');
+      video.querySelectorAll('source').forEach((s) => s.remove());
+      try { video.load(); } catch (e) {}
+      video.style.display = 'none';
+    });
+    document.querySelectorAll('.background-fallback').forEach((fallback) => {
+      fallback.style.opacity = '1';
+      fallback.style.display = '';
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', disableBackgroundVideosOnMobile);
+  else disableBackgroundVideosOnMobile();
+  window.addEventListener('pageshow', disableBackgroundVideosOnMobile);
+  window.addEventListener('resize', disableBackgroundVideosOnMobile, { passive: true });
+  window.addEventListener('orientationchange', disableBackgroundVideosOnMobile, { passive: true });
+  window.disableBackgroundVideosOnMobile = disableBackgroundVideosOnMobile;
+})();
+
 // --- Logo Animation ---
 (function(){
   const palette = ['#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ff4b4b', '#ffd700', '#ffd700', '#ffd700'];
@@ -422,6 +458,92 @@
 
 // --- Activity Feed (Enhanced Messaging Dropdown) ---
 (function(){
+    function missionPeerName(m, auth) {
+        const me = auth && auth.user && auth.user.username ? String(auth.user.username).toLowerCase() : '';
+        const hoster = m && m.hoster ? String(m.hoster).toLowerCase() : '';
+        const isHoster = !!(me && hoster && me === hoster);
+        return isHoster ? m.streamer : m.hoster;
+    }
+
+    function missionPeerAvatarUrl(m, auth) {
+        const me = auth && auth.user && auth.user.username ? String(auth.user.username).toLowerCase() : '';
+        const hoster = m && m.hoster ? String(m.hoster).toLowerCase() : '';
+        const isHoster = !!(me && hoster && me === hoster);
+        return isHoster ? m.streamerAvatarUrl : m.hosterAvatarUrl;
+    }
+
+    function missionPeerAvatarMarkup(m, auth) {
+        const name = missionPeerName(m, auth) || m.channelName || 'User';
+        const avatarUrl = missionPeerAvatarUrl(m, auth);
+        const initial = ((name.charAt(0) || '?')).toUpperCase();
+        if (avatarUrl) {
+            return `<img src="${avatarUrl}" alt="${name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+        }
+        return `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#111; color:var(--studio-accent); font-weight:900;">${initial}</div>`;
+    }
+
+    function isInboxMission(m) {
+        const cat = String((m && m.category) || '').toUpperCase();
+        return cat === 'ONBOARDING' || cat === 'DIRECT_INBOX';
+    }
+
+    function isContractMission(m) {
+        return !isInboxMission(m);
+    }
+
+    let mobileInboxTab = 'inbox';
+    let mobileInboxMissions = [];
+    let mobileInboxAuth = null;
+
+    function setMobileInboxTabUI() {
+        const inboxBtn = document.getElementById('inboxTabInbox');
+        const contractsBtn = document.getElementById('inboxTabContracts');
+        const title = document.getElementById('mobileInboxSectionTitle');
+        if (inboxBtn) {
+            inboxBtn.classList.toggle('is-active', mobileInboxTab === 'inbox');
+            inboxBtn.setAttribute('aria-selected', mobileInboxTab === 'inbox' ? 'true' : 'false');
+        }
+        if (contractsBtn) {
+            contractsBtn.classList.toggle('is-active', mobileInboxTab === 'contracts');
+            contractsBtn.setAttribute('aria-selected', mobileInboxTab === 'contracts' ? 'true' : 'false');
+        }
+        if (title) title.textContent = mobileInboxTab === 'contracts' ? 'Contracts' : 'Inbox';
+    }
+
+    function renderMobileInboxList() {
+        const list = document.getElementById('mobileInboxList');
+        if (!list) return;
+        const src = Array.isArray(mobileInboxMissions) ? mobileInboxMissions : [];
+        const filtered = mobileInboxTab === 'contracts'
+            ? src.filter(isContractMission)
+            : src.filter(isInboxMission);
+
+        if (!filtered.length) {
+            list.innerHTML = mobileInboxTab === 'contracts'
+                ? '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">No contract threads</div>'
+                : '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">No inbox activity</div>';
+            return;
+        }
+
+        list.innerHTML = filtered.map(m => `
+            <div class="mobile-chat-row" onclick="window.openMobileChat('${m.id}')">
+                <div class="row-pfp">
+                    ${missionPeerAvatarMarkup(m, mobileInboxAuth)}
+                </div>
+                <div class="row-info">
+                    <span class="row-name">${missionPeerName(m, mobileInboxAuth) || m.channelName}</span>
+                    <span class="row-msg">${m.status}: ${m.title}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.switchMobileInboxTab = function(tab) {
+        mobileInboxTab = (tab === 'contracts') ? 'contracts' : 'inbox';
+        setMobileInboxTabUI();
+        renderMobileInboxList();
+    };
+
     window.toggleMessagesDropdown = async function(e) {
         if (e) e.stopPropagation();
         
@@ -446,10 +568,15 @@
         if (!document.getElementById('mobileInboxHub')) window.injectGlobalInbox();
         
         document.body.classList.add('mobile-inbox-active');
-        const grid = document.getElementById('inboxHexagonGrid');
-        const list = document.getElementById('mobileChatList');
+        const list = document.getElementById('mobileInboxList');
         
-        if (!grid || !list) return;
+        if (!list) return;
+
+        list.innerHTML = '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">No inbox activity</div>';
+        mobileInboxTab = 'inbox';
+        mobileInboxMissions = [];
+        mobileInboxAuth = null;
+        setMobileInboxTabUI();
 
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         if (!auth || !auth.token) return window.location.href='/login/';
@@ -460,28 +587,16 @@
             });
             const data = await res.json();
             if (data.success && data.missions) {
-                grid.innerHTML = data.missions.slice(0, 8).map(m => `
-                    <div class="story-hex-wrap" onclick="window.openMobileChat('${m.id}')">
-                        <div class="story-hex">
-                            <div style="font-weight:900; color:#fff;">${m.channelName.charAt(0)}</div>
-                        </div>
-                        <span class="story-name">${m.channelName.split(' ')[0]}</span>
-                    </div>
-                `).join('');
-
-                list.innerHTML = data.missions.map(m => `
-                    <div class="mobile-chat-row" onclick="window.openMobileChat('${m.id}')">
-                        <div class="row-pfp">
-                            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#111; color:var(--studio-accent); font-weight:900;">${m.channelName.charAt(0)}</div>
-                        </div>
-                        <div class="row-info">
-                            <span class="row-name">${m.channelName}</span>
-                            <span class="row-msg">${m.status}: ${m.title}</span>
-                        </div>
-                    </div>
-                `).join('');
+                mobileInboxMissions = data.missions;
+                mobileInboxAuth = auth;
+                setMobileInboxTabUI();
+                renderMobileInboxList();
             }
-        } catch (err) { console.error(err); }
+        } catch (err) {
+            console.error(err);
+            mobileInboxMissions = [];
+            list.innerHTML = '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">Unable to load inbox</div>';
+        }
     };
 
     window.openMobileChat = async function(missionId) {
@@ -497,7 +612,9 @@
             const data = await res.json();
             if (data.success) {
                 renderMobileMessages(data.messages);
-                document.getElementById('chatHeaderName').textContent = missionId.substring(0,8).toUpperCase();
+                const thread = (mobileInboxMissions || []).find(m => String(m.id) === String(missionId));
+                const peerName = thread ? (missionPeerName(thread, mobileInboxAuth) || thread.channelName) : null;
+                document.getElementById('chatHeaderName').textContent = peerName || missionId.substring(0,8).toUpperCase();
             }
         } catch (err) { console.error(err); }
     };
@@ -537,7 +654,10 @@
         if (!list) return;
 
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
-        if (!auth || !auth.token) return;
+        if (!auth || !auth.token) {
+            list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">Login to view network activity</div>';
+            return;
+        }
 
         try {
             const res = await fetch('/.netlify/functions/get-my-missions', {
@@ -554,20 +674,31 @@
                     const item = document.createElement('div');
                     item.className = 'dropdown-item';
                     const isHoster = m.hoster === auth.user.username;
+                    const peerName = missionPeerName(m, auth) || (isHoster ? m.streamer : m.hoster) || m.channelName || 'User';
+                    const peerAvatarUrl = missionPeerAvatarUrl(m, auth);
+                    const peerInitial = ((peerName.charAt(0) || '?')).toUpperCase();
+                    const peerAvatar = peerAvatarUrl
+                        ? `<img src="${peerAvatarUrl}" alt="${peerName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+                        : peerInitial;
                     const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
                     item.onclick = () => window.location.href = `${portalUrl}?missionId=${m.id}`;
                     const statusColor = m.status === 'APPROVED' ? '#2ecc71' : (m.status === 'PENDING' ? '#ffd700' : '#888');
                     item.innerHTML = `
-                        <div class="item-avatar" style="border-color:${statusColor}">${m.channelName.charAt(0)}</div>
+                        <div class="item-avatar" style="border-color:${statusColor}">${peerAvatar}</div>
                         <div class="item-info">
                             <div class="item-title">${m.title}</div>
-                            <div class="item-meta">${m.status} ΓÇó @${isHoster ? m.streamer : m.hoster}</div>
+                            <div class="item-meta">${m.status} ΓÇó @${peerName}</div>
                         </div>
                     `;
                     list.appendChild(item);
                 });
+            } else {
+                list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">No recent network activity</div>';
             }
-        } catch (err) { console.error('Feed error:', err); }
+        } catch (err) {
+            console.error('Feed error:', err);
+            list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">Unable to load activity</div>';
+        }
     }
 })();
 
@@ -576,12 +707,23 @@
   function syncAuthState(){
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
     const accountToggle = document.getElementById('accountToggle');
+    const isMobileUI = document.body.classList.contains('is-mobile') || window.matchMedia('(max-width: 1024px)').matches;
     
     // Restore Home Button (Brand Hex)
     const brandContainer = document.querySelector('.site-header .brand');
     if (brandContainer) brandContainer.innerHTML = `<div class="brand-hex" onclick="window.location.href='/'"></div>`;
 
     if (!accountToggle) return;
+
+    if (isMobileUI) {
+      accountToggle.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `;
+      if (window.injectAccountDropdown) window.injectAccountDropdown();
+      return;
+    }
 
     if (auth.isLoggedIn) {
       const user = auth.user || {};

@@ -172,8 +172,13 @@
 
     function toggleCartDropdown(button) {
         let dropdown = document.getElementById('cartDropdown');
+        const shouldOpenUp = window.matchMedia('(max-width: 1024px)').matches;
+        const isDockedLeft = shouldOpenUp && document.body.classList.contains('modal-open');
         if (dropdown) {
-            const wasActive = dropdown.classList.contains('active');
+            dropdown.classList.remove('cart-dropdown-center', 'cart-dropdown-side-right');
+            dropdown.classList.toggle('cart-dropdown-up', shouldOpenUp && !isDockedLeft);
+            if (shouldOpenUp && !isDockedLeft) dropdown.classList.add('cart-dropdown-center');
+            if (isDockedLeft) dropdown.classList.add('cart-dropdown-side-right');
             dropdown.classList.toggle('active');
             return;
         }
@@ -181,6 +186,11 @@
         dropdown = document.createElement('div');
         dropdown.id = 'cartDropdown';
         dropdown.className = 'cart-dropdown glass-pill';
+        if (shouldOpenUp && !isDockedLeft) {
+            dropdown.classList.add('cart-dropdown-up', 'cart-dropdown-center');
+        } else if (isDockedLeft) {
+            dropdown.classList.add('cart-dropdown-side-right');
+        }
         button.parentElement.appendChild(dropdown);
 
         renderDropdownContent();
