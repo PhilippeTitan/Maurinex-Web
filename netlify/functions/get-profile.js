@@ -38,16 +38,11 @@ exports.handler = async (event) => {
     }
 
     const row = result.rows[0];
-
-    // If profile columns are null, it means the profile record is missing. Create it now.
     if (row.bookings_count === null) {
-        await client.query('INSERT INTO profiles (user_id) VALUES ($1) ON CONFLICT DO NOTHING', [decoded.id]);
-        // Re-fetch to get defaults or just use defaults
-        row.bookings_count = 0;
-        row.stream_hours = 0;
-        row.joined_date = new Date();
-        row.account_type = 'viewer';
-        row.status = 'OFFLINE';
+      return {
+        statusCode: 404,
+        body: JSON.stringify({ message: 'Profile not found' })
+      };
     }
 
     return {

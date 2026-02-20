@@ -36,7 +36,10 @@ exports.handler = async (event) => {
         return { statusCode: 404, headers, body: JSON.stringify({ message: 'Mission not found' }) };
     }
     const mission = missionCheck.rows[0];
-    if (mission.streamer_id !== userId && mission.hoster_id !== userId) {
+    const uid = Number(userId);
+    const streamerId = Number(mission.streamer_id);
+    const hosterId = Number(mission.hoster_id);
+    if (uid !== streamerId && uid !== hosterId) {
         return { statusCode: 403, headers, body: JSON.stringify({ message: 'Forbidden' }) };
     }
 

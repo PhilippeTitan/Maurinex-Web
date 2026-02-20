@@ -1,6 +1,85 @@
 const { Client } = require('pg');
 const jwt = require('jsonwebtoken');
 
+async function ensureDirectMaurinexInbox(client, userId, username) {
+  const mainUsername = (process.env.MAURINEX_WELCOME_USERNAME || 'Maurinex').trim();
+  const mainEmail = (process.env.MAURINEX_WELCOME_EMAIL || 'maurinex.contact@gmail.com').trim().toLowerCase();
+  const fallbackMessage = `Welcome ${username || 'to Maurinex'}! This is your direct line to Maurinex support.`;
+
+  const mainUserRes = await client.query(
+    `SELECT id, username
+       FROM users
+      WHERE LOWER(email) = $1 OR LOWER(username) = LOWER($2)
+      ORDER BY CASE WHEN LOWER(email) = $1 THEN 0 ELSE 1 END, id ASC
+      LIMIT 1`,
+    [mainEmail, mainUsername]
+  );
+  if (!mainUserRes.rows.length) return;
+  const mainUserId = mainUserRes.rows[0].id;
+  if (Number(mainUserId) === Number(userId)) return;
+
+  const existingRes = await client.query(
+    `SELECT id
+       FROM missions
+      WHERE streamer_id = $1
+        AND hoster_id = $2
+        AND category = 'ONBOARDING'
+      ORDER BY created_at DESC
+      LIMIT 1`,
+    [userId, mainUserId]
+  );
+
+  let missionId = existingRes.rows[0] && existingRes.rows[0].id;
+  if (!missionId) {
+    let channelRes = await client.query(
+      'SELECT id FROM channels WHERE owner_id = $1 ORDER BY created_at ASC LIMIT 1',
+      [mainUserId]
+    );
+
+    if (!channelRes.rows.length) {
+      channelRes = await client.query(
+        `INSERT INTO channels (owner_id, name, icon, price, duration, unit, status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         RETURNING id`,
+        [mainUserId, 'Maurinex Welcome', 'chat', 0, 0, 'min', 'ONLINE']
+      );
+    }
+
+    missionId = channelRes.rows[0] && channelRes.rows[0].id
+      ? (await client.query(
+          `INSERT INTO missions (streamer_id, hoster_id, channel_id, title, description, category, final_price, status)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+           RETURNING id`,
+          [
+            userId,
+            mainUserId,
+            channelRes.rows[0].id,
+            'Welcome Thread',
+            'Auto-created support thread with Maurinex.',
+            'ONBOARDING',
+            0,
+            'APPROVED'
+          ]
+        )).rows[0].id
+      : null;
+  }
+
+  if (!missionId) return;
+
+  const hasWelcomeRes = await client.query(
+    'SELECT id FROM messages WHERE mission_id = $1 AND sender_id = $2 ORDER BY created_at ASC LIMIT 1',
+    [missionId, mainUserId]
+  );
+  if (!hasWelcomeRes.rows.length) {
+    await client.query(
+      `INSERT INTO messages (mission_id, sender_id, content, type)
+       VALUES ($1, $2, $3, $4)`,
+      [missionId, mainUserId, fallbackMessage, 'system']
+    );
+    await client.query('UPDATE missions SET updated_at = CURRENT_TIMESTAMP WHERE id = $1', [missionId]);
+  }
+}
+
 async function ensureCorePrefsTable(client) {
   await client.query(`
     CREATE TABLE IF NOT EXISTS mission_core_prefs (
@@ -56,9 +135,11 @@ exports.handler = async (event) => {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
     const userId = decoded.id;
+    const username = decoded.username || (decoded.user && decoded.user.username) || '';
 
     await client.connect();
     await ensureCorePrefsTable(client);
+    await ensureDirectMaurinexInbox(client, userId, username);
 
     // Fetch missions where user is either streamer or hoster
     const missionsRes = await client.query(`
@@ -96,7 +177,7 @@ exports.handler = async (event) => {
     for (let mission of missionsRes.rows) {
         // Fetch last message for preview
         const msgRes = await client.query(`
-            SELECT content, created_at FROM messages 
+            SELECT content, created_at, sender_id FROM messages 
             WHERE mission_id = $1 
             ORDER BY created_at DESC LIMIT 1
         `, [mission.id]);
@@ -153,6 +234,8 @@ exports.handler = async (event) => {
             coreScopeVersion: mission.core_scope_version || null,
             channelName: mission.channel_name,
             lastMessage: msgRes.rows[0] ? msgRes.rows[0].content : null,
+            lastMessageAt: msgRes.rows[0] ? msgRes.rows[0].created_at : null,
+            lastMessageSenderId: msgRes.rows[0] ? msgRes.rows[0].sender_id : null,
             updatedAt: mission.updated_at,
             duration: mission.contract_duration,
             supportProtocol: mission.support_protocol,

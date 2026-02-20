@@ -61,13 +61,13 @@
                 <a class="mobile-nav-item" id="nav-messages-hexa" href="#" onclick="if(window.toggleMessagesDropdown) window.toggleMessagesDropdown(); return false;" aria-label="Inbox">
                     <span class="mobile-nav-icon">${icons.inbox}</span>
                 </a>
-                <a class="mobile-nav-item" href="#" onclick="if(window.switchStreamerView) window.switchStreamerView('home'); else window.location.href='/social-assistance/Streamer/'; return false;" aria-label="Stream">
+                <a class="mobile-nav-item" href="#" onclick="if(window.showPortalLocked) window.showPortalLocked('streamer'); return false;" aria-label="Stream">
                     <span class="mobile-nav-icon">${icons.stream}</span>
                 </a>
-                <a class="mobile-nav-item mobile-nav-center" id="nav-manager-shield" href="#" onclick="window.location.href='/social-assistance/Manager/'; return false;" aria-label="Core">
+                <a class="mobile-nav-item mobile-nav-center" id="nav-manager-shield" href="#" onclick="if(window.showPortalLocked) window.showPortalLocked('core'); return false;" aria-label="Core">
                     <span class="mobile-nav-icon">${icons.core}</span>
                 </a>
-                <a class="mobile-nav-item" href="#" onclick="window.location.href='/social-assistance/Hoster/'; return false;" aria-label="Host">
+                <a class="mobile-nav-item" href="#" onclick="if(window.showPortalLocked) window.showPortalLocked('hoster'); return false;" aria-label="Host">
                     <span class="mobile-nav-icon">${icons.host}</span>
                 </a>
                 <a class="mobile-nav-item" href="#" onclick="window.location.href='/profile/'; return false;" aria-label="Profile">
@@ -111,8 +111,21 @@
         }
     }
 
-    // Run heavily to ensure it stays on top and present
+    let navSafetyTimerId = null;
+    function armNavSafetyLoop() {
+        if (navSafetyTimerId) return;
+        const loop = () => {
+            if (!document.hidden) forceMobileNav();
+            navSafetyTimerId = window.setTimeout(loop, 4000);
+        };
+        loop();
+    }
+
+    // Keep alive without forcing 1s background churn
     window.addEventListener('load', forceMobileNav);
     window.addEventListener('resize', forceMobileNav);
-    setInterval(forceMobileNav, 1000); 
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) forceMobileNav();
+    });
+    armNavSafetyLoop();
 })();

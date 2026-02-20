@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="/favicon-96x96.png" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/desktop-top-ui.css?v=20260220b">
   <link rel="stylesheet" href="hoster.css">
 </head>
 <body class="page-hoster studio-layout">
@@ -40,24 +41,13 @@
                 </button>
               </div>
         
-              <div class="messages-selector" id="messagesSelector">                <button id="messagesToggle" aria-label="View Missions" onclick="toggleMessagesDropdown(event)">
+              <div class="messages-selector" id="messagesSelector">                <button id="messagesToggle" aria-label="View Inbox" onclick="toggleMessagesDropdown(event)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
                     </svg>
                     <div id="headerMissionBadge" class="header-badge hidden">0</div>
                 </button>
-                <div class="messages-dropdown" id="messagesDropdown">
-                    <div class="dropdown-header">
-                        <h4>Incoming Briefings</h4>
-                    </div>
-                    <div class="dropdown-list" id="headerMissionsList">
-                        <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">No new requests</div>
-                    </div>
-                    <div class="dropdown-footer">
-                        <button onclick="showMissionsView(); toggleMessagesDropdown();">Access Mission Command</button>
-                    </div>
-                </div>
-            </div>
+              </div>
 
             <div class="account-selector" id="accountSelector">
                 <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation(event)" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
@@ -432,9 +422,9 @@
     <div id="hostConfigModal" class="hidden" data-channel-id=""></div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="/assets/js/app.js" defer></script>
-    <script src="/assets/js/mobile-nav.js" defer></script>
-    <script src="/assets/js/nav-safety.js" defer></script>
+<script src="/assets/js/app.js?v=20260220r" defer></script>
+    <script src="/assets/js/mobile-nav.js?v=20260220f" defer></script>
+    <script src="/assets/js/nav-safety.js?v=20260220a" defer></script>
     <script src="/assets/js/cart.js" defer></script>
     <script src="hoster.js" defer></script>
 </body>

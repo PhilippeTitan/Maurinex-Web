@@ -1925,17 +1925,18 @@ body::before {
 .mobile-only-view {
     display: none;
     position: fixed;
-    top: 65px; /* Under header */
+    top: 0;
     left: 0;
-    width: 100%;
-    height: calc(100vh - 65px - 70px); /* Adjust for header + bottom nav */
+    width: 100vw;
+    height: 100dvh;
     background: #000;
-    z-index: 3500;
+    z-index: 7000;
     overflow-y: auto;
 }
 
 @media (max-width: 768px) {
-    body.mobile-inbox-active .mobile-bottom-nav { z-index: 6000; }
+    body.mobile-inbox-active .mobile-bottom-nav { display: none !important; }
+    body.mobile-inbox-active .site-header { visibility: hidden; pointer-events: none; }
     body.mobile-inbox-active #mobileInboxHub { display: block; }
     
     .inbox-search-wrap {
@@ -2066,6 +2067,21 @@ body::before {
     .row-info { flex: 1; border-bottom: 1px solid #111; padding-bottom: 1rem; }
     .row-name { display: block; font-weight: 800; font-size: 0.95rem; color: #fff; margin-bottom: 0.2rem; }
     .row-msg { display: block; font-size: 0.8rem; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+    .row-unread-badge {
+        min-width: 1.25rem;
+        height: 1.25rem;
+        padding: 0 0.35rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--studio-accent);
+        color: #000;
+        font-size: 0.72rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 0.95rem;
+    }
 
     /* CHAT OVERLAY */
     .chat-overlay {
@@ -2091,9 +2107,47 @@ body::before {
     #chatHeaderStatus { font-size: 0.6rem; color: #2ecc71; }
 
     .message-stream { height: calc(100vh - 65px - 80px); padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .chat-intro-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.2rem 0 0.65rem;
+    }
+    .chat-intro-avatar {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 215, 0, 0.45);
+        background: #0f0f0f;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    }
+    .chat-intro-name {
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: 0.03em;
+    }
     .chat-input-footer { height: 80px; padding: 1rem; display: flex; gap: 0.75rem; border-top: 1px solid #1a1a1a; }
     .chat-input-footer input { flex: 1; background: #111; border: 1px solid #222; border-radius: 20px; padding: 0 1.25rem; color: #fff; }
     .chat-input-footer button { color: var(--studio-accent); background: none; border: none; font-weight: 900; text-transform: uppercase; }
+
+    body.mobile-inbox-active #mobileActiveChat .chat-input-footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: calc(65px + env(safe-area-inset-bottom));
+        z-index: 7002;
+        background: #000;
+        border-top: 1px solid #1a1a1a;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    body.mobile-inbox-active #mobileActiveChat .message-stream {
+        height: calc(100dvh - 65px - 80px - 65px - env(safe-area-inset-bottom));
+    }
 }
 
 /* Ensure mobile nav is hidden on desktop */

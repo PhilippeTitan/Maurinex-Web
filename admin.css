@@ -882,19 +882,3 @@
         font-size: 1.4rem; /* Slightly larger for better visibility */
     }
 }
-
-/* --- Test-Only Styles --- */
-.test-only-button {
-    background-color: #555;
-    color: #fff;
-}
-.test-only-button:hover {
-    background-color: #777;
-}
-
-.test-highlight {
-    transition: background-color 0.5s ease-in-out;
-    background-color: #ffecb3; /* A light yellow */
-    border: 1px solid #fdd835;
-}
-/* --- End Test-Only Styles --- */

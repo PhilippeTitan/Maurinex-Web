@@ -33,12 +33,12 @@ window.selectRole = (role) => {
     pill.style.transform = 'scale(0.98)';
     setTimeout(() => {
       pill.style.transform = '';
-      if (role === 'hoster') {
-        window.location.href = '/social-assistance/Hoster/';
-      } else if (role === 'streamer') {
-        window.location.href = '/social-assistance/Streamer/';
-      } else if (role === 'manager') {
-        window.location.href = '/social-assistance/Manager/';
+      if (window.showPortalLocked) {
+        window.showPortalLocked(role);
+      } else if (window.showNeuralToast) {
+        window.showNeuralToast('Coming Soon', 'This portal is temporarily disabled.', 'info');
+      } else {
+        alert('This portal is temporarily disabled.');
       }
     }, 150);
   }

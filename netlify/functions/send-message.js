@@ -35,7 +35,12 @@ exports.handler = async (event) => {
     const missionCheck = await client.query('SELECT streamer_id, hoster_id FROM missions WHERE id = $1', [missionId]);
     if (missionCheck.rows.length === 0) return { statusCode: 404, headers, body: JSON.stringify({ message: 'Mission not found' }) };
     const mission = missionCheck.rows[0];
-    if (mission.streamer_id !== userId && mission.hoster_id !== userId) return { statusCode: 403, headers, body: JSON.stringify({ message: 'Forbidden' }) };
+    const uid = Number(userId);
+    const streamerId = Number(mission.streamer_id);
+    const hosterId = Number(mission.hoster_id);
+    if (uid !== streamerId && uid !== hosterId) {
+      return { statusCode: 403, headers, body: JSON.stringify({ message: 'Forbidden' }) };
+    }
 
     // 2. Insert message
     await client.query(`

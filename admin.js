@@ -415,35 +415,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             detailViewFooter.appendChild(deleteCategoryButton);
 
-            // --- TEST-ONLY: Simulate Change Button ---
-            const simulateChangeButton = document.createElement('button');
-            simulateChangeButton.className = 'action-button secondary test-only-button';
-            simulateChangeButton.textContent = 'Simulate Translation Change';
-            simulateChangeButton.addEventListener('click', () => {
-                const testKey = `serviceDetails.en.0.category_title`;
-                const inputToChange = detailViewContent.querySelector(`[data-path="${testKey}"]`);
-                
-                if (inputToChange) {
-                    const originalValue = "Creativity & Identity";
-                    const newValue = "Liberty & Identity";
-                    
-                    inputToChange.value = newValue;
-
-                    // Dispatch input event to trigger change detection
-                    inputToChange.dispatchEvent(new Event('input', { bubbles: true }));
-
-                    // Optional: visual cue
-                    inputToChange.classList.add('test-highlight');
-                    setTimeout(() => inputToChange.classList.remove('test-highlight'), 1500);
-
-                    console.log(`[TEST] Simulated change for key: ${testKey}. New value: "${newValue}"`);
-                } else {
-                    console.error(`[TEST] Could not find input for key: ${testKey}`);
-                    alert(`Test Error: Could not find the input field for the test key. This test can only be run on the first category ('Creativity & Identity').`);
-                }
-            });
-            detailViewFooter.appendChild(simulateChangeButton);
-            // --- END TEST-ONLY ---
         }
 
         detailViewModal.dataset.lang = lang;
