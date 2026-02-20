@@ -1,19 +1,19 @@
 {
 	"geolocation": {
 		"data": {
-			"city": "Fort Liberté",
+			"city": "Gonaïves",
 			"country": {
 				"code": "HT",
 				"name": "Haiti"
 			},
 			"subdivision": {
-				"code": "NE",
-				"name": "Nord-Est"
+				"code": "AR",
+				"name": "Artibonite"
 			},
 			"timezone": "America/Port-au-Prince",
-			"latitude": 19.6598,
-			"longitude": -71.838
+			"latitude": 19.4437,
+			"longitude": -72.6886
 		},
-		"timestamp": 1771509971926
+		"timestamp": 1771596396254
 	}
 }

@@ -27,6 +27,7 @@ exports.handler = async (event) => {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
     const userId = decoded.id;
+    const userIdNum = Number(userId);
 
     await client.connect();
 
@@ -56,15 +57,20 @@ exports.handler = async (event) => {
       headers,
       body: JSON.stringify({ 
           success: true, 
-          messages: messagesRes.rows.map(r => ({
-              id: r.id,
-              content: r.content,
-              type: r.type,
-              senderId: r.sender_id,
-              senderName: r.sender_name,
-              createdAt: r.created_at,
-              isMe: r.sender_id === userId
-          }))
+          messages: messagesRes.rows.map(r => {
+              const senderIdNum = Number(r.sender_id);
+              return ({
+                  id: r.id,
+                  content: r.content,
+                  type: r.type,
+                  senderId: senderIdNum || r.sender_id,
+                  senderName: r.sender_name,
+                  createdAt: r.created_at,
+                  isMe: Number.isFinite(senderIdNum) && Number.isFinite(userIdNum)
+                    ? senderIdNum === userIdNum
+                    : String(r.sender_id) === String(userId)
+              });
+          })
       })
     };
 

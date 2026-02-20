@@ -27,6 +27,29 @@ body.page-profile.studio-layout {
 
 body.page-profile.studio-layout::before { display: none !important; }
 
+@media (min-width: 769px) {
+    body.page-profile .site-header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    body.page-profile .site-header .brand {
+        position: static;
+        transform: none;
+        justify-self: center;
+    }
+
+    body.page-profile .site-header .support-selector {
+        justify-self: start;
+    }
+
+    body.page-profile .site-header .header-selectors {
+        justify-self: end;
+        flex: 0;
+    }
+}
+
 /* --- LAYOUT FLOW --- */
 .dashboard-main {
     display: flex;

@@ -1061,6 +1061,21 @@
         }
     };
 
+    function resolveMessageIsMe(msg, auth) {
+        if (!msg) return false;
+        if (msg.isMe === true) return true;
+        if (msg.isMe === false) return false;
+        const authId = auth && auth.user && auth.user.id;
+        const senderId = msg.senderId ?? msg.sender_id ?? msg.senderID;
+        if (authId == null || senderId == null) return false;
+        return Number(senderId) === Number(authId) || String(senderId) === String(authId);
+    }
+
+    function resolveMessageContent(msg) {
+        if (!msg) return '';
+        return msg.content ?? msg.message ?? msg.body ?? '';
+    }
+
     function renderMobileMessages(messages, stickBottom = false) {
         const container = document.getElementById('mobileMessageStream');
         if (!container) return;
@@ -1076,11 +1091,15 @@
                 <div class="chat-intro-name">${peerName}</div>
             </div>
         `;
-        const items = (Array.isArray(messages) ? messages : []).map(msg => `
-            <div class="msg-bubble ${msg.isMe ? 'sent' : 'received'}" style="align-self: ${msg.isMe ? 'flex-end' : 'flex-start'}; background: ${msg.isMe ? 'var(--studio-accent)' : '#1a1a1a'}; color: ${msg.isMe ? '#000' : '#fff'}; padding: 0.75rem 1rem; border-radius: 15px; max-width: 80%; font-size: 0.85rem;">
-                ${msg.content}
-            </div>
-        `).join('');
+        const items = (Array.isArray(messages) ? messages : []).map(msg => {
+            const isMe = resolveMessageIsMe(msg, auth);
+            const content = escapeHtml(resolveMessageContent(msg));
+            return `
+                <div class="msg-bubble ${isMe ? 'sent' : 'received'}" style="align-self: ${isMe ? 'flex-end' : 'flex-start'}; background: ${isMe ? 'var(--studio-accent)' : '#1a1a1a'}; color: ${isMe ? '#000' : '#fff'}; padding: 0.75rem 1rem; border-radius: 15px; max-width: 80%; font-size: 0.85rem;">
+                    ${content}
+                </div>
+            `;
+        }).join('');
         container.innerHTML = `${intro}${items || '<div class="desktop-inbox-empty">No messages yet</div>'}`;
         container.scrollTop = stickBottom ? container.scrollHeight : 0;
     }
@@ -1214,11 +1233,16 @@
             stream.innerHTML = '<div class="desktop-inbox-empty">No messages yet</div>';
             return;
         }
-        stream.innerHTML = items.map((msg) => `
-            <div class="desktop-inbox-chat-msg ${msg.isMe ? 'is-me' : 'is-peer'}">
-                <span>${msg.content || ''}</span>
-            </div>
-        `).join('');
+        const auth = desktopInboxAuth || readAuthState();
+        stream.innerHTML = items.map((msg) => {
+            const isMe = resolveMessageIsMe(msg, auth);
+            const content = escapeHtml(resolveMessageContent(msg));
+            return `
+                <div class="desktop-inbox-chat-msg ${isMe ? 'is-me' : 'is-peer'}">
+                    <span>${content}</span>
+                </div>
+            `;
+        }).join('');
         stream.scrollTop = stream.scrollHeight;
     }
 
