@@ -525,8 +525,23 @@ window.openMissionDetail = (id) => {
                 <button class="action-btn-mini gold" onclick="initiateCounterOffer()">COUNTER</button>
                 <button class="action-btn-mini danger" onclick="rejectMission()">REJECT</button>
             `;
+        } else if (m.status === 'CORE_POLICY_CONFLICT') {
+            actionContainer.innerHTML = `
+                <div style="color:var(--studio-accent); font-size:0.62rem; font-weight:800; text-align:center; text-transform:uppercase;">
+                    Legacy core conflict detected. You can continue negotiation and set core preferences separately.
+                </div>
+                <button class="action-btn-mini success" onclick="acceptMission()">ACCEPT OFFER</button>
+                <button class="action-btn-mini gold" onclick="initiateCounterOffer()">COUNTER</button>
+                <button class="action-btn-mini danger" onclick="rejectMission()">REJECT</button>
+                <button class="action-btn-mini gold" onclick="setCoreMode('MANAGED')">I WANT MANAGED</button>
+                <button class="action-btn-mini" onclick="setCoreMode('MANUAL')">I WANT MANUAL</button>
+                <button class="action-btn-mini" onclick="window.location.href='/social-assistance/Manager/?role=hoster&missionId=${encodeURIComponent(m.id)}'">REVIEW CORE SCOPE</button>
+            `;
         } else if (m.status === 'APPROVED') {
             actionContainer.innerHTML = `
+                <button class="action-btn-mini gold" onclick="setMissionRtmp()">SET RTMP</button>
+                <button class="action-btn-mini" onclick="markHosterSetupDone()">MARK HOSTER READY</button>
+                <button class="action-btn-mini" onclick="markCoreSessionDone()">MARK CORE SESSION DONE</button>
                 <button class="action-btn-mini danger" onclick="requestTermination()">REQUEST TERMINATION</button>
             `;
         } else if (m.status === 'TERMINATION_PENDING') {
@@ -629,27 +644,46 @@ window.sendQuickMsg = (text) => {
 window.acceptMission = () => {
     if (!currentMission) return;
     const duration = currentMission.duration || '1 Week';
-    const streamerPref = currentMission.supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual';
     window.showNeuralDialog(
-        "Finalize Technical Protocol",
-        `Handshake requested for '${duration}' at $${Math.round(currentMission.price)}. Streamer preference: ${streamerPref}. How will you manage this node?`,
+        "Finalize Contract",
+        `Handshake requested for '${duration}' at $${Math.round(currentMission.price)}. Core setup choices are configured separately after terms are locked.`,
         "confirm",
         async () => {
-            const hosterProtocol = confirm(`Authorize NEURAL ASSIST (Managed by Maurinex)?\n\nOK = Yes, Manage it for me.\nCancel = No, I will handle OBS manually.`) ? 'MANAGED' : 'MANUAL';
             const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
             try {
                 const res = await fetch('/.netlify/functions/update-mission-status', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
-                    body: JSON.stringify({ missionId: currentMission.id, status: 'APPROVED', supportProtocol: hosterProtocol })
+                    body: JSON.stringify({ missionId: currentMission.id, status: 'APPROVED' })
                 });
                 const data = await res.json();
                 if (data.success) {
-                    window.showNeuralDialog("Contract Locked", "Handshake synchronized.", "alert", () => window.location.reload());
+                    window.showNeuralDialog("Contract Locked", "Handshake synchronized. Opening Core setup.", "alert", () => {
+                        window.location.href = `/social-assistance/Manager/?role=hoster&missionId=${encodeURIComponent(currentMission.id)}`;
+                    });
                 }
             } catch (err) { console.error(err); }
         }
     );
+};
+
+window.setCoreMode = async (mode) => {
+    if (!currentMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/set-core-mode', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentMission.id, mode })
+        });
+        const data = await res.json();
+        if (data.success) {
+            const alignedTxt = data.aligned
+                ? 'Preference saved. Both parties currently selected the same mode.'
+                : 'Preference saved. Parties may choose different setup modes.';
+            window.showNeuralDialog("Core Preference Updated", alignedTxt, "alert", () => window.location.reload());
+        }
+    } catch (err) { console.error(err); }
 };
 
 window.rejectMission = () => {
@@ -666,6 +700,52 @@ window.rejectMission = () => {
             loadMissions();
         } catch (err) { console.error(err); }
     });
+};
+
+window.setMissionRtmp = async () => {
+    if (!currentMission) return;
+    const rtmpUrl = prompt('Enter RTMP URL (example: rtmp://live.example.com/app)');
+    if (!rtmpUrl) return;
+    const rtmpKey = prompt('Enter RTMP Stream Key');
+    if (!rtmpKey) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/set-mission-rtmp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentMission.id, rtmpUrl, rtmpKey })
+        });
+        const data = await res.json();
+        if (data.success) window.showNeuralDialog("RTMP Saved", "Execution RTMP credentials were saved.", "alert", () => window.location.reload());
+    } catch (err) { console.error(err); }
+};
+
+window.markHosterSetupDone = async () => {
+    if (!currentMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/update-execution-checklist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentMission.id, hosterSetupDone: true })
+        });
+        const data = await res.json();
+        if (data.success) window.showNeuralDialog("Checklist Updated", "Hoster setup marked as done.", "alert", () => window.location.reload());
+    } catch (err) { console.error(err); }
+};
+
+window.markCoreSessionDone = async () => {
+    if (!currentMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/update-execution-checklist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentMission.id, coreSessionDone: true })
+        });
+        const data = await res.json();
+        if (data.success) window.showNeuralDialog("Checklist Updated", "Core session marked as done.", "alert", () => window.location.reload());
+    } catch (err) { console.error(err); }
 };
 
 async function renderMessages() {

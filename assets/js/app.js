@@ -494,6 +494,50 @@
     let mobileInboxTab = 'inbox';
     let mobileInboxMissions = [];
     let mobileInboxAuth = null;
+    let desktopInboxTab = 'inbox';
+    let desktopInboxMissions = [];
+    let desktopInboxAuth = null;
+
+    function ensureDesktopInboxUI() {
+        if (document.body && document.body.classList.contains('page-login')) return;
+
+        if (!document.getElementById('messagesSelector')) {
+            const dock = document.createElement('div');
+            dock.className = 'desktop-message-dock';
+            dock.innerHTML = `
+                <div class="messages-selector desktop-messages-selector" id="messagesSelector">
+                    <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Inbox" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                        </svg>
+                        <div id="headerMissionBadge" class="header-badge hidden">0</div>
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(dock);
+        }
+
+        if (!document.getElementById('desktopInboxPanel')) {
+            const panel = document.createElement('aside');
+            panel.className = 'desktop-inbox-panel';
+            panel.id = 'desktopInboxPanel';
+            panel.setAttribute('aria-label', 'Desktop Inbox');
+            panel.innerHTML = `
+                <div class="desktop-inbox-header">
+                    <h4>Inbox</h4>
+                    <span id="desktopInboxBadge" class="desktop-inbox-badge">0</span>
+                </div>
+                <div class="desktop-inbox-tabs" role="tablist" aria-label="Desktop inbox filters">
+                    <button class="desktop-inbox-tab is-active" id="desktopInboxTabInbox" type="button" role="tab" aria-selected="true" onclick="window.switchDesktopInboxTab('inbox')">Inbox</button>
+                    <button class="desktop-inbox-tab" id="desktopInboxTabContracts" type="button" role="tab" aria-selected="false" onclick="window.switchDesktopInboxTab('contracts')">Contracts</button>
+                </div>
+                <div class="desktop-inbox-list" id="desktopInboxList">
+                    <div class="desktop-inbox-empty">Syncing telemetry...</div>
+                </div>
+            `;
+            document.body.appendChild(panel);
+        }
+    }
 
     function setMobileInboxTabUI() {
         const inboxBtn = document.getElementById('inboxTabInbox');
@@ -551,17 +595,15 @@
             window.openMobileInbox();
             return;
         }
-
-        const dd = document.getElementById('messagesDropdown');
-        if (!dd) return;
-        
-        const isActive = dd.classList.contains('active');
+        const panel = document.getElementById('desktopInboxPanel');
+        const toggle = document.getElementById('messagesToggle');
+        if (!panel) return;
+        const shouldOpen = !panel.classList.contains('active');
         window.closeAllHeaderDropdowns();
-        
-        if (!isActive) {
-            dd.classList.add('active');
-            await refreshActivityFeed();
-        }
+        if (!shouldOpen) return;
+        panel.classList.add('active');
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        await refreshDesktopInboxFeed();
     };
 
     window.openMobileInbox = async function() {
@@ -649,14 +691,10 @@
         container.scrollTop = container.scrollHeight;
     }
 
-    async function refreshActivityFeed() {
-        const list = document.getElementById('headerMissionsList');
-        if (!list) return;
-
+    async function fetchActivityFeedData() {
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         if (!auth || !auth.token) {
-            list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">Login to view network activity</div>';
-            return;
+            return { auth: null, missions: null, error: null };
         }
 
         try {
@@ -664,42 +702,117 @@
                 headers: { 'Authorization': `Bearer ${auth.token}` }
             });
             const data = await res.json();
-            if (data.success && data.missions) {
-                if (data.missions.length === 0) {
-                    list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">No recent network activity</div>';
-                    return;
-                }
-                list.innerHTML = '';
-                data.missions.slice(0, 5).forEach(m => {
-                    const item = document.createElement('div');
-                    item.className = 'dropdown-item';
-                    const isHoster = m.hoster === auth.user.username;
-                    const peerName = missionPeerName(m, auth) || (isHoster ? m.streamer : m.hoster) || m.channelName || 'User';
-                    const peerAvatarUrl = missionPeerAvatarUrl(m, auth);
-                    const peerInitial = ((peerName.charAt(0) || '?')).toUpperCase();
-                    const peerAvatar = peerAvatarUrl
-                        ? `<img src="${peerAvatarUrl}" alt="${peerName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
-                        : peerInitial;
-                    const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
-                    item.onclick = () => window.location.href = `${portalUrl}?missionId=${m.id}`;
-                    const statusColor = m.status === 'APPROVED' ? '#2ecc71' : (m.status === 'PENDING' ? '#ffd700' : '#888');
-                    item.innerHTML = `
-                        <div class="item-avatar" style="border-color:${statusColor}">${peerAvatar}</div>
-                        <div class="item-info">
-                            <div class="item-title">${m.title}</div>
-                            <div class="item-meta">${m.status} ΓÇó @${peerName}</div>
-                        </div>
-                    `;
-                    list.appendChild(item);
-                });
-            } else {
-                list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">No recent network activity</div>';
-            }
+            if (data.success && Array.isArray(data.missions)) return { auth, missions: data.missions, error: null };
+            return { auth, missions: [], error: null };
         } catch (err) {
             console.error('Feed error:', err);
-            list.innerHTML = '<div style="padding:2rem; text-align:center; font-size:0.7rem; color:#555;">Unable to load activity</div>';
+            return { auth, missions: [], error: err };
         }
     }
+
+    function setDesktopInboxTabUI() {
+        const inboxBtn = document.getElementById('desktopInboxTabInbox');
+        const contractsBtn = document.getElementById('desktopInboxTabContracts');
+        if (inboxBtn) {
+            inboxBtn.classList.toggle('is-active', desktopInboxTab === 'inbox');
+            inboxBtn.setAttribute('aria-selected', desktopInboxTab === 'inbox' ? 'true' : 'false');
+        }
+        if (contractsBtn) {
+            contractsBtn.classList.toggle('is-active', desktopInboxTab === 'contracts');
+            contractsBtn.setAttribute('aria-selected', desktopInboxTab === 'contracts' ? 'true' : 'false');
+        }
+    }
+
+    function renderDesktopInboxList() {
+        const list = document.getElementById('desktopInboxList');
+        const badge = document.getElementById('desktopInboxBadge');
+        const iconBadge = document.getElementById('headerMissionBadge');
+        if (!list) return;
+        const src = Array.isArray(desktopInboxMissions) ? desktopInboxMissions : [];
+        const filtered = desktopInboxTab === 'contracts'
+            ? src.filter(isContractMission)
+            : src.filter(isInboxMission);
+        const totalCount = src.length;
+
+        if (badge) {
+            const contractsCount = src.filter(isContractMission).length;
+            const inboxCount = src.filter(isInboxMission).length;
+            badge.textContent = String(desktopInboxTab === 'contracts' ? contractsCount : inboxCount);
+        }
+
+        if (iconBadge) {
+            if (totalCount > 0) {
+                iconBadge.textContent = String(totalCount > 99 ? '99+' : totalCount);
+                iconBadge.classList.remove('hidden');
+            } else {
+                iconBadge.textContent = '0';
+                iconBadge.classList.add('hidden');
+            }
+        }
+
+        if (!desktopInboxAuth || !desktopInboxAuth.token) {
+            list.innerHTML = '<div class="desktop-inbox-empty">Login to view inbox</div>';
+            return;
+        }
+
+        if (!filtered.length) {
+            list.innerHTML = desktopInboxTab === 'contracts'
+                ? '<div class="desktop-inbox-empty">No contract threads</div>'
+                : '<div class="desktop-inbox-empty">No inbox activity</div>';
+            return;
+        }
+
+        list.innerHTML = filtered.slice(0, 14).map((m) => {
+            const isHoster = m.hoster === desktopInboxAuth.user.username;
+            const peerName = missionPeerName(m, desktopInboxAuth) || (isHoster ? m.streamer : m.hoster) || m.channelName || 'User';
+            const peerAvatar = missionPeerAvatarMarkup(m, desktopInboxAuth);
+            const statusText = String(m.status || '').toUpperCase();
+            const portalUrl = isHoster ? '/social-assistance/Hoster/' : '/social-assistance/Streamer/';
+            return `
+                <button class="desktop-inbox-row" type="button" onclick="window.location.href='${portalUrl}?missionId=${m.id}'">
+                    <div class="desktop-inbox-avatar">${peerAvatar}</div>
+                    <div class="desktop-inbox-row-main">
+                        <span class="desktop-inbox-row-name">${peerName}</span>
+                        <span class="desktop-inbox-row-meta">${statusText} - ${m.title || ''}</span>
+                    </div>
+                </button>
+            `;
+        }).join('');
+    }
+
+    async function refreshDesktopInboxFeed() {
+        const list = document.getElementById('desktopInboxList');
+        if (!list) return;
+        list.innerHTML = '<div class="desktop-inbox-empty">Syncing telemetry...</div>';
+        const { auth, missions, error } = await fetchActivityFeedData();
+        desktopInboxAuth = auth;
+        desktopInboxMissions = Array.isArray(missions) ? missions : [];
+        setDesktopInboxTabUI();
+        renderDesktopInboxList();
+        if (error && desktopInboxAuth) {
+            list.innerHTML = '<div class="desktop-inbox-empty">Unable to load inbox</div>';
+        }
+    }
+
+    window.switchDesktopInboxTab = function(tab) {
+        desktopInboxTab = (tab === 'contracts') ? 'contracts' : 'inbox';
+        setDesktopInboxTabUI();
+        renderDesktopInboxList();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        ensureDesktopInboxUI();
+        if (!document.body.classList.contains('page-login') && document.getElementById('desktopInboxPanel')) {
+            desktopInboxTab = 'inbox';
+            setDesktopInboxTabUI();
+            refreshDesktopInboxFeed();
+            setInterval(refreshDesktopInboxFeed, 60000);
+        }
+    });
+
+    window.addEventListener('focus', () => {
+        if (!document.body.classList.contains('page-login') && document.getElementById('desktopInboxPanel')) refreshDesktopInboxFeed();
+    });
 })();
 
 // --- Auth Sync ---
@@ -748,9 +861,15 @@
 
 // --- Modal & Dropdown Helpers ---
 (function(){
-  window.closeAllHeaderDropdowns = () => document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
+  window.closeAllHeaderDropdowns = () => {
+    document.querySelectorAll('.messages-dropdown').forEach(d => d.classList.remove('active'));
+    const panel = document.getElementById('desktopInboxPanel');
+    const toggle = document.getElementById('messagesToggle');
+    if (panel) panel.classList.remove('active');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  };
   document.addEventListener('click', (e) => { 
-    if (!e.target.closest('#accountSelector') && !e.target.closest('#messagesSelector')) {
+    if (!e.target.closest('#accountSelector') && !e.target.closest('#messagesSelector') && !e.target.closest('#desktopInboxPanel')) {
         window.closeAllHeaderDropdowns(); 
     }
   });
@@ -812,3 +931,4 @@
     }
   });
 })();
+

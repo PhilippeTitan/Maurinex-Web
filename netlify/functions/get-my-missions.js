@@ -1,6 +1,38 @@
 const { Client } = require('pg');
 const jwt = require('jsonwebtoken');
 
+async function ensureCorePrefsTable(client) {
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS mission_core_prefs (
+      mission_id BIGINT PRIMARY KEY REFERENCES missions(id) ON DELETE CASCADE,
+      streamer_mode TEXT,
+      hoster_mode TEXT,
+      streamer_consented BOOLEAN DEFAULT FALSE,
+      hoster_consented BOOLEAN DEFAULT FALSE,
+      streamer_wants_core BOOLEAN DEFAULT FALSE,
+      hoster_wants_core BOOLEAN DEFAULT FALSE,
+      rtmp_url TEXT,
+      rtmp_key TEXT,
+      rtmp_set_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      rtmp_updated_at TIMESTAMP,
+      streamer_setup_done BOOLEAN DEFAULT FALSE,
+      hoster_setup_done BOOLEAN DEFAULT FALSE,
+      core_session_done BOOLEAN DEFAULT FALSE,
+      scope_version TEXT DEFAULT 'v1',
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS streamer_wants_core BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS hoster_wants_core BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_url TEXT`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_key TEXT`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_set_by INTEGER REFERENCES users(id) ON DELETE SET NULL`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_updated_at TIMESTAMP`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS streamer_setup_done BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS hoster_setup_done BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS core_session_done BOOLEAN DEFAULT FALSE`);
+}
+
 exports.handler = async (event) => {
   const headers = {
     'Access-Control-Allow-Origin': '*',
@@ -26,6 +58,7 @@ exports.handler = async (event) => {
     const userId = decoded.id;
 
     await client.connect();
+    await ensureCorePrefsTable(client);
 
     // Fetch missions where user is either streamer or hoster
     const missionsRes = await client.query(`
@@ -34,11 +67,26 @@ exports.handler = async (event) => {
              u_streamer.avatar_url as streamer_avatar_url,
              u_hoster.username as hoster_name,
              u_hoster.avatar_url as hoster_avatar_url,
-             c.name as channel_name
+             c.name as channel_name,
+             cp.streamer_mode as core_streamer_mode,
+             cp.hoster_mode as core_hoster_mode,
+             cp.streamer_consented as core_streamer_consented,
+             cp.hoster_consented as core_hoster_consented,
+             cp.streamer_wants_core as core_streamer_wants_core,
+             cp.hoster_wants_core as core_hoster_wants_core,
+             cp.rtmp_url as core_rtmp_url,
+             cp.rtmp_key as core_rtmp_key,
+             cp.rtmp_set_by as core_rtmp_set_by,
+             cp.rtmp_updated_at as core_rtmp_updated_at,
+             cp.streamer_setup_done as core_streamer_setup_done,
+             cp.hoster_setup_done as core_hoster_setup_done,
+             cp.core_session_done as core_session_done,
+             cp.scope_version as core_scope_version
       FROM missions m
       JOIN users u_streamer ON m.streamer_id = u_streamer.id
       JOIN users u_hoster ON m.hoster_id = u_hoster.id
       JOIN channels c ON m.channel_id = c.id
+      LEFT JOIN mission_core_prefs cp ON cp.mission_id = m.id
       WHERE m.streamer_id = $1 OR m.hoster_id = $1
       ORDER BY m.updated_at DESC
     `, [userId]);
@@ -77,6 +125,8 @@ exports.handler = async (event) => {
 
         missions.push({
             id: mission.id,
+            streamerId: mission.streamer_id,
+            hosterId: mission.hoster_id,
             channelId: mission.channel_id,
             title: mission.title,
             description: mission.description,
@@ -87,6 +137,20 @@ exports.handler = async (event) => {
             streamerAvatarUrl: mission.streamer_avatar_url || null,
             hoster: mission.hoster_name,
             hosterAvatarUrl: mission.hoster_avatar_url || null,
+            coreStreamerMode: mission.core_streamer_mode || null,
+            coreHosterMode: mission.core_hoster_mode || null,
+            coreStreamerConsented: !!mission.core_streamer_consented,
+            coreHosterConsented: !!mission.core_hoster_consented,
+            coreStreamerWantsCore: !!mission.core_streamer_wants_core,
+            coreHosterWantsCore: !!mission.core_hoster_wants_core,
+            coreRtmpUrl: mission.core_rtmp_url || null,
+            coreRtmpKey: mission.core_rtmp_key || null,
+            coreRtmpSetBy: mission.core_rtmp_set_by || null,
+            coreRtmpUpdatedAt: mission.core_rtmp_updated_at || null,
+            coreStreamerSetupDone: !!mission.core_streamer_setup_done,
+            coreHosterSetupDone: !!mission.core_hoster_setup_done,
+            coreSessionDone: !!mission.core_session_done,
+            coreScopeVersion: mission.core_scope_version || null,
             channelName: mission.channel_name,
             lastMessage: msgRes.rows[0] ? msgRes.rows[0].content : null,
             updatedAt: mission.updated_at,

@@ -151,25 +151,28 @@
 
   <div class="desktop-message-dock">
     <div class="messages-selector desktop-messages-selector" id="messagesSelector">
-      <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Missions">
+      <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Inbox" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
         </svg>
         <div id="headerMissionBadge" class="header-badge hidden">0</div>
       </button>
-      <div class="messages-dropdown" id="messagesDropdown">
-          <div class="dropdown-header">
-              <h4>Network Activity</h4>
-          </div>
-          <div class="dropdown-list" id="headerMissionsList">
-              <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">Syncing telemetry...</div>
-          </div>
-          <div class="dropdown-footer">
-              <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
-          </div>
-      </div>
     </div>
   </div>
+
+  <aside class="desktop-inbox-panel" id="desktopInboxPanel" aria-label="Desktop Inbox">
+    <div class="desktop-inbox-header">
+      <h4>Inbox</h4>
+      <span id="desktopInboxBadge" class="desktop-inbox-badge">0</span>
+    </div>
+    <div class="desktop-inbox-tabs" role="tablist" aria-label="Desktop inbox filters">
+      <button class="desktop-inbox-tab is-active" id="desktopInboxTabInbox" type="button" role="tab" aria-selected="true" onclick="window.switchDesktopInboxTab('inbox')">Inbox</button>
+      <button class="desktop-inbox-tab" id="desktopInboxTabContracts" type="button" role="tab" aria-selected="false" onclick="window.switchDesktopInboxTab('contracts')">Contracts</button>
+    </div>
+    <div class="desktop-inbox-list" id="desktopInboxList">
+      <div class="desktop-inbox-empty">Syncing telemetry...</div>
+    </div>
+  </aside>
   
   <!-- UNIFIED MAIN VIEW -->
   <div id="slideWindow" class="slide-window">

@@ -1,6 +1,38 @@
 const { Client } = require('pg');
 const jwt = require('jsonwebtoken');
 
+async function ensureCorePrefsTable(client) {
+  await client.query(`
+    CREATE TABLE IF NOT EXISTS mission_core_prefs (
+      mission_id BIGINT PRIMARY KEY REFERENCES missions(id) ON DELETE CASCADE,
+      streamer_mode TEXT,
+      hoster_mode TEXT,
+      streamer_consented BOOLEAN DEFAULT FALSE,
+      hoster_consented BOOLEAN DEFAULT FALSE,
+      streamer_wants_core BOOLEAN DEFAULT FALSE,
+      hoster_wants_core BOOLEAN DEFAULT FALSE,
+      rtmp_url TEXT,
+      rtmp_key TEXT,
+      rtmp_set_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      rtmp_updated_at TIMESTAMP,
+      streamer_setup_done BOOLEAN DEFAULT FALSE,
+      hoster_setup_done BOOLEAN DEFAULT FALSE,
+      core_session_done BOOLEAN DEFAULT FALSE,
+      scope_version TEXT DEFAULT 'v1',
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS streamer_wants_core BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS hoster_wants_core BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_url TEXT`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_key TEXT`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_set_by INTEGER REFERENCES users(id) ON DELETE SET NULL`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS rtmp_updated_at TIMESTAMP`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS streamer_setup_done BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS hoster_setup_done BOOLEAN DEFAULT FALSE`);
+  await client.query(`ALTER TABLE mission_core_prefs ADD COLUMN IF NOT EXISTS core_session_done BOOLEAN DEFAULT FALSE`);
+}
+
 exports.handler = async (event) => {
   const headers = {
     'Access-Control-Allow-Origin': '*',
@@ -68,6 +100,8 @@ exports.handler = async (event) => {
         params.push(supportProtocol);
     }
 
+    await ensureCorePrefsTable(client);
+
     await client.query(updateQuery + ' WHERE id = $2', params);
 
     // 4. If APPROVED (and not already handled by proposal minting), Lock the associated schedules
@@ -78,13 +112,16 @@ exports.handler = async (event) => {
             WHERE id IN (SELECT schedule_id FROM mission_slots WHERE mission_id = $1)
         `, [missionId]);
 
-        const protocolName = supportProtocol === 'MANAGED' ? 'Neural Assist' : 'Manual';
+        const protocolName = supportProtocol === 'MANAGED' ? 'Neural Assist' : (supportProtocol === 'MANUAL' ? 'Manual' : null);
+        const handshakeMsg = protocolName
+          ? `Handshake Authorized. Contract confirmed at $${mission.final_price}. Execution preference: ${protocolName}.`
+          : `Handshake Authorized. Contract confirmed at $${mission.final_price}.`;
 
         // Add System Message
         await client.query(`
             INSERT INTO messages (mission_id, sender_id, content, type)
             VALUES ($1, $2, $3, 'system')
-        `, [missionId, userId, `Handshake Authorized. Protocol: ${protocolName}. Uplink established at $${mission.final_price}.`]);
+        `, [missionId, userId, handshakeMsg]);
     } else if (status === 'REJECTED') {
         // Add System Message
         await client.query(`

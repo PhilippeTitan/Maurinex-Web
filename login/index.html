@@ -27,7 +27,7 @@
   
 
   
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="lazy" fetchpriority="low">
+  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="lazy">
   <div class="floating-top-ui" aria-label="Top controls">
     <div class="desktop-floating-left">
       <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
@@ -72,7 +72,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
             <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
           </svg>
-          <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
+          <div id="cartBadge" class="cart-badge login-hidden">0</div>
         </button>
       </div>
       <div class="account-selector" id="accountSelector">
@@ -98,7 +98,7 @@
           <h4>Network Activity</h4>
         </div>
         <div class="dropdown-list" id="headerMissionsList">
-          <div style="padding: 2rem; text-align: center; color: #555; font-size: 0.75rem;">Syncing telemetry...</div>
+          <div class="login-telemetry-loading">Syncing telemetry...</div>
         </div>
         <div class="dropdown-footer">
           <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
@@ -145,12 +145,12 @@
             <div class="auth-panel-right">
               <form id="loginForm">
                 <div class="form-group">
-                  <input type="text" class="form-input" placeholder=" " required>
-                  <label class="form-label" data-i18n="auth.email_label">Email or Username</label>
+                  <input id="loginIdentifier" type="text" class="form-input" placeholder=" " required aria-label="Email or Username">
+                  <label class="form-label" for="loginIdentifier" data-i18n="auth.email_label">Email or Username</label>
                 </div>
                 <div class="form-group">
-                  <input type="password" class="form-input" placeholder=" " required>
-                  <label class="form-label" data-i18n="auth.password_label">Password</label>
+                  <input id="loginPassword" type="password" class="form-input" placeholder=" " required aria-label="Password">
+                  <label class="form-label" for="loginPassword" data-i18n="auth.password_label">Password</label>
                 </div>
                 <button type="submit" class="btn-submit" data-i18n="auth.login_btn">Login</button>
                 
@@ -193,16 +193,16 @@
             <div class="auth-panel-right">
               <form id="signupForm">
                 <div class="form-group">
-                  <input type="text" class="form-input" placeholder=" " required>
-                  <label class="form-label" data-i18n="auth.username_label">Username</label>
+                  <input id="signupUsername" type="text" class="form-input" placeholder=" " required aria-label="Username">
+                  <label class="form-label" for="signupUsername" data-i18n="auth.username_label">Username</label>
                 </div>
                 <div class="form-group">
-                  <input type="email" class="form-input" placeholder=" " required>
-                  <label class="form-label" data-i18n="auth.email_label">Email</label>
+                  <input id="signupEmail" type="email" class="form-input" placeholder=" " required aria-label="Email">
+                  <label class="form-label" for="signupEmail" data-i18n="auth.email_label">Email</label>
                 </div>
                 <div class="form-group">
-                  <input type="password" class="form-input" placeholder=" " required>
-                  <label class="form-label" data-i18n="auth.password_label">Password</label>
+                  <input id="signupPassword" type="password" class="form-input" placeholder=" " required aria-label="Password">
+                  <label class="form-label" for="signupPassword" data-i18n="auth.password_label">Password</label>
                 </div>
                 <button type="submit" class="btn-submit" data-i18n="auth.signup_btn">Create Account</button>
                 
@@ -223,13 +223,13 @@
                   <!-- Left: Identity Preview -->
                   <div class="auth-panel-left">
                       <div class="social-login-zone">
-                          <div id="googlePFP" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--studio-accent); overflow: hidden; display: flex; align-items:center; justify-content:center; background:#000; box-shadow: 0 0 30px rgba(255,215,0,0.2);">
-                              <img id="googlePFPImg" src="" style="width:100%; height:100%; object-fit:cover; display:none;">
-                              <span id="googleInitial" style="font-weight:900; font-size:2rem; color:var(--studio-accent);">G</span>
+                          <div id="googlePFP" class="login-google-pfp">
+                              <img id="googlePFPImg" src="" class="login-google-pfp-img" alt="Google profile picture">
+                              <span id="googleInitial" class="login-google-initial">G</span>
                           </div>
-                          <div class="auth-footer" style="margin-top: 1rem;">
-                              <span style="display:block; color:#fff; font-weight:800; font-size:0.9rem;">Identity Verified</span>
-                              <span style="font-size:0.7rem;">Finalizing technical profile...</span>
+                          <div class="auth-footer login-google-footer">
+                              <span class="login-google-verified">Identity Verified</span>
+                              <span class="login-google-subtext">Finalizing technical profile...</span>
                           </div>
                       </div>
                   </div>
@@ -238,19 +238,19 @@
                   <div class="auth-panel-right">
                       <form id="finalizeGoogleForm">
                           <div class="form-group">
-                              <input type="email" id="finalizeEmail" class="form-input" placeholder=" " readonly style="opacity: 0.5; cursor: not-allowed; border-color: rgba(255,255,255,0.1);">
-                              <label class="form-label">System Email</label>
+                              <input type="email" id="finalizeEmail" class="form-input login-readonly-input" placeholder=" " readonly aria-label="System Email">
+                              <label class="form-label" for="finalizeEmail">System Email</label>
                           </div>
                           <div class="form-group">
-                              <input type="text" id="finalizeUsername" class="form-input" placeholder=" " required>
-                              <label class="form-label">Set Username</label>
+                              <input type="text" id="finalizeUsername" class="form-input" placeholder=" " required aria-label="Set Username">
+                              <label class="form-label" for="finalizeUsername">Set Username</label>
                           </div>
-                          <div class="form-group" style="margin-bottom: 2rem;">
-                              <input type="password" id="finalizePassword" class="form-input" placeholder=" " required>
-                              <label class="form-label">Access Password</label>
+                          <div class="form-group login-finalize-password-group">
+                              <input type="password" id="finalizePassword" class="form-input" placeholder=" " required aria-label="Access Password">
+                              <label class="form-label" for="finalizePassword">Access Password</label>
                           </div>
                           <button type="submit" class="btn-submit">INITIALIZE PROFILE</button>
-                          <button type="button" class="card-back-btn" style="border:none; margin-top:0.5rem;" onclick="closeModal('googleFinalizeModal')">Cancel Handshake</button>
+                          <button type="button" class="card-back-btn login-cancel-btn" onclick="closeModal('googleFinalizeModal')">Cancel Handshake</button>
                       </form>
                   </div>
               </div>

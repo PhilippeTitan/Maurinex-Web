@@ -1,4 +1,4 @@
-// Streamer Portal - 3-Stage Booking Flow Logic
+﻿// Streamer Portal - 3-Stage Booking Flow Logic
 
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('Streamer Cockpit 3-Stage Flow Initialized.');
@@ -16,6 +16,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (window.innerWidth <= 768 && window.switchMobileNav) {
       window.switchMobileNav('marketplace');
   }
+
+  window.addEventListener('resize', () => {
+      if (Array.isArray(allChannelsData) && allChannelsData.length) {
+          renderAllChannels(allChannelsData);
+      }
+  });
 
   window.markPageReady(['StreamerInit', 'ChannelsLoaded']);
 });
@@ -42,6 +48,36 @@ window.confirmGuestIdentity = () => {
         "alert",
         () => { window.location.href = '/login/'; }
     );
+};
+
+window.showUserDossier = async (username) => {
+    const safeUser = String(username || '').trim();
+    if (!safeUser) return;
+    try {
+        const res = await fetch(`/.netlify/functions/get-user-intel?username=${encodeURIComponent(safeUser)}`);
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.intel) {
+            throw new Error((data && (data.message || data.details)) || 'Unable to load user intel.');
+        }
+        const intel = data.intel;
+        const joined = intel.joined ? new Date(intel.joined).toLocaleDateString() : 'N/A';
+        const text = [
+            `@${intel.username}`,
+            `Role: ${intel.role || 'N/A'}`,
+            `Reach: ${formatCount(Number(intel.reach || 0))}`,
+            `Bookings: ${intel.bookings ?? 0}`,
+            `Hours: ${intel.hours ?? 0}`,
+            `Joined: ${joined}`
+        ].join('\n');
+        if (window.showNeuralDialog) {
+            window.showNeuralDialog('User Dossier', text, 'alert');
+        } else {
+            alert(text);
+        }
+    } catch (err) {
+        console.error(err);
+        if (window.showNeuralDialog) window.showNeuralDialog('User Dossier', 'Unable to load user intel right now.', 'alert');
+    }
 };
 
 function isContractMission(m) {
@@ -88,9 +124,11 @@ function renderAllChannels(channels) {
     const grid = document.getElementById('allChannelsGrid');
     if (!grid) return;
     grid.innerHTML = '';
+    const isMobileCards = window.matchMedia('(max-width: 1024px)').matches;
+
     channels.forEach(chan => {
         const card = document.createElement('div');
-        card.className = 'channel-video-card';
+        card.className = isMobileCards ? 'channel-video-card channel-mobile-card' : 'channel-video-card';
         const accountPFP = chan.owner.avatarUrl;
         let platformPFP = null;
         if (chan.platforms && chan.platforms.length > 0) {
@@ -98,23 +136,48 @@ function renderAllChannels(channels) {
             if (p.thumbnail && !p.thumbnail.includes('favicon')) platformPFP = p.thumbnail;
         }
         const finalPFP = platformPFP || accountPFP;
-        const hosterAvatar = finalPFP ? `<img src="${finalPFP}" alt="${chan.name}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">` : `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#ffd700; color:#000; font-weight:900;">${chan.name.charAt(0).toUpperCase()}</div>`;
+        const hosterAvatar = finalPFP
+            ? `<img src="${finalPFP}" alt="${chan.name}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`
+            : `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#ffd700; color:#000; font-weight:900;">${chan.name.charAt(0).toUpperCase()}</div>`;
         card.onclick = () => openChannelInfo(chan, hosterAvatar);
-        const platformIcons = chan.platforms.map(p => {
+        const platformIcons = (chan.platforms || []).map(p => {
             const url = typeof p === 'string' ? p : p.url;
-            try { return `<img src="https://www.google.com/s2/favicons?domain=${new URL(url.startsWith('http') ? url : 'https://'+url).hostname}&sz=64" alt="Social">`; } catch(e) { return ''; }
+            try {
+                return `<img src="https://www.google.com/s2/favicons?domain=${new URL(url.startsWith('http') ? url : 'https://' + url).hostname}&sz=64" alt="Social">`;
+            } catch (e) {
+                return '';
+            }
         }).join('');
-        const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount) : 0), 0);
-        card.innerHTML = `
-            <div class="thumbnail-area">${finalPFP ? `<img src="${finalPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">📡</div>'}</div>
-            <div class="card-info-row">
-                <div class="hoster-avatar">${hosterAvatar}</div>
-                <div class="card-text">
-                    <div class="card-title">${chan.name}</div>
-                    <div class="card-meta">@${chan.owner.username} • ${formatCount(totalReach)} reach<br>$${Math.round(chan.price)} per hour</div>
+        const totalReach = (chan.platforms || []).reduce((acc, p) => acc + (p.subCount ? parseInt(p.subCount, 10) : 0), 0);
+
+        if (isMobileCards) {
+            card.innerHTML = `
+                <div class="mobile-card-body compact-no-banner">
+                    <div class="mobile-card-head">
+                        <div class="hoster-avatar">${hosterAvatar}</div>
+                        <div class="card-text">
+                            <div class="card-title">${chan.name}</div>
+                            <div class="card-meta">@${chan.owner.username}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-card-foot compact-stats">
+                        <span class="mobile-card-reach">Base Reach: ${formatCount(totalReach)}</span>
+                        <span class="mobile-card-price">Base Price: $${Math.round(chan.price)}<span>/hr</span></span>
+                    </div>
                     <div class="platform-icons-mini">${platformIcons}</div>
-                </div>
-            </div>`;
+                </div>`;
+        } else {
+            card.innerHTML = `
+                <div class="thumbnail-area">${finalPFP ? `<img src="${finalPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">📡</div>'}</div>
+                <div class="card-info-row">
+                    <div class="hoster-avatar">${hosterAvatar}</div>
+                    <div class="card-text">
+                        <div class="card-title">${chan.name}</div>
+                        <div class="card-meta">@${chan.owner.username} • ${formatCount(totalReach)} reach<br>$${Math.round(chan.price)} per hour</div>
+                        <div class="platform-icons-mini">${platformIcons}</div>
+                    </div>
+                </div>`;
+        }
         grid.appendChild(card);
     });
 }
@@ -297,7 +360,57 @@ async function openMissionDetail(id) {
     document.getElementById('intelFinalPrice').textContent = `$${Math.round(m.price)}`;
     document.getElementById('intelStatus').textContent = m.status;
     document.getElementById('intelMissionTitle').textContent = m.title;
+    renderNegotiationActions(m);
     renderMessages();
+}
+
+function renderNegotiationActions(m) {
+    const actionContainer = document.querySelector('.negotiation-actions');
+    if (!actionContainer || !m) return;
+    actionContainer.innerHTML = '';
+    const status = String(m.status || '').toUpperCase();
+
+    if (status === 'PENDING' || status === 'PROPOSAL') {
+        actionContainer.innerHTML = `
+            <button class="action-btn-mini gold" onclick="streamerCounterOffer()">COUNTER OFFER</button>
+            <button class="action-btn-mini" onclick="streamerRenegotiateTimes()">RENEGOTIATE TIMES</button>
+            <button class="action-btn-mini danger" onclick="streamerCancelRequest()">CANCEL REQUEST</button>
+        `;
+        return;
+    }
+
+    if (status === 'CORE_POLICY_CONFLICT') {
+        actionContainer.innerHTML = `
+            <div style="color:var(--studio-accent); font-size:0.62rem; font-weight:800; text-transform:uppercase; text-align:center;">
+                Legacy core conflict detected. Save your setup preference if needed.
+            </div>
+            <button class="action-btn-mini gold" onclick="streamerSetCoreMode('MANAGED')">I WANT MANAGED</button>
+            <button class="action-btn-mini" onclick="streamerSetCoreMode('MANUAL')">I WANT MANUAL</button>
+            <button class="action-btn-mini" onclick="window.location.href='/social-assistance/Manager/?role=streamer&missionId=${encodeURIComponent(m.id)}'">REVIEW CORE SCOPE</button>
+        `;
+        return;
+    }
+
+    if (status === 'APPROVED') {
+        actionContainer.innerHTML = `
+            <button class="action-btn-mini" onclick="window.location.href='/social-assistance/Manager/?role=streamer&missionId=${encodeURIComponent(m.id)}'">OPEN CORE SETUP</button>
+            <button class="action-btn-mini gold" onclick="streamerSetRtmp()">SET RTMP</button>
+            <button class="action-btn-mini" onclick="streamerMarkSetupDone()">MARK STREAMER READY</button>
+            <button class="action-btn-mini" onclick="streamerMarkCoreSessionDone()">MARK CORE SESSION DONE</button>
+            <button class="action-btn-mini danger" onclick="streamerRequestTermination()">REQUEST TERMINATION</button>
+        `;
+        return;
+    }
+
+    if (status === 'TERMINATION_PENDING') {
+        actionContainer.innerHTML = `
+            <div style="color:var(--studio-accent); font-size:0.62rem; font-weight:800; text-transform:uppercase; text-align:center;">
+                Termination requested
+            </div>
+            <button class="action-btn-mini danger" onclick="streamerConfirmTermination()">CONFIRM TERMINATION</button>
+        `;
+        return;
+    }
 }
 
 async function renderMessages() {
@@ -340,6 +453,180 @@ window.sendMessage = async () => {
     } catch (err) { console.error(err); }
 };
 
+window.streamerCounterOffer = async () => {
+    if (!currentActiveMission) return;
+    const price = prompt("Enter your counter-offer ($):", Math.round(currentActiveMission.price || 0));
+    if (!price || isNaN(price)) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/propose-contract-change', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id, newPrice: parseInt(price, 10) })
+        });
+        const data = await res.json();
+        if (data.success) window.location.reload();
+    } catch (err) { console.error(err); }
+};
+
+window.streamerRenegotiateTimes = async () => {
+    if (!currentActiveMission) return;
+    const slotInput = prompt("Enter new slots as: Tue 19:00-20:00, Thu 19:00-20:00");
+    if (!slotInput) return;
+    const parsed = slotInput.split(',').map(s => s.trim()).map((chunk) => {
+        const m = chunk.match(/^([A-Za-z]{3})\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);
+        if (!m) return null;
+        return { day: m[1], start: m[2], end: m[3] };
+    }).filter(Boolean);
+    if (!parsed.length) return;
+    const toMinutes = (hhmm) => {
+        const [h, m] = String(hhmm || '0:0').split(':').map(Number);
+        return (Number.isFinite(h) ? h : 0) * 60 + (Number.isFinite(m) ? m : 0);
+    };
+    const spanMinutes = (s) => Math.max(0, toMinutes(s.end) - toMinutes(s.start));
+    const oldSlots = Array.isArray(currentActiveMission.slots) ? currentActiveMission.slots : [];
+    const oldTotal = oldSlots.reduce((acc, s) => acc + spanMinutes(s), 0);
+    const newTotal = parsed.reduce((acc, s) => acc + spanMinutes(s), 0);
+
+    let payload = {
+        missionId: currentActiveMission.id,
+        proposedSlots: parsed,
+        note: 'Streamer requested time/day renegotiation'
+    };
+    if (newTotal !== oldTotal) {
+        const hint = newTotal > oldTotal
+            ? `New runtime is longer (${newTotal}m vs ${oldTotal}m). Enter updated price ($).`
+            : `New runtime is shorter (${newTotal}m vs ${oldTotal}m). Enter updated price ($).`;
+        const priceInput = prompt(hint, Math.round(currentActiveMission.price || 0));
+        if (!priceInput || isNaN(priceInput)) {
+            return window.showNeuralDialog && window.showNeuralDialog(
+                "Price Required",
+                "When runtime changes, include an updated price.",
+                "alert"
+            );
+        }
+        payload.newPrice = parseInt(priceInput, 10);
+        payload.note = `Streamer requested time/day renegotiation with runtime change (${oldTotal}m → ${newTotal}m)`;
+    }
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/propose-contract-change', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) window.location.reload();
+    } catch (err) { console.error(err); }
+};
+
+window.streamerCancelRequest = async () => {
+    if (!currentActiveMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/cancel-mission', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id })
+        });
+        const data = await res.json();
+        if (data.success) window.location.reload();
+    } catch (err) { console.error(err); }
+};
+
+window.streamerSetCoreMode = async (mode) => {
+    if (!currentActiveMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/set-core-mode', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id, mode })
+        });
+        const data = await res.json();
+        if (data.success) {
+            const msg = data.aligned
+                ? 'Core preference saved. Both parties currently selected the same mode.'
+                : 'Core preference saved. Parties may choose different setup modes.';
+            window.showNeuralDialog("Core Preference Updated", msg, "alert", () => window.location.reload());
+        }
+    } catch (err) { console.error(err); }
+};
+
+window.streamerRequestTermination = async () => {
+    if (!currentActiveMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/request-termination', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id })
+        });
+        const data = await res.json();
+        if (data.success) window.location.reload();
+    } catch (err) { console.error(err); }
+};
+
+window.streamerSetRtmp = async () => {
+    if (!currentActiveMission) return;
+    const rtmpUrl = prompt('Enter RTMP URL (example: rtmp://live.example.com/app)');
+    if (!rtmpUrl) return;
+    const rtmpKey = prompt('Enter RTMP Stream Key');
+    if (!rtmpKey) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/set-mission-rtmp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id, rtmpUrl, rtmpKey })
+        });
+        const data = await res.json();
+        if (data.success) window.showNeuralDialog("RTMP Saved", "Execution RTMP credentials were saved.", "alert", () => window.location.reload());
+    } catch (err) { console.error(err); }
+};
+
+window.streamerMarkSetupDone = async () => {
+    if (!currentActiveMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/update-execution-checklist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id, streamerSetupDone: true })
+        });
+        const data = await res.json();
+        if (data.success) window.showNeuralDialog("Checklist Updated", "Streamer setup marked as done.", "alert", () => window.location.reload());
+    } catch (err) { console.error(err); }
+};
+
+window.streamerMarkCoreSessionDone = async () => {
+    if (!currentActiveMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/update-execution-checklist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id, coreSessionDone: true })
+        });
+        const data = await res.json();
+        if (data.success) window.showNeuralDialog("Checklist Updated", "Core session marked as done.", "alert", () => window.location.reload());
+    } catch (err) { console.error(err); }
+};
+
+window.streamerConfirmTermination = async () => {
+    if (!currentActiveMission) return;
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
+    try {
+        const res = await fetch('/.netlify/functions/confirm-termination', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
+            body: JSON.stringify({ missionId: currentActiveMission.id })
+        });
+        const data = await res.json();
+        if (data.success) window.location.reload();
+    } catch (err) { console.error(err); }
+};
+
 window.openChannelInfo = (chan, avatarHtml) => {
   currentSelectedChannel = chan;
   currentMissionRequest.channelId = chan.id;
@@ -349,6 +636,31 @@ window.openChannelInfo = (chan, avatarHtml) => {
   document.getElementById('modalIcon').innerHTML = avatarHtml;
   document.getElementById('modalPrice').textContent = `$${Math.round(chan.price)}`;
   document.getElementById('modalOwner').textContent = `@${chan.owner.username}`;
+  const metricsList = document.getElementById('modalChannelMetricsList');
+  if (metricsList) {
+      const platforms = Array.isArray(chan.platforms) ? chan.platforms : [];
+      if (!platforms.length) {
+          metricsList.innerHTML = '<div class="channel-metric-empty">No linked channels</div>';
+      } else {
+          metricsList.innerHTML = platforms.map((p) => {
+              const rawUrl = typeof p === 'string' ? p : (p.url || '');
+              let host = '';
+              try {
+                  host = new URL(rawUrl.startsWith('http') ? rawUrl : ('https://' + rawUrl)).hostname;
+              } catch (e) {}
+              const icon = host
+                  ? `https://www.google.com/s2/favicons?domain=${host}&sz=64`
+                  : '/assets/img/Maurinex_Logo_optimized.png';
+              const count = formatCount(Number((typeof p === 'object' && p.subCount) ? p.subCount : 0));
+              return `
+                  <div class="channel-metric-item">
+                      <img src="${icon}" alt="${host || 'channel'}">
+                      <span>${count}</span>
+                  </div>
+              `;
+          }).join('');
+      }
+  }
   generateScheduler('staticSchedulerGrid', false, chan.slots);
   const actionBtn = document.querySelector('#hostDetailModal .primary-gold-btn');
   const existingMission = myMissionsData.find(m => String(m.channelId) === String(chan.id) && m.status === 'APPROVED');
@@ -420,10 +732,27 @@ window.backToStep2 = () => {
 window.submitMissionRequest = async () => {
   const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
   if (!auth || !auth.token) return window.location.href = '/login/';
+  if (!currentMissionRequest.channelId) {
+      if (window.showNeuralDialog) window.showNeuralDialog('Missing Channel', 'No target channel selected. Restart the request flow.', 'alert');
+      return;
+  }
+  if (!currentMissionRequest.title || !currentMissionRequest.description) {
+      if (window.showNeuralDialog) window.showNeuralDialog('Missing Details', 'Mission title and description are required.', 'alert');
+      return;
+  }
+  if (!Array.isArray(currentMissionRequest.selectedSlots) || currentMissionRequest.selectedSlots.length === 0) {
+      if (window.showNeuralDialog) window.showNeuralDialog('Missing Slots', 'Select at least one available slot before dispatch.', 'alert');
+      return;
+  }
   const offerInput = document.getElementById('counterOfferInput');
+  const submitBtn = document.querySelector('#requestStep3Modal .primary-gold-btn');
   const offer = Number(offerInput && offerInput.value ? offerInput.value : 0);
   currentMissionRequest.counterOffer = offer > 0 ? Math.round(offer) : Math.round((currentMissionRequest.basePrice || 0) * (currentMissionRequest.selectedSlots || []).length);
   currentMissionRequest.status = 'PENDING';
+  if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'DISPATCHING...';
+  }
   try {
       const res = await fetch('/.netlify/functions/create-mission', {
           method: 'POST',
@@ -432,8 +761,20 @@ window.submitMissionRequest = async () => {
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error((data && data.message) || 'Failed to create mission');
-      location.reload();
-  } catch (err) { console.error(err); }
+      if (window.showNeuralDialog) {
+          window.showNeuralDialog('Mission Dispatched', 'Your contract request has been sent.', 'alert', () => location.reload());
+      } else {
+          location.reload();
+      }
+  } catch (err) {
+      console.error(err);
+      if (window.showNeuralDialog) window.showNeuralDialog('Dispatch Failed', err.message || 'Unable to dispatch mission.', 'alert');
+  } finally {
+      if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'AUTHORIZE DISPATCH & SIGN';
+      }
+  }
 };
 
 function generateScheduler(containerId, isInteractive, existingSlots = null) {
@@ -470,3 +811,5 @@ function generateScheduler(containerId, isInteractive, existingSlots = null) {
     grid.appendChild(col);
   });
 }
+
+
