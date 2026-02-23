@@ -214,17 +214,17 @@
         "services": [
           {
             "icon": "🎙️",
-            "h3": "Streaming Setup – Simple",
-            "subtitle": "Single-stream, low-complexity configuration",
-            "summary": "Technical evaluation of existing hardware to architect a streamlined, high-reliability streaming pipeline.",
-            "badge": "Low Complexity",
-            "description": "This service is designed for creators with a straightforward setup. We evaluate your existing hardware, architect the most efficient signal flow, and configure your streaming environment for maximum stability and ease of operation. Pricing varies by scope; final quote after discovery.",
+            "h3": "Solo Stream",
+            "subtitle": "One person, one setup, go live",
+            "summary": "You've got the gear. I come in, assess everything, wire it all together and leave you with one button — hit stream, you're live everywhere.",
+            "badge": "Solo Creator",
+            "description": "You've got the gear. I come in, assess everything, wire it all together and leave you with one button — hit stream, you're live everywhere. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Hardware evaluation and setup architecture",
-              "OBS installation and protocol configuration",
-              "Live platform uplink (YouTube, Facebook, etc.)",
-              "Basic camera/audio signal calibration",
-              "Local recording and backup configuration"
+              "Gear assessment and setup evaluation",
+              "OBS installation and configuration",
+              "Camera and audio signal calibration",
+              "Live platform connection (YouTube, Twitch, Facebook, etc.)",
+              "Full signal routing — mic, cam, audio, PC all working together"
             ],
             "priceRanges": [
               "$140 - $180"
@@ -233,18 +233,18 @@
           },
           {
             "icon": "🎚️",
-            "h3": "Streaming Setup – Multi-Source",
-            "subtitle": "Streaming systems with multiple inputs",
-            "summary": "Advanced multi-input signal routing and professional workflow orchestration for high-complexity live environments.",
-            "badge": "Higher Complexity",
-            "description": "Designed for professional co-hosts or creators utilizing multiple audio/video streams. We analyze your technical ecosystem, design the optimal routing strategy, and configure your system to handle complex multi-source inputs with seamless reliability during live broadcasts. Pricing varies by scope; final quote after discovery.",
+            "h3": "Full Broadcast",
+            "subtitle": "Full show infrastructure for 2+ creators",
+            "summary": "Everything in Solo Stream, built out for a full crew. Multiple people, multiple inputs, one seamless show — plus Overlord and a branded PDF so you know exactly what was built and how to grow.",
+            "badge": "Pro Setup",
+            "description": "Everything in Solo Stream, built out for a full crew. Multiple people, multiple inputs, one seamless show — plus Overlord and a branded PDF so you know exactly what was built and how to grow. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Infrastructure assessment and routing strategy",
-              "Advanced OBS/Wirecast environment configuration",
-              "Multi-microphone/camera signal orchestration",
-              "Automated file management and recording logic",
-              "Scene logic and switching architecture",
-              "Operational protocol and technical best practices (PDF)"
+              "Everything in Solo Stream",
+              "Multi-camera and microphone routing",
+              "Co-host signal configuration",
+              "Scene design and switching logic",
+              "Overlord integration — automated recording, file renaming, organized by name, date and time",
+              "Branded PDF — full setup documentation + tips to level up your show"
             ],
             "priceRanges": [
               "$300 - $350"
@@ -252,8 +252,8 @@
             "_is_new": true
           }
         ],
-        "subtitle": "Hardware Inspection & Hardware Report \nLe chat dans larbre.",
-        "description": "Services are based on the client’s existing equipment. No hardware is sold or included.\n"
+        "subtitle": "Hardware Inspection & Hardware Report",
+        "description": "Services are based on the client's existing equipment. No hardware is sold or included."
       },
       {
         "category_title": "Video Editing Bundle ",
@@ -261,18 +261,18 @@
         "services": [
           {
             "icon": "🎞️",
-            "h3": "Video Editing Suite - Standard",
-            "subtitle": "High-clarity assembly & professional delivery",
-            "summary": "Strategic post-production assembly, transforming raw data into polished, high-clarity visual narratives.",
-            "badge": "Popular",
-            "description": "Ideal for projects requiring structured storytelling and professional polish. We focus on seamless transitions, calibrated audio balancing, and precise color correction to deliver a refined visual product optimized for internal presentations or basic public distribution. Pricing varies by scope; final quote after discovery.",
+            "h3": "Starter Pack",
+            "subtitle": "Clean edit for straightforward content",
+            "summary": "Talking head, interview, podcast clip or basic recap — I take your raw footage and deliver a clean, polished edit ready to publish.",
+            "badge": "Starter",
+            "description": "Talking head, interview, podcast clip or basic recap — I take your raw footage and deliver a clean, polished edit ready to publish. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Data organization and footage selection",
-              "Foundational color grading",
-              "Audio noise suppression and leveling",
-              "Royalty-free audio integration",
-              "Professional typographic overlays",
-              "High-resolution mastering (1080p/4K)"
+              "Footage selection and organization",
+              "Single camera edit",
+              "Color grading and correction",
+              "Audio cleanup and leveling",
+              "Basic titles and lower thirds",
+              "Single format export (16:9)"
             ],
             "priceRanges": [
               "$150 - $400"
@@ -281,18 +281,19 @@
           },
           {
             "icon": "🎇",
-            "h3": "Video Editing Suite - Advanced",
-            "subtitle": "High-impact narrative & promo content",
-            "summary": "High-impact narrative editing with advanced motion graphics and dynamic audio engineering for optimized audience retention.",
-            "badge": "High Engagement",
-            "description": "Architected for high-energy promotion and social media scale. This tier utilizes fast-paced narrative cutting, custom visual effects, and advanced sound design to maximize engagement. Content is specifically optimized for platform-specific algorithms (TikTok/Reels/YouTube). Pricing varies by scope; final quote after discovery.",
+            "h3": "Premium Pack",
+            "subtitle": "Full production for brand-facing content",
+            "summary": "Promos, events, hype videos — anything that needs to hit hard. Multi-cam, custom graphics, every format you need to deploy everywhere.",
+            "badge": "Premium",
+            "description": "Promos, events, hype videos — anything that needs to hit hard. Multi-cam, custom graphics, every format you need to deploy everywhere. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Multi-camera synchronization and orchestration",
-              "Advanced Motion Graphics & VFX logic",
-              "Dynamic sound design and acoustic SFX",
-              "Multi-format deployment (9:16, 1:1, 16:9)",
-              "Integrated captions and dynamic subtitles",
-              "Pacing optimization for audience retention"
+              "Everything in Starter Pack",
+              "Multi-camera synchronization",
+              "Custom motion graphics and animated elements",
+              "Advanced sound design and SFX",
+              "Multi-format export (16:9, 9:16, 1:1)",
+              "Pacing and retention optimization",
+              "Branded PDF — full project breakdown + delivery notes"
             ],
             "priceRanges": [
               "$250 - $900"
@@ -312,17 +313,17 @@
         "services": [
           {
             "icon": "🖋️",
-            "h3": "Core Identity",
-            "subtitle": "Essential foundational assets",
-            "summary": "Foundational visual architecture designed to establish brand consistency across all professional touchpoints.",
-            "badge": "Popular",
-            "description": "Focuses on the critical visual pillars of your brand. We architect a versatile logo system, define a technical color palette, and select typography pairings that ensure immediate professional recognition for new projects and startups. Pricing varies by scope; final quote after discovery.",
+            "h3": "Starter Pack",
+            "subtitle": "Your brand built and handed to you",
+            "summary": "You come with an idea, you leave with a brand. Name, logo, colors, typography and your social pages — everything you need to exist professionally.",
+            "badge": "Starter",
+            "description": "You come with an idea, you leave with a brand. Name, logo, colors, typography and your social pages — everything you need to exist professionally. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Primary & Secondary Logo architecture",
-              "Monochrome and Icon-scale variants",
-              "Technical color palette (HEX/RGB/CMYK)",
-              "Typographic pairing and hierarchy",
-              "Core usage and style protocols"
+              "Brand name options tailored to your vision",
+              "Logo design + variants",
+              "Color palette (HEX/RGB/CMYK)",
+              "Typography selection and hierarchy",
+              "Instagram, TikTok, Facebook — created and linked to your email & WhatsApp"
             ],
             "priceRanges": [
               "$35 - $120"
@@ -331,17 +332,17 @@
           },
           {
             "icon": "🔱",
-            "h3": "Brand Identity",
-            "subtitle": "Comprehensive visual ecosystem",
-            "summary": "Comprehensive visual ecosystem and systematic guidelines for scalable brand deployment across diverse media.",
-            "badge": "Full Scale",
-            "description": "A complete visual framework for brands ready for large-scale operations. We develop deep-level component libraries, marketing asset blueprints, and detailed brand documentation to ensure long-term architectural consistency across all future design iterations. Pricing varies by scope; final quote after discovery.",
+            "h3": "Premium Pack",
+            "subtitle": "Your brand built, set up and wired together",
+            "summary": "Everything in Starter, plus Maurinex comes in for the nitty gritty — your full platform presence set up, auto DMs configured and a banner template in every format ready to deploy.",
+            "badge": "Premium",
+            "description": "Everything in Starter, plus Maurinex comes in for the nitty gritty — your full platform presence set up, auto DMs configured and a banner template in every format ready to deploy. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Extended Core Identity suite",
-              "Comprehensive Brand Guidelines (PDF)",
-              "Social media component and post blueprints",
-              "Professional stationary and collateral design",
-              "Pattern and procedural texture libraries"
+              "Everything in Starter Pack",
+              "YouTube, Twitch, Twitter/X — created and linked to your email & WhatsApp",
+              "Auto DMs configured across all platforms",
+              "Banner template — all formats (16:9, 9:16, 1:1)",
+              "Branded PDF — full brand breakdown and usage guide"
             ],
             "priceRanges": [
               "$300 - $900"
@@ -352,76 +353,80 @@
         "description": "This tier focuses on the absolute essentials of your brand. We design a versatile logo suite, select a professional color palette, and define your typography. It’s designed for new projects that need a high-quality visual starting point without the complexity of a full-scale corporate guideline."
       },
       {
-        "category_title": "WEB & APP PACKS",
-        "title": "WEB & APP PACKS",
+        "category_title": "WEB PACKS",
+        "title": "WEB PACKS",
         "icon": "🌐",
         "services": [
           {
             "icon": "🚀",
-            "h3": "Starter 1: Personal Launch",
-            "subtitle": "Static deployment & mobile bridging",
-            "summary": "High-performance digital presence architected for individual portfolios, featuring static deployment and custom mobile application bridging.",
-            "badge": "Essential Pack",
-            "description": "Engineered for speed and low-latency performance. We develop a high-clarity static landing page with a lightweight backend for maximum uptime. To ensure mobile accessibility, we provide custom APK generation for Android and deployment orchestration for iOS environments. Ideal for professional portfolios and digital business cards. Pricing varies by scope; final quote after discovery.",
+            "h3": "Starter Pack",
+            "subtitle": "Clean static presence, ready to launch",
+            "summary": "You need to exist online professionally. I build you a fast, clean, responsive site — people can find you, see what you do and reach out. Simple as that.",
+            "badge": "Starter",
+            "description": "You need to exist online professionally. I build you a fast, clean, responsive site — people can find you, see what you do and reach out. Simple as that. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "High-performance Static Landing Page",
-              "Mobile-responsive UI Architecture",
-              "Custom APK Android Application development",
-              "iOS Sideloading and Deployment orchestration",
-              "Optimized Lightweight Backend"
+              "Static landing page",
+              "Mobile-responsive design",
+              "Clean UI/UX",
+              "Contact integration",
+              "Lightweight backend"
             ],
             "priceRanges": [
-              "$250 - $300"
+              "$250 - $400"
             ],
             "_is_new": true
           },
           {
             "icon": "🏢",
-            "h3": "Starter 2: Business Kit",
-            "subtitle": "Scalable web & event ecosystems",
-            "summary": "Scalable business infrastructure featuring advanced web logic, interactive event modules, and comprehensive operational documentation.",
-            "badge": " Popular",
-            "description": "Building on the Essential foundation, this bundle implements the deep Visual Architecture required for business growth. We integrate advanced web logic for corporate storytelling and event coordination. To ensure long-term self-sufficiency, we provide a technical PDF Operational Guide, enabling your team to maintain and scale the infrastructure. Pricing varies by scope; final quote after discovery.",
+            "h3": "Premium Pack",
+            "subtitle": "Full business-grade web infrastructure",
+            "summary": "Beyond a presence — a platform. Auth, storage, dynamic content, store. Built for businesses that need their site to actually do something. Final quote after discovery.",
+            "badge": "Premium",
+            "description": "Beyond a presence — a platform. Auth, storage, dynamic content, store. Built for businesses that need their site to actually do something. Final quote after discovery.",
             "features": [
-              "Integrated Essential Pack features",
-              "Multi-modular Business UI Layout",
-              "Interactive Event Logic and Modules",
-              "Enhanced Brand UI/UX Engineering",
-              "Technical PDF Operational Documentation"
+              "Everything in Starter Pack",
+              "User account creation and authentication",
+              "Data storage and dynamic content",
+              "Business-grade UI/UX",
+              "Merch/product store and payment processing",
+              "Technical PDF — full project breakdown and handoff guide"
             ],
             "priceRanges": [
-              "$350 - $500"
+              "$800 - $2500"
             ],
             "_is_new": true
           }
         ],
-        "subtitle": "Digital infrastructure and high-speed deployment",
-        "description": "Structured digital architecture ranging from high-performance landing pages to scalable business ecosystems. We bundle modern web engineering with custom application deployment protocols (APK/iOS), ensuring your infrastructure is fast, scalable, and cross-platform. Whether deploying a personal brand or an event-driven system, we architect the code to bridge the gap between web and mobile hardware."
+        "subtitle": "Digital presence and business-grade web infrastructure",
+        "description": "From clean static presence to full business platforms. Starter gets you online professionally, Premium builds you a site that actually does something — auth, storage, store and more. Final price determined after discovery."
       },
       {
-        "category_title": " TECHNICAL & AV MODULE",
-        "title": " TECHNICAL & AV MODULE",
+        "category_title": "TECHNICAL & AV",
+        "title": "TECHNICAL & AV",
         "icon": "⚡",
-        "subtitle": "End-to-end event infrastructure & show execution",
-        "description": "Consolidated lifecycle management for live events. We synchronize deep-level technical infrastructure—including hardware fleet and network orchestration—with professional Live AV Directing to control your visual output in real-time. By integrating technical setup and show execution into a single architecture, we provide maximum stability for your live production environments.",
+        "subtitle": "Pre-event planning + full day-of execution",
+        "description": "You focus on the experience, I make sure the tech doesn't ruin it. From pre-event coordination to day-of execution — audio, visuals and communications handled start to finish.",
         "services": [
           {
             "icon": "🎛️",
-            "h3": "Event Tech & AV Pack",
-            "subtitle": "Networking, Protocol & Live Directing",
-            "summary": "End-to-end technical lifecycle management, featuring robust device networking and live technical direction for seamless show execution.",
-            "badge": "All-In-One",
-            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting. Pricing varies by scope; final quote after discovery.",
+            "h3": "Event Tech & AV",
+            "subtitle": "Pre-event planning + full day-of execution",
+            "summary": "You focus on the experience, I make sure the tech doesn't ruin it. I coordinate with everyone involved before the event and I'm there on the day — audio, visuals, communications running smooth from start to finish.",
+            "badge": "Premium",
+            "description": "You focus on the experience, I make sure the tech doesn't ruin it. I coordinate with everyone involved before the event and I'm there on the day — audio, visuals, communications running smooth from start to finish. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Device fleet orchestration and network protocol",
-              "Hardware environment configuration and QA",
-              "On-site technical and visual direction",
+              "Full event technical assessment",
+              "Audio and visual needs evaluation",
+              "Venue and equipment coordination",
+              "File format and screen size verification",
+              "Complete technical runsheet built before event day",
+              "On-site audio and visual direction",
               "Live signal routing and content switching",
-              "Projection and screen placement architecture",
-              "Real-time technical failover support"
+              "Real-time technical troubleshooting",
+              "Post-event PDF — full setup breakdown and recommendations for next time"
             ],
             "priceRanges": [
-              "$180 - $450"
+              "$300 - $450"
             ],
             "_is_new": true
           }
@@ -431,26 +436,28 @@
         "category_title": "TECH SUPPORT & OPTIMIZATION",
         "title": "TECH SUPPORT & OPTIMIZATION",
         "icon": "⚙️",
-        "subtitle": "System architecture diagnostics & workflow tuning",
-        "description": "We perform deep-dive system evaluations to maximize hardware efficiency and implement strategic Quality of Life upgrades. We treat your professional workspace as a technical system to ensure peak operational reliability.",
+        "subtitle": "Hardware assessment + software optimization, all in one",
+        "description": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of.",
         "services": [
           {
             "icon": "🧪",
-            "h3": "System Health & Optimization",
-            "subtitle": "Architectural audit & performance tuning",
-            "summary": "Proactive system architecture evaluation and OS optimization to maximize hardware performance and professional workflow reliability.",
-            "badge": "Full Maintenance",
-            "description": "Comprehensive hardware assessment and OS tuning to remove workflow bottlenecks and improve system responsiveness. Each session includes a custom technical guide featuring keyboard protocols, troubleshooting commands, and optimization shortcuts. Pricing varies by scope; final quote after discovery.",
+            "h3": "Full System Checkup",
+            "subtitle": "Hardware assessment + software optimization, all in one",
+            "summary": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of.",
+            "badge": "Premium",
+            "description": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of. Pricing varies by scope; final quote after discovery.",
             "features": [
-              "Hardware/Software Architectural Audit",
-              "System maintenance and OS optimization",
-              "Strategic workflow application tuning",
-              "OS Quality of Life (QoL) implementation",
-              "Technical Resource Guide (PDF Protocol)",
-              "Post-deployment technical support"
+              "Hardware health assessment — CPU, RAM, GPU, battery, storage",
+              "Driver and Windows updates",
+              "Bloatware removal and app cleanup",
+              "Right apps installed for your workflow",
+              "Browser and software optimization",
+              "Quality of life improvements",
+              "Branded PDF — full hardware report + software changes made + recommendations",
+              "1 free remote follow-up session included — additional support available on request"
             ],
             "priceRanges": [
-              "$50 - $80"
+              "$100 - $200"
             ],
             "_is_new": true
           }
@@ -462,20 +469,22 @@
         "category_title": "PAQUETE DE STREAMING",
         "title": "PAQUETE DE STREAMING",
         "icon": "📡",
+        "subtitle": "Inspección de hardware y reporte",
+        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.",
         "services": [
           {
             "icon": "🎙️",
-            "h3": "Configuración de Streaming – Simple",
-            "subtitle": "Configuración de un solo flujo y baja complejidad",
-            "summary": "Evaluación técnica del hardware existente para diseñar un flujo de streaming simplificado y de alta confiabilidad.",
-            "badge": "Baja Complejidad",
-            "description": "Este servicio está diseñado para creadores con una configuración directa. Evaluamos su hardware actual, diseñamos el flujo de señal más eficiente y configuramos su entorno de streaming para maximizar la estabilidad y la facilidad de operación. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Starter Pack",
+            "subtitle": "Una persona, un setup, en vivo",
+            "summary": "Tienes el equipo. Yo entro, evalúo todo, lo conecto y te dejo con un solo botón — presiona transmitir y estás en vivo en todas partes.",
+            "badge": "Starter",
+            "description": "Tienes el equipo. Yo entro, evalúo todo, lo conecto y te dejo con un solo botón — presiona transmitir y estás en vivo en todas partes. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Evaluación de hardware y arquitectura de configuración",
-              "Instalación de OBS y configuración de protocolos",
-              "Enlace directo a plataformas (YouTube, Facebook, etc.)",
-              "Calibración básica de señal de cámara y audio",
-              "Configuración de grabación local y respaldo"
+              "Evaluación y configuración del equipo",
+              "Instalación y configuración de OBS",
+              "Calibración de cámara y audio",
+              "Conexión a plataformas en vivo (YouTube, Twitch, Facebook, etc.)",
+              "Enrutamiento completo de señal — micrófono, cámara, audio y PC conectados"
             ],
             "priceRanges": [
               "$140 - $180"
@@ -484,46 +493,47 @@
           },
           {
             "icon": "🎚️",
-            "h3": "Configuración de Streaming – Multi-Fuente",
-            "subtitle": "Sistemas de streaming con múltiples entradas",
-            "summary": "Enrutamiento avanzado de señales de múltiples entradas y orquestación de flujos de trabajo profesionales para entornos en vivo de alta complejidad.",
-            "badge": "Alta Complejidad",
-            "description": "Diseñado para coanfitriones o creadores profesionales que utilizan múltiples flujos de audio y video. Analizamos su ecosistema técnico, diseñamos la estrategia de enrutamiento óptima y configuramos su sistema para manejar entradas complejas con una confiabilidad impecable durante transmisiones en vivo. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Premium Pack",
+            "subtitle": "Infraestructura completa para 2 o más personas",
+            "summary": "Todo lo del Starter Pack, expandido para un equipo completo. Múltiples personas, múltiples entradas, un show sin interrupciones — más Overlord y un PDF con todo lo que se construyó.",
+            "badge": "Premium",
+            "description": "Todo lo del Starter Pack, expandido para un equipo completo. Múltiples personas, múltiples entradas, un show sin interrupciones — más Overlord y un PDF con todo lo que se construyó. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Evaluación de infraestructura y estrategia de enrutamiento",
-              "Configuración avanzada de entornos OBS/Wirecast",
-              "Orquestación de señales de múltiples micrófonos y cámaras",
-              "Lógica de grabación y gestión de archivos automatizada",
-              "Arquitectura de conmutación y lógica de escenas",
-              "Protocolo operativo y mejores prácticas técnicas (PDF)"
+              "Todo lo del Starter Pack",
+              "Enrutamiento de múltiples cámaras y micrófonos",
+              "Configuración de señal para co-anfitriones",
+              "Diseño de escenas y lógica de transición",
+              "Integración de Overlord — grabación automática, renombrado de archivos, organizado por nombre, fecha y hora",
+              "PDF con marca — documentación completa del setup + consejos para mejorar tu show"
             ],
             "priceRanges": [
               "$300 - $350"
             ],
             "_is_new": true
           }
-        ],
-        "subtitle": "Informe de inspección de hardware\nLe chat dans larbre.",
-        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.\n."
+        ]
       },
       {
         "category_title": "PAQUETE DE EDICIÓN DE VIDEO",
+        "title": "PAQUETE DE EDICIÓN DE VIDEO",
         "icon": "🎬",
+        "subtitle": "Producción de video",
+        "description": "Arquitectura de video estratégica diseñada para transformar capturas brutas en activos de nivel profesional.",
         "services": [
           {
             "icon": "🎞️",
-            "h3": "Suite de Edición de Video - Estándar",
-            "subtitle": "Montaje de alta claridad y entrega profesional",
-            "summary": "Montaje estratégico de postproducción, transformando datos brutos en narrativas visuales refinadas y de alta claridad.",
-            "badge": "Popular",
-            "description": "Ideal para proyectos que requieren una narración estructurada y un acabado profesional. Nos centramos en transiciones fluidas, equilibrio de audio calibrado y corrección de color precisa para entregar un producto visual optimizado para presentaciones internas o distribución pública básica. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Starter Pack",
+            "subtitle": "Edición limpia para contenido directo",
+            "summary": "Talking head, entrevista, clip de podcast o resumen básico — tomo tu metraje en bruto y entrego una edición limpia y pulida lista para publicar.",
+            "badge": "Starter",
+            "description": "Talking head, entrevista, clip de podcast o resumen básico — tomo tu metraje en bruto y entrego una edición limpia y pulida lista para publicar. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Organización de datos y selección de metraje",
-              "Etalonaje de color fundacional",
-              "Supresión de ruido de audio y nivelación",
-              "Integración de audio libre de regalías",
-              "Superposiciones tipográficas profesionales",
-              "Masterización en alta resolución (1080p/4K)"
+              "Selección y organización de metraje",
+              "Edición de cámara única",
+              "Corrección y gradación de color",
+              "Limpieza y nivelación de audio",
+              "Títulos básicos y lower thirds",
+              "Exportación en un formato (16:9)"
             ],
             "priceRanges": [
               "$150 - $400"
@@ -532,48 +542,47 @@
           },
           {
             "icon": "🎇",
-            "h3": "Suite de Edición de Video - Avanzada",
-            "subtitle": "Contenido promocional y narrativo de alto impacto",
-            "summary": "Edición narrativa de alto impacto con gráficos en movimiento avanzados e ingeniería de audio dinámica para optimizar la retención de la audiencia.",
-            "badge": "Alta Participación",
-            "description": "Arquitectado para promoción de alta energía y escala en redes sociales. Este nivel utiliza cortes narrativos rápidos, efectos visuales personalizados y diseño de sonido avanzado para maximizar el compromiso. El contenido se optimiza específicamente para los algoritmos de plataformas (TikTok/Reels/YouTube). El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Premium Pack",
+            "subtitle": "Producción completa para contenido de marca",
+            "summary": "Promos, eventos, videos de hype — todo lo que necesita impactar. Multi-cámara, gráficos personalizados, todos los formatos para distribuir en todas partes.",
+            "badge": "Premium",
+            "description": "Promos, eventos, videos de hype — todo lo que necesita impactar. Multi-cámara, gráficos personalizados, todos los formatos para distribuir en todas partes. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Sincronización y orquestación multicámara",
-              "Gráficos en movimiento avanzados y lógica de VFX",
-              "Diseño de sonido dinámico e ingeniería acústica de SFX",
-              "Implementación multiformato (9:16, 1:1, 16:9)",
-              "Subtítulos dinámicos integrados",
-              "Optimización del ritmo para la retención de audiencia"
+              "Todo lo del Starter Pack",
+              "Sincronización multi-cámara",
+              "Motion graphics y elementos animados personalizados",
+              "Diseño de sonido avanzado y SFX",
+              "Exportación multi-formato (16:9, 9:16, 1:1)",
+              "Optimización de ritmo y retención de audiencia",
+              "PDF con marca — desglose completo del proyecto y notas de entrega"
             ],
             "priceRanges": [
               "$250 - $900"
             ],
             "_is_new": true
           }
-        ],
-        "title": "PAQUETE DE EDICIÓN DE VIDEO",
-        "subtitle": "Producción de video",
-        "description": "Arquitectura de video estratégica diseñada para transformar capturas brutas en activos de nivel profesional. Ya sea utilizando el nivel Esencial para montaje corporativo de alta claridad o el nivel Dinámico para crecimiento narrativo en redes sociales, proporcionamos el marco técnico para asegurar que su mensaje logre el máximo impacto en todas las plataformas digitales."
+        ]
       },
       {
         "category_title": "SUITE DE IDENTIDAD",
         "title": "SUITE DE IDENTIDAD",
         "icon": "💎",
-        "subtitle": "Activos esenciales de marcación",
+        "subtitle": "Construcción de marca esencial",
+        "description": "No solo un logo — una marca completa. Desde el nombre hasta tus redes sociales, construimos tu identidad desde cero.",
         "services": [
           {
             "icon": "🖋️",
-            "h3": "Identidad Básica",
-            "subtitle": "Activos fundacionales esenciales",
-            "summary": "Arquitectura visual fundacional diseñada para establecer consistencia de marca en todos los puntos de contacto profesionales.",
-            "badge": "Popular",
-            "description": "Se centra en los pilares visuales críticos de su marca. Arquitectamos un sistema de logotipos versátil, definimos una paleta de colores técnica y seleccionamos combinaciones tipográficas que aseguran un reconocimiento profesional inmediato para nuevos proyectos y startups. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Starter Pack",
+            "subtitle": "Tu marca construida y entregada",
+            "summary": "Llegas con una idea, te vas con una marca. Nombre, logo, colores, tipografía y tus páginas sociales — todo lo que necesitas para existir profesionalmente.",
+            "badge": "Starter",
+            "description": "Llegas con una idea, te vas con una marca. Nombre, logo, colores, tipografía y tus páginas sociales — todo lo que necesitas para existir profesionalmente. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Arquitectura de logotipo principal y secundario",
-              "Variantes monocromáticas y a escala de icono",
-              "Paleta de colores técnica (HEX/RGB/CMYK)",
-              "Jerarquía y emparejamiento tipográfico",
-              "Protocolos básicos de estilo y uso"
+              "Opciones de nombre de marca según tu visión",
+              "Diseño de logo + variantes",
+              "Paleta de colores (HEX/RGB/CMYK)",
+              "Selección tipográfica y jerarquía",
+              "Instagram, TikTok, Facebook — creados y vinculados a tu email y WhatsApp"
             ],
             "priceRanges": [
               "$35 - $120"
@@ -582,126 +591,131 @@
           },
           {
             "icon": "🔱",
-            "h3": "Identidad de Marca",
-            "subtitle": "Ecosistema visual integral",
-            "summary": "Ecosistema visual integral y directrices sistemáticas para un despliegue de marca escalable en diversos medios.",
-            "badge": "Escala Completa",
-            "description": "Un marco visual completo para marcas listas para operaciones a gran escala. Desarrollamos bibliotecas de componentes de nivel profundo, planos de activos de marketing y documentación detallada de la marca para asegurar la consistencia arquitectónica a largo plazo en todas las futuras iteraciones de diseño. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Premium Pack",
+            "subtitle": "Tu marca construida, configurada y conectada",
+            "summary": "Todo lo del Starter, más Maurinex entra a los detalles — presencia completa en plataformas, DMs automáticos configurados y plantilla de banner en todos los formatos.",
+            "badge": "Premium",
+            "description": "Todo lo del Starter, más Maurinex entra a los detalles — presencia completa en plataformas, DMs automáticos configurados y plantilla de banner en todos los formatos. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Suite extendida de Identidad Básica",
-              "Directrices de marca integrales (PDF)",
-              "Planos de componentes y publicaciones para redes sociales",
-              "Diseño de papelería profesional y materiales colaterales",
-              "Bibliotecas de patrones y texturas procedimentales"
+              "Todo lo del Starter Pack",
+              "YouTube, Twitch, Twitter/X — creados y vinculados a tu email y WhatsApp",
+              "DMs automáticos configurados en todas las plataformas",
+              "Plantilla de banner — todos los formatos (16:9, 9:16, 1:1)",
+              "PDF con marca — desglose completo de marca y guía de uso"
             ],
             "priceRanges": [
               "$300 - $900"
             ],
             "_is_new": true
           }
-        ],
-        "description": "Este nivel se centra en los elementos esenciales absolutos de tu marca. Diseñamos una suite de logotipo versátil, seleccionamos una paleta de colores profesional y definemos tu tipografía. Está diseñado para nuevos proyectos que necesitan un punto de partida visual de alta calidad sin la complejidad de una guía corporativa a gran escala."
+        ]
       },
       {
-        "category_title": "PACKS WEB Y APP",
-        "title": "PACKS WEB Y APP",
+        "category_title": "PAQUETES WEB",
+        "title": "PAQUETES WEB",
         "icon": "🌐",
+        "subtitle": "Presencia digital e infraestructura web de nivel empresarial",
+        "description": "Desde una presencia estática limpia hasta plataformas empresariales completas. El Starter te pone en línea profesionalmente, el Premium construye un sitio que realmente hace algo — autenticación, almacenamiento, tienda y más.",
         "services": [
           {
             "icon": "🚀",
-            "h3": "Starter 1: Lanzamiento Personal",
-            "subtitle": "Despliegue estático y puente móvil",
-            "summary": "Presencia digital de alto rendimiento arquitectada para portafolios individuales, con despliegue estático y puente de aplicaciones móviles personalizadas.",
-            "badge": "Pack Esencial",
-            "description": "Diseñado para la velocidad y el rendimiento de baja latencia. Desarrollamos una landing page estática de alta claridad con un backend ligero para un tiempo de actividad máximo. Para asegurar la accesibilidad móvil, proporcionamos generación de APK personalizada para Android y orquestación de despliegue para entornos iOS. Ideal para portafolios profesionales y tarjetas de presentación digitales. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Starter Pack",
+            "subtitle": "Presencia estática limpia, lista para lanzar",
+            "summary": "Necesitas existir en línea de forma profesional. Te construyo un sitio rápido, limpio y responsive — la gente puede encontrarte, ver lo que haces y contactarte. Así de simple.",
+            "badge": "Starter",
+            "description": "Necesitas existir en línea de forma profesional. Te construyo un sitio rápido, limpio y responsive — la gente puede encontrarte, ver lo que haces y contactarte. Así de simple. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Landing Page estática de alto rendimiento",
-              "Arquitectura de interfaz de usuario optimizada para móviles",
-              "Desarrollo de aplicaciones Android APK personalizadas",
-              "Sideloading de iOS y orquestación de despliegue",
-              "Backend ligero optimizado"
+              "Landing page estática",
+              "Diseño responsive para móvil",
+              "UI/UX limpio",
+              "Integración de contacto",
+              "Backend ligero"
             ],
             "priceRanges": [
-              "$250 - $300"
+              "$250 - $400"
             ],
             "_is_new": true
           },
           {
             "icon": "🏢",
-            "h3": "Starter 2: Kit Empresarial",
-            "subtitle": "Ecosistemas web y de eventos escalables",
-            "summary": "Infraestructura empresarial escalable con lógica web avanzada, módulos interactivos para eventos y documentación operativa integral.",
-            "badge": "Popular",
-            "description": "Basándose en los fundamentos del Pack Esencial, este paquete implementa la Arquitectura Visual profunda requerida para el crecimiento empresarial. Integramos lógica web avanzada para la narrativa corporativa y la coordinación de eventos. Para asegurar la autosuficiencia a largo plazo, proporcionamos una Guía Operativa técnica en PDF, permitiendo a su equipo mantener y escalar la infraestructura. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Premium Pack",
+            "subtitle": "Infraestructura web de nivel empresarial completa",
+            "summary": "Más allá de una presencia — una plataforma. Autenticación, almacenamiento, contenido dinámico, tienda. Construido para negocios que necesitan que su sitio realmente haga algo.",
+            "badge": "Premium",
+            "description": "Más allá de una presencia — una plataforma. Autenticación, almacenamiento, contenido dinámico, tienda. Construido para negocios que necesitan que su sitio realmente haga algo. Cotización final tras el análisis.",
             "features": [
-              "Características integradas del Pack Esencial",
-              "Diseño de interfaz empresarial multimodular",
-              "Lógica y módulos interactivos para eventos",
-              "Ingeniería de marca UI/UX mejorada",
-              "Documentación operativa técnica en PDF"
+              "Todo lo del Starter Pack",
+              "Creación de cuentas de usuario y autenticación",
+              "Almacenamiento de datos y contenido dinámico",
+              "UI/UX de nivel empresarial",
+              "Tienda de productos y procesamiento de pagos",
+              "PDF técnico — desglose completo del proyecto y guía de entrega"
             ],
             "priceRanges": [
-              "$350 - $500"
-            ],
-            "_is_new": true
-          }
-        ],
-        "subtitle": "Infraestructura digital y despliegue de alta velocidad",
-        "description": "Arquitectura digital estructurada que va desde landing pages de alto rendimiento hasta ecosistemas empresariales escalables. Combinamos ingeniería web moderna con protocolos de despliegue de aplicaciones personalizados (APK/iOS), asegurando que su infraestructura sea rápida, escalable y multiplataforma. Ya sea desplegando una marca personal o un sistema complejo basado en eventos, diseñamos el código para cerrar la brecha entre la web y el hardware móvil."
-      },
-      {
-        "category_title": "MÓDULO TÉCNICO Y AUDIOVISUAL",
-        "title": "MÓDULO TÉCNICO Y AUDIOVISUAL",
-        "icon": "⚡",
-        "subtitle": "Infraestructura de eventos de extremo a extremo y ejecución de espectáculos",
-        "description": "Gestión consolidada del ciclo de vida para eventos en vivo. Sincronizamos la infraestructura técnica profunda —incluyendo la orquestación de flotas de hardware y redes— con la dirección profesional audiovisual en vivo para controlar su salida visual en tiempo real. Al integrar la configuración técnica y la ejecución del espectáculo en una sola arquitectura, proporcionamos la máxima estabilidad para sus entornos de producción en vivo.",
-        "services": [
-          {
-            "icon": "🎛️",
-            "h3": "Pack Técnico de Eventos y AV",
-            "subtitle": "Redes, Protocolo y Dirección en Vivo",
-            "summary": "Gestión integral del ciclo de vida técnico, con redes de dispositivos robustas y dirección técnica en vivo para una ejecución de espectáculos impecable.",
-            "badge": "Todo en Uno",
-            "description": "Architected for high-stakes live environments. This service manages the entire technical lifecycle of your event, from building stable device networks to providing real-time technical direction for visual content and immediate infrastructure troubleshooting. El precio vara segn el alcance; cotizacin final tras el anlisis.",
-            "features": [
-              "Orchestration of device fleets and network protocol",
-              "Configuration of hardware environment and Quality Assurance",
-              "On-site technical and visual direction",
-              "Live signal routing and content switching",
-              "Projection and screen placement architecture",
-              "Real-time technical failover support"
-            ],
-            "priceRanges": [
-              "$180 - $450"
+              "$800 - $2500"
             ],
             "_is_new": true
           }
         ]
       },
       {
-        "category_title": "SOPORTE TÉCNICO Y OPTIMISATION",
-        "title": "SOPORTE TÉCNICO Y OPTIMISATION",
+        "category_title": "TÉCNICO & AV",
+        "title": "TÉCNICO & AV",
+        "icon": "⚡",
+        "subtitle": "Planificación previa al evento + ejecución completa el día",
+        "description": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Desde la coordinación previa hasta la ejecución en vivo — audio, visuales y comunicaciones manejados de principio a fin.",
+        "services": [
+          {
+            "icon": "🎛️",
+            "h3": "Event Tech & AV",
+            "subtitle": "Planificación previa al evento + ejecución completa el día",
+            "summary": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Coordino con todos antes del evento y estoy ahí el día — audio, visuales y comunicaciones funcionando sin problemas de principio a fin.",
+            "badge": "Premium",
+            "description": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Coordino con todos antes del evento y estoy ahí el día — audio, visuales y comunicaciones funcionando sin problemas de principio a fin. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Evaluación técnica completa del evento",
+              "Evaluación de necesidades de audio y visuales",
+              "Coordinación de venue y equipo",
+              "Verificación de formatos de archivo y tamaños de pantalla",
+              "Runsheet técnico completo construido antes del día del evento",
+              "Dirección de audio y visuales en sitio",
+              "Enrutamiento de señal en vivo y cambio de contenido",
+              "Solución de problemas técnicos en tiempo real",
+              "PDF post-evento — desglose completo del setup y recomendaciones para la próxima vez"
+            ],
+            "priceRanges": [
+              "$300 - $450"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "SOPORTE TÉCNICO & OPTIMIZACIÓN",
+        "title": "SOPORTE TÉCNICO & OPTIMIZACIÓN",
         "icon": "⚙️",
-        "subtitle": "Sistema de diagnóstico de arquitectura \" afinación de flujo de trabajo",
-        "description": "Realizamos evaluaciones profundas del sistema para maximizar la eficiencia del hardware e implementar mejoras estratégicas de Calidad de Vida. Tratamos su espacio de trabajo profesional como un sistema técnico para asegurar la máxima confiabilidad operativa.",
+        "subtitle": "Evaluación de hardware + optimización de software, todo en uno",
+        "description": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina.",
         "services": [
           {
             "icon": "🧪",
-            "h3": "Optimización de la salud del sistema",
-            "subtitle": "Auditoría arquitectónica y ajuste de rendimiento",
-            "summary": "Evaluación proactiva de la arquitectura del sistema y optimización del SO para maximizar el rendimiento del hardware y la confiabilidad del flujo de trabajo profesional.",
-            "badge": "Mantenimiento Completo",
-            "description": "Evaluación integral del hardware y ajuste del SO para eliminar cuellos de botella en el flujo de trabajo y mejorar la capacidad de respuesta del sistema. Cada sesión incluye una guía técnica personalizada con protocolos de teclado, comandos de resolución de problemas y atajos de optimización. El precio vara segn el alcance; cotizacin final tras el anlisis.",
+            "h3": "Full System Checkup",
+            "subtitle": "Evaluación de hardware + optimización de software, todo en uno",
+            "summary": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina.",
+            "badge": "Premium",
+            "description": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
-              "Auditoría arquitectónica de hardware/software",
-              "Mantenimiento del sistema y optimización del SO",
-              "Ajuste estratégico de aplicaciones de flujo de trabajo",
-              "Implementación de Calidad de Vida (QoL) del SO",
-              "Guía de recursos técnicos (Protocolo PDF)",
-              "Soporte técnico post-despliegue"
+              "Evaluación de salud del hardware — CPU, RAM, GPU, batería, almacenamiento",
+              "Actualización de drivers y Windows",
+              "Eliminación de bloatware y limpieza de apps",
+              "Apps correctas instaladas para tu flujo de trabajo",
+              "Optimización de navegador y software",
+              "Mejoras de calidad de vida",
+              "PDF con marca — reporte completo de hardware + cambios de software realizados + recomendaciones",
+              "1 sesión de soporte remoto gratuita incluida — soporte adicional disponible bajo petición"
             ],
             "priceRanges": [
-              "$50 - $80"
+              "$100 - $200"
             ],
             "_is_new": true
           }
@@ -713,20 +727,22 @@
         "category_title": "PACK STREAMING",
         "title": "PACK STREAMING",
         "icon": "📡",
+        "subtitle": "Inspection du matériel et rapport",
+        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.",
         "services": [
           {
             "icon": "🎙️",
-            "h3": "Configuration Streaming – Simple",
-            "subtitle": "Configuration à flux unique et faible complexité",
-            "summary": "Évaluation technique du matériel existant pour concevoir un flux de streaming simplifié et de haute fiabilité.",
-            "badge": "Faible Complexité",
-            "description": "Ce service est conçu pour les créateurs disposant d'une installation directe. Nous évaluons votre matériel actuel, concevons le flux de signal le plus efficace et configurons votre environnement de streaming pour maximiser la stabilité et la facilité d'utilisation. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Starter Pack",
+            "subtitle": "Une personne, un setup, en direct",
+            "summary": "Tu as le matériel. J'arrive, j'évalue tout, je connecte tout et je te laisse avec un seul bouton — appuie sur diffuser et tu es en direct partout.",
+            "badge": "Starter",
+            "description": "Tu as le matériel. J'arrive, j'évalue tout, je connecte tout et je te laisse avec un seul bouton — appuie sur diffuser et tu es en direct partout. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Évaluation du matériel et architecture d'installation",
-              "Installation d'OBS et configuration des protocoles",
-              "Liaison directe vers les plateformes (YouTube, Facebook, etc.)",
-              "Calibrage de base des signaux caméra et audio",
-              "Configuration de l'enregistrement local et sauvegarde"
+              "Évaluation et configuration du matériel",
+              "Installation et configuration d'OBS",
+              "Calibration caméra et audio",
+              "Connexion aux plateformes en direct (YouTube, Twitch, Facebook, etc.)",
+              "Routage complet du signal — micro, caméra, audio et PC connectés"
             ],
             "priceRanges": [
               "$140 - $180"
@@ -735,46 +751,47 @@
           },
           {
             "icon": "🎚️",
-            "h3": "Configuration Streaming – Multi-Sources",
-            "subtitle": "Systèmes de streaming avec entrées multiples",
-            "summary": "Routage avancé des signaux multi-entrées et orchestration de flux de travail professionnels pour environnements live de haute complexité.",
-            "badge": "Complexité Supérieure",
-            "description": "Conçu pour les co-hôtes ou créateurs professionnels utilisant plusieurs flux audio et vidéo. Nous analysons votre écosystème technique, concevons la stratégie de routage optimale et configurons votre système pour gérer des entrées complexes avec une fiabilité parfaite lors des diffusions en direct. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Premium Pack",
+            "subtitle": "Infrastructure complète pour 2 personnes ou plus",
+            "summary": "Tout du Starter Pack, étendu pour une équipe complète. Plusieurs personnes, plusieurs entrées, un show sans interruption — plus Overlord et un PDF de tout ce qui a été construit.",
+            "badge": "Premium",
+            "description": "Tout du Starter Pack, étendu pour une équipe complète. Plusieurs personnes, plusieurs entrées, un show sans interruption — plus Overlord et un PDF de tout ce qui a été construit. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Évaluation de l'infrastructure et stratégie de routage",
-              "Configuration avancée d'environnements OBS/Wirecast",
-              "Orchestration des signaux de multiples micros et caméras",
-              "Logique d'enregistrement et gestion de fichiers automatisée",
-              "Architecture de commutation et logique de scènes",
-              "Protocole opérationnel et meilleures pratiques techniques (PDF)"
+              "Tout du Starter Pack",
+              "Routage multi-caméras et multi-micros",
+              "Configuration du signal pour co-animateurs",
+              "Conception des scènes et logique de transition",
+              "Intégration Overlord — enregistrement automatique, renommage de fichiers, organisé par nom, date et heure",
+              "PDF brandé — documentation complète du setup + conseils pour améliorer ton show"
             ],
             "priceRanges": [
               "$300 - $350"
             ],
             "_is_new": true
           }
-        ],
-        "subtitle": "Inspection du matériel et rapport sur le matériel\nLe chat dans larbre.",
-        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.\n."
+        ]
       },
       {
         "category_title": "PACK MONTAGE VIDÉO",
+        "title": "PACK MONTAGE VIDÉO",
         "icon": "🎬",
+        "subtitle": "Production vidéo",
+        "description": "Architecture vidéo stratégique conçue pour transformer les captures brutes en assets de niveau professionnel.",
         "services": [
           {
             "icon": "🎞️",
-            "h3": "Suite de Montage Vidéo - Standard",
-            "subtitle": "Montage haute clarté et livraison professionnelle",
-            "summary": "Assemblage stratégique post-production, transformant les rushes bruts en récits visuels raffinés et de haute clarté.",
-            "badge": "Populaire",
-            "description": "Idéal pour les projets nécessitant une narration structurée et une finition professionnelle. Nous nous concentrons sur des transitions fluides, un équilibrage audio calibré et une correction colorimétrique précise pour livrer un product visuel optimisé pour les présentations internes ou la distribution publique de base. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Starter Pack",
+            "subtitle": "Montage propre pour contenu simple",
+            "summary": "Talking head, interview, clip de podcast ou récap de base — je prends tes rushes et je livre un montage propre et soigné prêt à publier.",
+            "badge": "Starter",
+            "description": "Talking head, interview, clip de podcast ou récap de base — je prends tes rushes et je livre un montage propre et soigné prêt à publier. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Organisation des données et sélection des rushes",
-              "Étalonnage colorimétrique fondamental",
-              "Suppression du bruit audio et nivellement",
-              "Intégration audio libre de droits",
-              "Superpositions typographiques professionnelles",
-              "Mastering en haute résolution (1080p/4K)"
+              "Sélection et organisation des rushes",
+              "Montage caméra unique",
+              "Correction et étalonnage des couleurs",
+              "Nettoyage et nivellement audio",
+              "Titres basiques et lower thirds",
+              "Export dans un format (16:9)"
             ],
             "priceRanges": [
               "$150 - $400"
@@ -783,48 +800,47 @@
           },
           {
             "icon": "🎇",
-            "h3": "Suite de Montage Vidéo - Avancé",
-            "subtitle": "Contenu promotionnel et narratif à fort impact",
-            "summary": "Montage narratif à fort impact avec motion design avancé et ingénierie audio dynamique pour optimiser la rétention de l'audience.",
-            "badge": "Fort Engagement",
-            "description": "Architecturé pour la promotion à haute énergie et l'échelle des réseaux sociaux. Ce niveau utilise des coupes narratives rapides, des effets visuels personnalisés et une conception sonore avancée pour maximiser l'engagement. Le contenu est spécifiquement optimisé pour les algorithmes des plateformes (TikTok/Reels/YouTube). Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Premium Pack",
+            "subtitle": "Production complète pour contenu de marque",
+            "summary": "Promos, événements, vidéos hype — tout ce qui doit frapper fort. Multi-caméra, graphismes personnalisés, tous les formats pour déployer partout.",
+            "badge": "Premium",
+            "description": "Promos, événements, vidéos hype — tout ce qui doit frapper fort. Multi-caméra, graphismes personnalisés, tous les formats pour déployer partout. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Synchronisation et orchestration multi-caméras",
-              "Motion Design avancé et logique VFX",
-              "Conception sonore dynamique et ingénierie acoustique SFX",
-              "Déploiement multi-formats (9:16, 1:1, 16:9)",
-              "Sous-titres dynamiques intégrés",
-              "Optimisation du rythme pour la rétention d'audience"
+              "Tout du Starter Pack",
+              "Synchronisation multi-caméra",
+              "Motion graphics et éléments animés personnalisés",
+              "Sound design avancé et SFX",
+              "Export multi-format (16:9, 9:16, 1:1)",
+              "Optimisation du rythme et de la rétention d'audience",
+              "PDF brandé — débrief complet du projet et notes de livraison"
             ],
             "priceRanges": [
               "$250 - $900"
             ],
             "_is_new": true
           }
-        ],
-        "title": "PACK MONTAGE VIDÉO",
-        "subtitle": "Production vidéo",
-        "description": "Architecture vidéo stratégique conçue pour transformer les captures brutes en actifs de niveau professionnel. Que vous utilisiez le niveau Essentiel pour un assemblage d'entreprise haute clarté ou le niveau Dynamique pour une croissance narrative sur les réseaux sociaux, nous fournissons le cadre technique pour garantir que votre message atteigne un impact maximum sur toutes les plateformes numériques."
+        ]
       },
       {
         "category_title": "SUITE IDENTITÉ",
         "title": "SUITE IDENTITÉ",
         "icon": "💎",
-        "subtitle": "Actifs de marque essentiels",
+        "subtitle": "Construction de marque essentielle",
+        "description": "Pas juste un logo — une marque complète. Du nom jusqu'aux réseaux sociaux, on construit ton identité de zéro.",
         "services": [
           {
             "icon": "🖋️",
-            "h3": "Identité Fondamentale",
-            "subtitle": "Actifs fondamentaux essentiels",
-            "summary": "Architecture visuelle fondamentale conçue pour établir la cohérence de la marque sur tous les points de contacto professionnels.",
-            "badge": "Populaire",
-            "description": "Se concentre sur les piliers visuels critiques de votre marque. Nous architecturons un système de logos polyvalent, définissons une palette de couleurs technique et sélectionnons des combinaisons typographiques qui garantissent une reconnaissance professionnelle immédiate pour les nouveaux projets et les startups. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Starter Pack",
+            "subtitle": "Ta marque construite et livrée",
+            "summary": "Tu arrives avec une idée, tu repars avec une marque. Nom, logo, couleurs, typographie et tes pages sociales — tout ce qu'il faut pour exister professionnellement.",
+            "badge": "Starter",
+            "description": "Tu arrives avec une idée, tu repars avec une marque. Nom, logo, couleurs, typographie et tes pages sociales — tout ce qu'il faut pour exister professionnellement. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Architecture de logo principal et secondaire",
-              "Variantes monochromes et à l'échelle de l'icône",
-              "Palette de couleurs technique (HEX/RGB/CMYK)",
-              "Hiérarchie et appairage typographique",
-              "Protocolos de base de style et d'utilisation"
+              "Options de nom de marque selon ta vision",
+              "Design de logo + variantes",
+              "Palette de couleurs (HEX/RGB/CMYK)",
+              "Sélection typographique et hiérarchie",
+              "Instagram, TikTok, Facebook — créés et liés à ton email et WhatsApp"
             ],
             "priceRanges": [
               "$35 - $120"
@@ -833,97 +849,100 @@
           },
           {
             "icon": "🔱",
-            "h3": "Identité de Marque",
-            "subtitle": "Écosystème visuel complet",
-            "summary": "Écosystème visuel complet et directives systématiques pour un despliegue de marque évolutif sur divers supports.",
-            "badge": "Pleine Échelle",
-            "description": "Un cadre visuel complet pour les marques prêtes pour des opérations à grande échelle. Nous développons des bibliothèques de composants de haut niveau, des plans d'actifs marketing et une documentation détaillée de la marque pour assurer une cohérence architecturale à long terme à travers toutes les futures itérations de design. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Premium Pack",
+            "subtitle": "Ta marque construite, configurée et connectée",
+            "summary": "Tout du Starter, plus Maurinex entre dans les détails — présence complète sur les plateformes, DMs automatiques configurés et template de bannière dans tous les formats.",
+            "badge": "Premium",
+            "description": "Tout du Starter, plus Maurinex entre dans les détails — présence complète sur les plateformes, DMs automatiques configurés et template de bannière dans tous les formats. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Suite étendue d'Identité Fondamentale",
-              "Charte graphique complète (PDF)",
-              "Plans de composants et de publications pour les réseaux sociaux",
-              "Design de papeterie professionnelle et supports collatéraux",
-              "Bibliothèques de motifs et de textures procédurales"
+              "Tout du Starter Pack",
+              "YouTube, Twitch, Twitter/X — créés et liés à ton email et WhatsApp",
+              "DMs automatiques configurés sur toutes les plateformes",
+              "Template de bannière — tous les formats (16:9, 9:16, 1:1)",
+              "PDF brandé — débrief complet de la marque et guide d'utilisation"
             ],
             "priceRanges": [
               "$300 - $900"
             ],
             "_is_new": true
           }
-        ],
-        "description": "Ce niveau se concentre sur l'essentiel absolu de votre marque. Nous concevons une suite de logos polyvalente, sélectionnons une palette de couleurs professionnelle et définissons votre typographie. Il est conçu pour de nouveaux projets qui nécessitent un point de départ visuel de haute qualité sans la complexité d'une ligne directrice d'entreprise à grande échelle."
+        ]
       },
       {
-        "category_title": "PACKS WEB & APP",
-        "title": "PACKS WEB & APP",
+        "category_title": "PACKS WEB",
+        "title": "PACKS WEB",
         "icon": "🌐",
+        "subtitle": "Présence digitale et infrastructure web professionnelle",
+        "description": "D'une présence statique propre à des plateformes business complètes. Le Starter te met en ligne professionnellement, le Premium construit un site qui fait vraiment quelque chose — auth, stockage, boutique et plus.",
         "services": [
           {
             "icon": "🚀",
-            "h3": "Starter 1 : Lancement Personnel",
-            "subtitle": "Déploiement statique et pont mobile",
-            "summary": "Présence numérique haute performance architecturée pour les portfolios individuels, avec déploiement statique et pont d'applications mobiles personnalisées.",
-            "badge": "Pack Essentiel",
-            "description": "Conçu pour la vitesse et la performance à faible latence. Nous développons une page d'atterrissage statique de haute clarté avec un backend léger pour un temps de fonctionnement maximal. Pour assurer l'accessibilité mobile, nous fournissons la génération d'APK personnalisée pour Android et l'orchestration du déploiement pour les environnements iOS. Idéal pour les portfolios professionnels et les cartes de visite numériques. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Starter Pack",
+            "subtitle": "Présence statique propre, prête à lancer",
+            "summary": "Tu as besoin d'exister en ligne professionnellement. Je te construis un site rapide, propre et responsive — les gens peuvent te trouver, voir ce que tu fais et te contacter. Simple comme ça.",
+            "badge": "Starter",
+            "description": "Tu as besoin d'exister en ligne professionnellement. Je te construis un site rapide, propre et responsive — les gens peuvent te trouver, voir ce que tu fais et te contacter. Simple comme ça. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Page d'atterrissage statique haute performance",
-              "Architecture d'interface utilisateur optimisée pour mobile",
-              "Développement d'applications Android APK personnalisées",
-              "Sideloading iOS et orchestration du déploiement",
-              "Backend léger optimisé"
+              "Landing page statique",
+              "Design responsive mobile",
+              "UI/UX propre",
+              "Intégration de contact",
+              "Backend léger"
             ],
             "priceRanges": [
-              "$250 - $300"
+              "$250 - $400"
             ],
             "_is_new": true
           },
           {
             "icon": "🏢",
-            "h3": "Starter 2 : Kit Professionnel",
-            "subtitle": "Écosystèmes Web et événementiels évolutifs",
-            "summary": "Infrastructure commerciale évolutive avec logique Web avancée, modules interactifs pour événements et documentation opérationnelle complète.",
-            "badge": "Populaire",
-            "description": "S'appuyant sur les bases du Pack Essentiel, ce pack implémente l'Architecture Visuelle profonde requise pour la croissance de l'entreprise. Nous intégrons une logique Web avancée pour le récit d'entreprise et la coordination d'événements. Pour assurer l'autosuffisance à long terme, nous fournissons un guide opérationnel technique en PDF, permettant à votre équipe de maintenir et de faire évoluer l'infrastructure. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Premium Pack",
+            "subtitle": "Infrastructure web complète niveau business",
+            "summary": "Au-delà d'une présence — une plateforme. Auth, stockage, contenu dynamique, boutique. Construit pour les business qui ont besoin que leur site fasse vraiment quelque chose.",
+            "badge": "Premium",
+            "description": "Au-delà d'une présence — une plateforme. Auth, stockage, contenu dynamique, boutique. Construit pour les business qui ont besoin que leur site fasse vraiment quelque chose. Devis final après découverte.",
             "features": [
-              "Caractéristiques intégrées du Pack Essentiel",
-              "Mise en page d'interface commerciale multi-modulaire",
-              "Logique et modules interactifs pour événements",
-              "Ingeniería de marque UI/UX améliorée",
-              "Documentation opérationnelle technique en PDF"
+              "Tout du Starter Pack",
+              "Création de comptes utilisateurs et authentification",
+              "Stockage de données et contenu dynamique",
+              "UI/UX niveau business",
+              "Boutique produits et traitement des paiements",
+              "PDF technique — débrief complet du projet et guide de livraison"
             ],
             "priceRanges": [
-              "$350 - $500"
+              "$800 - $2500"
             ],
             "_is_new": true
           }
-        ],
-        "subtitle": "Infrastructure numérique et déploiement haute vitesse",
-        "description": "Architecture numérique structurée allant des pages d'atterrissage haute performance aux écosystèmes d'entreprise évolutifs. Nous associons l'ingénierie Web moderne à des protocoles de déploiement d'applications personnalisés (APK/iOS), garantissant que votre infrastructure est rapide, évolutive et multiplateforme. Que vous déployiez une marque personnelle ou un système complexe axé sur l'événementiel, nous architecturons le code pour combler le fossé entre le Web et le matériel mobile."
+        ]
       },
       {
-        "category_title": "MODULE TECHNIQUE & AUDIOVISUEL",
-        "title": "MODULE TECHNIQUE & AUDIOVISUEL",
+        "category_title": "TECHNIQUE & AV",
+        "title": "TECHNIQUE & AV",
         "icon": "⚡",
-        "subtitle": "Infrastructure événementielle de bout en bout et exécution de spectacle",
-        "description": "Gestion consolidée du cycle de vie des événements en direct. Nous synchronisons l'infrastructure technique profonde — y compris l'orchestration du parc matériel et des réseaux — avec la régie live professionnelle pour contrôler votre sortie visuelle en temps réel. En intégrant l'installation technique et l'exécution du spectacle dans une seule architecture, nous offrons une stabilité maximale pour vos environnements de production en direct.",
+        "subtitle": "Planification pré-événement + exécution complète le jour J",
+        "description": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. De la coordination préalable à l'exécution en direct — audio, visuels et communications gérés du début à la fin.",
         "services": [
           {
             "icon": "🎛️",
-            "h3": "Pack Technique Événementiel & AV",
-            "subtitle": "Réseaux, Protocole & Régie Live",
-            "summary": "Gestion complète du cycle de vie technique, avec des réseaux d'appareils robustes et une direction technique en direct pour une exécution de spectacle impeccable.",
-            "badge": "Tout-en-un",
-            "description": "Architecturée pour les environnements live à enjeux élevés. Ce service gère l'ensemble du cycle de vie technique de votre événement, de la construction de réseaux d'appareils stables à la direction technique en temps réel du contenu visuel et au dépannage immédiat de l'infrastructure. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Event Tech & AV",
+            "subtitle": "Planification pré-événement + exécution complète le jour J",
+            "summary": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. Je coordonne avec tout le monde avant l'événement et je suis là le jour J — audio, visuels et communications sans accroc du début à la fin.",
+            "badge": "Premium",
+            "description": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. Je coordonne avec tout le monde avant l'événement et je suis là le jour J — audio, visuels et communications sans accroc du début à la fin. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Orchestration du parc d'appareils et protocole réseau",
-              "Configuration de l'environnement matériel et contrôle qualité",
-              "Direction technique et visuelle sur site",
-              "Routage des signaux live et commutation de contenu",
-              "Architecture de projection et placement d'écrans",
-              "Support technique de basculement en temps réel"
+              "Évaluation technique complète de l'événement",
+              "Évaluation des besoins audio et visuels",
+              "Coordination du lieu et du matériel",
+              "Vérification des formats de fichiers et tailles d'écran",
+              "Runsheet technique complet construit avant le jour J",
+              "Direction audio et visuelle sur site",
+              "Routage du signal en direct et changement de contenu",
+              "Résolution de problèmes techniques en temps réel",
+              "PDF post-événement — débrief complet du setup et recommandations pour la prochaine fois"
             ],
             "priceRanges": [
-              "$180 - $450"
+              "$300 - $450"
             ],
             "_is_new": true
           }
@@ -933,26 +952,28 @@
         "category_title": "SUPPORT TECHNIQUE & OPTIMISATION",
         "title": "SUPPORT TECHNIQUE & OPTIMISATION",
         "icon": "⚙️",
-        "subtitle": "Diagnostic de l'architecture système et réglage du flux de travail",
-        "description": "Nous effectuons des évaluations approfondies des systèmes pour optimiser l'efficacité du matériel et mettre en œuvre des améliorations stratégiques de la Qualité de Vie. Nous traitons votre espace de travail professionnel comme un système technique pour garantir une fiabilité opérationnelle maximale.",
+        "subtitle": "Évaluation du matériel + optimisation logicielle, tout en un",
+        "description": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention pour que tu saches exactement de quoi ta machine est capable.",
         "services": [
           {
             "icon": "🧪",
-            "h3": "Santé et optimisation du système",
-            "subtitle": "Audit architectural et optimisation des performances",
-            "summary": "Évaluation proactive de l'architecture système et optimisation de l'OS pour maximiser les performances matérielles et la fiabilité du flux de travail professionnel.",
-            "badge": "Maintenance Complète",
-            "description": "Évaluation complète du matériel et réglage de l'OS pour éliminer les goulots d'étranglement du flux de travail et améliorer la réactivité du système. Chaque session comprend un guide technique personnalisé avec des protocoles clavier, des commandes de dépannage et des raccourcis d'optimisation. Le prix varie selon la porte; devis final aprs analyse.",
+            "h3": "Full System Checkup",
+            "subtitle": "Évaluation du matériel + optimisation logicielle, tout en un",
+            "summary": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention.",
+            "badge": "Premium",
+            "description": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
-              "Audit architectural matériel/logiciel",
-              "Maintenance du système et optimisation de l'OS",
-              "Réglage stratégique des applications de flux de travail",
-              "Mise en œuvre de la Qualité de Vie (QoL) de l'OS",
-              "Guide de ressources techniques (Protocole PDF)",
-              "Support technique post-deployment"
+              "Évaluation de la santé du matériel — CPU, RAM, GPU, batterie, stockage",
+              "Mise à jour des drivers et de Windows",
+              "Suppression des bloatwares et nettoyage des apps",
+              "Bonnes apps installées pour ton flux de travail",
+              "Optimisation du navigateur et des logiciels",
+              "Améliorations de qualité de vie",
+              "PDF brandé — rapport complet du matériel + changements logiciels effectués + recommandations",
+              "1 session de support à distance gratuite incluse — support supplémentaire disponible sur demande"
             ],
             "priceRanges": [
-              "$50 - $80"
+              "$100 - $200"
             ],
             "_is_new": true
           }
