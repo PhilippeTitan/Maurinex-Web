@@ -439,6 +439,24 @@
     border-top: 1px solid rgba(212, 133, 15, 0.1);
 }
 
+.detail-icon {
+    width: 54px;
+    height: 54px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1.5px solid #d4af37;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-icon .svc-icon {
+    width: 30px;
+    height: 30px;
+    color: #d4af37;
+    display: block;
+}
+
 .detail-card .admin-edit-button,
 .detail-card .admin-delete-button {
     border: none;

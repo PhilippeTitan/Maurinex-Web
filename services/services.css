@@ -261,6 +261,12 @@ h1 {
   margin-bottom: 0.25rem;
 }
 
+.detail-icon .svc-icon {
+  width: 30px;
+  height: 30px;
+  color: #d4af37;
+}
+
 .detail-card h3 {
   font-size: 1.2rem;
   color: #fff;

@@ -98,7 +98,7 @@
     const n = (name || '').toLowerCase();
     const icon = (svg) => svg;
 
-    if (n.includes('multi') || n.includes('multi-source') || n.includes('multi sources') || n.includes('multi-sources')) {
+    if (n.includes('multi') || n.includes('multi-source') || n.includes('multi sources') || n.includes('multi-sources') || n.includes('broadcast')) {
       return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
         <line x1="7" y1="7" x2="7" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -110,7 +110,7 @@
       </svg>`);
     }
 
-    if (n.includes('streaming') || n.includes('configuration streaming')) {
+    if (n.includes('streaming') || n.includes('configuration streaming') || n.includes('stream')) {
       return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
         <path d="M12 14V18M12 18H8M12 18H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -119,7 +119,7 @@
       </svg>`);
     }
 
-    if (n.includes('advanced') || n.includes('avancé') || n.includes('dynamique')) {
+    if (n.includes('advanced') || n.includes('avancÃ©') || n.includes('dynamique') || n.includes('premium')) {
       return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
         <circle cx="18" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
@@ -127,7 +127,7 @@
       </svg>`);
     }
 
-    if (n.includes('video') || n.includes('montage')) {
+    if (n.includes('video') || n.includes('montage') || n.includes('starter')) {
       return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
         <path d="M2 9H22" stroke="currentColor" stroke-width="2"/>
@@ -1009,3 +1009,4 @@
   else initialRender();
 
 })();
+

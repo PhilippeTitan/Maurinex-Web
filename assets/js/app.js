@@ -120,36 +120,50 @@
     try{ window.dispatchEvent(new Event('redrawNavCanvas')); }catch(e){}
   }
 
-  const TRANSLATIONS_VERSION = '2026-02-12';
   const TRANSLATIONS_CACHE_KEY = 'maurinex_translations_cache';
-  const TRANSLATIONS_VERSION_KEY = 'maurinex_translations_version';
+  const TRANSLATIONS_VALIDATOR_KEY = 'maurinex_translations_validator';
+  const TRANSLATIONS_URL = '/assets/translations/all.json';
+
+  async function getRemoteTranslationsValidator() {
+    const headResponse = await fetch(TRANSLATIONS_URL, { method: 'HEAD', cache: 'no-store' });
+    if (!headResponse.ok) throw new Error(`Translations HEAD failed: ${headResponse.status}`);
+    return headResponse.headers.get('etag') || headResponse.headers.get('last-modified') || '';
+  }
 
   async function loadTranslations() {
     if (window.MaurinexTranslations) return window.MaurinexTranslations;
     if (window.__maurinexTranslationsPromise) return window.__maurinexTranslationsPromise;
 
-    try {
-      const cachedVersion = localStorage.getItem(TRANSLATIONS_VERSION_KEY);
-      const cached = localStorage.getItem(TRANSLATIONS_CACHE_KEY);
-      if (cached && cachedVersion === TRANSLATIONS_VERSION) {
+    window.__maurinexTranslationsPromise = (async () => {
+      let cached = null;
+      let cachedValidator = null;
+      try {
+        cached = localStorage.getItem(TRANSLATIONS_CACHE_KEY);
+        cachedValidator = localStorage.getItem(TRANSLATIONS_VALIDATOR_KEY);
+      } catch (e) {}
+
+      let remoteValidator = '';
+      try {
+        remoteValidator = await getRemoteTranslationsValidator();
+      } catch (e) {}
+
+      if (cached && remoteValidator && cachedValidator === remoteValidator) {
         window.MaurinexTranslations = JSON.parse(cached);
         return window.MaurinexTranslations;
       }
-    } catch (e) {}
 
-    window.__maurinexTranslationsPromise = fetch('/assets/translations/all.json', { cache: 'force-cache' })
-      .then(res => {
-        if (!res.ok) throw new Error(`Translations fetch failed: ${res.status}`);
-        return res.json();
-      })
-      .then(data => {
-        window.MaurinexTranslations = data;
-        try {
-          localStorage.setItem(TRANSLATIONS_CACHE_KEY, JSON.stringify(data));
-          localStorage.setItem(TRANSLATIONS_VERSION_KEY, TRANSLATIONS_VERSION);
-        } catch (e) {}
-        return data;
-      });
+      const res = await fetch(TRANSLATIONS_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Translations fetch failed: ${res.status}`);
+      const data = await res.json();
+
+      window.MaurinexTranslations = data;
+      try {
+        const validatorFromGet = res.headers.get('etag') || res.headers.get('last-modified') || remoteValidator || '';
+        localStorage.setItem(TRANSLATIONS_CACHE_KEY, JSON.stringify(data));
+        localStorage.setItem(TRANSLATIONS_VALIDATOR_KEY, validatorFromGet);
+      } catch (e) {}
+      return data;
+    })();
 
     return window.__maurinexTranslationsPromise;
   }

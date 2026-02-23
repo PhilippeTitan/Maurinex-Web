@@ -55,6 +55,81 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceSaveButton = document.getElementById('service-save-button');
     const serviceDeleteButton = document.getElementById('service-delete-button');
     const serviceEditCloseButton = document.getElementById('service-edit-close-button');
+
+    function getServiceIconSvg(name) {
+        const n = String(name || '').toLowerCase();
+        const icon = (svg) => svg;
+
+        if (n.includes('multi') || n.includes('multi-source') || n.includes('multi sources') || n.includes('multi-sources') || n.includes('broadcast')) {
+            return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                <line x1="7" y1="7" x2="7" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="12" y1="7" x2="12" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="17" y1="7" x2="17" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="7" cy="14" r="2" fill="currentColor"/>
+                <circle cx="12" cy="16" r="2" fill="currentColor"/>
+                <circle cx="17" cy="13" r="2" fill="currentColor"/>
+            </svg>`);
+        }
+
+        if (n.includes('streaming') || n.includes('configuration streaming') || n.includes('stream')) {
+            return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 14V18M12 18H8M12 18H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M5 9C5 9 5 13 8 13M19 9C19 9 19 13 16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>`);
+        }
+
+        if (n.includes('video') || n.includes('montage') || n.includes('starter')) {
+            return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 9H22" stroke="currentColor" stroke-width="2"/>
+                <circle cx="6" cy="7" r="1" fill="currentColor"/>
+                <circle cx="10" cy="7" r="1" fill="currentColor"/>
+                <circle cx="14" cy="7" r="1" fill="currentColor"/>
+                <circle cx="18" cy="7" r="1" fill="currentColor"/>
+                <rect x="5" y="12" width="5" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="11" y="12" width="8" height="4" rx="0.5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>`);
+        }
+
+        if (n.includes('brand') || n.includes('identity') || n.includes('premium')) {
+            return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+                <circle cx="17" cy="7" r="1.5" fill="currentColor"/>
+                <circle cx="7" cy="17" r="1.5" fill="currentColor"/>
+                <circle cx="17" cy="17" r="1.5" fill="currentColor"/>
+            </svg>`);
+        }
+
+        if (n.includes('event') || n.includes('audio') || n.includes('av') || n.includes('tech')) {
+            return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+                <circle cx="8" cy="12" r="2" stroke="currentColor" stroke-width="2"/>
+                <circle cx="16" cy="12" r="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 9V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="1" fill="currentColor"/>
+            </svg>`);
+        }
+
+        if (n.includes('system') || n.includes('health') || n.includes('checkup') || n.includes('check up')) {
+            return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>`);
+        }
+
+        return icon(`<svg class="svc-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>`);
+    }
     
     // --- Initialize inert state for elements that should be hidden ---
     // Bypass login: Hide login container and show editor container by default
@@ -124,10 +199,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // --- Initialization ---
+    async function loadAdminTranslations() {
+        if (window.MaurinexTranslations) return window.MaurinexTranslations;
+        const response = await fetch('/assets/translations/all.json', { cache: 'no-store' });
+        if (!response.ok) {
+            throw new Error(`Failed to fetch translations JSON: ${response.status}`);
+        }
+        const data = await response.json();
+        window.MaurinexTranslations = data;
+        return data;
+    }
+
     async function initializeApp() {
         cardsContainer.innerHTML = '<p>Loading content...</p>';
         try {
-            originalTranslationsData = window.MaurinexTranslations;
+            originalTranslationsData = await loadAdminTranslations();
             if (!originalTranslationsData) throw new Error('Translations object not found.');
             
             setupDeviceClass();
@@ -295,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
             art.className = 'detail-card admin-editable-card';
             art.innerHTML = `
                 <div class="detail-card-header">
-                    <div class="detail-icon">${service.icon || '🛠️'}</div>
+                    <div class="detail-icon">${getServiceIconSvg(service.h3 || service.title || '')}</div>
                     <div class="detail-title-section">
                         <h3>${service.h3 || ''}</h3>
                         <div class="detail-subtitle">${service.subtitle || ''}</div>
