@@ -881,7 +881,7 @@
   }
 
   .desktop-utility-menu:hover .desktop-utility-dropdown,
-  .desktop-utility-menu:focus-within .desktop-utility-dropdown {
+  .desktop-utility-menu.is-open .desktop-utility-dropdown {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;

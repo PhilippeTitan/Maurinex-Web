@@ -63,7 +63,6 @@
   function consumeDeepLink(lang) {
     if (!pendingDeepLink) return;
     const link = pendingDeepLink;
-    pendingDeepLink = null;
 
     const detailsByLang = window.MaurinexTranslations && window.MaurinexTranslations.serviceDetails;
     const serviceDetails = (detailsByLang && detailsByLang[lang]) || [];
@@ -82,14 +81,20 @@
       if (svcIndex === null) return;
       const service = services[svcIndex];
       const serviceName = service && (service.h3 || service.title);
-      if (serviceName) openMobileServiceModal(serviceName);
+      if (serviceName) {
+        pendingDeepLink = null;
+        openMobileServiceModal(serviceName);
+      }
       return;
     }
 
+    pendingDeepLink = null;
+    currentIndex = catIndex;
+    updateCards();
     openDetail(catIndex);
     if (svcIndex !== null) {
       setTimeout(() => {
-        showDetailSlide(svcIndex + 1);
+        showDetailSlide(svcIndex + 1, { instant: true });
       }, 120);
     }
   }
@@ -593,25 +598,70 @@
     container.innerHTML = '';
     serviceDetails.forEach((category, index) => {
       if (!category) return;
+      const services = Array.isArray(category.services) ? category.services : [];
+      const primaryService = services[0] || null;
+      const secondaryService = services[1] || null;
+      const extraCount = Math.max(services.length - 2, 0);
+
+      const renderPanel = (service, tierLabel, serviceIndex) => {
+        if (!service) {
+          return `
+            <div class="sc-panel is-empty" aria-disabled="true">
+              <div class="sc-tier-badge">
+                <div class="sc-tier-dot"></div>
+                <span class="sc-tier-label">${tierLabel}</span>
+              </div>
+              <div class="sc-title">More Tiers Soon</div>
+              <div class="sc-title-rule"></div>
+              <p class="sc-desc">Open details to view current package options for this category.</p>
+              <div class="sc-action">
+                <span class="sc-action-label">Unavailable</span>
+                <div class="sc-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 12 12">
+                    <path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <button class="sc-panel" type="button" data-service-index="${serviceIndex}" aria-label="${service.h3 || service.title || 'Service'}">
+            <div class="sc-tier-badge">
+              <div class="sc-tier-dot"></div>
+              <span class="sc-tier-label">${tierLabel}</span>
+            </div>
+            <div class="sc-title">${service.h3 || service.title || ''}</div>
+            <div class="sc-title-rule"></div>
+            <p class="sc-desc">${service.summary || ''}</p>
+            <div class="sc-action">
+              <span class="sc-action-label">Select Tier</span>
+              <div class="sc-arrow" aria-hidden="true">
+                <svg viewBox="0 0 12 12">
+                  <path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5"/>
+                </svg>
+              </div>
+            </div>
+          </button>
+        `;
+      };
+
       const cardEl = document.createElement('div');
       cardEl.className = 'service-card';
       cardEl.dataset.index = index;
-      let itemsHtml = '';
-      if (category.services) {
-        category.services.forEach(service => {
-          if ((service.h3 && service.h3.trim() !== '') || (service.summary && service.summary.trim() !== '')) {
-            itemsHtml += `
-              <div class="service-item">
-                <div class="service-title">${service.h3 || ''}</div>
-                <p class="service-desc">${service.summary || ''}</p>
-              </div>
-            `;
-          }
-        });
-      }
       cardEl.innerHTML = `
-        <div class="service-category">${category.category_title || ''}</div>
-        ${itemsHtml}
+        <div class="service-card-v2">
+          <div class="sc-header">
+            <span class="sc-category">${category.category_title || ''}</span>
+            <span class="sc-tag">SVC - ${String(index + 1).padStart(2, '0')}</span>
+          </div>
+          <div class="sc-body">
+            ${renderPanel(primaryService, 'Tier 01', 0)}
+            ${renderPanel(secondaryService, 'Tier 02', 1)}
+          </div>
+          ${extraCount > 0 ? `<div class="sc-more-row">+${extraCount} more tier${extraCount > 1 ? 's' : ''} in details</div>` : ''}
+        </div>
       `;
       container.appendChild(cardEl);
     });
@@ -630,10 +680,15 @@
     currentCards.forEach((card, i) => {
       card.setAttribute('tabindex', '0');
       card.style.cursor = 'pointer';
-      // OVERWRITE existing listeners
       card.onclick = (e) => {
+        const panel = e.target.closest('.sc-panel[data-service-index]');
+        if (panel) {
           e.stopPropagation();
-          handleCardActivation(i);
+          handlePanelActivation(i, Number.parseInt(panel.dataset.serviceIndex || '', 10), panel);
+          return;
+        }
+        e.stopPropagation();
+        handleCardActivation(i);
       };
       card.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -651,6 +706,7 @@
   }
 
   function handleCardActivation(index) {
+    clearSelectedPanels();
     if (detailPanel && detailPanel.classList.contains('active') && openDetailIndex === index) {
       closeDetail();
     } else {
@@ -659,6 +715,10 @@
       updateCards();
       openDetail(index);
     }
+  }
+
+  function clearSelectedPanels() {
+    document.querySelectorAll('.sc-panel.selected').forEach((el) => el.classList.remove('selected'));
   }
 
   function updateCards() {
@@ -726,6 +786,7 @@
     
     openDetailIndex = null;
     isTransitioning = false; 
+    clearSelectedPanels();
 
     if (detailBackdrop) {
       detailBackdrop.classList.remove('active');
@@ -872,6 +933,24 @@
     };
   }
 
+  function handlePanelActivation(index, serviceIndex, panelEl) {
+    currentIndex = index;
+    updateCards();
+    clearSelectedPanels();
+    if (panelEl) panelEl.classList.add('selected');
+
+    const targetSlide = Number.isFinite(serviceIndex) ? serviceIndex + 1 : 1;
+    const isOpenForCategory = detailPanel && detailPanel.classList.contains('active') && openDetailIndex === index;
+
+    if (isOpenForCategory) {
+      showDetailSlide(targetSlide, { instant: true });
+      return;
+    }
+
+    openDetail(index);
+    showDetailSlide(targetSlide, { instant: true });
+  }
+
   function buildPriceSheetActions(serviceName, prices, icon) {
     const inCart = window.cart && window.cart.has(serviceName);
     const label = inCart ? '✓ In Cart' : 'Add to Cart';
@@ -945,8 +1024,20 @@
     }
   }
 
-  function showDetailSlide(i) {
-    if (isTransitioning) return;
+  function showDetailSlide(i, options = {}) {
+    const instant = !!options.instant;
+    if (!detailCardsContainer) return;
+    if (isTransitioning && !instant) return;
+    if (instant) {
+      const prevTransition = detailCardsContainer.style.transition;
+      detailCardsContainer.style.transition = 'none';
+      detailCarouselIndex = i;
+      updateDetailVisuals();
+      detailCardsContainer.offsetHeight;
+      detailCardsContainer.style.transition = prevTransition || '';
+      isTransitioning = false;
+      return;
+    }
     isTransitioning = true;
     detailCarouselIndex = i;
     updateDetailVisuals();

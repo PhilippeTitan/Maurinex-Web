@@ -139,8 +139,44 @@
 
     const utilityMenu = document.getElementById('desktopUtilityMenu');
     if (utilityMenu) {
+      const toggleBtn = document.getElementById('desktopMenuToggle');
+      const dropdown = document.getElementById('desktopUtilityDropdown');
       const refreshUtilityMenu = () => renderDesktopUtilityMenu(getCurrentLang());
       utilityMenu.addEventListener('mouseenter', refreshUtilityMenu);
+
+      const closeUtilityMenu = () => {
+        utilityMenu.classList.remove('is-open');
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleBtn.blur();
+        }
+      };
+
+      if (toggleBtn && dropdown) {
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          refreshUtilityMenu();
+          const willOpen = !utilityMenu.classList.contains('is-open');
+          utilityMenu.classList.toggle('is-open', willOpen);
+          toggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (!willOpen) toggleBtn.blur();
+        });
+
+        dropdown.addEventListener('click', (e) => {
+          const actionable = e.target.closest('a, button');
+          if (actionable) closeUtilityMenu();
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!utilityMenu.contains(e.target)) closeUtilityMenu();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeUtilityMenu();
+        });
+      }
     }
 
     window.addEventListener('cartUpdated', () => renderDesktopServicesDropdown(getCurrentLang()));

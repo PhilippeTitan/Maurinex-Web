@@ -216,7 +216,7 @@
             "icon": "🎙️",
             "h3": "Solo Stream",
             "subtitle": "One person, one setup, go live",
-            "summary": "You've got the gear. I come in, assess everything, wire it all together and leave you with one button — hit stream, you're live everywhere.",
+            "summary": "We evaluate your existing setup and configure a complete streaming pipeline — one seamless workflow, live across all platforms.",
             "badge": "Solo Creator",
             "description": "You've got the gear. I come in, assess everything, wire it all together and leave you with one button — hit stream, you're live everywhere. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -235,7 +235,7 @@
             "icon": "🎚️",
             "h3": "Full Broadcast",
             "subtitle": "Full show infrastructure for 2+ creators",
-            "summary": "Everything in Solo Stream, built out for a full crew. Multiple people, multiple inputs, one seamless show — plus Overlord and a branded PDF so you know exactly what was built and how to grow.",
+            "summary": "We architect a full multi-person broadcast infrastructure, integrating Overlord for automated recording and delivering a branded PDF documentation of the entire setup.",
             "badge": "Pro Setup",
             "description": "Everything in Solo Stream, built out for a full crew. Multiple people, multiple inputs, one seamless show — plus Overlord and a branded PDF so you know exactly what was built and how to grow. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -263,7 +263,7 @@
             "icon": "🎞️",
             "h3": "Starter Pack",
             "subtitle": "Clean edit for straightforward content",
-            "summary": "Talking head, interview, podcast clip or basic recap — I take your raw footage and deliver a clean, polished edit ready to publish.",
+            "summary": "We transform raw footage into a clean, polished deliverable — structured, color graded and ready for professional publication.",
             "badge": "Starter",
             "description": "Talking head, interview, podcast clip or basic recap — I take your raw footage and deliver a clean, polished edit ready to publish. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -283,7 +283,7 @@
             "icon": "🎇",
             "h3": "Premium Pack",
             "subtitle": "Full production for brand-facing content",
-            "summary": "Promos, events, hype videos — anything that needs to hit hard. Multi-cam, custom graphics, every format you need to deploy everywhere.",
+            "summary": "We produce high-impact visual content with advanced motion graphics, multi-format delivery and dynamic sound design engineered for maximum audience retention.",
             "badge": "Premium",
             "description": "Promos, events, hype videos — anything that needs to hit hard. Multi-cam, custom graphics, every format you need to deploy everywhere. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -315,7 +315,7 @@
             "icon": "🖋️",
             "h3": "Starter Pack",
             "subtitle": "Your brand built and handed to you",
-            "summary": "You come with an idea, you leave with a brand. Name, logo, colors, typography and your social pages — everything you need to exist professionally.",
+            "summary": "We build a complete foundational brand identity — from naming to logo, color palette and social media presence, ready for professional deployment.",
             "badge": "Starter",
             "description": "You come with an idea, you leave with a brand. Name, logo, colors, typography and your social pages — everything you need to exist professionally. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -334,7 +334,7 @@
             "icon": "🔱",
             "h3": "Premium Pack",
             "subtitle": "Your brand built, set up and wired together",
-            "summary": "Everything in Starter, plus Maurinex comes in for the nitty gritty — your full platform presence set up, auto DMs configured and a banner template in every format ready to deploy.",
+            "summary": "We deliver a fully wired brand ecosystem — extended platform setup, automated communications and multi-format visual assets across all channels.",
             "badge": "Premium",
             "description": "Everything in Starter, plus Maurinex comes in for the nitty gritty — your full platform presence set up, auto DMs configured and a banner template in every format ready to deploy. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -361,7 +361,7 @@
             "icon": "🚀",
             "h3": "Starter Pack",
             "subtitle": "Clean static presence, ready to launch",
-            "summary": "You need to exist online professionally. I build you a fast, clean, responsive site — people can find you, see what you do and reach out. Simple as that.",
+            "summary": "We develop a fast, clean and responsive web presence — professionally designed for discoverability and client engagement.",
             "badge": "Starter",
             "description": "You need to exist online professionally. I build you a fast, clean, responsive site — people can find you, see what you do and reach out. Simple as that. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -380,7 +380,7 @@
             "icon": "🏢",
             "h3": "Premium Pack",
             "subtitle": "Full business-grade web infrastructure",
-            "summary": "Beyond a presence — a platform. Auth, storage, dynamic content, store. Built for businesses that need their site to actually do something. Final quote after discovery.",
+            "summary": "We engineer a full business-grade web platform with user authentication, dynamic content management and integrated payment infrastructure.",
             "badge": "Premium",
             "description": "Beyond a presence — a platform. Auth, storage, dynamic content, store. Built for businesses that need their site to actually do something. Final quote after discovery.",
             "features": [
@@ -411,7 +411,7 @@
             "icon": "🎛️",
             "h3": "Event Tech & AV",
             "subtitle": "Pre-event planning + full day-of execution",
-            "summary": "You focus on the experience, I make sure the tech doesn't ruin it. I coordinate with everyone involved before the event and I'm there on the day — audio, visuals, communications running smooth from start to finish.",
+            "summary": "We manage the complete technical lifecycle of your event — from pre-event coordination and planning to on-site audio, visual and communications execution.",
             "badge": "Premium",
             "description": "You focus on the experience, I make sure the tech doesn't ruin it. I coordinate with everyone involved before the event and I'm there on the day — audio, visuals, communications running smooth from start to finish. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -443,7 +443,7 @@
             "icon": "🧪",
             "h3": "Full System Checkup",
             "subtitle": "Hardware assessment + software optimization, all in one",
-            "summary": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of.",
+            "summary": "We conduct a comprehensive hardware and software assessment, optimizing system performance and delivering a full diagnostic report with actionable recommendations.",
             "badge": "Premium",
             "description": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of. Pricing varies by scope; final quote after discovery.",
             "features": [
@@ -476,7 +476,7 @@
             "icon": "🎙️",
             "h3": "Starter Pack",
             "subtitle": "Una persona, un setup, en vivo",
-            "summary": "Tienes el equipo. Yo entro, evalúo todo, lo conecto y te dejo con un solo botón — presiona transmitir y estás en vivo en todas partes.",
+            "summary": "Evaluamos tu configuración actual y montamos un pipeline de streaming completo — un flujo único y sin fricción, en vivo en todas las plataformas.",
             "badge": "Starter",
             "description": "Tienes el equipo. Yo entro, evalúo todo, lo conecto y te dejo con un solo botón — presiona transmitir y estás en vivo en todas partes. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -495,7 +495,7 @@
             "icon": "🎚️",
             "h3": "Premium Pack",
             "subtitle": "Infraestructura completa para 2 o más personas",
-            "summary": "Todo lo del Starter Pack, expandido para un equipo completo. Múltiples personas, múltiples entradas, un show sin interrupciones — más Overlord y un PDF con todo lo que se construyó.",
+            "summary": "Diseñamos una infraestructura de broadcast completa para múltiples personas, integrando Overlord para grabación automatizada y entregando un PDF de marca con la documentación integral de la configuración.",
             "badge": "Premium",
             "description": "Todo lo del Starter Pack, expandido para un equipo completo. Múltiples personas, múltiples entradas, un show sin interrupciones — más Overlord y un PDF con todo lo que se construyó. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -524,7 +524,7 @@
             "icon": "🎞️",
             "h3": "Starter Pack",
             "subtitle": "Edición limpia para contenido directo",
-            "summary": "Talking head, entrevista, clip de podcast o resumen básico — tomo tu metraje en bruto y entrego una edición limpia y pulida lista para publicar.",
+            "summary": "Transformamos metraje en bruto en una pieza limpia y pulida — estructurada, con color grading y lista para publicación profesional.",
             "badge": "Starter",
             "description": "Talking head, entrevista, clip de podcast o resumen básico — tomo tu metraje en bruto y entrego una edición limpia y pulida lista para publicar. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -544,7 +544,7 @@
             "icon": "🎇",
             "h3": "Premium Pack",
             "subtitle": "Producción completa para contenido de marca",
-            "summary": "Promos, eventos, videos de hype — todo lo que necesita impactar. Multi-cámara, gráficos personalizados, todos los formatos para distribuir en todas partes.",
+            "summary": "Producimos contenido visual de alto impacto con motion graphics avanzados, entrega en múltiples formatos y diseño sonoro dinámico optimizado para máxima retención de audiencia.",
             "badge": "Premium",
             "description": "Promos, eventos, videos de hype — todo lo que necesita impactar. Multi-cámara, gráficos personalizados, todos los formatos para distribuir en todas partes. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -574,7 +574,7 @@
             "icon": "🖋️",
             "h3": "Starter Pack",
             "subtitle": "Tu marca construida y entregada",
-            "summary": "Llegas con una idea, te vas con una marca. Nombre, logo, colores, tipografía y tus páginas sociales — todo lo que necesitas para existir profesionalmente.",
+            "summary": "Construimos una identidad de marca fundacional completa — desde naming hasta logo, paleta de color y presencia en redes sociales, lista para despliegue profesional.",
             "badge": "Starter",
             "description": "Llegas con una idea, te vas con una marca. Nombre, logo, colores, tipografía y tus páginas sociales — todo lo que necesitas para existir profesionalmente. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -593,7 +593,7 @@
             "icon": "🔱",
             "h3": "Premium Pack",
             "subtitle": "Tu marca construida, configurada y conectada",
-            "summary": "Todo lo del Starter, más Maurinex entra a los detalles — presencia completa en plataformas, DMs automáticos configurados y plantilla de banner en todos los formatos.",
+            "summary": "Entregamos un ecosistema de marca totalmente integrado — expansión de presencia en plataformas, comunicaciones automatizadas y activos visuales en múltiples formatos para todos los canales.",
             "badge": "Premium",
             "description": "Todo lo del Starter, más Maurinex entra a los detalles — presencia completa en plataformas, DMs automáticos configurados y plantilla de banner en todos los formatos. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -621,7 +621,7 @@
             "icon": "🚀",
             "h3": "Starter Pack",
             "subtitle": "Presencia estática limpia, lista para lanzar",
-            "summary": "Necesitas existir en línea de forma profesional. Te construyo un sitio rápido, limpio y responsive — la gente puede encontrarte, ver lo que haces y contactarte. Así de simple.",
+            "summary": "Desarrollamos una presencia web rápida, limpia y responsive — diseñada profesionalmente para descubrimiento y captación de clientes.",
             "badge": "Starter",
             "description": "Necesitas existir en línea de forma profesional. Te construyo un sitio rápido, limpio y responsive — la gente puede encontrarte, ver lo que haces y contactarte. Así de simple. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -640,7 +640,7 @@
             "icon": "🏢",
             "h3": "Premium Pack",
             "subtitle": "Infraestructura web de nivel empresarial completa",
-            "summary": "Más allá de una presencia — una plataforma. Autenticación, almacenamiento, contenido dinámico, tienda. Construido para negocios que necesitan que su sitio realmente haga algo.",
+            "summary": "Desarrollamos una plataforma web completa de nivel empresarial con autenticación de usuarios, gestión dinámica de contenido e infraestructura de pagos integrada.",
             "badge": "Premium",
             "description": "Más allá de una presencia — una plataforma. Autenticación, almacenamiento, contenido dinámico, tienda. Construido para negocios que necesitan que su sitio realmente haga algo. Cotización final tras el análisis.",
             "features": [
@@ -669,7 +669,7 @@
             "icon": "🎛️",
             "h3": "Event Tech & AV",
             "subtitle": "Planificación previa al evento + ejecución completa el día",
-            "summary": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Coordino con todos antes del evento y estoy ahí el día — audio, visuales y comunicaciones funcionando sin problemas de principio a fin.",
+            "summary": "Gestionamos el ciclo técnico completo de tu evento — desde coordinación y planificación previa hasta ejecución en sitio de audio, video y comunicaciones.",
             "badge": "Premium",
             "description": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Coordino con todos antes del evento y estoy ahí el día — audio, visuales y comunicaciones funcionando sin problemas de principio a fin. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -701,7 +701,7 @@
             "icon": "🧪",
             "h3": "Full System Checkup",
             "subtitle": "Evaluación de hardware + optimización de software, todo en uno",
-            "summary": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina.",
+            "summary": "Realizamos una evaluación integral de hardware y software, optimizamos el rendimiento del sistema y entregamos un informe diagnóstico completo con recomendaciones accionables.",
             "badge": "Premium",
             "description": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina. El precio varía según el alcance; cotización final tras el análisis.",
             "features": [
@@ -734,7 +734,7 @@
             "icon": "🎙️",
             "h3": "Starter Pack",
             "subtitle": "Une personne, un setup, en direct",
-            "summary": "Tu as le matériel. J'arrive, j'évalue tout, je connecte tout et je te laisse avec un seul bouton — appuie sur diffuser et tu es en direct partout.",
+            "summary": "Nous évaluons votre configuration existante et mettons en place un pipeline de streaming complet — un workflow unique et fluide, en direct sur toutes les plateformes.",
             "badge": "Starter",
             "description": "Tu as le matériel. J'arrive, j'évalue tout, je connecte tout et je te laisse avec un seul bouton — appuie sur diffuser et tu es en direct partout. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -753,7 +753,7 @@
             "icon": "🎚️",
             "h3": "Premium Pack",
             "subtitle": "Infrastructure complète pour 2 personnes ou plus",
-            "summary": "Tout du Starter Pack, étendu pour une équipe complète. Plusieurs personnes, plusieurs entrées, un show sans interruption — plus Overlord et un PDF de tout ce qui a été construit.",
+            "summary": "Nous concevons une infrastructure de diffusion complète pour plusieurs intervenants, en intégrant Overlord pour l'enregistrement automatisé et en livrant une documentation PDF de marque de l'ensemble du setup.",
             "badge": "Premium",
             "description": "Tout du Starter Pack, étendu pour une équipe complète. Plusieurs personnes, plusieurs entrées, un show sans interruption — plus Overlord et un PDF de tout ce qui a été construit. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -782,7 +782,7 @@
             "icon": "🎞️",
             "h3": "Starter Pack",
             "subtitle": "Montage propre pour contenu simple",
-            "summary": "Talking head, interview, clip de podcast ou récap de base — je prends tes rushes et je livre un montage propre et soigné prêt à publier.",
+            "summary": "Nous transformons des rushes bruts en un livrable propre et soigné — structuré, étalonné et prêt pour une publication professionnelle.",
             "badge": "Starter",
             "description": "Talking head, interview, clip de podcast ou récap de base — je prends tes rushes et je livre un montage propre et soigné prêt à publier. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -802,7 +802,7 @@
             "icon": "🎇",
             "h3": "Premium Pack",
             "subtitle": "Production complète pour contenu de marque",
-            "summary": "Promos, événements, vidéos hype — tout ce qui doit frapper fort. Multi-caméra, graphismes personnalisés, tous les formats pour déployer partout.",
+            "summary": "Nous produisons des contenus visuels à fort impact avec motion design avancé, livraison multi-format et design sonore dynamique conçu pour maximiser la rétention d'audience.",
             "badge": "Premium",
             "description": "Promos, événements, vidéos hype — tout ce qui doit frapper fort. Multi-caméra, graphismes personnalisés, tous les formats pour déployer partout. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -832,7 +832,7 @@
             "icon": "🖋️",
             "h3": "Starter Pack",
             "subtitle": "Ta marque construite et livrée",
-            "summary": "Tu arrives avec une idée, tu repars avec une marque. Nom, logo, couleurs, typographie et tes pages sociales — tout ce qu'il faut pour exister professionnellement.",
+            "summary": "Nous construisons une identité de marque fondatrice complète — du naming au logo, à la palette colorimétrique et à la présence sociale, prête pour un déploiement professionnel.",
             "badge": "Starter",
             "description": "Tu arrives avec une idée, tu repars avec une marque. Nom, logo, couleurs, typographie et tes pages sociales — tout ce qu'il faut pour exister professionnellement. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -851,7 +851,7 @@
             "icon": "🔱",
             "h3": "Premium Pack",
             "subtitle": "Ta marque construite, configurée et connectée",
-            "summary": "Tout du Starter, plus Maurinex entre dans les détails — présence complète sur les plateformes, DMs automatiques configurés et template de bannière dans tous les formats.",
+            "summary": "Nous livrons un écosystème de marque entièrement connecté — extension de présence sur les plateformes, communications automatisées et assets visuels multi-formats sur tous les canaux.",
             "badge": "Premium",
             "description": "Tout du Starter, plus Maurinex entre dans les détails — présence complète sur les plateformes, DMs automatiques configurés et template de bannière dans tous les formats. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -879,7 +879,7 @@
             "icon": "🚀",
             "h3": "Starter Pack",
             "subtitle": "Présence statique propre, prête à lancer",
-            "summary": "Tu as besoin d'exister en ligne professionnellement. Je te construis un site rapide, propre et responsive — les gens peuvent te trouver, voir ce que tu fais et te contacter. Simple comme ça.",
+            "summary": "Nous développons une présence web rapide, propre et responsive — conçue professionnellement pour la découvrabilité et l'engagement client.",
             "badge": "Starter",
             "description": "Tu as besoin d'exister en ligne professionnellement. Je te construis un site rapide, propre et responsive — les gens peuvent te trouver, voir ce que tu fais et te contacter. Simple comme ça. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -898,7 +898,7 @@
             "icon": "🏢",
             "h3": "Premium Pack",
             "subtitle": "Infrastructure web complète niveau business",
-            "summary": "Au-delà d'une présence — une plateforme. Auth, stockage, contenu dynamique, boutique. Construit pour les business qui ont besoin que leur site fasse vraiment quelque chose.",
+            "summary": "Nous développons une plateforme web complète de niveau business avec authentification utilisateur, gestion de contenu dynamique et infrastructure de paiement intégrée.",
             "badge": "Premium",
             "description": "Au-delà d'une présence — une plateforme. Auth, stockage, contenu dynamique, boutique. Construit pour les business qui ont besoin que leur site fasse vraiment quelque chose. Devis final après découverte.",
             "features": [
@@ -927,7 +927,7 @@
             "icon": "🎛️",
             "h3": "Event Tech & AV",
             "subtitle": "Planification pré-événement + exécution complète le jour J",
-            "summary": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. Je coordonne avec tout le monde avant l'événement et je suis là le jour J — audio, visuels et communications sans accroc du début à la fin.",
+            "summary": "Nous pilotons le cycle technique complet de votre événement — de la coordination et planification en amont à l'exécution sur site de l'audio, du visuel et des communications.",
             "badge": "Premium",
             "description": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. Je coordonne avec tout le monde avant l'événement et je suis là le jour J — audio, visuels et communications sans accroc du début à la fin. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
@@ -959,7 +959,7 @@
             "icon": "🧪",
             "h3": "Full System Checkup",
             "subtitle": "Évaluation du matériel + optimisation logicielle, tout en un",
-            "summary": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention.",
+            "summary": "Nous réalisons un audit complet matériel et logiciel, optimisons les performances système et livrons un rapport de diagnostic complet avec recommandations actionnables.",
             "badge": "Premium",
             "description": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention. Le prix varie selon la portée ; devis final après découverte.",
             "features": [
