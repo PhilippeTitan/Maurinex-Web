@@ -1,19 +1,19 @@
 {
 	"geolocation": {
 		"data": {
-			"city": "Gonaïves",
+			"city": "Port-au-Prince",
 			"country": {
 				"code": "HT",
 				"name": "Haiti"
 			},
 			"subdivision": {
-				"code": "AR",
-				"name": "Artibonite"
+				"code": "OU",
+				"name": "Ouest"
 			},
 			"timezone": "America/Port-au-Prince",
-			"latitude": 19.4437,
-			"longitude": -72.6886
+			"latitude": 18.5413,
+			"longitude": -72.3362
 		},
-		"timestamp": 1771596396254
+		"timestamp": 1771968696414
 	}
 }

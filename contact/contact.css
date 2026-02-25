@@ -7,17 +7,22 @@
   --studio-border: rgba(255, 215, 0, 0.2);
 }
 
+#cartBadge {
+  display: none;
+}
+
 main {
   padding: 2rem 1rem;
 }
 
 /* Hub Card Styling */
 .hub-card {
-  background: rgba(10, 10, 10, 0.95);
-  border: 1px solid var(--studio-border);
-  border-radius: 24px;
-  backdrop-filter: blur(30px);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  background: rgba(22, 22, 22, 0.88);
+  border: 2px solid rgba(212, 133, 15, 0.5);
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   width: 100%;
   max-width: 780px; /* Matched to Login */
   height: 480px;    /* Matched to Login */
@@ -25,6 +30,30 @@ main {
   overflow: hidden;
   position: relative;
   animation: containerEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hub-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, transparent 0%, #ffd700 20%, #ffe55c 50%, #ffd700 80%, transparent 100%);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hub-card::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0%, transparent 50%);
+  z-index: 1;
 }
 
 @keyframes containerEnter {
@@ -36,13 +65,15 @@ main {
   display: grid;
   grid-template-columns: 1fr 1fr; /* Balanced 1:1 like Login */
   height: 100%;
+  position: relative;
+  z-index: 3;
 }
 
 /* Left: Social sidebar */
 .hub-info {
   padding: 2rem; /* Reduced padding */
-  background: linear-gradient(180deg, rgba(255, 215, 0, 0.05) 0%, transparent 100%);
-  border-right: 1px solid rgba(255, 215, 0, 0.1);
+  background: rgba(212, 133, 15, 0.06);
+  border-right: 1px solid rgba(212, 133, 15, 0.18);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -127,11 +158,15 @@ main {
 }
 
 .modal-header h2 {
-  font-size: 1.4rem;
-  color: #fff;
+  font-size: 1.38rem;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 0.4rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  font-weight: 800;
 }
 
 .modal-header p {
@@ -234,8 +269,8 @@ main {
   }
 
   .hub-card {
-    max-width: 310px; /* Increased from 290px */
-    max-height: 90%; /* Tightened max-height */
+    max-width: 268px;
+    max-height: 78%;
     display: flex;
     flex-direction: column;
     height: auto;
@@ -252,7 +287,7 @@ main {
   .hub-info {
     border-right: none;
     border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-    padding: 1.1rem 0.8rem; /* Slightly more breathing room */
+    padding: 0.75rem 0.65rem;
     flex-shrink: 0;
   }
 
@@ -337,3 +372,25 @@ main {
     border-radius: 7px;
   }
 }
+#aurumBgImage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  filter: brightness(1.08) contrast(1.04);
+  z-index: -11;
+  pointer-events: none;
+}
+#aurumCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  display: block;
+  background: transparent !important;
+}
+

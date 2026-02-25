@@ -14,13 +14,19 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Montserrat 100-900 & Playfair -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet"></noscript>
   <!-- Mobile premium typography -->
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/desktop-top-ui.css">
-  <link rel="stylesheet" href="/assets/css/hexagon-icons.css">
+  <link rel="preload" as="style" href="/assets/css/desktop-top-ui.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/css/desktop-top-ui.css"></noscript>
+  <link rel="preload" as="style" href="/assets/css/hexagon-icons.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/css/hexagon-icons.css"></noscript>
   <link rel="stylesheet" href="services.css">
   
   
@@ -31,11 +37,12 @@
   
 
   
-  <img src="/assets/img/download (6).jpg" class="background-image" alt="" loading="lazy" fetchpriority="low">
+  <img id="aurumBgImage" src="/assets/img/backgrounds/services/main.jfif" alt="" loading="eager" fetchpriority="high" decoding="async" aria-hidden="true">
+  <canvas id="aurumCanvas" aria-hidden="true"></canvas>
   <div class="floating-top-ui" aria-label="Top controls">
     <div class="desktop-floating-left">
       <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
-        <img src="/assets/img/Maurinex_Logo_optimized.png" class="desktop-brand-logo" alt="Maurinex Logo">
+        <img src="/assets/img/brand/logo.webp" class="desktop-brand-logo" alt="Maurinex Logo">
         <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
       </button>
     </div>
@@ -67,7 +74,7 @@
     </div>
 
     <div class="brand floating-brand mobile-only-top">
-      <img src="/assets/img/Maurinex_Logo_optimized.png" class="mobile-header-logo" alt="Maurinex" onclick="window.location.href='/'">
+      <img src="/assets/img/brand/logo.webp" class="mobile-header-logo" alt="Maurinex" onclick="window.location.href='/'">
     </div>
 
     <div class="floating-right-controls mobile-only-top">
@@ -153,11 +160,165 @@
     <div id="priceSheetContent" class="price-sheet-content"></div>
   </aside>
   <div id="priceSheetBackdrop" class="price-sheet-backdrop" aria-hidden="true"></div>
-<script src="/assets/js/app.js?v=20260220r" defer></script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches) {
+    var mobileCanvas = document.getElementById('aurumCanvas');
+    if (mobileCanvas) mobileCanvas.style.display = 'none';
+    return;
+  }
+
+  var canvas = document.getElementById('aurumCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W, H;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var mx = -9999, my = -9999;
+  var lastMx = -9999, lastMy = -9999;
+  window.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('click', function(e) { spawnRipple(e.clientX, e.clientY); });
+
+  function rng(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var EMBER_COLS = ['#FFD700','#FFA500','#FF8C00','#DAA520','#FFCC44','#FFB347','#FF6000'];
+
+  function Ember() { this.reset(true); }
+  Ember.prototype.reset = function(init) {
+    this.x = rng(0, W); this.y = init ? rng(0, H) : H + rng(10, 40);
+    this.vx = rng(-0.25, 0.25); this.vy = -(rng(0.25, 0.95));
+    this.r = rng(0.6, 2.8); this.maxA = rng(0.2, 0.65); this.a = init ? rng(0, this.maxA) : 0;
+    this.color = pick(EMBER_COLS); this.glowR = this.r * rng(5, 11);
+    this.tw = rng(0, Math.PI * 2); this.twSpd = rng(0.008, 0.022); this.curl = rng(-0.006, 0.006);
+  };
+  Ember.prototype.update = function() {
+    this.tw += this.twSpd; this.vx += this.curl; this.x += this.vx; this.y += this.vy;
+    var prog = 1 - (this.y / H);
+    this.a = this.maxA * Math.sin(Math.min(prog * 2, 1) * Math.PI * 0.5) * (0.78 + Math.sin(this.tw) * 0.22);
+    if (this.y < -20) this.reset(false);
+  };
+  Ember.prototype.draw = function() {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, this.a) * 0.5;
+    var g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.glowR);
+    g.addColorStop(0, this.color); g.addColorStop(0.45, this.color + '55'); g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(this.x, this.y, this.glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = Math.max(0, this.a); ctx.fillStyle = '#FFFDE4';
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  };
+
+  var trail = [];
+  window.addEventListener('mousemove', function(e) {
+    var dx = e.clientX - lastMx, dy = e.clientY - lastMy;
+    if (Math.sqrt(dx*dx + dy*dy) > 4) { trail.push({ x: e.clientX, y: e.clientY, a: 0.75 }); lastMx = e.clientX; lastMy = e.clientY; }
+  });
+  function updateTrail() {
+    for (var i = trail.length - 1; i >= 0; i--) { trail[i].a -= 0.016; if (trail[i].a <= 0) trail.splice(i, 1); }
+  }
+  function drawTrail() {
+    if (trail.length < 2) return;
+    for (var i = 1; i < trail.length; i++) {
+      var a = Math.min(trail[i].a, trail[i-1].a);
+      ctx.beginPath(); ctx.strokeStyle = 'rgba(255,215,0,' + a + ')'; ctx.lineWidth = 1.0;
+      ctx.moveTo(trail[i-1].x, trail[i-1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
+    }
+    if (trail.length > 0) {
+      var tip = trail[trail.length - 1];
+      ctx.save(); ctx.globalAlpha = tip.a * 0.45;
+      var g = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 28);
+      g.addColorStop(0, 'rgba(255,215,0,0.4)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tip.x, tip.y, 28, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+  }
+
+  var FLAME_LINK_DIST = 120;
+  function drawFlameLinks(embers) {
+    if (mx === -9999) return;
+    for (var i = 0; i < embers.length; i++) {
+      var dx = mx - embers[i].x, dy = my - embers[i].y, d = Math.sqrt(dx*dx + dy*dy);
+      if (d < FLAME_LINK_DIST) {
+        var a = (1 - d / FLAME_LINK_DIST) * 0.85;
+        var grad = ctx.createLinearGradient(mx, my, embers[i].x, embers[i].y);
+        grad.addColorStop(0, 'rgba(255,215,0,' + a + ')'); grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.5) + ')');
+        ctx.beginPath(); ctx.strokeStyle = grad; ctx.lineWidth = 1.2;
+        ctx.moveTo(mx, my); ctx.lineTo(embers[i].x, embers[i].y); ctx.stroke();
+      }
+    }
+  }
+
+  function drawSmoke(t) {
+    var wisps = [{ ox: 0.15, spd: 0.00014, size: 200 }, { ox: 0.52, spd: 0.00011, size: 250 }, { ox: 0.82, spd: 0.00017, size: 175 }];
+    for (var i = 0; i < wisps.length; i++) {
+      var w = wisps[i], cy = H - (((t * w.spd * H) + i * H / 3) % H), cx = w.ox * W + Math.sin(t * 0.0007 + i) * 50;
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, w.size);
+      g.addColorStop(0, 'rgba(28,16,4,0.028)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  var ripples = [];
+  function spawnRipple(x, y) {
+    ripples.push({ x: x, y: y, r: 0, a: 0.6 });
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.45 }); }, 115);
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.3  }); }, 250);
+  }
+  function updateDrawRipples() {
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].r += 2.2; ripples[i].a -= 0.012;
+      if (ripples[i].a <= 0) { ripples.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = ripples[i].a; ctx.strokeStyle = 'rgba(255,215,0,1)'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.ellipse(ripples[i].x, ripples[i].y, ripples[i].r, ripples[i].r * 0.38, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+  }
+
+  var COUNT = Math.min(Math.floor(window.innerWidth * window.innerHeight / 4200), 230);
+  var embers = [];
+  for (var i = 0; i < COUNT; i++) embers.push(new Ember());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    drawSmoke(Date.now());
+    updateTrail(); drawTrail();
+    drawFlameLinks(embers);
+    for (var i = 0; i < embers.length; i++) { embers[i].update(); embers[i].draw(); }
+    updateDrawRipples();
+    requestAnimationFrame(loop);
+  }
+  ctx.clearRect(0, 0, W, H);
+  loop();
+})();
+</script>
+<script src="/assets/js/app.js?v=20260224a" defer></script>
   <script src="/assets/js/mobile-nav.js?v=20260220f" defer></script>
   <script src="/assets/js/nav-safety.js?v=20260220a" defer></script>
   <script src="/assets/js/cart.js" defer></script>
   <script src="services.js" defer></script>
-  <script src="/assets/js/desktop-top-ui.js" defer></script>
+  <script>
+    (function () {
+      var loaded = false;
+      var mq = window.matchMedia ? window.matchMedia('(min-width: 1025px)') : null;
+      function loadDesktopTopUi() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = '/assets/js/desktop-top-ui.js';
+        s.defer = true;
+        document.body.appendChild(s);
+      }
+      if (mq && mq.matches) {
+        loadDesktopTopUi();
+      }
+      if (mq && typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', function (e) { if (e.matches) loadDesktopTopUi(); });
+      }
+    })();
+  </script>
 </body>
 </html>
+
+
+

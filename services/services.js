@@ -27,17 +27,74 @@
   let mobileServiceLookup = new Map();
   let pendingDeepLink = null;
   let modalScrollLockY = 0;
+  let modalLockDepth = 0;
+  let desktopServicesInitialized = false;
+  let lastViewportMode = null;
+
+  function isMobileViewport() {
+    return window.matchMedia('(max-width: 1024px)').matches || document.body.classList.contains('is-mobile');
+  }
+
+  function ensureDesktopServicesRendered(lang, force) {
+    if (desktopServicesInitialized && !force) return;
+    renderServiceCards(lang);
+    desktopServicesInitialized = true;
+  }
+
+  function ensureMobileServicesRendered(lang) {
+    renderMobileServices(lang);
+  }
+
+  function handleViewportModeChange() {
+    const nextMode = isMobileViewport() ? 'mobile' : 'desktop';
+    if (nextMode === lastViewportMode) return;
+    lastViewportMode = nextMode;
+
+    const lang = window.getSavedLang() || 'fr';
+    if (nextMode === 'desktop') {
+      closeMobileServiceModal();
+      ensureDesktopServicesRendered(lang, false);
+      if (cards.length) updateCards();
+      return;
+    }
+
+    closeDetail();
+    ensureMobileServicesRendered(lang);
+  }
+
+  function bindViewportModeWatcher() {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 1024px)');
+    const onChange = () => handleViewportModeChange();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', onChange);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(onChange);
+    }
+    window.addEventListener('resize', onChange, { passive: true });
+  }
 
   function lockBodyScrollForModal() {
+    if (modalLockDepth > 0) {
+      modalLockDepth++;
+      return;
+    }
     modalScrollLockY = window.scrollY || window.pageYOffset || 0;
     document.body.style.position = 'fixed';
     document.body.style.top = `-${modalScrollLockY}px`;
     document.body.style.left = '0';
     document.body.style.right = '0';
     document.body.style.width = '100%';
+    modalLockDepth = 1;
   }
 
-  function unlockBodyScrollForModal() {
+  function unlockBodyScrollForModal(force) {
+    if (force) {
+      modalLockDepth = 0;
+    } else if (modalLockDepth > 0) {
+      modalLockDepth--;
+    }
+    if (modalLockDepth > 0) return;
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
@@ -317,6 +374,9 @@
                     <div class="card-icon">${icon}</div>
                     <div class="card-title">${compactTitle}</div>
                   </div>
+                  <div class="card-compact-actions">
+                    <button class="btn-discover" type="button">Discover</button>
+                  </div>
                 </div>
               </div>
               <div class="card-body">
@@ -343,10 +403,6 @@
                   </div>
                 ` : ''}
                 ${service.description ? `<div class="full-description">${service.description}</div>` : ''}
-                <div class="card-actions">
-                  <button class="btn-primary">${inCart ? '&#10003; In Cart' : 'Add to Cart'}</button>
-                  ${priceRanges.length > 1 ? `<button class="btn-secondary">All Prices</button>` : ''}
-                </div>
               </div>
             </div>
             </div>
@@ -448,11 +504,14 @@
   function closeMobileServiceModal() {
     const modal = document.getElementById('mobileServiceModal');
     const backdrop = document.getElementById('mobileServiceModalBackdrop');
-    if (!modal || !backdrop) return;
-    modal.classList.remove('active');
-    backdrop.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    backdrop.setAttribute('aria-hidden', 'true');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    if (backdrop) {
+      backdrop.classList.remove('active');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
     const mobileRoot = document.getElementById('mobileServices');
     if (mobileRoot) {
       mobileRoot.classList.remove('is-modal-open');
@@ -460,7 +519,7 @@
       mobileRoot.removeAttribute('inert');
     }
     document.body.classList.remove('modal-open');
-    unlockBodyScrollForModal();
+    unlockBodyScrollForModal(true);
   }
 
   function initMobileInteractions() {
@@ -502,6 +561,17 @@
         const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!isExpanded));
         if (section) section.classList.toggle('collapsed', isExpanded);
+        return;
+      }
+
+      const discoverBtn = e.target.closest('.btn-discover');
+      if (discoverBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const cardWrap = discoverBtn.closest('.service-card-wrap');
+        if (!cardWrap) return;
+        const id = cardWrap.dataset.id;
+        if (id) openMobileServiceModal(id);
         return;
       }
 
@@ -548,6 +618,9 @@
 
     if (backdrop) backdrop.addEventListener('click', closeMobileServiceModal);
     if (closeBtn) closeBtn.addEventListener('click', closeMobileServiceModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileServiceModal();
+    });
     if (modal) {
       modal.addEventListener('click', (e) => {
         const primary = e.target.closest('.btn-primary');
@@ -1081,23 +1154,35 @@
   if (priceSheetBackdrop) priceSheetBackdrop.onclick = closePriceSheet;
 
   window.applyPageSpecificTranslations = async (lang, translations) => {
-    window.renderServiceCards(lang);
-    window.renderMobileServices(lang);
+    if (isMobileViewport()) {
+      ensureMobileServicesRendered(lang);
+      if (window.markComponentLoaded) window.markComponentLoaded('services-cards');
+    } else {
+      ensureDesktopServicesRendered(lang, true);
+      ensureMobileServicesRendered(lang);
+    }
     if (openDetailIndex !== null) openDetail(openDetailIndex);
     consumeDeepLink(lang);
   };
 
   function initialRender() {
     const lang = window.getSavedLang() || 'fr';
+    lastViewportMode = isMobileViewport() ? 'mobile' : 'desktop';
     if (window.markPageReady) window.markPageReady(['services-cards']);
     pendingDeepLink = parseServiceDeepLink();
-    renderServiceCards(lang);
-    renderMobileServices(lang);
+    if (isMobileViewport()) {
+      ensureMobileServicesRendered(lang);
+      if (window.markComponentLoaded) window.markComponentLoaded('services-cards');
+    } else {
+      ensureDesktopServicesRendered(lang, false);
+      ensureMobileServicesRendered(lang);
+    }
     consumeDeepLink(lang);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialRender);
   else initialRender();
+  bindViewportModeWatcher();
 
 })();
 

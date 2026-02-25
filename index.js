@@ -113,7 +113,7 @@ function renderDesktopUtilityMenu(lang) {
     const safeAvatar = String(avatarCandidate || '').replace(/"/g, '&quot;');
     const pfpHtml = safeAvatar
         ? `<img src="${safeAvatar}" alt="Profile">`
-        : `<img src="/assets/img/ico.jpeg" alt="Profile">`;
+        : `<img src="/assets/img/brand/logo.webp" alt="Profile">`;
     const labels = { fr: 'FR', en: 'EN', es: 'ES' };
     const order = ['fr', 'en', 'es'];
     const langButtons = order.map((code) => `
@@ -211,23 +211,70 @@ window.cycleDesktopLang = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    window.markComponentLoaded('IndexInit');
-    
-    // Initial check for translations
+    const requiredReady = [
+        'IndexInit',
+        'TranslationsLoaded',
+        'SocialAssistanceInit',
+        'HomeBackgroundReady',
+        'HomeCanvasReady',
+    ];
+    const marked = new Set();
+    const markReadyOnce = (name) => {
+        if (marked.has(name)) return;
+        marked.add(name);
+        if (typeof window.markComponentLoaded === 'function') {
+            window.markComponentLoaded(name);
+        }
+    };
+
+    markReadyOnce('IndexInit');
+
+    const bgImage = document.getElementById('aurumBgImage');
+    if (!bgImage) {
+        markReadyOnce('HomeBackgroundReady');
+    } else if (bgImage.complete && bgImage.naturalWidth > 0) {
+        markReadyOnce('HomeBackgroundReady');
+    } else {
+        const onBgReady = () => {
+            markReadyOnce('HomeBackgroundReady');
+            bgImage.removeEventListener('load', onBgReady);
+            bgImage.removeEventListener('error', onBgReady);
+        };
+        bgImage.addEventListener('load', onBgReady, { once: true });
+        bgImage.addEventListener('error', onBgReady, { once: true });
+        setTimeout(onBgReady, 1400);
+    }
+
+    const canvas = document.getElementById('aurumCanvas');
+    if (!canvas || (canvas.getContext && canvas.getContext('2d'))) {
+        markReadyOnce('HomeCanvasReady');
+    } else {
+        setTimeout(() => markReadyOnce('HomeCanvasReady'), 250);
+    }
+
     if (window.MaurinexTranslations) {
-        window.markComponentLoaded('TranslationsLoaded');
+        markReadyOnce('TranslationsLoaded');
         forceTranslateAbout();
     } else {
         const retryTranslations = setInterval(() => {
-          if (window.MaurinexTranslations) {
-            window.markComponentLoaded('TranslationsLoaded');
+            if (!window.MaurinexTranslations) return;
+            markReadyOnce('TranslationsLoaded');
             forceTranslateAbout();
             clearInterval(retryTranslations);
-            window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
-          }
         }, 100);
+        setTimeout(() => {
+            clearInterval(retryTranslations);
+            markReadyOnce('TranslationsLoaded');
+        }, 2500);
     }
-    window.markPageReady(['IndexInit', 'TranslationsLoaded', 'SocialAssistanceInit']);
+
+    setTimeout(() => {
+        markReadyOnce('SocialAssistanceInit');
+    }, 1800);
+
+    if (typeof window.markPageReady === 'function') {
+        window.markPageReady(requiredReady);
+    }
 
     const lang = (window.getSavedLang && window.getSavedLang()) || 'fr';
     renderDesktopServicesDropdown(lang);
@@ -282,6 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (function() {
     const homeScroll = document.getElementById('homeScroll');
     const socialScroll = document.getElementById('socialScroll');
+    const contentOverlay = document.querySelector('.content-overlay');
     const thumbPath = document.getElementById('minimalThumb');
     const trackPath = document.getElementById('minimalTrack');
     const triggerRight = document.getElementById('triggerRight');
@@ -373,6 +421,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollOptions = { passive: true };
     homeScroll.addEventListener('scroll', scheduleThumbUpdate, scrollOptions);
     socialScroll.addEventListener('scroll', scheduleThumbUpdate, scrollOptions);
+
+    if (contentOverlay) {
+        contentOverlay.addEventListener('wheel', (e) => {
+            if (document.body.classList.contains('is-mobile')) return;
+            const isSocial = document.body.classList.contains('view-social-active');
+            const activeContainer = isSocial ? socialScroll : homeScroll;
+            activeContainer.scrollTop += e.deltaY;
+            e.preventDefault();
+        }, { passive: false });
+    }
+
     window.addEventListener('scroll', () => {
         if (document.body.classList.contains('is-mobile')) scheduleThumbUpdate();
     }, scrollOptions);
@@ -418,10 +477,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new MutationObserver(() => {
         generateStaticPath();
         recalcTriggerCenter();
+        scheduleThumbUpdate();
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    
+
+    const syncScrollbarGeometry = () => {
+        generateStaticPath();
+        recalcTriggerCenter();
+        scheduleThumbUpdate();
+    };
+
     generateStaticPath();
+    requestAnimationFrame(() => {
+        requestAnimationFrame(syncScrollbarGeometry);
+    });
+    window.addEventListener('load', syncScrollbarGeometry, { once: true });
+    window.addEventListener('pageshow', syncScrollbarGeometry);
+    window.addEventListener('orientationchange', syncScrollbarGeometry, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncScrollbarGeometry();
+    });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncScrollbarGeometry).catch(() => {});
+    }
+    setTimeout(syncScrollbarGeometry, 160);
+    setTimeout(syncScrollbarGeometry, 420);
+    setTimeout(syncScrollbarGeometry, 900);
+
+    if (typeof ResizeObserver !== 'undefined') {
+        const geometryObserver = new ResizeObserver(() => syncScrollbarGeometry());
+        geometryObserver.observe(document.documentElement);
+        geometryObserver.observe(triggerRight);
+        if (triggerLeft) geometryObserver.observe(triggerLeft);
+        if (homeScroll) geometryObserver.observe(homeScroll);
+        if (socialScroll) geometryObserver.observe(socialScroll);
+    }
 })();
 
 // --- Scroll Animation Logic ---
@@ -433,9 +523,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const sectionLead = homeElements ? document.getElementById('section-lead') : null;
     const ctaButton = homeElements ? homeElements.querySelector('.cta-button') : null;
     const scrollHint = homeElements ? homeElements.querySelector('.scroll-hint') : null;
+    const aboutTextBlock = document.querySelector('.text-block');
     
     const siteHeader = document.querySelector('.site-header');
     const backgroundImage = document.querySelector('.background-image');
+    const backgroundPrimary = document.getElementById('aurumBgImage');
+    const backgroundAlt = document.getElementById('aurumBgImageAlt');
+    const backgroundDimmer = document.querySelector('.background-brighten');
     const scrollText = document.getElementById('scrollText');
 
     if (homeScroll && scrollSection && homeElements && scrollText) {
@@ -449,6 +543,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (scrollHint) scrollHint.style.filter = clearFilter;
                 if (siteHeader) siteHeader.style.filter = clearFilter;
                 if (backgroundImage) backgroundImage.style.filter = clearFilter;
+                if (backgroundPrimary) backgroundPrimary.style.opacity = '0.86';
+                if (backgroundAlt) backgroundAlt.style.opacity = '0';
+                if (backgroundDimmer) backgroundDimmer.style.opacity = '0';
+                if (aboutTextBlock) aboutTextBlock.style.opacity = '1';
                 scrollText.style.transform = `translateY(0vh)`;
                 return;
             }
@@ -457,13 +555,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
                 : Math.max(1, homeScroll.scrollHeight - homeScroll.clientHeight);
             
-            const maxTranslate = -250; 
+            const maxTranslate = -165; 
 
             let scrollProgress = scrollTop / scrollRange;
             scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+            if (backgroundPrimary || backgroundAlt) {
+                const swapProgress = Math.max(0, Math.min(1, (scrollProgress - 0.86) / 0.12));
+                const primaryOpacity = 0.86 * (1 - swapProgress);
+                const altOpacity = 0.86 * swapProgress;
+                if (backgroundPrimary) backgroundPrimary.style.opacity = primaryOpacity.toFixed(3);
+                if (backgroundAlt) backgroundAlt.style.opacity = altOpacity.toFixed(3);
+            }
+            if (backgroundDimmer) {
+                const dimOpacity = Math.min(0.48, Math.max(0, (scrollProgress - 0.03) * 0.62));
+                backgroundDimmer.style.opacity = dimOpacity.toFixed(3);
+            }
+            if (aboutTextBlock) {
+                const aboutFadeProgress = Math.max(0, Math.min(1, (scrollProgress - 0.74) / 0.14));
+                aboutTextBlock.style.opacity = (1 - aboutFadeProgress).toFixed(3);
+            }
             
             if (scrollTop < 50) {
                 scrollProgress = 0;
+                if (backgroundPrimary) backgroundPrimary.style.opacity = '0.86';
+                if (backgroundAlt) backgroundAlt.style.opacity = '0';
+                if (backgroundDimmer) backgroundDimmer.style.opacity = '0';
+                if (aboutTextBlock) aboutTextBlock.style.opacity = '1';
             }
 
             const resetFilters = () => {
@@ -550,5 +667,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         homeScroll.addEventListener('scroll', handleScroll, { passive: true });
         window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleScroll, { passive: true });
+        window.addEventListener('pageshow', handleScroll);
+        window.addEventListener('orientationchange', handleScroll, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) handleScroll();
+        });
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(handleScroll);
+        });
+        window.addEventListener('load', handleScroll, { once: true });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(handleScroll).catch(() => {});
+        }
+        setTimeout(handleScroll, 160);
+        setTimeout(handleScroll, 420);
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const scrollSyncObserver = new ResizeObserver(() => handleScroll());
+            scrollSyncObserver.observe(document.documentElement);
+            scrollSyncObserver.observe(homeScroll);
+            scrollSyncObserver.observe(scrollSection);
+            scrollSyncObserver.observe(scrollText);
+        }
     }
 });

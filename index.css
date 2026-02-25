@@ -511,7 +511,7 @@ body.view-social-active #appMain {
 
 /* SCROLL EFFECT STYLES */
 .scroll-section {
-    height: 450vh; 
+    height: 335vh; 
     position: relative;
     background: transparent;
 }
@@ -582,7 +582,7 @@ body.view-social-active #appMain {
 }
 
 .scroll-spacer-bottom {
-    height: 50vh;
+    height: 14vh;
 }
 
 .text-block {
@@ -591,6 +591,7 @@ body.view-social-active #appMain {
     margin-top: 14px; 
     pointer-events: none; /* Container is passthrough */
     width: 100%;
+    transition: opacity 140ms linear;
 }
 
 .text-block p {
@@ -625,6 +626,76 @@ body.view-social-active #appMain {
     -webkit-text-fill-color: #ffd700;
     text-shadow: 0 0 20px rgba(212, 133, 15, 0.4);
     font-family: serif;
+}
+
+.work-showcase {
+    width: min(1120px, calc(100% - 3rem));
+    margin: 2.8rem auto 0;
+    pointer-events: auto;
+}
+
+.work-showcase-mobile {
+    display: none;
+}
+
+.home-threshold {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(4rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 6rem);
+    position: relative;
+    z-index: 8;
+}
+
+.home-threshold .work-showcase {
+    margin-top: 0;
+}
+
+.work-showcase-title {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.08rem, 2.2vw, 1.65rem);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.22), 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.work-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.8vw, 1.25rem);
+}
+
+.work-showcase-card {
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    border-radius: 16px;
+    padding: 0.65rem 0.65rem 0.8rem;
+    background: linear-gradient(155deg, rgba(18, 14, 8, 0.68), rgba(10, 9, 8, 0.5));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.work-showcase-media {
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    background:
+      radial-gradient(120% 90% at 20% 15%, rgba(255, 215, 0, 0.24), transparent 65%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 215, 0, 0.22);
+}
+
+.work-showcase-card h3 {
+    margin: 0.68rem 0 0.1rem;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: rgba(255, 235, 170, 0.95);
 }
 
 .final-section {
@@ -819,6 +890,29 @@ body.view-social-active .slide-trigger.left {
         overflow: visible !important;
     }
 
+    #homeElements h1 {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    body.page-index .h1-brand.metallic-wordmark {
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        gap: 4px;
+        padding-left: 0 !important;
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+
+    body.page-index .h1-brand.metallic-wordmark .mx-letter {
+        font-size: clamp(1.46rem, 6.4vw, 2.18rem);
+    }
+
     .initial-view-content {
         width: 100% !important;
         min-width: 100% !important;
@@ -868,6 +962,13 @@ body.view-social-active .slide-trigger.left {
         margin-bottom: 0.5rem !important;
     }
 
+    .scroll-hint {
+        position: absolute !important;
+        bottom: 2rem !important;
+        margin-top: 0 !important;
+        text-align: center;
+    }
+
     .scroll-logo-wrapper {
         margin-bottom: 0.5rem !important;
     }
@@ -888,6 +989,24 @@ body.view-social-active .slide-trigger.left {
     .text-block p::first-letter {
         font-size: 2.5rem !important; 
         margin: 0.1rem 0.4rem 0 0 !important;
+    }
+
+    .work-showcase {
+        width: min(680px, calc(100% - 1.25rem));
+        margin-top: 1.8rem;
+    }
+
+    .home-threshold {
+        display: none;
+    }
+
+    .work-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .work-showcase-mobile {
+        display: block;
     }
 }
 
@@ -1404,11 +1523,84 @@ h1 {
   text-align: center;
 }
 
+body.page-index .h1-brand.metallic-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 5.2vw, 3rem);
+  letter-spacing: 0;
+  padding-left: 0;
+  line-height: 1;
+}
+
+body.page-index .h1-brand.metallic-wordmark .mx-letter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2.2rem, 10.5vw, 3.45rem);
+  font-weight: 500;
+  user-select: none;
+}
+
+body.page-index .h1-brand.metallic-wordmark .mx-fill {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.72));
+}
+
+body.page-index .h1-brand.metallic-wordmark .mx-gold .mx-fill {
+  background-image: linear-gradient(
+    to bottom,
+    #fef08a 0%,
+    #eab308 20%,
+    #fef9c3 45%,
+    #a16207 55%,
+    #eab308 85%,
+    #713f12 100%
+  );
+}
+
+body.page-index .h1-brand.metallic-wordmark .mx-crimson .mx-fill {
+  background-image: linear-gradient(
+    to bottom,
+    #fca5a5 0%,
+    #ef4444 20%,
+    #fee2e2 45%,
+    #991b1b 55%,
+    #dc2626 85%,
+    #450a0a 100%
+  );
+}
+
+body.page-index .h1-brand.metallic-wordmark .mx-lambda-container {
+  width: 0.84em;
+  height: 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.page-index .h1-brand.metallic-wordmark .mx-lambda-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.72));
+}
+
+@media (min-width: 769px) {
+  body.page-index .h1-brand.metallic-wordmark .mx-letter {
+    font-size: clamp(1.85rem, 6.2vw, 4.05rem);
+  }
+}
+
 .scroll-fade-section {
   width: 100%;
   text-align: center;
   position: relative;
   z-index: 10; 
+  min-height: 2.4em;
 }
 
 #section-lead .fade-text {
@@ -1511,3 +1703,35 @@ h1 {
     }
 }
 @media (min-width: 1025px) { html, body { overflow: hidden !important; overscroll-behavior: none; } } html.is-mobile, body.is-mobile { overflow-y: auto !important; height: auto !important; overscroll-behavior: auto !important; }
+
+#aurumCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  display: block;
+  background: #080604;
+}
+
+html.is-mobile body.page-index .h1-brand.metallic-wordmark,
+body.is-mobile.page-index .h1-brand.metallic-wordmark {
+  gap: 8px !important;
+}
+
+html.is-mobile body.page-index .h1-brand.metallic-wordmark .mx-letter,
+body.is-mobile.page-index .h1-brand.metallic-wordmark .mx-letter {
+  font-size: clamp(1.72rem, 9.5vw, 2.72rem) !important;
+}
+
+html.is-mobile body.page-index #homeElements .scroll-hint,
+body.is-mobile.page-index #homeElements .scroll-hint {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 7.5rem !important;
+  margin: 0 !important;
+  transform: none !important;
+}

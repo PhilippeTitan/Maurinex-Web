@@ -811,3 +811,26 @@ body.page-checkout {
     transform: translateY(0);
   }
 }
+
+#aurumBgImage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  filter: brightness(1.08) contrast(1.04);
+  z-index: -11;
+  pointer-events: none;
+}
+#aurumCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  display: block;
+  background: transparent !important;
+}
+

@@ -413,6 +413,21 @@ h1 {
   -webkit-text-fill-color: initial !important;
 }
 
+.char.tone-gold {
+  -webkit-text-stroke: 1.1px rgba(20, 10, 0, 0.92);
+  text-shadow: 0 0 12px rgba(255, 220, 90, 0.45), 0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+.char.tone-amber {
+  -webkit-text-stroke: 1.1px rgba(22, 8, 0, 0.94);
+  text-shadow: 0 0 12px rgba(255, 166, 40, 0.5), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.desktop-brand-text .char.tone-gold,
+.desktop-brand-text .char.tone-amber {
+  -webkit-text-stroke: 0 transparent;
+}
+
 /* Chromatic Split Logic */
 .gold { 
   color: #d4af37; 

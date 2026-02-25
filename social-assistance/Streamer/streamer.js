@@ -1,4 +1,4 @@
-﻿// Streamer Portal - 3-Stage Booking Flow Logic
+// Streamer Portal - 3-Stage Booking Flow Logic
 
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('Streamer Cockpit 3-Stage Flow Initialized.');
@@ -168,12 +168,12 @@ function renderAllChannels(channels) {
                 </div>`;
         } else {
             card.innerHTML = `
-                <div class="thumbnail-area">${finalPFP ? `<img src="${finalPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">📡</div>'}</div>
+                <div class="thumbnail-area">${finalPFP ? `<img src="${finalPFP}" class="thumbnail-profile" alt="Channel PFP">` : '<div class="thumbnail-placeholder">??</div>'}</div>
                 <div class="card-info-row">
                     <div class="hoster-avatar">${hosterAvatar}</div>
                     <div class="card-text">
                         <div class="card-title">${chan.name}</div>
-                        <div class="card-meta">@${chan.owner.username} • ${formatCount(totalReach)} reach<br>$${Math.round(chan.price)} per hour</div>
+                        <div class="card-meta">@${chan.owner.username} � ${formatCount(totalReach)} reach<br>$${Math.round(chan.price)} per hour</div>
                         <div class="platform-icons-mini">${platformIcons}</div>
                     </div>
                 </div>`;
@@ -506,7 +506,7 @@ window.streamerRenegotiateTimes = async () => {
             );
         }
         payload.newPrice = parseInt(priceInput, 10);
-        payload.note = `Streamer requested time/day renegotiation with runtime change (${oldTotal}m → ${newTotal}m)`;
+        payload.note = `Streamer requested time/day renegotiation with runtime change (${oldTotal}m ? ${newTotal}m)`;
     }
     const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
     try {
@@ -650,7 +650,7 @@ window.openChannelInfo = (chan, avatarHtml) => {
               } catch (e) {}
               const icon = host
                   ? `https://www.google.com/s2/favicons?domain=${host}&sz=64`
-                  : '/assets/img/Maurinex_Logo_optimized.png';
+                  : '/assets/img/brand/logo.webp';
               const count = formatCount(Number((typeof p === 'object' && p.subCount) ? p.subCount : 0));
               return `
                   <div class="channel-metric-item">

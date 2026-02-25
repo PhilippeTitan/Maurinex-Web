@@ -560,17 +560,17 @@ main {
 /* Responsive */
 @media (max-width: 800px) {
   main {
-    padding-top: 150px; /* Reduced from 200px */
+    padding-top: 101px;
     justify-content: flex-start; 
   }
 
   .auth-container {
-    max-width: 440px;
+    max-width: 410px;
     padding: 0 1rem;
   }
   
   .flip-card {
-    height: 580px; /* Reduced from 640px for better fit */
+    height: 540px;
   }
 
   .auth-split {
@@ -811,3 +811,26 @@ main {
     opacity: 1;
   }
 }
+
+#aurumBgImage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  filter: brightness(1.08) contrast(1.04);
+  z-index: -11;
+  pointer-events: none;
+}
+#aurumCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  display: block;
+  background: transparent !important;
+}
+

@@ -2,7 +2,8 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
   <meta name="google" content="notranslate">
   <meta name="google-site-verification" content="4Xnq6JyT4EUbHOV4z_GBS_STwkB5OMNeN7yqdiE7gFI" />
   <meta name="description" content="Maurinex offers professional event planning, digital execution, and custom web solutions. We blend creativity and technology to deliver seamless experiences.">
@@ -13,16 +14,20 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Maurinex" />
   <link rel="manifest" href="/site.webmanifest" />
-  <script>window.disableGlobalLoader = true;</script>
 
   <!-- Montserrat 100-900 & Playfair -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/index.css">
-  <link rel="stylesheet" href="/social-assistance/social-assistance.css">
+  <link rel="preload" href="/assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/css/style.css"></noscript>
+  <link rel="preload" href="/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/index.css"></noscript>
+  <link rel="preload" href="/social-assistance/social-assistance.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/social-assistance/social-assistance.css"></noscript>
+  <link rel="preload" href="/assets/js/app.js?v=20260224a" as="script">
+  <link rel="preload" href="/index.js" as="script">
 
   <style>
     /* Critical LCP Styles */
@@ -42,6 +47,11 @@
       transform: translateZ(0);
       backface-visibility: hidden;
       will-change: transform;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+    .background-video.is-active {
+      opacity: 1;
     }
     .background-fallback {
       z-index: -6;
@@ -49,19 +59,42 @@
       opacity: 1;
       transition: opacity 260ms ease;
     }
-    .background-video {
-      opacity: 0;
-      transition: opacity 260ms ease;
-    }
-    .background-video.is-active {
-      opacity: 1;
-    }
     .background-brighten {
       position: fixed;
       inset: 0;
       z-index: -5;
-      background: rgba(0, 0, 0, 0.08);
+      background: #000;
+      opacity: 0;
       pointer-events: none;
+      will-change: opacity;
+    }
+    #aurumBgImage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      filter: brightness(1.08) contrast(1.04);
+      opacity: 0.86;
+      z-index: -11;
+      pointer-events: none;
+    }
+    #aurumBgImageAlt {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center 58%;
+      transform: scale(1);
+      filter: brightness(1.05) contrast(1.03);
+      opacity: 0;
+      z-index: -11;
+      pointer-events: none;
+    }
+    body.page-index #aurumCanvas {
+      background: transparent !important;
     }
     body.page-index #liquid-canvas,
     body.page-index #liquid-canvas-2,
@@ -80,21 +113,26 @@
     }
   </style>
 
-  <link rel="preload" as="image" href="/assets/img/Maurinex_Logo_optimized.png">
+  <link rel="preload" as="image" href="/assets/img/backgrounds/home/main.jpg">
+  <link rel="preload" as="image" href="/assets/img/backgrounds/home/threshold.jpg">
+  <link rel="preload" as="image" href="/assets/img/brand/logo.webp">
 
 </head>
 <body class="page-index">
   <div class="mobile-bottom-nav"></div>
+  <picture>
+    <source media="(max-width: 1024px)" srcset="/assets/img/backgrounds/mobile/home.jfif">
+    <img id="aurumBgImage" src="/assets/img/backgrounds/home/main.jpg" alt="" loading="eager" fetchpriority="high" decoding="async" aria-hidden="true">
+  </picture>
+  <img id="aurumBgImageAlt" src="/assets/img/backgrounds/home/threshold.jpg" alt="" loading="eager" decoding="async" aria-hidden="true">
   <!-- GLOBAL Background Video -->
-  <img id="bgFallback" class="background-image background-fallback" src="/assets/img/0217_poster.jpg" alt="" loading="eager" aria-hidden="true">
-  <video id="bgVideo" class="background-image background-video" muted autoplay loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" disableremoteplayback x-webkit-airplay="deny" tabindex="-1" draggable="false" oncontextmenu="return false" poster="/assets/img/0217_poster.jpg" data-src-main="/assets/img/720p_ultrasmooth.mp4" aria-hidden="true"></video>
+  <canvas id="aurumCanvas" aria-hidden="true"></canvas>
   <div class="background-brighten" aria-hidden="true"></div>
-
   <!-- FLOATING TOP CONTROLS (Headerless) -->
   <div class="floating-top-ui" aria-label="Top controls">
     <div class="desktop-floating-left">
       <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
-        <img src="/assets/img/Maurinex_Logo_optimized.png" class="desktop-brand-logo" alt="Maurinex Logo">
+        <img src="/assets/img/brand/logo.webp" class="desktop-brand-logo" alt="Maurinex Logo" width="120" height="96" decoding="async">
         <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
       </button>
     </div>
@@ -126,7 +164,7 @@
     </div>
 
     <div class="brand floating-brand mobile-only-top">
-      <img src="/assets/img/Maurinex_Logo_optimized.png" class="mobile-header-logo" alt="Maurinex" onclick="window.location.href='/'">
+    <img src="/assets/img/brand/logo.webp" class="mobile-header-logo" alt="Maurinex" width="120" height="96" onclick="window.location.href='/'" decoding="async">
     </div>
     
     <div class="floating-right-controls mobile-only-top">
@@ -169,17 +207,41 @@
   <div id="slideWindow" class="slide-window">
 
       <main id="appMain">
-          <!-- HOME SCROLL CONTAINER -->
-          <div class="scroll-view home-scroll" id="homeScroll">
-            
-            <!-- Section 2: Scroll Effect (500vh) - Starts at top now -->
-            <div class="scroll-section" id="scrollSection">
+            <!-- HOME SCROLL CONTAINER -->
+            <div class="scroll-view home-scroll" id="homeScroll">
+              <!-- Section 2: Scroll Effect (500vh) - Starts at top now -->
+              <div class="scroll-section" id="scrollSection">
                 <div class="sticky-container">
                     
                     <!-- LAYER 1: Home Page Elements (The ones that blur) -->
                     <div class="initial-view-content" id="homeElements">
                         <h1 aria-label="Maurinex – Event Planning & Digital Solutions">  
-                            <span class="h1-brand" aria-hidden="true" data-i18n="main.brand_html">Maurinex</span>
+                            <span class="h1-brand no-animate metallic-wordmark" aria-hidden="true">
+                              <span class="mx-letter mx-gold"><span class="mx-fill">M</span></span>
+                              <span class="mx-letter mx-crimson mx-a">
+                                <span class="mx-lambda-container">
+                                  <svg class="mx-lambda-svg" viewBox="0 0 100 100" role="img" aria-label="A">
+                                    <defs>
+                                      <linearGradient id="mx-crimson-grad" x1="0" x2="0" y1="0" y2="1">
+                                        <stop offset="0%" stop-color="#fca5a5"></stop>
+                                        <stop offset="20%" stop-color="#ef4444"></stop>
+                                        <stop offset="45%" stop-color="#fee2e2"></stop>
+                                        <stop offset="55%" stop-color="#991b1b"></stop>
+                                        <stop offset="85%" stop-color="#dc2626"></stop>
+                                        <stop offset="100%" stop-color="#450a0a"></stop>
+                                      </linearGradient>
+                                    </defs>
+                                    <path d="M10,95 L50,20 L90,95" fill="none" stroke="url(#mx-crimson-grad)" stroke-width="14" stroke-linecap="butt"></path>
+                                  </svg>
+                                </span>
+                              </span>
+                              <span class="mx-letter mx-gold"><span class="mx-fill">U</span></span>
+                              <span class="mx-letter mx-gold"><span class="mx-fill">R</span></span>
+                              <span class="mx-letter mx-crimson"><span class="mx-fill">I</span></span>
+                              <span class="mx-letter mx-gold"><span class="mx-fill">N</span></span>
+                              <span class="mx-letter mx-gold"><span class="mx-fill">E</span></span>
+                              <span class="mx-letter mx-gold"><span class="mx-fill">X</span></span>
+                            </span>
                         </h1>
                         <div class="scroll-fade-section visible" id="section-lead">
                             <p class="fade-text" data-i18n="main.lead">Services That Reflect</p>
@@ -192,6 +254,26 @@
                     </div>
                 </div>
             </div>
+
+            <section class="home-threshold" id="homeHowWeWork" aria-label="How We Work">
+              <div class="work-showcase" aria-label="Services That Reflect">
+                  <h2 class="work-showcase-title">How We Work</h2>
+                  <div class="work-showcase-grid">
+                      <article class="work-showcase-card" aria-label="Strategy slot">
+                          <div class="work-showcase-media"></div>
+                          <h3>Strategy</h3>
+                      </article>
+                      <article class="work-showcase-card" aria-label="Execution slot">
+                          <div class="work-showcase-media"></div>
+                          <h3>Execution</h3>
+                      </article>
+                      <article class="work-showcase-card" aria-label="Delivery slot">
+                          <div class="work-showcase-media"></div>
+                          <h3>Delivery</h3>
+                      </article>
+                  </div>
+              </div>
+            </section>
 
           </div>
 
@@ -304,146 +386,282 @@
           <div class="scroll-spacer-top"></div>
           
           <div class="scroll-logo-wrapper">
-              <img src="/assets/img/Maurinex_Logo_optimized.png" alt="Maurinex" class="scroll-brand-logo">
+              <img src="/assets/img/brand/logo.webp" alt="Maurinex" class="scroll-brand-logo" width="120" height="96" loading="eager" decoding="async" fetchpriority="high">
           </div>
 
           <div class="text-block">
               <p data-i18n="about.lead"></p>
           </div>
 
-          <!-- Spacer Bottom: Large enough to let text scroll away -->
-          <div class="scroll-spacer-bottom"></div>
+          <section class="work-showcase work-showcase-mobile" aria-label="How We Work">
+              <h2 class="work-showcase-title">How We Work</h2>
+              <div class="work-showcase-grid">
+                  <article class="work-showcase-card" aria-label="Strategy slot">
+                      <div class="work-showcase-media"></div>
+                      <h3>Strategy</h3>
+                  </article>
+                  <article class="work-showcase-card" aria-label="Execution slot">
+                      <div class="work-showcase-media"></div>
+                      <h3>Execution</h3>
+                  </article>
+                  <article class="work-showcase-card" aria-label="Delivery slot">
+                      <div class="work-showcase-media"></div>
+                      <h3>Delivery</h3>
+                  </article>
+              </div>
+          </section>
+
+          <div class="scroll-spacer-bottom" aria-hidden="true"></div>
+
       </div>
   </div>
 
   <!-- MINIMALIST GOLDEN SCROLLBAR -->
-  <svg id="minimalScrollbar" class="minimal-scrollbar" width="100%" height="100%" preserveAspectRatio="none">
+  <svg id="minimalScrollbar" class="minimal-scrollbar" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:1000;pointer-events:none;display:block;">
     <path id="minimalTrack" class="minimal-track" d="" />
     <path id="minimalThumb" class="minimal-thumb" d="" />
   </svg>
 <script>
-  (function () {
-    const v = document.getElementById('bgVideo');
-    const fallback = document.getElementById('bgFallback');
-    if (!v) return;
-    let loopFadeArmed = false;
-    const setFallbackOpacity = (value) => {
-      if (!fallback) return;
-      fallback.style.opacity = String(value);
-    };
-    const showFallback = () => {
-      setFallbackOpacity(1);
-    };
-    const hideFallback = () => {
-      setFallbackOpacity(0);
-    };
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = !!(navigator.connection && navigator.connection.saveData);
-    const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 1024px)').matches;
-    const lowPowerMode = prefersReduced || saveData || isMobileViewport;
+(function () {
+  var canvas = document.getElementById('aurumCanvas');
+  var ctx = canvas.getContext('2d');
+  var W, H;
+  var isMobileMode = false;
+  function updateVfxMode() {
+    isMobileMode = document.body.classList.contains('is-mobile') ||
+      (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches);
+  }
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  updateVfxMode();
+  window.addEventListener('resize', resize);
+  window.addEventListener('resize', updateVfxMode);
 
-    if (isMobileViewport && fallback) {
-      fallback.src = '/assets/img/download (6).jpg';
+  var mx = -9999, my = -9999;
+  var lastMx = -9999, lastMy = -9999;
+  var curEl = document.getElementById('aurumCanvas'); // just for reference, cursor is native
+
+  window.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('click', function(e) { spawnRipple(e.clientX, e.clientY); });
+
+  function rng(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var EMBER_COLS = ['#FFD700','#FFA500','#FF8C00','#DAA520','#FFCC44','#FFB347','#FF6000'];
+
+  // ── EMBERS ──
+  function Ember() { this.reset(true); }
+  Ember.prototype.reset = function(init) {
+    this.x    = rng(0, W);
+    this.y    = init ? rng(0, H) : H + rng(10, 40);
+    this.vx   = rng(-0.25, 0.25);
+    this.vy   = -(rng(0.25, 0.95));
+    this.r    = rng(0.6, 2.8);
+    this.maxA = rng(0.2, 0.65);
+    this.a    = init ? rng(0, this.maxA) : 0;
+    this.color = pick(EMBER_COLS);
+    this.glowR = this.r * rng(5, 11);
+    this.tw   = rng(0, Math.PI * 2);
+    this.twSpd = rng(0.008, 0.022);
+    this.curl  = rng(-0.006, 0.006);
+  };
+  Ember.prototype.update = function() {
+    this.tw += this.twSpd;
+    this.vx += this.curl;
+    this.x  += this.vx;
+    this.y  += this.vy;
+    var prog = 1 - (this.y / H);
+    this.a = this.maxA * Math.sin(Math.min(prog * 2, 1) * Math.PI * 0.5)
+                       * (0.78 + Math.sin(this.tw) * 0.22);
+    if (this.y < -20) this.reset(false);
+  };
+  Ember.prototype.draw = function() {
+    var mobileBoost = isMobileMode ? 1.22 : 1;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, Math.max(0, this.a) * 0.82 * mobileBoost);
+    var g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.glowR);
+    g.addColorStop(0, this.color);
+    g.addColorStop(0.45, this.color + '55');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = Math.min(1, Math.max(0, this.a) * 1.32 * mobileBoost);
+    ctx.fillStyle = '#FFFDE4';
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  };
+
+  // ── SILK TRAIL ──
+  var trail = [];
+  window.addEventListener('mousemove', function(e) {
+    var dx = e.clientX - lastMx, dy = e.clientY - lastMy;
+    if (Math.sqrt(dx*dx + dy*dy) > 4) {
+      trail.push({ x: e.clientX, y: e.clientY, a: 0.95 });
+      lastMx = e.clientX; lastMy = e.clientY;
     }
+  });
+  function updateTrail() {
+    for (var i = trail.length - 1; i >= 0; i--) {
+      trail[i].a -= 0.016;
+      if (trail[i].a <= 0) trail.splice(i, 1);
+    }
+  }
+  function drawTrail() {
+    if (trail.length < 2) return;
+    for (var i = 1; i < trail.length; i++) {
+      var a = Math.min(trail[i].a, trail[i-1].a);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,215,0,' + a + ')';
+      ctx.lineWidth = 1.22;
+      ctx.moveTo(trail[i-1].x, trail[i-1].y);
+      ctx.lineTo(trail[i].x,   trail[i].y);
+      ctx.stroke();
+    }
+    if (trail.length > 0) {
+      var tip = trail[trail.length - 1];
+      ctx.save();
+      ctx.globalAlpha = tip.a * 0.65;
+      var g = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 28);
+      g.addColorStop(0, 'rgba(255,215,0,0.63)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(tip.x, tip.y, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
 
-    const selectedSrc = v.getAttribute('data-src-main');
-
-    if (lowPowerMode) {
-      try { v.pause(); } catch (e) {}
-      v.removeAttribute('autoplay');
-      v.removeAttribute('src');
-      v.removeAttribute('data-src-main');
-      v.querySelectorAll('source').forEach((s) => s.remove());
-      try { v.load(); } catch (e) {}
-      v.style.display = 'none';
-      showFallback();
+  // ── FLAME LINKS ──
+  var FLAME_LINK_DIST = 151;
+  function isMobileVfx() {
+    return document.body.classList.contains('is-mobile') ||
+      (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches);
+  }
+  function drawMobileFlameLinks(embers) {
+    var mobileDist = 124;
+    for (var i = 0; i < embers.length; i++) {
+      var links = 0;
+      for (var j = i + 1; j < embers.length && links < 3; j++) {
+        var dx = embers[i].x - embers[j].x, dy = embers[i].y - embers[j].y;
+        var d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < mobileDist) {
+          var a = (1 - d / mobileDist) * 0.46;
+          var grad = ctx.createLinearGradient(embers[i].x, embers[i].y, embers[j].x, embers[j].y);
+          grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+          grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.62) + ')');
+          ctx.beginPath();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.32;
+          ctx.moveTo(embers[i].x, embers[i].y);
+          ctx.lineTo(embers[j].x, embers[j].y);
+          ctx.stroke();
+          links++;
+        }
+      }
+    }
+  }
+  function drawFlameLinks(embers) {
+    if (isMobileVfx()) {
+      drawMobileFlameLinks(embers);
       return;
     }
-
-    const safePlay = () => {
-      const p = v.play();
-      if (p && typeof p.catch === 'function') p.catch(() => showFallback());
-    };
-
-    const attachSourceAndPlay = () => {
-      if (!selectedSrc) return;
-      if (v.dataset.loadedSrc !== selectedSrc) {
-        v.innerHTML = '';
-        const s = document.createElement('source');
-        s.src = selectedSrc;
-        s.type = 'video/mp4';
-        v.appendChild(s);
-        v.dataset.loadedSrc = selectedSrc;
-        v.load();
+    if (mx === -9999) return;
+    for (var i = 0; i < embers.length; i++) {
+      var dx = mx - embers[i].x, dy = my - embers[i].y;
+      var d  = Math.sqrt(dx*dx + dy*dy);
+      if (d < FLAME_LINK_DIST) {
+        var a = (1 - d / FLAME_LINK_DIST) * 1.08;
+        var grad = ctx.createLinearGradient(mx, my, embers[i].x, embers[i].y);
+        grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+        grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.5) + ')');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.57;
+        ctx.moveTo(mx, my);
+        ctx.lineTo(embers[i].x, embers[i].y);
+        ctx.stroke();
       }
-      safePlay();
-    };
-
-    const boot = () => {
-      requestAnimationFrame(() => setTimeout(attachSourceAndPlay, 80));
-    };
-
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
-    else boot();
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        try { v.pause(); } catch (e) {}
-      } else {
-        safePlay();
-      }
-    });
-    window.addEventListener('pageshow', safePlay);
-
-    v.addEventListener('error', showFallback, { once: true });
-    v.addEventListener('timeupdate', () => {
-      if (!Number.isFinite(v.duration) || v.duration <= 0) return;
-      const blendWindow = 2.0;
-      const timeToEnd = v.duration - v.currentTime;
-      if (loopFadeArmed && v.currentTime < 0.2) {
-        loopFadeArmed = false;
-        v.style.opacity = '';
-        hideFallback();
-        return;
-      }
-      if (timeToEnd <= blendWindow) {
-        loopFadeArmed = true;
-        const progress = Math.max(0, Math.min(1, 1 - (timeToEnd / blendWindow)));
-        const fallbackOpacity = 0.24 * progress;
-        const videoOpacity = 1 - (0.18 * progress);
-        setFallbackOpacity(fallbackOpacity);
-        v.style.opacity = String(videoOpacity);
-      } else if (!loopFadeArmed) {
-        setFallbackOpacity(0);
-        v.style.opacity = '';
-      }
-    });
-    v.addEventListener('playing', () => {
-      v.classList.add('is-active');
-      if (!loopFadeArmed) hideFallback();
-    });
-  })();
-</script>
-<script>
-  (function () {
-    const enforceMobileScroll = () => {
-      if (!window.matchMedia('(max-width: 1024px)').matches) return;
-      document.documentElement.style.overflowY = 'auto';
-      document.documentElement.style.height = 'auto';
-      document.body.style.overflowY = 'auto';
-      document.body.style.height = 'auto';
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', enforceMobileScroll, { once: true });
-    } else {
-      enforceMobileScroll();
     }
-    window.addEventListener('resize', enforceMobileScroll, { passive: true });
-    window.addEventListener('orientationchange', enforceMobileScroll, { passive: true });
-    setTimeout(enforceMobileScroll, 300);
-  })();
+  }
+
+  // ── SMOKE ──
+  function drawSmoke(t) {
+    var wisps = [
+      { ox: 0.15, spd: 0.00014, size: 200 },
+      { ox: 0.52, spd: 0.00011, size: 250 },
+      { ox: 0.82, spd: 0.00017, size: 175 },
+    ];
+    for (var i = 0; i < wisps.length; i++) {
+      var w  = wisps[i];
+      var cy = H - (((t * w.spd * H) + i * H / 3) % H);
+      var cx = w.ox * W + Math.sin(t * 0.0007 + i) * 50;
+      var g  = ctx.createRadialGradient(cx, cy, 0, cx, cy, w.size);
+      g.addColorStop(0, 'rgba(28,16,4,0.028)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // ── RIPPLE ──
+  var ripples = [];
+  function spawnRipple(x, y) {
+    ripples.push({ x: x, y: y, r: 0, a: 0.6 });
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.45 }); }, 115);
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.3  }); }, 250);
+  }
+  function updateDrawRipples() {
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].r += 2.2; ripples[i].a -= 0.012;
+      if (ripples[i].a <= 0) { ripples.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = ripples[i].a;
+      ctx.strokeStyle = 'rgba(255,215,0,1)'; ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(ripples[i].x, ripples[i].y, ripples[i].r, ripples[i].r * 0.38, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // ── INIT ──
+  var areaDivisor = isMobileMode ? 3400 : 4200;
+  var maxCount = isMobileMode ? 270 : 230;
+  var COUNT = Math.min(Math.floor(window.innerWidth * window.innerHeight / areaDivisor), maxCount);
+  var embers = [];
+  for (var i = 0; i < COUNT; i++) embers.push(new Ember());
+
+  var t = 0;
+  function loop() {
+    t++;
+    ctx.clearRect(0, 0, W, H);
+    drawSmoke(t);
+    updateTrail(); drawTrail();
+    drawFlameLinks(embers);
+    for (var i = 0; i < embers.length; i++) { embers[i].update(); embers[i].draw(); }
+    updateDrawRipples();
+    requestAnimationFrame(loop);
+  }
+  ctx.clearRect(0, 0, W, H);
+  loop();
+})();
 </script>
-<script src="/assets/js/app.js?v=20260220r" defer></script>
+  <script>
+    (function () {
+      const enforceMobileScroll = () => {
+        if (!window.matchMedia('(max-width: 1024px)').matches) return;
+        document.documentElement.style.overflowY = 'auto';
+        document.documentElement.style.height = 'auto';
+        document.body.style.overflowY = 'auto';
+        document.body.style.height = 'auto';
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', enforceMobileScroll, { once: true });
+      } else {
+        enforceMobileScroll();
+      }
+      window.addEventListener('resize', enforceMobileScroll, { passive: true });
+      window.addEventListener('orientationchange', enforceMobileScroll, { passive: true });
+      setTimeout(enforceMobileScroll, 300);
+    })();
+  </script>
+  <script src="/assets/js/app.js?v=20260224a" defer></script>
   <script src="/assets/js/mobile-nav.js?v=20260220f" defer></script>
   <script src="/assets/js/nav-safety.js?v=20260220a" defer></script>
   <script src="/assets/js/cart.js" defer></script>
