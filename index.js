@@ -1,4 +1,4 @@
-// Slide Mechanism
+﻿// Slide Mechanism
 function slideToSocial() {
   document.body.classList.add('view-social-active');
 }
@@ -117,7 +117,7 @@ function renderDesktopUtilityMenu(lang) {
     const labels = { fr: 'FR', en: 'EN', es: 'ES' };
     const order = ['fr', 'en', 'es'];
     const langButtons = order.map((code) => `
-        <button class="desktop-utility-lang-btn${code === currentLang ? ' is-active' : ''}" data-lang="${code}" type="button" onclick="window.applyLang && window.applyLang('${code}'); return false;">
+        <button class="desktop-utility-lang-btn${code === currentLang ? ' is-active' : ''}" data-lang="${code}" type="button">
             ${labels[code]}
         </button>
     `).join('');
@@ -162,13 +162,16 @@ function renderDesktopUtilityMenu(lang) {
         </div>
     `;
 
-    dropdown.addEventListener('mousedown', (e) => {
-        const btn = e.target.closest('.desktop-utility-lang-btn');
-        if (!btn) return;
-        e.preventDefault();
-        const nextLang = btn.getAttribute('data-lang');
-        if (nextLang && window.applyLang) window.applyLang(nextLang);
-    });
+    if (!dropdown.dataset.langBound) {
+        dropdown.dataset.langBound = '1';
+        dropdown.addEventListener('click', (e) => {
+            const btn = e.target.closest('.desktop-utility-lang-btn');
+            if (!btn) return;
+            e.preventDefault();
+            const nextLang = btn.getAttribute('data-lang');
+            if (nextLang && window.applyLang) window.applyLang(nextLang);
+        });
+    }
 
     const logoutBtn = dropdown.querySelector('[data-action="logout"]');
     if (logoutBtn) {
@@ -521,6 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const homeElements = document.getElementById('homeElements'); 
     const h1Brand = homeElements ? homeElements.querySelector('h1') : null;
     const sectionLead = homeElements ? document.getElementById('section-lead') : null;
+    const leadText = sectionLead ? sectionLead.querySelector('.fade-text') : null;
     const ctaButton = homeElements ? homeElements.querySelector('.cta-button') : null;
     const scrollHint = homeElements ? homeElements.querySelector('.scroll-hint') : null;
     const aboutTextBlock = document.querySelector('.text-block');
@@ -535,21 +539,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (homeScroll && scrollSection && homeElements && scrollText) {
         const handleScroll = () => {
             const isMobile = document.body.classList.contains('is-mobile');
-            if (isMobile) {
-                const clearFilter = `blur(0px) brightness(1)`;
-                if (h1Brand) h1Brand.style.filter = clearFilter;
-                if (sectionLead) sectionLead.style.filter = clearFilter;
-                if (ctaButton) ctaButton.style.filter = clearFilter;
-                if (scrollHint) scrollHint.style.filter = clearFilter;
-                if (siteHeader) siteHeader.style.filter = clearFilter;
-                if (backgroundImage) backgroundImage.style.filter = clearFilter;
-                if (backgroundPrimary) backgroundPrimary.style.opacity = '0.86';
-                if (backgroundAlt) backgroundAlt.style.opacity = '0';
-                if (backgroundDimmer) backgroundDimmer.style.opacity = '0';
-                if (aboutTextBlock) aboutTextBlock.style.opacity = '1';
-                scrollText.style.transform = `translateY(0vh)`;
-                return;
-            }
             const scrollTop = isMobile ? window.scrollY : homeScroll.scrollTop;
             const scrollRange = isMobile
                 ? Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
@@ -559,10 +548,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let scrollProgress = scrollTop / scrollRange;
             scrollProgress = Math.max(0, Math.min(1, scrollProgress));
+            if (isMobile) {
+                const clearFilter = `blur(0px) brightness(1)`;
+                if (h1Brand) h1Brand.style.filter = clearFilter;
+                if (leadText) leadText.style.filter = clearFilter;
+                if (ctaButton) ctaButton.style.filter = clearFilter;
+                if (scrollHint) scrollHint.style.filter = clearFilter;
+                if (siteHeader) siteHeader.style.filter = clearFilter;
+                if (backgroundImage) backgroundImage.style.filter = clearFilter;
+                if (backgroundPrimary) backgroundPrimary.style.opacity = '0.86';
+                if (backgroundAlt) backgroundAlt.style.opacity = '0';
+                if (backgroundDimmer) backgroundDimmer.style.opacity = '0';
+                if (aboutTextBlock) aboutTextBlock.style.opacity = '1';
+                if (leadText) leadText.style.opacity = Math.max(0, 1 - scrollProgress).toFixed(3);
+                scrollText.style.transform = `translateY(0vh)`;
+                return;
+            }
             if (backgroundPrimary || backgroundAlt) {
-                const swapProgress = Math.max(0, Math.min(1, (scrollProgress - 0.86) / 0.12));
+                const swapProgress = Math.max(0, Math.min(1, (scrollProgress - 0.62) / 0.16));
                 const primaryOpacity = 0.86 * (1 - swapProgress);
                 const altOpacity = 0.86 * swapProgress;
+
+                let primaryBlur = 0;
+                if (scrollProgress <= 0.15) {
+                    primaryBlur = (scrollProgress / 0.15) * 10;
+                } else if (scrollProgress <= 0.85) {
+                    primaryBlur = 10;
+                } else {
+                    const p = (scrollProgress - 0.85) / 0.15;
+                    primaryBlur = 10 * (1 - p);
+                }
+
+                if (backgroundPrimary) backgroundPrimary.style.filter = `blur(${primaryBlur.toFixed(2)}px)`;
                 if (backgroundPrimary) backgroundPrimary.style.opacity = primaryOpacity.toFixed(3);
                 if (backgroundAlt) backgroundAlt.style.opacity = altOpacity.toFixed(3);
             }
@@ -578,6 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (scrollTop < 50) {
                 scrollProgress = 0;
                 if (backgroundPrimary) backgroundPrimary.style.opacity = '0.86';
+                if (backgroundPrimary) backgroundPrimary.style.filter = 'blur(0px)';
                 if (backgroundAlt) backgroundAlt.style.opacity = '0';
                 if (backgroundDimmer) backgroundDimmer.style.opacity = '0';
                 if (aboutTextBlock) aboutTextBlock.style.opacity = '1';
@@ -596,11 +614,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (scrollProgress <= 0) {
                 resetFilters();
                 scrollText.style.transform = `translateY(0vh)`;
+                if (leadText) leadText.style.opacity = '1';
                 return;
             }
             if (scrollProgress > 1) {
                 resetFilters();
                 scrollText.style.transform = `translateY(${maxTranslate}vh)`;
+                if (leadText) leadText.style.opacity = '0';
                 return;
             }
 
@@ -622,7 +642,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const brightness = 1 - (p * 0.6);
                 
                 const otherFilter = `blur(${blur}px) brightness(${brightness})`;
-                if (sectionLead) sectionLead.style.filter = otherFilter;
+                if (leadText) leadText.style.filter = 'blur(0px) brightness(1)';
+                if (leadText) leadText.style.opacity = (1 - (p * 0.2)).toFixed(3);
                 if (ctaButton) ctaButton.style.filter = otherFilter;
                 if (scrollHint) scrollHint.style.filter = otherFilter;
                 if (siteHeader) siteHeader.style.filter = otherFilter;
@@ -634,7 +655,9 @@ document.addEventListener('DOMContentLoaded', () => {
             } 
             else if (scrollProgress > 0.15 && scrollProgress <= 0.85) {
                 const mainFilter = `blur(10px) brightness(0.4)`;
-                if (sectionLead) sectionLead.style.filter = mainFilter;
+                if (leadText) leadText.style.filter = 'blur(0px) brightness(1)';
+                const leadFade = Math.max(0, 1 - ((scrollProgress - 0.15) / 0.7));
+                if (leadText) leadText.style.opacity = leadFade.toFixed(3);
                 if (ctaButton) ctaButton.style.filter = mainFilter;
                 if (scrollHint) scrollHint.style.filter = mainFilter;
                 if (siteHeader) siteHeader.style.filter = mainFilter;
@@ -653,7 +676,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const brightness = 0.4 + (p * 0.6);
                 const filter = `blur(${blur}px) brightness(${brightness})`;
                 
-                if (sectionLead) sectionLead.style.filter = filter;
+                if (leadText) leadText.style.filter = 'blur(0px) brightness(1)';
+                if (leadText) leadText.style.opacity = Math.max(0, p).toFixed(3);
                 if (ctaButton) ctaButton.style.filter = filter;
                 if (scrollHint) scrollHint.style.filter = filter;
                 if (siteHeader) siteHeader.style.filter = filter;
@@ -663,6 +687,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 scrollText.style.transform = `translateY(${maxTranslate}vh)`;
             }
+
+            if (leadText) leadText.style.filter = 'blur(0px) brightness(1)';
+            if (leadText) leadText.style.opacity = Math.max(0, 1 - scrollProgress).toFixed(3);
         };
 
         homeScroll.addEventListener('scroll', handleScroll, { passive: true });

@@ -166,7 +166,9 @@
 
         dropdown.addEventListener('click', (e) => {
           const actionable = e.target.closest('a, button');
-          if (actionable) closeUtilityMenu();
+          if (!actionable) return;
+          if (actionable.classList.contains('desktop-utility-lang-btn')) return;
+          closeUtilityMenu();
         });
 
         document.addEventListener('click', (e) => {
@@ -187,8 +189,21 @@
     if (typeof previousApply === 'function') {
       try { previousApply(lang, translations); } catch (_) {}
     }
+    const utilityMenu = document.getElementById('desktopUtilityMenu');
+    const toggleBtn = document.getElementById('desktopMenuToggle');
+    const wasOpen = utilityMenu && utilityMenu.classList.contains('is-open');
+
     renderDesktopServicesDropdown(lang);
     renderDesktopUtilityMenu(lang);
+
+    if (utilityMenu && wasOpen) {
+      utilityMenu.classList.remove('is-open');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      requestAnimationFrame(() => {
+        utilityMenu.classList.add('is-open');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+      });
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDesktopTopUI);

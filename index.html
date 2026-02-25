@@ -122,9 +122,9 @@
   <div class="mobile-bottom-nav"></div>
   <picture>
     <source media="(max-width: 1024px)" srcset="/assets/img/backgrounds/mobile/home.jfif">
-    <img id="aurumBgImage" src="/assets/img/backgrounds/home/main.jpg" alt="" loading="eager" fetchpriority="high" decoding="async" aria-hidden="true">
+    <img id="aurumBgImage" src="/assets/img/backgrounds/home/threshold.jpg" alt="" loading="eager" fetchpriority="high" decoding="async" aria-hidden="true">
   </picture>
-  <img id="aurumBgImageAlt" src="/assets/img/backgrounds/home/threshold.jpg" alt="" loading="eager" decoding="async" aria-hidden="true">
+  <img id="aurumBgImageAlt" src="/assets/img/backgrounds/home/main.jpg" alt="" loading="eager" decoding="async" aria-hidden="true">
   <!-- GLOBAL Background Video -->
   <canvas id="aurumCanvas" aria-hidden="true"></canvas>
   <div class="background-brighten" aria-hidden="true"></div>
@@ -143,14 +143,15 @@
         <div class="desktop-services-dropdown" id="desktopServicesDropdown" aria-label="Service quick links"></div>
       </div>
       <a href="/contact/" class="desktop-nav-link" data-i18n="nav.contact">Contact</a>
-      <div class="desktop-utility-menu" id="desktopUtilityMenu">
-        <button id="desktopMenuToggle" class="desktop-nav-link desktop-menu-trigger" aria-label="Open desktop menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M3 6h18M3 12h18M3 18h18"></path>
-          </svg>
-        </button>
-        <div class="desktop-utility-dropdown" id="desktopUtilityDropdown" aria-label="Desktop quick menu"></div>
-      </div>
+    </div>
+
+    <div class="desktop-utility-menu" id="desktopUtilityMenu">
+      <button id="desktopMenuToggle" class="desktop-nav-link desktop-menu-trigger" aria-label="Open desktop menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+      <div class="desktop-utility-dropdown" id="desktopUtilityDropdown" aria-label="Desktop quick menu"></div>
     </div>
 
     <div class="floating-left-controls mobile-only-top">
@@ -293,7 +294,7 @@
                 </section>
             
                 <!-- 2. The Three Paths (Hoster / Manager / Streamer) -->
-                <section class="role-selector" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
+                <section class="role-selector role-selector-3col">
             
                     <!-- Hoster Pill -->
                     <button class="role-pill hoster" onclick="selectRole('hoster')">
@@ -304,7 +305,7 @@
                     </button>
 
                     <!-- Manager Pill (Maurinex Core) -->
-                    <button class="role-pill manager" onclick="selectRole('manager')" style="border-color: var(--studio-accent); background: rgba(255, 215, 0, 0.03);">
+                    <button class="role-pill manager role-pill-manager" onclick="selectRole('manager')">
                     <div class="role-icon">🛡️</div>
                     <div class="role-content">
                         <h2>Manager</h2>
@@ -417,7 +418,7 @@
   </div>
 
   <!-- MINIMALIST GOLDEN SCROLLBAR -->
-  <svg id="minimalScrollbar" class="minimal-scrollbar" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:1000;pointer-events:none;display:block;">
+  <svg id="minimalScrollbar" class="minimal-scrollbar" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
     <path id="minimalTrack" class="minimal-track" d="" />
     <path id="minimalThumb" class="minimal-thumb" d="" />
   </svg>

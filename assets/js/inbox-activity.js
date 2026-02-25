@@ -1,5 +1,14 @@
 // --- Activity Feed (Enhanced Messaging Dropdown) ---
 (function(){
+    function t(key, fallback) {
+        try {
+            const lang = (window.getSavedLang && window.getSavedLang()) || document.documentElement.lang || 'fr';
+            const dict = window.MaurinexTranslations && window.MaurinexTranslations.translations && window.MaurinexTranslations.translations[lang];
+            if (dict && typeof dict[key] === 'string' && dict[key].length) return dict[key];
+        } catch (e) {}
+        return fallback;
+    }
+
     function missionPeerName(m, auth) {
         const me = auth && auth.user && auth.user.username ? String(auth.user.username).toLowerCase() : '';
         const hoster = m && m.hoster ? String(m.hoster).toLowerCase() : '';
@@ -158,7 +167,7 @@
     function missionPreviewText(mission) {
         const raw = mission && (mission.lastMessage || mission.last_message || '');
         const clean = String(raw || '').trim();
-        if (!clean) return 'No messages yet';
+        if (!clean) return t('inbox.no_messages', 'No messages yet');
         return clean;
     }
 
@@ -184,7 +193,7 @@
             dock.className = 'desktop-message-dock';
             dock.innerHTML = `
                 <div class="messages-selector desktop-messages-selector" id="messagesSelector">
-                    <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Inbox" aria-expanded="false">
+                    <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="${t('inbox.view_aria', 'View Inbox')}" aria-expanded="false">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
                         </svg>
@@ -243,30 +252,30 @@
             const panel = document.createElement('aside');
             panel.className = 'desktop-inbox-panel';
             panel.id = 'desktopInboxPanel';
-            panel.setAttribute('aria-label', 'Desktop Inbox');
+            panel.setAttribute('aria-label', t('inbox.desktop_aria', 'Desktop Inbox'));
             panel.innerHTML = `
                 <div class="desktop-inbox-header">
-                    <h4>Inbox</h4>
+                    <h4>${t('inbox.desktop_header', 'Inbox')}</h4>
                     <span id="desktopInboxBadge" class="desktop-inbox-badge">0</span>
                 </div>
-                <div class="desktop-inbox-tabs" role="tablist" aria-label="Desktop inbox filters">
-                    <button class="desktop-inbox-tab is-active" id="desktopInboxTabInbox" type="button" role="tab" aria-selected="true" onclick="window.switchDesktopInboxTab('inbox')">Inbox</button>
-                    <button class="desktop-inbox-tab" id="desktopInboxTabContracts" type="button" role="tab" aria-selected="false" onclick="window.switchDesktopInboxTab('contracts')">Contracts</button>
+                <div class="desktop-inbox-tabs" role="tablist" aria-label="${t('inbox.desktop_filters_aria', 'Desktop inbox filters')}">
+                    <button class="desktop-inbox-tab is-active" id="desktopInboxTabInbox" type="button" role="tab" aria-selected="true" onclick="window.switchDesktopInboxTab('inbox')">${t('inbox.tab_inbox', 'Inbox')}</button>
+                    <button class="desktop-inbox-tab" id="desktopInboxTabContracts" type="button" role="tab" aria-selected="false" onclick="window.switchDesktopInboxTab('contracts')">${t('inbox.tab_contracts', 'Contracts')}</button>
                 </div>
                 <div class="desktop-inbox-list" id="desktopInboxList">
-                    <div class="desktop-inbox-empty">Syncing telemetry...</div>
+                    <div class="desktop-inbox-empty">${t('inbox.syncing', 'Syncing telemetry...')}</div>
                 </div>
                 <div class="desktop-inbox-chat" id="desktopInboxChat" style="display:none;">
                     <div class="desktop-inbox-chat-header">
-                        <button class="desktop-inbox-chat-back" type="button" onclick="window.closeDesktopActiveChat()" aria-label="Back to inbox">←</button>
-                        <div class="desktop-inbox-chat-title" id="desktopInboxChatTitle">Thread</div>
+                        <button class="desktop-inbox-chat-back" type="button" onclick="window.closeDesktopActiveChat()" aria-label="${t('inbox.back_to_inbox', 'Back to inbox')}">←</button>
+                        <div class="desktop-inbox-chat-title" id="desktopInboxChatTitle">${t('inbox.thread', 'Thread')}</div>
                     </div>
                     <div class="desktop-inbox-chat-stream" id="desktopInboxChatStream">
-                        <div class="desktop-inbox-empty">Select a conversation</div>
+                        <div class="desktop-inbox-empty">${t('inbox.select_conversation', 'Select a conversation')}</div>
                     </div>
                     <div class="desktop-inbox-chat-compose">
-                        <input id="desktopInboxChatInput" type="text" placeholder="Type a message..." aria-label="Type a message">
-                        <button type="button" onclick="window.sendDesktopActiveMessage()">Send</button>
+                        <input id="desktopInboxChatInput" type="text" placeholder="${t('inbox.type_message_placeholder', 'Type a message...')}" aria-label="${t('inbox.type_message_placeholder', 'Type a message...')}">
+                        <button type="button" onclick="window.sendDesktopActiveMessage()">${t('common.send', 'Send')}</button>
                     </div>
                 </div>
             `;
@@ -281,15 +290,15 @@
             chat.style.display = 'none';
             chat.innerHTML = `
                 <div class="desktop-inbox-chat-header">
-                    <button class="desktop-inbox-chat-back" type="button" onclick="window.closeDesktopActiveChat()" aria-label="Back to inbox">←</button>
-                    <div class="desktop-inbox-chat-title" id="desktopInboxChatTitle">Thread</div>
+                    <button class="desktop-inbox-chat-back" type="button" onclick="window.closeDesktopActiveChat()" aria-label="${t('inbox.back_to_inbox', 'Back to inbox')}">←</button>
+                    <div class="desktop-inbox-chat-title" id="desktopInboxChatTitle">${t('inbox.thread', 'Thread')}</div>
                 </div>
                 <div class="desktop-inbox-chat-stream" id="desktopInboxChatStream">
-                    <div class="desktop-inbox-empty">Select a conversation</div>
+                    <div class="desktop-inbox-empty">${t('inbox.select_conversation', 'Select a conversation')}</div>
                 </div>
                 <div class="desktop-inbox-chat-compose">
-                    <input id="desktopInboxChatInput" type="text" placeholder="Type a message..." aria-label="Type a message">
-                    <button type="button" onclick="window.sendDesktopActiveMessage()">Send</button>
+                    <input id="desktopInboxChatInput" type="text" placeholder="${t('inbox.type_message_placeholder', 'Type a message...')}" aria-label="${t('inbox.type_message_placeholder', 'Type a message...')}">
+                    <button type="button" onclick="window.sendDesktopActiveMessage()">${t('common.send', 'Send')}</button>
                 </div>
             `;
             existingPanel.appendChild(chat);
@@ -318,7 +327,7 @@
             contractsBtn.classList.toggle('is-active', mobileInboxTab === 'contracts');
             contractsBtn.setAttribute('aria-selected', mobileInboxTab === 'contracts' ? 'true' : 'false');
         }
-        if (title) title.textContent = mobileInboxTab === 'contracts' ? 'Contracts' : 'Inbox';
+        if (title) title.textContent = mobileInboxTab === 'contracts' ? t('inbox.tab_contracts', 'Contracts') : t('inbox.tab_inbox', 'Inbox');
     }
 
     function renderMobileInboxList() {
@@ -340,8 +349,8 @@
 
         if (!filtered.length) {
             list.innerHTML = mobileInboxTab === 'contracts'
-                ? '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">No contract threads</div>'
-                : '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">No inbox activity</div>';
+                ? `<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">${t('inbox.no_contract_threads', 'No contract threads')}</div>`
+                : `<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">${t('inbox.no_inbox_activity', 'No inbox activity')}</div>`;
             return;
         }
 
@@ -400,7 +409,7 @@
         
         if (!list) return;
 
-        list.innerHTML = '<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">No inbox activity</div>';
+        list.innerHTML = `<div style="padding:2rem; text-align:center; color:#555; font-size:0.8rem;">${t('inbox.no_inbox_activity', 'No inbox activity')}</div>`;
         mobileInboxTab = 'inbox';
         mobileInboxMissions = [];
         mobileInboxAuth = null;
@@ -423,7 +432,7 @@
         }
         if (!token) {
             if (cachedEarly.length) return;
-            list.innerHTML = '<div style="padding:2rem; text-align:center; color:#888; font-size:0.8rem;">Session unavailable. Reconnect.</div>';
+            list.innerHTML = `<div style="padding:2rem; text-align:center; color:#888; font-size:0.8rem;">${t('inbox.session_unavailable', 'Session unavailable. Reconnect.')}</div>`;
             return;
         }
 
@@ -460,7 +469,7 @@
                 renderMobileInboxList();
             } else {
                 mobileInboxMissions = [];
-                list.innerHTML = '<div style="padding:2rem; text-align:center; color:#888; font-size:0.8rem;">Unable to load inbox</div>';
+                list.innerHTML = `<div style="padding:2rem; text-align:center; color:#888; font-size:0.8rem;">${t('inbox.unable_load_inbox', 'Unable to load inbox')}</div>`;
             }
         }
     };
@@ -534,7 +543,7 @@
         } catch (err) {
             console.error(err);
             if (window.showNeuralToast) {
-                window.showNeuralToast('Message Error', err.message || 'Unable to send message.', 'error');
+                window.showNeuralToast(t('message.error_title', 'Message Error'), err.message || t('message.unable_send', 'Unable to send message.'), 'error');
             }
         }
     };
@@ -578,7 +587,7 @@
                 </div>
             `;
         }).join('');
-        container.innerHTML = `${intro}${items || '<div class="desktop-inbox-empty">No messages yet</div>'}`;
+        container.innerHTML = `${intro}${items || `<div class="desktop-inbox-empty">${t('inbox.no_messages', 'No messages yet')}</div>`}`;
         container.scrollTop = stickBottom ? container.scrollHeight : 0;
     }
 
@@ -661,14 +670,14 @@
         }
 
         if (!desktopInboxAuth || !desktopInboxAuth.token) {
-            list.innerHTML = '<div class="desktop-inbox-empty">Login to view inbox</div>';
+            list.innerHTML = `<div class="desktop-inbox-empty">${t('inbox.login_to_view', 'Login to view inbox')}</div>`;
             return;
         }
 
         if (!filtered.length) {
             list.innerHTML = desktopInboxTab === 'contracts'
-                ? '<div class="desktop-inbox-empty">No contract threads</div>'
-                : '<div class="desktop-inbox-empty">No inbox activity</div>';
+                ? `<div class="desktop-inbox-empty">${t('inbox.no_contract_threads', 'No contract threads')}</div>`
+                : `<div class="desktop-inbox-empty">${t('inbox.no_inbox_activity', 'No inbox activity')}</div>`;
             return;
         }
 
@@ -708,7 +717,7 @@
         if (!stream) return;
         const items = Array.isArray(messages) ? messages : [];
         if (!items.length) {
-            stream.innerHTML = '<div class="desktop-inbox-empty">No messages yet</div>';
+            stream.innerHTML = `<div class="desktop-inbox-empty">${t('inbox.no_messages', 'No messages yet')}</div>`;
             return;
         }
         const auth = desktopInboxAuth || readAuthState();
@@ -748,9 +757,9 @@
         const thread = (desktopInboxMissions || []).find(m => String(m.id) === String(missionId));
         const peerName = thread ? (missionPeerName(thread, desktopInboxAuth || auth) || thread.channelName) : null;
         const title = document.getElementById('desktopInboxChatTitle');
-        if (title) title.textContent = peerName || 'Thread';
+        if (title) title.textContent = peerName || t('inbox.thread', 'Thread');
         const stream = document.getElementById('desktopInboxChatStream');
-        if (stream) stream.innerHTML = '<div class="desktop-inbox-empty">Loading thread...</div>';
+        if (stream) stream.innerHTML = `<div class="desktop-inbox-empty">${t('inbox.loading_thread', 'Loading thread...')}</div>`;
         try {
             const res = await fetch(`/.netlify/functions/get-mission-messages?missionId=${missionId}`, {
                 headers: { 'Authorization': `Bearer ${auth.token}` }
@@ -760,7 +769,7 @@
             else renderDesktopActiveMessages([]);
         } catch (err) {
             console.error(err);
-            if (stream) stream.innerHTML = '<div class="desktop-inbox-empty">Unable to load thread</div>';
+            if (stream) stream.innerHTML = `<div class="desktop-inbox-empty">${t('inbox.unable_load_thread', 'Unable to load thread')}</div>`;
         }
     };
 
@@ -795,7 +804,7 @@
         } catch (err) {
             console.error(err);
             if (window.showNeuralToast) {
-                window.showNeuralToast('Message Error', err.message || 'Unable to send message.', 'error');
+                window.showNeuralToast(t('message.error_title', 'Message Error'), err.message || t('message.unable_send', 'Unable to send message.'), 'error');
             }
         }
     };
@@ -807,7 +816,7 @@
         const hasExistingEmpty = !!list.querySelector('.desktop-inbox-empty');
         const hydratedFromCache = hydrateDesktopInboxFromCache();
         if (!silent && !hydratedFromCache && !hasExistingRows && !hasExistingEmpty) {
-            list.innerHTML = '<div class="desktop-inbox-empty">Syncing telemetry...</div>';
+            list.innerHTML = `<div class="desktop-inbox-empty">${t('inbox.syncing', 'Syncing telemetry...')}</div>`;
         }
         const { auth, missions, error } = await fetchActivityFeedData();
         desktopInboxAuth = auth;
@@ -815,7 +824,7 @@
         setDesktopInboxTabUI();
         renderDesktopInboxList();
         if (error && desktopInboxAuth) {
-            list.innerHTML = '<div class="desktop-inbox-empty">Unable to load inbox</div>';
+            list.innerHTML = `<div class="desktop-inbox-empty">${t('inbox.unable_load_inbox', 'Unable to load inbox')}</div>`;
         }
     }
 
@@ -854,12 +863,58 @@
         armDesktopInboxRefresh();
     }
 
+    window.refreshInboxTranslationUI = function() {
+        const search = document.getElementById('inboxSearch');
+        if (search) search.placeholder = t('inbox.search_placeholder', 'Search operators...');
+
+        const mobileTabs = document.querySelector('#mobileInboxHub .inbox-tabs');
+        if (mobileTabs) mobileTabs.setAttribute('aria-label', t('inbox.filters_aria', 'Inbox filters'));
+
+        const mobileInput = document.getElementById('mobileChatInput');
+        if (mobileInput) mobileInput.placeholder = t('inbox.message_placeholder', 'Message...');
+
+        const mobileSend = document.querySelector('#mobileActiveChat .chat-input-footer button');
+        if (mobileSend) mobileSend.textContent = t('common.send', 'Send');
+
+        setMobileInboxTabUI();
+
+        const msgToggle = document.getElementById('messagesToggle');
+        if (msgToggle) msgToggle.setAttribute('aria-label', t('inbox.view_aria', 'View Inbox'));
+
+        const panel = document.getElementById('desktopInboxPanel');
+        if (panel) panel.setAttribute('aria-label', t('inbox.desktop_aria', 'Desktop Inbox'));
+
+        const panelTitle = document.querySelector('#desktopInboxPanel .desktop-inbox-header h4');
+        if (panelTitle) panelTitle.textContent = t('inbox.desktop_header', 'Inbox');
+
+        const desktopTabs = document.querySelector('#desktopInboxPanel .desktop-inbox-tabs');
+        if (desktopTabs) desktopTabs.setAttribute('aria-label', t('inbox.desktop_filters_aria', 'Desktop inbox filters'));
+
+        const tabInbox = document.getElementById('desktopInboxTabInbox');
+        if (tabInbox) tabInbox.textContent = t('inbox.tab_inbox', 'Inbox');
+
+        const tabContracts = document.getElementById('desktopInboxTabContracts');
+        if (tabContracts) tabContracts.textContent = t('inbox.tab_contracts', 'Contracts');
+
+        const desktopInput = document.getElementById('desktopInboxChatInput');
+        if (desktopInput) {
+            const label = t('inbox.type_message_placeholder', 'Type a message...');
+            desktopInput.placeholder = label;
+            desktopInput.setAttribute('aria-label', label);
+        }
+
+        const desktopSend = document.querySelector('#desktopInboxPanel .desktop-inbox-chat-compose button');
+        if (desktopSend) desktopSend.textContent = t('common.send', 'Send');
+    };
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             ensureDesktopInboxUI();
+            if (window.refreshInboxTranslationUI) window.refreshInboxTranslationUI();
         });
     } else {
         ensureDesktopInboxUI();
+        if (window.refreshInboxTranslationUI) window.refreshInboxTranslationUI();
     }
 
     window.addEventListener('focus', () => {
