@@ -121,7 +121,7 @@
 <body class="page-index">
   <div class="mobile-bottom-nav"></div>
   <picture>
-    <source media="(max-width: 1024px)" srcset="/assets/img/backgrounds/mobile/home.jfif">
+    <source media="(max-width: 1024px)" srcset="/assets/img/backgrounds/mobile/home.webp">
     <img id="aurumBgImage" src="/assets/img/backgrounds/home/threshold.jpg" alt="" loading="eager" fetchpriority="high" decoding="async" aria-hidden="true">
   </picture>
   <img id="aurumBgImageAlt" src="/assets/img/backgrounds/home/main.jpg" alt="" loading="eager" decoding="async" aria-hidden="true">
@@ -391,7 +391,9 @@
           </div>
 
           <div class="text-block">
-              <p data-i18n="about.lead"></p>
+              <div class="about-card">
+                  <p data-i18n="about.lead"></p>
+              </div>
           </div>
 
           <section class="work-showcase work-showcase-mobile" aria-label="How We Work">
@@ -428,15 +430,42 @@
   var ctx = canvas.getContext('2d');
   var W, H;
   var isMobileMode = false;
+  var rafId = null;
   function updateVfxMode() {
-    isMobileMode = document.body.classList.contains('is-mobile') ||
-      (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches);
+    isMobileMode = (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches) ||
+      window.innerWidth <= 1024;
   }
   function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
   resize();
   updateVfxMode();
+  function setCanvasActive(active) {
+    canvas.style.display = active ? 'block' : 'none';
+  }
+  function rebuildEmbers() {
+    areaDivisor = isMobileMode ? 3400 : 4200;
+    maxCount = isMobileMode ? 270 : 230;
+    COUNT = Math.min(Math.floor(window.innerWidth * window.innerHeight / areaDivisor), maxCount);
+    embers = [];
+    for (var i = 0; i < COUNT; i++) embers.push(new Ember());
+  }
   window.addEventListener('resize', resize);
-  window.addEventListener('resize', updateVfxMode);
+  function handleModeChange() {
+    var wasMobile = isMobileMode;
+    updateVfxMode();
+    if (wasMobile !== isMobileMode) {
+      rebuildEmbers();
+      if (isMobileMode) stopLoop();
+      else startLoop();
+    }
+  }
+  window.addEventListener('resize', handleModeChange);
+  window.addEventListener('orientationchange', handleModeChange);
+  window.addEventListener('pageshow', handleModeChange);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(max-width: 1024px)');
+    if (mq.addEventListener) mq.addEventListener('change', handleModeChange);
+    else if (mq.addListener) mq.addListener(handleModeChange);
+  }
 
   var mx = -9999, my = -9999;
   var lastMx = -9999, lastMy = -9999;
@@ -630,6 +659,11 @@
 
   var t = 0;
   function loop() {
+    if (isMobileMode) {
+      rafId = null;
+      ctx.clearRect(0, 0, W, H);
+      return;
+    }
     t++;
     ctx.clearRect(0, 0, W, H);
     drawSmoke(t);
@@ -637,10 +671,24 @@
     drawFlameLinks(embers);
     for (var i = 0; i < embers.length; i++) { embers[i].update(); embers[i].draw(); }
     updateDrawRipples();
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
+  }
+  function startLoop() {
+    if (rafId) return;
+    setCanvasActive(true);
+    loop();
+  }
+  function stopLoop() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    setCanvasActive(false);
   }
   ctx.clearRect(0, 0, W, H);
-  loop();
+  if (isMobileMode) {
+    stopLoop();
+  } else {
+    startLoop();
+  }
 })();
 </script>
   <script>
