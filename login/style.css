@@ -387,10 +387,10 @@ main {
 .form-input {
   width: 100%;
   padding: 1.2rem 1.2rem 0.8rem 1.2rem; /* Adjusted for floating label */
-  background: rgba(255, 255, 255, 0.03);
-  border: 1.5px solid rgba(255, 215, 0, 0.2);
-  border-radius: 12px;
-  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #f5f1e8;
   font-size: 1rem;
   font-family: 'Montserrat', sans-serif;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -407,16 +407,31 @@ main {
 
 .form-input:focus {
   outline: none;
-  border-color: var(--gold);
-  background: rgba(255, 215, 0, 0.05);
+  border-color: rgba(255, 215, 0, 0.35);
+  background: rgba(0, 0, 0, 0.55);
   box-shadow: 
-    0 0 30px rgba(255, 215, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 0 18px rgba(255, 215, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transform: translateY(-2px);
 }
 
 .form-input::placeholder {
   color: rgba(255, 255, 255, 0.2);
+}
+
+/* Autofill override - RESTORED PREMIUM DARKNESS */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover, 
+.form-input:-webkit-autofill:focus, 
+.form-input:-webkit-autofill:active,
+input[type="password"]:-webkit-autofill,
+input[type="password"]:-webkit-autofill:hover,
+input[type="password"]:-webkit-autofill:focus,
+input[type="password"]:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 50px #0a0a0a inset !important;
+  -webkit-text-fill-color: #f5f1e8 !important;
+  caret-color: var(--gold);
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* Premium Submit Button */
@@ -456,6 +471,40 @@ main {
 
 .btn-submit:hover::before {
   left: 100%;
+}
+
+.login-error {
+  min-height: 1.1rem;
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffb3b3;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.forgot-link {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: rgba(255, 215, 0, 0.7);
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  cursor: pointer;
+  align-self: center;
+}
+.forgot-link:hover { color: #ffd700; }
+
+.password-reset-card {
+  max-width: 520px;
+  padding: 2rem;
+}
+
+.reset-form {
+  margin-top: 1.5rem;
 }
 
 .btn-submit:hover {

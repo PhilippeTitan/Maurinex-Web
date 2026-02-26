@@ -61,13 +61,13 @@
                 <a class="mobile-nav-item" id="nav-messages-hexa" href="#" onclick="if(window.toggleMessagesDropdown) window.toggleMessagesDropdown(); return false;" aria-label="Inbox">
                     <span class="mobile-nav-icon">${icons.inbox}</span>
                 </a>
-                <a class="mobile-nav-item" href="#" onclick="if(window.showPortalLocked) window.showPortalLocked('streamer'); return false;" aria-label="Stream">
+                <a class="mobile-nav-item" href="/social-assistance/Streamer/" aria-label="Stream">
                     <span class="mobile-nav-icon">${icons.stream}</span>
                 </a>
-                <a class="mobile-nav-item mobile-nav-center" id="nav-manager-shield" href="#" onclick="if(window.showPortalLocked) window.showPortalLocked('core'); return false;" aria-label="Core">
+                <a class="mobile-nav-item mobile-nav-center" id="nav-manager-shield" href="/social-assistance/Manager/" aria-label="Core">
                     <span class="mobile-nav-icon">${icons.core}</span>
                 </a>
-                <a class="mobile-nav-item" href="#" onclick="if(window.showPortalLocked) window.showPortalLocked('hoster'); return false;" aria-label="Host">
+                <a class="mobile-nav-item" href="/social-assistance/Hoster/" aria-label="Host">
                     <span class="mobile-nav-icon">${icons.host}</span>
                 </a>
                 <a class="mobile-nav-item" href="#" onclick="window.location.href='/profile/'; return false;" aria-label="Profile">

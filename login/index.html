@@ -150,6 +150,8 @@
                   <label class="form-label" for="loginPassword" data-i18n="auth.password_label">Password</label>
                 </div>
                 <button type="submit" class="btn-submit" data-i18n="auth.login_btn">Login</button>
+                <div id="loginError" class="login-error" role="status" aria-live="polite"></div>
+                <button type="button" class="forgot-link" id="openPasswordReset">Forgot password?</button>
                 
                 <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">Back to Home</a>
               </form>
@@ -213,7 +215,7 @@
   </main>
       
   <!-- MODAL: Google Link Finalization -->
-  <div id="googleFinalizeModal" class="modal-overlay">
+    <div id="googleFinalizeModal" class="modal-overlay">
       <div class="modal-card auth-container google-finalize-card">
           <div class="card-face google-finalize-face">
               <div class="auth-split">
@@ -228,8 +230,28 @@
                               <span class="login-google-verified">Identity Verified</span>
                               <span class="login-google-subtext">Finalizing technical profile...</span>
                           </div>
-                      </div>
-                  </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Password Reset -->
+    <div id="passwordResetModal" class="modal-overlay">
+      <div class="modal-card studio-card password-reset-card">
+        <button class="modal-close" onclick="closeModal('passwordResetModal')">×</button>
+        <div class="setup-header">
+          <span class="step-indicator">Security</span>
+          <h2>Reset Password</h2>
+          <p>We’ll send a reset link to your email.</p>
+        </div>
+        <form id="passwordResetForm" class="reset-form">
+          <div class="form-group">
+            <input id="passwordResetEmail" type="email" class="form-input" placeholder=" " required aria-label="Email">
+            <label class="form-label" for="passwordResetEmail">Email</label>
+          </div>
+          <div id="passwordResetMessage" class="login-error" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn-submit">Send Reset Link</button>
+        </form>
+      </div>
+    </div>
 
                   <!-- Right: Setup Form -->
                   <div class="auth-panel-right">

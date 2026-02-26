@@ -161,7 +161,22 @@
                     <div class="section-header">
                         <h2 class="section-title">System Configuration</h2>
                     </div>
-                    <div class="no-mission-directive">Use 'Edit Profile' in the header to modify your neural identity.</div>
+                    <div class="settings-grid">
+                        <div class="studio-card settings-card">
+                            <h3>Security</h3>
+                            <p>Manage credential recovery and account status.</p>
+                            <div class="settings-actions">
+                                <button class="action-btn-mini gold" id="requestPasswordResetBtn">Request Password Reset</button>
+                                <button class="action-btn-mini danger" id="requestAccountDeleteBtn">Request Account Deletion</button>
+                            </div>
+                            <div class="settings-hint">We send confirmation links to your email for each request.</div>
+                        </div>
+                        <div class="studio-card settings-card disabled-card">
+                            <h3>Two-Factor Authentication</h3>
+                            <p>Extra security for your account. Coming soon.</p>
+                            <button class="action-btn-mini" disabled>Enable 2FA (Soon)</button>
+                        </div>
+                    </div>
                 </section>
 
             </div>
@@ -237,21 +252,20 @@
             <!-- Input Sections -->
             <div class="connector-input-section active" id="quick-input-youtube">
                 <div class="connector-input-wrapper">
-                    <input type="text" placeholder="https://youtube.com/@channel" id="quick-url-youtube" title="YouTube URL">
-                    <button class="connector-extract-btn" onclick="quickExtract('youtube')">Scan</button>
+                    <button class="connector-extract-btn" type="button" onclick="connectPlatform('youtube')">Connect YouTube</button>
                 </div>
             </div>
 
             <div class="connector-input-section" id="quick-input-twitch">
                 <div class="connector-input-wrapper">
-                    <input type="text" placeholder="https://twitch.tv/username" id="quick-url-twitch" title="Twitch URL">
-                    <button class="connector-extract-btn" onclick="quickExtract('twitch')">Scan</button>
+                    <button class="connector-extract-btn" type="button" onclick="connectPlatform('twitch')">Connect Twitch</button>
                 </div>
             </div>
 
             <div class="connector-input-section" id="quick-input-facebook">
                 <div class="magic-sync-container">
                     <input type="text" id="fbLinkInput" class="form-input fb-link-input" placeholder="Facebook Profile URL" title="Facebook Profile URL">
+                    <input type="text" id="fbPfpInput" class="form-input fb-link-input" placeholder="Profile Image URL (optional)" title="Profile Image URL">
                     <div class="magic-sync-zone" id="fbSyncZone">
                         <textarea class="magic-textarea" id="fbMagicPaste" placeholder="Paste Profile Data (Magic Sync)" onpaste="handleFBMagicPaste(event)" title="Magic Sync Paste Zone"></textarea>
                         <p>Paste Profile Data (Magic Sync)</p>
@@ -310,7 +324,20 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- NEURAL DIALOG -->
+    <div id="neuralDialog" class="modal-overlay neural-overlay">
+        <div class="modal-card studio-card neural-dialog-card">
+            <div class="dialog-indicator">System</div>
+            <h2 id="dialogTitle">System Message</h2>
+            <p id="dialogMessage">...</p>
+            <div class="dialog-footer">
+                <button id="dialogConfirm" class="action-btn-mini gold">Confirm</button>
+                <button id="dialogCancel" class="action-btn-mini">Cancel</button>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="/assets/js/app.js?v=20260224a" defer></script>
     <script src="/assets/js/mobile-nav.js?v=20260220g" defer></script>
     <script src="/assets/js/nav-safety.js?v=20260220a" defer></script>
@@ -318,3 +345,4 @@
     <script src="script.js?v=20260220e" defer></script>
 </body>
 </html>
+

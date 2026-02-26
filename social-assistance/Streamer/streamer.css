@@ -1165,10 +1165,13 @@ body.page-streamer.studio-layout::before { display: none !important; }
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     box-shadow: 0 22px 60px rgba(0, 0, 0, 0.62), 0 0 28px rgba(255, 215, 0, 0.12);
+    height: min(85vh, 860px);
+    max-height: 85vh;
 }
 
 #hostDetailModal .modal-content-grid {
     grid-template-columns: 1fr !important;
+    min-height: 0;
 }
 
 #hostDetailModal .modal-sidebar {
@@ -1268,6 +1271,8 @@ body.page-streamer.studio-layout::before { display: none !important; }
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
+    min-height: 0;
+    overflow: auto;
 }
 
 #hostDetailModal .booking-section h3 {

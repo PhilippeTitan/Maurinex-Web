@@ -15,10 +15,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const flipCard = document.getElementById('flipCard');
   const toSignup = document.getElementById('flipToSignup');
   const toLogin = document.getElementById('flipToLogin');
+  const loginError = document.getElementById('loginError');
+  const resetLink = document.getElementById('openPasswordReset');
+  const resetModal = document.getElementById('passwordResetModal');
+  const resetForm = document.getElementById('passwordResetForm');
+  const resetEmailInput = document.getElementById('passwordResetEmail');
+  const resetMessage = document.getElementById('passwordResetMessage');
+
+  function setLoginError(message) {
+    if (!loginError) return;
+    loginError.textContent = message || '';
+  }
+  function setResetMessage(message) {
+    if (!resetMessage) return;
+    resetMessage.textContent = message || '';
+  }
 
   // Toggle Flip
-  if (toSignup) toSignup.onclick = () => flipCard.classList.add('flipped');
-  if (toLogin) toLogin.onclick = () => flipCard.classList.remove('flipped');
+  if (toSignup) toSignup.onclick = () => {
+    setLoginError('');
+    flipCard.classList.add('flipped');
+  };
+  if (toLogin) toLogin.onclick = () => {
+    setLoginError('');
+    flipCard.classList.remove('flipped');
+  };
+  if (resetLink) resetLink.onclick = () => {
+    setResetMessage('');
+    if (resetEmailInput) resetEmailInput.value = '';
+    if (resetModal) resetModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
 
   // --- Google Auth Integration ---
   window.handleGoogleResponse = async (response) => {
@@ -129,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           const data = await res.json();
           if (data.success) {
-              alert('Account established. Please login using your new credentials or Google.');
               location.reload();
           } else {
               alert('Finalization failed: ' + data.message);
@@ -217,6 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Login Handler
   document.getElementById('loginForm').onsubmit = async (e) => {
     e.preventDefault();
+    setLoginError('');
     const email = e.target.querySelector('input[type="text"]').value;
     const password = e.target.querySelector('input[type="password"]').value;
 
@@ -237,11 +264,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
         window.location.href = '/profile/';
       } else {
-        alert(data.message || 'Login failed');
+        setLoginError(data.message || 'Login failed.');
       }
     } catch (err) {
       console.error('Login error:', err);
-      alert('Technical uplink failure. Check server status.');
+      setLoginError('Technical uplink failure. Check server status.');
     }
   };
 
@@ -262,7 +289,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await response.json();
 
       if (data.success) {
-        alert('Account established. Please login.');
         flipCard.classList.remove('flipped');
       } else {
         alert(data.message || 'Signup failed');
@@ -272,6 +298,30 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('Technical uplink failure. Check server status.');
     }
   };
+
+  if (resetForm) {
+    resetForm.onsubmit = async (e) => {
+      e.preventDefault();
+      setResetMessage('');
+      const email = (resetEmailInput?.value || '').trim();
+      if (!email) {
+        setResetMessage('Enter your email first.');
+        return;
+      }
+      try {
+        const res = await fetch('/.netlify/functions/request_password_reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Reset failed.');
+        setResetMessage(data.message || 'Reset link sent. Check your inbox.');
+      } catch (err) {
+        setResetMessage(err.message || 'Reset failed.');
+      }
+    };
+  }
 });
 
 // Close modal helper function
@@ -282,6 +332,12 @@ window.closeModal = function(modalId) {
     document.body.style.overflow = '';
     if (modalId === 'googleFinalizeModal' && window.clearGoogleFinalizeState) {
       window.clearGoogleFinalizeState();
+    }
+    if (modalId === 'passwordResetModal') {
+      const resetEmailInput = document.getElementById('passwordResetEmail');
+      const resetMessage = document.getElementById('passwordResetMessage');
+      if (resetEmailInput) resetEmailInput.value = '';
+      if (resetMessage) resetMessage.textContent = '';
     }
   }
 };

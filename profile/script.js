@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  initNeuralDialog();
   loadUserData();
   console.log('Profile Studio Online.');
   window.markComponentLoaded('ProfileInit');
@@ -24,6 +25,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const statChannels = document.getElementById('instaStatChannels');
   if(statChannels) statChannels.parentElement.onclick = () => openChannelsModal();
+
+  const resetBtn = document.getElementById('requestPasswordResetBtn');
+  if (resetBtn) resetBtn.onclick = () => requestPasswordReset();
+  const deleteBtn = document.getElementById('requestAccountDeleteBtn');
+  if (deleteBtn) deleteBtn.onclick = () => requestAccountDelete();
+
+  const ytConnectBtn = document.querySelector('#quick-input-youtube .connector-extract-btn');
+  if (ytConnectBtn) ytConnectBtn.addEventListener('click', () => connectPlatform('youtube'));
+  const twitchConnectBtn = document.querySelector('#quick-input-twitch .connector-extract-btn');
+  if (twitchConnectBtn) twitchConnectBtn.addEventListener('click', () => connectPlatform('twitch'));
+
+  loadOAuthConfig();
+  handleOAuthCallback();
 });
 
 let ownedChannelsData = []; 
@@ -32,6 +46,57 @@ let stagedPlatforms = {};
 let currentBase64Avatar = null;
 let isLoadingUserData = false;
 const PROFILE_CACHE_TTL_MS = 5 * 60 * 1000;
+let neuralDialogClose = null;
+let oauthConfig = { twitchClientId: '', googleClientId: '' };
+
+function initNeuralDialog() {
+  if (window.showNeuralDialog) return;
+  let overlay = document.getElementById('neuralDialog');
+  if (!overlay) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div id="neuralDialog" class="modal-overlay neural-overlay">
+        <div class="modal-card studio-card neural-dialog-card">
+          <div class="dialog-indicator">System</div>
+          <h2 id="dialogTitle">System Message</h2>
+          <p id="dialogMessage">...</p>
+          <div class="dialog-footer">
+            <button id="dialogConfirm" class="action-btn-mini gold">Confirm</button>
+            <button id="dialogCancel" class="action-btn-mini">Cancel</button>
+          </div>
+        </div>
+      </div>
+    `);
+    overlay = document.getElementById('neuralDialog');
+  }
+  const titleEl = document.getElementById('dialogTitle');
+  const messageEl = document.getElementById('dialogMessage');
+  const confirmBtn = document.getElementById('dialogConfirm');
+  const cancelBtn = document.getElementById('dialogCancel');
+  if (!overlay || !titleEl || !messageEl || !confirmBtn || !cancelBtn) return;
+
+  neuralDialogClose = () => {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  window.showNeuralDialog = (title, message, mode = 'alert', onConfirm) => {
+    titleEl.textContent = title || 'System Message';
+    messageEl.textContent = message || '';
+    const isConfirm = String(mode).toLowerCase() === 'confirm';
+
+    confirmBtn.textContent = isConfirm ? 'Confirm' : 'OK';
+    cancelBtn.style.display = isConfirm ? 'block' : 'none';
+
+    confirmBtn.onclick = () => {
+      neuralDialogClose();
+      if (typeof onConfirm === 'function') onConfirm();
+    };
+    cancelBtn.onclick = () => neuralDialogClose();
+
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+}
 
 function profileCacheKey(auth) {
   const userId = auth && auth.user && auth.user.id ? String(auth.user.id) : 'guest';
@@ -58,6 +123,12 @@ function writeProfileCache(auth, payload) {
       channelsData: payload.channelsData || null,
       missionsData: payload.missionsData || null
     }));
+  } catch (_) {}
+}
+
+function invalidateProfileCache(auth) {
+  try {
+    localStorage.removeItem(profileCacheKey(auth));
   } catch (_) {}
 }
 
@@ -264,6 +335,7 @@ function renderOwnedChannels(channels) {
     }
     list.innerHTML = '';
     channels.forEach((chan, index) => {
+        const channelId = chan.id || chan._id || chan.channelId || '';
         const card = document.createElement('div');
         card.className = 'channel-card-mini';
         const totalReach = chan.platforms.reduce((acc, p) => acc + (p.subCount || 0), 0);
@@ -283,8 +355,8 @@ function renderOwnedChannels(channels) {
             </div>
             <div class="chan-mini-metrics"><span class="reach-val">${formatCount(totalReach)}</span><span class="reach-lbl">Combined Reach</span></div>
             <div class="chan-mini-status">
-                <button class="edit-node-btn" onclick="openQuickConnector('${chan.id}')">EDIT</button>
-                <button class="delete-node-btn" onclick="deleteChannel('${chan.id}')">DELETE</button>
+                <button class="edit-node-btn" onclick="openQuickConnector('${channelId}')">EDIT</button>
+                <button class="delete-node-btn" onclick="deleteChannel('${channelId}')" ${channelId ? '' : 'disabled'}>DELETE</button>
             </div>
         `;
         list.appendChild(card);
@@ -292,17 +364,29 @@ function renderOwnedChannels(channels) {
 }
 
 async function deleteChannel(channelId) {
-    window.showNeuralDialog("Infrastructure Purge", "Delete this channel? This cannot be undone.", "confirm", async () => {
+    if (!channelId) {
+        if (window.showNeuralToast) window.showNeuralToast('Delete Failed', 'Missing channel id.', 'error');
+        return;
+    }
+    const confirmDelete = async () => {
         const auth = JSON.parse(localStorage.getItem('maurinex_auth'));
         try {
-            await fetch('/.netlify/functions/save-channel', {
+            const res = await fetch('/.netlify/functions/save-channel', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` },
                 body: JSON.stringify({ id: channelId, delete: true })
             });
-            window.location.reload();
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message || 'Delete failed');
+            invalidateProfileCache(auth);
+            await loadUserData();
+            if (window.showNeuralToast) window.showNeuralToast('Deleted', 'Channel removed.', 'success');
         } catch (err) { console.error(err); }
-    });
+    };
+    if (!window.showNeuralDialog) initNeuralDialog();
+    if (window.showNeuralDialog) {
+        window.showNeuralDialog("Infrastructure Purge", "Delete this channel? This cannot be undone.", "confirm", confirmDelete);
+    }
 }
 
 function formatCount(num) {
@@ -342,6 +426,7 @@ async function saveProfile() {
       auth.user = data.user;
       localStorage.setItem('maurinex_auth', JSON.stringify(auth));
       closeModal('editProfileModal');
+      invalidateProfileCache(auth);
       window.location.reload();
     }
   } catch (err) { console.error(err); }
@@ -362,35 +447,177 @@ function closeModal(id) {
     document.body.style.overflow = '';
 }
 
+function getOAuthRedirectUri() {
+    if (window.location.hostname.includes('netlify.app')) {
+        return 'https://maurinex.netlify.app/profile/';
+    }
+    return `${window.location.origin}/profile/`;
+}
+
+async function connectPlatform(platform) {
+    await ensureOAuthConfig();
+    const redirectUri = getOAuthRedirectUri();
+    if (platform === 'twitch') {
+        const clientId = oauthConfig.twitchClientId || '';
+        if (!clientId) {
+            if (window.showNeuralToast) window.showNeuralToast('Missing Config', 'Twitch client ID not set.', 'error');
+            else if (window.showNeuralDialog) window.showNeuralDialog('Missing Config', 'Twitch client ID not set.', 'alert');
+            return;
+        }
+        const state = 'twitch';
+        const scopes = encodeURIComponent('user:read:email moderator:read:followers');
+        const authUrl = `https://id.twitch.tv/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${scopes}&state=${state}`;
+        if (window.showNeuralToast) window.showNeuralToast('Connecting', 'Opening Twitch authorization...', 'success');
+        window.location.href = authUrl;
+        return;
+    }
+    if (platform === 'youtube') {
+        const clientId = oauthConfig.googleClientId || '';
+        if (!clientId) {
+            if (window.showNeuralToast) window.showNeuralToast('Missing Config', 'Google client ID not set.', 'error');
+            else if (window.showNeuralDialog) window.showNeuralDialog('Missing Config', 'Google client ID not set.', 'alert');
+            return;
+        }
+        const state = 'youtube';
+        const scope = encodeURIComponent('https://www.googleapis.com/auth/youtube.readonly');
+        const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${scope}&access_type=offline&prompt=consent&state=${state}`;
+        if (window.showNeuralToast) window.showNeuralToast('Connecting', 'Opening Google authorization...', 'success');
+        window.location.href = authUrl;
+    }
+}
+
+async function loadOAuthConfig() {
+    try {
+        const res = await fetch('/.netlify/functions/oauth_config');
+        const data = await res.json();
+        if (data && (data.twitchClientId || data.googleClientId)) {
+            oauthConfig = {
+                twitchClientId: data.twitchClientId || '',
+                googleClientId: data.googleClientId || ''
+            };
+        }
+    } catch (_) {}
+}
+
+async function ensureOAuthConfig() {
+    if (oauthConfig.twitchClientId || oauthConfig.googleClientId) return;
+    await loadOAuthConfig();
+}
+
+async function handleOAuthCallback() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+    if (!code && !error) return;
+
+    const state = params.get('state') || '';
+    const isTwitch = state === 'twitch';
+    const platform = isTwitch ? 'twitch' : 'youtube';
+
+    if (error) {
+        if (window.showNeuralToast) window.showNeuralToast('Authorization Failed', error, 'error');
+        window.history.replaceState({}, document.title, window.location.pathname);
+        return;
+    }
+
+    try {
+        await ensureOAuthConfig();
+        const res = await fetch(`/.netlify/functions/oauth_${platform}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code, redirectUri: getOAuthRedirectUri() })
+        });
+        const data = await res.json();
+        if (!data.success || !data.channel) throw new Error(data.message || 'Connection failed.');
+        stagedPlatforms[platform] = { ...data.channel, platform, verified: true };
+        renderQuickPreview(stagedPlatforms[platform]);
+        openQuickConnector();
+        switchQuickTab(platform);
+        if (window.showNeuralToast) window.showNeuralToast('Connected', `${platform} linked.`, 'success');
+    } catch (err) {
+        if (window.showNeuralToast) window.showNeuralToast('Connection Failed', err.message || 'Unable to link.', 'error');
+    } finally {
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+}
+
 function getChannelById(channelId) {
-    return ownedChannelsData.find(c => String(c.id) === String(channelId)) || null;
+    return ownedChannelsData.find(c => (
+        String(c.id) === String(channelId) ||
+        String(c._id) === String(channelId) ||
+        String(c.channelId) === String(channelId)
+    )) || null;
 }
 
 function openQuickConnector(channelId = null) {
     const modal = document.getElementById('quickConnectorModal');
     if (!modal) return;
 
-    if (!ownedChannelsData.length) {
+    const isNewNode = !channelId;
+    if (!ownedChannelsData.length && !isNewNode) {
         if (window.showNeuralToast) window.showNeuralToast('No Nodes', 'Create a channel first.', 'error');
         return;
     }
 
-    const fallbackId = currentEditingChannelId || ownedChannelsData[0].id;
-    currentEditingChannelId = channelId || fallbackId;
-
-    const selected = getChannelById(currentEditingChannelId);
-    if (!selected) return;
+    const fallbackId = (currentEditingChannelId || (ownedChannelsData[0] && (ownedChannelsData[0].id || ownedChannelsData[0]._id || ownedChannelsData[0].channelId)));
+    currentEditingChannelId = isNewNode ? null : (channelId || fallbackId);
 
     stagedPlatforms = {};
-    (selected.platforms || []).forEach((p) => {
-        if (!p || !p.platform) return;
-        stagedPlatforms[p.platform] = { ...p };
-    });
+    if (!isNewNode) {
+        const selected = getChannelById(currentEditingChannelId);
+        if (!selected) return;
+        (selected.platforms || []).forEach((p) => {
+            if (!p || !p.platform) return;
+            stagedPlatforms[p.platform] = { ...p };
+        });
+    }
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 
     switchQuickTab('youtube');
+}
+
+async function requestPasswordReset() {
+  if (!window.showNeuralDialog) initNeuralDialog();
+  const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+  const email = auth?.user?.email || '';
+  if (!email) {
+    if (window.showNeuralDialog) window.showNeuralDialog('Password Reset', 'Missing account email.', 'alert');
+    return;
+  }
+  window.showNeuralDialog('Password Reset', `Send a reset link to ${email}?`, 'confirm', async () => {
+    try {
+      const res = await fetch('/.netlify/functions/request_password_reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Request failed.');
+      window.showNeuralDialog('Password Reset', data.message || 'Reset email sent.', 'alert');
+    } catch (err) {
+      window.showNeuralDialog('Password Reset', err.message || 'Request failed.', 'alert');
+    }
+  });
+}
+
+async function requestAccountDelete() {
+  if (!window.showNeuralDialog) initNeuralDialog();
+  window.showNeuralDialog('Account Deletion', 'We will email you a confirmation link to finalize deletion. Proceed?', 'confirm', async () => {
+    const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+    try {
+      const res = await fetch('/.netlify/functions/request_account_delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${auth.token}` }
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Request failed.');
+      window.showNeuralDialog('Account Deletion', data.message || 'Confirmation email sent.', 'alert');
+    } catch (err) {
+      window.showNeuralDialog('Account Deletion', err.message || 'Request failed.', 'alert');
+    }
+  });
 }
 
 function switchQuickTab(platform) {
@@ -468,23 +695,25 @@ function renderQuickPreview(p) {
 
 async function confirmProfileChannelAdd() {
     const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
-    const selected = getChannelById(currentEditingChannelId || (ownedChannelsData[0] && ownedChannelsData[0].id));
-    if (!selected) {
-        if (window.showNeuralToast) window.showNeuralToast('No Channel', 'Select a channel before saving.', 'error');
+    const selected = currentEditingChannelId ? getChannelById(currentEditingChannelId) : null;
+    if (!selected && (!stagedPlatforms || !Object.keys(stagedPlatforms).length)) {
+        if (window.showNeuralToast) window.showNeuralToast('No Channel', 'Add at least one platform before saving.', 'error');
         return;
     }
 
+    const stagedList = Object.values(stagedPlatforms);
+    const stagedName = stagedList.length ? (stagedList[0].title || stagedList[0].name) : null;
     const payload = {
-        id: selected.id,
-        name: selected.name,
-        icon: selected.icon || '',
-        price: selected.price || 25,
-        duration: selected.duration || 30,
-        unit: selected.unit || 'min',
-        tags: Array.isArray(selected.tags) ? selected.tags : [],
-        platforms: Object.values(stagedPlatforms),
-        slots: Array.isArray(selected.slots) ? selected.slots : []
+        name: selected ? selected.name : (stagedName || 'New Node'),
+        icon: selected ? (selected.icon || '') : '',
+        price: selected ? (selected.price || 25) : 25,
+        duration: selected ? (selected.duration || 30) : 30,
+        unit: selected ? (selected.unit || 'min') : 'min',
+        tags: selected && Array.isArray(selected.tags) ? selected.tags : [],
+        platforms: stagedList,
+        slots: selected && Array.isArray(selected.slots) ? selected.slots : []
     };
+    if (selected && selected.id) payload.id = selected.id;
 
     try {
         const res = await fetch('/.netlify/functions/save-channel', {
@@ -495,6 +724,7 @@ async function confirmProfileChannelAdd() {
         const data = await res.json();
         if (!data.success) throw new Error(data.message || 'Failed to save channel');
         closeModal('quickConnectorModal');
+        invalidateProfileCache(auth);
         await loadUserData();
         if (window.showNeuralToast) window.showNeuralToast('Saved', 'Channel updated successfully.', 'success');
     } catch (err) {
@@ -514,22 +744,54 @@ function parseAbbreviatedNumber(str) {
 }
 
 window.handleFBMagicPaste = (event) => {
-    const text = (event.clipboardData || window.clipboardData).getData('text') || '';
+    const clipboard = event.clipboardData || window.clipboardData;
+    const text = (clipboard && clipboard.getData && clipboard.getData('text')) || '';
+    const html = (clipboard && clipboard.getData && clipboard.getData('text/html')) || '';
     const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-    const followIdx = lines.findIndex((l) => /([0-9.,KMB]+)\s+(followers|suivis|abonnes|abonnes)/i.test(l));
+
     let followerCount = 0;
     let title = 'Facebook User';
-    if (followIdx !== -1) {
-        const match = lines[followIdx].match(/([0-9.,KMB]+)/i);
-        followerCount = match ? parseAbbreviatedNumber(match[1]) : 0;
-        if (followIdx > 0) title = lines[followIdx - 1];
+    let thumbUrl = 'https://www.facebook.com/favicon.ico';
+
+    // Try to extract profile photo from HTML if present
+    if (html) {
+        try {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const img = doc.querySelector('img[alt*="Profile photo"]') || doc.querySelector('img');
+            if (img && img.src) thumbUrl = img.src;
+        } catch (_) {}
     }
+
+    // Attempt to find a line that includes followers count (multiple locales)
+    const followerLine = lines.find((l) => /([0-9.,KMB]+)\s*(followers|following|suivis|abonnes|abonnés)/i.test(l));
+    if (followerLine) {
+        const match = followerLine.match(/([0-9.,KMB]+)/i);
+        followerCount = match ? parseAbbreviatedNumber(match[1]) : 0;
+    }
+
+    // Try to infer title from "Profile photo of NAME" or nearby lines
+    const profilePhotoLine = lines.find((l) => /profile photo of/i.test(l));
+    if (profilePhotoLine) {
+        title = profilePhotoLine.replace(/profile photo of/i, '').trim() || title;
+    } else {
+        const followerIdx = lines.findIndex((l) => /followers|following|suivis|abonnes|abonnés/i.test(l));
+        if (followerIdx > 0) title = lines[followerIdx - 1] || title;
+    }
+
+    // Cleanup title if it looks like UI noise
+    if (/search facebook|people you may know|see all|get more out of facebook/i.test(title)) {
+        const candidate = lines.find((l) => /^[A-Za-z0-9 _.'-]{2,}$/.test(l) && !/facebook|people you may know|see all/i.test(l));
+        if (candidate) title = candidate;
+    }
+
     const fbLinkInput = document.getElementById('fbLinkInput');
+    const fbPfpInput = document.getElementById('fbPfpInput');
     const targetUrl = (fbLinkInput && fbLinkInput.value.trim()) || 'https://facebook.com';
+    const customThumb = (fbPfpInput && fbPfpInput.value.trim()) || '';
     stagedPlatforms.facebook = {
         title,
         subCount: followerCount,
-        thumbnail: 'https://www.facebook.com/favicon.ico',
+        thumbnail: customThumb || thumbUrl,
         platform: 'facebook',
         url: targetUrl,
         verified: true
@@ -541,6 +803,7 @@ window.switchTab = switchTab;
 window.openQuickConnector = openQuickConnector;
 window.switchQuickTab = switchQuickTab;
 window.quickExtract = quickExtract;
+window.connectPlatform = connectPlatform;
 window.confirmProfileChannelAdd = confirmProfileChannelAdd;
 window.logout = logout;
 window.deleteAccount = deleteAccount;
