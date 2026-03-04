@@ -516,6 +516,7 @@ async function handleOAuthCallback() {
 
     if (error) {
         if (window.showNeuralToast) window.showNeuralToast('Authorization Failed', error, 'error');
+        else if (window.showNeuralDialog) window.showNeuralDialog('Authorization Failed', error, 'alert');
         window.history.replaceState({}, document.title, window.location.pathname);
         return;
     }
@@ -527,15 +528,21 @@ async function handleOAuthCallback() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ code, redirectUri: getOAuthRedirectUri() })
         });
-        const data = await res.json();
-        if (!data.success || !data.channel) throw new Error(data.message || 'Connection failed.');
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || !data.success || !data.channel) {
+            const msg = data.message || `Connection failed (status ${res.status}).`;
+            throw new Error(msg);
+        }
         stagedPlatforms[platform] = { ...data.channel, platform, verified: true };
         renderQuickPreview(stagedPlatforms[platform]);
         openQuickConnector();
         switchQuickTab(platform);
         if (window.showNeuralToast) window.showNeuralToast('Connected', `${platform} linked.`, 'success');
     } catch (err) {
+        console.error('OAuth callback failed:', err);
         if (window.showNeuralToast) window.showNeuralToast('Connection Failed', err.message || 'Unable to link.', 'error');
+        else if (window.showNeuralDialog) window.showNeuralDialog('Connection Failed', err.message || 'Unable to link.', 'alert');
     } finally {
         window.history.replaceState({}, document.title, window.location.pathname);
     }

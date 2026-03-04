@@ -104,20 +104,45 @@ while($true) {
 
                 $GeminiGlobal = "C:\Users\drato\AppData\Roaming\npm\gemini.cmd"
                 
-                # PIPING EXECUTION:
-                if ($IsHeavyTask -or $ForceNewSession) {
-                    $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo
-                } else {
-                    $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --resume latest
-                }
-                
-                $FullText = $AiOutputArray -join "`n"
-                
-                # --- DEBUG: VIEW RAW RESPONSE ---
-                # Write-Host "--- [DEBUG] RAW AI RESPONSE --- " -ForegroundColor DarkGray
+                # MODEL FALLBACK LIST (Prioritize user preferences)
+                $ModelsToTry = @(
+                    "Auto (Gemini 3)", 
+                    "Auto (Gemini 2.5)", 
+                    "gemini-3-pro-preview", 
+                    "gemini-3-flash-preview", 
+                    "gemini-2.5-pro", 
+                    "gemini-2.5-flash", 
+                    "gemini-2.5-flash-lite",
+                    "gemini-1.5-pro",
+                    "gemini-1.5-flash"
+                )
+                $AiOutputArray = $null
+                $Success = $false
 
-                if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found") {
-                    Write-Activity "API Error detected. Model failed."
+                foreach ($ModelName in $ModelsToTry) {
+                    Write-Activity "Attempting model: $ModelName"
+                    
+                    # PIPING EXECUTION:
+                    if ($IsHeavyTask -or $ForceNewSession) {
+                        $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --model "$ModelName"
+                    } else {
+                        $AiOutputArray = Get-Content $TaskInputFile -Encoding UTF8 | & $GeminiGlobal --approval-mode yolo --resume latest --model "$ModelName"
+                    }
+                    
+                    $FullText = $AiOutputArray -join "`n"
+                    
+                    if ($FullText -match "exhausted your capacity|quota will reset|429|Requested entity was not found|Trying to reach .* \(Attempt 3/3\)") {
+                        Write-Activity "Model $ModelName failed. Trying fallback..."
+                        continue
+                    } else {
+                        $Success = $true
+                        break
+                    }
+                }
+
+                if (-not $Success) {
+                    Write-Activity "CRITICAL: All models failed to respond."
+                    Write-Outbox "ERROR: All Gemini models currently unreachable or quota exhausted." "error"
                 } else {
                     # --- NEW: JSON PATCH LOGIC ---
                     $PatchPattern = 'VIP_PATCH_REQ:\s*\r?\n+```json\s*([\s\S]+?)```'
