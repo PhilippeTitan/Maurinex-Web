@@ -104,3 +104,143 @@ body.page-legal {
     color: rgba(255, 255, 255, 0.6);
     text-align: right;
 }
+
+.legal-main {
+    position: relative;
+    z-index: 20;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 3vw, 3.5rem);
+}
+
+.legal-hero {
+    background: radial-gradient(circle at top right, rgba(255, 215, 0, 0.2), transparent 55%), rgba(5, 5, 5, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: clamp(2rem, 3vw, 3rem);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.legal-hero h1 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.legal-hero p {
+    max-width: 720px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.legal-kicker {
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.policy-pill-stack {
+    margin-top: 1.3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.policy-pill {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(1rem, 2vw, 1.4rem);
+}
+
+.policy-card {
+    background: rgba(7, 7, 7, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 1.4rem 1.25rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.policy-card h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #ffd700;
+}
+
+.policy-card p,
+.policy-card ul {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.policy-card ul {
+    padding-left: 1.1rem;
+}
+
+.policy-card ul li {
+    margin-bottom: 0.45rem;
+}
+
+.policy-card a {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #ffd700;
+    text-decoration: none;
+}
+
+.policy-card a:hover {
+    color: #fff;
+}
+
+.legal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 768px) {
+    .legal-main {
+        padding: 1.5rem;
+    }
+
+    .legal-hero {
+        padding: 1.25rem;
+    }
+
+    .policy-card {
+        min-height: auto;
+    }
+}
