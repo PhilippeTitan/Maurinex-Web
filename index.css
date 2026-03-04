@@ -743,15 +743,50 @@ body.view-social-active #appMain {
 }
 
 .work-showcase-card h3 {
-    margin: 0.68rem 0 0.1rem;
-    text-align: center;
-    font-family: 'Montserrat', sans-serif;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+      margin: 0.68rem 0 0.1rem;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     font-size: 0.79rem;
     font-weight: 700;
-    color: rgba(255, 235, 170, 0.95);
-}
+      color: rgba(255, 235, 170, 0.95);
+  }
+
+  .work-card-description {
+      margin: 0.6rem 0 0.5rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.72);
+  }
+
+  .legal-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ffd700;
+      text-decoration: none;
+      transition: color 220ms ease;
+  }
+
+  .legal-card-link::after {
+      content: '↗';
+      font-size: 0.8rem;
+  }
+
+  .legal-card-link:hover {
+      color: #fff;
+  }
+
+  .legal-link-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+  }
 
 .final-section {
     height: 100vh;

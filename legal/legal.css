@@ -1,0 +1,106 @@
+body.page-legal {
+    margin: 0;
+    min-height: 100vh;
+    background: #050505;
+    color: #f5f5f0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.legal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.legal-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legal-header .brand img {
+    height: 40px;
+}
+
+.legal-header nav a {
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.75rem;
+}
+
+.legal-main {
+    padding: clamp(2rem, 4vw, 3rem);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.legal-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.section-title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: #ffd700;
+}
+
+.section-subtitle {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.legal-panel h2 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.legal-panel p {
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.legal-panel ul {
+    margin: 1rem 0;
+    padding-left: 1.2rem;
+}
+
+.legal-panel ul li {
+    margin-bottom: 0.65rem;
+}
+
+.legal-callout-box {
+    margin-top: 2.5rem;
+    padding: 1rem 1.35rem;
+    background: rgba(255, 215, 0, 0.08);
+    border-left: 4px solid #ffd700;
+}
+
+.legal-callout-box p {
+    margin: 0;
+    color: #fff6d7;
+}
+
+.footer-note {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: right;
+}
