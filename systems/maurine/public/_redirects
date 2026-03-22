@@ -1,0 +1,4 @@
+/services  /services/index.html  200
+/checkout  /checkout/index.html  200
+/contact   /contact/index.html   200
+/legal/*   /legal/:splat         200

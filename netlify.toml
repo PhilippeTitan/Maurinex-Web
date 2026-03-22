@@ -1,17 +1,7 @@
 [build]
+  base = "systems/maurine"
   command = "npm run build"
-  publish = "."
-  functions = "systems/channels/netlify/functions"
-
-[[redirects]]
-  from = "/api/login"
-  to = "/.netlify/functions/login"
-  status = 200
-
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
+  publish = "dist"
 
 [[headers]]
   for = "/sitemap.xml"

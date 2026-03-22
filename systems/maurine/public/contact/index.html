@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google" content="notranslate">
+  <meta name="description" content="Get in touch with Maurinex for event planning and digital solutions. Available via Email and WhatsApp for quick response.">
+  <title>Contact Maurinex — Get in Touch</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Maurinex" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Montserrat 100-900 & Playfair -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/desktop-top-ui.css">
+  <link rel="stylesheet" href="contact.css">
+
+  
+</head>
+<body class="page-contact">
+  <div class="mobile-bottom-nav"></div>
+  <!-- GLOBAL Background Image -->
+  
+
+  
+  <picture>
+    <source media="(max-width: 1024px)" srcset="/assets/img/backgrounds/mobile/login-contact.webp">
+    <img id="aurumBgImage" src="/assets/img/backgrounds/contact/main.jfif" alt="" loading="eager" decoding="async" aria-hidden="true">
+  </picture>
+  <canvas id="aurumCanvas" aria-hidden="true"></canvas>
+  <div class="floating-top-ui" aria-label="Top controls">
+    <div class="desktop-floating-left">
+      <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
+        <img src="/assets/img/brand/logo.webp" class="desktop-brand-logo" alt="Maurinex Logo">
+        <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
+      </button>
+    </div>
+
+    <div class="desktop-floating-right">
+      <div class="desktop-services-menu" id="desktopServicesMenu">
+        <a href="/services/" class="desktop-nav-link" data-i18n="nav.services">Services</a>
+        <div class="desktop-services-dropdown" id="desktopServicesDropdown" aria-label="Service quick links"></div>
+      </div>
+      <a href="/contact/" class="desktop-nav-link" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <div class="desktop-utility-menu" id="desktopUtilityMenu">
+      <button id="desktopMenuToggle" class="desktop-nav-link desktop-menu-trigger" aria-label="Open desktop menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+      <div class="desktop-utility-dropdown" id="desktopUtilityDropdown" aria-label="Desktop quick menu"></div>
+    </div>
+
+    <div class="floating-left-controls mobile-only-top">
+      <div class="support-selector" id="supportSelector">
+        <button id="supportToggle" aria-label="Contact" onclick="window.location.href='/contact/'">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="brand floating-brand mobile-only-top">
+      <img src="/assets/img/brand/logo.webp" class="mobile-header-logo" alt="Maurinex" onclick="window.location.href='/'">
+    </div>
+
+    <div class="floating-right-controls mobile-only-top">
+      <div class="services-selector" id="servicesSelector">
+        <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+          <div id="cartBadge" class="cart-badge">0</div>
+        </button>
+      </div>
+      <div class="account-selector" id="accountSelector">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation(event)" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="desktop-message-dock">
+    <div class="messages-selector desktop-messages-selector" id="messagesSelector">
+      <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Inbox">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+        <div id="headerMissionBadge" class="header-badge hidden">0</div>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <div class="hub-card">
+      <div class="hub-grid">
+                <!-- Left Column: Quick Social Access -->
+                <div class="hub-info">
+                  <div class="hub-social-sidebar">
+                    <img src="/assets/img/brand/logo.webp" alt="Maurinex" class="main-brand-logo">
+                    
+                    <h3 data-i18n="contact.title">Get in Touch</h3>
+        
+                    <div class="socials-list">
+                      <a href="https://wa.me/46056792" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">
+                        <span class="social-icon">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.01 2c-5.52 0-9.99 4.47-9.99 9.99 0 1.74.45 3.37 1.24 4.78L2 22l5.41-1.42c1.4.77 3 1.21 4.6 1.21 5.52 0 9.99-4.47 9.99-9.99S17.53 2 12.01 2zm6.27 14.18c-.26.73-1.49 1.34-2.05 1.43-.56.09-1.29.13-2.09-.13-1.04-.34-2.22-.84-3.18-1.48a12.8 12.8 0 0 1-3.6-3.6c-.64-.96-1.14-2.14-1.48-3.18-.26-.8-.22-1.53-.13-2.09.09-.56.7-1.79 1.43-2.05.21-.08.43-.11.64-.11.23 0 .44.02.63.1.28.1.48.33.59.61.27.66.9 2.19.98 2.37.08.18.13.39.03.58-.1.19-.24.34-.48.59-.24.25-.5.54-.72.74-.24.22-.49.46-.21.94.28.48.62.91 1.01 1.3 1.13 1.13 2.12 1.63 2.87 1.93.48.2 1.1.2 1.39-.14.29-.34.72-.94.94-1.28.21-.34.42-.29.72-.18.3.11 1.89.89 2.21 1.05.32.16.53.24.61.38.08.14.08.81-.18 1.54z"/></svg>
+                        </span>
+                        <span class="social-label" data-i18n="contact.whatsapp_label">WhatsApp</span>
+                      </a>
+                      <a href="https://www.facebook.com/profile.php?id=61586755045304" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
+                        <span class="social-icon">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                        </span>
+                        <span class="social-label" data-i18n="contact.facebook">Facebook</span>
+                      </a>
+                      <a href="https://www.instagram.com/maurinexofficial/" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                        <span class="social-icon">
+                          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.981 1.28.058 1.688.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.981-6.98.058-1.28.072-1.688.072-4.948 0-3.259-.014-3.668-.072-4.948-.2-4.353-2.612-6.782-6.981-6.981C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </span>
+                        <span class="social-label" data-i18n="contact.instagram">Instagram</span>
+                      </a>
+                    </div>
+        
+                    <p class="contact-lead-bottom" data-i18n="contact.lead">Direct lines for faster response.</p>
+                  </div>
+                </div>
+        <!-- Right Column: Contact Form -->
+        <div class="hub-form-wrapper">
+          <form name="home-contact" method="POST" data-netlify="true" class="contact-form">
+            <input type="hidden" name="form-name" value="home-contact">
+
+            <div class="form-group">
+              <input type="text" id="cName" name="name" class="form-input" required placeholder=" ">
+              <label for="cName" class="form-label" data-i18n="contact.name_label">Name</label>
+            </div>
+
+            <div class="form-group">
+              <input type="email" id="cEmail" name="email" class="form-input" required placeholder=" ">
+              <label for="cEmail" class="form-label" data-i18n="contact.email_label">Email</label>
+            </div>
+
+            <div class="form-group">
+              <textarea id="cMessage" name="message" class="form-textarea" rows="4" required placeholder=" "></textarea>
+              <label for="cMessage" class="form-label">Send a secure message directly to our team.</label>
+            </div>
+
+            <button type="submit" class="submit-btn" data-i18n="contact.send">Transmit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+<script>
+(function () {
+  var canvas = document.getElementById('aurumCanvas');
+  var ctx = canvas.getContext('2d');
+  var W, H;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var mx = -9999, my = -9999;
+  var lastMx = -9999, lastMy = -9999;
+  var curEl = document.getElementById('aurumCanvas'); // just for reference, cursor is native
+
+  window.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('click', function(e) { spawnRipple(e.clientX, e.clientY); });
+
+  function rng(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var EMBER_COLS = ['#FFD700','#FFA500','#FF8C00','#DAA520','#FFCC44','#FFB347','#FF6000'];
+
+  // ── EMBERS ──
+  function Ember() { this.reset(true); }
+  Ember.prototype.reset = function(init) {
+    this.x    = rng(0, W);
+    this.y    = init ? rng(0, H) : H + rng(10, 40);
+    this.vx   = rng(-0.25, 0.25);
+    this.vy   = -(rng(0.25, 0.95));
+    this.r    = rng(0.6, 2.8);
+    this.maxA = rng(0.2, 0.65);
+    this.a    = init ? rng(0, this.maxA) : 0;
+    this.color = pick(EMBER_COLS);
+    this.glowR = this.r * rng(5, 11);
+    this.tw   = rng(0, Math.PI * 2);
+    this.twSpd = rng(0.008, 0.022);
+    this.curl  = rng(-0.006, 0.006);
+  };
+  Ember.prototype.update = function() {
+    this.tw += this.twSpd;
+    this.vx += this.curl;
+    this.x  += this.vx;
+    this.y  += this.vy;
+    var prog = 1 - (this.y / H);
+    this.a = this.maxA * Math.sin(Math.min(prog * 2, 1) * Math.PI * 0.5)
+                       * (0.78 + Math.sin(this.tw) * 0.22);
+    if (this.y < -20) this.reset(false);
+  };
+  Ember.prototype.draw = function() {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, Math.max(0, this.a) * 0.82);
+    var g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.glowR);
+    g.addColorStop(0, this.color);
+    g.addColorStop(0.45, this.color + '55');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = Math.min(1, Math.max(0, this.a) * 1.32);
+    ctx.fillStyle = '#FFFDE4';
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  };
+
+  // ── SILK TRAIL ──
+  var trail = [];
+  window.addEventListener('mousemove', function(e) {
+    var dx = e.clientX - lastMx, dy = e.clientY - lastMy;
+    if (Math.sqrt(dx*dx + dy*dy) > 4) {
+      trail.push({ x: e.clientX, y: e.clientY, a: 0.95 });
+      lastMx = e.clientX; lastMy = e.clientY;
+    }
+  });
+  function updateTrail() {
+    for (var i = trail.length - 1; i >= 0; i--) {
+      trail[i].a -= 0.016;
+      if (trail[i].a <= 0) trail.splice(i, 1);
+    }
+  }
+  function drawTrail() {
+    if (trail.length < 2) return;
+    for (var i = 1; i < trail.length; i++) {
+      var a = Math.min(trail[i].a, trail[i-1].a);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,215,0,' + a + ')';
+      ctx.lineWidth = 1.22;
+      ctx.moveTo(trail[i-1].x, trail[i-1].y);
+      ctx.lineTo(trail[i].x,   trail[i].y);
+      ctx.stroke();
+    }
+    if (trail.length > 0) {
+      var tip = trail[trail.length - 1];
+      ctx.save();
+      ctx.globalAlpha = tip.a * 0.65;
+      var g = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 28);
+      g.addColorStop(0, 'rgba(255,215,0,0.63)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(tip.x, tip.y, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // ── FLAME LINKS ──
+  var FLAME_LINK_DIST = 151;
+  function isMobileVfx() {
+    return document.body.classList.contains('is-mobile') ||
+      (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches);
+  }
+  function drawMobileFlameLinks(embers) {
+    var mobileDist = 108;
+    for (var i = 0; i < embers.length; i++) {
+      var links = 0;
+      for (var j = i + 1; j < embers.length && links < 2; j++) {
+        var dx = embers[i].x - embers[j].x, dy = embers[i].y - embers[j].y;
+        var d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < mobileDist) {
+          var a = (1 - d / mobileDist) * 0.34;
+          var grad = ctx.createLinearGradient(embers[i].x, embers[i].y, embers[j].x, embers[j].y);
+          grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+          grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.55) + ')');
+          ctx.beginPath();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.18;
+          ctx.moveTo(embers[i].x, embers[i].y);
+          ctx.lineTo(embers[j].x, embers[j].y);
+          ctx.stroke();
+          links++;
+        }
+      }
+    }
+  }
+  function drawFlameLinks(embers) {
+    if (isMobileVfx()) {
+      drawMobileFlameLinks(embers);
+      return;
+    }
+    if (mx === -9999) return;
+    for (var i = 0; i < embers.length; i++) {
+      var dx = mx - embers[i].x, dy = my - embers[i].y;
+      var d  = Math.sqrt(dx*dx + dy*dy);
+      if (d < FLAME_LINK_DIST) {
+        var a = (1 - d / FLAME_LINK_DIST) * 1.08;
+        var grad = ctx.createLinearGradient(mx, my, embers[i].x, embers[i].y);
+        grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+        grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.5) + ')');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.57;
+        ctx.moveTo(mx, my);
+        ctx.lineTo(embers[i].x, embers[i].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // ── SMOKE ──
+  function drawSmoke(t) {
+    var wisps = [
+      { ox: 0.15, spd: 0.00014, size: 200 },
+      { ox: 0.52, spd: 0.00011, size: 250 },
+      { ox: 0.82, spd: 0.00017, size: 175 },
+    ];
+    for (var i = 0; i < wisps.length; i++) {
+      var w  = wisps[i];
+      var cy = H - (((t * w.spd * H) + i * H / 3) % H);
+      var cx = w.ox * W + Math.sin(t * 0.0007 + i) * 50;
+      var g  = ctx.createRadialGradient(cx, cy, 0, cx, cy, w.size);
+      g.addColorStop(0, 'rgba(28,16,4,0.028)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // ── RIPPLE ──
+  var ripples = [];
+  function spawnRipple(x, y) {
+    ripples.push({ x: x, y: y, r: 0, a: 0.6 });
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.45 }); }, 115);
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.3  }); }, 250);
+  }
+  function updateDrawRipples() {
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].r += 2.2; ripples[i].a -= 0.012;
+      if (ripples[i].a <= 0) { ripples.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = ripples[i].a;
+      ctx.strokeStyle = 'rgba(255,215,0,1)'; ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(ripples[i].x, ripples[i].y, ripples[i].r, ripples[i].r * 0.38, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // ── INIT ──
+  var COUNT = Math.min(Math.floor(window.innerWidth * window.innerHeight / 4200), 230);
+  var embers = [];
+  for (var i = 0; i < COUNT; i++) embers.push(new Ember());
+
+  var t = 0;
+  function loop() {
+    t++;
+    ctx.clearRect(0, 0, W, H);
+    drawSmoke(t);
+    updateTrail(); drawTrail();
+    drawFlameLinks(embers);
+    for (var i = 0; i < embers.length; i++) { embers[i].update(); embers[i].draw(); }
+    updateDrawRipples();
+    requestAnimationFrame(loop);
+  }
+  ctx.clearRect(0, 0, W, H);
+  loop();
+})();
+</script>
+<script src="/assets/js/app.js?v=20260224a" defer></script>
+  <script src="/assets/js/nav-safety.js?v=20260220a" defer></script>
+  <script src="/assets/js/cart.js" defer></script>
+  <script src="/assets/js/desktop-top-ui.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches) {
+        document.body.classList.add('modal-open');
+      }
+      window.markComponentLoaded('ContactInit');
+
+      // --- AUTO-FILL LOGIC: Prepopulate for logged-in users ---
+      const auth = JSON.parse(localStorage.getItem('maurinex_auth') || '{"isLoggedIn": false}');
+      if (auth.isLoggedIn && auth.user) {
+          const user = auth.user;
+          const nameField = document.getElementById('cName');
+          const emailField = document.getElementById('cEmail');
+
+          if (nameField && (user.username || user.name)) {
+              nameField.value = user.username || user.name;
+          }
+          if (emailField && user.email) {
+              emailField.value = user.email;
+          }
+      }
+
+      window.markPageReady(['ContactInit']);
+    });
+  </script>
+</body>
+</html>
