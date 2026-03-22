@@ -1,4 +1,4 @@
-/* Global Base Styles */
+﻿/* Global Base Styles */
 * { 
   margin: 0; 
   padding: 0; 
@@ -2174,4 +2174,16 @@ body::before {
         display: none !important;
         visibility: hidden !important;
     }
+}
+
+/* --- Portfolio: metallic wordmark centering override --- */
+.h1-brand.metallic-wordmark {
+  padding-left: 0 !important;
+  letter-spacing: 0 !important;
+  width: fit-content !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
 }

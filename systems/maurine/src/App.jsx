@@ -1,19 +1,19 @@
-import React, { useMemo, useState } from 'react';
+ï»¿import React, { useMemo, useState } from 'react';
 
 const copyByLang = {
   en: {
     nav: { services: 'Services', contact: 'Contact', checkout: 'Checkout' },
-    heroKicker: 'MAURINE',
+    heroKicker: 'MAURINEX',
     heroTitle: 'Event Planning & Digital Execution',
     heroLead:
-      'A portfolio-first website that sells services with a lightweight request flow — fast, responsive, and built for clarity.',
+      'A portfolio-first website that sells services with a lightweight request flow â€” fast, responsive, and built for clarity.',
     ctaPrimary: 'View Services',
     ctaSecondary: 'Contact',
     sections: {
       work: {
         title: 'How We Work',
         cards: [
-          { title: 'Strategy', text: 'Scope, deliverables, timelines, and milestones — crystal clear before we start.' },
+          { title: 'Strategy', text: 'Scope, deliverables, timelines, and milestones â€” crystal clear before we start.' },
           { title: 'Execution', text: 'Design + build + iterate with measurable checkpoints and fast feedback loops.' },
           { title: 'Delivery', text: 'Launch-ready output with handoff docs and support options.' }
         ]
@@ -23,31 +23,31 @@ const copyByLang = {
         text: 'Pick a service bundle, then send a structured request with your location and notes.'
       }
     },
-    footer: '© Maurine. All rights reserved.'
+    footer: 'Â© Maurinex. All rights reserved.'
   },
   fr: {
     nav: { services: 'Services', contact: 'Contact', checkout: 'Checkout' },
-    heroKicker: 'MAURINE',
-    heroTitle: 'Organisation & Exécution Digitale',
+    heroKicker: 'MAURINEX',
+    heroTitle: 'Organisation & ExÃ©cution Digitale',
     heroLead:
-      'Un site portfolio-first qui vend des services avec un flow de demande léger — rapide, responsive, clair.',
+      'Un site portfolio-first qui vend des services avec un flow de demande lÃ©ger â€” rapide, responsive, clair.',
     ctaPrimary: 'Voir les services',
     ctaSecondary: 'Contact',
     sections: {
       work: {
         title: 'Comment on travaille',
         cards: [
-          { title: 'Stratégie', text: 'Portée, livrables, délais, jalons — clair avant de démarrer.' },
-          { title: 'Exécution', text: 'Design + build + itération avec feedback rapide.' },
-          { title: 'Livraison', text: 'Livrable prêt pour le lancement + options de support.' }
+          { title: 'StratÃ©gie', text: 'PortÃ©e, livrables, dÃ©lais, jalons â€” clair avant de dÃ©marrer.' },
+          { title: 'ExÃ©cution', text: 'Design + build + itÃ©ration avec feedback rapide.' },
+          { title: 'Livraison', text: 'Livrable prÃªt pour le lancement + options de support.' }
         ]
       },
       next: {
-        title: 'On lance ça ?',
-        text: 'Choisis un pack, puis envoie une demande structurée avec localisation + notes.'
+        title: 'On lance Ã§a ?',
+        text: 'Choisis un pack, puis envoie une demande structurÃ©e avec localisation + notes.'
       }
     },
-    footer: '© Maurine. Tous droits réservés.'
+    footer: 'Â© Maurinex. Tous droits rÃ©servÃ©s.'
   }
 };
 
@@ -79,9 +79,9 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <div className="brand" aria-label="Maurine">
+        <div className="brand" aria-label="Maurinex">
           <span className="brandMark">M</span>
-          <span className="brandText">MAURINE</span>
+          <span className="brandText">MAURINEX</span>
         </div>
 
         <nav className="nav" aria-label="Primary">
