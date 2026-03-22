@@ -4,7 +4,7 @@
   publish = "dist"
 
 [dev]
-  command = "npm run dev -- --host"
+  command = "npm --prefix systems/maurine run dev -- --host"
   targetPort = 5173
   port = 8888
 
