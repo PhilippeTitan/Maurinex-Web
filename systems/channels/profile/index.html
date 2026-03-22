@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Studio — Maurinex</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/core-assets/css/style.css">
+  <link rel="stylesheet" href="/core-assets/css/desktop-top-ui.css?v=20260220b">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-profile studio-layout">
+    <div class="mobile-bottom-nav"></div>
+
+    <!-- GLOBAL HEADER (Fixed) -->
+    <nav class="site-header">
+        <div class="support-selector" id="supportSelector">
+            <button id="supportToggle" aria-label="Support Headset" onclick="window.location.href='/contact/'">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="brand">
+            <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
+                <img src="/core-assets/img/brand/logo.webp" class="desktop-brand-logo" alt="Maurinex Logo">
+                <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
+            </button>
+        </div>
+        
+            <div class="header-selectors">
+              <div class="services-selector" id="servicesSelector">
+                <button id="servicesToggle" aria-label="View Services" onclick="window.location.href='/services/'">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <div id="cartBadge" class="cart-badge hidden">0</div>
+                </button>
+              </div>
+        
+              <div class="messages-selector" id="messagesSelector">                <button id="messagesToggle" aria-label="View Inbox" onclick="toggleMessagesDropdown(event)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                    </svg>
+                    <div id="headerMissionBadge" class="header-badge hidden">0</div>
+                </button>
+              </div>
+
+            <div class="account-selector" id="accountSelector">
+                <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation(event)" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12s-3.5-1.57-3.5-3.5S10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.29-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.93-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-main">
+        <!-- SIDEBAR: Mission Control -->
+        <aside class="sidebar">
+            <div class="sidebar-identity">
+                <div class="avatar-hexagon-wrapper">
+                    <div class="avatar-hexagon" id="userAvatar">M</div>
+                </div>
+                <div class="identity-text">
+                    <h2 id="displayUsername">Syncing...</h2>
+                    <p class="user-handle" id="displayEmail">uplink pending</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="switchTab('overview')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="switchTab('channels')">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-label">Channels</span>
+                </div>
+                <div class="nav-item" onclick="switchTab('settings')">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-action-btn" onclick="window.location.href='/'">Return to Hub</button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                
+                <!-- Instagram-style Header -->
+                <div class="profile-insta-header">
+                    <div class="profile-header-main">
+                        <div class="profile-avatar-zone">
+                            <div class="avatar-hexagon-wrapper">
+                                <div class="avatar-hexagon" id="headerUserAvatar">M</div>
+                            </div>
+                        </div>
+                        <div class="profile-stats-zone">
+                            <div class="insta-stat">
+                                <span class="stat-num" id="instaStatBookings">0</span>
+                                <span class="stat-label">Bookings</span>
+                            </div>
+                            <div class="insta-stat">
+                                <span class="stat-num" id="instaStatMissions">0</span>
+                                <span class="stat-label">Missions</span>
+                            </div>
+                            <div class="insta-stat" onclick="switchTab('channels')">
+                                <span class="stat-num" id="instaStatChannels">0</span>
+                                <span class="stat-label">Channels</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-bio-zone">
+                        <h2 class="profile-display-name" id="instaUsername">Syncing...</h2>
+                        <p class="profile-handle" id="instaHandle">@uplink_pending</p>
+                        
+                        <div class="profile-actions-zone">
+                            <button class="insta-btn" id="editProfileBtn">Edit Profile</button>
+                            <button class="insta-btn">Share Profile</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: OVERVIEW -->
+                <section id="overviewTab" class="tab-content active">
+                    <div class="analytics-row">
+                        <div class="analytics-card studio-card">
+                            <div class="analytics-header analytics-header-compact">
+                                <h2 class="section-title">Neural Schedule</h2>
+                                <p class="sch-telemetry-label">Active Time Windows</p>
+                            </div>
+                            <div id="scheduleContainer" class="schedule-grid-view">
+                                <!-- Calendar/Schedule logic injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: CHANNELS (Moved to modal but kept for desktop legacy if needed) -->
+                <section id="channelsTab" class="tab-content">
+                    <div class="section-header">
+                        <h2 class="section-title">Network Infrastructure</h2>
+                        <span class="view-all" onclick="openQuickConnector()">+ Link New Node</span>
+                    </div>
+                    <div class="channels-grid-studio" id="ownedChannelsList">
+                        <div class="no-channels-msg">Scanning for active nodes...</div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SETTINGS (CLEANED UP) -->
+                <section id="settingsTab" class="tab-content">
+                    <div class="section-header">
+                        <h2 class="section-title">System Configuration</h2>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="studio-card settings-card">
+                            <h3>Security</h3>
+                            <p>Manage credential recovery and account status.</p>
+                            <div class="settings-actions">
+                                <button class="action-btn-mini gold" id="requestPasswordResetBtn">Request Password Reset</button>
+                                <button class="action-btn-mini danger" id="requestAccountDeleteBtn">Request Account Deletion</button>
+                            </div>
+                            <div class="settings-hint">We send confirmation links to your email for each request.</div>
+                        </div>
+                        <div class="studio-card settings-card disabled-card">
+                            <h3>Two-Factor Authentication</h3>
+                            <p>Extra security for your account. Coming soon.</p>
+                            <button class="action-btn-mini" disabled>Enable 2FA (Soon)</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: Bookings (Partners) -->
+    <div id="bookingsModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('bookingsModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Uplink Directory</span>
+                <h2>Active Partners</h2>
+            </div>
+            <div class="partner-list" id="modalPartnerList">
+                <div class="no-channels-msg no-partners-linked">Searching for active deals...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Missions (Placeholder) -->
+    <div id="missionsModal" class="modal-overlay">
+        <div class="modal-card studio-card compact-modal">
+            <button class="modal-close" onclick="closeModal('missionsModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Protocol</span>
+                <h2>Mission Status</h2>
+            </div>
+            <div class="no-mission-directive">No active mission directives.</div>
+        </div>
+    </div>
+
+    <!-- MODAL: Channels (Infrastructure) -->
+    <div id="channelsModal" class="modal-overlay">
+        <div class="modal-card studio-card">
+            <button class="modal-close" onclick="closeModal('channelsModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Inventory</span>
+                <h2>Node Infrastructure</h2>
+            </div>
+            <div class="channels-grid-studio" id="modalChannelsList">
+                <!-- Row based node display -->
+            </div>
+            <button class="action-btn-mini gold btn-link-node" onclick="openQuickConnector()">+ LINK NEW NODE</button>
+        </div>
+    </div>
+
+    <!-- MODAL: Quick Connector -->
+    <div id="quickConnectorModal" class="modal-overlay">
+        <div class="modal-card studio-card connector-modal">
+            <button class="modal-close" onclick="closeModal('quickConnectorModal')">×</button>
+            <div class="setup-header">
+                <span class="step-indicator">Infrastructure Link</span>
+                <h2>Connect Platform</h2>
+                <p>Verify your reach metrics to initialize node.</p>
+            </div>
+
+            <div class="connector-quick-tabs">
+                <button class="active" data-platform="youtube" onclick="switchQuickTab('youtube')">
+                    <img src="https://images.icon-icons.com/195/PNG/256/YouTube_23392.png" alt="YouTube">
+                </button>
+                <button data-platform="twitch" onclick="switchQuickTab('twitch')">
+                    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="Twitch">
+                </button>
+                <button data-platform="facebook" onclick="switchQuickTab('facebook')">
+                    <img src="https://www.facebook.com/favicon.ico" alt="Facebook">
+                </button>
+                <button data-platform="tiktok" onclick="switchQuickTab('tiktok')">
+                    <img src="https://www.tiktok.com/favicon.ico" alt="TikTok">
+                </button>
+            </div>
+
+            <!-- Input Sections -->
+            <div class="connector-input-section active" id="quick-input-youtube">
+                <div class="connector-input-wrapper">
+                    <button class="connector-extract-btn" type="button" onclick="connectPlatform('youtube')">Connect YouTube</button>
+                </div>
+            </div>
+
+            <div class="connector-input-section" id="quick-input-twitch">
+                <div class="connector-input-wrapper">
+                    <button class="connector-extract-btn" type="button" onclick="connectPlatform('twitch')">Connect Twitch</button>
+                </div>
+            </div>
+
+            <div class="connector-input-section" id="quick-input-facebook">
+                <div class="magic-sync-container">
+                    <input type="text" id="fbLinkInput" class="form-input fb-link-input" placeholder="Facebook Profile URL" title="Facebook Profile URL">
+                    <input type="text" id="fbPfpInput" class="form-input fb-link-input" placeholder="Profile Image URL (optional)" title="Profile Image URL">
+                    <div class="magic-sync-zone" id="fbSyncZone">
+                        <textarea class="magic-textarea" id="fbMagicPaste" placeholder="Paste Profile Data (Magic Sync)" onpaste="handleFBMagicPaste(event)" title="Magic Sync Paste Zone"></textarea>
+                        <p>Paste Profile Data (Magic Sync)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector-input-section" id="quick-input-tiktok">
+                <div class="connector-input-wrapper">
+                    <input type="text" placeholder="https://tiktok.com/@username" id="quick-url-tiktok" title="TikTok URL">
+                    <button class="connector-extract-btn" onclick="quickExtract('tiktok')">Scan</button>
+                </div>
+            </div>
+
+            <div class="connector-preview-area" id="quickPreview">
+                <div class="connector-preview-empty">Data will appear after extraction</div>
+            </div>
+
+            <button class="primary-gold-btn" onclick="confirmProfileChannelAdd()">Initialize Node</button>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Profile -->
+    <div id="editProfileModal" class="modal-overlay">
+        <div class="modal-card studio-card modal-card-identity">
+            <button class="modal-close" onclick="closeModal('editProfileModal')">×</button>
+            <div class="setup-header">
+                <h2>Modify Identity</h2>
+            </div>
+            
+            <form class="edit-form" onsubmit="event.preventDefault()">
+                <!-- Avatar Section -->
+                <div class="avatar-upload-trigger">
+                    <div id="settingsAvatarPreview" class="avatar-hexagon-wrapper avatar-preview-wrapper avatar-preview-interactive" onclick="document.getElementById('avatarInput').click()">
+                        <div class="avatar-hexagon">M</div>
+                        <div class="avatar-upload-plus">+</div>
+                        <div class="avatar-edit-badge">✏️</div>
+                        <input type="file" id="avatarInput" hidden accept="image/*" onchange="handleAvatarSelection(event)" title="Avatar Image Upload">
+                    </div>
+                </div>
+
+                <div class="form-group-stack">
+                    <div class="form-group">
+                        <input type="text" id="editUsername" class="form-input" placeholder=" " required title="Edit Display Name">
+                        <label for="editUsername" class="form-label">Display ID</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="editEmail" class="form-input" placeholder=" " required title="Edit Communication Email">
+                        <label for="editEmail" class="form-label">Comm Uplink</label>
+                    </div>
+                </div>
+
+                <button type="button" class="primary-gold-btn btn-sync-profile" onclick="saveProfile()">SYNCHRONIZE PROFILE</button>
+                <p class="auto-save-hint auto-save-footer">Identity will be updated across all nodes.</p>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- NEURAL DIALOG -->
+    <div id="neuralDialog" class="modal-overlay neural-overlay">
+        <div class="modal-card studio-card neural-dialog-card">
+            <div class="dialog-indicator">System</div>
+            <h2 id="dialogTitle">System Message</h2>
+            <p id="dialogMessage">...</p>
+            <div class="dialog-footer">
+                <button id="dialogConfirm" class="action-btn-mini gold">Confirm</button>
+                <button id="dialogCancel" class="action-btn-mini">Cancel</button>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/core-assets/js/app.js?v=20260224a" defer></script>
+    <script src="/core-assets/js/mobile-nav.js?v=20260220g" defer></script>
+    <script src="/core-assets/js/nav-safety.js?v=20260220a" defer></script>
+    <script src="/core-assets/js/cart.js" defer></script>
+    <script src="script.js?v=20260220e" defer></script>
+</body>
+</html>
+

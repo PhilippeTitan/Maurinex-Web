@@ -8,9 +8,7 @@ const OUTPUT_FILE = 'sitemap.xml';
 const PRIORITIES = {
   '': '1.0',
   'services/': '0.8',
-  'social-assistance/': '0.8',
-  'social-assistance/Hoster/': '0.7',
-  'social-assistance/Streamer/': '0.7',
+  'checkout/': '0.7',
   'contact/': '0.8',
 };
 

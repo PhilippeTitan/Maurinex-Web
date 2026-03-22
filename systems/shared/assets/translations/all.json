@@ -1,0 +1,1111 @@
+{
+  "translations": {
+    "en": {
+      "nav.home": "Home",
+      "nav.brand": "Maurinex",
+      "nav.services": "Services",
+      "nav.about": "Social Assistance",
+      "nav.contact": "Contact",
+      "about.title": "Social Assistance",
+      "contact.title": "Contact Us",
+      "main.brand_html": "<span class='gold'>M</span><span class='red'>A</span><span class='gold'>U</span><span class='gold'>R</span><span class='red'>I</span><span class='gold'>N</span><span class='gold'>E</span><span class='gold'>X</span>",
+      "main.lead": "Services That Reflect",
+      "contact.lead": "We're available by email and WhatsApp — typically respond within 24 hours.",
+      "contact.connect_btn": "Connect",
+      "detail.title.creative": "Creative & Identity — Details",
+      "detail.title.dev": "Development & Infrastructure — Details",
+      "detail.title.content": "Content & Social Management — Details",
+      "detail.title.event": "Event Support & Logistics — Details",
+      "detail.title.optional": "Optional & Stretch Skills — Details",
+      "close.aria": "Back (close details)",
+      "contact.name_label": "Name",
+      "contact.email_label": "Email",
+      "contact.message_label": "Project Description",
+      "contact.whatsapp_label": "WhatsApp",
+      "contact.email": "maurinex.contact@gmail.com",
+      "contact.whatsapp": "+506 46056792",
+      "contact.facebook": "Facebook",
+      "contact.instagram": "Instagram",
+      "services.0.category": "Creative & Identity",
+      "services.0.item0.title": "Digital Production",
+      "services.0.item0.desc": "Video production, social templates, storyboarding.",
+      "services.0.item1.title": "Graphic Design",
+      "services.0.item1.desc": "Logos, flyers, branding packages.",
+      "services.1.category": "Development & Infrastructure",
+      "services.1.item0.title": "Web & Apps",
+      "services.1.item0.desc": "Landing pages, event apps, QR integration.",
+      "services.1.item1.title": "Technical / On-Site",
+      "services.1.item1.desc": "Device setup, AV management, QA testing.",
+      "services.2.category": "Content & Social Management",
+      "services.2.item0.title": "Social Pipeline",
+      "services.2.item0.desc": "Posting, oversight, full-scale editing.",
+      "services.2.item1.title": "Support & Travel",
+      "services.2.item1.desc": "Diagnostics, testing, on-site support.",
+      "services.3.category": "Event Support & Logistics",
+      "services.3.item0.title": "Event Planning",
+      "services.3.item0.desc": "Visual management, screen placement, AV support.",
+      "services.3.item1.title": "Live Coordination",
+      "services.3.item1.desc": "Live content, digital coordination, event apps.",
+      "services.4.category": "Optional / Stretch Skills",
+      "services.4.item0.title": "Specialized Tools",
+      "services.4.item0.desc": "Email marketing, live streaming, automation.",
+      "about.lead": "Maurinex is a full-service partner for event planning and digital execution. We specialize in coordinating event logistics, ensuring every technical and visual element runs smoothly, from audio/video installation to on-site device management. Beyond the event, we provide bespoke web solutions including landing pages, interactive applications, and digital integrations to enhance participant experience. Our goal is to blend creativity and technology to deliver seamless, professional experiences, simplifying complex projects for our clients.",
+      "auth.login_title": "Planner Portal",
+      "auth.signup_title": "Create Account",
+      "auth.email_label": "Email",
+      "auth.password_label": "Password",
+      "auth.username_label": "Username",
+      "auth.login_btn": "Login",
+      "auth.signup_btn": "Create Account",
+      "auth.no_account": "Don't have an account",
+      "auth.have_account": "Already have an account",
+      "auth.signup_link": "Sign up",
+      "auth.login_link": "Login",
+      "auth.email_placeholder": "your @email.com",
+      "auth.username_placeholder": "johndoe",
+      "auth.account_aria": "Account settings",
+      "auth.back_to_home": "Back to Home",
+      "contact.send": "Transmit",
+      "home.cta": "Get Maur Services",
+      "social.hub_lead": "Explore how Maurinex operates across strategy, delivery, and support.",
+      "inbox.search_placeholder": "Search operators...",
+      "inbox.filters_aria": "Inbox filters",
+      "inbox.tab_inbox": "Inbox",
+      "inbox.tab_contracts": "Contracts",
+      "inbox.section_inbox": "Inbox",
+      "inbox.operator": "Operator",
+      "inbox.status_online": "Online",
+      "inbox.message_placeholder": "Message...",
+      "common.send": "Send",
+      "account.command_center": "Command Center",
+      "account.my_studio_profile": "My Studio Profile",
+      "account.settings_identity": "Settings & Identity",
+      "account.streamer_portal": "Streamer Portal",
+      "account.hoster_portal": "Hoster Portal",
+      "common.coming_soon": "Coming soon",
+      "account.welcome": "Welcome",
+      "account.access_dashboard": "Access your dashboard",
+      "account.create_account": "Create a new account",
+      "account.select_language": "Select Language",
+      "account.terminate_session": "Terminate Session",
+      "inbox.view_aria": "View Inbox",
+      "inbox.desktop_aria": "Desktop Inbox",
+      "inbox.desktop_header": "Inbox",
+      "inbox.desktop_filters_aria": "Desktop inbox filters",
+      "inbox.syncing": "Syncing telemetry...",
+      "inbox.back_to_inbox": "Back to inbox",
+      "inbox.thread": "Thread",
+      "inbox.select_conversation": "Select a conversation",
+      "inbox.type_message_placeholder": "Type a message...",
+      "inbox.no_messages": "No messages yet",
+      "inbox.no_contract_threads": "No contract threads",
+      "inbox.no_inbox_activity": "No inbox activity",
+      "inbox.session_unavailable": "Session unavailable. Reconnect.",
+      "inbox.unable_load_inbox": "Unable to load inbox",
+      "inbox.login_to_view": "Login to view inbox",
+      "inbox.loading_thread": "Loading thread...",
+      "inbox.unable_load_thread": "Unable to load thread",
+      "message.error_title": "Message Error",
+      "message.unable_send": "Unable to send message.",
+      "nav.menu_aria": "Menu"
+    },
+    "es": {
+      "nav.home": "Inicio",
+      "nav.brand": "Maurinex",
+      "nav.services": "Servicios",
+      "nav.about": "Nosotros",
+      "nav.contact": "Contacto",
+      "about.title": "Sobre Nosotros",
+      "contact.title": "Contáctenos",
+      "h1.top": "__________________________",
+      "main.brand_html": "<span class='gold'>M</span><span class='red'>A</span><span class='gold'>U</span><span class='gold'>R</span><span class='red'>I</span><span class='gold'>N</span><span class='gold'>E</span><span class='gold'>X</span>",
+      "main.lead": "Servicios que reflejan",
+      "contact.lead": "Estamos disponibles por correo electrónico y WhatsApp; normalmente respondemos en 24 horas.",
+      "contact.connect_btn": "Conectar",
+      "detail.title.creative": "Creatividad e Identidad — Detalles",
+      "detail.title.dev": "Desarrollo e Infraestructura — Detalles",
+      "detail.title.content": "Gestión de Contenidos — Detalles",
+      "detail.title.event": "Logística y Soporte de Eventos — Detalles",
+      "detail.title.optional": "Habilidades Opcionales — Detalles",
+      "close": "Volver",
+      "close.aria": "Volver (cerrar detalles)",
+      "contact.name_label": "Nombre",
+      "contact.email_label": "Email",
+      "contact.message_label": "Descripción del Proyecto",
+      "contact.whatsapp_label": "WhatsApp",
+      "contact.email": "maurinex.contact@gmail.com",
+      "contact.whatsapp": "+506 46056792",
+      "contact.facebook": "Facebook",
+      "contact.instagram": "Instagram",
+      "services.0.category": "Creatividad e Identidad",
+      "services.0.item0.title": "Producción Digital",
+      "services.0.item0.desc": "Producción de video, plantillas para redes, guiones.",
+      "services.0.item1.title": "Diseño Gráfico",
+      "services.0.item1.desc": "Logotipos, flyers, paquetes de marca.",
+      "services.1.category": "Desarrollo e Infraestructura",
+      "services.1.item0.title": "Web y Apps",
+      "services.1.item0.desc": "Landing pages, apps para eventos, integración QR.",
+      "services.1.item1.title": "Técnico / In Situ",
+      "services.1.item1.desc": "Configuración de equipos, gestión AV, pruebas QA.",
+      "services.2.category": "Gestión de Contenidos y Redes",
+      "services.2.item0.title": "Flujo Social",
+      "services.2.item0.desc": "Publicación, supervisión, edición completa.",
+      "services.2.item1.title": "Soporte y Viajes",
+      "services.2.item1.desc": "Diagnósticos, pruebas, soporte in situ.",
+      "services.3.category": "Logística y Soporte de Eventos",
+      "services.3.item0.title": "Planificación",
+      "services.3.item0.desc": "Gestión visual, ubicación de pantallas, soporte AV.",
+      "services.3.item1.title": "Coordinación en Vivo",
+      "services.3.item1.desc": "Contenido en vivo, coordinación digital, apps.",
+      "services.4.category": "Habilidades Opcionales",
+      "services.4.item0.title": "Herramientas Especializadas",
+      "services.4.item0.desc": "Email marketing, streaming en vivo, automatización.",
+      "about.lead": "Maurinex es un socio integral para la planificación de eventos y la ejecución digital. Nos especializamos en la coordinación logística de eventos, asegurando que cada elemento técnico y visual funcione a la perfección, desde la instalación de audio/video hasta la gestión de equipos in situ. Además, ofrecemos soluciones web personalizadas, incluidas landing pages, aplicaciones interactivas e integraciones digitales para mejorar la experiencia del participante. Nuestro objetivo es combinar creatividad y tecnología para ofrecer experiencias fluidas y profesionales, simplificando proyectos complejos para nuestros clientes.",
+      "auth.login_title": "Portal del Planificador",
+      "auth.signup_title": "Crear Cuenta",
+      "auth.email_label": "Correo electrónico",
+      "auth.password_label": "Contraseña",
+      "auth.username_label": "Nombre de usuario",
+      "auth.login_btn": "Iniciar sesión",
+      "auth.signup_btn": "Crear Cuenta",
+      "auth.no_account": "¿No tienes una cuenta",
+      "auth.have_account": "¿Ya tienes una cuenta",
+      "auth.signup_link": "Regístrate",
+      "auth.login_link": "Inicia sesión",
+      "auth.email_placeholder": "tu @email.com",
+      "auth.username_placeholder": "juanperez",
+      "auth.account_aria": "Configuración de la cuenta",
+      "auth.back_to_home": "← Volver al Inicio",
+      "contact.send": "Transmitir",
+      "home.cta": "Obtener Servicios Maur",
+      "social.hub_lead": "Explora como Maurinex opera en estrategia, ejecucion y soporte.",
+      "inbox.search_placeholder": "Buscar operadores...",
+      "inbox.filters_aria": "Filtros de bandeja",
+      "inbox.tab_inbox": "Bandeja",
+      "inbox.tab_contracts": "Contratos",
+      "inbox.section_inbox": "Bandeja",
+      "inbox.operator": "Operador",
+      "inbox.status_online": "En linea",
+      "inbox.message_placeholder": "Mensaje...",
+      "common.send": "Enviar",
+      "account.command_center": "Centro de Mando",
+      "account.my_studio_profile": "Mi Perfil Studio",
+      "account.settings_identity": "Configuracion e Identidad",
+      "account.streamer_portal": "Portal Streamer",
+      "account.hoster_portal": "Portal Hoster",
+      "common.coming_soon": "Proximamente",
+      "account.welcome": "Bienvenido",
+      "account.access_dashboard": "Accede a tu panel",
+      "account.create_account": "Crea una cuenta nueva",
+      "account.select_language": "Seleccionar idioma",
+      "account.terminate_session": "Cerrar sesion",
+      "inbox.view_aria": "Ver bandeja",
+      "inbox.desktop_aria": "Bandeja de escritorio",
+      "inbox.desktop_header": "Bandeja",
+      "inbox.desktop_filters_aria": "Filtros de bandeja de escritorio",
+      "inbox.syncing": "Sincronizando...",
+      "inbox.back_to_inbox": "Volver a bandeja",
+      "inbox.thread": "Hilo",
+      "inbox.select_conversation": "Selecciona una conversacion",
+      "inbox.type_message_placeholder": "Escribe un mensaje...",
+      "inbox.no_messages": "Aun no hay mensajes",
+      "inbox.no_contract_threads": "Sin hilos de contratos",
+      "inbox.no_inbox_activity": "Sin actividad en bandeja",
+      "inbox.session_unavailable": "Sesion no disponible. Reconecta.",
+      "inbox.unable_load_inbox": "No se pudo cargar la bandeja",
+      "inbox.login_to_view": "Inicia sesion para ver la bandeja",
+      "inbox.loading_thread": "Cargando hilo...",
+      "inbox.unable_load_thread": "No se pudo cargar el hilo",
+      "message.error_title": "Error de mensaje",
+      "message.unable_send": "No se pudo enviar el mensaje.",
+      "nav.menu_aria": "Menú"
+    },
+    "fr": {
+      "nav.home": "Accueil",
+      "nav.brand": "Maurinex",
+      "nav.services": "Services",
+      "nav.about": "Assistance Sociale",
+      "nav.contact": "Contact",
+      "about.title": "Assistance Sociale",
+      "contact.title": "Contactez-nous",
+      "h1.top": "__________________________",
+      "main.brand_html": "<span class='gold'>M</span><span class='red'>A</span><span class='gold'>U</span><span class='gold'>R</span><span class='red'>I</span><span class='gold'>N</span><span class='gold'>E</span><span class='gold'>X</span>",
+      "main.lead": "Des services qui reflètent",
+      "contact.lead": "Nous sommes disponibles par e-mail et WhatsApp — nous répondons généralement sous 24 heures.",
+      "contact.connect_btn": "Se connecter",
+      "detail.title.creative": "Création & Identité — Détails",
+      "detail.title.dev": "Développement & Infrastructure — Détails",
+      "detail.title.content": "Gestion de Contenu — Détails",
+      "detail.title.event": "Logistique & Support Événementiel — Détails",
+      "detail.title.optional": "Compétences Optionnelles — Détails",
+      "close": "Retour",
+      "close.aria": "Retour (fermer les détails)",
+      "contact.name_label": "Nom",
+      "contact.email_label": "E-mail",
+      "contact.message_label": "Description du Projet",
+      "contact.whatsapp_label": "WhatsApp",
+      "contact.email": "maurinex.contact@gmail.com",
+      "contact.whatsapp": "+506 46056792",
+      "contact.facebook": "Facebook",
+      "contact.instagram": "Instagram",
+      "services.0.category": "Création & Identité",
+      "services.0.item0.title": "Production Numérique",
+      "services.0.item0.desc": "Production vidéo, templates sociaux, storyboarding.",
+      "services.0.item1.title": "Design Graphique",
+      "services.0.item1.desc": "Logos, flyers, packs identité visuelle.",
+      "services.1.category": "Développement & Infrastructure",
+      "services.1.item0.title": "Web & Apps",
+      "services.1.item0.desc": "Landing pages, apps événements, intégration QR.",
+      "services.1.item1.title": "Technique / Sur Site",
+      "services.1.item1.desc": "Config appareils, gestion AV, tests QA.",
+      "services.2.category": "Gestion de Contenu & Social",
+      "services.2.item0.title": "Pipeline Social",
+      "services.2.item0.desc": "Publication, supervision, montage complet.",
+      "services.2.item1.title": "Support & Déplacement",
+      "services.2.item1.desc": "Diagnostics, tests, support sur site.",
+      "services.3.category": "Logistique & Support Événementiel",
+      "services.3.item0.title": "Planification",
+      "services.3.item0.desc": "Gestion visuelle, placement écrans, support AV.",
+      "services.3.item1.title": "Coordination Live",
+      "services.3.item1.desc": "Contenu live, coordination digitale, apps.",
+      "services.4.category": "Compétences Optionnelles",
+      "services.4.item0.title": "Outils Spécialisés",
+      "services.4.item0.desc": "Email marketing, live streaming, automatisation.",
+      "about.lead": "Maurinex est un partenaire complet pour la planification d'événements et l'exécution numérique. Nous nous spécialisons dans la coordination logistique, garantissant que chaque élément technique et visuel fonctionne parfaitement, de l'installation audio/vidéo à la gestion des équipements sur site. Au-delà de l'événement, nous proposons des solutions web sur mesure, notamment des landing pages, des applications interactives et des intégrations numériques pour améliorer l'expérience des participants. Notre objectif est de fusionner créativité et technologie pour offrir des expériences fluides et professionnelles, simplifiant ainsi les projets complexes de nos clients.",
+      "auth.login_title": "Portail du Planificateur",
+      "auth.signup_title": "Créer un compte",
+      "auth.email_label": "E-mail",
+      "auth.password_label": "Mot de passe",
+      "auth.username_label": "Nom d'utilisateur",
+      "auth.login_btn": "Se connecter",
+      "auth.signup_btn": "Créer un compte",
+      "auth.no_account": "Vous n'avez pas de compte ",
+      "auth.have_account": "Vous avez déjà un compte ",
+      "auth.signup_link": "S'inscrire",
+      "auth.login_link": "Se connecter",
+      "auth.email_placeholder": "votre @email.com",
+      "auth.username_placeholder": "jeandupont",
+      "auth.account_aria": "Paramètres du compte",
+      "auth.back_to_home": "← Retour à l'accueil",
+      "contact.send": "Transmettre",
+      "home.cta": "Obtenir Services Maur",
+      "social.hub_lead": "Decouvrez comment Maurinex opere entre strategie, execution et support.",
+      "inbox.search_placeholder": "Rechercher des operateurs...",
+      "inbox.filters_aria": "Filtres de boite",
+      "inbox.tab_inbox": "Boite",
+      "inbox.tab_contracts": "Contrats",
+      "inbox.section_inbox": "Boite",
+      "inbox.operator": "Operateur",
+      "inbox.status_online": "En ligne",
+      "inbox.message_placeholder": "Message...",
+      "common.send": "Envoyer",
+      "account.command_center": "Centre de Commande",
+      "account.my_studio_profile": "Mon Profil Studio",
+      "account.settings_identity": "Parametres et Identite",
+      "account.streamer_portal": "Portail Streamer",
+      "account.hoster_portal": "Portail Hoster",
+      "common.coming_soon": "Bientot disponible",
+      "account.welcome": "Bienvenue",
+      "account.access_dashboard": "Accedez a votre tableau de bord",
+      "account.create_account": "Creer un nouveau compte",
+      "account.select_language": "Choisir la langue",
+      "account.terminate_session": "Terminer la session",
+      "inbox.view_aria": "Voir la boite",
+      "inbox.desktop_aria": "Boite de reception desktop",
+      "inbox.desktop_header": "Boite",
+      "inbox.desktop_filters_aria": "Filtres de boite desktop",
+      "inbox.syncing": "Synchronisation...",
+      "inbox.back_to_inbox": "Retour a la boite",
+      "inbox.thread": "Fil",
+      "inbox.select_conversation": "Selectionnez une conversation",
+      "inbox.type_message_placeholder": "Tapez un message...",
+      "inbox.no_messages": "Pas encore de messages",
+      "inbox.no_contract_threads": "Aucun fil de contrat",
+      "inbox.no_inbox_activity": "Aucune activite de boite",
+      "inbox.session_unavailable": "Session indisponible. Reconnectez-vous.",
+      "inbox.unable_load_inbox": "Impossible de charger la boite",
+      "inbox.login_to_view": "Connectez-vous pour voir la boite",
+      "inbox.loading_thread": "Chargement du fil...",
+      "inbox.unable_load_thread": "Impossible de charger le fil",
+      "message.error_title": "Erreur de message",
+      "message.unable_send": "Impossible d'envoyer le message.",
+      "nav.menu_aria": "Menu"
+    }
+  },
+  "serviceDetails": {
+    "en": [
+      {
+        "category_title": "STREAMING BUNDLE",
+        "title": "STREAMING BUNDLE",
+        "icon": "📡",
+        "services": [
+          {
+            "icon": "🎙️",
+            "h3": "Solo Stream",
+            "subtitle": "One person, one setup, go live",
+            "summary": "We evaluate your existing setup and configure a complete streaming pipeline — one seamless workflow, live across all platforms.",
+            "badge": "Solo Creator",
+            "description": "You've got the gear. I come in, assess everything, wire it all together and leave you with one button — hit stream, you're live everywhere. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Gear assessment and setup evaluation",
+              "OBS installation and configuration",
+              "Camera and audio signal calibration",
+              "Live platform connection (YouTube, Twitch, Facebook, etc.)",
+              "Full signal routing — mic, cam, audio, PC all working together"
+            ],
+            "priceRanges": [
+              "$140 - $180"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🎚️",
+            "h3": "Full Broadcast",
+            "subtitle": "Full show infrastructure for 2+ creators",
+            "summary": "We architect a full multi-person broadcast infrastructure, integrating Overlord for automated recording and delivering a branded PDF documentation of the entire setup.",
+            "badge": "Pro Setup",
+            "description": "Everything in Solo Stream, built out for a full crew. Multiple people, multiple inputs, one seamless show — plus Overlord and a branded PDF so you know exactly what was built and how to grow. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Everything in Solo Stream",
+              "Multi-camera and microphone routing",
+              "Co-host signal configuration",
+              "Scene design and switching logic",
+              "Overlord integration — automated recording, file renaming, organized by name, date and time",
+              "Branded PDF — full setup documentation + tips to level up your show"
+            ],
+            "priceRanges": [
+              "$300 - $350"
+            ],
+            "_is_new": true
+          }
+        ],
+        "subtitle": "Hardware Inspection & Hardware Report",
+        "description": "Services are based on the client's existing equipment. No hardware is sold or included."
+      },
+      {
+        "category_title": "Video Editing Bundle ",
+        "icon": "🎬",
+        "services": [
+          {
+            "icon": "🎞️",
+            "h3": "Starter Pack",
+            "subtitle": "Clean edit for straightforward content",
+            "summary": "We transform raw footage into a clean, polished deliverable — structured, color graded and ready for professional publication.",
+            "badge": "Starter",
+            "description": "Talking head, interview, podcast clip or basic recap — I take your raw footage and deliver a clean, polished edit ready to publish. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Footage selection and organization",
+              "Single camera edit",
+              "Color grading and correction",
+              "Audio cleanup and leveling",
+              "Basic titles and lower thirds",
+              "Single format export (16:9)"
+            ],
+            "priceRanges": [
+              "$150 - $400"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🎇",
+            "h3": "Premium Pack",
+            "subtitle": "Full production for brand-facing content",
+            "summary": "We produce high-impact visual content with advanced motion graphics, multi-format delivery and dynamic sound design engineered for maximum audience retention.",
+            "badge": "Premium",
+            "description": "Promos, events, hype videos — anything that needs to hit hard. Multi-cam, custom graphics, every format you need to deploy everywhere. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Everything in Starter Pack",
+              "Multi-camera synchronization",
+              "Custom motion graphics and animated elements",
+              "Advanced sound design and SFX",
+              "Multi-format export (16:9, 9:16, 1:1)",
+              "Pacing and retention optimization",
+              "Branded PDF — full project breakdown + delivery notes"
+            ],
+            "priceRanges": [
+              "$250 - $900"
+            ],
+            "_is_new": true
+          }
+        ],
+        "title": "Video Editing Bundle",
+        "subtitle": "Video production",
+        "description": "Strategic video architecture designed to transform raw capture into professional-grade assets. Whether utilizing the Essential tier for high-clarity corporate assembly or the Dynamic tier for narrative-driven social growth, we provide the technical framework to ensure your message achieves maximum impact across all digital platforms."
+      },
+      {
+        "category_title": "IDENTITY SUITE ",
+        "title": "IDENTITY SUITE",
+        "icon": "💎",
+        "subtitle": "Essential branding assets",
+        "services": [
+          {
+            "icon": "🖋️",
+            "h3": "Starter Pack",
+            "subtitle": "Your brand built and handed to you",
+            "summary": "We build a complete foundational brand identity — from naming to logo, color palette and social media presence, ready for professional deployment.",
+            "badge": "Starter",
+            "description": "You come with an idea, you leave with a brand. Name, logo, colors, typography and your social pages — everything you need to exist professionally. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Brand name options tailored to your vision",
+              "Logo design + variants",
+              "Color palette (HEX/RGB/CMYK)",
+              "Typography selection and hierarchy",
+              "Instagram, TikTok, Facebook — created and linked to your email & WhatsApp"
+            ],
+            "priceRanges": [
+              "$35 - $120"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🔱",
+            "h3": "Premium Pack",
+            "subtitle": "Your brand built, set up and wired together",
+            "summary": "We deliver a fully wired brand ecosystem — extended platform setup, automated communications and multi-format visual assets across all channels.",
+            "badge": "Premium",
+            "description": "Everything in Starter, plus Maurinex comes in for the nitty gritty — your full platform presence set up, auto DMs configured and a banner template in every format ready to deploy. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Everything in Starter Pack",
+              "YouTube, Twitch, Twitter/X — created and linked to your email & WhatsApp",
+              "Auto DMs configured across all platforms",
+              "Banner template — all formats (16:9, 9:16, 1:1)",
+              "Branded PDF — full brand breakdown and usage guide"
+            ],
+            "priceRanges": [
+              "$300 - $900"
+            ],
+            "_is_new": true
+          }
+        ],
+        "description": "This tier focuses on the absolute essentials of your brand. We design a versatile logo suite, select a professional color palette, and define your typography. It’s designed for new projects that need a high-quality visual starting point without the complexity of a full-scale corporate guideline."
+      },
+      {
+        "category_title": "WEB PACKS",
+        "title": "WEB PACKS",
+        "icon": "🌐",
+        "services": [
+          {
+            "icon": "🚀",
+            "h3": "Starter Pack",
+            "subtitle": "Clean static presence, ready to launch",
+            "summary": "We develop a fast, clean and responsive web presence — professionally designed for discoverability and client engagement.",
+            "badge": "Starter",
+            "description": "You need to exist online professionally. I build you a fast, clean, responsive site — people can find you, see what you do and reach out. Simple as that. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Static landing page",
+              "Mobile-responsive design",
+              "Clean UI/UX",
+              "Contact integration",
+              "Lightweight backend"
+            ],
+            "priceRanges": [
+              "$250 - $400"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🏢",
+            "h3": "Premium Pack",
+            "subtitle": "Full business-grade web infrastructure",
+            "summary": "We engineer a full business-grade web platform with user authentication, dynamic content management and integrated payment infrastructure.",
+            "badge": "Premium",
+            "description": "Beyond a presence — a platform. Auth, storage, dynamic content, store. Built for businesses that need their site to actually do something. Final quote after discovery.",
+            "features": [
+              "Everything in Starter Pack",
+              "User account creation and authentication",
+              "Data storage and dynamic content",
+              "Business-grade UI/UX",
+              "Merch/product store and payment processing",
+              "Technical PDF — full project breakdown and handoff guide"
+            ],
+            "priceRanges": [
+              "$800 - $2500"
+            ],
+            "_is_new": true
+          }
+        ],
+        "subtitle": "Digital presence and business-grade web infrastructure",
+        "description": "From clean static presence to full business platforms. Starter gets you online professionally, Premium builds you a site that actually does something — auth, storage, store and more. Final price determined after discovery."
+      },
+      {
+        "category_title": "TECHNICAL & AV",
+        "title": "TECHNICAL & AV",
+        "icon": "⚡",
+        "subtitle": "Pre-event planning + full day-of execution",
+        "description": "You focus on the experience, I make sure the tech doesn't ruin it. From pre-event coordination to day-of execution — audio, visuals and communications handled start to finish.",
+        "services": [
+          {
+            "icon": "🎛️",
+            "h3": "Event Tech & AV",
+            "subtitle": "Pre-event planning + full day-of execution",
+            "summary": "We manage the complete technical lifecycle of your event — from pre-event coordination and planning to on-site audio, visual and communications execution.",
+            "badge": "Premium",
+            "description": "You focus on the experience, I make sure the tech doesn't ruin it. I coordinate with everyone involved before the event and I'm there on the day — audio, visuals, communications running smooth from start to finish. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Full event technical assessment",
+              "Audio and visual needs evaluation",
+              "Venue and equipment coordination",
+              "File format and screen size verification",
+              "Complete technical runsheet built before event day",
+              "On-site audio and visual direction",
+              "Live signal routing and content switching",
+              "Real-time technical troubleshooting",
+              "Post-event PDF — full setup breakdown and recommendations for next time"
+            ],
+            "priceRanges": [
+              "$300 - $450"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "TECH SUPPORT & OPTIMIZATION",
+        "title": "TECH SUPPORT & OPTIMIZATION",
+        "icon": "⚙️",
+        "subtitle": "Hardware assessment + software optimization, all in one",
+        "description": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of.",
+        "services": [
+          {
+            "icon": "🧪",
+            "h3": "Full System Checkup",
+            "subtitle": "Hardware assessment + software optimization, all in one",
+            "summary": "We conduct a comprehensive hardware and software assessment, optimizing system performance and delivering a full diagnostic report with actionable recommendations.",
+            "badge": "Premium",
+            "description": "Your PC isn't slow — you just don't know what gear you're in. I come in, assess everything, fix what I can and report what needs attention so you know exactly what your machine is capable of. Pricing varies by scope; final quote after discovery.",
+            "features": [
+              "Hardware health assessment — CPU, RAM, GPU, battery, storage",
+              "Driver and Windows updates",
+              "Bloatware removal and app cleanup",
+              "Right apps installed for your workflow",
+              "Browser and software optimization",
+              "Quality of life improvements",
+              "Branded PDF — full hardware report + software changes made + recommendations",
+              "1 free remote follow-up session included — additional support available on request"
+            ],
+            "priceRanges": [
+              "$100 - $200"
+            ],
+            "_is_new": true
+          }
+        ]
+      }
+    ],
+    "es": [
+      {
+        "category_title": "PAQUETE DE STREAMING",
+        "title": "PAQUETE DE STREAMING",
+        "icon": "📡",
+        "subtitle": "Inspección de hardware y reporte",
+        "description": "Los servicios se basan en el equipo existente del cliente. No se vende ni se incluye hardware.",
+        "services": [
+          {
+            "icon": "🎙️",
+            "h3": "Starter Pack",
+            "subtitle": "Una persona, un setup, en vivo",
+            "summary": "Evaluamos tu configuración actual y montamos un pipeline de streaming completo — un flujo único y sin fricción, en vivo en todas las plataformas.",
+            "badge": "Starter",
+            "description": "Tienes el equipo. Yo entro, evalúo todo, lo conecto y te dejo con un solo botón — presiona transmitir y estás en vivo en todas partes. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Evaluación y configuración del equipo",
+              "Instalación y configuración de OBS",
+              "Calibración de cámara y audio",
+              "Conexión a plataformas en vivo (YouTube, Twitch, Facebook, etc.)",
+              "Enrutamiento completo de señal — micrófono, cámara, audio y PC conectados"
+            ],
+            "priceRanges": [
+              "$140 - $180"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🎚️",
+            "h3": "Premium Pack",
+            "subtitle": "Infraestructura completa para 2 o más personas",
+            "summary": "Diseñamos una infraestructura de broadcast completa para múltiples personas, integrando Overlord para grabación automatizada y entregando un PDF de marca con la documentación integral de la configuración.",
+            "badge": "Premium",
+            "description": "Todo lo del Starter Pack, expandido para un equipo completo. Múltiples personas, múltiples entradas, un show sin interrupciones — más Overlord y un PDF con todo lo que se construyó. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Todo lo del Starter Pack",
+              "Enrutamiento de múltiples cámaras y micrófonos",
+              "Configuración de señal para co-anfitriones",
+              "Diseño de escenas y lógica de transición",
+              "Integración de Overlord — grabación automática, renombrado de archivos, organizado por nombre, fecha y hora",
+              "PDF con marca — documentación completa del setup + consejos para mejorar tu show"
+            ],
+            "priceRanges": [
+              "$300 - $350"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "PAQUETE DE EDICIÓN DE VIDEO",
+        "title": "PAQUETE DE EDICIÓN DE VIDEO",
+        "icon": "🎬",
+        "subtitle": "Producción de video",
+        "description": "Arquitectura de video estratégica diseñada para transformar capturas brutas en activos de nivel profesional.",
+        "services": [
+          {
+            "icon": "🎞️",
+            "h3": "Starter Pack",
+            "subtitle": "Edición limpia para contenido directo",
+            "summary": "Transformamos metraje en bruto en una pieza limpia y pulida — estructurada, con color grading y lista para publicación profesional.",
+            "badge": "Starter",
+            "description": "Talking head, entrevista, clip de podcast o resumen básico — tomo tu metraje en bruto y entrego una edición limpia y pulida lista para publicar. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Selección y organización de metraje",
+              "Edición de cámara única",
+              "Corrección y gradación de color",
+              "Limpieza y nivelación de audio",
+              "Títulos básicos y lower thirds",
+              "Exportación en un formato (16:9)"
+            ],
+            "priceRanges": [
+              "$150 - $400"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🎇",
+            "h3": "Premium Pack",
+            "subtitle": "Producción completa para contenido de marca",
+            "summary": "Producimos contenido visual de alto impacto con motion graphics avanzados, entrega en múltiples formatos y diseño sonoro dinámico optimizado para máxima retención de audiencia.",
+            "badge": "Premium",
+            "description": "Promos, eventos, videos de hype — todo lo que necesita impactar. Multi-cámara, gráficos personalizados, todos los formatos para distribuir en todas partes. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Todo lo del Starter Pack",
+              "Sincronización multi-cámara",
+              "Motion graphics y elementos animados personalizados",
+              "Diseño de sonido avanzado y SFX",
+              "Exportación multi-formato (16:9, 9:16, 1:1)",
+              "Optimización de ritmo y retención de audiencia",
+              "PDF con marca — desglose completo del proyecto y notas de entrega"
+            ],
+            "priceRanges": [
+              "$250 - $900"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "SUITE DE IDENTIDAD",
+        "title": "SUITE DE IDENTIDAD",
+        "icon": "💎",
+        "subtitle": "Construcción de marca esencial",
+        "description": "No solo un logo — una marca completa. Desde el nombre hasta tus redes sociales, construimos tu identidad desde cero.",
+        "services": [
+          {
+            "icon": "🖋️",
+            "h3": "Starter Pack",
+            "subtitle": "Tu marca construida y entregada",
+            "summary": "Construimos una identidad de marca fundacional completa — desde naming hasta logo, paleta de color y presencia en redes sociales, lista para despliegue profesional.",
+            "badge": "Starter",
+            "description": "Llegas con una idea, te vas con una marca. Nombre, logo, colores, tipografía y tus páginas sociales — todo lo que necesitas para existir profesionalmente. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Opciones de nombre de marca según tu visión",
+              "Diseño de logo + variantes",
+              "Paleta de colores (HEX/RGB/CMYK)",
+              "Selección tipográfica y jerarquía",
+              "Instagram, TikTok, Facebook — creados y vinculados a tu email y WhatsApp"
+            ],
+            "priceRanges": [
+              "$35 - $120"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🔱",
+            "h3": "Premium Pack",
+            "subtitle": "Tu marca construida, configurada y conectada",
+            "summary": "Entregamos un ecosistema de marca totalmente integrado — expansión de presencia en plataformas, comunicaciones automatizadas y activos visuales en múltiples formatos para todos los canales.",
+            "badge": "Premium",
+            "description": "Todo lo del Starter, más Maurinex entra a los detalles — presencia completa en plataformas, DMs automáticos configurados y plantilla de banner en todos los formatos. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Todo lo del Starter Pack",
+              "YouTube, Twitch, Twitter/X — creados y vinculados a tu email y WhatsApp",
+              "DMs automáticos configurados en todas las plataformas",
+              "Plantilla de banner — todos los formatos (16:9, 9:16, 1:1)",
+              "PDF con marca — desglose completo de marca y guía de uso"
+            ],
+            "priceRanges": [
+              "$300 - $900"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "PAQUETES WEB",
+        "title": "PAQUETES WEB",
+        "icon": "🌐",
+        "subtitle": "Presencia digital e infraestructura web de nivel empresarial",
+        "description": "Desde una presencia estática limpia hasta plataformas empresariales completas. El Starter te pone en línea profesionalmente, el Premium construye un sitio que realmente hace algo — autenticación, almacenamiento, tienda y más.",
+        "services": [
+          {
+            "icon": "🚀",
+            "h3": "Starter Pack",
+            "subtitle": "Presencia estática limpia, lista para lanzar",
+            "summary": "Desarrollamos una presencia web rápida, limpia y responsive — diseñada profesionalmente para descubrimiento y captación de clientes.",
+            "badge": "Starter",
+            "description": "Necesitas existir en línea de forma profesional. Te construyo un sitio rápido, limpio y responsive — la gente puede encontrarte, ver lo que haces y contactarte. Así de simple. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Landing page estática",
+              "Diseño responsive para móvil",
+              "UI/UX limpio",
+              "Integración de contacto",
+              "Backend ligero"
+            ],
+            "priceRanges": [
+              "$250 - $400"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🏢",
+            "h3": "Premium Pack",
+            "subtitle": "Infraestructura web de nivel empresarial completa",
+            "summary": "Desarrollamos una plataforma web completa de nivel empresarial con autenticación de usuarios, gestión dinámica de contenido e infraestructura de pagos integrada.",
+            "badge": "Premium",
+            "description": "Más allá de una presencia — una plataforma. Autenticación, almacenamiento, contenido dinámico, tienda. Construido para negocios que necesitan que su sitio realmente haga algo. Cotización final tras el análisis.",
+            "features": [
+              "Todo lo del Starter Pack",
+              "Creación de cuentas de usuario y autenticación",
+              "Almacenamiento de datos y contenido dinámico",
+              "UI/UX de nivel empresarial",
+              "Tienda de productos y procesamiento de pagos",
+              "PDF técnico — desglose completo del proyecto y guía de entrega"
+            ],
+            "priceRanges": [
+              "$800 - $2500"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "TÉCNICO & AV",
+        "title": "TÉCNICO & AV",
+        "icon": "⚡",
+        "subtitle": "Planificación previa al evento + ejecución completa el día",
+        "description": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Desde la coordinación previa hasta la ejecución en vivo — audio, visuales y comunicaciones manejados de principio a fin.",
+        "services": [
+          {
+            "icon": "🎛️",
+            "h3": "Event Tech & AV",
+            "subtitle": "Planificación previa al evento + ejecución completa el día",
+            "summary": "Gestionamos el ciclo técnico completo de tu evento — desde coordinación y planificación previa hasta ejecución en sitio de audio, video y comunicaciones.",
+            "badge": "Premium",
+            "description": "Tú te enfocas en la experiencia, yo me aseguro de que la tecnología no la arruine. Coordino con todos antes del evento y estoy ahí el día — audio, visuales y comunicaciones funcionando sin problemas de principio a fin. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Evaluación técnica completa del evento",
+              "Evaluación de necesidades de audio y visuales",
+              "Coordinación de venue y equipo",
+              "Verificación de formatos de archivo y tamaños de pantalla",
+              "Runsheet técnico completo construido antes del día del evento",
+              "Dirección de audio y visuales en sitio",
+              "Enrutamiento de señal en vivo y cambio de contenido",
+              "Solución de problemas técnicos en tiempo real",
+              "PDF post-evento — desglose completo del setup y recomendaciones para la próxima vez"
+            ],
+            "priceRanges": [
+              "$300 - $450"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "SOPORTE TÉCNICO & OPTIMIZACIÓN",
+        "title": "SOPORTE TÉCNICO & OPTIMIZACIÓN",
+        "icon": "⚙️",
+        "subtitle": "Evaluación de hardware + optimización de software, todo en uno",
+        "description": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina.",
+        "services": [
+          {
+            "icon": "🧪",
+            "h3": "Full System Checkup",
+            "subtitle": "Evaluación de hardware + optimización de software, todo en uno",
+            "summary": "Realizamos una evaluación integral de hardware y software, optimizamos el rendimiento del sistema y entregamos un informe diagnóstico completo con recomendaciones accionables.",
+            "badge": "Premium",
+            "description": "Tu PC no es lenta — solo no sabes en qué marcha estás. Entro, evalúo todo, arreglo lo que puedo y reporto lo que necesita atención para que sepas exactamente de qué es capaz tu máquina. El precio varía según el alcance; cotización final tras el análisis.",
+            "features": [
+              "Evaluación de salud del hardware — CPU, RAM, GPU, batería, almacenamiento",
+              "Actualización de drivers y Windows",
+              "Eliminación de bloatware y limpieza de apps",
+              "Apps correctas instaladas para tu flujo de trabajo",
+              "Optimización de navegador y software",
+              "Mejoras de calidad de vida",
+              "PDF con marca — reporte completo de hardware + cambios de software realizados + recomendaciones",
+              "1 sesión de soporte remoto gratuita incluida — soporte adicional disponible bajo petición"
+            ],
+            "priceRanges": [
+              "$100 - $200"
+            ],
+            "_is_new": true
+          }
+        ]
+      }
+    ],
+    "fr": [
+      {
+        "category_title": "PACK STREAMING",
+        "title": "PACK STREAMING",
+        "icon": "📡",
+        "subtitle": "Inspection du matériel et rapport",
+        "description": "Les services sont basés sur l'équipement existant du client. Aucun matériel n'est vendu ou inclus.",
+        "services": [
+          {
+            "icon": "🎙️",
+            "h3": "Starter Pack",
+            "subtitle": "Une personne, un setup, en direct",
+            "summary": "Nous évaluons votre configuration existante et mettons en place un pipeline de streaming complet — un workflow unique et fluide, en direct sur toutes les plateformes.",
+            "badge": "Starter",
+            "description": "Tu as le matériel. J'arrive, j'évalue tout, je connecte tout et je te laisse avec un seul bouton — appuie sur diffuser et tu es en direct partout. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Évaluation et configuration du matériel",
+              "Installation et configuration d'OBS",
+              "Calibration caméra et audio",
+              "Connexion aux plateformes en direct (YouTube, Twitch, Facebook, etc.)",
+              "Routage complet du signal — micro, caméra, audio et PC connectés"
+            ],
+            "priceRanges": [
+              "$140 - $180"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🎚️",
+            "h3": "Premium Pack",
+            "subtitle": "Infrastructure complète pour 2 personnes ou plus",
+            "summary": "Nous concevons une infrastructure de diffusion complète pour plusieurs intervenants, en intégrant Overlord pour l'enregistrement automatisé et en livrant une documentation PDF de marque de l'ensemble du setup.",
+            "badge": "Premium",
+            "description": "Tout du Starter Pack, étendu pour une équipe complète. Plusieurs personnes, plusieurs entrées, un show sans interruption — plus Overlord et un PDF de tout ce qui a été construit. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Tout du Starter Pack",
+              "Routage multi-caméras et multi-micros",
+              "Configuration du signal pour co-animateurs",
+              "Conception des scènes et logique de transition",
+              "Intégration Overlord — enregistrement automatique, renommage de fichiers, organisé par nom, date et heure",
+              "PDF brandé — documentation complète du setup + conseils pour améliorer ton show"
+            ],
+            "priceRanges": [
+              "$300 - $350"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "PACK MONTAGE VIDÉO",
+        "title": "PACK MONTAGE VIDÉO",
+        "icon": "🎬",
+        "subtitle": "Production vidéo",
+        "description": "Architecture vidéo stratégique conçue pour transformer les captures brutes en assets de niveau professionnel.",
+        "services": [
+          {
+            "icon": "🎞️",
+            "h3": "Starter Pack",
+            "subtitle": "Montage propre pour contenu simple",
+            "summary": "Nous transformons des rushes bruts en un livrable propre et soigné — structuré, étalonné et prêt pour une publication professionnelle.",
+            "badge": "Starter",
+            "description": "Talking head, interview, clip de podcast ou récap de base — je prends tes rushes et je livre un montage propre et soigné prêt à publier. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Sélection et organisation des rushes",
+              "Montage caméra unique",
+              "Correction et étalonnage des couleurs",
+              "Nettoyage et nivellement audio",
+              "Titres basiques et lower thirds",
+              "Export dans un format (16:9)"
+            ],
+            "priceRanges": [
+              "$150 - $400"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🎇",
+            "h3": "Premium Pack",
+            "subtitle": "Production complète pour contenu de marque",
+            "summary": "Nous produisons des contenus visuels à fort impact avec motion design avancé, livraison multi-format et design sonore dynamique conçu pour maximiser la rétention d'audience.",
+            "badge": "Premium",
+            "description": "Promos, événements, vidéos hype — tout ce qui doit frapper fort. Multi-caméra, graphismes personnalisés, tous les formats pour déployer partout. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Tout du Starter Pack",
+              "Synchronisation multi-caméra",
+              "Motion graphics et éléments animés personnalisés",
+              "Sound design avancé et SFX",
+              "Export multi-format (16:9, 9:16, 1:1)",
+              "Optimisation du rythme et de la rétention d'audience",
+              "PDF brandé — débrief complet du projet et notes de livraison"
+            ],
+            "priceRanges": [
+              "$250 - $900"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "SUITE IDENTITÉ",
+        "title": "SUITE IDENTITÉ",
+        "icon": "💎",
+        "subtitle": "Construction de marque essentielle",
+        "description": "Pas juste un logo — une marque complète. Du nom jusqu'aux réseaux sociaux, on construit ton identité de zéro.",
+        "services": [
+          {
+            "icon": "🖋️",
+            "h3": "Starter Pack",
+            "subtitle": "Ta marque construite et livrée",
+            "summary": "Nous construisons une identité de marque fondatrice complète — du naming au logo, à la palette colorimétrique et à la présence sociale, prête pour un déploiement professionnel.",
+            "badge": "Starter",
+            "description": "Tu arrives avec une idée, tu repars avec une marque. Nom, logo, couleurs, typographie et tes pages sociales — tout ce qu'il faut pour exister professionnellement. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Options de nom de marque selon ta vision",
+              "Design de logo + variantes",
+              "Palette de couleurs (HEX/RGB/CMYK)",
+              "Sélection typographique et hiérarchie",
+              "Instagram, TikTok, Facebook — créés et liés à ton email et WhatsApp"
+            ],
+            "priceRanges": [
+              "$35 - $120"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🔱",
+            "h3": "Premium Pack",
+            "subtitle": "Ta marque construite, configurée et connectée",
+            "summary": "Nous livrons un écosystème de marque entièrement connecté — extension de présence sur les plateformes, communications automatisées et assets visuels multi-formats sur tous les canaux.",
+            "badge": "Premium",
+            "description": "Tout du Starter, plus Maurinex entre dans les détails — présence complète sur les plateformes, DMs automatiques configurés et template de bannière dans tous les formats. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Tout du Starter Pack",
+              "YouTube, Twitch, Twitter/X — créés et liés à ton email et WhatsApp",
+              "DMs automatiques configurés sur toutes les plateformes",
+              "Template de bannière — tous les formats (16:9, 9:16, 1:1)",
+              "PDF brandé — débrief complet de la marque et guide d'utilisation"
+            ],
+            "priceRanges": [
+              "$300 - $900"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "PACKS WEB",
+        "title": "PACKS WEB",
+        "icon": "🌐",
+        "subtitle": "Présence digitale et infrastructure web professionnelle",
+        "description": "D'une présence statique propre à des plateformes business complètes. Le Starter te met en ligne professionnellement, le Premium construit un site qui fait vraiment quelque chose — auth, stockage, boutique et plus.",
+        "services": [
+          {
+            "icon": "🚀",
+            "h3": "Starter Pack",
+            "subtitle": "Présence statique propre, prête à lancer",
+            "summary": "Nous développons une présence web rapide, propre et responsive — conçue professionnellement pour la découvrabilité et l'engagement client.",
+            "badge": "Starter",
+            "description": "Tu as besoin d'exister en ligne professionnellement. Je te construis un site rapide, propre et responsive — les gens peuvent te trouver, voir ce que tu fais et te contacter. Simple comme ça. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Landing page statique",
+              "Design responsive mobile",
+              "UI/UX propre",
+              "Intégration de contact",
+              "Backend léger"
+            ],
+            "priceRanges": [
+              "$250 - $400"
+            ],
+            "_is_new": true
+          },
+          {
+            "icon": "🏢",
+            "h3": "Premium Pack",
+            "subtitle": "Infrastructure web complète niveau business",
+            "summary": "Nous développons une plateforme web complète de niveau business avec authentification utilisateur, gestion de contenu dynamique et infrastructure de paiement intégrée.",
+            "badge": "Premium",
+            "description": "Au-delà d'une présence — une plateforme. Auth, stockage, contenu dynamique, boutique. Construit pour les business qui ont besoin que leur site fasse vraiment quelque chose. Devis final après découverte.",
+            "features": [
+              "Tout du Starter Pack",
+              "Création de comptes utilisateurs et authentification",
+              "Stockage de données et contenu dynamique",
+              "UI/UX niveau business",
+              "Boutique produits et traitement des paiements",
+              "PDF technique — débrief complet du projet et guide de livraison"
+            ],
+            "priceRanges": [
+              "$800 - $2500"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "TECHNIQUE & AV",
+        "title": "TECHNIQUE & AV",
+        "icon": "⚡",
+        "subtitle": "Planification pré-événement + exécution complète le jour J",
+        "description": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. De la coordination préalable à l'exécution en direct — audio, visuels et communications gérés du début à la fin.",
+        "services": [
+          {
+            "icon": "🎛️",
+            "h3": "Event Tech & AV",
+            "subtitle": "Planification pré-événement + exécution complète le jour J",
+            "summary": "Nous pilotons le cycle technique complet de votre événement — de la coordination et planification en amont à l'exécution sur site de l'audio, du visuel et des communications.",
+            "badge": "Premium",
+            "description": "Tu te concentres sur l'expérience, je m'assure que la tech ne la gâche pas. Je coordonne avec tout le monde avant l'événement et je suis là le jour J — audio, visuels et communications sans accroc du début à la fin. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Évaluation technique complète de l'événement",
+              "Évaluation des besoins audio et visuels",
+              "Coordination du lieu et du matériel",
+              "Vérification des formats de fichiers et tailles d'écran",
+              "Runsheet technique complet construit avant le jour J",
+              "Direction audio et visuelle sur site",
+              "Routage du signal en direct et changement de contenu",
+              "Résolution de problèmes techniques en temps réel",
+              "PDF post-événement — débrief complet du setup et recommandations pour la prochaine fois"
+            ],
+            "priceRanges": [
+              "$300 - $450"
+            ],
+            "_is_new": true
+          }
+        ]
+      },
+      {
+        "category_title": "SUPPORT TECHNIQUE & OPTIMISATION",
+        "title": "SUPPORT TECHNIQUE & OPTIMISATION",
+        "icon": "⚙️",
+        "subtitle": "Évaluation du matériel + optimisation logicielle, tout en un",
+        "description": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention pour que tu saches exactement de quoi ta machine est capable.",
+        "services": [
+          {
+            "icon": "🧪",
+            "h3": "Full System Checkup",
+            "subtitle": "Évaluation du matériel + optimisation logicielle, tout en un",
+            "summary": "Nous réalisons un audit complet matériel et logiciel, optimisons les performances système et livrons un rapport de diagnostic complet avec recommandations actionnables.",
+            "badge": "Premium",
+            "description": "Ton PC n'est pas lent — tu ne sais juste pas dans quelle vitesse tu es. J'arrive, j'évalue tout, je répare ce que je peux et je te rapporte ce qui a besoin d'attention. Le prix varie selon la portée ; devis final après découverte.",
+            "features": [
+              "Évaluation de la santé du matériel — CPU, RAM, GPU, batterie, stockage",
+              "Mise à jour des drivers et de Windows",
+              "Suppression des bloatwares et nettoyage des apps",
+              "Bonnes apps installées pour ton flux de travail",
+              "Optimisation du navigateur et des logiciels",
+              "Améliorations de qualité de vie",
+              "PDF brandé — rapport complet du matériel + changements logiciels effectués + recommandations",
+              "1 session de support à distance gratuite incluse — support supplémentaire disponible sur demande"
+            ],
+            "priceRanges": [
+              "$100 - $200"
+            ],
+            "_is_new": true
+          }
+        ]
+      }
+    ]
+  }
+}

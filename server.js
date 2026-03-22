@@ -9,16 +9,36 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Serve static files from the current directory
+// --- Static hosting (split systems) ---
+// Keep root-level files (favicon, robots.txt, sitemap.xml, etc.)
 app.use(express.static(__dirname));
+
+// Assets (service owns /assets; channels uses /core-assets)
+app.use('/assets', express.static(path.join(__dirname, 'systems', 'services', 'assets')));
+app.use('/core-assets', express.static(path.join(__dirname, 'systems', 'channels', 'assets')));
+
+// Service/portfolio system (public site)
+app.use(express.static(path.join(__dirname, 'systems', 'services')));
+app.use('/services', express.static(path.join(__dirname, 'systems', 'services', 'services')));
+app.use('/checkout', express.static(path.join(__dirname, 'systems', 'services', 'checkout')));
+app.use('/contact', express.static(path.join(__dirname, 'systems', 'services', 'contact')));
+app.use('/legal', express.static(path.join(__dirname, 'systems', 'services', 'legal')));
+app.use('/docs', express.static(path.join(__dirname, 'systems', 'services', 'docs')));
+
+// Channels/missions system (web app + roles)
+app.use('/social-assistance', express.static(path.join(__dirname, 'systems', 'channels', 'social-assistance')));
+app.use('/hoster', express.static(path.join(__dirname, 'systems', 'channels', 'social-assistance', 'Hoster')));
+app.use('/streamer', express.static(path.join(__dirname, 'systems', 'channels', 'social-assistance', 'Streamer')));
+app.use('/login', express.static(path.join(__dirname, 'systems', 'channels', 'login')));
+app.use('/profile', express.static(path.join(__dirname, 'systems', 'channels', 'profile')));
 
 // Serve the main HTML file
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'consolidated (concept).html'));
+  res.sendFile(path.join(__dirname, 'systems', 'services', 'index.html'));
 });
 
 app.get('/admin-proposals', (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin-proposals.html'));
+  res.sendFile(path.join(__dirname, 'systems', 'channels', 'admin-proposals.html'));
 });
 
 function runCmd(cmd, opts = {}) {

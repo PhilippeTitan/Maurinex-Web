@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Maurinex Planner - Login</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Maurinex" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Montserrat 100-900 & Playfair -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/core-assets/css/style.css">
+  <link rel="stylesheet" href="/core-assets/css/desktop-top-ui.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="page-login">
+  <div class="mobile-bottom-nav"></div>
+  <!-- GLOBAL Background Image -->
+  
+
+  
+  <picture>
+    <source media="(max-width: 1024px)" srcset="/core-assets/img/backgrounds/mobile/login-contact.webp">
+    <img id="aurumBgImage" src="/core-assets/img/backgrounds/login/main.jpg" alt="" loading="eager" decoding="async" aria-hidden="true">
+  </picture>
+  <canvas id="aurumCanvas" aria-hidden="true"></canvas>
+  <div class="floating-top-ui" aria-label="Top controls">
+    <div class="desktop-floating-left">
+      <button class="desktop-brand-lockup" onclick="window.location.href='/'" aria-label="Maurinex Home">
+        <img src="/core-assets/img/brand/logo.webp" class="desktop-brand-logo" alt="Maurinex Logo">
+        <span class="desktop-brand-text" data-i18n="nav.brand">Maurinex</span>
+      </button>
+    </div>
+
+    <div class="desktop-floating-right">
+      <div class="desktop-services-menu" id="desktopServicesMenu">
+        <a href="/services/" class="desktop-nav-link" data-i18n="nav.services">Services</a>
+        <div class="desktop-services-dropdown" id="desktopServicesDropdown" aria-label="Service quick links"></div>
+      </div>
+      <a href="/contact/" class="desktop-nav-link" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <div class="desktop-utility-menu" id="desktopUtilityMenu">
+      <button id="desktopMenuToggle" class="desktop-nav-link desktop-menu-trigger" aria-label="Open desktop menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+      <div class="desktop-utility-dropdown" id="desktopUtilityDropdown" aria-label="Desktop quick menu"></div>
+    </div>
+
+    <div class="floating-left-controls mobile-only-top">
+      <div class="support-selector" id="supportSelector">
+        <button id="supportToggle" aria-label="Contact" onclick="window.location.href='/contact/'">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="brand floating-brand mobile-only-top">
+      <img src="/core-assets/img/brand/logo.webp" class="mobile-header-logo" alt="Maurinex" onclick="window.location.href='/'">
+    </div>
+
+    <div class="floating-right-controls mobile-only-top">
+      <div class="account-selector" id="accountSelector">
+        <button id="accountToggle" aria-haspopup="true" aria-expanded="false" onclick="handleAccountNavigation(event)" aria-label="Account settings" data-i18n-aria-label="auth.account_aria">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="desktop-message-dock">
+    <div class="messages-selector desktop-messages-selector" id="messagesSelector">
+      <button id="messagesToggle" onclick="toggleMessagesDropdown(event)" aria-label="View Missions">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+        <div id="headerMissionBadge" class="header-badge hidden">0</div>
+      </button>
+      <div class="messages-dropdown" id="messagesDropdown">
+        <div class="dropdown-header">
+          <h4>Network Activity</h4>
+        </div>
+        <div class="dropdown-list" id="headerMissionsList">
+          <div class="login-telemetry-loading">Syncing telemetry...</div>
+        </div>
+        <div class="dropdown-footer">
+          <button onclick="window.location.href='/social-assistance/Streamer/'">View Mission Inbox</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Auth container -->
+    <div class="auth-container">
+      <div class="flip-card" id="flipCard">
+        
+        <!-- FRONT FACE - LOGIN -->
+        <div class="card-face card-front">
+          <div class="auth-split">
+            <!-- Left: Brand & Social -->
+            <div class="auth-panel-left">
+              <div class="auth-logo">
+                <img src="/core-assets/img/brand/logo.webp" alt="Maurinex" class="main-brand-logo">
+                <p>Sign In</p>
+              </div>
+
+              <div class="social-login-zone">
+                <div class="custom-google-btn" id="customGoogleLoginBtn">
+                  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 256 262">
+                    <path fill="#4285F4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v50.44h70.066c-1.596 12.477-9.574 31.336-27.705 43.958l-.133 1.224 40.454 31.335 2.803.28c25.748-23.749 40.543-58.733 40.543-99.257z"></path>
+                    <path fill="#34A853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-43.124-33.439c-11.169 7.833-26.256 13.199-43.329 13.199-33.65 0-62.369-22.338-72.522-53.67l-1.152.098-41.71 32.279-.545 1.098c21.468 42.644 65.564 72.157 115.93 72.157z"></path>
+                    <path fill="#FBBC05" d="M58.028 155.568c-2.611-7.833-4.206-16.245-4.206-25.068 0-8.823 1.595-17.235 4.061-25.068l-.066-1.37-42.33-32.86-.514.245c-8.412 16.824-13.199 35.683-13.199 55.693 0 19.864 4.787 38.723 13.199 55.547l43.055-33.322z"></path>
+                    <path fill="#EA4335" d="M130.55 50.44c24.512 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 80.183 0 36.087 29.513 14.62 72.157l43.274 33.59c10.299-31.336 39.018-55.307 72.656-55.307z"></path>
+                  </svg>
+                  <span>Sign in with Google</span>
+                  <div id="googleLoginBtn" class="google-hidden-overlay"></div>
+                </div>
+                
+                <div class="auth-footer">
+                  <span data-i18n="auth.no_account">Don't have an account?</span> 
+                  <span class="flip-link" id="flipToSignup" data-i18n="auth.signup_link">Sign up</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Credentials -->
+            <div class="auth-panel-right">
+              <form id="loginForm">
+                <div class="form-group">
+                  <input id="loginIdentifier" type="text" class="form-input" placeholder=" " required aria-label="Email or Username">
+                  <label class="form-label" for="loginIdentifier" data-i18n="auth.email_label">Email or Username</label>
+                </div>
+                <div class="form-group">
+                  <input id="loginPassword" type="password" class="form-input" placeholder=" " required aria-label="Password">
+                  <label class="form-label" for="loginPassword" data-i18n="auth.password_label">Password</label>
+                </div>
+                <button type="submit" class="btn-submit" data-i18n="auth.login_btn">Login</button>
+                <div id="loginError" class="login-error" role="status" aria-live="polite"></div>
+                <button type="button" class="forgot-link" id="openPasswordReset">Forgot password?</button>
+                
+                <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">Back to Home</a>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK FACE - SIGNUP -->
+        <div class="card-face card-back">
+          <div class="auth-split">
+            <!-- Left: Brand & Social -->
+            <div class="auth-panel-left">
+              <div class="auth-logo">
+                <img src="/core-assets/img/brand/logo.webp" alt="Maurinex" class="main-brand-logo">
+                <p>Sign Up</p>
+              </div>
+
+              <div class="social-login-zone">
+                <div class="custom-google-btn" id="customGoogleSignupBtn">
+                  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 256 262">
+                    <path fill="#4285F4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v50.44h70.066c-1.596 12.477-9.574 31.336-27.705 43.958l-.133 1.224 40.454 31.335 2.803.28c25.748-23.749 40.543-58.733 40.543-99.257z"></path>
+                    <path fill="#34A853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-43.124-33.439c-11.169 7.833-26.256 13.199-43.329 13.199-33.65 0-62.369-22.338-72.522-53.67l-1.152.098-41.71 32.279-.545 1.098c21.468 42.644 65.564 72.157 115.93 72.157z"></path>
+                    <path fill="#FBBC05" d="M58.028 155.568c-2.611-7.833-4.206-16.245-4.206-25.068 0-8.823 1.595-17.235 4.061-25.068l-.066-1.37-42.33-32.86-.514.245c-8.412 16.824-13.199 35.683-13.199 55.693 0 19.864 4.787 38.723 13.199 55.547l43.055-33.322z"></path>
+                    <path fill="#EA4335" d="M130.55 50.44c24.512 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 80.183 0 36.087 29.513 14.62 72.157l43.274 33.59c10.299-31.336 39.018-55.307 72.656-55.307z"></path>
+                  </svg>
+                  <span>Sign up with Google</span>
+                  <div id="googleSignupBtn" class="google-hidden-overlay"></div>
+                </div>
+                
+                <div class="auth-footer">
+                  <span data-i18n="auth.have_account">Already have an account?</span> 
+                  <span class="flip-link" id="flipToLogin" data-i18n="auth.login_link">Login</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Credentials -->
+            <div class="auth-panel-right">
+              <form id="signupForm">
+                <div class="form-group">
+                  <input id="signupUsername" type="text" class="form-input" placeholder=" " required aria-label="Username">
+                  <label class="form-label" for="signupUsername" data-i18n="auth.username_label">Username</label>
+                </div>
+                <div class="form-group">
+                  <input id="signupEmail" type="email" class="form-input" placeholder=" " required aria-label="Email">
+                  <label class="form-label" for="signupEmail" data-i18n="auth.email_label">Email</label>
+                </div>
+                <div class="form-group">
+                  <input id="signupPassword" type="password" class="form-input" placeholder=" " required aria-label="Password">
+                  <label class="form-label" for="signupPassword" data-i18n="auth.password_label">Password</label>
+                </div>
+                <button type="submit" class="btn-submit" data-i18n="auth.signup_btn">Create Account</button>
+                
+                <a href="/" class="card-back-btn" aria-label="Back to Home" data-i18n="auth.back_to_home">Back to Home</a>
+              </form>
+            </div>
+          </div>
+        </div> <!-- End Back Face -->
+      </div> <!-- End Flip Card -->
+    </div> <!-- End Auth Container -->
+  </main>
+      
+  <!-- MODAL: Google Link Finalization -->
+    <div id="googleFinalizeModal" class="modal-overlay">
+      <div class="modal-card auth-container google-finalize-card">
+          <div class="card-face google-finalize-face">
+              <div class="auth-split">
+                  <!-- Left: Identity Preview -->
+                  <div class="auth-panel-left">
+                      <div class="social-login-zone">
+                          <div id="googlePFP" class="login-google-pfp">
+                              <img id="googlePFPImg" src="" class="login-google-pfp-img" alt="Google profile picture">
+                              <span id="googleInitial" class="login-google-initial">G</span>
+                          </div>
+                          <div class="auth-footer login-google-footer">
+                              <span class="login-google-verified">Identity Verified</span>
+                              <span class="login-google-subtext">Finalizing technical profile...</span>
+                          </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Password Reset -->
+    <div id="passwordResetModal" class="modal-overlay">
+      <div class="modal-card studio-card password-reset-card">
+        <button class="modal-close" onclick="closeModal('passwordResetModal')">×</button>
+        <div class="setup-header">
+          <span class="step-indicator">Security</span>
+          <h2>Reset Password</h2>
+          <p>We’ll send a reset link to your email.</p>
+        </div>
+        <form id="passwordResetForm" class="reset-form">
+          <div class="form-group">
+            <input id="passwordResetEmail" type="email" class="form-input" placeholder=" " required aria-label="Email">
+            <label class="form-label" for="passwordResetEmail">Email</label>
+          </div>
+          <div id="passwordResetMessage" class="login-error" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn-submit">Send Reset Link</button>
+        </form>
+      </div>
+    </div>
+
+                  <!-- Right: Setup Form -->
+                  <div class="auth-panel-right">
+                      <form id="finalizeGoogleForm">
+                          <div class="form-group">
+                              <input type="email" id="finalizeEmail" class="form-input login-readonly-input" placeholder=" " readonly aria-label="System Email">
+                              <label class="form-label" for="finalizeEmail">System Email</label>
+                          </div>
+                          <div class="form-group">
+                              <input type="text" id="finalizeUsername" class="form-input" placeholder=" " required aria-label="Set Username">
+                              <label class="form-label" for="finalizeUsername">Set Username</label>
+                          </div>
+                          <div class="form-group login-finalize-password-group">
+                              <input type="password" id="finalizePassword" class="form-input" placeholder=" " required aria-label="Access Password">
+                              <label class="form-label" for="finalizePassword">Access Password</label>
+                          </div>
+                          <button type="submit" class="btn-submit">INITIALIZE PROFILE</button>
+                          <button type="button" class="card-back-btn login-cancel-btn" onclick="closeModal('googleFinalizeModal')">Cancel Handshake</button>
+                      </form>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+<script>
+(function () {
+  var canvas = document.getElementById('aurumCanvas');
+  var ctx = canvas.getContext('2d');
+  var W, H;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var mx = -9999, my = -9999;
+  var lastMx = -9999, lastMy = -9999;
+  var curEl = document.getElementById('aurumCanvas'); // just for reference, cursor is native
+
+  window.addEventListener('mousemove', function(e) { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('click', function(e) { spawnRipple(e.clientX, e.clientY); });
+
+  function rng(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var EMBER_COLS = ['#FFD700','#FFA500','#FF8C00','#DAA520','#FFCC44','#FFB347','#FF6000'];
+
+  // ── EMBERS ──
+  function Ember() { this.reset(true); }
+  Ember.prototype.reset = function(init) {
+    this.x    = rng(0, W);
+    this.y    = init ? rng(0, H) : H + rng(10, 40);
+    this.vx   = rng(-0.25, 0.25);
+    this.vy   = -(rng(0.25, 0.95));
+    this.r    = rng(0.6, 2.8);
+    this.maxA = rng(0.2, 0.65);
+    this.a    = init ? rng(0, this.maxA) : 0;
+    this.color = pick(EMBER_COLS);
+    this.glowR = this.r * rng(5, 11);
+    this.tw   = rng(0, Math.PI * 2);
+    this.twSpd = rng(0.008, 0.022);
+    this.curl  = rng(-0.006, 0.006);
+  };
+  Ember.prototype.update = function() {
+    this.tw += this.twSpd;
+    this.vx += this.curl;
+    this.x  += this.vx;
+    this.y  += this.vy;
+    var prog = 1 - (this.y / H);
+    this.a = this.maxA * Math.sin(Math.min(prog * 2, 1) * Math.PI * 0.5)
+                       * (0.78 + Math.sin(this.tw) * 0.22);
+    if (this.y < -20) this.reset(false);
+  };
+  Ember.prototype.draw = function() {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, Math.max(0, this.a) * 0.82);
+    var g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.glowR);
+    g.addColorStop(0, this.color);
+    g.addColorStop(0.45, this.color + '55');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = Math.min(1, Math.max(0, this.a) * 1.32);
+    ctx.fillStyle = '#FFFDE4';
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  };
+
+  // ── SILK TRAIL ──
+  var trail = [];
+  window.addEventListener('mousemove', function(e) {
+    var dx = e.clientX - lastMx, dy = e.clientY - lastMy;
+    if (Math.sqrt(dx*dx + dy*dy) > 4) {
+      trail.push({ x: e.clientX, y: e.clientY, a: 0.95 });
+      lastMx = e.clientX; lastMy = e.clientY;
+    }
+  });
+  function updateTrail() {
+    for (var i = trail.length - 1; i >= 0; i--) {
+      trail[i].a -= 0.016;
+      if (trail[i].a <= 0) trail.splice(i, 1);
+    }
+  }
+  function drawTrail() {
+    if (trail.length < 2) return;
+    for (var i = 1; i < trail.length; i++) {
+      var a = Math.min(trail[i].a, trail[i-1].a);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255,215,0,' + a + ')';
+      ctx.lineWidth = 1.22;
+      ctx.moveTo(trail[i-1].x, trail[i-1].y);
+      ctx.lineTo(trail[i].x,   trail[i].y);
+      ctx.stroke();
+    }
+    if (trail.length > 0) {
+      var tip = trail[trail.length - 1];
+      ctx.save();
+      ctx.globalAlpha = tip.a * 0.65;
+      var g = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 28);
+      g.addColorStop(0, 'rgba(255,215,0,0.63)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(tip.x, tip.y, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // ── FLAME LINKS ──
+  var FLAME_LINK_DIST = 151;
+  function isMobileVfx() {
+    return document.body.classList.contains('is-mobile') ||
+      (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches);
+  }
+  function drawMobileFlameLinks(embers) {
+    var mobileDist = 108;
+    for (var i = 0; i < embers.length; i++) {
+      var links = 0;
+      for (var j = i + 1; j < embers.length && links < 2; j++) {
+        var dx = embers[i].x - embers[j].x, dy = embers[i].y - embers[j].y;
+        var d  = Math.sqrt(dx*dx + dy*dy);
+        if (d < mobileDist) {
+          var a = (1 - d / mobileDist) * 0.34;
+          var grad = ctx.createLinearGradient(embers[i].x, embers[i].y, embers[j].x, embers[j].y);
+          grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+          grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.55) + ')');
+          ctx.beginPath();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.18;
+          ctx.moveTo(embers[i].x, embers[i].y);
+          ctx.lineTo(embers[j].x, embers[j].y);
+          ctx.stroke();
+          links++;
+        }
+      }
+    }
+  }
+  function drawFlameLinks(embers) {
+    if (isMobileVfx()) {
+      drawMobileFlameLinks(embers);
+      return;
+    }
+    if (mx === -9999) return;
+    for (var i = 0; i < embers.length; i++) {
+      var dx = mx - embers[i].x, dy = my - embers[i].y;
+      var d  = Math.sqrt(dx*dx + dy*dy);
+      if (d < FLAME_LINK_DIST) {
+        var a = (1 - d / FLAME_LINK_DIST) * 1.08;
+        var grad = ctx.createLinearGradient(mx, my, embers[i].x, embers[i].y);
+        grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+        grad.addColorStop(1, 'rgba(255,120,0,' + (a * 0.5) + ')');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.57;
+        ctx.moveTo(mx, my);
+        ctx.lineTo(embers[i].x, embers[i].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // ── SMOKE ──
+  function drawSmoke(t) {
+    var wisps = [
+      { ox: 0.15, spd: 0.00014, size: 200 },
+      { ox: 0.52, spd: 0.00011, size: 250 },
+      { ox: 0.82, spd: 0.00017, size: 175 },
+    ];
+    for (var i = 0; i < wisps.length; i++) {
+      var w  = wisps[i];
+      var cy = H - (((t * w.spd * H) + i * H / 3) % H);
+      var cx = w.ox * W + Math.sin(t * 0.0007 + i) * 50;
+      var g  = ctx.createRadialGradient(cx, cy, 0, cx, cy, w.size);
+      g.addColorStop(0, 'rgba(28,16,4,0.028)'); g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // ── RIPPLE ──
+  var ripples = [];
+  function spawnRipple(x, y) {
+    ripples.push({ x: x, y: y, r: 0, a: 0.6 });
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.45 }); }, 115);
+    setTimeout(function() { ripples.push({ x: x, y: y, r: 0, a: 0.3  }); }, 250);
+  }
+  function updateDrawRipples() {
+    for (var i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].r += 2.2; ripples[i].a -= 0.012;
+      if (ripples[i].a <= 0) { ripples.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = ripples[i].a;
+      ctx.strokeStyle = 'rgba(255,215,0,1)'; ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(ripples[i].x, ripples[i].y, ripples[i].r, ripples[i].r * 0.38, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // ── INIT ──
+  var COUNT = Math.min(Math.floor(window.innerWidth * window.innerHeight / 4200), 230);
+  var embers = [];
+  for (var i = 0; i < COUNT; i++) embers.push(new Ember());
+
+  var t = 0;
+  function loop() {
+    t++;
+    ctx.clearRect(0, 0, W, H);
+    drawSmoke(t);
+    updateTrail(); drawTrail();
+    drawFlameLinks(embers);
+    for (var i = 0; i < embers.length; i++) { embers[i].update(); embers[i].draw(); }
+    updateDrawRipples();
+    requestAnimationFrame(loop);
+  }
+  ctx.clearRect(0, 0, W, H);
+  loop();
+})();
+</script>
+<script src="/core-assets/js/app.js?v=20260224a" defer></script>
+  <script src="/core-assets/js/mobile-nav.js?v=20260220f" defer></script>
+  <script src="/core-assets/js/nav-safety.js?v=20260220a" defer></script>
+  <script src="/core-assets/js/cart.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="/core-assets/js/desktop-top-ui.js" defer></script>
+</body>
+</html>
+
+
+
