@@ -1,34 +1,20 @@
 {
   "name": "maurinex-web",
   "version": "1.0.0",
-  "description": "",
-  "main": "about.js",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "sitemap": "node generate-sitemap.js",
-    "build": "npm run sitemap"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/repo-owner/repo-name.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/repo-owner/repo-name/issues"
-  },
-  "homepage": "https://github.com/repo-owner/repo-name#readme",
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
-    "bcryptjs": "^3.0.3",
-    "body-parser": "^2.2.1",
-    "dotenv": "^17.2.3",
-    "express": "^5.2.1",
-    "google-auth-library": "^10.5.0",
-    "googleapis": "^170.1.0",
-    "jsonwebtoken": "^9.0.3",
-    "node-fetch": "^2.7.0",
-    "pg": "^8.17.1"
+    "lucide-react": "^1.11.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.173.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.1.0"
   }
 }

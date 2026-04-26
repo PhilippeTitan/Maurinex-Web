@@ -1,0 +1,837 @@
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import * as THREE from 'three';
+import { ArrowRight } from 'lucide-react';
+
+import WebDevImg from './assets/img/services/Web Development.png';
+import VideoEditImg from './assets/img/services/Video Editing.png';
+import BrandImg from './assets/img/services/Brand & Identity.jpeg';
+import StreamImg from './assets/img/services/Streaming Setup.png';
+import TechImg from './assets/img/services/Tech Support.png';
+// Black/gold brutalist + Cormorant serif accent (Option C evolved)
+// Fonts: Bebas Neue (display), Cormorant Garamond (serif accent), Barlow Condensed (UI)
+
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+
+const SERVICES = [
+  {
+    id: 'web',
+    icon: '⬡',
+    title: 'Web Development',
+    tagline: 'From landing pages to full platforms.',
+    image: WebDevImg,
+    tiers: [
+      {
+        name: 'Digital Presence',
+        price: 'Tier I',
+        desc: 'High-converting landing pages and portfolio sites.',
+        features: ['Custom Design System', 'Mobile Responsive', 'SEO Optimization', 'Basic CMS Integration'],
+      },
+      {
+        name: 'Full Platform',
+        price: 'Tier II',
+        desc: 'Scalable web applications and complex portals.',
+        features: ['Custom Backend / API', 'Advanced State Management', 'User Authentication', 'High-Performance Architecture'],
+        highlight: true,
+      },
+    ],
+  },
+  {
+    id: 'video',
+    icon: '◈',
+    title: 'Video Editing',
+    tagline: 'Cuts that hold attention.',
+    image: VideoEditImg,
+    tiers: [
+      {
+        name: 'Social Engagement',
+        price: 'Tier I',
+        desc: 'Fast-paced, optimized cuts for TikTok, Reels, and Shorts.',
+        features: ['Dynamic Subtitles', 'Trend-focused pacing', 'Basic Color Correction', 'Quick Turnaround'],
+      },
+      {
+        name: 'Cinematic Broadcast',
+        price: 'Tier II',
+        desc: 'Long-form, broadcast-ready narrative editing.',
+        features: ['Advanced Color Grading', 'Sound Design & Mixing', 'Motion Graphics', 'Multi-cam Syncing'],
+        highlight: true,
+      },
+    ],
+  },
+  {
+    id: 'brand',
+    icon: '◇',
+    title: 'Brand & Identity',
+    tagline: 'Visual systems that mean something.',
+    image: BrandImg,
+    tiers: [
+      {
+        name: 'Core Identity',
+        price: 'Tier I',
+        desc: 'The foundational elements of your visual brand.',
+        features: ['Primary Logo Design', 'Color Palette', 'Typography Selection', 'Basic Brand Guidelines'],
+      },
+      {
+        name: 'Comprehensive System',
+        price: 'Tier II',
+        desc: 'A complete, adaptable visual language for all mediums.',
+        features: ['Logo Variations & Submarks', 'Custom Iconography', 'Social Media Kits', 'Extensive Brand Book'],
+        highlight: true,
+      },
+    ],
+  },
+  {
+    id: 'stream',
+    icon: '◉',
+    title: 'Streaming Setup',
+    tagline: 'Broadcast-ready from day one.',
+    image: StreamImg,
+    tiers: [
+      {
+        name: 'Creator Baseline',
+        price: 'Tier I',
+        desc: 'Professional overlay and scene configurations.',
+        features: ['Custom Overlays', 'Alert Configurations', 'Audio Routing Basic', 'OBS/Streamlabs Setup'],
+      },
+      {
+        name: 'Studio Grade',
+        price: 'Tier II',
+        desc: 'Advanced, multi-system setups for high-end production.',
+        features: ['Dual-PC Configuration', 'Advanced Audio Processing', 'Custom Stinger Transitions', 'Hardware Integrations'],
+        highlight: true,
+      },
+    ],
+  },
+  {
+    id: 'tech',
+    icon: '⬢',
+    title: 'Tech Support',
+    tagline: 'Systems that stay running.',
+    image: TechImg,
+    tiers: [
+      {
+        name: 'On-Demand Rescue',
+        price: 'Tier I',
+        desc: 'Rapid response for critical system failures.',
+        features: ['Priority Ticketing', 'Malware Removal', 'System Diagnostics', 'Data Recovery Basics'],
+      },
+      {
+        name: 'Dedicated Retainer',
+        price: 'Tier II',
+        desc: 'Proactive maintenance and ongoing system monitoring.',
+        features: ['Continuous Monitoring', 'Automated Backups', 'Security Patching', 'Direct Engineering Access'],
+        highlight: true,
+      },
+    ],
+  },
+];
+
+const WORK = [
+  {
+    id: 'maurair',
+    name: 'MaurAIR',
+    type: 'Broadcast Automation App',
+    year: '2026',
+    desc: 'Desktop app for automatic broadcast recording, renaming, and folder monitoring. Launching May 20th.',
+    url: null,
+    badge: 'Launching May 20',
+  },
+  {
+    id: 'maurflow',
+    name: 'MaurFlow',
+    type: 'File Transfer Platform',
+    year: '2025',
+    desc: 'WeTransfer + CloudConvert fusion hosted on Cloudflare R2. Deep navy, electric cyan, gold.',
+    url: null,
+    badge: null,
+  },
+  {
+    id: 'victoria',
+    name: "Victoria's Platform",
+    type: 'Author Website',
+    year: '2025',
+    desc: 'Next.js author platform with Neon Postgres, Prisma, NextAuth, three-theme system.',
+    url: null,
+    badge: null,
+  },
+  {
+    id: 'mccee',
+    name: 'MCCEE',
+    type: 'Institution Website',
+    year: '2025',
+    desc: 'Maximalist luxury editorial site for an entrepreneurship institution. 12 program modules.',
+    url: null,
+    badge: null,
+  },
+];
+
+const HOW_WE_WORK = [
+  {
+    step: '01',
+    title: 'You reach out',
+    body: 'Send a message via WhatsApp or email. Describe what you need — no formal brief required. We respond within 24 hours.',
+    accent: 'WhatsApp · Email',
+  },
+  {
+    step: '02',
+    title: 'We scope it',
+    body: "We align on deliverables, timeline, and the right service tier — Starter or Premium. You'll know exactly what you're getting before anything moves.",
+    accent: 'Starter Pack · Premium Pack',
+  },
+  {
+    step: '03',
+    title: 'You pay to start',
+    body: 'Payment via MonCash or NatCash. A deposit unlocks the production window. Remaining balance on delivery.',
+    accent: 'MonCash · NatCash',
+  },
+  {
+    step: '04',
+    title: 'We build & deliver',
+    body: 'Fast feedback loops. You review, request revisions within your tier, and we ship a clean handoff.',
+    accent: 'Revisions · Clean Handoff',
+  },
+];
+
+// ─── UTILITY ──────────────────────────────────────────────────────────────────
+
+function clamp(n, min, max) {
+  return Math.min(max, Math.max(min, n));
+}
+
+// ─── HERO BACKGROUND (Three.js + Ember Canvas — preserved from original) ──────
+
+function HeroBackground() {
+  const wrapRef = useRef(null);
+  const threeMountRef = useRef(null);
+
+  // Three.js wave grid
+  useEffect(() => {
+    const wrapper = wrapRef.current;
+    const mount = threeMountRef.current;
+    if (!wrapper || !mount) return;
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = () => window.matchMedia?.('(max-width: 1024px)').matches;
+    if (prefersReduced || isMobile()) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+    camera.position.set(0, 40, 120);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.className = 'heroCanvas heroCanvasThree';
+    mount.appendChild(renderer.domElement);
+
+    const count = 15000;
+    const positions = new Float32Array(count * 3);
+    const aspect = Math.max(1, (wrapper.clientWidth || 1) / (wrapper.clientHeight || 1));
+    const cols = Math.round(clamp(Math.sqrt(count * aspect), 120, 260));
+    const rows = Math.ceil(count / cols);
+
+    for (let i = 0; i < count; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      positions[i * 3] = (col - (cols - 1) / 2) * 2.5;
+      positions[i * 3 + 1] = (row - (rows - 1) / 2) * 3.2;
+      positions[i * 3 + 2] = 0;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    const GOLD = [0.85, 0.65, 0.15];
+    const MUTED = [0.4, 0.3, 0.1];
+
+    const material = new THREE.ShaderMaterial({
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: `
+        uniform float uTime;
+        varying float vOpacity;
+        varying vec3 vColor;
+        void main() {
+          vec3 pos = position;
+          float d = distance(pos.xy, vec2(0.0));
+          float wave = sin(pos.x * 0.1 - uTime * 1.8) * 4.0
+                     + cos(pos.y * 0.12 + uTime * 1.2) * 3.0
+                     + sin(d * 0.04 - uTime * 2.5) * 2.0;
+          pos.z += wave;
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = (900.0 / length(mvPosition.xyz)) * (0.8 + wave * 0.12);
+          vColor = mix(vec3(${MUTED.join(',')}), vec3(${GOLD.join(',')}), clamp(wave / 5.0 + 0.5, 0.0, 1.0));
+          vColor += sin(pos.x * 0.5 + uTime * 4.0) * 0.15;
+          vOpacity = smoothstep(-10.0, 10.0, wave) * 0.7 + 0.3;
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vOpacity;
+        void main() {
+          float r = distance(gl_PointCoord, vec2(0.5));
+          if (r > 0.5) discard;
+          float strength = pow(1.0 - (r * 2.0), 1.5);
+          gl_FragColor = vec4(vColor, vOpacity * strength);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    points.rotation.x = -Math.PI / 3;
+    scene.add(points);
+
+    const resize = () => {
+      const w = Math.max(1, wrapper.clientWidth);
+      const h = Math.max(1, wrapper.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrapper);
+
+    let raf = 0;
+    const animate = () => {
+      if (isMobile()) return;
+      material.uniforms.uTime.value = performance.now() * 0.0005;
+      points.rotation.z = performance.now() * 0.0005 * 0.03;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(animate);
+    };
+    raf = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      try { if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement); } catch {}
+    };
+  }, []);
+
+  return (
+    <div className="heroBg" ref={wrapRef} aria-hidden="true">
+      <div className="heroThreeMount" ref={threeMountRef} />
+    </div>
+  );
+}
+
+// ─── METALLIC WORDMARK ────────────────────────────────────────────────────────
+
+function MetallicWordmark() {
+  return (
+    <span className="h1-brand metallic-wordmark" aria-hidden="true">
+      <span className="mx-letter mx-gold"><span className="mx-fill">M</span></span>
+      <span className="mx-letter mx-crimson mx-a">
+        <span className="mx-lambda-container">
+          <svg className="mx-lambda-svg" viewBox="0 0 100 100" role="img" aria-label="A">
+            <defs>
+              <linearGradient id="mx-crimson-grad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="#fca5a5" />
+                <stop offset="20%" stopColor="#ef4444" />
+                <stop offset="45%" stopColor="#fee2e2" />
+                <stop offset="55%" stopColor="#991b1b" />
+                <stop offset="85%" stopColor="#dc2626" />
+                <stop offset="100%" stopColor="#450a0a" />
+              </linearGradient>
+            </defs>
+            <path d="M10,95 L50,20 L90,95" fill="none" stroke="url(#mx-crimson-grad)" strokeWidth="14" strokeLinecap="butt" />
+          </svg>
+        </span>
+      </span>
+      <span className="mx-letter mx-gold"><span className="mx-fill">U</span></span>
+      <span className="mx-letter mx-gold"><span className="mx-fill">R</span></span>
+      <span className="mx-letter mx-crimson"><span className="mx-fill">I</span></span>
+      <span className="mx-letter mx-gold"><span className="mx-fill">N</span></span>
+      <span className="mx-letter mx-gold"><span className="mx-fill">E</span></span>
+      <span className="mx-letter mx-gold"><span className="mx-fill">X</span></span>
+    </span>
+  );
+}
+
+// ─── HUD BUTTON ───────────────────────────────────────────────────────────────
+
+function HudButton({ href, label, className = '', onClick, ariaLabel }) {
+  const words = String(label || '').trim().split(/\s+/);
+  const left = words[0] || '';
+  const right = words.slice(1).join(' ');
+
+  const props = {
+    className: `hudBtn ${className}`.trim(),
+    'aria-label': ariaLabel || label,
+  };
+
+  const inner = (
+    <>
+      <span className="hudBrkt hudBrktTl" aria-hidden="true" />
+      <span className="hudBrkt hudBrktTr" aria-hidden="true" />
+      <span className="hudBrkt hudBrktBl" aria-hidden="true" />
+      <span className="hudBrkt hudBrktBr" aria-hidden="true" />
+      <span className="hudCenter" aria-hidden="true">
+        <span className="hudText hudLeft">{left}</span>
+        <span className="hudIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6a6.006 6.006 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4a4.005 4.005 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2a2 2 0 0 0-2-2Z" />
+          </svg>
+        </span>
+        {right && <span className="hudText hudRight">{right}</span>}
+      </span>
+      <span className="hudBar" aria-hidden="true" />
+      <span className="hudBarFill" aria-hidden="true" />
+      <span className="hudScan" aria-hidden="true" />
+    </>
+  );
+
+  if (onClick) return <button {...props} type="button" onClick={onClick}>{inner}</button>;
+  return <a {...props} href={href}>{inner}</a>;
+}
+
+// ─── SERVICES SECTION (carousel + door-in-door) ──────────────────────────────
+
+function ServicesPortal() {
+  const [activeId, setActiveId] = useState(null);
+  const [transitioning, setTransitioning] = useState(false);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const trackRef = useRef(null);
+  const isDragging = useRef(false);
+  const dragStart = useRef(0);
+  const dragOffset = useRef(0);
+
+  const CARD_W = 300;
+  const CARD_GAP = 24;
+  const STEP = CARD_W + CARD_GAP;
+  const VISIBLE = 3; // approx visible at once
+  const MAX_INDEX = Math.max(0, SERVICES.length - VISIBLE);
+
+  const active = SERVICES.find(s => s.id === activeId);
+
+  const selectService = (id) => {
+    setTransitioning(true);
+    setTimeout(() => {
+      setActiveId(id);
+      setTransitioning(false);
+      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+    }, 180);
+  };
+
+  const goBack = () => {
+    setTransitioning(true);
+    setTimeout(() => {
+      setActiveId(null);
+      setTransitioning(false);
+      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+    }, 180);
+  };
+
+  const goTo = (i) => setCarouselIndex(Math.min(MAX_INDEX, Math.max(0, i)));
+
+  // Drag to scroll
+  const onMouseDown = (e) => {
+    isDragging.current = true;
+    dragStart.current = e.clientX;
+    dragOffset.current = 0;
+  };
+  const onMouseMove = (e) => {
+    if (!isDragging.current) return;
+    dragOffset.current = e.clientX - dragStart.current;
+  };
+  const onMouseUp = () => {
+    if (!isDragging.current) return;
+    isDragging.current = false;
+    if (dragOffset.current < -60) goTo(carouselIndex + 1);
+    else if (dragOffset.current > 60) goTo(carouselIndex - 1);
+    dragOffset.current = 0;
+  };
+
+  const translateX = -(carouselIndex * STEP);
+
+  return (
+    <section className="section servicesSection" id="services" aria-label="Services">
+      <div className="sectionInner">
+        <div className="svcHeader">
+          <div>
+            <div className="sectionKicker">What we offer</div>
+            <h2 className="sectionTitle">
+              {activeId ? (
+                <span className="svcTitleActive">
+                  <span className="svcTitleIcon">{active?.icon}</span>
+                  {active?.title}
+                </span>
+              ) : 'Service Portals'}
+            </h2>
+            <p className="sectionLead">
+              {activeId
+                ? 'Choose a tier. Contact us to start.'
+                : 'Each service comes in two tiers. Select one to see what\'s inside.'}
+            </p>
+          </div>
+          {activeId && (
+            <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
+              ← Back
+            </button>
+          )}
+        </div>
+
+        <div className={`svcBody ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`}>
+
+          {/* ── CAROUSEL VIEW ── */}
+          {!activeId && (
+            <>
+              <div
+                className="svcCarousel"
+                onMouseDown={onMouseDown}
+                onMouseMove={onMouseMove}
+                onMouseUp={onMouseUp}
+                onMouseLeave={onMouseUp}
+              >
+                <div className="svcTrack" ref={trackRef}>
+                  {[...SERVICES, ...SERVICES].map((svc, idx) => (
+                    <button
+                      key={`${svc.id}-${idx}`}
+                      onClick={() => !isDragging.current && selectService(svc.id)}
+                      className="svcCard"
+                    >
+                      <div 
+                        className="svcCardImg" 
+                        style={{ backgroundImage: `url(${svc.image})` }} 
+                      />
+                      <div className="svcCardInfo">
+                        <div className="svcCardContent">
+                          <h3 className="svcCardTitle">{svc.title}</h3>
+                          <p className="svcCardTag">{svc.tagline}</p>
+                          <div className="svcCardPrompt">
+                            TAP TO VIEW TIERS <ArrowRight size={14} />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="svcCardGlow" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* ── TIER VIEW ── */}
+          {activeId && active && (
+            <div className="svcTierGrid">
+              {active.tiers.map((tier, i) => (
+                <div key={i} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
+                  <div className="svcTierInner">
+                    {tier.highlight && (
+                      <div className="svcTierBadge">✦ Premium</div>
+                    )}
+                    <div className="svcTierHead">
+                      <span className="svcTierPrice">{tier.price}</span>
+                      <h3 className="svcTierName">{tier.name}</h3>
+                      <p className="svcTierDesc">{tier.desc}</p>
+                    </div>
+                    <ul className="svcTierList">
+                      {tier.features.map(f => (
+                        <li key={f}>
+                          <span className="svcTierCheck" aria-hidden="true">◆</span>
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <HudButton
+                      href="#contact"
+                      label={tier.highlight ? 'Select Premium' : `Select ${tier.price}`}
+                      className={`hudBtnTier ${tier.highlight ? 'hudBtnTierPremium' : ''}`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+        </div>
+
+        <div className="svcFootnote">
+          Payment via <strong>MonCash</strong> or <strong>NatCash</strong> · Deposit to start · Balance on delivery
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── NAVBAR ───────────────────────────────────────────────────────────────────
+
+function Navbar({ scrolled }) {
+  const [open, setOpen] = useState(false);
+
+  const navLinks = [
+    { label: 'About', href: '#about' },
+    { label: 'Work', href: '#work' },
+    { label: 'Services', href: '#services' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
+  return (
+    <nav className={`navbar ${scrolled ? 'navScrolled' : ''}`} aria-label="Primary navigation">
+      <a className="navBrand" href="/" aria-label="Maurinex Home">
+        <span className="navLogoMark" aria-hidden="true">M</span>
+        <span className="navBrandText">MAURINEX</span>
+      </a>
+
+      <div className="navLinks" role="list">
+        {navLinks.map(l => (
+          <a key={l.href} href={l.href} className="navLink" role="listitem">{l.label}</a>
+        ))}
+      </div>
+
+      <HudButton href="#contact" label="Get Started" className="hudBtnNav" />
+
+      <button
+        className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
+        onClick={() => setOpen(!open)}
+        aria-label="Toggle menu"
+        type="button"
+        aria-expanded={open}
+      >
+        <span /><span /><span />
+      </button>
+
+      {open && (
+        <div className="navMobile" role="dialog" aria-modal="true" aria-label="Mobile menu">
+          <button className="navMobileClose" onClick={() => setOpen(false)} type="button" aria-label="Close menu">✕</button>
+          {navLinks.map(l => (
+            <a key={l.href} href={l.href} className="navMobileLink" onClick={() => setOpen(false)}>{l.label}</a>
+          ))}
+          <HudButton href="#contact" label="Get Started" className="hudBtnMobileNav" onClick={() => setOpen(false)} />
+        </div>
+      )}
+    </nav>
+  );
+}
+
+// ─── MAIN APP ─────────────────────────────────────────────────────────────────
+
+export default function App() {
+  const [scrolled, setScrolled] = useState(false);
+  const [heroScroll, setHeroScroll] = useState(0);
+  const heroRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const sy = window.scrollY;
+      setScrolled(sy > 40);
+      // hero blur/fade: starts at 20% of viewport height, completes at 90%
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (sy - vh * 0.2) / (vh * 0.7)));
+      setHeroScroll(progress);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const openService = useCallback((svc) => {}, []);
+  const closeService = useCallback(() => {}, []);
+
+  return (
+    <div className="app">
+      <Navbar scrolled={scrolled} />
+
+      {/* ── HERO ── */}
+      <section
+        className="hero"
+        aria-label="Hero"
+        ref={heroRef}
+        style={{
+          filter: `blur(${heroScroll * 12}px)`,
+          opacity: 1 - heroScroll * 0.85,
+          transform: `scale(${1 - heroScroll * 0.04})`,
+          pointerEvents: heroScroll > 0.8 ? 'none' : 'auto',
+        }}
+      >
+        <HeroBackground />
+        <div className="heroPattern" aria-hidden="true" />
+        <div className="heroGlow" aria-hidden="true" />
+
+        <div className="heroContent">
+          <div className="heroEyebrow" aria-hidden="true">
+            <span className="heroSigil">✦</span>
+          </div>
+          <h1 className="heroTitle" aria-label="Maurinex">
+            <MetallicWordmark />
+          </h1>
+          <div className="heroTagline" aria-label="Services that reflect">
+            <span className="heroTagWord">SERVICES</span>
+            <span className="heroTagDot">.</span>
+            <span className="heroTagWord">THAT</span>
+            <span className="heroTagDot">.</span>
+            <span className="heroTagWord">REFLECT</span>
+          </div>
+          <div className="heroActions">
+            <HudButton href="#services" label="View Services" className="hudBtnHero" />
+          </div>
+        </div>
+
+        <div className="scrollHint" aria-hidden="true">Scroll to Explore</div>
+      </section>
+
+      {/* ── ABOUT ── */}
+      <section className="section aboutSection" id="about" aria-label="About">
+        <div className="sectionInner aboutInner">
+          <div className="aboutLeft" aria-hidden="true">
+            <div className="aboutFrame">
+              <div className="aboutPlaceholder">M</div>
+              <div className="aboutFrameAccentBar" aria-hidden="true" />
+            </div>
+            <div className="aboutCornerTl" />
+            <div className="aboutCorner" />
+            <div className="aboutFrameMeta">
+              <span>Melchi Maurice</span>
+              <span>Delmas, Haiti</span>
+              <span>Est. 2023</span>
+            </div>
+          </div>
+
+          <div className="aboutRight">
+            <div className="sectionKicker">About</div>
+            <h2 className="sectionTitle aboutTitle">A boutique studio<br />with a clean finish.</h2>
+
+            <div className="aboutBioBlock">
+              <p className="aboutBioLead">
+                I'm <strong>Melchi Maurice</strong> — 20 years old, developer, video editor, and founder.
+                Maurinex is the operation I built to turn that into something real.
+              </p>
+              <p className="aboutBody">
+                Based out of Delmas, Haiti — building web platforms, video systems, broadcast tools,
+                and brand identities that feel premium and actually work.
+              </p>
+              <p className="aboutBody">
+                Everything from the first message to the final handoff is handled directly by me.
+                No middlemen, no bloat — just clean execution on every deliverable.
+              </p>
+            </div>
+
+            <div className="aboutStats">
+              <div className="aboutStat">
+                <span className="aboutStatNum">10+</span>
+                <span className="aboutStatLabel">Projects Shipped</span>
+              </div>
+              <div className="aboutStat">
+                <span className="aboutStatNum">72h</span>
+                <span className="aboutStatLabel">Avg. Turnaround</span>
+              </div>
+              <div className="aboutStat">
+                <span className="aboutStatNum">1:1</span>
+                <span className="aboutStatLabel">Direct Access</span>
+              </div>
+            </div>
+
+            <blockquote className="aboutQuote">
+              "Simple, intentional, and launch-ready."
+            </blockquote>
+
+            <HudButton href="#contact" label="Contact Us" className="hudBtnInline" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── HOW WE WORK ── */}
+      <section className="section howSection" id="how" aria-label="How we work">
+        <div className="sectionInner">
+          <div className="sectionKicker">Process</div>
+          <h2 className="sectionTitle">How we work</h2>
+
+          <div className="howGrid">
+            {HOW_WE_WORK.map((step) => (
+              <article className="howCard" key={step.step}>
+                <div className="howStep" aria-hidden="true">{step.step}</div>
+                <h3 className="howTitle">{step.title}</h3>
+                <p className="howBody">{step.body}</p>
+                <div className="howAccent">{step.accent}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ServicesPortal />
+
+      {/* ── WORK ── */}
+      <section className="section workSection" id="work" aria-label="Selected work">
+        <div className="sectionInner">
+          <div className="sectionKicker">Portfolio</div>
+          <h2 className="sectionTitle">Things I've built</h2>
+
+          <div className="workGrid">
+            {WORK.map((item) => (
+              <article className="workCard" key={item.id}>
+                <div className="workCardHead">
+                  <div>
+                    <h3 className="workCardName">{item.name}</h3>
+                    <div className="workCardMeta">{item.type} · {item.year}</div>
+                  </div>
+                  {item.badge && (
+                    <span className="workBadge">{item.badge}</span>
+                  )}
+                </div>
+                <p className="workCardDesc">{item.desc}</p>
+                <div className="workCardFooter">
+                  {item.url ? (
+                    <a href={item.url} className="workCardLink" target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.name}`}>
+                      Visit Site →
+                    </a>
+                  ) : (
+                    <span className="workCardLinkDisabled">URL coming soon</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CONTACT CTA ── */}
+      <section className="section ctaSection" id="contact" aria-label="Get in touch">
+        <div className="sectionInner ctaInner">
+          <div className="sectionKicker">Ready?</div>
+          <h2 className="sectionTitle ctaTitle">Let's build something.</h2>
+          <p className="ctaBody">
+            Pick a service, drop a message — we move from idea to delivery fast.
+          </p>
+          <div className="ctaActions">
+            <HudButton href="mailto:maurinex.contact@gmail.com" label="Send Email" className="hudBtnInline" />
+            <HudButton href="https://wa.me/50646056792" label="WhatsApp" className="hudBtnInline hudBtnGhost" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer className="footer" aria-label="Footer">
+        <div className="footerInner">
+          <div className="footerBrand">
+            <span className="footerLogo">MAURINEX</span>
+            <p className="footerBlurb">Portfolio-first digital services. Clear offers, clean execution, fast turnaround.</p>
+          </div>
+          <div className="footerCol">
+            <div className="footerColTitle">Navigate</div>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div className="footerCol">
+            <div className="footerColTitle">Legal</div>
+            <a href="/legal/privacy/">Privacy</a>
+            <a href="/legal/terms/">Terms</a>
+          </div>
+        </div>
+        <div className="footerBottom">
+          <div className="footerLine" aria-hidden="true" />
+          <div className="footerCopy">© 2026 Maurinex · Delmas, Haiti · All rights reserved.</div>
+        </div>
+      </footer>
+
+    </div>
+  );
+}

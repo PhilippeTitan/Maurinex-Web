@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://maurinex.netlify.app/sitemap.xml
