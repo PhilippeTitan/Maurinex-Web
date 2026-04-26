@@ -1,5 +1,6 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { serviceDetails as serviceDetailsByLang } from './services-data.js';
 
 const copyByLang = {
   en: {
@@ -157,16 +158,19 @@ function splitHudLabel(label) {
     return { left: bySpace[0], right: bySpace.slice(1).join(' ') };
   }
 
-  const mid = Math.max(2, Math.floor(raw.length / 2));
-  return { left: raw.slice(0, mid), right: raw.slice(mid) };
+  return { left: raw, right: '' };
 }
 
-function HudButton({ href, label, className = '', ariaLabel, style }) {
+const HudButton = React.forwardRef(function HudButton(
+  { href, label, className = '', ariaLabel, style, icon, ...rest },
+  ref
+) {
   const { left, right } = splitHudLabel(label);
   const a11y = ariaLabel || label;
+  const iconNode = typeof icon === 'function' ? React.createElement(icon, {}) : icon;
 
   return (
-    <a className={`hudBtn ${className}`.trim()} href={href} aria-label={a11y} style={style}>
+    <a ref={ref} className={`hudBtn ${className}`.trim()} href={href} aria-label={a11y} style={style} {...rest}>
       <span className="hudBrkt hudBrktTl" aria-hidden="true" />
       <span className="hudBrkt hudBrktTr" aria-hidden="true" />
       <span className="hudBrkt hudBrktBl" aria-hidden="true" />
@@ -175,14 +179,16 @@ function HudButton({ href, label, className = '', ariaLabel, style }) {
       <span className="hudCenter" aria-hidden="true">
         <span className="hudText hudLeft">{left}</span>
         <span className="hudIcon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Target">
-            <path
-              fill="currentColor"
-              d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6a6.006 6.006 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4a4.005 4.005 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2a2 2 0 0 0-2-2Z"
-            />
-          </svg>
+          {iconNode || (
+            <svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Target">
+              <path
+                fill="currentColor"
+                d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6a6.006 6.006 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4a4.005 4.005 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2a2 2 0 0 0-2-2Z"
+              />
+            </svg>
+          )}
         </span>
-        <span className="hudText hudRight">{right}</span>
+        {right ? <span className="hudText hudRight">{right}</span> : null}
       </span>
 
       <span className="hudBar" aria-hidden="true" />
@@ -190,28 +196,65 @@ function HudButton({ href, label, className = '', ariaLabel, style }) {
       <span className="hudScan" aria-hidden="true" />
     </a>
   );
-}
+});
 
+HudButton.displayName = 'HudButton';
 function useLang() {
-  const [lang, setLang] = useState(() => {
+  const pickAuto = () => {
+    const raw = (
+      (typeof navigator !== 'undefined' && (navigator.languages?.[0] || navigator.language)) ||
+      (typeof document !== 'undefined' && document.documentElement.lang) ||
+      'en'
+    );
+
+    const lower = String(raw).toLowerCase();
+    return lower.startsWith('fr') ? 'fr' : 'en';
+  };
+
+  const [mode, setMode] = useState(() => {
     try {
-      return localStorage.getItem('maurine_lang') || 'en';
+      const storedMode = localStorage.getItem('maurine_lang_mode');
+      const storedLang = localStorage.getItem('maurine_lang');
+      if (storedMode) return storedMode;
+      return storedLang ? 'manual' : 'auto';
     } catch {
-      return 'en';
+      return 'auto';
     }
   });
 
-  const set = (next) => {
-    setLang(next);
+  const [lang, setLang] = useState(() => {
     try {
-      localStorage.setItem('maurine_lang', next);
+      const stored = localStorage.getItem('maurine_lang');
+      if (stored) return stored;
     } catch {}
-    document.documentElement.lang = next;
+    return pickAuto();
+  });
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem('maurine_lang', lang);
+      localStorage.setItem('maurine_lang_mode', mode);
+    } catch {}
+  }, [lang, mode]);
+
+  useEffect(() => {
+    if (mode !== 'auto') return;
+
+    const sync = () => setLang(pickAuto());
+    sync();
+
+    window.addEventListener('languagechange', sync);
+    return () => window.removeEventListener('languagechange', sync);
+  }, [mode]);
+
+  const set = (next) => {
+    setMode('manual');
+    setLang(next);
   };
 
   return [lang, set];
 }
-
 function useHeaderScrolled() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -236,6 +279,113 @@ function useLockBodyScroll(locked) {
   }, [locked]);
 }
 
+
+
+function IconHome(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" {...props}>
+      <path
+        fill="currentColor"
+        d="M12 3.1 3 10.6v10.3h6.4v-6.1h5.2v6.1H21V10.6L12 3.1Zm7 15.8h-2.4v-6.1H7.4v6.1H5V11.5l7-5.8 7 5.8v7.4Z"
+      />
+    </svg>
+  );
+}
+
+function IconGrid(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" {...props}>
+      <path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" />
+    </svg>
+  );
+}
+
+function IconMail(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" {...props}>
+      <path
+        fill="currentColor"
+        d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 2v.4l-8 5.4-8-5.4V7h16ZM4 17V9.2l7.4 5a1 1 0 0 0 1.2 0l7.4-5V17H4Z"
+      />
+    </svg>
+  );
+}
+
+function clamp(n, min, max) {
+  return Math.min(max, Math.max(min, n));
+}
+
+function GatedKineticNav({ items }) {
+  const itemRefs = useRef([]);
+  const rafRef = useRef(0);
+  const [widths, setWidths] = useState(() => items.map(() => 66));
+  const [hovered, setHovered] = useState(-1);
+
+  const compute = (clientX) => {
+    const base = 62;
+    const max = 150;
+    const radius = 170;
+
+    const next = items.map((_, i) => {
+      const el = itemRefs.current[i];
+      if (!el) return base;
+      const r = el.getBoundingClientRect();
+      const center = r.left + r.width / 2;
+      const dist = Math.abs(clientX - center);
+      const t = clamp(1 - dist / radius, 0, 1);
+      return Math.round(base + t * (max - base));
+    });
+
+    setWidths(next);
+  };
+
+  const onPointerMove = (e) => {
+    const x = e.clientX;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => compute(x));
+  };
+
+  const reset = () => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = 0;
+    setHovered(-1);
+    setWidths(items.map(() => 66));
+  };
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  return (
+    <div className="gkNav" role="group" aria-label="Primary navigation" onPointerMove={onPointerMove} onPointerLeave={reset}>
+      {items.map((item, i) => {
+        const isOpen = hovered === i;
+        const Icon = item.icon;
+
+        return (
+          <HudButton
+            key={item.href}
+            href={item.href}
+            label={item.label}
+            ariaLabel={item.label}
+            icon={Icon}
+            ref={(el) => {
+              itemRefs.current[i] = el;
+            }}
+            className={'hudBtnHeader gkHud ' + (isOpen ? 'isOpen' : '')}
+            style={{ width: widths[i] + 'px' }}
+            onPointerEnter={() => setHovered(i)}
+            onPointerLeave={() => setHovered(-1)}
+            onFocus={() => setHovered(i)}
+            onBlur={() => setHovered(-1)}
+          />
+        );
+      })}
+    </div>
+  );
+}
 function MetallicWordmark() {
   return (
     <span className="h1-brand no-animate metallic-wordmark" aria-hidden="true">
@@ -315,14 +465,20 @@ function HeroBackground() {
     mount.appendChild(renderer.domElement);
 
     const geometry = new THREE.BufferGeometry();
-    const count = 12000;
+    const count = 15000;
     const positions = new Float32Array(count * 3);
+    const aspect = Math.max(1, (wrapper.clientWidth || 1) / (wrapper.clientHeight || 1));
+    const cols = Math.round(clamp(Math.sqrt(count * aspect), 120, 260));
+    const rows = Math.ceil(count / cols);
+
+    const spacingX = 2.5;
+    const spacingY = 3.2;
 
     for (let i = 0; i < count; i++) {
-      const ix = (i % 150) - 75;
-      const iy = Math.floor(i / 150) - 60;
-      positions[i * 3] = ix * 1.8;
-      positions[i * 3 + 1] = iy * 1.8;
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      positions[i * 3] = (col - (cols - 1) / 2) * spacingX;
+      positions[i * 3 + 1] = (row - (rows - 1) / 2) * spacingY;
       positions[i * 3 + 2] = 0;
     }
 
@@ -545,63 +701,32 @@ function HeroBackground() {
       }
     }
 
-    const FLAME_LINK_DIST = 120;
-
-    function drawMobileFlameLinks(embers) {
-      const mobileDist = isMobileVfx() ? 84 : 96;
-      const m2 = mobileDist * mobileDist;
-      let links = 0;
-
-      for (let i = 0; i < embers.length; i++) {
-        for (let j = i + 1; j < embers.length; j++) {
-          if (links > 160) return;
-
-          const dx = embers[i].x - embers[j].x;
-          const dy = embers[i].y - embers[j].y;
-          const d2 = dx * dx + dy * dy;
-
-          if (d2 < m2) {
-            const d = Math.sqrt(d2);
-            const a = (1 - d / mobileDist) * 0.46;
-            const grad = ctx.createLinearGradient(embers[i].x, embers[i].y, embers[j].x, embers[j].y);
-            grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
-            grad.addColorStop(1, 'rgba(255,120,0,' + a * 0.62 + ')');
-            ctx.beginPath();
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 1.32;
-            ctx.moveTo(embers[i].x, embers[i].y);
-            ctx.lineTo(embers[j].x, embers[j].y);
-            ctx.stroke();
-            links++;
-          }
-        }
-      }
-    }
+    const FLAME_LINK_DIST = 110;
 
     function drawFlameLinks(embers) {
-      if (isMobileVfx()) {
-        drawMobileFlameLinks(embers);
-        return;
-      }
-
+      if (isMobileVfx()) return;
       if (mx === -9999) return;
+
+      const dist = FLAME_LINK_DIST;
+      const d2Max = dist * dist;
 
       for (let i = 0; i < embers.length; i++) {
         const dx = mx - embers[i].x;
         const dy = my - embers[i].y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < FLAME_LINK_DIST) {
-          const a = (1 - d / FLAME_LINK_DIST) * 1.08;
-          const grad = ctx.createLinearGradient(mx, my, embers[i].x, embers[i].y);
-          grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
-          grad.addColorStop(1, 'rgba(255,120,0,' + a * 0.5 + ')');
-          ctx.beginPath();
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.57;
-          ctx.moveTo(mx, my);
-          ctx.lineTo(embers[i].x, embers[i].y);
-          ctx.stroke();
-        }
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= d2Max) continue;
+
+        const d = Math.sqrt(d2);
+        const a = (1 - d / dist) * 1.08;
+        const grad = ctx.createLinearGradient(mx, my, embers[i].x, embers[i].y);
+        grad.addColorStop(0, 'rgba(255,215,0,' + a + ')');
+        grad.addColorStop(1, 'rgba(255,120,0,' + a * 0.5 + ')');
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.57;
+        ctx.moveTo(mx, my);
+        ctx.lineTo(embers[i].x, embers[i].y);
+        ctx.stroke();
       }
     }
 
@@ -656,7 +781,7 @@ function HeroBackground() {
     function buildEmbers() {
       const isMobile = isMobileMode();
       const areaDivisor = isMobile ? 3600 : 5200;
-      const maxCount = isMobile ? 220 : 180;
+      const maxCount = 45;
       const count = Math.min(Math.floor((W * H) / areaDivisor), maxCount);
       embers = [];
       for (let i = 0; i < count; i++) embers.push(new Ember());
@@ -933,6 +1058,28 @@ export default function App() {
   const scrolled = useHeaderScrolled();
   const [mobileOpen, setMobileOpen] = useState(false);
   useLockBodyScroll(mobileOpen);
+  const servicesCatalog = useMemo(() => serviceDetailsByLang[lang] || serviceDetailsByLang.en || [], [lang]);
+  const featuredServices = useMemo(() => {
+    const out = [];
+    for (let catIndex = 0; catIndex < servicesCatalog.length; catIndex++) {
+      const services = Array.isArray(servicesCatalog[catIndex]?.services) ? servicesCatalog[catIndex].services : [];
+      for (let svcIndex = 0; svcIndex < services.length; svcIndex++) {
+        const svc = services[svcIndex];
+        if (!svc?.title) continue;
+        out.push({ catIndex, svcIndex, title: svc.title, icon: svc.icon || '' });
+        if (out.length >= 9) return out;
+      }
+    }
+    return out;
+  }, [servicesCatalog]);
+  const navItems = useMemo(
+    () => [
+      { label: copy.nav.home, href: '/', icon: IconHome },
+      { label: copy.nav.services, href: '/services/', icon: IconGrid },
+      { label: copy.nav.contact, href: '/contact/', icon: IconMail }
+    ],
+    [copy.nav.contact, copy.nav.home, copy.nav.services]
+  );
 
   useEffect(() => {
     const onKey = (e) => {
@@ -957,33 +1104,20 @@ export default function App() {
             />
           </a>
 
-          <div className="headerCenter" />
-
-          <div className="headerActions">
-            <HudButton href="/" label={copy.nav.home} className="hudBtnHeader hudBtnServices" />
-            <HudButton href="/contact/" label={copy.nav.contact} className="hudBtnHeader" />
-
-            <div className="lang" aria-label="Language">
-              <button className={`langBtn ${lang === 'en' ? 'isActive' : ''}`} onClick={() => setLang('en')} type="button">
-                EN
-              </button>
-              <button className={`langBtn ${lang === 'fr' ? 'isActive' : ''}`} onClick={() => setLang('fr')} type="button">
-                FR
-              </button>
-            </div>
-
-            <button
-              className="navToggle"
-              type="button"
-              aria-label="Menu"
-              aria-expanded={mobileOpen ? 'true' : 'false'}
-              aria-controls="mobileNav"
-              onClick={() => setMobileOpen((s) => !s)}
-            >
-              <span />
-              <span />
-            </button>
+          <div className="headerCenter">
+            <GatedKineticNav items={navItems} />
           </div>
+          <button
+            className="navToggle"
+            type="button"
+            aria-label="Menu"
+            aria-expanded={mobileOpen ? 'true' : 'false'}
+            aria-controls="mobileNav"
+            onClick={() => setMobileOpen((s) => !s)}
+          >
+            <span />
+            <span />
+          </button>
         </div>
       </header>
 
@@ -1119,14 +1253,19 @@ export default function App() {
             </div>
 
             <div className="previewGrid">
-              {copy.sections.services.items.map((it) => (
-                <a className="pItem" href={it.href} key={it.title} aria-label={it.title}>
-                  <div className="pThumb" aria-hidden="true">
-                    <div className="pBg" />
-                    <div className="pOverlay" />
-                    <div className="pIcon">{it.icon}</div>
-                  </div>
-                  <div className="pLabel">{it.title}</div>
+              {featuredServices.map((svc) => (
+                <a
+                  className="svcMini"
+                  href={`/services/?cat=${svc.catIndex}&svc=${svc.svcIndex}`}
+                  key={`${svc.catIndex}-${svc.svcIndex}`}
+                  aria-label={svc.title}
+                >
+                  {svc.icon ? (
+                    <span className="svcMiniIcon" aria-hidden="true">
+                      {svc.icon}
+                    </span>
+                  ) : null}
+                  <span className="svcMiniTitle">{svc.title}</span>
                 </a>
               ))}
             </div>
