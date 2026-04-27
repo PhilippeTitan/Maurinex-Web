@@ -1,6 +1,18 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { ArrowRight, ArrowLeft, Instagram, Twitter, Linkedin } from 'lucide-react';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
+
+const Instagram = ({ size = 24 }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+);
+
+const Twitter = ({ size = 24 }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+);
+
+const Linkedin = ({ size = 24 }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+);
 
 import WebDevImg from './assets/img/services/Web Development.png';
 import VideoEditImg from './assets/img/services/Video Editing.png';
@@ -325,30 +337,14 @@ function HeroBackground() {
 function MetallicWordmark() {
   return (
     <span className="h1-brand metallic-wordmark" aria-hidden="true">
-      <span className="mx-letter mx-gold"><span className="mx-fill">M</span></span>
-      <span className="mx-letter mx-crimson mx-a">
-        <span className="mx-lambda-container">
-          <svg className="mx-lambda-svg" viewBox="0 0 100 100" role="img" aria-label="A">
-            <defs>
-              <linearGradient id="mx-crimson-grad" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="#fca5a5" />
-                <stop offset="20%" stopColor="#ef4444" />
-                <stop offset="45%" stopColor="#fee2e2" />
-                <stop offset="55%" stopColor="#991b1b" />
-                <stop offset="85%" stopColor="#dc2626" />
-                <stop offset="100%" stopColor="#450a0a" />
-              </linearGradient>
-            </defs>
-            <path d="M10,95 L50,20 L90,95" fill="none" stroke="url(#mx-crimson-grad)" strokeWidth="14" strokeLinecap="butt" />
-          </svg>
-        </span>
-      </span>
-      <span className="mx-letter mx-gold"><span className="mx-fill">U</span></span>
-      <span className="mx-letter mx-gold"><span className="mx-fill">R</span></span>
-      <span className="mx-letter mx-crimson"><span className="mx-fill">I</span></span>
-      <span className="mx-letter mx-gold"><span className="mx-fill">N</span></span>
-      <span className="mx-letter mx-gold"><span className="mx-fill">E</span></span>
-      <span className="mx-letter mx-gold"><span className="mx-fill">X</span></span>
+      <span className="mx-letter mx-gold q-font"><span className="mx-fill">M</span></span>
+      <span className="mx-letter mx-crimson mx-flipped-a q-font"><span className="mx-fill">Λ</span></span>
+      <span className="mx-letter mx-gold a-font"><span className="mx-fill">U</span></span>
+      <span className="mx-letter mx-gold a-font"><span className="mx-fill">R</span></span>
+      <span className="mx-letter mx-crimson o-font"><span className="mx-fill">I</span></span>
+      <span className="mx-letter mx-gold a-font"><span className="mx-fill">N</span></span>
+      <span className="mx-letter mx-gold a-font"><span className="mx-fill">E</span></span>
+      <span className="mx-letter mx-gold o-font"><span className="mx-fill">X</span></span>
     </span>
   );
 }
@@ -373,7 +369,7 @@ function HudButton({ href, label, className = '', onClick, ariaLabel }) {
       <span className="hudBrkt hudBrktBr" aria-hidden="true" />
       <span className="hudCenter" aria-hidden="true">
         <span className="hudText hudLeft">{left}</span>
-        <span className="hudIcon" aria-hidden="true">
+        <span className="hudIcon hudIconHover" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18">
             <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6a6.006 6.006 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4a4.005 4.005 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2a2 2 0 0 0-2-2Z" />
           </svg>
@@ -412,34 +408,32 @@ function ServicesPortal() {
     setTimeout(() => {
       setActiveId(null);
       setTransitioning(false);
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+      
+      // Precise centering logic moved here
+      const timer = setTimeout(() => {
+        const el = document.querySelector('.svcCarousel');
+        if (!el) return;
+
+        const navbar = document.querySelector('.navbar');
+        const navHeight = navbar ? navbar.offsetHeight : 0;
+        const rect = el.getBoundingClientRect();
+        const elTop = rect.top + window.scrollY;
+        const elHeight = rect.height;
+        const viewHeight = window.innerHeight;
+        
+        const visibleCenterY = navHeight + (viewHeight - navHeight) / 2;
+        const targetScrollY = (elTop + elHeight / 2) - visibleCenterY;
+
+        window.scrollTo({
+          top: targetScrollY,
+          behavior: 'smooth'
+        });
+      }, 50);
     }, 180);
   };
 
-  // Auto-center view on change with Navbar offset
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const targetSelector = activeId ? '.svcTierGrid' : '.svcCarousel';
-      const el = document.querySelector(targetSelector);
-      if (!el) return;
+  // Removed useEffect for auto-centering on change
 
-      const navbar = document.querySelector('.navbar');
-      const navHeight = navbar ? navbar.offsetHeight : 0;
-      const rect = el.getBoundingClientRect();
-      const elTop = rect.top + window.scrollY;
-      const elHeight = rect.height;
-      const viewHeight = window.innerHeight;
-      
-      const visibleCenterY = navHeight + (viewHeight - navHeight) / 2;
-      const targetScrollY = (elTop + elHeight / 2) - visibleCenterY;
-
-      window.scrollTo({
-        top: targetScrollY,
-        behavior: 'smooth'
-      });
-    }, 60);
-    return () => clearTimeout(timer);
-  }, [activeId]);
 
   return (
     <section className="section servicesSection" id="services" aria-label="Services">
@@ -594,7 +588,7 @@ function ServicesPortal() {
                 <span className="howpay-n">03</span>
               </div>
               <div className="howpay-icon-wrap">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3y-3.5" /></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3" /></svg>
               </div>
               <div className="howpay-k">Lock in Window</div>
               <div className="howpay-v">Once verified, your project is officially queued in our production calendar.</div>
@@ -711,7 +705,7 @@ export default function App() {
             <span className="heroTagWord">REFLECT</span>
           </div>
           <div className="heroActions">
-            <HudButton href="#services" label="View Services" className="hudBtnHero" />
+            <HudButton href="#services" label="SERVICES" className="hudBtnHero" />
           </div>
         </div>
 
