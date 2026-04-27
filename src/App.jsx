@@ -338,9 +338,12 @@ function HeroBackground() {
 
 // ─── METALLIC WORDMARK ────────────────────────────────────────────────────────
 
-function MetallicWordmark() {
+function MetallicWordmark({ size = 'hero' }) {
+  const cls = size === 'nav'    ? 'metallic-wordmark mx-nav'
+            : size === 'footer' ? 'metallic-wordmark mx-footer'
+            : 'h1-brand metallic-wordmark';
   return (
-    <span className="h1-brand metallic-wordmark" aria-hidden="true">
+    <span className={cls} aria-hidden="true">
       <span className="mx-letter mx-gold q-font"><span className="mx-fill">M</span></span>
       <span className="mx-letter mx-crimson mx-flipped-a q-font"><span className="mx-fill">Λ</span></span>
       <span className="mx-letter mx-gold a-font"><span className="mx-fill">U</span></span>
@@ -613,6 +616,139 @@ function ServicesPortal() {
   );
 }
 
+// ─── CONTACT SECTION ─────────────────────────────────────────────────────────
+
+function ContactSection() {
+  const [fields, setFields] = useState({ name: '', email: '', service: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const isTyping = fields.name || fields.email || fields.service || fields.message;
+
+  const set = (k) => (e) => setFields(f => ({ ...f, [k]: e.target.value }));
+
+  const handleEmail = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    try {
+      await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(fields),
+      });
+      setSubmitted(true);
+    } catch {
+      setSending(false);
+    }
+  };
+
+  const handleWhatsApp = () => {
+    const parts = [
+      `Hi, I'm ${fields.name || 'a potential client'}.`,
+      fields.service ? `I'm interested in: ${fields.service}.` : '',
+      fields.message ? `Here's what I need:\n${fields.message}` : '',
+    ].filter(Boolean).join('\n');
+    const url = `https://wa.me/50646056792?text=${encodeURIComponent(parts)}`;
+    window.open(url, '_blank', 'noopener');
+  };
+
+  const SOCIALS = [
+    { label: 'Instagram', handle: '@maurinex', href: '#', cls: 'socialPortalInsta', icon: <Instagram size={20} /> },
+    { label: 'Twitter / X', handle: '@maurinex', href: '#', cls: 'socialPortalTwitter', icon: <Twitter size={20} /> },
+    { label: 'LinkedIn', handle: 'Melchi Maurice', href: '#', cls: 'socialPortalLinkedin', icon: <Linkedin size={20} /> },
+  ];
+
+  return (
+    <section className="section ctaSection" id="contact" aria-label="Get in touch">
+      <div className="sectionInner ctaInner">
+        <div className="sectionKicker">Ready?</div>
+        <h2 className="sectionTitle ctaTitle">Let's build something.</h2>
+        <p className="ctaBody">Describe your idea — then choose how to send it.</p>
+
+        {submitted ? (
+          <div className="ctaSent">
+            <span className="ctaSentIcon">✦</span>
+            <p className="ctaSentTitle">Message received.</p>
+            <p className="ctaSentSub">We'll get back to you within 24 hours.</p>
+          </div>
+        ) : (
+          <div className="ctaCompose">
+            {/* ── FIELDS ── */}
+            <div className="ctaFormRow">
+              <div className="ctaFieldWrap">
+                <label className="ctaLabel" htmlFor="cta-name">Name</label>
+                <input id="cta-name" className="ctaInput" type="text" placeholder="Name" value={fields.name} onChange={set('name')} />
+              </div>
+              <div className="ctaFieldWrap">
+                <label className="ctaLabel" htmlFor="cta-email">Email</label>
+                <input id="cta-email" className="ctaInput" type="email" placeholder="hello@example.com" value={fields.email} onChange={set('email')} />
+              </div>
+            </div>
+            <div className="ctaFieldWrap">
+              <label className="ctaLabel" htmlFor="cta-service">Service</label>
+              <select id="cta-service" className="ctaInput ctaSelect" value={fields.service} onChange={set('service')}>
+                <option value="">Select a service…</option>
+                <option>Web Development</option>
+                <option>Video Editing</option>
+                <option>Brand &amp; Identity</option>
+                <option>Streaming Setup</option>
+                <option>Tech Support</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div className="ctaFieldWrap">
+              <label className="ctaLabel" htmlFor="cta-message">Message</label>
+              <textarea id="cta-message" className="ctaInput ctaTextarea" placeholder="Describe your idea — scope, timeline, budget…" value={fields.message} onChange={set('message')} />
+            </div>
+
+            {/* ── SEND CHANNELS ── */}
+            <div className={`ctaChannels ${isTyping ? 'ctaChannelsActive' : ''}`}>
+              <div className="ctaChannelsDivider">
+                <span className="socialPortalLine" />
+                <span className="socialPortalLabel">{isTyping ? 'send via' : 'or find me on'}</span>
+                <span className="socialPortalLine" />
+              </div>
+
+              {isTyping ? (
+                /* ── COMPOSE MODE: two send buttons ── */
+                <div className="ctaSendRow">
+                  <button type="button" className="ctaSendBtn ctaSendEmail" onClick={handleEmail} disabled={sending}>
+                    <span className="ctaSendBtnIcon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <span className="ctaSendBtnLabel">{sending ? 'Sending…' : 'Send via Email'}</span>
+                    <span className="ctaSendBtnSub">maurinex.contact@gmail.com</span>
+                  </button>
+                  <button type="button" className="ctaSendBtn ctaSendWA" onClick={handleWhatsApp}>
+                    <span className="ctaSendBtnIcon"><WhatsApp size={18} /></span>
+                    <span className="ctaSendBtnLabel">Send via WhatsApp</span>
+                    <span className="ctaSendBtnSub">Opens with your message pre-filled</span>
+                  </button>
+                </div>
+              ) : (
+                /* ── IDLE MODE: social links ── */
+                <div className="socialPortalGrid">
+                  <a href="https://wa.me/50646056792" className="socialPortalCard socialPortalWhatsapp" target="_blank" rel="noopener noreferrer">
+                    <span className="socialPortalIcon"><WhatsApp size={20} /></span>
+                    <span className="socialPortalName">WhatsApp</span>
+                    <span className="socialPortalHandle">+509 46 05 6792</span>
+                  </a>
+                  {SOCIALS.map(s => (
+                    <a key={s.label} href={s.href} className={`socialPortalCard ${s.cls}`} target="_blank" rel="noopener noreferrer">
+                      <span className="socialPortalIcon">{s.icon}</span>
+                      <span className="socialPortalName">{s.label}</span>
+                      <span className="socialPortalHandle">{s.handle}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 // ─── NAVBAR ───────────────────────────────────────────────────────────────────
 
 function Navbar({ scrolled }) {
@@ -629,7 +765,7 @@ function Navbar({ scrolled }) {
     <nav className={`navbar ${scrolled ? 'navScrolled' : ''}`} aria-label="Primary navigation">
       <a className="navBrand" href="/" aria-label="Maurinex Home">
         <img src="/assets/img/logo.png" className="navLogoMark" alt="Maurinex Logo" />
-        <span className="navBrandText">MAURINEX</span>
+        <span className="navBrandText" aria-label="Maurinex"><MetallicWordmark size="nav" /></span>
       </a>
 
       <div className="navLinks" role="list">
@@ -732,35 +868,32 @@ export default function App() {
       <section className="section aboutSection" id="about" aria-label="About">
         <div className="sectionInner aboutInner">
           <div className="aboutLeft" aria-hidden="true">
-            <div className="aboutFrame">
-              <img src={MeImg} alt="Melchi Maurice" className="aboutMeImg" />
-              <div className="aboutFrameAccentBar" aria-hidden="true" />
+            <div className="svcCard aboutCard">
+              <div className="svcCardImg" style={{ backgroundImage: `url(${MeImg})` }} />
+              <div className="svcCardGlow" />
             </div>
             <div className="aboutCornerTl" />
             <div className="aboutCorner" />
             <div className="aboutFrameMeta">
-              <span>Melchi Maurice</span>
-              <span>Delmas, Haiti</span>
+              <span className="aboutMetaName">Melchisedek Maurice</span>
+              <span className="aboutMetaRole">Founder &amp; Lead Developer</span>
+              <span>Port-au-Prince, Haiti</span>
               <span>Est. 2023</span>
             </div>
           </div>
 
           <div className="aboutRight">
             <div className="sectionKicker">About</div>
-            <h2 className="sectionTitle aboutTitle">A boutique studio<br />with a clean finish.</h2>
+            <h2 className="sectionTitle aboutTitle">Melchisedek Philippe Maurice</h2>
 
             <div className="aboutBioBlock">
               <p className="aboutBioLead">
-                I'm <strong>Melchi Maurice</strong> — 20 years old, developer, video editor, and founder.
-                Maurinex is the operation I built to turn that into something real.
+                Founder &amp; Lead Developer — developer, video editor, and graphic designer.
+                I built the Maurinex ecosystem.
               </p>
               <p className="aboutBody">
-                Based out of Delmas, Haiti — building web platforms, video systems, broadcast tools,
-                and brand identities that feel premium and actually work.
-              </p>
-              <p className="aboutBody">
-                Everything from the first message to the final handoff is handled directly by me.
-                No middlemen, no bloat — just clean execution on every deliverable.
+                3 years of experience shipping web platforms, video systems, broadcast tools, and brand identities.
+                Everything handled directly by me — my services reflect you.
               </p>
             </div>
 
@@ -770,8 +903,8 @@ export default function App() {
                 <span className="aboutStatLabel">Projects Shipped</span>
               </div>
               <div className="aboutStat">
-                <span className="aboutStatNum">72h</span>
-                <span className="aboutStatLabel">Avg. Turnaround</span>
+                <span className="aboutStatNum">3</span>
+                <span className="aboutStatLabel">Years Experience</span>
               </div>
               <div className="aboutStat">
                 <span className="aboutStatNum">1:1</span>
@@ -779,9 +912,11 @@ export default function App() {
               </div>
             </div>
 
-            <blockquote className="aboutQuote">
-              "Simple, intentional, and launch-ready."
-            </blockquote>
+            <a className="aboutArtLine" href="https://instagram.com/philippedezign" target="_blank" rel="noopener noreferrer">
+              <span className="aboutArtLineLabel">Graphic Design</span>
+              <span className="aboutArtLineSep">→</span>
+              <span className="aboutArtLineHandle">@philippedezign</span>
+            </a>
 
             <HudButton href="#contact" label="Contact Us" className="hudBtnInline" />
           </div>
@@ -842,106 +977,11 @@ export default function App() {
       </section>
 
       {/* ── CONTACT CTA ── */}
-      <section className="section ctaSection" id="contact" aria-label="Get in touch">
-        <div className="sectionInner ctaInner">
-          <div className="sectionKicker">Ready?</div>
-          <h2 className="sectionTitle ctaTitle">Let's build something.</h2>
-          <p className="ctaBody">Drop a message — we move from idea to delivery fast.</p>
-
-          {/* ── EMAIL FORM ── */}
-          <form
-            className="ctaForm"
-            action="https://formspree.io/f/YOUR_FORM_ID"
-            method="POST"
-            onSubmit={(e) => {
-              const btn = e.currentTarget.querySelector('.ctaSubmitBtn');
-              btn.textContent = 'Sending…';
-              btn.disabled = true;
-            }}
-          >
-            <div className="ctaFormRow">
-              <div className="ctaFieldWrap">
-                <label className="ctaLabel" htmlFor="cta-name">Name</label>
-                <input id="cta-name" className="ctaInput" type="text" name="name" placeholder="Name" required />
-              </div>
-              <div className="ctaFieldWrap">
-                <label className="ctaLabel" htmlFor="cta-email">Email</label>
-                <input id="cta-email" className="ctaInput" type="email" name="email" placeholder="hello@example.com" required />
-              </div>
-            </div>
-            <div className="ctaFieldWrap">
-              <label className="ctaLabel" htmlFor="cta-service">Service</label>
-              <select id="cta-service" className="ctaInput ctaSelect" name="service">
-                <option value="">Select a service…</option>
-                <option>Web Development</option>
-                <option>Video Editing</option>
-                <option>Brand &amp; Identity</option>
-                <option>Streaming Setup</option>
-                <option>Tech Support</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div className="ctaFieldWrap">
-              <label className="ctaLabel" htmlFor="cta-message">Message</label>
-              <textarea id="cta-message" className="ctaInput ctaTextarea" name="message" placeholder="Tell me about your project — scope, timeline, budget…" required />
-            </div>
-            <button type="submit" className="hudBtn hudBtnTier ctaSubmitBtn">
-              <span className="hudBrkt hudBrktTl" aria-hidden="true" />
-              <span className="hudBrkt hudBrktTr" aria-hidden="true" />
-              <span className="hudBrkt hudBrktBl" aria-hidden="true" />
-              <span className="hudBrkt hudBrktBr" aria-hidden="true" />
-              <span className="hudCenter" aria-hidden="true">
-                <span className="link-text">Send Message</span>
-              </span>
-              <span className="hudBar" aria-hidden="true" />
-              <span className="hudBarFill" aria-hidden="true" />
-              <span className="hudScan" aria-hidden="true" />
-            </button>
-          </form>
-
-          {/* ── SOCIAL PORTAL ── */}
-          <div className="socialPortal">
-            <div className="socialPortalDivider">
-              <span className="socialPortalLine" />
-              <span className="socialPortalLabel">or reach out directly</span>
-              <span className="socialPortalLine" />
-            </div>
-            <div className="socialPortalGrid">
-              <a href="https://wa.me/50646056792" className="socialPortalCard socialPortalWhatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <span className="socialPortalIcon"><WhatsApp size={22} /></span>
-                <span className="socialPortalName">WhatsApp</span>
-                <span className="socialPortalHandle">+509 46 05 6792</span>
-              </a>
-              <a href="mailto:maurinex.contact@gmail.com" className="socialPortalCard socialPortalEmail" aria-label="Email">
-                <span className="socialPortalIcon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <span className="socialPortalName">Email</span>
-                <span className="socialPortalHandle">maurinex.contact@gmail.com</span>
-              </a>
-              <a href="#" className="socialPortalCard socialPortalInsta" aria-label="Instagram">
-                <span className="socialPortalIcon"><Instagram size={22} /></span>
-                <span className="socialPortalName">Instagram</span>
-                <span className="socialPortalHandle">@maurinex</span>
-              </a>
-              <a href="#" className="socialPortalCard socialPortalTwitter" aria-label="Twitter / X">
-                <span className="socialPortalIcon"><Twitter size={22} /></span>
-                <span className="socialPortalName">Twitter / X</span>
-                <span className="socialPortalHandle">@maurinex</span>
-              </a>
-              <a href="#" className="socialPortalCard socialPortalLinkedin" aria-label="LinkedIn">
-                <span className="socialPortalIcon"><Linkedin size={22} /></span>
-                <span className="socialPortalName">LinkedIn</span>
-                <span className="socialPortalHandle">Melchi Maurice</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactSection />
       <footer className="footer" aria-label="Footer">
         <div className="footerInner">
           <div className="footerBrand">
-            <span className="footerLogo">MAURINEX</span>
+            <span className="footerLogo" aria-label="Maurinex"><MetallicWordmark size="footer" /></span>
             <p className="footerBlurb">Portfolio-first digital services. Clear offers, clean execution, fast turnaround.</p>
           </div>
           <div className="footerCol">
