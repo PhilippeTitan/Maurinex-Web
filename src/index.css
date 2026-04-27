@@ -1,5 +1,5 @@
 /* ─── FONTS ─────────────────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;600&family=Josefin+Sans:wght@300;400;600&family=Quantico:wght@700&family=Audiowide&family=Orbitron:wght@700&display=swap');
+/* Fonts are loaded via <link rel="preload"> in index.html — see index-head-snippet.html */
 
 /* ─── TOKENS ────────────────────────────────────────────────────────────────── */
 :root {
@@ -14,9 +14,9 @@
   --gold-mid:     #C8A93A;
   --crimson:      #991b1b;
   --white:        #ffffff;
-  --white-dim:    #cccccc;
-  --white-faint:  #888888;
-  --white-ghost:  #333333;
+  --white-dim:    #e8e8e8;
+  --white-faint:  #aaaaaa;
+  --white-ghost:  #777777;
 
   --ff-display:   'Josefin Sans', sans-serif;
   --ff-serif:     'Cormorant Garamond', Georgia, serif;
@@ -491,7 +491,7 @@ strong { font-weight: 600; color: var(--gold); }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
   font-family: var(--ff-ui);
   font-size: clamp(14px, 1.8vw, 18px);
   letter-spacing: 12px;
@@ -499,8 +499,91 @@ strong { font-weight: 600; color: var(--gold); }
   text-transform: uppercase;
   margin-top: 10px;
 }
-.heroTagDot { color: var(--gold); font-weight: 700; }
-.heroTagWord { color: var(--white-dim); }
+
+.heroTagDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0f0f0, #a0a0a0 55%, #686868 100%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.5);
+  flex-shrink: 0;
+  font-size: 0;
+}
+
+/* ── shared pill base ── */
+.heroTagWord {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px 6px 20px;
+  border-radius: 999px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: clamp(13px, 1.6vw, 17px);
+  letter-spacing: 6px;
+  color: #111;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ── stamped notch removed ── */
+
+/* ── noise texture overlay ── */
+.heroTagWord::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── SERVICES + THAT → silver ── */
+.heroTagWord:not(:last-child) {
+  background: linear-gradient(
+    160deg,
+    #e8e8e8 0%,
+    #c2c2c2 20%,
+    #f5f5f5 38%,
+    #a8a8a8 55%,
+    #d4d4d4 70%,
+    #b0b0b0 85%,
+    #e0e0e0 100%
+  );
+  box-shadow:
+    0 2px 0 #888 inset,
+    0 -1px 0 #fff8 inset,
+    0 3px 10px rgba(0,0,0,0.55),
+    0 1px 0 rgba(255,255,255,0.2);
+  border: 1px solid #999;
+}
+
+/* ── REFLECT → gold ── */
+.heroTagWord:last-child {
+  background: linear-gradient(
+    160deg,
+    #ffe066 0%,
+    #c8940a 18%,
+    #ffe680 36%,
+    #a87200 54%,
+    #f0c040 70%,
+    #b8820e 85%,
+    #ffd54f 100%
+  );
+  box-shadow:
+    0 2px 0 #8a5f00 inset,
+    0 -1px 0 #fff8 inset,
+    0 3px 10px rgba(0,0,0,0.55),
+    0 1px 0 rgba(255,255,255,0.2);
+  border: 1px solid #b8900a;
+}
 
 .heroActions { margin-top: 8px; }
 

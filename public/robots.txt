@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maurinex.com/sitemap.xml
