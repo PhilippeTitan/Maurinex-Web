@@ -201,7 +201,6 @@ function HeroBackground() {
   const wrapRef = useRef(null);
   const threeMountRef = useRef(null);
 
-  // Three.js wave grid
   useEffect(() => {
     const wrapper = wrapRef.current;
     const mount = threeMountRef.current;
@@ -395,17 +394,6 @@ function HudButton({ href, label, className = '', onClick, ariaLabel }) {
 function ServicesPortal() {
   const [activeId, setActiveId] = useState(null);
   const [transitioning, setTransitioning] = useState(false);
-  const [carouselIndex, setCarouselIndex] = useState(0);
-  const trackRef = useRef(null);
-  const isDragging = useRef(false);
-  const dragStart = useRef(0);
-  const dragOffset = useRef(0);
-
-  const CARD_W = 300;
-  const CARD_GAP = 24;
-  const STEP = CARD_W + CARD_GAP;
-  const VISIBLE = 3; // approx visible at once
-  const MAX_INDEX = Math.max(0, SERVICES.length - VISIBLE);
 
   const active = SERVICES.find(s => s.id === activeId);
 
@@ -426,28 +414,6 @@ function ServicesPortal() {
       document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
     }, 180);
   };
-
-  const goTo = (i) => setCarouselIndex(Math.min(MAX_INDEX, Math.max(0, i)));
-
-  // Drag to scroll
-  const onMouseDown = (e) => {
-    isDragging.current = true;
-    dragStart.current = e.clientX;
-    dragOffset.current = 0;
-  };
-  const onMouseMove = (e) => {
-    if (!isDragging.current) return;
-    dragOffset.current = e.clientX - dragStart.current;
-  };
-  const onMouseUp = () => {
-    if (!isDragging.current) return;
-    isDragging.current = false;
-    if (dragOffset.current < -60) goTo(carouselIndex + 1);
-    else if (dragOffset.current > 60) goTo(carouselIndex - 1);
-    dragOffset.current = 0;
-  };
-
-  const translateX = -(carouselIndex * STEP);
 
   return (
     <section className="section servicesSection" id="services" aria-label="Services">
@@ -473,56 +439,31 @@ function ServicesPortal() {
 
         <div className={`svcBody ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`}>
 
-          {/* ── CAROUSEL VIEW ── */}
+          {/* ── CAROUSEL VIEW (Infinite Marquee) ── */}
           {!activeId && (
-            <>
-              <div
-                className="svcCarousel"
-                onMouseDown={onMouseDown}
-                onMouseMove={onMouseMove}
-                onMouseUp={onMouseUp}
-                onMouseLeave={onMouseUp}
-              >
-                <div 
-                  className="svcTrack" 
-                  ref={trackRef} 
-                  style={{ transform: `translateX(${translateX}px)` }}
-                >
-                  {SERVICES.map((svc) => (
-                    <button
-                      key={svc.id}
-                      onClick={() => !isDragging.current && selectService(svc.id)}
-                      className="svcCard"
-                    >
-                      <div className="svcCardImg" style={{ backgroundImage: `url(${svc.image})` }} />
-                      <div className="svcCardInfo">
-                        <div className="svcCardContent">
-                          <h3 className="svcCardTitle">{svc.title}</h3>
-                          <p className="svcCardTag">{svc.tagline}</p>
-                          <div className="svcCardPrompt">
-                            TAP TO VIEW TIERS <ArrowRight size={14} />
-                          </div>
+            <div className="svcCarousel">
+              <div className="svcTrack">
+                {[...SERVICES, ...SERVICES].map((svc, idx) => (
+                  <button
+                    key={`${svc.id}-${idx}`}
+                    onClick={() => selectService(svc.id)}
+                    className="svcCard"
+                  >
+                    <div className="svcCardImg" style={{ backgroundImage: `url(${svc.image})` }} />
+                    <div className="svcCardInfo">
+                      <div className="svcCardContent">
+                        <h3 className="svcCardTitle">{svc.title}</h3>
+                        <p className="svcCardTag">{svc.tagline}</p>
+                        <div className="svcCardPrompt">
+                          TAP TO VIEW TIERS <ArrowRight size={14} />
                         </div>
                       </div>
-                      <div className="svcCardGlow" />
-                    </button>
-                  ))}
-                </div>
+                    </div>
+                    <div className="svcCardGlow" />
+                  </button>
+                ))}
               </div>
-              <div className="svcCarouselNav">
-                <button className="svcNavBtn" onClick={() => goTo(carouselIndex - 1)} disabled={carouselIndex === 0} aria-label="Previous services">
-                  <ArrowLeft size={18} />
-                </button>
-                <div className="svcNavDots">
-                  {Array.from({ length: MAX_INDEX + 1 }).map((_, i) => (
-                    <button key={i} className={`svcNavDot ${i === carouselIndex ? 'active' : ''}`} onClick={() => goTo(i)} aria-label={`Go to slide ${i + 1}`} />
-                  ))}
-                </div>
-                <button className="svcNavBtn" onClick={() => goTo(carouselIndex + 1)} disabled={carouselIndex === MAX_INDEX} aria-label="Next services">
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </>
+            </div>
           )}
 
           {/* ── TIER VIEW ── */}
@@ -633,7 +574,6 @@ export default function App() {
     const onScroll = () => {
       const sy = window.scrollY;
       setScrolled(sy > 40);
-      // hero blur/fade: starts at 20% of viewport height, completes at 90%
       const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, (sy - vh * 0.2) / (vh * 0.7)));
       setHeroScroll(progress);
@@ -684,7 +624,7 @@ export default function App() {
         <div className="scrollHint" aria-hidden="true">Scroll to Explore</div>
       </section>
 
-      {/* ── ABOUT ── */}
+      {/* ── ABOUT ── ... (rest of sections unchanged) ... */}
       <section className="section aboutSection" id="about" aria-label="About">
         <div className="sectionInner aboutInner">
           <div className="aboutLeft" aria-hidden="true">
@@ -744,7 +684,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── HOW WE WORK ── */}
       <section className="section howSection" id="how" aria-label="How we work">
         <div className="sectionInner">
           <div className="sectionKicker">Process</div>
@@ -765,7 +704,6 @@ export default function App() {
 
       <ServicesPortal />
 
-      {/* ── WORK ── */}
       <section className="section workSection" id="work" aria-label="Selected work">
         <div className="sectionInner">
           <div className="sectionKicker">Portfolio</div>
@@ -786,9 +724,7 @@ export default function App() {
                 <p className="workCardDesc">{item.desc}</p>
                 <div className="workCardFooter">
                   {item.url ? (
-                    <a href={item.url} className="workCardLink" target="_blank" rel="noopener noreferrer" aria-label={`Visit ${item.name}`}>
-                      Visit Site →
-                    </a>
+                    <a href={item.url} className="workCardLink" target="_blank" rel="noopener noreferrer">Visit Site →</a>
                   ) : (
                     <span className="workCardLinkDisabled">URL coming soon</span>
                   )}
@@ -799,7 +735,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── CONTACT CTA ── */}
       <section className="section ctaSection" id="contact" aria-label="Get in touch">
         <div className="sectionInner ctaInner">
           <div className="sectionKicker">Ready?</div>
@@ -814,7 +749,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
       <footer className="footer" aria-label="Footer">
         <div className="footerInner">
           <div className="footerBrand">
@@ -839,7 +773,6 @@ export default function App() {
           <div className="footerCopy">© 2026 Maurinex · Delmas, Haiti · All rights reserved.</div>
         </div>
       </footer>
-
     </div>
   );
 }
