@@ -506,17 +506,22 @@ strong { font-weight: 600; color: var(--gold); }
   z-index: 2;
 }
 
-.aboutPlaceholder {
-  font-family: var(--ff-display);
-  font-size: 140px;
-  line-height: 1;
-  position: relative;
+.aboutMeImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   z-index: 1;
-  background: linear-gradient(180deg, var(--black-4) 0%, var(--black-5) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -4px;
+  opacity: 0.9;
+  filter: saturate(1.1) brightness(1.05);
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+.aboutFrame:hover .aboutMeImg {
+  transform: scale(1.05);
+  opacity: 1;
 }
 
 .aboutCornerTl {
@@ -695,8 +700,9 @@ strong { font-weight: 600; color: var(--gold); }
 
 .svcBackBtn {
   position: absolute;
-  left: calc(50% - 480px); 
-  top: 10px;
+  left: calc(50% - 560px); /* Pushed further left to clear the Tier I card */
+  top: 340px; /* Centered vertically relative to the 600px card */
+  transform: translateY(-50%);
   font-family: var(--ff-ui);
   font-size: 11px;
   letter-spacing: 4px;
@@ -713,18 +719,10 @@ strong { font-weight: 600; color: var(--gold); }
   font-weight: 700;
 }
 
-@media (max-width: 1000px) {
-  .svcBackBtn {
-    position: static;
-    margin-bottom: 24px;
-    align-self: center;
-  }
-}
-
 .svcBackBtn:hover {
   background: rgba(255, 215, 0, 0.15);
   border-color: var(--gold);
-  transform: translateX(8px);
+  transform: translateY(-50%) translateX(-8px);
   color: var(--white);
   box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
 }
@@ -1143,7 +1141,7 @@ strong { font-weight: 600; color: var(--gold); }
   max-width: var(--max-w);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 48px;
 }
 
@@ -1160,6 +1158,23 @@ strong { font-weight: 600; color: var(--gold); }
 .footerCol { display: flex; flex-direction: column; gap: 10px; }
 .footerCol a { font-size: 13px; color: var(--white-faint); transition: color var(--transition); }
 .footerCol a:hover { color: var(--gold); }
+
+.footerSocial {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.footerSocial a {
+  color: var(--white-faint);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footerSocial a:hover {
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
 .footerBottom { max-width: var(--max-w); margin: 0 auto; margin-top: 40px; }
 .footerLine { width: 100%; height: 1px; background: var(--black-5); margin-bottom: 20px; }
 .footerCopy { font-family: var(--ff-serif); font-size: 12px; font-style: italic; color: var(--white-ghost); }
@@ -1187,3 +1202,313 @@ strong { font-weight: 600; color: var(--gold); }
 
 /* ─── SELECTION ──────────────────────────────────────────────────────────────── */
 ::selection { background: var(--gold-faint); color: var(--white); }
+
+/* ─── PAYMENT & HOW-TO-PAY (Imported from MaurAIR) ─────────────────────────── */
+@keyframes bg-morph {
+  0%   { background-position: 0% 50%; }
+  33%  { background-position: 50% 100%; }
+  66%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes blob-mc  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-15px) scale(1.1)} }
+@keyframes blob-nc  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-15px,12px) scale(1.08)} }
+@keyframes blob-gold{ 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(0.95)} }
+@keyframes shimmer-mc { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes shimmer-nc { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes border-pulse-mc { 0%,100%{opacity:.6} 50%{opacity:1} }
+@keyframes border-pulse-nc { 0%,100%{opacity:.6} 50%{opacity:1} }
+@keyframes wm-pulse { 0%,100%{opacity:.18} 50%{opacity:.28} }
+
+.pay-section {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 28px;
+  border: 0.5px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+  max-width: 800px;
+  margin: 48px auto 0;
+  background: linear-gradient(125deg,#0d0508 0%,#080c18 25%,#0a0a06 50%,#0d0508 75%,#060a16 100%);
+  background-size: 400% 400%;
+  animation: bg-morph 10s ease infinite;
+}
+.pay-section-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(40px);
+}
+.blob-mc   { width:160px; height:160px; background:rgba(180,20,20,0.18);  top:-40px; left:-20px; animation:blob-mc 9s ease-in-out infinite; }
+.blob-nc   { width:160px; height:160px; background:rgba(30,70,200,0.18);  bottom:-40px; right:-20px; animation:blob-nc 11s ease-in-out infinite 1s; }
+.blob-gold { width:120px; height:120px; background:rgba(200,155,30,0.1);  top:50%; left:50%; transform:translate(-50%,-50%); animation:blob-gold 7s ease-in-out infinite 2s; }
+
+.pay-section-label {
+  font-family: var(--ff-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(240,192,80,0.5);
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.pay-section-label::before,
+.pay-section-label::after {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 0.5px;
+  background: rgba(240,192,80,0.25);
+  vertical-align: middle;
+  margin: 0 10px;
+}
+.pay-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+.pay-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pay-card.mc {
+  background: linear-gradient(135deg,#130a0a 0%,#0e0e10 60%);
+  border: 0.5px solid rgba(204,30,30,0.3);
+  box-shadow: inset 0 0 40px rgba(204,30,30,0.04);
+  animation: border-pulse-mc 3s ease-in-out infinite;
+}
+.pay-card.nc {
+  background: linear-gradient(135deg,#070c18 0%,#0e0e10 60%);
+  border: 0.5px solid rgba(37,99,235,0.3);
+  box-shadow: inset 0 0 40px rgba(37,99,235,0.04);
+  animation: border-pulse-nc 3s ease-in-out infinite 1.5s;
+}
+.pay-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-size: 200% 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+.pay-card.mc::before {
+  background-image: linear-gradient(90deg,rgba(204,30,30,0) 0%,rgba(204,30,30,0.5) 40%,rgba(255,107,107,0.7) 50%,rgba(204,30,30,0.5) 60%,rgba(204,30,30,0) 100%);
+  animation: shimmer-mc 4s linear infinite;
+}
+.pay-card.nc::before {
+  background-image: linear-gradient(90deg,rgba(29,78,216,0) 0%,rgba(29,78,216,0.5) 35%,rgba(240,192,80,0.6) 50%,rgba(29,78,216,0.5) 65%,rgba(29,78,216,0) 100%);
+  animation: shimmer-nc 4s linear infinite 2s;
+}
+.pay-card .orb {
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.2;
+  filter: blur(20px);
+}
+.pay-card.mc .orb { background: #cc1e1e; }
+.pay-card.nc .orb { background: #2563eb; }
+.pay-wm {
+  position: absolute;
+  right: 12px; bottom: -10px;
+  font-family: var(--ff-display);
+  font-size: 68px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  z-index: 0;
+  color: var(--gold);
+  animation: wm-pulse 3s ease-in-out infinite;
+}
+.pay-card.nc .pay-wm { animation-delay: 1.5s; }
+.pay-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.pay-badge {
+  font-family: var(--ff-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.pay-card.mc .pay-badge { background:rgba(204,30,30,0.18); color:#f87171; border:0.5px solid rgba(204,30,30,0.35); }
+.pay-card.nc .pay-badge { background:rgba(37,99,235,0.2);  color:#93c5fd; border:0.5px solid rgba(37,99,235,0.45); }
+.pay-dot-line { flex:1; border-top:0.5px dashed rgba(255,255,255,0.06); }
+.pay-num {
+  font-family: var(--ff-display);
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: .06em;
+  position: relative;
+  z-index: 1;
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.pay-card.mc .pay-num {
+  background-image: linear-gradient(90deg,#f87171 0%,#ff4444 40%,#ffffff 50%,#ff4444 60%,#f87171 100%);
+  animation: shimmer-mc 3s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(204,30,30,0.8));
+}
+.pay-card.nc .pay-num {
+  background-image: linear-gradient(90deg,#f0c050 0%,#fde68a 40%,#ffffff 50%,#fde68a 60%,#f0c050 100%);
+  animation: shimmer-nc 3s linear infinite 1.5s;
+  filter: drop-shadow(0 0 6px rgba(240,192,80,0.8));
+}
+.pay-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: .04em;
+  position: relative;
+  z-index: 1;
+}
+
+.howpay {
+  max-width: 1000px;
+  margin: 80px auto 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.howpay-title { 
+  font-family: var(--ff-ui); 
+  font-size: 13px; 
+  font-weight: 800; 
+  letter-spacing: .45em; 
+  text-transform: uppercase; 
+  color: var(--white-faint); 
+  margin-bottom: 40px; 
+  text-align: center; 
+}
+.howpay-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  position: relative;
+}
+.howpay-step {
+  position: relative;
+  padding: 40px 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.howpay-step:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  border-color: rgba(201,149,42,0.45);
+  transform: translateY(-8px);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+.howpay-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, rgba(201,149,42,0.15) 0%, transparent 100%);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 12px 12px 0 0;
+  pointer-events: none;
+}
+.howpay-phase {
+  font-family: var(--ff-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--white-faint);
+  margin-bottom: 2px;
+}
+.howpay-n {
+  font-family: var(--ff-display);
+  font-size: 38px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(240,192,80,0.7);
+  text-shadow: 0 0 12px rgba(240,192,80,0.3);
+  transition: all 0.3s;
+}
+.howpay-step:hover .howpay-n {
+  -webkit-text-stroke: 1.5px var(--gold);
+  text-shadow: 0 0 20px rgba(240,192,80,0.6);
+  transform: scale(1.15);
+}
+.howpay-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  color: var(--gold);
+  position: relative;
+}
+.howpay-icon-wrap svg { width: 24px; height: 24px; }
+.howpay-icon-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--gold), transparent);
+  opacity: 0.25;
+}
+.howpay-k {
+  font-family: var(--ff-ui);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.howpay-v {
+  font-size: 15px;
+  color: var(--white-dim);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .pay-wrap, .howpay-steps { grid-template-columns: 1fr; }
+}

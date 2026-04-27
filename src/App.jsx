@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { ArrowRight, ArrowLeft } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Instagram, Twitter, Linkedin } from 'lucide-react';
 
 import WebDevImg from './assets/img/services/Web Development.png';
 import VideoEditImg from './assets/img/services/Video Editing.png';
 import BrandImg from './assets/img/services/Brand & Identity.jpeg';
 import StreamImg from './assets/img/services/Streaming Setup.png';
 import TechImg from './assets/img/services/Tech Support.png';
+import MeImg from './assets/img/services/Me.png';
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -415,6 +416,31 @@ function ServicesPortal() {
     }, 180);
   };
 
+  // Auto-center view on change with Navbar offset
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const targetSelector = activeId ? '.svcTierGrid' : '.svcCarousel';
+      const el = document.querySelector(targetSelector);
+      if (!el) return;
+
+      const navbar = document.querySelector('.navbar');
+      const navHeight = navbar ? navbar.offsetHeight : 0;
+      const rect = el.getBoundingClientRect();
+      const elTop = rect.top + window.scrollY;
+      const elHeight = rect.height;
+      const viewHeight = window.innerHeight;
+      
+      const visibleCenterY = navHeight + (viewHeight - navHeight) / 2;
+      const targetScrollY = (elTop + elHeight / 2) - visibleCenterY;
+
+      window.scrollTo({
+        top: targetScrollY,
+        behavior: 'smooth'
+      });
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [activeId]);
+
   return (
     <section className="section servicesSection" id="services" aria-label="Services">
       <div className="sectionInner">
@@ -469,9 +495,6 @@ function ServicesPortal() {
           {/* ── TIER VIEW ── */}
           {activeId && active && (
             <div className="svcTierView">
-              <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
-                ← Back
-              </button>
               <div className="svcTierGrid">
                 {active.tiers.map((tier, i) => (
                   <div key={i} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
@@ -501,12 +524,82 @@ function ServicesPortal() {
                   </div>
                 ))}
               </div>
+              <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
+                ← Back
+              </button>
             </div>
           )}
         </div>
 
-        <div className="svcFootnote">
-          Payment via <strong>MonCash</strong> or <strong>NatCash</strong> · Deposit to start · Balance on delivery
+        {/* Payment Accounts (Imported from MaurAIR) */}
+        <div className="pay-section">
+          <div className="pay-section-grain" />
+          <div className="blob blob-mc" />
+          <div className="blob blob-nc" />
+          <div className="blob blob-gold" />
+          <div className="pay-section-label">Send Payment</div>
+          <div className="pay-wrap">
+            <div className="pay-card mc">
+              <div className="orb" />
+              <div className="pay-wm">MON</div>
+              <div className="pay-top">
+                <span className="pay-badge">MonCash</span>
+                <div className="pay-dot-line" />
+              </div>
+              <div className="pay-num">4605 6792</div>
+              <div className="pay-sub">Include your name in note</div>
+            </div>
+            <div className="pay-card nc">
+              <div className="orb" />
+              <div className="pay-wm">NAT</div>
+              <div className="pay-top">
+                <span className="pay-badge">NatCash</span>
+                <div className="pay-dot-line" />
+              </div>
+              <div className="pay-num">3544 6969</div>
+              <div className="pay-sub">Include your name in note</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Payment Procedure (Imported from MaurAIR) */}
+        <div className="howpay">
+          <div className="howpay-title">Payment Procedure</div>
+          <div className="howpay-steps">
+            <div className="howpay-step">
+              <div className="howpay-badge">
+                <span className="howpay-phase">PHASE</span>
+                <span className="howpay-n">01</span>
+              </div>
+              <div className="howpay-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>
+              </div>
+              <div className="howpay-k">Transfer Funds</div>
+              <div className="howpay-v">Send payment via MonCash or NatCash to our official accounts.</div>
+            </div>
+            <div className="howpay-step">
+              <div className="howpay-badge">
+                <span className="howpay-phase">PHASE</span>
+                <span className="howpay-n">02</span>
+              </div>
+              <div className="howpay-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+              </div>
+              <div className="howpay-k">Verify Receipt</div>
+              <div className="howpay-v">Send a screenshot to WhatsApp: <strong>+509 46056792</strong> or email us.</div>
+            </div>
+            <div className="howpay-step">
+              <div className="howpay-badge">
+                <span className="howpay-phase">PHASE</span>
+                <span className="howpay-n">03</span>
+              </div>
+              <div className="howpay-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3y-3.5" /></svg>
+              </div>
+              <div className="howpay-k">Lock in Window</div>
+              <div className="howpay-v">Once verified, your project is officially queued in our production calendar.</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -574,6 +667,7 @@ export default function App() {
     const onScroll = () => {
       const sy = window.scrollY;
       setScrolled(sy > 40);
+      // hero blur/fade: starts at 20% of viewport height, completes at 90%
       const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, (sy - vh * 0.2) / (vh * 0.7)));
       setHeroScroll(progress);
@@ -624,12 +718,12 @@ export default function App() {
         <div className="scrollHint" aria-hidden="true">Scroll to Explore</div>
       </section>
 
-      {/* ── ABOUT ── ... (rest of sections unchanged) ... */}
+      {/* ── ABOUT ── */}
       <section className="section aboutSection" id="about" aria-label="About">
         <div className="sectionInner aboutInner">
           <div className="aboutLeft" aria-hidden="true">
             <div className="aboutFrame">
-              <div className="aboutPlaceholder">M</div>
+              <img src={MeImg} alt="Melchi Maurice" className="aboutMeImg" />
               <div className="aboutFrameAccentBar" aria-hidden="true" />
             </div>
             <div className="aboutCornerTl" />
@@ -684,6 +778,7 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── HOW WE WORK ── */}
       <section className="section howSection" id="how" aria-label="How we work">
         <div className="sectionInner">
           <div className="sectionKicker">Process</div>
@@ -704,6 +799,7 @@ export default function App() {
 
       <ServicesPortal />
 
+      {/* ── WORK ── */}
       <section className="section workSection" id="work" aria-label="Selected work">
         <div className="sectionInner">
           <div className="sectionKicker">Portfolio</div>
@@ -735,6 +831,7 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── CONTACT CTA ── */}
       <section className="section ctaSection" id="contact" aria-label="Get in touch">
         <div className="sectionInner ctaInner">
           <div className="sectionKicker">Ready?</div>
@@ -766,6 +863,14 @@ export default function App() {
             <div className="footerColTitle">Legal</div>
             <a href="/legal/privacy/">Privacy</a>
             <a href="/legal/terms/">Terms</a>
+          </div>
+          <div className="footerCol">
+            <div className="footerColTitle">Social</div>
+            <div className="footerSocial">
+              <a href="#" aria-label="Instagram"><Instagram size={18} /></a>
+              <a href="#" aria-label="Twitter"><Twitter size={18} /></a>
+              <a href="#" aria-label="LinkedIn"><Linkedin size={18} /></a>
+            </div>
           </div>
         </div>
         <div className="footerBottom">
