@@ -1,14 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 import WebDevImg from './assets/img/services/Web Development.png';
 import VideoEditImg from './assets/img/services/Video Editing.png';
 import BrandImg from './assets/img/services/Brand & Identity.jpeg';
 import StreamImg from './assets/img/services/Streaming Setup.png';
 import TechImg from './assets/img/services/Tech Support.png';
-// Black/gold brutalist + Cormorant serif accent (Option C evolved)
-// Fonts: Bebas Neue (display), Cormorant Garamond (serif accent), Barlow Condensed (UI)
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -471,11 +469,6 @@ function ServicesPortal() {
                 : 'Each service comes in two tiers. Select one to see what\'s inside.'}
             </p>
           </div>
-          {activeId && (
-            <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
-              ← Back
-            </button>
-          )}
         </div>
 
         <div className={`svcBody ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`}>
@@ -490,17 +483,18 @@ function ServicesPortal() {
                 onMouseUp={onMouseUp}
                 onMouseLeave={onMouseUp}
               >
-                <div className="svcTrack" ref={trackRef}>
-                  {[...SERVICES, ...SERVICES].map((svc, idx) => (
+                <div 
+                  className="svcTrack" 
+                  ref={trackRef} 
+                  style={{ transform: `translateX(${translateX}px)` }}
+                >
+                  {SERVICES.map((svc) => (
                     <button
-                      key={`${svc.id}-${idx}`}
+                      key={svc.id}
                       onClick={() => !isDragging.current && selectService(svc.id)}
                       className="svcCard"
                     >
-                      <div 
-                        className="svcCardImg" 
-                        style={{ backgroundImage: `url(${svc.image})` }} 
-                      />
+                      <div className="svcCardImg" style={{ backgroundImage: `url(${svc.image})` }} />
                       <div className="svcCardInfo">
                         <div className="svcCardContent">
                           <h3 className="svcCardTitle">{svc.title}</h3>
@@ -515,42 +509,59 @@ function ServicesPortal() {
                   ))}
                 </div>
               </div>
+              <div className="svcCarouselNav">
+                <button className="svcNavBtn" onClick={() => goTo(carouselIndex - 1)} disabled={carouselIndex === 0} aria-label="Previous services">
+                  <ArrowLeft size={18} />
+                </button>
+                <div className="svcNavDots">
+                  {Array.from({ length: MAX_INDEX + 1 }).map((_, i) => (
+                    <button key={i} className={`svcNavDot ${i === carouselIndex ? 'active' : ''}`} onClick={() => goTo(i)} aria-label={`Go to slide ${i + 1}`} />
+                  ))}
+                </div>
+                <button className="svcNavBtn" onClick={() => goTo(carouselIndex + 1)} disabled={carouselIndex === MAX_INDEX} aria-label="Next services">
+                  <ArrowRight size={18} />
+                </button>
+              </div>
             </>
           )}
 
           {/* ── TIER VIEW ── */}
           {activeId && active && (
-            <div className="svcTierGrid">
-              {active.tiers.map((tier, i) => (
-                <div key={i} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
-                  <div className="svcTierInner">
-                    {tier.highlight && (
-                      <div className="svcTierBadge">✦ Premium</div>
-                    )}
-                    <div className="svcTierHead">
-                      <span className="svcTierPrice">{tier.price}</span>
-                      <h3 className="svcTierName">{tier.name}</h3>
-                      <p className="svcTierDesc">{tier.desc}</p>
+            <div className="svcTierView">
+              <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
+                ← Back
+              </button>
+              <div className="svcTierGrid">
+                {active.tiers.map((tier, i) => (
+                  <div key={i} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
+                    <div className="svcTierInner">
+                      {tier.highlight && (
+                        <div className="svcTierBadge">✦ Premium</div>
+                      )}
+                      <div className="svcTierHead">
+                        <span className="svcTierPrice">{tier.price}</span>
+                        <h3 className="svcTierName">{tier.name}</h3>
+                        <p className="svcTierDesc">{tier.desc}</p>
+                      </div>
+                      <ul className="svcTierList">
+                        {tier.features.map(f => (
+                          <li key={f}>
+                            <span className="svcTierCheck" aria-hidden="true">◆</span>
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                      <HudButton
+                        href="#contact"
+                        label={tier.highlight ? 'Select Premium' : `Select ${tier.price}`}
+                        className={`hudBtnTier ${tier.highlight ? 'hudBtnTierPremium' : ''}`}
+                      />
                     </div>
-                    <ul className="svcTierList">
-                      {tier.features.map(f => (
-                        <li key={f}>
-                          <span className="svcTierCheck" aria-hidden="true">◆</span>
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                    <HudButton
-                      href="#contact"
-                      label={tier.highlight ? 'Select Premium' : `Select ${tier.price}`}
-                      className={`hudBtnTier ${tier.highlight ? 'hudBtnTierPremium' : ''}`}
-                    />
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
-
         </div>
 
         <div className="svcFootnote">
@@ -630,9 +641,6 @@ export default function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const openService = useCallback((svc) => {}, []);
-  const closeService = useCallback(() => {}, []);
 
   return (
     <div className="app">

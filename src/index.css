@@ -703,12 +703,13 @@ strong { font-weight: 600; color: var(--gold); }
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
 }
 
 .svcBackBtn {
-  align-self: flex-start;
-  margin-bottom: 24px;
-  margin-left: calc(50% - 316px);
+  position: absolute;
+  left: calc(50% - 440px); /* Positioned to the left of the 632px wide grid */
+  top: 10px; /* Aligned with the start of the card content */
   font-family: var(--ff-ui);
   font-size: 11px;
   letter-spacing: 4px;
@@ -716,18 +717,19 @@ strong { font-weight: 600; color: var(--gold); }
   color: var(--gold);
   background: rgba(255, 215, 0, 0.05);
   border: 1px solid rgba(255, 215, 0, 0.2);
-  padding: 10px 20px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   gap: 12px;
   transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 50;
+  z-index: 100;
   font-weight: 700;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .svcBackBtn {
-    margin-left: 0;
+    position: static;
+    margin-bottom: 24px;
     align-self: center;
   }
 }
