@@ -76,7 +76,7 @@ strong { font-weight: 600; color: var(--gold); }
   border-bottom-color: var(--black-5);
   padding-top: 12px;
   padding-bottom: 12px;
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 
 .navBrand {
@@ -88,16 +88,9 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .navLogoMark {
-  width: 28px;
-  height: 28px;
-  background: var(--gold);
-  color: var(--black);
-  font-family: var(--ff-display);
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
 }
 
 .navBrandText {
@@ -151,7 +144,7 @@ strong { font-weight: 600; color: var(--gold); }
   align-items: center;
   justify-content: center;
   gap: 32px;
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
 }
 
 .navMobileClose {
@@ -384,44 +377,59 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .mx-letter { display: inline-block; }
+
 .mx-fill {
   display: inline-block;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Gold Gradient */
+/* Gold — sweep ray shared across viewport, only M U R N E X animate */
 .mx-gold .mx-fill {
-  background: linear-gradient(180deg, 
-    #FFF8C0 0%, 
-    #FFD700 15%, 
-    #B8860B 38%, 
-    #FFE555 55%, 
-    #9A6F00 74%, 
-    #FFD700 90%, 
-    #6B4800 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 1.5px rgba(255, 215, 0, 0.4));
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 220, 0.5) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      #FFF0A0 0%,
+      #FFD700 20%,
+      #B8860B 45%,
+      #FFE555 60%,
+      #9A6F00 78%,
+      #FFD700 92%,
+      #6B4800 100%
+    );
+  background-size: 250vw 100%, 100% 100%;
+  background-attachment: fixed, scroll;
+  animation: mx-ray 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 0, 0.3));
 }
 
-/* Red Gradient */
+/* Red — static only, Λ and I never shimmer */
 .mx-crimson .mx-fill {
-  background: linear-gradient(180deg, 
-    #FFB0B0 0%, 
-    #FF2020 15%, 
-    #990000 38%, 
-    #FF5555 55%, 
-    #770000 74%, 
-    #EE1111 90%, 
-    #440000 100%
+  background-image: linear-gradient(
+    180deg,
+    #FF9090 0%,
+    #EE1111 20%,
+    #880000 45%,
+    #FF4444 60%,
+    #660000 78%,
+    #CC0000 92%,
+    #330000 100%
   );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 1.5px rgba(255, 32, 32, 0.4));
+  filter: drop-shadow(0 0 4px rgba(220, 20, 20, 0.3));
 }
 
+@keyframes mx-ray {
+  0%   { background-position: -250vw center, 0% center; }
+  55%  { background-position: 250vw center,  0% center; }
+  100% { background-position: 250vw center,  0% center; }
+}
 /* SVG Letter Classes */
 .q-font { font-family: 'Quantico', sans-serif; font-weight: 700; }
 .a-font { font-family: 'Audiowide', sans-serif; font-weight: 400; }
@@ -827,7 +835,7 @@ strong { font-weight: 600; color: var(--gold); }
   display: flex;
   gap: 24px;
   cursor: grab;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   padding: 8px 0 48px;
   width: max-content;
   animation: marquee 40s linear infinite;
@@ -1411,7 +1419,7 @@ strong { font-weight: 600; color: var(--gold); }
   font-weight: 700;
   letter-spacing: -.03em;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   line-height: 1;
   z-index: 0;
   color: var(--gold);
@@ -1583,3 +1591,9 @@ strong { font-weight: 600; color: var(--gold); }
 @media (max-width: 768px) {
   .pay-wrap, .howpay-steps { grid-template-columns: 1fr; }
 }
+.contactPage { padding: 120px 24px; max-width: 800px; margin: 0 auto; text-align: center; }
+.contactForm { display: flex; flex-direction: column; gap: 16px; margin: 48px auto; max-width: 400px; }
+.contactForm input { padding: 16px; background: var(--black-3); border: 1px solid var(--black-5); color: var(--white); border-radius: var(--radius); font-family: var(--ff-ui); }
+.contactSocials { display: flex; justify-content: center; gap: 24px; margin-top: 48px; }
+.contactSocials a { color: var(--white-faint); transition: color var(--transition); }
+.contactSocials a:hover { color: var(--gold); }

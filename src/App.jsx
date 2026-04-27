@@ -394,7 +394,27 @@ function ServicesPortal() {
     setTimeout(() => {
       setActiveId(id);
       setTransitioning(false);
-      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+      
+      // Auto-center view on selection with Navbar offset
+      const timer = setTimeout(() => {
+        const el = document.querySelector('.svcTierGrid');
+        if (!el) return;
+
+        const navbar = document.querySelector('.navbar');
+        const navHeight = navbar ? navbar.offsetHeight : 0;
+        const rect = el.getBoundingClientRect();
+        const elTop = rect.top + window.scrollY;
+        const elHeight = rect.height;
+        const viewHeight = window.innerHeight;
+        
+        const visibleCenterY = navHeight + (viewHeight - navHeight) / 2;
+        const targetScrollY = (elTop + elHeight / 2) - visibleCenterY;
+
+        window.scrollTo({
+          top: targetScrollY,
+          behavior: 'smooth'
+        });
+      }, 50);
     }, 180);
   };
 
@@ -604,7 +624,7 @@ function Navbar({ scrolled }) {
   return (
     <nav className={`navbar ${scrolled ? 'navScrolled' : ''}`} aria-label="Primary navigation">
       <a className="navBrand" href="/" aria-label="Maurinex Home">
-        <span className="navLogoMark" aria-hidden="true">M</span>
+        <img src="/assets/img/logo.png" className="navLogoMark" alt="Maurinex Logo" />
         <span className="navBrandText">MAURINEX</span>
       </a>
 
@@ -822,16 +842,24 @@ export default function App() {
         <div className="sectionInner ctaInner">
           <div className="sectionKicker">Ready?</div>
           <h2 className="sectionTitle ctaTitle">Let's build something.</h2>
-          <p className="ctaBody">
-            Pick a service, drop a message — we move from idea to delivery fast.
-          </p>
-          <div className="ctaActions">
-            <HudButton href="mailto:maurinex.contact@gmail.com" label="Send Email" className="hudBtnInline" />
-            <HudButton href="https://wa.me/50646056792" label="WhatsApp" className="hudBtnInline hudBtnGhost" />
+
+          <form className="ctaForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <input type="email" name="email" placeholder="Your email" required />
+            <textarea name="message" placeholder="Tell us about your project" required />
+            <button type="submit" className="hudBtn hudBtnInline">Send Inquiry</button>
+          </form>
+
+          <div className="contactPortal">
+            <div className="portalTitle">Connect with us</div>
+            <div className="contactSocials">
+              <a href="https://wa.me/50646056792" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href="#" aria-label="Instagram">Instagram</a>
+              <a href="#" aria-label="Twitter">Twitter</a>
+              <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            </div>
           </div>
         </div>
       </section>
-
       <footer className="footer" aria-label="Footer">
         <div className="footerInner">
           <div className="footerBrand">
