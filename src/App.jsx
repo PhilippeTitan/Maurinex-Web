@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import WorkPage from './WorkPage';
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
@@ -141,44 +142,6 @@ const SERVICES = [
   },
 ];
 
-const WORK = [
-  {
-    id: 'maurair',
-    name: 'MaurAIR',
-    type: 'Broadcast Automation App',
-    year: '2026',
-    desc: 'Desktop app for automatic broadcast recording, renaming, and folder monitoring. Launching May 20th.',
-    url: null,
-    badge: 'Launching May 20',
-  },
-  {
-    id: 'maurflow',
-    name: 'MaurFlow',
-    type: 'File Transfer Platform',
-    year: '2025',
-    desc: 'WeTransfer + CloudConvert fusion hosted on Cloudflare R2. Deep navy, electric cyan, gold.',
-    url: null,
-    badge: null,
-  },
-  {
-    id: 'victoria',
-    name: "Victoria's Platform",
-    type: 'Author Website',
-    year: '2025',
-    desc: 'Next.js author platform with Neon Postgres, Prisma, NextAuth, three-theme system.',
-    url: null,
-    badge: null,
-  },
-  {
-    id: 'mccee',
-    name: 'MCCEE',
-    type: 'Institution Website',
-    year: '2025',
-    desc: 'Maximalist luxury editorial site for an entrepreneurship institution. 12 program modules.',
-    url: null,
-    badge: null,
-  },
-];
 
 const HOW_WE_WORK = [
   {
@@ -786,8 +749,13 @@ function ContactSection() {
 
 // ─── NAVBAR ───────────────────────────────────────────────────────────────────
 
-function Navbar({ scrolled }) {
+export const Navbar = ({ scrolled, context = 'home' }) => {
   const [open, setOpen] = useState(false);
+
+  const getHref = (href) => {
+    if (context === 'home') return href;
+    return `/${href}`;
+  };
 
   const navLinks = [
     { label: 'About', href: '#about' },
@@ -805,12 +773,12 @@ function Navbar({ scrolled }) {
 
       <div className="navLinks" role="list">
         {navLinks.map(l => (
-          <a key={l.href} href={l.href} className="navLink" role="listitem">{l.label}</a>
+          <a key={l.href} href={getHref(l.href)} className="navLink" role="listitem">{l.label}</a>
         ))}
       </div>
 
-      <HudButton href="#contact" label="Get Started" className="hudBtnNav" />
-
+      <HudButton href={getHref('#contact')} label="Get Started" className="hudBtnNav" />
+...
       <button
         className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
         onClick={() => setOpen(!open)}
@@ -837,6 +805,22 @@ function Navbar({ scrolled }) {
 // ─── MAIN APP ─────────────────────────────────────────────────────────────────
 
 export default function App() {
+  const [path, setPath] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const onLocationChange = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', onLocationChange);
+    return () => window.removeEventListener('popstate', onLocationChange);
+  }, []);
+
+  if (path === '/work') {
+    return <WorkPage />;
+  }
+
+  return <HomeView setPath={setPath} />;
+}
+
+function HomeView({ setPath }) {
   const [scrolled, setScrolled] = useState(false);
   const [heroScroll, setHeroScroll] = useState(0);
   const heroRef = useRef(null);
@@ -845,7 +829,6 @@ export default function App() {
     const onScroll = () => {
       const sy = window.scrollY;
       setScrolled(sy > 40);
-      // hero blur/fade: starts at 20% of viewport height, completes at 90%
       const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, (sy - vh * 0.2) / (vh * 0.7)));
       setHeroScroll(progress);
@@ -881,23 +864,12 @@ export default function App() {
           <h1 className="heroTitle" aria-label="Maurinex">
             <MetallicWordmark />
           </h1>
-          <div aria-label="Services that reflect" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'16px',fontFamily:"'Barlow Condensed',sans-serif"}}>
-            {/* Silver pill */}
-            {['SERVICES','THAT'].map((word, i) => (
-              <React.Fragment key={word}>
-                <span style={{position:'relative',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'8px 24px',borderRadius:'999px',fontWeight:800,fontSize:'clamp(13px,1.6vw,18px)',letterSpacing:'6px',color:'#111',textShadow:'0 1px 0 rgba(255,255,255,0.4)',background:'linear-gradient(160deg,#e8e8e8 0%,#c2c2c2 20%,#f5f5f5 38%,#a8a8a8 55%,#d4d4d4 70%,#b0b0b0 85%,#e0e0e0 100%)',boxShadow:'inset 0 2px 0 #888,inset 0 -1px 0 rgba(255,255,255,0.5),0 4px 14px rgba(0,0,0,0.65)',border:'1px solid #999',overflow:'hidden'}}>
-                  <span style={{position:'relative',zIndex:2}}>{word}</span>
-                  <span style={{position:'absolute',inset:0,borderRadius:'999px',backgroundImage:"url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",backgroundSize:'200px',mixBlendMode:'overlay',opacity:0.6,pointerEvents:'none',zIndex:1}} />
-                </span>
-                {/* Sphere separator */}
-                <span style={{display:'inline-block',width:'11px',height:'11px',borderRadius:'50%',background:'radial-gradient(circle at 35% 35%,#f0f0f0,#a0a0a0 55%,#686868 100%)',boxShadow:'0 2px 5px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.6)',flexShrink:0}} />
-              </React.Fragment>
-            ))}
-            {/* Gold pill */}
-            <span style={{position:'relative',display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'8px 24px',borderRadius:'999px',fontWeight:800,fontSize:'clamp(13px,1.6vw,18px)',letterSpacing:'6px',color:'#111',textShadow:'0 1px 0 rgba(255,255,255,0.5)',background:'linear-gradient(160deg,#ffe066 0%,#c8940a 18%,#ffe680 36%,#a87200 54%,#f0c040 70%,#b8820e 85%,#ffd54f 100%)',boxShadow:'inset 0 2px 0 #8a5f00,inset 0 -1px 0 rgba(255,255,255,0.5),0 4px 14px rgba(0,0,0,0.65)',border:'1px solid #b8900a',overflow:'hidden'}}>
-              <span style={{position:'relative',zIndex:2}}>REFLECT</span>
-              <span style={{position:'absolute',inset:0,borderRadius:'999px',backgroundImage:"url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",backgroundSize:'200px',mixBlendMode:'overlay',opacity:0.6,pointerEvents:'none',zIndex:1}} />
-            </span>
+          <div className="heroTagline" aria-label="Services that reflect">
+            <span className="heroTagWord">SERVICES</span>
+            <span className="heroTagDot">.</span>
+            <span className="heroTagWord">THAT</span>
+            <span className="heroTagDot">.</span>
+            <span className="heroTagWord">REFLECT</span>
           </div>
           <div className="heroActions">
             <HudButton href="#services" label="SERVICES" className="hudBtnHero" />
@@ -995,30 +967,17 @@ export default function App() {
         <div className="sectionInner">
           <div className="sectionKicker">Portfolio</div>
           <h2 className="sectionTitle">Things I've built</h2>
-
-          <div className="workGrid">
-            {WORK.map((item) => (
-              <article className="workCard" key={item.id}>
-                <div className="workCardHead">
-                  <div>
-                    <h3 className="workCardName">{item.name}</h3>
-                    <div className="workCardMeta">{item.type} · {item.year}</div>
-                  </div>
-                  {item.badge && (
-                    <span className="workBadge">{item.badge}</span>
-                  )}
-                </div>
-                <p className="workCardDesc">{item.desc}</p>
-                <div className="workCardFooter">
-                  {item.url ? (
-                    <a href={item.url} className="workCardLink" target="_blank" rel="noopener noreferrer">Visit Site →</a>
-                  ) : (
-                    <span className="workCardLinkDisabled">URL coming soon</span>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          <p className="workTeaser">A growing record of shipped platforms, tools, and identities.</p>
+          <HudButton 
+            href="/work" 
+            label="View All Work" 
+            className="hudBtnInline" 
+            onClick={(e) => { 
+              e.preventDefault(); 
+              window.history.pushState({}, '', '/work'); 
+              setPath('/work'); 
+            }} 
+          />
         </div>
       </section>
 

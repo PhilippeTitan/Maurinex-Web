@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Navbar } from './App';
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 const PROJECTS = [
@@ -131,25 +132,18 @@ export default function WorkPage() {
   const [active, setActive] = useState(null);
   const toggle = id => setActive(p => (p === id ? null : id));
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="wp">
+      <Navbar scrolled={true} context="work" />
       <div className="wp-noise" aria-hidden="true" />
       <div className="wp-glow" aria-hidden="true" />
 
-      {/* NAV */}
-      <nav className="wp-nav">
-        <a href="/" className="wp-nav-back">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          Home
-        </a>
-        <span className="wp-nav-brand">Maurinex</span>
-        <span className="wp-nav-section">Work</span>
-      </nav>
-
       {/* HEADER */}
-      <header className="wp-header">
+      <header className="wp-header" style={{ paddingTop: '140px' }}>
         <div className="wp-header-left">
           <div className="wp-eyebrow">
             <span className="wp-eyebrow-line" aria-hidden="true" />
@@ -234,27 +228,7 @@ export default function WorkPage() {
         }
 
         /* NAV */
-        .wp-nav {
-          position: relative; z-index: 10;
-          display: flex; align-items: center;
-          padding: 24px 48px;
-          border-bottom: 1px solid #111;
-        }
-        .wp-nav-back {
-          display: flex; align-items: center; gap: 8px;
-          font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-          color: #555; text-decoration: none; transition: color 0.2s;
-          margin-right: auto;
-        }
-        .wp-nav-back:hover { color: #FFD700; }
-        .wp-nav-brand {
-          font-family: 'Josefin Sans', sans-serif;
-          font-size: 13px; letter-spacing: 6px; text-transform: uppercase;
-          color: #FFD700; position: absolute; left: 50%; transform: translateX(-50%);
-        }
-        .wp-nav-section {
-          font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #2a2a2a;
-        }
+        /* Navbar is now handled by the shared component */
 
         /* HEADER */
         .wp-header {
