@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './App';
 
 const WhatsApp = ({ size = 24 }) => (
@@ -22,6 +22,8 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const isTyping = fields.name || fields.email || fields.service || fields.message;
+
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const set = (k) => (e) => setFields(f => ({ ...f, [k]: e.target.value }));
 

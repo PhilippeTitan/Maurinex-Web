@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './App';
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
@@ -14,7 +14,9 @@ const PROJECTS = [
     stack: ['Electron', 'Node.js', 'Folder Watcher', 'Tray UI'],
     url: null,
     accent: '#FFD700',
-    accentDim: 'rgba(255,215,0,0.08)',
+    accentDim: 'rgba(255,215,0,0.10)',
+    imgClass: 'wpCardImgMaurair',
+    span: 2, // wide card
   },
   {
     id: 'maurflow',
@@ -23,11 +25,13 @@ const PROJECTS = [
     type: 'File Transfer Platform',
     year: '2025',
     badge: null,
-    desc: 'WeTransfer meets CloudConvert, hosted on Cloudflare R2. Presigned delivery, format conversion, and a brand identity built around deep navy, electric cyan, and gold.',
-    stack: ['Cloudflare R2', 'Conversion API', 'Presigned URLs', 'Custom UI'],
+    desc: 'WeTransfer meets CloudConvert, hosted on Cloudflare R2. Presigned delivery, format conversion, luxury UI.',
+    stack: ['Cloudflare R2', 'Conversion API', 'Presigned URLs'],
     url: null,
     accent: '#38BDF8',
-    accentDim: 'rgba(56,189,248,0.07)',
+    accentDim: 'rgba(56,189,248,0.08)',
+    imgClass: 'wpCardImgMaurflow',
+    span: 1,
   },
   {
     id: 'victoria',
@@ -36,11 +40,13 @@ const PROJECTS = [
     type: 'Author Website',
     year: '2025',
     badge: null,
-    desc: 'Full-stack author platform with a three-theme visual system, authenticated dashboard, and a content model built for long-form publishing.',
+    desc: 'Full-stack author platform with a three-theme visual system, authenticated dashboard, and long-form publishing.',
     stack: ['Next.js 14', 'Neon Postgres', 'Prisma', 'NextAuth'],
     url: null,
     accent: '#C084FC',
-    accentDim: 'rgba(192,132,252,0.07)',
+    accentDim: 'rgba(192,132,252,0.08)',
+    imgClass: 'wpCardImgVictoria',
+    span: 1,
   },
   {
     id: 'mccee',
@@ -49,77 +55,90 @@ const PROJECTS = [
     type: 'Institution Website',
     year: '2025',
     badge: null,
-    desc: 'Maximalist luxury editorial site for an entrepreneurship institution. Twelve distinct program modules, custom CMS, multilingual architecture.',
-    stack: ['12 Program Modules', 'Custom CMS', 'Multilingual', 'Editorial Design'],
+    desc: 'Maximalist luxury editorial site for an entrepreneurship institution. Twelve program modules, custom CMS, multilingual architecture.',
+    stack: ['12 Program Modules', 'Custom CMS', 'Multilingual'],
     url: null,
     accent: '#FFD700',
     accentDim: 'rgba(255,215,0,0.08)',
+    imgClass: 'wpCardImgMccee',
+    span: 1,
+  },
+  {
+    id: 'maurmarket',
+    name: 'MaurMarket',
+    index: '05',
+    type: 'Marketplace Platform',
+    year: '2026',
+    badge: 'In Development',
+    desc: 'Haitian marketplace with MonCash/NatCash payment integration. Listings, contact, and local payment flows.',
+    stack: ['MonCash', 'NatCash', 'React'],
+    url: null,
+    accent: '#4ADE80',
+    accentDim: 'rgba(74,222,128,0.07)',
+    imgClass: 'wpCardImgMarket',
+    span: 1,
   },
 ];
 
 // ─── NOISE ────────────────────────────────────────────────────────────────────
 const NOISE = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
-// ─── ROW ─────────────────────────────────────────────────────────────────────
-function ProjectRow({ project, rowIndex, isActive, onToggle }) {
-  const bodyRef = useRef(null);
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    setHeight(isActive ? (bodyRef.current?.scrollHeight ?? 0) : 0);
-  }, [isActive]);
+// ─── CARD ─────────────────────────────────────────────────────────────────────
+function ProjectCard({ project, cardIndex }) {
+  const [hovered, setHovered] = useState(false);
 
   return (
     <article
-      className={`row${isActive ? ' row--open' : ''}`}
-      style={{ '--a': project.accent, '--a-dim': project.accentDim, '--i': rowIndex }}
-      onClick={onToggle}
-      role="button"
-      tabIndex={0}
-      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && onToggle()}
-      aria-expanded={isActive}
+      className={`wpCard ${project.span === 2 ? 'wpCardWide' : ''} ${project.badge === 'In Development' ? 'wpCardDim' : ''}`}
+      style={{
+        '--a': project.accent,
+        '--a-dim': project.accentDim,
+        '--i': cardIndex,
+        gridColumn: project.span === 2 ? 'span 2' : 'span 1',
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      role="article"
     >
-      <div className="row-bar" aria-hidden="true" />
-      <div className="row-fill" aria-hidden="true" />
+      {/* Rotating laser border */}
+      <div className="wpCardLaser" aria-hidden="true" />
 
-      <div className="row-head">
-        <span className="row-index">{project.index}</span>
-
-        <div className="row-identity">
-          <h3 className="row-name">{project.name}</h3>
-          <span className="row-type">{project.type}</span>
-        </div>
-
-        <div className="row-meta">
-          {project.badge && <span className="row-badge">{project.badge}</span>}
-          <span className="row-year">{project.year}</span>
-        </div>
-
-        <div className="row-toggle" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
-              style={{ transform: isActive ? 'scaleY(0)' : 'scaleY(1)', transformOrigin: 'center', transition: 'transform 0.3s' }} />
-            <line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
+      {/* Background image/gradient */}
+      <div className={`wpCardImg ${project.imgClass}`} aria-hidden="true">
+        <div className="wpCardImgOverlay" />
       </div>
 
-      <div className="row-body" style={{ height, overflow: 'hidden', transition: 'height 0.5s cubic-bezier(0.4,0,0.2,1)' }}>
-        <div ref={bodyRef} className="row-body-inner">
-          <div className="row-body-left">
-            <p className="row-desc">{project.desc}</p>
-            <div className="row-actions">
-              {project.url
-                ? <a href={project.url} className="row-cta" target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>View Project <span>→</span></a>
-                : <span className="row-cta-disabled">↗ URL pending</span>
-              }
-            </div>
+      {/* Hover glow */}
+      <div className="wpCardGlow" aria-hidden="true" />
+
+      {/* Index watermark */}
+      <span className="wpCardIndex" aria-hidden="true">{project.index}</span>
+
+      {/* Badge */}
+      {project.badge && (
+        <div className="wpCardBadge">{project.badge}</div>
+      )}
+
+      {/* Info overlay */}
+      <div className="wpCardInfo">
+        <div className="wpCardContent">
+          <div className="wpCardStack">
+            {project.stack.map(s => <span key={s} className="wpCardChip">{s}</span>)}
           </div>
-          <div className="row-body-right">
-            <div className="row-stack-label">Stack</div>
-            <ul className="row-stack">
-              {project.stack.map(s => <li key={s}>{s}</li>)}
-            </ul>
+          <h3 className="wpCardTitle">{project.name}</h3>
+          <p className="wpCardTag">{project.type} · {project.year}</p>
+          <p className="wpCardDesc">{project.desc}</p>
+          <div className="wpCardPrompt">
+            {project.url
+              ? <a href={project.url} className="wpCardCta" target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
+                  View project
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              : <span className="wpCardCtaPending">
+                  URL pending
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+            }
           </div>
         </div>
       </div>
@@ -128,13 +147,14 @@ function ProjectRow({ project, rowIndex, isActive, onToggle }) {
 }
 
 // ─── PAGE ─────────────────────────────────────────────────────────────────────
-export default function WorkPage() {
-  const [active, setActive] = useState(null);
-  const toggle = id => setActive(p => (p === id ? null : id));
+export default function WorkPage({ setPath }) {
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const goContact = (e) => {
+    e.preventDefault();
+    window.history.pushState({}, '', '/contact');
+    setPath?.('/contact');
+  };
 
   return (
     <div className="wp">
@@ -143,7 +163,7 @@ export default function WorkPage() {
       <div className="wp-glow" aria-hidden="true" />
 
       {/* HEADER */}
-      <header className="wp-header" style={{ paddingTop: '140px' }}>
+      <header className="wp-header">
         <div className="wp-header-left">
           <div className="wp-eyebrow">
             <span className="wp-eyebrow-line" aria-hidden="true" />
@@ -177,25 +197,10 @@ export default function WorkPage() {
         </div>
       </header>
 
-      {/* TABLE HEADER */}
-      <div className="wp-table-head" aria-hidden="true">
-        <span />
-        <span>Project</span>
-        <span>Category</span>
-        <span>Year</span>
-        <span />
-      </div>
-
-      {/* ROWS */}
-      <main className="wp-rows">
+      {/* GRID */}
+      <main className="wpGrid">
         {PROJECTS.map((p, i) => (
-          <ProjectRow
-            key={p.id}
-            project={p}
-            rowIndex={i}
-            isActive={active === p.id}
-            onToggle={() => toggle(p.id)}
-          />
+          <ProjectCard key={p.id} project={p} cardIndex={i} />
         ))}
       </main>
 
@@ -204,7 +209,7 @@ export default function WorkPage() {
         <div className="wp-foot-line" aria-hidden="true" />
         <div className="wp-foot-inner">
           <p>More work shipping soon.</p>
-          <a href="/#contact">Start a project →</a>
+          <a href="/contact" onClick={goContact}>Start a project →</a>
         </div>
       </footer>
 
@@ -227,16 +232,13 @@ export default function WorkPage() {
           background: radial-gradient(ellipse, rgba(255,215,0,0.04) 0%, transparent 65%);
         }
 
-        /* NAV */
-        /* Navbar is now handled by the shared component */
-
         /* HEADER */
         .wp-header {
           position: relative; z-index: 1;
           display: grid; grid-template-columns: 1fr 1fr;
           gap: 64px; align-items: end;
-          max-width: 1100px; margin: 0 auto;
-          padding: 96px 48px 72px;
+          max-width: 1200px; margin: 0 auto;
+          padding: 140px 48px 72px;
         }
         .wp-eyebrow {
           display: flex; align-items: center; gap: 12px;
@@ -268,139 +270,212 @@ export default function WorkPage() {
           font-family: 'Josefin Sans', sans-serif;
           font-size: 30px; font-weight: 300; letter-spacing: 2px; color: #fff;
         }
-        .wp-stat-l {
-          font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #333;
-        }
+        .wp-stat-l { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #333; }
         .wp-stat-div { width: 1px; height: 36px; background: #161616; flex-shrink: 0; }
 
-        /* TABLE HEADER */
-        .wp-table-head {
+        /* GRID */
+        .wpGrid {
           position: relative; z-index: 1;
-          max-width: 1100px; margin: 0 auto; padding: 0 48px 12px;
+          max-width: 1200px; margin: 0 auto;
+          padding: 0 48px 80px;
           display: grid;
-          grid-template-columns: 56px 1fr 200px 80px 48px;
-          gap: 16px; align-items: center;
-          border-bottom: 1px solid #0f0f0f;
-        }
-        .wp-table-head span {
-          font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #222;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
         }
 
-        /* ROWS */
-        .wp-rows {
-          position: relative; z-index: 1;
-          max-width: 1100px; margin: 0 auto; padding: 0 48px;
+        /* CARD */
+        .wpCard {
+          position: relative;
+          height: 420px;
+          background-color: #0e0e0e;
+          border: 1px solid rgba(255, 215, 0, 0.12);
+          overflow: hidden;
+          cursor: pointer;
+          animation: cardIn 0.6s cubic-bezier(0.4,0,0.2,1) both;
+          animation-delay: calc(var(--i, 0) * 80ms);
+          transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
         }
+        .wpCard:hover {
+          border-color: rgba(255,215,0,0.3);
+          transform: translateY(-4px);
+          box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 0 1px var(--a-dim);
+        }
+        .wpCardWide { height: 360px; }
+        .wpCardDim { opacity: 0.55; }
+        .wpCardDim:hover { opacity: 0.75; }
 
-        /* ROW */
-        .row {
-          position: relative; cursor: pointer; outline: none;
-          border-bottom: 1px solid #0d0d0d;
-          transition: border-color 0.2s;
-          animation: rowIn 0.5s cubic-bezier(0.4,0,0.2,1) both;
-          animation-delay: calc(var(--i, 0) * 60ms);
-        }
-        @keyframes rowIn {
-          from { opacity: 0; transform: translateY(10px); }
+        @keyframes cardIn {
+          from { opacity: 0; transform: translateY(16px); }
           to   { opacity: 1; transform: translateY(0); }
         }
-        .row:hover, .row--open { border-bottom-color: #1a1a1a; }
-        .row:focus-visible { outline: 1px solid rgba(255,215,0,0.15); outline-offset: -1px; }
 
-        .row-fill {
-          position: absolute; inset: 0; z-index: 0; pointer-events: none;
-          background: var(--a-dim); opacity: 0; transition: opacity 0.35s;
+        /* LASER */
+        .wpCardLaser {
+          position: absolute; inset: -150%; z-index: 0;
+          background: conic-gradient(
+            from 0deg,
+            transparent 0%, transparent 20%,
+            var(--a) 25%, var(--a) 35%,
+            transparent 40%, transparent 70%,
+            var(--a) 75%, var(--a) 85%,
+            transparent 90%, transparent 100%
+          );
+          animation: rotateLaser 5s linear infinite;
+          opacity: 0.15; filter: blur(8px);
+          transition: opacity 0.4s ease;
+          pointer-events: none;
         }
-        .row:hover .row-fill, .row--open .row-fill { opacity: 1; }
+        .wpCard:hover .wpCardLaser { opacity: 0.35; }
+        @keyframes rotateLaser {
+          from { transform: rotate(0deg); }
+          to   { transform: rotate(360deg); }
+        }
 
-        .row-bar {
-          position: absolute; left: 0; top: 0; bottom: 0; width: 2px; z-index: 2;
-          background: var(--a);
-          transform: scaleY(0); transform-origin: bottom;
-          transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+        /* IMAGE */
+        .wpCardImg {
+          position: absolute; inset: 1px;
+          background-size: cover; background-position: center;
+          z-index: 1; transition: transform 0.7s ease;
         }
-        .row--open .row-bar { transform: scaleY(1); }
+        .wpCard:hover .wpCardImg { transform: scale(1.03); }
+        .wpCardImgOverlay {
+          position: absolute; inset: 0;
+          background: rgba(0,0,0,0.25);
+          transition: background 0.5s ease;
+        }
+        .wpCard:hover .wpCardImgOverlay { background: rgba(0,0,0,0.1); }
 
-        .row-head {
-          position: relative; z-index: 1;
-          display: grid;
-          grid-template-columns: 56px 1fr 200px 80px 48px;
-          gap: 16px; align-items: center;
-          padding: 30px 0;
-        }
-        .row-index {
-          font-family: 'Cormorant Garamond', Georgia, serif;
-          font-style: italic; font-size: 13px;
-          color: #222; padding-left: 16px; transition: color 0.2s;
-        }
-        .row:hover .row-index, .row--open .row-index { color: var(--a); }
+        /* IMG VARIANTS */
+        .wpCardImgMaurair  { background: linear-gradient(135deg, #110d00, #1e1500, #0d0900); }
+        .wpCardImgMaurflow { background: linear-gradient(135deg, #00131e, #001e2e, #001420); }
+        .wpCardImgVictoria { background: linear-gradient(135deg, #0e0616, #180924, #0d0516); }
+        .wpCardImgMccee    { background: linear-gradient(135deg, #0e0a00, #1a1400, #0a0800); }
+        .wpCardImgMarket   { background: linear-gradient(135deg, #00140a, #001e10, #000f08); }
 
-        .row-identity { display: flex; flex-direction: column; gap: 6px; }
-        .row-name {
+        /* GLOW */
+        .wpCardGlow {
+          position: absolute; inset: 0; z-index: 5;
+          background: radial-gradient(ellipse at 30% 80%, var(--a-dim) 0%, transparent 60%);
+          opacity: 0; transition: opacity 0.5s ease; pointer-events: none;
+        }
+        .wpCard:hover .wpCardGlow { opacity: 1; }
+
+        /* INDEX WATERMARK */
+        .wpCardIndex {
+          position: absolute; top: 16px; right: 20px; z-index: 8;
           font-family: 'Josefin Sans', sans-serif;
-          font-size: clamp(18px, 2.2vw, 26px); font-weight: 700;
-          letter-spacing: 3px; text-transform: uppercase;
-          color: #c8c8c8; transition: color 0.2s; line-height: 1;
+          font-size: 11px; letter-spacing: 4px; color: rgba(255,255,255,0.07);
+          transition: color 0.3s;
+          pointer-events: none;
+          user-select: none;
         }
-        .row:hover .row-name, .row--open .row-name { color: var(--a); }
-        .row-type {
-          font-family: 'Cormorant Garamond', Georgia, serif;
-          font-style: italic; font-size: 13px; color: #333; transition: color 0.2s;
-        }
-        .row:hover .row-type, .row--open .row-type { color: #4a4a4a; }
+        .wpCard:hover .wpCardIndex { color: rgba(255,255,255,0.14); }
 
-        .row-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-        .row-badge {
+        /* BADGE */
+        .wpCardBadge {
+          position: absolute; top: 20px; left: 20px; z-index: 10;
+          font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+          color: var(--a);
+          border: 1px solid color-mix(in srgb, var(--a) 25%, transparent);
+          background: color-mix(in srgb, var(--a) 6%, transparent);
+          padding: 4px 10px;
+          pointer-events: none;
+        }
+
+        /* INFO */
+        .wpCardInfo {
+          position: absolute; bottom: 0; left: 0; right: 0; z-index: 10;
+          padding: 40px 28px 28px;
+          background: linear-gradient(to top,
+            rgba(6,6,6,0.97) 0%,
+            rgba(6,6,6,0.75) 55%,
+            transparent 100%
+          );
+          border-top: 1px solid rgba(255,215,0,0.06);
+        }
+        .wpCardContent {
+          transform: translateY(8px);
+          transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .wpCard:hover .wpCardContent { transform: translateY(0); }
+
+        /* STACK CHIPS */
+        .wpCardStack {
+          display: flex; flex-wrap: wrap; gap: 6px;
+          margin-bottom: 14px;
+          opacity: 0; transform: translateY(6px);
+          transition: opacity 0.4s ease 0.05s, transform 0.4s ease 0.05s;
+        }
+        .wpCard:hover .wpCardStack { opacity: 1; transform: translateY(0); }
+        .wpCardChip {
           font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
-          color: #FFD700; border: 1px solid rgba(255,215,0,0.18);
-          padding: 3px 8px; border-radius: 1px; background: rgba(255,215,0,0.04);
+          color: #444; border: 1px solid #1a1a1a;
+          padding: 3px 8px;
         }
-        .row-year { font-size: 11px; letter-spacing: 2px; color: #2a2a2a; }
 
-        .row-toggle {
-          color: #222; transition: color 0.2s, transform 0.3s;
-          display: flex; align-items: center; justify-content: center;
+        /* TITLE */
+        .wpCardTitle {
+          font-family: 'Josefin Sans', sans-serif;
+          font-size: clamp(22px, 2.5vw, 30px); font-weight: 700;
+          letter-spacing: 3px; text-transform: uppercase;
+          color: #d8d8d8; line-height: 1; margin-bottom: 6px;
+          transition: color 0.3s;
         }
-        .row:hover .row-toggle { color: #444; }
-        .row--open .row-toggle { color: var(--a); transform: rotate(45deg); }
+        .wpCardTitle::after {
+          content: '';
+          display: block;
+          width: 24px; height: 2px;
+          background: var(--a);
+          margin-top: 10px;
+          transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
+        }
+        .wpCard:hover .wpCardTitle { color: #fff; }
+        .wpCard:hover .wpCardTitle::after { width: 56px; }
 
-        /* BODY */
-        .row-body { position: relative; z-index: 1; }
-        .row-body-inner {
-          display: grid; grid-template-columns: 1fr 220px;
-          gap: 48px; padding: 4px 0 40px 72px;
-        }
-        .row-desc {
+        /* TAG */
+        .wpCardTag {
           font-family: 'Cormorant Garamond', Georgia, serif;
-          font-size: 18px; line-height: 1.85; color: #777; max-width: 480px;
+          font-style: italic; font-size: 14px;
+          color: color-mix(in srgb, var(--a) 60%, #888);
+          margin-bottom: 10px;
         }
-        .row-actions { margin-top: 28px; }
-        .row-cta {
+
+        /* DESC */
+        .wpCardDesc {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: 15px; line-height: 1.65; color: #3a3a3a;
+          max-width: 500px;
+          opacity: 0; transform: translateY(6px);
+          transition: opacity 0.4s ease 0.08s, transform 0.4s ease 0.08s;
+          margin-bottom: 16px;
+        }
+        .wpCard:hover .wpCardDesc { opacity: 1; transform: translateY(0); }
+
+        /* PROMPT */
+        .wpCardPrompt {
+          opacity: 0; transform: translateX(-8px);
+          transition: opacity 0.4s ease 0.12s, transform 0.4s ease 0.12s;
+        }
+        .wpCard:hover .wpCardPrompt { opacity: 1; transform: translateX(0); }
+        .wpCardCta {
           display: inline-flex; align-items: center; gap: 8px;
-          font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+          font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
           color: var(--a); text-decoration: none;
-          border-bottom: 1px solid rgba(255,255,255,0.1);
-          padding-bottom: 3px; transition: opacity 0.2s, border-color 0.2s;
+          border-bottom: 1px solid color-mix(in srgb, var(--a) 30%, transparent);
+          padding-bottom: 2px;
+          transition: opacity 0.2s, border-color 0.2s;
         }
-        .row-cta:hover { opacity: 0.7; border-color: var(--a); }
-        .row-cta-disabled {
-          font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #1e1e1e;
+        .wpCardCta:hover { opacity: 0.75; }
+        .wpCardCtaPending {
+          display: inline-flex; align-items: center; gap: 6px;
+          font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+          color: #1e1e1e;
         }
-        .row-stack-label {
-          font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
-          color: #222; margin-bottom: 14px;
-        }
-        .row-stack { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        .row-stack li {
-          font-size: 12px; letter-spacing: 1px; color: #3a3a3a;
-          padding-left: 14px; position: relative;
-        }
-        .row-stack li::before { content: '—'; position: absolute; left: 0; color: #1e1e1e; }
 
         /* FOOTER */
         .wp-foot {
           position: relative; z-index: 1;
-          max-width: 1100px; margin: 0 auto; padding: 0 48px 80px;
+          max-width: 1200px; margin: 0 auto; padding: 0 48px 80px;
         }
         .wp-foot-line {
           height: 1px; margin-bottom: 36px;
@@ -418,18 +493,20 @@ export default function WorkPage() {
         .wp-foot-inner a:hover { color: #FFD700; }
 
         /* MOBILE */
-        @media (max-width: 768px) {
-          .wp-nav { padding: 20px 24px; }
-          .wp-nav-brand { display: none; }
-          .wp-header { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px 48px; }
+        @media (max-width: 900px) {
+          .wpGrid { grid-template-columns: repeat(2, 1fr); }
+          .wpCard[style*="span 2"] { grid-column: span 2; }
+        }
+        @media (max-width: 640px) {
+          .wp-header {
+            grid-template-columns: 1fr; gap: 40px;
+            padding: 100px 24px 48px;
+          }
           .wp-subtitle { margin-bottom: 32px; }
-          .wp-table-head { display: none; }
-          .wp-rows, .wp-foot { padding: 0 24px; }
-          .wp-foot { padding-bottom: 60px; }
-          .row-head { grid-template-columns: 36px 1fr 60px 32px; gap: 12px; }
-          .row-meta { display: none; }
-          .row-body-inner { grid-template-columns: 1fr; gap: 24px; padding-left: 48px; }
-          .wp-stats { gap: 16px; }
+          .wpGrid { grid-template-columns: 1fr; padding: 0 24px 60px; }
+          .wpCard[style*="span 2"],
+          .wpCardWide { grid-column: span 1; height: 380px; }
+          .wp-foot { padding: 0 24px 60px; }
         }
       `}</style>
     </div>

@@ -619,9 +619,20 @@ function ServicesPortal() {
 export const Navbar = ({ scrolled, context = 'home' }) => {
   const [open, setOpen] = useState(false);
 
-  const getHref = (href) => {
-    if (context === 'home') return href;
-    return `/${href}`;
+  const handleNav = (e, sectionId) => {
+    e.preventDefault();
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      setTimeout(() => {
+        const el = document.getElementById(sectionId.replace('#', ''));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    } else {
+      const el = document.getElementById(sectionId.replace('#', ''));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    setOpen(false);
   };
 
   const navLinks = [
@@ -640,12 +651,12 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
 
       <div className="navLinks" role="list">
         {navLinks.map(l => (
-          <a key={l.href} href={getHref(l.href)} className="navLink" role="listitem">{l.label}</a>
+          <a key={l.href} href={l.href} className="navLink" onClick={(e) => handleNav(e, l.href)} role="listitem">{l.label}</a>
         ))}
       </div>
 
-      <HudButton href={getHref('#contact')} label="Get Started" className="hudBtnNav" />
-...
+      <HudButton href="#contact" onClick={(e) => handleNav(e, '#contact')} label="Get Started" className="hudBtnNav" />
+
       <button
         className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
         onClick={() => setOpen(!open)}
@@ -660,9 +671,9 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
         <div className="navMobile" role="dialog" aria-modal="true" aria-label="Mobile menu">
           <button className="navMobileClose" onClick={() => setOpen(false)} type="button" aria-label="Close menu">✕</button>
           {navLinks.map(l => (
-            <a key={l.href} href={l.href} className="navMobileLink" onClick={() => setOpen(false)}>{l.label}</a>
+            <a key={l.href} href={l.href} className="navMobileLink" onClick={(e) => handleNav(e, l.href)}>{l.label}</a>
           ))}
-          <HudButton href="#contact" label="Get Started" className="hudBtnMobileNav" onClick={() => setOpen(false)} />
+          <HudButton href="#contact" label="Get Started" className="hudBtnMobileNav" onClick={(e) => handleNav(e, '#contact')} />
         </div>
       )}
     </nav>
@@ -680,8 +691,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onLocationChange);
   }, []);
 
-  if (path === '/work') return <WorkPage />;
-  if (path === '/contact') return <ContactPage />;
+  if (path === '/work') return <WorkPage setPath={setPath} />;
+  if (path === '/contact') return <ContactPage setPath={setPath} />;
 
   return <HomeView setPath={setPath} />;
 }
@@ -795,14 +806,6 @@ function HomeView({ setPath }) {
                 <span className="aboutStatLabel">Direct Access</span>
               </div>
             </div>
-
-            <a className="aboutArtLine" href="https://instagram.com/philippedezign" target="_blank" rel="noopener noreferrer">
-              <span className="aboutArtLineLabel">Graphic Design</span>
-              <span className="aboutArtLineSep">→</span>
-              <span className="aboutArtLineHandle">@philippedezign</span>
-            </a>
-
-            <HudButton href="#contact" label="Contact Us" className="hudBtnInline" />
           </div>
         </div>
       </section>
