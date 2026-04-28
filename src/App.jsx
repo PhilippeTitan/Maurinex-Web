@@ -940,16 +940,38 @@ function ServicesPortal() {
                     onClick={() => selectService(svc.id)}
                     className="svcCard"
                   >
-                    <LazySvcCardImg image={svc.image} />
-                    <div className="svcCardInfo">
-                      <div className="svcCardContent">
-                        <h3 className="svcCardTitle">{SVC_I18N[svc.id]?.title || svc.title}</h3>
-                        <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
-                        <div className="svcCardPrompt">
-                          {t('svc.tap')} <ArrowRight size={14} />
+                    <div className="svcCardInner" aria-hidden="true" />
+
+                    {/* ── DOG-TAG PLATE ── */}
+                    <div className="svcCardHead">
+                      <div className="svcCardChainHole" aria-hidden="true" />
+                      <div className="svcCardPlate">
+                        <div className="svcCardScanLines" aria-hidden="true" />
+                        <div className="svcCardShine" aria-hidden="true" />
+                        <div className="svcCardNotchFill" aria-hidden="true" />
+                        <div className="svcCardNotchBorder" aria-hidden="true" />
+                        <div className="svcCardPlateContent">
+                          <div className="svcCardID">SVC — 0{idx % SERVICES.length + 1}</div>
+                          <h3 className="svcCardTitle">{SVC_I18N[svc.id]?.title || svc.title}</h3>
+                          <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                         </div>
                       </div>
                     </div>
+
+                    {/* ── PHOTO ── */}
+                    <LazySvcCardImg image={svc.image} />
+
+                    {/* ── HOVER CTA ── */}
+                    <div className="svcCardPrompt">
+                      {t('svc.tap')} <ArrowRight size={14} />
+                    </div>
+
+                    {/* ── TIER BAR ── */}
+                    <div className="svcCardTierBar" aria-hidden="true">
+                      <span className="svcCardTierCount">{svc.tiers.length}</span>
+                      <span className="svcCardTierLabel">{svc.tiers.length === 1 ? 'TIER' : 'TIERS'}</span>
+                    </div>
+
                     <div className="svcCardGlow" />
                   </button>
                 ))}
@@ -1113,18 +1135,38 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
   const [open, setOpen] = useState(false);
   const t = useT();
 
+  const scrollToServicesCentered = () => {
+    const target = document.querySelector('.svcCarousel') || document.getElementById('services');
+    if (!target) return;
+    const navbar = document.querySelector('.navbar');
+    const navHeight = navbar ? navbar.offsetHeight : 0;
+    const rect = target.getBoundingClientRect();
+    const elTop = rect.top + window.scrollY;
+    const elHeight = rect.height;
+    const viewHeight = window.innerHeight;
+    const availH = viewHeight - navHeight;
+    const targetScrollY = elTop + elHeight / 2 - navHeight - availH / 2;
+    window.scrollTo({ top: Math.max(0, targetScrollY), behavior: 'smooth' });
+  };
+
   const handleNav = (e, sectionId) => {
     e.preventDefault();
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate'));
       setTimeout(() => {
-        const el = document.getElementById(sectionId.replace('#', ''));
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (sectionId === '#services') scrollToServicesCentered();
+        else {
+          const el = document.getElementById(sectionId.replace('#', ''));
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
       }, 100);
     } else {
-      const el = document.getElementById(sectionId.replace('#', ''));
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (sectionId === '#services') scrollToServicesCentered();
+      else {
+        const el = document.getElementById(sectionId.replace('#', ''));
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
     setOpen(false);
   };
@@ -1151,7 +1193,7 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
 
       <div className="navRight">
         <LangSwitcher />
-        <HudButton href="#contact" onClick={(e) => handleNav(e, '#contact')} label={t('nav.cta')} className="hudBtnNav" />
+        <HudButton href="#services" label={t('nav.services')} className="hudBtnNav hudBtnHero" onClick={(e) => handleNav(e, '#services')} />
       </div>
 
       <button
@@ -1258,7 +1300,7 @@ function HomeView({ setPath }) {
             <span className="heroTagWord">{t('hero.tagline.word3')}</span>
           </div>
           <div className="heroActions">
-            <HudButton href="#services" label={t('hero.btn.services')} className="hudBtnHero" />
+            <HudButton href="#contact" label={t('nav.cta')} className="hudBtnHero" />
           </div>
         </div>
 

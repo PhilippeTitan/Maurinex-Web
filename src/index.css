@@ -1198,6 +1198,7 @@ strong { font-weight: 600; color: var(--gold); }
   100% { transform: translateX(-50%); }
 }
 
+/* ── CARD BASE ── */
 .svcCard {
   flex: 0 0 300px;
   height: 533px;
@@ -1208,9 +1209,10 @@ strong { font-weight: 600; color: var(--gold); }
   position: relative;
   overflow: hidden;
   text-align: left;
-  transition: all 0.5s ease;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
 }
 
+/* rotating laser border — matches tier card */
 .svcCard::before {
   content: '';
   position: absolute;
@@ -1234,87 +1236,188 @@ strong { font-weight: 600; color: var(--gold); }
   filter: blur(8px);
   transition: opacity 0.5s ease;
 }
-
-.svcCard:hover::before {
-  opacity: 1;
-  animation-duration: 2s;
-}
+.svcCard:hover::before { opacity: 1; animation-duration: 2s; }
+.svcCard:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
 
 @keyframes rotateLaser {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
 
-.svcCardImg {
+/* inner cover sits on top of laser, keeps interior clean */
+.svcCardInner {
   position: absolute;
   inset: 2px;
-  background-size: cover;
-  background-position: center;
+  background: var(--black-3);
   z-index: 1;
-  transition: transform 0.7s ease;
 }
 
-.svcCardImg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.2);
-  z-index: 2;
-  transition: background 0.5s ease;
-}
+/* all direct children float above inner cover */
+.svcCard > *:not(.svcCardInner) { position: relative; z-index: 2; }
 
-.svcCard:hover .svcCardImg::after { background: rgba(0, 0, 0, 0.1); }
-.svcCard:hover .svcCardImg { transform: scale(1.05); }
-.svcCard:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
-
-.svcCardInfo {
-  margin-top: auto;
-  padding: 40px 32px;
-  z-index: 10;
-  background: linear-gradient(to top, rgba(6, 6, 6, 0.95) 0%, rgba(6, 6, 6, 0.6) 50%, transparent 100%);
-  text-align: left;
-  border-top: 1px solid rgba(255, 215, 0, 0.1);
-}
-
-.svcCardContent {
-  transform: translateY(12px);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* ── DOG-TAG HEAD ── */
+.svcCardHead {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  flex-shrink: 0;
 }
-.svcCard:hover .svcCardContent { transform: translateY(0); }
+
+.svcCardChainHole {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #060606;
+  border: 1.5px solid rgba(212, 168, 67, 0.5);
+  margin-bottom: -1px;
+  z-index: 3;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 1), 0 0 0 2px rgba(212, 168, 67, 0.12), 0 0 8px rgba(212, 168, 67, 0.15);
+}
+
+.svcCardPlate {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+  background: linear-gradient(160deg, #1a1508 0%, #1e1a09 18%, #2a210d 32%, #1c1708 50%, #241e0a 65%, #1a1508 82%, #201b09 100%);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* scan lines texture */
+.svcCardScanLines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255, 255, 255, 0.012) 3px, rgba(255, 255, 255, 0.012) 4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* gold shine sweep */
+.svcCardShine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+.svcCardShine::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -60%;
+  width: 40%;
+  height: 300%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 240, 180, 0) 35%, rgba(255, 240, 180, 0.1) 48%, rgba(255, 255, 220, 0.18) 50%, rgba(255, 240, 180, 0.1) 52%, rgba(255, 240, 180, 0) 65%, transparent 100%);
+  animation: svcCardShine 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation-delay: 0.6s;
+}
+@keyframes svcCardShine {
+  0%   { transform: translateX(0); opacity: 0; }
+  8%   { opacity: 1; }
+  55%  { transform: translateX(520px); opacity: 1; }
+  60%  { opacity: 0; transform: translateX(560px); }
+  100% { transform: translateX(560px); opacity: 0; }
+}
+
+/* corner notch — top-right, same as tier card */
+.svcCardNotchFill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: #060606;
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+  z-index: 4;
+}
+.svcCardNotchBorder {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 19px solid rgba(212, 168, 67, 0.32);
+  border-left: 19px solid transparent;
+  z-index: 5;
+}
+
+.svcCardPlateContent {
+  position: relative;
+  z-index: 6;
+  padding: 16px 20px 20px;
+}
+
+.svcCardID {
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(180, 160, 100, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.svcCardID::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(180, 160, 100, 0.22) 0%, transparent 100%);
+}
 
 .svcCardTitle {
   font-family: var(--ff-display);
-  font-size: 34px;
+  font-size: 28px;
   color: var(--white);
   letter-spacing: 2px;
-  margin-bottom: 8px;
-  line-height: 1;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  text-transform: uppercase;
 }
-
-.svcCardTitle::after {
-  content: '';
-  display: block;
-  width: 30px;
-  height: 2px;
-  background: var(--gold);
-  margin-top: 12px;
-  transition: width 0.6s ease;
-}
-.svcCard:hover .svcCardTitle::after { width: 60px; }
 
 .svcCardTag {
   font-family: var(--ff-serif);
-  font-size: 18px;
+  font-size: 15px;
   font-style: italic;
   letter-spacing: 0.02em;
-  color: var(--gold-mid);
-  margin-bottom: 24px;
+  color: rgba(200, 169, 58, 0.75);
 }
 
+/* ── PHOTO — fills remaining space below the plate ── */
+.svcCardImg {
+  flex: 1;
+  min-height: 0;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  transition: transform 0.6s ease;
+}
+.svcCardImg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, var(--black-3), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+.svcCard:hover .svcCardImg { transform: scale(1.04); }
+
+/* ── HOVER CTA ── */
 .svcCardPrompt {
+  position: absolute;
+  bottom: 38px;
+  left: 2px;
+  right: 2px;
+  padding: 14px 20px;
+  z-index: 8;
+  background: linear-gradient(to top, rgba(6, 6, 6, 0.92) 0%, rgba(6, 6, 6, 0.5) 70%, transparent 100%);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1324,21 +1427,54 @@ strong { font-weight: 600; color: var(--gold); }
   font-weight: 700;
   text-transform: uppercase;
   opacity: 0;
-  transform: translateX(-10px);
-  transition: all 0.6s ease;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.svcCard:hover .svcCardPrompt { opacity: 1; transform: translateX(0); }
+.svcCard:hover .svcCardPrompt { opacity: 1; transform: translateY(0); }
 
 .svcCardGlow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.07), transparent);
   opacity: 0;
   transition: opacity 0.5s ease;
   pointer-events: none;
   z-index: 5;
 }
 .svcCard:hover .svcCardGlow { opacity: 1; }
+
+/* ── TIER BAR ── */
+.svcCardTierBar {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  height: 36px;
+  background: linear-gradient(90deg, #b8860b 0%, #FFD700 40%, #ffeA44 50%, #FFD700 60%, #b8860b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 9;
+  flex-shrink: 0;
+}
+.svcCardTierCount {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0a0600;
+  line-height: 1;
+}
+.svcCardTierLabel {
+  font-family: var(--ff-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.6);
+  padding-top: 2px;
+}
 
 /* ── Tier grid ── */
 .svcTierGrid {
