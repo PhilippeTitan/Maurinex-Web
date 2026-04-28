@@ -1282,13 +1282,175 @@ strong { font-weight: 600; color: var(--gold); }
   font-size: 17px;
   color: var(--white-faint);
   margin-top: 16px;
-  margin-bottom: 36px;
-  max-width: 420px;
+  margin-bottom: 40px;
+  max-width: 520px;
   line-height: 1.7;
 }
 
+/* ─── WORK PORTAL GRID ───────────────────────────────────────────────────────── */
+.workPortalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.workCard {
+  height: 380px;
+  background-color: var(--black-3);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  transition: all 0.5s ease;
+  cursor: pointer;
+  padding: 0;
+}
+.workCard::before {
+  content: '';
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 20%,
+    var(--gold) 25%,
+    var(--gold) 35%,
+    transparent 40%,
+    transparent 70%,
+    var(--gold) 75%,
+    var(--gold) 85%,
+    transparent 90%,
+    transparent 100%
+  );
+  animation: rotateLaser 4s linear infinite;
+  z-index: 0;
+  opacity: 0.3;
+  filter: blur(8px);
+  transition: opacity 0.5s ease;
+}
+.ctaCard:hover { border-color: rgba(255, 215, 0, 0.2); }
+.ctaSocialCard:hover { border-color: rgba(255, 215, 0, 0.15); box-shadow: none; }
+.workCardPlaceholder { opacity: 0.35; cursor: default; }
+.workCardPlaceholder::before { display: none; }
+
+.workCardImg {
+  position: absolute;
+  inset: 2px;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  transition: transform 0.7s ease;
+}
+.workCardImg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  transition: background 0.5s ease;
+}
+.workCard:hover .workCardImg::after { background: rgba(0, 0, 0, 0.1); }
+.workCard:hover .workCardImg { transform: scale(1.05); }
+
+.workCardImgMaurair { background: linear-gradient(135deg, #1a1200, #2a1f00); }
+.workCardImgNexus   { background: linear-gradient(135deg, #0a0a1a, #14142a); }
+
+.workCardGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+.workCard:hover .workCardGlow { opacity: 1; }
+
+.workCardInfo {
+  margin-top: auto;
+  padding: 40px 32px;
+  z-index: 10;
+  background: linear-gradient(to top, rgba(6, 6, 6, 0.95) 0%, rgba(6, 6, 6, 0.6) 50%, transparent 100%);
+  text-align: left;
+  border-top: 1px solid rgba(255, 215, 0, 0.1);
+}
+.workCardContent {
+  transform: translateY(12px);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.workCard:hover .workCardContent { transform: translateY(0); }
+
+.workCardTitle {
+  font-family: var(--ff-display);
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.workCardTitle::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 12px;
+  transition: width 0.6s ease;
+}
+.workCard:hover .workCardTitle::after { width: 60px; }
+.workCardTitleMuted { opacity: 0.4; font-size: 18px; }
+
+.workCardTag {
+  font-family: var(--ff-serif);
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--gold-mid);
+  margin-bottom: 20px;
+}
+.workCardPrompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.6s ease;
+}
+.workCard:hover .workCardPrompt { opacity: 1; transform: translateX(0); }
+
+.workViewAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 14px 32px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  background: transparent;
+  margin: 0 auto;
+  display: flex;
+}
+.workViewAll:hover { border-color: var(--gold); background: rgba(255, 215, 0, 0.05); box-shadow: 0 0 20px rgba(255, 215, 0, 0.1); }
+
 /* ─── CTA ────────────────────────────────────────────────────────────────────── */
-.ctaSection { background: var(--black-2); text-align: center; }
+.ctaSection { background: var(--black-2); }
 .ctaInner { display: flex; flex-direction: column; align-items: center; }
 .ctaTitle { margin-bottom: 12px; }
 .ctaBody {
@@ -1298,6 +1460,171 @@ strong { font-weight: 600; color: var(--gold); }
   margin-bottom: 36px;
   line-height: 1.7;
 }
+
+/* ─── CTA PORTAL GRID ────────────────────────────────────────────────────────── */
+.ctaPortalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.ctaCard {
+  background-color: var(--black-3);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  transition: all 0.5s ease;
+  cursor: pointer;
+  padding: 40px 36px 36px;
+  min-height: 260px;
+  text-decoration: none;
+}
+.ctaCard::before {
+  content: '';
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 20%,
+    var(--gold) 25%,
+    var(--gold) 35%,
+    transparent 40%,
+    transparent 70%,
+    var(--gold) 75%,
+    var(--gold) 85%,
+    transparent 90%,
+    transparent 100%
+  );
+  z-index: 0;
+  opacity: 0;
+  filter: blur(8px);
+}
+.ctaCard:hover::before { opacity: 0; }
+.ctaCard:hover { border-color: rgba(255, 215, 0, 0.2); box-shadow: none; }
+
+.ctaCardGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+.ctaCard:hover .ctaCardGlow { opacity: 0; }
+
+.ctaCardInner {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ctaCardContent {
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+.ctaCard:hover .ctaCardContent { transform: translateY(0); }
+
+.ctaCardIcon { color: var(--gold); margin-bottom: 20px; }
+
+.ctaCardChannel {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.ctaCardTitle {
+  font-family: var(--ff-display);
+  font-size: 30px;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.ctaCardTitle::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 12px;
+}
+.ctaCard:hover .ctaCardTitle::after { width: 30px; }
+
+.ctaCardDesc {
+  font-family: var(--ff-serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--gold-mid);
+  margin-bottom: 24px;
+}
+.ctaCardPrompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.6s ease;
+}
+.ctaCard:hover .ctaCardPrompt { opacity: 1; transform: translateX(0); }
+
+.ctaPortalDivider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ctaSocialRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.ctaSocialCard {
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.ctaSocialCard::before {
+  content: '';
+  position: absolute;
+  inset: -150%;
+  z-index: 0;
+  opacity: 0;
+}
+.ctaSocialCard:hover::before { opacity: 0; }
+.ctaSocialCard:hover { border-color: rgba(255, 215, 0, 0.15); box-shadow: none; }
+.ctaSocialIcon { color: var(--gold); position: relative; z-index: 2; display: flex; }
+.ctaSocialName { font-size: 9px; letter-spacing: 0.25em; color: rgba(245,245,245,0.5); text-transform: uppercase; position: relative; z-index: 2; }
+.ctaSocialHandle { font-size: 10px; color: rgba(245,245,245,0.3); position: relative; z-index: 2; }
 
 /* ── Contact Compose ── */
 
