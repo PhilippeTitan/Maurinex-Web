@@ -412,6 +412,121 @@ function LazySvcCardImg({ image }) {
   return <div className="svcCardImg" ref={ref} />;
 }
 
+
+// ─── TIER CAROUSEL ───────────────────────────────────────────────────────────
+
+function TierCarousel({ tiers, t, onBack }) {
+  const trackRef = useRef(null);
+  const [activeDot, setActiveDot] = useState(0);
+  const isMulti = tiers.length > 2;
+
+  useEffect(() => {
+    if (!isMulti) return;
+    const el = trackRef.current;
+    if (!el) return;
+    let isDown = false, startX = 0, scrollLeft = 0;
+    const onDown = (e) => {
+      isDown = true;
+      startX = (e.pageX != null ? e.pageX : (e.touches && e.touches[0] ? e.touches[0].pageX : 0)) - el.offsetLeft;
+      scrollLeft = el.scrollLeft;
+    };
+    const onUp = () => { isDown = false; };
+    const onMove = (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = (e.pageX != null ? e.pageX : (e.touches && e.touches[0] ? e.touches[0].pageX : 0)) - el.offsetLeft;
+      el.scrollLeft = scrollLeft - (x - startX) * 1.2;
+    };
+    const onScroll = () => {
+      const cardW = 320 + 20;
+      setActiveDot(Math.round(el.scrollLeft / cardW));
+    };
+    el.addEventListener('mousedown', onDown);
+    el.addEventListener('mouseleave', onUp);
+    el.addEventListener('mouseup', onUp);
+    el.addEventListener('mousemove', onMove);
+    el.addEventListener('touchstart', onDown, { passive: true });
+    el.addEventListener('touchend', onUp);
+    el.addEventListener('touchmove', onMove, { passive: false });
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      el.removeEventListener('mousedown', onDown);
+      el.removeEventListener('mouseleave', onUp);
+      el.removeEventListener('mouseup', onUp);
+      el.removeEventListener('mousemove', onMove);
+      el.removeEventListener('touchstart', onDown);
+      el.removeEventListener('touchend', onUp);
+      el.removeEventListener('touchmove', onMove);
+      el.removeEventListener('scroll', onScroll);
+    };
+  }, [isMulti]);
+
+  const scrollToCard = (i) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollTo({ left: i * (320 + 20), behavior: 'smooth' });
+    setActiveDot(i);
+  };
+
+  return (
+    <>
+      <div ref={trackRef} className={isMulti ? 'svcTierGrid svcTierGridScroll' : 'svcTierGrid'}>
+        {tiers.map((tier, i) => (
+          <div key={tier.name} className={tier.highlight ? 'svcTier svcTierPremium' : 'svcTier'}>
+            <div className="svcTierInner">
+              {tier.highlight && (
+                <div className="svcTierBadge">{t('svc.badge.premium')}</div>
+              )}
+              <div className="svcTierHead">
+                <span className="svcTierPrice">{tier.price}</span>
+                <h3 className="svcTierName">{tier.name}</h3>
+                <p className="svcTierDesc">{tier.desc}</p>
+              </div>
+              <ul className="svcTierList">
+                {tier.features.map((f, fi) => (
+                  <li key={fi}>
+                    <span className="svcTierCheck" aria-hidden="true">◆</span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#contact"
+                className={tier.highlight ? 'hudBtn hudBtnTier hudBtnTierPremium svcTierBtn' : 'hudBtn hudBtnTier svcTierBtn'}
+                onClick={(e) => { e.preventDefault(); document.getElementById('contact') && document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }}
+              >
+                <span className="hudBrkt hudBrktTl" aria-hidden="true" />
+                <span className="hudBrkt hudBrktTr" aria-hidden="true" />
+                <span className="hudBrkt hudBrktBl" aria-hidden="true" />
+                <span className="hudBrkt hudBrktBr" aria-hidden="true" />
+                <span className="hudCenter">
+                  <span className="svcTierBtnPrice">{tier.priceRange}</span>
+                  <span className="svcTierBtnLabel">{t('svc.tier.select')}</span>
+                </span>
+                <span className="hudBarFill" aria-hidden="true" />
+                <span className="hudScan" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+      {isMulti && (
+        <div className="svcTierDots" aria-hidden="true">
+          {tiers.map((_, i) => (
+            <button
+              key={i}
+              className={i === activeDot ? 'svcTierDot svcTierDotActive' : 'svcTierDot'}
+              onClick={() => scrollToCard(i)}
+              type="button"
+            />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+
 // ─── SERVICES SECTION (carousel + door-in-door) ──────────────────────────────
 
 function ServicesPortal() {
@@ -494,18 +609,16 @@ function ServicesPortal() {
     <section className="section servicesSection" id="services" aria-label="Services">
       <div className="sectionInner">
         <div className="svcHeader">
-          <div>
-            <div className="sectionKicker">{t('svc.kicker')}</div>
-            <h2 className="sectionTitle">
-              {activeId ? (
-                <span className="svcTitleActive">
-                  <span className="svcTitleIcon">{active?.icon}</span>
-                  {SVC_I18N[activeId]?.title || active?.title}
-                </span>
-              ) : t('svc.title')}
-            </h2>
-            </div>
-            </div>
+          <div className="sectionKicker">{t('svc.kicker')}</div>
+          <h2 className="sectionTitle">
+            {activeId ? (
+              <span className="svcTitleActive">
+                <span className="svcTitleIcon">{active?.icon}</span>
+                {SVC_I18N[activeId]?.title || active?.title}
+              </span>
+            ) : t('svc.title')}
+          </h2>
+        </div>
         <div className={`svcBody ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`}>
 
           {/* ── CAROUSEL VIEW (Infinite Marquee) ── */}
@@ -538,49 +651,10 @@ function ServicesPortal() {
           {/* ── TIER VIEW ── */}
           {activeId && active && (
             <div className="svcTierView">
-              <div className="svcTierGrid">
-                {active.tiers.map((tier, i) => (
-                  <div key={tier.name} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
-                    <div className="svcTierInner">
-                      {tier.highlight && (
-                        <div className="svcTierBadge">{t('svc.badge.premium')}</div>
-                      )}
-                      <div className="svcTierHead">
-                        <span className="svcTierPrice">{tier.price}</span>
-                        <h3 className="svcTierName">{tier.name}</h3>
-                        <p className="svcTierDesc">{tier.desc}</p>
-                      </div>
-                      <ul className="svcTierList">
-                        {tier.features.map((f, i) => (
-                          <li key={`${tier.name}-${i}`}>
-                            <span className="svcTierCheck" aria-hidden="true">◆</span>
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                      <a
-                        href="#contact"
-                        className={`hudBtn hudBtnTier ${tier.highlight ? 'hudBtnTierPremium' : ''} svcTierBtn`}
-                        onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-                      >
-                        <span className="hudBrkt hudBrktTl" aria-hidden="true" />
-                        <span className="hudBrkt hudBrktTr" aria-hidden="true" />
-                        <span className="hudBrkt hudBrktBl" aria-hidden="true" />
-                        <span className="hudBrkt hudBrktBr" aria-hidden="true" />
-                        <span className="hudCenter">
-                          <span className="svcTierBtnPrice">{tier.priceRange}</span>
-                          <span className="svcTierBtnLabel">{t('svc.tier.select')}</span>
-                        </span>
-                        <span className="hudBarFill" aria-hidden="true" />
-                        <span className="hudScan" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
               <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
                 {t('svc.back')}
               </button>
+              <TierCarousel tiers={active.tiers} t={t} />
             </div>
           )}
         </div>
