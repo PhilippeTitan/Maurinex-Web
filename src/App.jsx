@@ -540,7 +540,7 @@ function ServicesPortal() {
             <div className="svcTierView">
               <div className="svcTierGrid">
                 {active.tiers.map((tier, i) => (
-                  <div key={i} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
+                  <div key={tier.name} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
                     <div className="svcTierInner">
                       {tier.highlight && (
                         <div className="svcTierBadge">{t('svc.badge.premium')}</div>
@@ -551,8 +551,8 @@ function ServicesPortal() {
                         <p className="svcTierDesc">{tier.desc}</p>
                       </div>
                       <ul className="svcTierList">
-                        {tier.features.map(f => (
-                          <li key={f}>
+                        {tier.features.map((f, i) => (
+                          <li key={`${tier.name}-${i}`}>
                             <span className="svcTierCheck" aria-hidden="true">◆</span>
                             {f}
                           </li>
@@ -639,7 +639,11 @@ function ServicesPortal() {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
               </div>
               <div className="howpay-k">{t('pay.phase2.title')}</div>
-              <div className="howpay-v">{t('pay.phase2.body').split('+509 46056792').map((part, i, arr) => i < arr.length - 1 ? <>{part}<strong>+509 46056792</strong></> : part)}</div>
+              <div className="howpay-v">
+                {t('pay.phase2.body').split('+509 46056792').map((part, i, arr) => 
+                  i < arr.length - 1 ? <React.Fragment key={i}>{part}<strong>+509 46056792</strong></React.Fragment> : <React.Fragment key={i}>{part}</React.Fragment>
+                )}
+              </div>
             </div>
             <div className="howpay-step">
               <div className="howpay-badge">
