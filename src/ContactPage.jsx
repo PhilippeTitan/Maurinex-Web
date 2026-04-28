@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
 
@@ -27,6 +27,35 @@ export default function ContactPage() {
 
   const set = (k) => (e) => setFields(f => ({ ...f, [k]: e.target.value }));
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    window.history.pushState({}, '', '/');
+    try {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    } catch {
+      window.dispatchEvent(new Event('popstate'));
+    }
+  };
+
+  const serviceLabels = useMemo(() => ({
+    web: t('contact.service.web'),
+    video: t('contact.service.video'),
+    stream: t('contact.service.stream'),
+    tech: t('contact.service.tech'),
+    other: t('contact.service.other'),
+  }), [t]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get('service');
+    if (!service) return;
+    if (!Object.prototype.hasOwnProperty.call(serviceLabels, service)) return;
+    setFields((f) => (f.service ? f : { ...f, service }));
+  }, [serviceLabels]);
+
   const handleEmail = async (e) => {
     e.preventDefault();
     setSending(true);
@@ -45,7 +74,7 @@ export default function ContactPage() {
   const handleWhatsApp = () => {
     const parts = [
       `Hi, I'm ${fields.name || 'a potential client'}.`,
-      fields.service ? `I'm interested in: ${fields.service}.` : '',
+      fields.service ? `I'm interested in: ${serviceLabels[fields.service] || fields.service}.` : '',
       fields.message ? `Here's what I need:\n${fields.message}` : '',
     ].filter(Boolean).join('\n');
     const url = `https://wa.me/50646056792?text=${encodeURIComponent(parts)}`;
@@ -63,6 +92,9 @@ export default function ContactPage() {
       <Navbar scrolled={true} context="contact" />
       <section className="section ctaSection" style={{ paddingTop: '160px' }}>
         <div className="sectionInner ctaInner">
+          <button type="button" className="svcBackBtn svcBackBtnPage" onClick={handleBack} aria-label="Back">
+            Back
+          </button>
           <div className="sectionKicker">{t('contact.kicker')}</div>
           <h2 className="sectionTitle ctaTitle">{t('contact.title')}</h2>
           <p className="ctaBody">{t('contact.body')}</p>
@@ -88,11 +120,11 @@ export default function ContactPage() {
                 <label className="ctaLabel" htmlFor="cta-service">{t('contact.field.service')}</label>
                 <select id="cta-service" className="ctaInput ctaSelect" value={fields.service} onChange={set('service')}>
                   <option value="">{t('contact.service.placeholder')}</option>
-                  <option>{t('contact.service.web')}</option>
-                  <option>{t('contact.service.video')}</option>
-                  <option>{t('contact.service.stream')}</option>
-                  <option>{t('contact.service.tech')}</option>
-                  <option>{t('contact.service.other')}</option>
+                  <option value="web">{t('contact.service.web')}</option>
+                  <option value="video">{t('contact.service.video')}</option>
+                  <option value="stream">{t('contact.service.stream')}</option>
+                  <option value="tech">{t('contact.service.tech')}</option>
+                  <option value="other">{t('contact.service.other')}</option>
                 </select>
               </div>
               <div className="ctaFieldWrap">

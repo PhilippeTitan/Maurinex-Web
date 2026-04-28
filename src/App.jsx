@@ -430,7 +430,23 @@ const TierCheckGold = () => (
   </svg>
 );
 
-function TierCard({ tier, capPct, capDots, capDotsFilled, tierIndex, t }) {
+function goToContactWithService(serviceId) {
+  // If ServicesPortal locked scroll, release it before routing away
+  document.body.style.overflow = '';
+  document.body.style.position = '';
+  document.body.style.top = '';
+  document.body.style.width = '';
+
+  const qs = serviceId ? `?service=${encodeURIComponent(serviceId)}` : '';
+  window.history.pushState({}, '', `/contact${qs}`);
+  try {
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  } catch {
+    window.dispatchEvent(new Event('popstate'));
+  }
+}
+
+function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, t }) {
   const isPremium = !!tier.highlight;
 
   // Split features: first tier shows all; second tier shows inherit note + its own
@@ -464,9 +480,9 @@ function TierCard({ tier, capPct, capDots, capDotsFilled, tierIndex, t }) {
       {/* CTA */}
       <div className="svcTierCta">
         <a
-          href="#contact"
+          href={serviceId ? `/contact?service=${encodeURIComponent(serviceId)}` : '/contact'}
           className={isPremium ? 'hudBtn hudBtnTier hudBtnTierPremium' : 'hudBtn hudBtnTier'}
-          onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+          onClick={(e) => { e.preventDefault(); goToContactWithService(serviceId); }}
         >
           <span className="hudBrkt hudBrktTl" aria-hidden="true" />
           <span className="hudBrkt hudBrktTr" aria-hidden="true" />
@@ -511,7 +527,7 @@ function TierCard({ tier, capPct, capDots, capDotsFilled, tierIndex, t }) {
 
 // ─── PHOENIX TIER CARD (Full Platform — fire aesthetic) ──────────────────────
 
-function PhoenixTierCard({ tier, tierIndex, t }) {
+function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
   return (
     <div style={{ position: 'relative', flexShrink: 0 }}>
       <style>{`
@@ -706,9 +722,9 @@ function PhoenixTierCard({ tier, tierIndex, t }) {
 
         <div className="fcard-cta-area">
           <a
-            href="#contact"
+            href={serviceId ? `/contact?service=${encodeURIComponent(serviceId)}` : '/contact'}
             className="fcard-hud"
-            onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+            onClick={(e) => { e.preventDefault(); goToContactWithService(serviceId); }}
           >
             <span className="fcard-hb fcard-hbtl" />
             <span className="fcard-hb fcard-hbtr" />
@@ -757,7 +773,7 @@ const TIER_CAP = [
   { pct: 90, dots: 5, filled: 4 },
 ];
 
-function TierCarousel({ tiers, t }) {
+function TierCarousel({ tiers, serviceId, t }) {
   const isMarquee = tiers.length >= 3;
 
   if (isMarquee) {
@@ -769,10 +785,10 @@ function TierCarousel({ tiers, t }) {
             const idx = i % tiers.length;
             const cap = TIER_CAP[idx] || TIER_CAP[0];
             if (tier.phoenix) {
-              return <PhoenixTierCard key={`${tier.name}-${i}`} tier={tier} t={t} tierIndex={idx} />;
+              return <PhoenixTierCard key={`${tier.name}-${i}`} tier={tier} serviceId={serviceId} t={t} tierIndex={idx} />;
             }
             return (
-              <TierCard key={`${tier.name}-${i}`} tier={tier} t={t}
+              <TierCard key={`${tier.name}-${i}`} tier={tier} serviceId={serviceId} t={t}
                 tierIndex={idx} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />
             );
           })}
@@ -787,7 +803,7 @@ function TierCarousel({ tiers, t }) {
       {tiers.map((tier, i) => {
         const cap = TIER_CAP[i] || TIER_CAP[0];
         return (
-          <TierCard key={tier.name} tier={tier} t={t}
+          <TierCard key={tier.name} tier={tier} serviceId={serviceId} t={t}
             tierIndex={i} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />
         );
       })}
@@ -815,6 +831,9 @@ function ServicesPortal() {
   const active = SERVICES.find(s => s.id === activeId);
 
   const selectService = (id) => {
+    // Persist selection in URL so browser back restores it (e.g. /?svc=web)
+    window.history.replaceState({}, '', `/?svc=${encodeURIComponent(id)}`);
+
     setTransitioning(true);
     setTimeout(() => {
       setActiveId(id);
@@ -851,6 +870,9 @@ function ServicesPortal() {
   };
 
   const goBack = () => {
+    // Clear persisted selection
+    window.history.replaceState({}, '', '/');
+
     // restore scroll position before unlocking
     const lockedScrollY = parseInt(document.body.style.top || '0') * -1;
     document.body.style.overflow = '';
@@ -879,6 +901,17 @@ function ServicesPortal() {
       }, 50);
     }, 180);
   };
+
+  // Restore service from URL (e.g. coming back from /contact)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const svc = params.get('svc');
+    if (!svc) return;
+    if (activeId) return;
+    if (!SERVICES.some(s => s.id === svc)) return;
+    selectService(svc);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
 
   return (
@@ -927,10 +960,15 @@ function ServicesPortal() {
           {/* ── TIER VIEW ── */}
           {activeId && active && (
             <div className="svcTierView" ref={tierViewRef}>
-              <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
+              <button
+                className={active.tiers.length <= 2 ? 'svcBackBtn svcBackBtnInline' : 'svcBackBtn'}
+                onClick={goBack}
+                type="button"
+                aria-label="Back to services"
+              >
                 {t('svc.back')}
               </button>
-              <TierCarousel tiers={active.tiers} t={t} />
+              <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} />
             </div>
           )}
         </div>
@@ -1168,6 +1206,7 @@ function AppInner({ path, setPath }) {  if (path === '/work') return <WorkPage s
 function HomeView({ setPath }) {
   const [scrolled, setScrolled] = useState(false);
   const [heroScroll, setHeroScroll] = useState(0);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const heroRef = useRef(null);
   const t = useT();
 
@@ -1175,6 +1214,7 @@ function HomeView({ setPath }) {
     const onScroll = () => {
       const sy = window.scrollY;
       setScrolled(sy > 40);
+      setShowScrollTop(sy > 900);
       const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, (sy - vh * 0.2) / (vh * 0.7)));
       setHeroScroll(progress);
@@ -1491,6 +1531,17 @@ function HomeView({ setPath }) {
           <div className="footerCopy">{t('footer.copy')}</div>
         </div>
       </footer>
+
+      <button
+        type="button"
+        className={`scrollTopBtn ${showScrollTop ? 'scrollTopBtnShow' : ''}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Scroll to top"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5l-7 7m7-7l7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
     </div>
   );
 }

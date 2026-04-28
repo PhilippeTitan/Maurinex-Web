@@ -1114,6 +1114,27 @@ strong { font-weight: 600; color: var(--gold); }
 
 .svcBackBtn:hover::before { width: 18px; }
 
+/* Inline/page variants (same visual language, adaptive positioning) */
+.svcBackBtnInline {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  margin: 0 0 18px;
+  align-self: flex-start;
+}
+.svcBackBtnInline:hover { transform: translateX(4px); }
+
+.svcBackBtnPage {
+  position: sticky;
+  left: auto;
+  top: calc(var(--nav-h, 60px) + 16px);
+  transform: none;
+  margin: 0 0 22px;
+  z-index: 10;
+}
+.svcBackBtnPage:hover { transform: translateX(4px); }
+
 .svcTierView {
   display: flex;
   flex-direction: column;
@@ -2465,6 +2486,70 @@ strong { font-weight: 600; color: var(--gold); }
 ::-webkit-scrollbar-track { background: var(--black); }
 ::-webkit-scrollbar-thumb { background: var(--black-5); }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold-faint); }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 215, 0, 0.22) rgba(0,0,0,0.25);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.55));
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255,215,0,0.18), rgba(255,215,0,0.06));
+  border: 2px solid rgba(0,0,0,0.6);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255,215,0,0.12);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(255,215,0,0.3), rgba(255,215,0,0.12));
+}
+::-webkit-scrollbar-corner { background: rgba(0,0,0,0.35); }
+
+/* Scroll-to-top dog-tag orb */
+.scrollTopBtn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,215,0,0.18);
+  color: rgba(255,255,255,0.92);
+  background:
+    radial-gradient(120% 120% at 30% 25%, rgba(255,215,0,0.16), transparent 55%),
+    radial-gradient(140% 140% at 70% 80%, rgba(255,255,255,0.06), transparent 60%),
+    linear-gradient(180deg, rgba(18,18,22,0.92), rgba(7,7,9,0.92));
+  box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,215,0,0.06) inset;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  z-index: 60;
+}
+.scrollTopBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.04), rgba(255,255,255,0.04) 1px, transparent 1px, transparent 3px);
+  opacity: 0.22;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.scrollTopBtnShow {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.scrollTopBtn:hover {
+  border-color: rgba(255,215,0,0.35);
+  transform: translateY(-2px) scale(1.02);
+}
+.scrollTopBtn svg { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45)); }
 
 /* ─── SELECTION ──────────────────────────────────────────────────────────────── */
 ::selection { background: var(--gold-faint); color: var(--white); }
