@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
 import { Navbar } from './App';
+import { useT } from './i18n';
 
 export default function TermsPage({ setPath }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  const t = useT();
 
   return (
     <div className="wp">
@@ -12,9 +14,9 @@ export default function TermsPage({ setPath }) {
 
       <main className="legalPage">
         <header className="legalHeader">
-          <div className="legalKicker">Legal · Terms</div>
-          <h1 className="legalTitle">Terms of Service</h1>
-          <p className="legalDate">Last updated: April 2026</p>
+          <div className="legalKicker">{t('legal.terms.kicker')}</div>
+          <h1 className="legalTitle">{t('legal.terms.title')}</h1>
+          <p className="legalDate">{t('legal.updated')}</p>
         </header>
 
         <section className="legalSection">
@@ -51,7 +53,7 @@ export default function TermsPage({ setPath }) {
         </section>
 
         <footer className="legalFoot">
-            <a href="/legal/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/privacy'); setPath('/legal/privacy'); }}>Also read our Privacy Policy →</a>
+            <a href="/legal/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/privacy'); setPath('/legal/privacy'); }}>{t('legal.also.privacy')}</a>
         </footer>
       </main>
 

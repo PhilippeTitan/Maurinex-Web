@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { LangProvider, useLang, useT } from './i18n';
 import WorkPage from './WorkPage';
 import ContactPage from './ContactPage';
 const ArrowRight = ({ size = 24 }) => (
@@ -189,31 +190,11 @@ const SERVICES = [
 ];
 
 
-const HOW_WE_WORK = [
-  {
-    step: '01',
-    title: 'You reach out',
-    body: 'Send a message via WhatsApp or email. Describe what you need — no formal brief required. We respond within 24 hours.',
-    accent: 'WhatsApp · Email',
-  },
-  {
-    step: '02',
-    title: 'We scope it',
-    body: "We align on deliverables, timeline, and the right service tier — Starter or Premium. You'll know exactly what you're getting before anything moves.",
-    accent: 'Starter Pack · Premium Pack',
-  },
-  {
-    step: '03',
-    title: 'You pay to start',
-    body: 'Payment via MonCash or NatCash. A deposit unlocks the production window. Remaining balance on delivery.',
-    accent: 'MonCash · NatCash',
-  },
-  {
-    step: '04',
-    title: 'We build & deliver',
-    body: 'Fast feedback loops. You review, request revisions within your tier, and we ship a clean handoff.',
-    accent: 'Revisions · Clean Handoff',
-  },
+const HOW_WE_WORK_KEYS = [
+  { step: '01', titleKey: 'how.step1.title', bodyKey: 'how.step1.body', accentKey: 'how.step1.accent' },
+  { step: '02', titleKey: 'how.step2.title', bodyKey: 'how.step2.body', accentKey: 'how.step2.accent' },
+  { step: '03', titleKey: 'how.step3.title', bodyKey: 'how.step3.body', accentKey: 'how.step3.accent' },
+  { step: '04', titleKey: 'how.step4.title', bodyKey: 'how.step4.body', accentKey: 'how.step4.accent' },
 ];
 
 // ─── UTILITY ──────────────────────────────────────────────────────────────────
@@ -436,6 +417,15 @@ function LazySvcCardImg({ image }) {
 function ServicesPortal() {
   const [activeId, setActiveId] = useState(null);
   const [transitioning, setTransitioning] = useState(false);
+  const t = useT();
+
+  // Merge i18n into services data
+  const SVC_I18N = {
+    web:    { title: t('svc.web.title'),    tagline: t('svc.web.tagline') },
+    video:  { title: t('svc.video.title'),  tagline: t('svc.video.tagline') },
+    stream: { title: t('svc.stream.title'), tagline: t('svc.stream.tagline') },
+    tech:   { title: t('svc.tech.title'),   tagline: t('svc.tech.tagline') },
+  };
 
   const active = SERVICES.find(s => s.id === activeId);
 
@@ -505,14 +495,14 @@ function ServicesPortal() {
       <div className="sectionInner">
         <div className="svcHeader">
           <div>
-            <div className="sectionKicker">What we offer</div>
+            <div className="sectionKicker">{t('svc.kicker')}</div>
             <h2 className="sectionTitle">
               {activeId ? (
                 <span className="svcTitleActive">
                   <span className="svcTitleIcon">{active?.icon}</span>
-                  {active?.title}
+                  {SVC_I18N[activeId]?.title || active?.title}
                 </span>
-              ) : 'Service Portals'}
+              ) : t('svc.title')}
             </h2>
             </div>
             </div>
@@ -531,10 +521,10 @@ function ServicesPortal() {
                     <LazySvcCardImg image={svc.image} />
                     <div className="svcCardInfo">
                       <div className="svcCardContent">
-                        <h3 className="svcCardTitle">{svc.title}</h3>
-                        <p className="svcCardTag">{svc.tagline}</p>
+                        <h3 className="svcCardTitle">{SVC_I18N[svc.id]?.title || svc.title}</h3>
+                        <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                         <div className="svcCardPrompt">
-                          TAP TO VIEW TIERS <ArrowRight size={14} />
+                          {t('svc.tap')} <ArrowRight size={14} />
                         </div>
                       </div>
                     </div>
@@ -553,7 +543,7 @@ function ServicesPortal() {
                   <div key={i} className={`svcTier ${tier.highlight ? 'svcTierPremium' : ''}`}>
                     <div className="svcTierInner">
                       {tier.highlight && (
-                        <div className="svcTierBadge">✦ Premium</div>
+                        <div className="svcTierBadge">{t('svc.badge.premium')}</div>
                       )}
                       <div className="svcTierHead">
                         <span className="svcTierPrice">{tier.price}</span>
@@ -579,7 +569,7 @@ function ServicesPortal() {
                         <span className="hudBrkt hudBrktBr" aria-hidden="true" />
                         <span className="hudCenter">
                           <span className="svcTierBtnPrice">{tier.priceRange}</span>
-                          <span className="svcTierBtnLabel">Select Tier</span>
+                          <span className="svcTierBtnLabel">{t('svc.tier.select')}</span>
                         </span>
                         <span className="hudBarFill" aria-hidden="true" />
                         <span className="hudScan" aria-hidden="true" />
@@ -589,19 +579,18 @@ function ServicesPortal() {
                 ))}
               </div>
               <button className="svcBackBtn" onClick={goBack} type="button" aria-label="Back to services">
-                ← Back
+                {t('svc.back')}
               </button>
             </div>
           )}
         </div>
 
-        {/* Payment Accounts (Imported from MaurAIR) */}
         <div className="pay-section">
           <div className="pay-section-grain" />
           <div className="blob blob-mc" />
           <div className="blob blob-nc" />
           <div className="blob blob-gold" />
-          <div className="pay-section-label">Send Payment</div>
+          <div className="pay-section-label">{t('pay.sendLabel')}</div>
           <div className="pay-wrap">
             <div className="pay-card mc">
               <div className="orb" />
@@ -611,7 +600,7 @@ function ServicesPortal() {
                 <div className="pay-dot-line" />
               </div>
               <div className="pay-num">4605 6792</div>
-              <div className="pay-sub">Include your name in note</div>
+              <div className="pay-sub">{t('pay.note')}</div>
             </div>
             <div className="pay-card nc">
               <div className="orb" />
@@ -621,14 +610,14 @@ function ServicesPortal() {
                 <div className="pay-dot-line" />
               </div>
               <div className="pay-num">3544 6969</div>
-              <div className="pay-sub">Include your name in note</div>
+              <div className="pay-sub">{t('pay.note')}</div>
             </div>
           </div>
         </div>
 
-        {/* Payment Procedure (Imported from MaurAIR) */}
+        {/* Payment Procedure */}
         <div className="howpay">
-          <div className="howpay-title">Payment Procedure</div>
+          <div className="howpay-title">{t('pay.procedure.title')}</div>
           <div className="howpay-steps">
             <div className="howpay-step">
               <div className="howpay-badge">
@@ -638,8 +627,8 @@ function ServicesPortal() {
               <div className="howpay-icon-wrap">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>
               </div>
-              <div className="howpay-k">Transfer Funds</div>
-              <div className="howpay-v">Send payment via MonCash or NatCash to our official accounts.</div>
+              <div className="howpay-k">{t('pay.phase1.title')}</div>
+              <div className="howpay-v">{t('pay.phase1.body')}</div>
             </div>
             <div className="howpay-step">
               <div className="howpay-badge">
@@ -649,8 +638,8 @@ function ServicesPortal() {
               <div className="howpay-icon-wrap">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
               </div>
-              <div className="howpay-k">Verify Receipt</div>
-              <div className="howpay-v">Send a screenshot to WhatsApp: <strong>+509 46056792</strong> or email us.</div>
+              <div className="howpay-k">{t('pay.phase2.title')}</div>
+              <div className="howpay-v">{t('pay.phase2.body').split('+509 46056792').map((part, i, arr) => i < arr.length - 1 ? <>{part}<strong>+509 46056792</strong></> : part)}</div>
             </div>
             <div className="howpay-step">
               <div className="howpay-badge">
@@ -660,8 +649,8 @@ function ServicesPortal() {
               <div className="howpay-icon-wrap">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3" /></svg>
               </div>
-              <div className="howpay-k">Lock in Window</div>
-              <div className="howpay-v">Once verified, your project is officially queued in our production calendar.</div>
+              <div className="howpay-k">{t('pay.phase3.title')}</div>
+              <div className="howpay-v">{t('pay.phase3.body')}</div>
             </div>
           </div>
         </div>
@@ -670,10 +659,67 @@ function ServicesPortal() {
   );
 }
 
+// ─── LANG SWITCHER ────────────────────────────────────────────────────────────
+
+const LANGS = [
+  { code: 'en', label: 'EN' },
+  { code: 'fr', label: 'FR' },
+  { code: 'es', label: 'ES' },
+  { code: 'ht', label: 'KR' },
+];
+
+function LangSwitcher() {
+  const { lang, setLang } = useLang();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
+
+  const current = LANGS.find(l => l.code === lang) || LANGS[0];
+
+  return (
+    <div className="langSwitcher" ref={ref}>
+      <button
+        className="langSwitcherBtn"
+        onClick={() => setOpen(o => !o)}
+        type="button"
+        aria-label="Switch language"
+        aria-expanded={open}
+      >
+        <span className="langSwitcherCurrent">{current.label}</span>
+        <svg className={`langSwitcherChevron ${open ? 'langSwitcherChevronOpen' : ''}`} width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </button>
+      {open && (
+        <div className="langDropdown" role="listbox" aria-label="Language selection">
+          {LANGS.map(l => (
+            <button
+              key={l.code}
+              className={`langOption ${l.code === lang ? 'langOptionActive' : ''}`}
+              onClick={() => { setLang(l.code); setOpen(false); }}
+              type="button"
+              role="option"
+              aria-selected={l.code === lang}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── NAVBAR ───────────────────────────────────────────────────────────────────
 
 export const Navbar = ({ scrolled, context = 'home' }) => {
   const [open, setOpen] = useState(false);
+  const t = useT();
 
   const handleNav = (e, sectionId) => {
     e.preventDefault();
@@ -692,10 +738,10 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
   };
 
   const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Work', href: '#work' },
-    { label: 'Services', href: '#services' },
-    { label: 'Contact', href: '#contact' },
+    { labelKey: 'nav.about',    href: '#about' },
+    { labelKey: 'nav.work',     href: '#work' },
+    { labelKey: 'nav.services', href: '#services' },
+    { labelKey: 'nav.contact',  href: '#contact' },
   ];
 
   return (
@@ -707,11 +753,14 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
 
       <div className="navLinks" role="list">
         {navLinks.map(l => (
-          <a key={l.href} href={l.href} className="navLink" onClick={(e) => handleNav(e, l.href)} role="listitem">{l.label}</a>
+          <a key={l.href} href={l.href} className="navLink" onClick={(e) => handleNav(e, l.href)} role="listitem">{t(l.labelKey)}</a>
         ))}
       </div>
 
-      <HudButton href="#contact" onClick={(e) => handleNav(e, '#contact')} label="Get Started" className="hudBtnNav" />
+      <div className="navRight">
+        <LangSwitcher />
+        <HudButton href="#contact" onClick={(e) => handleNav(e, '#contact')} label={t('nav.cta')} className="hudBtnNav" />
+      </div>
 
       <button
         className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
@@ -727,9 +776,10 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
         <div className="navMobile" role="dialog" aria-modal="true" aria-label="Mobile menu">
           <button className="navMobileClose" onClick={() => setOpen(false)} type="button" aria-label="Close menu">✕</button>
           {navLinks.map(l => (
-            <a key={l.href} href={l.href} className="navMobileLink" onClick={(e) => handleNav(e, l.href)}>{l.label}</a>
+            <a key={l.href} href={l.href} className="navMobileLink" onClick={(e) => handleNav(e, l.href)}>{t(l.labelKey)}</a>
           ))}
-          <HudButton href="#contact" label="Get Started" className="hudBtnMobileNav" onClick={(e) => handleNav(e, '#contact')} />
+          <div className="navMobileLang"><LangSwitcher /></div>
+          <HudButton href="#contact" label={t('nav.cta')} className="hudBtnMobileNav" onClick={(e) => handleNav(e, '#contact')} />
         </div>
       )}
     </nav>
@@ -747,16 +797,25 @@ export default function App() {
     return () => window.removeEventListener('popstate', onLocationChange);
   }, []);
 
-  if (path === '/work') return <WorkPage setPath={setPath} />;
+  return (
+    <LangProvider>
+      <AppInner path={path} setPath={setPath} />
+    </LangProvider>
+  );
+}
+
+function AppInner({ path, setPath }) {  if (path === '/work') return <WorkPage setPath={setPath} />;
   if (path === '/contact') return <ContactPage setPath={setPath} />;
 
   return <HomeView setPath={setPath} />;
 }
 
+
 function HomeView({ setPath }) {
   const [scrolled, setScrolled] = useState(false);
   const [heroScroll, setHeroScroll] = useState(0);
   const heroRef = useRef(null);
+  const t = useT();
 
   useEffect(() => {
     const onScroll = () => {
@@ -798,19 +857,19 @@ function HomeView({ setPath }) {
             <MetallicWordmark />
           </h1>
           <div className="heroTagline" aria-label="Services that reflect">
-            <span className="heroTagWord">SERVICES</span>
+            <span className="heroTagWord">{t('hero.tagline.word1')}</span>
             <span className="heroTagDot">.</span>
-            <span className="heroTagWord">THAT</span>
+            <span className="heroTagWord">{t('hero.tagline.word2')}</span>
             <span className="heroTagDot">.</span>
-            <span className="heroTagWord">REFLECT</span>
+            <span className="heroTagWord">{t('hero.tagline.word3')}</span>
           </div>
           <div className="heroActions">
-            <HudButton href="#services" label="SERVICES" className="hudBtnHero" />
+            <HudButton href="#services" label={t('hero.btn.services')} className="hudBtnHero" />
           </div>
         </div>
 
         <div className="scrollHint" aria-hidden="true">
-          <span className="scrollText">Scroll</span>
+          <span className="scrollText">{t('hero.scroll')}</span>
           <div className="scrollLine" />
         </div>
       </section>
@@ -826,39 +885,33 @@ function HomeView({ setPath }) {
             <div className="aboutCornerTl" />
             <div className="aboutCorner" />
             <div className="aboutFrameMeta">
-              <span className="aboutMetaRole">Founder &amp; Lead Developer</span>
-              <span>Port-au-Prince, Haiti</span>
-              <span>Est. 2023</span>
+              <span className="aboutMetaRole">{t('about.role')}</span>
+              <span>{t('about.location')}</span>
+              <span>{t('about.est')}</span>
             </div>
           </div>
 
           <div className="aboutRight">
-            <div className="sectionKicker">About</div>
+            <div className="sectionKicker">{t('about.kicker')}</div>
             <h2 className="sectionTitle aboutTitle">Melchisedek Philippe Maurice</h2>
 
             <div className="aboutBioBlock">
-              <p className="aboutBioLead">
-                Founder &amp; Lead Developer — developer, video editor, and graphic designer.
-                I built the Maurinex ecosystem.
-              </p>
-              <p className="aboutBody">
-                3 years of experience shipping web platforms, video systems, broadcast tools, and brand identities.
-                Everything handled directly by me — my services reflect you.
-              </p>
+              <p className="aboutBioLead">{t('about.bio.lead')}</p>
+              <p className="aboutBody">{t('about.bio.body')}</p>
             </div>
 
             <div className="aboutStats">
               <div className="aboutStat">
                 <span className="aboutStatNum">10+</span>
-                <span className="aboutStatLabel">Projects Shipped</span>
+                <span className="aboutStatLabel">{t('about.stat.projects')}</span>
               </div>
               <div className="aboutStat">
                 <span className="aboutStatNum">3</span>
-                <span className="aboutStatLabel">Years Experience</span>
+                <span className="aboutStatLabel">{t('about.stat.years')}</span>
               </div>
               <div className="aboutStat">
                 <span className="aboutStatNum">1:1</span>
-                <span className="aboutStatLabel">Direct Access</span>
+                <span className="aboutStatLabel">{t('about.stat.access')}</span>
               </div>
             </div>
           </div>
@@ -868,29 +921,29 @@ function HomeView({ setPath }) {
       {/* ── HOW WE WORK ── */}
       <section className="section howSection" id="how" aria-label="How we work">
         <div className="sectionInner">
-          <div className="sectionKicker">Process</div>
-          <h2 className="sectionTitle">How we work</h2>
+          <div className="sectionKicker">{t('how.kicker')}</div>
+          <h2 className="sectionTitle">{t('how.title')}</h2>
 
           <div className="howTimeline">
             <div className="howTimelineTrack" aria-hidden="true">
               <div className="howTimelineLine" />
-              {HOW_WE_WORK.map((step, i) => (
+              {HOW_WE_WORK_KEYS.map((step, i) => (
                 <div
                   key={step.step}
                   className="howTimelineDot"
-                  style={{ left: `${(i / (HOW_WE_WORK.length - 1)) * 100}%` }}
+                  style={{ left: `${(i / (HOW_WE_WORK_KEYS.length - 1)) * 100}%` }}
                   aria-hidden="true"
                 />
               ))}
             </div>
             <div className="howGrid">
-              {HOW_WE_WORK.map((step, i) => (
+              {HOW_WE_WORK_KEYS.map((step, i) => (
                 <article className="howCard" key={step.step}>
                   <div className="howStepNum" aria-hidden="true">{step.step}</div>
                   <div className="howCardBody">
-                    <h3 className="howTitle">{step.title}</h3>
-                    <p className="howBody">{step.body}</p>
-                    <div className="howAccent">{step.accent}</div>
+                    <h3 className="howTitle">{t(step.titleKey)}</h3>
+                    <p className="howBody">{t(step.bodyKey)}</p>
+                    <div className="howAccent">{t(step.accentKey)}</div>
                   </div>
                 </article>
               ))}
@@ -904,9 +957,9 @@ function HomeView({ setPath }) {
       {/* ── WORK ── */}
       <section className="section workSection" id="work" aria-label="Selected work">
         <div className="sectionInner">
-          <div className="sectionKicker">Portfolio</div>
-          <h2 className="sectionTitle">Things I've built</h2>
-          <p className="workTeaser">A growing record of shipped platforms, tools, and identities.</p>
+          <div className="sectionKicker">{t('work.kicker')}</div>
+          <h2 className="sectionTitle">{t('work.title')}</h2>
+          <p className="workTeaser">{t('work.teaser')}</p>
 
           <div className="workPortalGrid">
             <button
@@ -919,9 +972,9 @@ function HomeView({ setPath }) {
               <div className="workCardInfo">
                 <div className="workCardContent">
                   <h3 className="workCardTitle">MCCEE</h3>
-                  <p className="workCardTag">Editorial institution website</p>
+                  <p className="workCardTag">{t('work.tag.mccee')}</p>
                   <div className="workCardPrompt">
-                    View case study <ArrowRight size={14} />
+                    {t('work.caseStudy')} <ArrowRight size={14} />
                   </div>
                 </div>
               </div>
@@ -937,9 +990,9 @@ function HomeView({ setPath }) {
               <div className="workCardInfo">
                 <div className="workCardContent">
                   <h3 className="workCardTitle">MaurAIR</h3>
-                  <p className="workCardTag">Full-stack booking platform</p>
+                  <p className="workCardTag">{t('work.tag.maurair')}</p>
                   <div className="workCardPrompt">
-                    View case study <ArrowRight size={14} />
+                    {t('work.caseStudy')} <ArrowRight size={14} />
                   </div>
                 </div>
               </div>
@@ -955,9 +1008,9 @@ function HomeView({ setPath }) {
               <div className="workCardInfo">
                 <div className="workCardContent">
                   <h3 className="workCardTitle">MauricElle</h3>
-                  <p className="workCardTag">Brand identity & web</p>
+                  <p className="workCardTag">{t('work.tag.mauricelle')}</p>
                   <div className="workCardPrompt">
-                    View case study <ArrowRight size={14} />
+                    {t('work.caseStudy')} <ArrowRight size={14} />
                   </div>
                 </div>
               </div>
@@ -968,7 +1021,7 @@ function HomeView({ setPath }) {
             className="workViewAll"
             onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/work'); setPath('/work'); }}
           >
-            View all work <ArrowRight size={14} />
+            {t('work.viewAll')} <ArrowRight size={14} />
           </button>
         </div>
       </section>
@@ -976,9 +1029,9 @@ function HomeView({ setPath }) {
       {/* ── CONTACT CTA ── */}
       <section className="section ctaSection" id="contact" aria-label="Get in touch">
         <div className="sectionInner">
-          <div className="sectionKicker">Ready?</div>
-          <h2 className="sectionTitle">Let's build something.</h2>
-          <p className="workTeaser">Describe your idea — then choose how to reach me.</p>
+          <div className="sectionKicker">{t('cta.kicker')}</div>
+          <h2 className="sectionTitle">{t('cta.title')}</h2>
+          <p className="workTeaser">{t('cta.body')}</p>
 
           <div className="ctaPortalGrid">
             <button
@@ -992,10 +1045,10 @@ function HomeView({ setPath }) {
                   <div className="ctaCardIcon">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                   </div>
-                  <div className="ctaCardChannel">Form &amp; Email</div>
-                  <h3 className="ctaCardTitle">Contact Form</h3>
-                  <p className="ctaCardDesc">Describe your project — scope, timeline, budget.</p>
-                  <div className="ctaCardPrompt">Open portal <ArrowRight size={14} /></div>
+                  <div className="ctaCardChannel">{t('cta.form.channel')}</div>
+                  <h3 className="ctaCardTitle">{t('cta.form.title')}</h3>
+                  <p className="ctaCardDesc">{t('cta.form.desc')}</p>
+                  <div className="ctaCardPrompt">{t('cta.form.open')} <ArrowRight size={14} /></div>
                 </div>
               </div>
             </button>
@@ -1013,10 +1066,10 @@ function HomeView({ setPath }) {
                   <div className="ctaCardIcon">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
                   </div>
-                  <div className="ctaCardChannel">Instant Message</div>
-                  <h3 className="ctaCardTitle">WhatsApp</h3>
-                  <p className="ctaCardDesc">Fast reply. Opens with your message pre-filled.</p>
-                  <div className="ctaCardPrompt">Open chat <ArrowRight size={14} /></div>
+                  <div className="ctaCardChannel">{t('cta.wa.channel')}</div>
+                  <h3 className="ctaCardTitle">{t('cta.wa.title')}</h3>
+                  <p className="ctaCardDesc">{t('cta.wa.desc')}</p>
+                  <div className="ctaCardPrompt">{t('cta.wa.open')} <ArrowRight size={14} /></div>
                 </div>
               </div>
             </a>
@@ -1024,7 +1077,7 @@ function HomeView({ setPath }) {
 
           <div className="ctaPortalDivider">
             <span className="socialPortalLine" />
-            <span className="socialPortalLabel">or find me on</span>
+            <span className="socialPortalLabel">{t('cta.social.label')}</span>
             <span className="socialPortalLine" />
           </div>
 
@@ -1056,22 +1109,22 @@ function HomeView({ setPath }) {
         <div className="footerInner">
           <div className="footerBrand">
             <span className="footerLogo" aria-label="Maurinex"><MetallicWordmark size="footer" /></span>
-            <p className="footerBlurb">Portfolio-first digital services. Clear offers, clean execution, fast turnaround.</p>
+            <p className="footerBlurb">{t('footer.blurb')}</p>
           </div>
           <div className="footerCol">
-            <div className="footerColTitle">Navigate</div>
-            <a href="#about">About</a>
-            <a href="#work">Work</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
+            <div className="footerColTitle">{t('footer.nav.title')}</div>
+            <a href="#about">{t('nav.about')}</a>
+            <a href="#work">{t('nav.work')}</a>
+            <a href="#services">{t('nav.services')}</a>
+            <a href="#contact">{t('nav.contact')}</a>
           </div>
           <div className="footerCol">
-            <div className="footerColTitle">Legal</div>
-            <a href="/legal/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/privacy'); setPath('/legal/privacy'); }}>Privacy</a>
-            <a href="/legal/terms" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/terms'); setPath('/legal/terms'); }}>Terms</a>
+            <div className="footerColTitle">{t('footer.legal.title')}</div>
+            <a href="/legal/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/privacy'); setPath('/legal/privacy'); }}>{t('footer.legal.privacy')}</a>
+            <a href="/legal/terms" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/terms'); setPath('/legal/terms'); }}>{t('footer.legal.terms')}</a>
           </div>
           <div className="footerCol">
-            <div className="footerColTitle">Social</div>
+            <div className="footerColTitle">{t('footer.social.title')}</div>
             <div className="footerSocial">
               <a href="#" aria-label="Instagram"><Instagram size={18} /></a>
               <a href="#" aria-label="Twitter"><Twitter size={18} /></a>
@@ -1081,7 +1134,7 @@ function HomeView({ setPath }) {
         </div>
         <div className="footerBottom">
           <div className="footerLine" aria-hidden="true" />
-          <div className="footerCopy">© 2026 Maurinex · Delmas, Haiti · All rights reserved.</div>
+          <div className="footerCopy">{t('footer.copy')}</div>
         </div>
       </footer>
     </div>

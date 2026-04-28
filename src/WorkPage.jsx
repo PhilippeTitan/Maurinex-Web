@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './App';
+import { useT } from './i18n';
 import maurAirWorkImg from './assets/img/services/MaurAIR-work.webp';
 import maurTransferImg from './assets/img/services/MaurTransfer.webp';
 import mcceeIcon from './assets/img/services/MCCEE-icon.webp';
@@ -137,6 +138,7 @@ function ProjectCard({ project, cardIndex }) {
 
 export default function WorkPage({ setPath }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  const t = useT();
 
   const goContact = (e) => {
     e.preventDefault();
@@ -153,19 +155,19 @@ export default function WorkPage({ setPath }) {
         <div className="wp-header-left">
           <div className="wp-eyebrow">
             <span className="wp-eyebrow-line" aria-hidden="true" />
-            <span>Selected Work</span>
+            <span>{t('workpage.eyebrow')}</span>
             <span className="wp-eyebrow-line wp-eyebrow-line--r" aria-hidden="true" />
           </div>
-          <h1 className="wp-title">Things<br />I've built.</h1>
+          <h1 className="wp-title">{t('workpage.title').split('\n').map((line, i) => <React.Fragment key={i}>{line}{i === 0 && <br />}</React.Fragment>)}</h1>
         </div>
         <div className="wp-header-right">
-          <p className="wp-subtitle">A growing record of shipped platforms, tools, and identities — each one handled end-to-end.</p>
+          <p className="wp-subtitle">{t('workpage.subtitle')}</p>
           <div className="wp-stats">
-            <div className="wp-stat"><span className="wp-stat-n">{PROJECTS.length}</span><span className="wp-stat-l">Projects</span></div>
+            <div className="wp-stat"><span className="wp-stat-n">{PROJECTS.length}</span><span className="wp-stat-l">{t('workpage.stat.projects')}</span></div>
             <div className="wp-stat-div" aria-hidden="true" />
-            <div className="wp-stat"><span className="wp-stat-n">2</span><span className="wp-stat-l">Years Active</span></div>
+            <div className="wp-stat"><span className="wp-stat-n">2</span><span className="wp-stat-l">{t('workpage.stat.years')}</span></div>
             <div className="wp-stat-div" aria-hidden="true" />
-            <div className="wp-stat"><span className="wp-stat-n">1:1</span><span className="wp-stat-l">Direct Access</span></div>
+            <div className="wp-stat"><span className="wp-stat-n">1:1</span><span className="wp-stat-l">{t('workpage.stat.access')}</span></div>
           </div>
         </div>
       </header>
@@ -175,8 +177,8 @@ export default function WorkPage({ setPath }) {
       <footer className="wp-foot">
         <div className="wp-foot-line" aria-hidden="true" />
         <div className="wp-foot-inner">
-          <p style={{ color: '#aaaaaa' }}>More work shipping soon.</p>
-          <a href="/contact" onClick={goContact}>Start a project →</a>
+          <p style={{ color: '#aaaaaa' }}>{t('workpage.more')}</p>
+          <a href="/contact" onClick={goContact}>{t('workpage.start')}</a>
         </div>
       </footer>
       <style>{`
