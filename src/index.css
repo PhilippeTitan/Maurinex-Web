@@ -1073,9 +1073,9 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .svcBackBtn {
-  position: absolute;
-  left: 0;
-  top: calc(40px + 290px); /* margin-top of grid + half card height */
+  position: fixed;
+  left: 16px;
+  top: calc(50% + var(--nav-h, 60px) / 2);
   transform: translateY(-50%);
   display: flex;
   align-items: center;
@@ -1087,20 +1087,21 @@ strong { font-weight: 600; color: var(--gold); }
   color: var(--gold);
   background: rgba(255, 215, 0, 0.05);
   border: 1px solid rgba(255, 215, 0, 0.2);
-  padding: 10px 18px;
+  border-left: 1px solid rgba(255, 215, 0, 0.2);
+  padding: 10px 16px;
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  z-index: 10;
+  z-index: 50;
 }
 
 .svcBackBtn:hover {
   background: rgba(255, 215, 0, 0.12);
   border-color: var(--gold);
   color: var(--white);
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
-  transform: translateY(-50%) translateX(-6px);
+  box-shadow: 4px 0 20px rgba(255, 215, 0, 0.1);
+  transform: translateY(-50%) translateX(4px); /* top offset via --nav-h */
 }
 
 .svcBackBtn::before {
@@ -1117,8 +1118,33 @@ strong { font-weight: 600; color: var(--gold); }
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   width: 100%;
   position: relative;
+}
+
+/* Marquee carousel for 3-tier services (e.g. Web & Identity) */
+.svcTierCarouselWrap {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 0 48px;
+  width: 100%;
+}
+
+.svcTierTrack {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: tierMarquee 28s linear infinite;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.svcTierTrack:hover { animation-play-state: paused; }
+
+@keyframes tierMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 /* Fade transition */
@@ -1309,58 +1335,33 @@ strong { font-weight: 600; color: var(--gold); }
   overflow-y: visible;
   justify-content: flex-start;
   padding: 8px 0 20px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   scrollbar-color: rgba(255,215,0,0.2) transparent;
   cursor: grab;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
+  width: 100%;
+  -ms-overflow-style: none;
 }
+.svcTierGridScroll::-webkit-scrollbar { display: none; }
 .svcTierGridScroll:active { cursor: grabbing; }
 .svcTierGridScroll::-webkit-scrollbar { height: 3px; }
 .svcTierGridScroll::-webkit-scrollbar-track { background: transparent; }
-.svcTierGridScroll::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 2px; }
+.svcTierGridScroll::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 0; }
 .svcTierGridScroll .svcTier { scroll-snap-align: start; }
 
-/* Scroll hint dots */
-.svcTierDots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
-}
-.svcTierDot {
-  width: 20px;
-  height: 2px;
-  background: rgba(255,215,0,0.2);
-  transition: background 0.3s, width 0.3s;
-  cursor: pointer;
-}
-.svcTierDotActive {
-  background: var(--gold);
-  width: 32px;
-}
-
+/* ── CARD BASE ── */
 .svcTier {
-  flex: 0 0 340px;
+  flex: 0 0 320px;
   min-height: 580px;
   background-color: var(--black-3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
   text-align: left;
   transition: border-color 0.5s ease, box-shadow 0.5s ease;
-}
-
-.svcTierInner {
-  flex: 1;
-  background: var(--black-2);
-  margin: 2px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  padding: 32px 28px 28px;
 }
 
 .svcTier::before {
@@ -1382,7 +1383,7 @@ strong { font-weight: 600; color: var(--gold); }
 }
 .svcTier:hover::before { opacity: 0.2; }
 
-.svcTierPremium { border-color: rgba(255, 215, 0, 0.2); }
+.svcTierPremium { border-color: rgba(255, 215, 0, 0.3); }
 .svcTierPremium::before {
   background: conic-gradient(
     from 0deg,
@@ -1402,91 +1403,270 @@ strong { font-weight: 600; color: var(--gold); }
   filter: blur(8px);
 }
 .svcTierPremium:hover::before { opacity: 1; animation-duration: 2s; }
+.svcTier:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
 
-.svcTierBadge {
+/* inner cover — sits on top of laser, leaves only border visible */
+.svcTierInner {
   position: absolute;
-  top: 20px; right: 20px;
-  background: var(--gold-faint);
-  border: 1px solid var(--gold);
-  padding: 4px 10px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--gold);
-  z-index: 10;
+  inset: 2px;
+  background: var(--black-3);
+  z-index: 1;
+}
+.svcTierPremium .svcTierInner { background: var(--black-2); }
+
+/* keep all direct children above the inner cover */
+.svcTier > *:not(.svcTierInner) { position: relative; z-index: 2; }
+
+/* ─── DOG TAG HEAD ─── */
+.svcTierHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.svcTierHead { margin-bottom: 20px; }
-.svcTierPrice {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--white-faint);
+.svcTierChainHole {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #060606;
+  border: 1.5px solid rgba(200,200,210,0.4);
+  margin-bottom: -1px; z-index: 3; position: relative;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,1), 0 0 0 2px rgba(200,200,210,0.1);
+}
+.svcTierPremium .svcTierChainHole {
+  border-color: rgba(212,168,67,0.5);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,1), 0 0 0 2px rgba(212,168,67,0.15), 0 0 8px rgba(212,168,67,0.2);
+}
+
+.svcTierPlate {
+  width: 100%; position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(200,200,210,0.12);
+  background: linear-gradient(160deg, #141418 0%, #1c1c22 18%, #222228 32%, #161618 50%, #1e1e24 65%, #141418 82%, #1a1a20 100%);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.svcTierPremium .svcTierPlate {
+  border-bottom-color: rgba(212,168,67,0.15);
+  background: linear-gradient(160deg, #1a1508 0%, #1e1a09 18%, #2a210d 32%, #1c1708 50%, #241e0a 65%, #1a1508 82%, #201b09 100%);
+}
+
+.svcTierNotchFill {
+  position: absolute; top: 0; right: 0; width: 18px; height: 18px;
+  background: #060606;
+  clip-path: polygon(100% 0, 0 0, 100% 100%); z-index: 4;
+}
+.svcTierNotchBorder {
+  position: absolute; top: 0; right: 0; width: 0; height: 0;
+  border-top: 19px solid rgba(200,200,210,0.22);
+  border-left: 19px solid transparent; z-index: 5;
+}
+.svcTierPremium .svcTierNotchBorder { border-top-color: rgba(212,168,67,0.3); }
+
+.svcTierScanLines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px);
+  pointer-events: none; z-index: 1;
+}
+.svcTierShine {
+  position: absolute; inset: 0; overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  z-index: 3; pointer-events: none;
+}
+.svcTierShine::after {
+  content: ''; position: absolute; top: -100%; left: -60%; width: 40%; height: 300%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,240,180,0.0) 35%, rgba(255,240,180,0.13) 48%, rgba(255,255,220,0.22) 50%, rgba(255,240,180,0.13) 52%, rgba(255,240,180,0.0) 65%, transparent 100%);
+  animation: tagShine 3.2s cubic-bezier(0.4,0,0.6,1) infinite; animation-delay: 0.8s;
+}
+@keyframes tagShine {
+  0%{transform:translateX(0);opacity:0} 8%{opacity:1}
+  55%{transform:translateX(520px);opacity:1} 60%{opacity:0;transform:translateX(560px)} 100%{transform:translateX(560px);opacity:0}
+}
+
+.svcTierPlateContent {
+  position: relative; z-index: 6; padding: 18px 20px;
+}
+
+.svcTierID {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  font-weight: 700; color: rgba(180,185,200,0.5);
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+}
+.svcTierPremium .svcTierID { color: rgba(180,160,100,0.55); }
+.svcTierID::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(180,185,200,0.18) 0%, transparent 100%);
+}
+.svcTierPremium .svcTierID::after {
+  background: linear-gradient(90deg, rgba(180,160,100,0.22) 0%, transparent 100%);
+}
+
+.svcTierBadge {
+  display: inline-block; font-size: 8px; letter-spacing: 2.5px;
+  text-transform: uppercase; font-weight: 700; padding: 2px 8px;
+  background: rgba(212,168,67,0.12); border: 1px solid rgba(212,168,67,0.32);
+  color: #d4a843; margin-bottom: 10px; text-shadow: 0 0 8px rgba(212,168,67,0.5);
+}
+
+.svcTierPriceFrom {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2); margin-bottom: 3px;
+}
+
+.svcTierPriceVal {
+  font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1;
   margin-bottom: 10px;
+  background: linear-gradient(180deg, #d0d4e8 0%, #8a8fa8 55%, #c0c4d8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 6px rgba(180,190,220,0.45)) drop-shadow(0 0 14px rgba(160,175,210,0.25));
+  animation: tierSilverPulse 3s ease-in-out infinite;
+}
+@keyframes tierSilverPulse {
+  0%,100%{filter:drop-shadow(0 0 6px rgba(180,190,220,0.45)) drop-shadow(0 0 14px rgba(160,175,210,0.25))}
+  50%{filter:drop-shadow(0 0 10px rgba(200,210,240,0.65)) drop-shadow(0 0 22px rgba(170,185,225,0.4))}
+}
+.svcTierPremium .svcTierPriceVal {
+  background: linear-gradient(180deg, #f0c84a 0%, #a07820 55%, #e0b035 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 7px rgba(255,200,60,0.55)) drop-shadow(0 0 18px rgba(220,160,30,0.3));
+  animation: tierGoldPulse 3s ease-in-out infinite;
+}
+@keyframes tierGoldPulse {
+  0%,100%{filter:drop-shadow(0 0 7px rgba(255,200,60,0.55)) drop-shadow(0 0 18px rgba(220,160,30,0.3))}
+  50%{filter:drop-shadow(0 0 12px rgba(255,215,80,0.75)) drop-shadow(0 0 28px rgba(230,170,40,0.5))}
 }
 
 .svcTierName {
-  font-family: var(--ff-display);
-  font-size: 32px;
-  letter-spacing: 2px;
-  color: var(--white);
-  margin-bottom: 12px;
-  line-height: 1.1;
+  font-size: 16px; letter-spacing: 3px; text-transform: uppercase;
+  font-weight: 600; color: rgba(210,215,230,0.88); margin-bottom: 6px;
+  text-shadow: 0 0 8px rgba(180,190,220,0.3), 0 -1px 0 rgba(0,0,0,0.6);
+  animation: tierNameSilver 3s ease-in-out infinite; animation-delay: 0.4s;
 }
-.svcTierPremium .svcTierName { color: var(--gold); }
+@keyframes tierNameSilver {
+  0%,100%{text-shadow:0 0 8px rgba(180,190,220,0.3),0 -1px 0 rgba(0,0,0,0.6)}
+  50%{text-shadow:0 0 14px rgba(200,210,240,0.5),0 -1px 0 rgba(0,0,0,0.6)}
+}
+.svcTierPremium .svcTierName {
+  color: rgba(240,215,140,0.9);
+  text-shadow: 0 0 8px rgba(255,200,60,0.35), 0 -1px 0 rgba(0,0,0,0.6);
+  animation: tierNameGold 3s ease-in-out infinite; animation-delay: 0.4s;
+}
+@keyframes tierNameGold {
+  0%,100%{text-shadow:0 0 8px rgba(255,200,60,0.35),0 -1px 0 rgba(0,0,0,0.6)}
+  50%{text-shadow:0 0 16px rgba(255,215,80,0.6),0 -1px 0 rgba(0,0,0,0.6)}
+}
 
 .svcTierDesc {
-  font-family: var(--ff-serif);
-  font-size: 16px;
-  font-style: italic;
-  color: var(--white-dim);
-  line-height: 1.5;
-  opacity: 0.8;
-  margin-bottom: 0;
+  font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.55;
 }
 
-.svcTierList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 18px 0 24px;
-  flex: 1;
+/* ─── CTA ZONE ─── */
+.svcTierCta {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.svcTierPremium .svcTierCta { border-bottom-color: rgba(212,168,67,0.1); }
+
+.hudBtnTier {
+  width: 100%; justify-content: center;
+  padding: 14px 0;
+  font-size: 18px; font-weight: 800; letter-spacing: 6px;
+  color: rgba(200,210,230,0.85);
+  border: 1px solid rgba(200,210,230,0.25);
 }
 
-.svcTierList li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--white-dim);
-}
+/* standard tier btn: silver-toned brackets */
+.hudBtnTier .hudBrkt { border-color: rgba(200,210,230,0.5); }
 
-.svcTierCheck { font-size: 8px; color: #888; flex-shrink: 0; }
-.svcTierPremium .svcTierCheck { color: var(--gold); }
-
-/* ─── TIER BUTTON PRICE HOVER ────────────────────────────────────────────────── */
-.svcTierBtn .hudCenter { position: relative; overflow: hidden; height: 24px; display: flex; align-items: center; justify-content: center; }
-.svcTierBtnPrice {
-  display: block;
-  font-size: 14px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+/* text exits top-left, icon enters bottom-right — diagonal exit */
+.hudBtnTier .link-text {
+  font-size: 18px; font-weight: 800; font-family: var(--ff-ui);
+  letter-spacing: 6px; color: rgba(200,210,230,0.85);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.4,0,0.2,1);
 }
-.svcTierBtnLabel {
-  position: absolute;
-  display: block;
-  font-size: 14px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+.hudBtnTier .link-icon {
   opacity: 0;
-  transform: translateY(24px);
-  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+  transform: translate(14px, 14px);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.4,0,0.2,1);
+  position: absolute; color: rgba(200,210,230,0.85);
 }
-.svcTierBtn:hover .svcTierBtnPrice { opacity: 0; transform: translateY(-24px); }
-.svcTierBtn:hover .svcTierBtnLabel { opacity: 1; transform: translateY(0); }
+.hudBtnTier .link-icon path { fill: rgba(200,210,230,0.85); }
+.hudBtnTier:hover .link-text { opacity: 0; transform: translate(-14px, -14px); }
+.hudBtnTier:hover .link-icon { opacity: 1; transform: translate(0, 0); }
+
+/* standard hover: brackets expand → fill silver-white */
+.hudBtnTier:hover .hudBrkt { background: rgba(210,220,240,0.92); border-color: rgba(210,220,240,0.92); }
+.hudBtnTier:hover { color: #0a0a0a; }
+.hudBtnTier:hover .link-icon { color: #0a0a0a !important; }
+.hudBtnTier:hover .link-icon path { fill: #0a0a0a !important; }
+
+/* scan line: silver */
+.hudBtnTier .hudScan {
+  background: linear-gradient(90deg, transparent, rgba(200,210,240,0.7), transparent);
+}
+
+/* premium tier btn: gold */
+.hudBtnTierPremium {
+  color: #d4a843;
+  border-color: rgba(212,168,67,0.35);
+}
+.hudBtnTierPremium .hudBrkt { border-color: rgba(212,168,67,0.55); }
+.hudBtnTierPremium .link-text { color: #d4a843; }
+.hudBtnTierPremium .link-icon { color: #d4a843; }
+.hudBtnTierPremium .link-icon path { fill: #d4a843; }
+.hudBtnTierPremium .hudScan {
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.7), transparent);
+}
+/* premium hover: gold fill */
+.hudBtnTierPremium:hover .hudBrkt { background: #d4a843; border-color: #d4a843; }
+.hudBtnTierPremium:hover { color: #0a0a0a; }
+.hudBtnTierPremium:hover .link-icon { color: #0a0a0a !important; }
+.hudBtnTierPremium:hover .link-icon path { fill: #0a0a0a !important; }
+
+.svcTierCtaNote {
+  font-size: 10px; color: rgba(255,255,255,0.28);
+  text-align: center; letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+/* ─── FEATURES ZONE ─── */
+.svcTierList {
+  padding: 0 0 8px; flex: 1;
+  overflow-y: auto; max-height: 260px;
+}
+.svcTierList::-webkit-scrollbar { width: 3px; }
+.svcTierList::-webkit-scrollbar-track { background: transparent; }
+.svcTierList::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 0; }
+.svcTierListLabel {
+  padding: 12px 20px 8px; font-size: 8px; letter-spacing: 4px;
+  text-transform: uppercase; color: rgba(255,255,255,0.18);
+  display: flex; align-items: center; gap: 10px;
+}
+.svcTierListLabel::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+
+.svcTierInherit {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 20px; margin-bottom: 2px;
+  background: rgba(212,168,67,0.04);
+  border-top: 1px solid rgba(212,168,67,0.1);
+  border-bottom: 1px solid rgba(212,168,67,0.1);
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(212,168,67,0.6);
+}
+
+.svcTierItems {
+  padding: 0 20px 12px;
+  display: flex; flex-direction: column; gap: 0;
+  list-style: none;
+}
+.svcTierItems li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.72);
+}
+.svcTierItems li:last-child { border-bottom: none; }
+
+.svcTierCheck {
+  width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+}
+.svcTierPremium .svcTierCheck { color: rgba(212,168,67,0.75); }
 
 .svcFootnote {
   margin-top: 48px;
