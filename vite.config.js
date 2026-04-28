@@ -30,6 +30,16 @@ export default defineConfig({
     target: 'es2020',
   },
 
+  server: {
+    historyApiFallback: true,
+    allowedHosts: ['meaning-frequently-response-weekend.trycloudflare.com'],
+  },
+
+  preview: {
+    historyApiFallback: true,
+    allowedHosts: ['meaning-frequently-response-weekend.trycloudflare.com'],
+  },
+
   // Ensure assets (images, fonts) get content-hash filenames for long-term caching
   assetsInlineLimit: 4096, // inline assets < 4KB as base64, larger ones get hashed files
 })

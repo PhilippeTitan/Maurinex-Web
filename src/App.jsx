@@ -34,22 +34,53 @@ const SERVICES = [
   {
     id: 'web',
     icon: '⬡',
-    title: 'Web Development',
-    tagline: 'From landing pages to full platforms.',
+    title: 'Web & Identity',
+    tagline: 'Built together. Looks like it.',
     image: WebDevImg,
     tiers: [
       {
-        name: 'Digital Presence',
-        price: 'Tier I',
-        desc: 'High-converting landing pages and portfolio sites.',
-        features: ['Custom Design System', 'Mobile Responsive', 'SEO Optimization', 'Basic CMS Integration'],
+        name: 'Brand Only',
+        price: 'Starter',
+        priceRange: '$80 – $200',
+        desc: 'You need an identity. No site yet.',
+        features: [
+          'Brand naming options tailored to your vision',
+          'Logo design + variants',
+          'Color palette (HEX/RGB/CMYK)',
+          'Typography selection and hierarchy',
+          'Instagram, TikTok, Facebook — created and linked to your email & WhatsApp',
+        ],
+      },
+      {
+        name: 'Web + Identity',
+        price: 'Starter Bundle',
+        priceRange: '$350 – $600',
+        desc: 'Brand and site built together from zero.',
+        features: [
+          'Everything in Brand Only',
+          'Static landing page built around your identity',
+          'Mobile-responsive design',
+          'Clean UI/UX',
+          'Contact integration',
+          'Lightweight backend',
+        ],
+        highlight: true,
       },
       {
         name: 'Full Platform',
-        price: 'Tier II',
-        desc: 'Scalable web applications and complex portals.',
-        features: ['Custom Backend / API', 'Advanced State Management', 'User Authentication', 'High-Performance Architecture'],
-        highlight: true,
+        price: 'Premium',
+        priceRange: '$1,000 – $3,000+',
+        desc: 'A complete brand ecosystem and a site that actually does something.',
+        features: [
+          'Everything in Web + Identity — or audit & refinement of existing brand assets',
+          'YouTube, Twitch, Twitter/X — created and linked to your email & WhatsApp',
+          'Auto DMs configured across all platforms',
+          'Banner templates — all formats (16:9, 9:16, 1:1)',
+          'User authentication and accounts',
+          'Dynamic content and data storage',
+          'Product store and payment processing',
+          'Branded PDF — brand guidelines + full technical handoff',
+        ],
       },
     ],
   },
@@ -61,38 +92,33 @@ const SERVICES = [
     image: VideoEditImg,
     tiers: [
       {
-        name: 'Social Engagement',
-        price: 'Tier I',
-        desc: 'Fast-paced, optimized cuts for TikTok, Reels, and Shorts.',
-        features: ['Dynamic Subtitles', 'Trend-focused pacing', 'Basic Color Correction', 'Quick Turnaround'],
+        name: 'Starter Pack',
+        price: 'Starter',
+        priceRange: '$150 – $400',
+        desc: 'Clean edit for straightforward content.',
+        features: [
+          'Footage selection and organization',
+          'Single camera edit',
+          'Color grading and correction',
+          'Audio cleanup and leveling',
+          'Basic titles and lower thirds',
+          'Single format export (16:9)',
+        ],
       },
       {
-        name: 'Cinematic Broadcast',
-        price: 'Tier II',
-        desc: 'Long-form, broadcast-ready narrative editing.',
-        features: ['Advanced Color Grading', 'Sound Design & Mixing', 'Motion Graphics', 'Multi-cam Syncing'],
-        highlight: true,
-      },
-    ],
-  },
-  {
-    id: 'brand',
-    icon: '◇',
-    title: 'Brand & Identity',
-    tagline: 'Visual systems that mean something.',
-    image: BrandImg,
-    tiers: [
-      {
-        name: 'Core Identity',
-        price: 'Tier I',
-        desc: 'The foundational elements of your visual brand.',
-        features: ['Primary Logo Design', 'Color Palette', 'Typography Selection', 'Basic Brand Guidelines'],
-      },
-      {
-        name: 'Comprehensive System',
-        price: 'Tier II',
-        desc: 'A complete, adaptable visual language for all mediums.',
-        features: ['Logo Variations & Submarks', 'Custom Iconography', 'Social Media Kits', 'Extensive Brand Book'],
+        name: 'Premium Pack',
+        price: 'Premium',
+        priceRange: '$400 – $900',
+        desc: 'Full production for brand-facing content.',
+        features: [
+          'Everything in Starter Pack',
+          'Multi-camera synchronization',
+          'Custom motion graphics and animated elements',
+          'Advanced sound design and SFX',
+          'Multi-format export (16:9, 9:16, 1:1)',
+          'Pacing and retention optimization',
+          'Branded PDF — full project breakdown + delivery notes',
+        ],
         highlight: true,
       },
     ],
@@ -101,20 +127,35 @@ const SERVICES = [
     id: 'stream',
     icon: '◉',
     title: 'Streaming Setup',
-    tagline: 'Broadcast-ready from day one.',
+    tagline: 'Go live without the guesswork.',
     image: StreamImg,
     tiers: [
       {
-        name: 'Creator Baseline',
-        price: 'Tier I',
-        desc: 'Professional overlay and scene configurations.',
-        features: ['Custom Overlays', 'Alert Configurations', 'Audio Routing Basic', 'OBS/Streamlabs Setup'],
+        name: 'Solo Stream',
+        price: 'Starter',
+        priceRange: '$140 – $180',
+        desc: 'One person, one setup, go live across all platforms.',
+        features: [
+          'Gear assessment and setup evaluation',
+          'OBS installation and configuration',
+          'Camera and audio signal calibration',
+          'Live platform connection (YouTube, Twitch, Facebook, etc.)',
+          'Full signal routing — mic, cam, audio, PC all working together',
+        ],
       },
       {
-        name: 'Studio Grade',
-        price: 'Tier II',
-        desc: 'Advanced, multi-system setups for high-end production.',
-        features: ['Dual-PC Configuration', 'Advanced Audio Processing', 'Custom Stinger Transitions', 'Hardware Integrations'],
+        name: 'Full Broadcast',
+        price: 'Premium',
+        priceRange: '$300 – $500',
+        desc: 'Full show infrastructure for 2+ creators.',
+        features: [
+          'Everything in Solo Stream',
+          'Multi-camera and microphone routing',
+          'Co-host signal configuration',
+          'Scene design and switching logic',
+          'MaurAIR integration — auto recording, file renaming, organized by name/date/time',
+          'Branded PDF — full setup documentation + tips to level up',
+        ],
         highlight: true,
       },
     ],
@@ -127,16 +168,20 @@ const SERVICES = [
     image: TechImg,
     tiers: [
       {
-        name: 'On-Demand Rescue',
-        price: 'Tier I',
-        desc: 'Rapid response for critical system failures.',
-        features: ['Priority Ticketing', 'Malware Removal', 'System Diagnostics', 'Data Recovery Basics'],
-      },
-      {
-        name: 'Dedicated Retainer',
-        price: 'Tier II',
-        desc: 'Proactive maintenance and ongoing system monitoring.',
-        features: ['Continuous Monitoring', 'Automated Backups', 'Security Patching', 'Direct Engineering Access'],
+        name: 'Full System Checkup',
+        price: 'Premium',
+        priceRange: '$100 – $200',
+        desc: 'Hardware assessment + software optimization, all in one.',
+        features: [
+          'Hardware health assessment — CPU, RAM, GPU, battery, storage',
+          'Driver and OS updates',
+          'Bloatware removal and app cleanup',
+          'Right apps installed for your workflow',
+          'Browser and software optimization',
+          'Quality of life improvements',
+          'Branded PDF — full hardware report + software changes + recommendations',
+          '1 free remote follow-up session included',
+        ],
         highlight: true,
       },
     ],
@@ -523,11 +568,22 @@ function ServicesPortal() {
                           </li>
                         ))}
                       </ul>
-                      <HudButton
+                      <a
                         href="#contact"
-                        label={tier.highlight ? 'Select Premium' : `Select ${tier.price}`}
-                        className={`hudBtnTier ${tier.highlight ? 'hudBtnTierPremium' : ''}`}
-                      />
+                        className={`hudBtn hudBtnTier ${tier.highlight ? 'hudBtnTierPremium' : ''} svcTierBtn`}
+                        onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+                      >
+                        <span className="hudBrkt hudBrktTl" aria-hidden="true" />
+                        <span className="hudBrkt hudBrktTr" aria-hidden="true" />
+                        <span className="hudBrkt hudBrktBl" aria-hidden="true" />
+                        <span className="hudBrkt hudBrktBr" aria-hidden="true" />
+                        <span className="hudCenter">
+                          <span className="svcTierBtnPrice">{tier.priceRange}</span>
+                          <span className="svcTierBtnLabel">Select Tier</span>
+                        </span>
+                        <span className="hudBarFill" aria-hidden="true" />
+                        <span className="hudScan" aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -770,7 +826,6 @@ function HomeView({ setPath }) {
             <div className="aboutCornerTl" />
             <div className="aboutCorner" />
             <div className="aboutFrameMeta">
-              <span className="aboutMetaName">Melchisedek Maurice</span>
               <span className="aboutMetaRole">Founder &amp; Lead Developer</span>
               <span>Port-au-Prince, Haiti</span>
               <span>Est. 2023</span>
@@ -816,15 +871,30 @@ function HomeView({ setPath }) {
           <div className="sectionKicker">Process</div>
           <h2 className="sectionTitle">How we work</h2>
 
-          <div className="howGrid">
-            {HOW_WE_WORK.map((step) => (
-              <article className="howCard" key={step.step}>
-                <div className="howStep" aria-hidden="true">{step.step}</div>
-                <h3 className="howTitle">{step.title}</h3>
-                <p className="howBody">{step.body}</p>
-                <div className="howAccent">{step.accent}</div>
-              </article>
-            ))}
+          <div className="howTimeline">
+            <div className="howTimelineTrack" aria-hidden="true">
+              <div className="howTimelineLine" />
+              {HOW_WE_WORK.map((step, i) => (
+                <div
+                  key={step.step}
+                  className="howTimelineDot"
+                  style={{ left: `${(i / (HOW_WE_WORK.length - 1)) * 100}%` }}
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
+            <div className="howGrid">
+              {HOW_WE_WORK.map((step, i) => (
+                <article className="howCard" key={step.step}>
+                  <div className="howStepNum" aria-hidden="true">{step.step}</div>
+                  <div className="howCardBody">
+                    <h3 className="howTitle">{step.title}</h3>
+                    <p className="howBody">{step.body}</p>
+                    <div className="howAccent">{step.accent}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -839,6 +909,24 @@ function HomeView({ setPath }) {
           <p className="workTeaser">A growing record of shipped platforms, tools, and identities.</p>
 
           <div className="workPortalGrid">
+            <button
+              className="workCard"
+              onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/work'); setPath('/work'); }}
+              aria-label="MCCEE — Editorial institution website"
+            >
+              <div className="workCardImg workCardImgMccee" />
+              <div className="workCardGlow" />
+              <div className="workCardInfo">
+                <div className="workCardContent">
+                  <h3 className="workCardTitle">MCCEE</h3>
+                  <p className="workCardTag">Editorial institution website</p>
+                  <div className="workCardPrompt">
+                    View case study <ArrowRight size={14} />
+                  </div>
+                </div>
+              </div>
+            </button>
+
             <button
               className="workCard"
               onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/work'); setPath('/work'); }}
@@ -860,30 +948,20 @@ function HomeView({ setPath }) {
             <button
               className="workCard"
               onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/work'); setPath('/work'); }}
-              aria-label="Nexus Brand — Visual identity & brand book"
+              aria-label="MauricElle — Brand identity & web"
             >
-              <div className="workCardImg workCardImgNexus" />
+              <div className="workCardImg workCardImgMauricelle" />
               <div className="workCardGlow" />
               <div className="workCardInfo">
                 <div className="workCardContent">
-                  <h3 className="workCardTitle">Nexus Brand</h3>
-                  <p className="workCardTag">Visual identity &amp; brand book</p>
+                  <h3 className="workCardTitle">MauricElle</h3>
+                  <p className="workCardTag">Brand identity & web</p>
                   <div className="workCardPrompt">
                     View case study <ArrowRight size={14} />
                   </div>
                 </div>
               </div>
             </button>
-
-            <div className="workCard workCardPlaceholder" aria-hidden="true">
-              <div className="workCardGlow" />
-              <div className="workCardInfo">
-                <div className="workCardContent">
-                  <h3 className="workCardTitle workCardTitleMuted">More soon</h3>
-                  <p className="workCardTag">Portfolio growing</p>
-                </div>
-              </div>
-            </div>
           </div>
 
           <button
@@ -989,8 +1067,8 @@ function HomeView({ setPath }) {
           </div>
           <div className="footerCol">
             <div className="footerColTitle">Legal</div>
-            <a href="/legal/privacy/">Privacy</a>
-            <a href="/legal/terms/">Terms</a>
+            <a href="/legal/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/privacy'); setPath('/legal/privacy'); }}>Privacy</a>
+            <a href="/legal/terms" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/legal/terms'); setPath('/legal/terms'); }}>Terms</a>
           </div>
           <div className="footerCol">
             <div className="footerColTitle">Social</div>

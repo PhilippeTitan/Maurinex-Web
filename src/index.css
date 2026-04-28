@@ -847,47 +847,100 @@ strong { font-weight: 600; color: var(--gold); }
 /* ─── HOW WE WORK ────────────────────────────────────────────────────────────── */
 .howSection { background: var(--black); }
 
+/* ── TIMELINE WRAPPER ── */
+.howTimeline {
+  margin-top: 64px;
+  position: relative;
+}
+
+/* ── TRACK (line + dots) ── */
+.howTimelineTrack {
+  position: relative;
+  height: 2px;
+  margin: 0 calc(100% / 8);
+  margin-bottom: 0;
+}
+
+.howTimelineLine {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+  opacity: 0.25;
+}
+
+.howTimelineDot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  rotate: 45deg;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ── GRID ── */
 .howGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--black-5);
-  border: 1px solid var(--black-5);
-  margin-top: 48px;
+  gap: 0;
+  margin-top: 0;
 }
 
+/* ── CARD ── */
 .howCard {
-  background: var(--black);
-  padding: 32px 24px;
+  padding: 40px 28px 32px;
   position: relative;
-  transition: background var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: default;
+  transition: background 0.3s ease;
 }
 
-.howCard:hover { background: var(--black-2); }
+.howCard:hover { background: rgba(255,215,0,0.02); }
 
-.howStep {
+.howCard:hover .howTimelineDot {
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(255,215,0,0.4);
+}
+
+/* Step number watermark */
+.howStepNum {
   font-family: var(--ff-display);
-  font-size: 48px;
-  color: var(--black-4);
-  line-height: 1;
-  margin-bottom: 16px;
-  transition: color var(--transition);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 20px;
+  margin-top: 32px;
 }
-.howCard:hover .howStep { color: var(--gold-faint); }
+
+.howCard:hover .howStepNum { opacity: 1; }
+
+.howCardBody { display: flex; flex-direction: column; align-items: center; }
 
 .howTitle {
   font-family: var(--ff-display);
-  font-size: 20px;
+  font-size: 18px;
   letter-spacing: 2px;
+  text-transform: uppercase;
   color: var(--white-dim);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  transition: color 0.3s ease;
 }
 
+.howCard:hover .howTitle { color: var(--white); }
+
 .howBody {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--white-faint);
-  line-height: 1.7;
+  line-height: 1.75;
   margin-bottom: 16px;
+  max-width: 220px;
 }
 
 .howAccent {
@@ -896,7 +949,10 @@ strong { font-weight: 600; color: var(--gold); }
   font-style: italic;
   color: var(--gold-dim);
   letter-spacing: 2px;
+  transition: color 0.3s ease;
 }
+
+.howCard:hover .howAccent { color: var(--gold); }
 
 /* ─── SERVICES ───────────────────────────────────────────────────────────────── */
 .servicesSection { background: var(--black-2); }
@@ -1263,6 +1319,28 @@ strong { font-weight: 600; color: var(--gold); }
 .svcTierCheck { font-size: 8px; color: #888; flex-shrink: 0; }
 .svcTierPremium .svcTierCheck { color: var(--gold); }
 
+/* ─── TIER BUTTON PRICE HOVER ────────────────────────────────────────────────── */
+.svcTierBtn .hudCenter { position: relative; overflow: hidden; height: 24px; display: flex; align-items: center; justify-content: center; }
+.svcTierBtnPrice {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+}
+.svcTierBtnLabel {
+  position: absolute;
+  display: block;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+}
+.svcTierBtn:hover .svcTierBtnPrice { opacity: 0; transform: translateY(-24px); }
+.svcTierBtn:hover .svcTierBtnLabel { opacity: 1; transform: translateY(0); }
+
 .svcFootnote {
   margin-top: 48px;
   font-family: var(--ff-serif);
@@ -1355,8 +1433,36 @@ strong { font-weight: 600; color: var(--gold); }
 .workCard:hover .workCardImg::after { background: rgba(0, 0, 0, 0.1); }
 .workCard:hover .workCardImg { transform: scale(1.05); }
 
-.workCardImgMaurair { background: linear-gradient(135deg, #1a1200, #2a1f00); }
-.workCardImgNexus   { background: linear-gradient(135deg, #0a0a1a, #14142a); }
+.workCardImgMaurair { 
+  background-image: url('./assets/img/services/maurair-icon.webp'); 
+  background-size: contain; 
+  background-position: center; 
+  background-repeat: no-repeat;
+  background-color: #060606;
+}
+
+.workCardImgMccee { 
+  background-image: url('./assets/img/services/MCCEE-icon.webp'); 
+  background-size: contain; 
+  background-position: center; 
+  background-repeat: no-repeat;
+  background-color: #060606;
+}
+
+.workCardImgMauricelle { 
+  background-image: url('./assets/img/services/MauricElle-icon.webp'); 
+  background-size: contain; 
+  background-position: center; 
+  background-repeat: no-repeat;
+  background-color: #060606;
+}
+
+.workCard:hover .workCardImgMaurair::after,
+.workCard:hover .workCardImgMccee::after,
+.workCard:hover .workCardImgMauricelle::after { display: none; }
+.workCardImgMaurair::after,
+.workCardImgMccee::after,
+.workCardImgMauricelle::after { display: none; }
 
 .workCardGlow {
   position: absolute;
@@ -2015,6 +2121,7 @@ strong { font-weight: 600; color: var(--gold); }
 /* ─── RESPONSIVE ─────────────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
   .howGrid { grid-template-columns: repeat(2, 1fr); }
+  .howTimelineTrack { display: none; }
   .aboutInner { grid-template-columns: 200px 1fr; gap: 36px; }
 }
 

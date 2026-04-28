@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './App';
 
 const WhatsApp = ({ size = 24 }) => (
@@ -22,8 +22,6 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const isTyping = fields.name || fields.email || fields.service || fields.message;
-
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const set = (k) => (e) => setFields(f => ({ ...f, [k]: e.target.value }));
 
@@ -88,9 +86,8 @@ export default function ContactPage() {
                 <label className="ctaLabel" htmlFor="cta-service">Service</label>
                 <select id="cta-service" className="ctaInput ctaSelect" value={fields.service} onChange={set('service')}>
                   <option value="">Select a service…</option>
-                  <option>Web Development</option>
+                  <option>Web &amp; Identity</option>
                   <option>Video Editing</option>
-                  <option>Brand &amp; Identity</option>
                   <option>Streaming Setup</option>
                   <option>Tech Support</option>
                   <option>Other</option>
