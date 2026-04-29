@@ -1114,16 +1114,18 @@ strong { font-weight: 600; color: var(--gold); }
 
 .svcBackBtn:hover::before { width: 18px; }
 
-/* Inline/page variants (same visual language, adaptive positioning) */
+/* Inline variant — fixed like the carousel button but pulled in toward the centered grid */
 .svcBackBtnInline {
-  position: relative;
-  left: auto;
-  top: auto;
-  transform: none;
-  margin: 0 0 18px;
-  align-self: flex-start;
+  position: fixed;
+  left: max(12px, calc(50% - 520px));
+  top: calc(50% + var(--nav-h, 60px) / 2);
+  transform: translateY(-50%);
+  margin: 0;
+  align-self: unset;
 }
-.svcBackBtnInline:hover { transform: translateX(4px); }
+.svcBackBtnInline:hover {
+  transform: translateY(-50%) translateX(4px);
+}
 
 .svcBackBtnPage {
   position: sticky;
@@ -1160,6 +1162,97 @@ strong { font-weight: 600; color: var(--gold); }
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* Skeleton shimmer (Youtube-style placeholder) */
+.mxSkeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255,255,255,0.04);
+}
+.mxSkeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.14) 55%, transparent 100%);
+  animation: mxSkeletonShine 1.15s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mxSkeletonShine {
+  to { transform: translateX(120%); }
+}
+
+.mxBgLoaded::after { display: none; }
+
+/* Text skeletons (applied globally during initial load) */
+.mxLoading .mxSkText,
+.mxLoading .sectionKicker,
+.mxLoading .sectionTitle,
+.mxLoading .ctaBody,
+.mxLoading .aboutBioLead,
+.mxLoading .aboutBody,
+.mxLoading .howTitle,
+.mxLoading .howCardBody,
+.mxLoading .svcCardTitle,
+.mxLoading .svcCardTag,
+.mxLoading .wpTitle,
+.mxLoading .wpSubtitle,
+.mxLoading .wpStat,
+.mxLoading .wpCardTitle,
+.mxLoading .wpCardTag,
+.mxLoading .wpCardDesc,
+.mxLoading .ctaLabel,
+.mxLoading .ctaSentTitle,
+.mxLoading .ctaSentSub,
+.mxLoading .footerBlurb,
+.mxLoading .footerColTitle,
+.mxLoading .footerCopy,
+.mxLoading .heroTagWord {
+  color: transparent !important;
+  background-color: rgba(255,255,255,0.04);
+  border-radius: 7px;
+  position: relative;
+  overflow: hidden;
+}
+.mxLoading .mxSkText::after,
+.mxLoading .sectionKicker::after,
+.mxLoading .sectionTitle::after,
+.mxLoading .ctaBody::after,
+.mxLoading .aboutBioLead::after,
+.mxLoading .aboutBody::after,
+.mxLoading .howTitle::after,
+.mxLoading .howCardBody::after,
+.mxLoading .svcCardTitle::after,
+.mxLoading .svcCardTag::after,
+.mxLoading .wpTitle::after,
+.mxLoading .wpSubtitle::after,
+.mxLoading .wpStat::after,
+.mxLoading .wpCardTitle::after,
+.mxLoading .wpCardTag::after,
+.mxLoading .wpCardDesc::after,
+.mxLoading .ctaLabel::after,
+.mxLoading .ctaSentTitle::after,
+.mxLoading .ctaSentSub::after,
+.mxLoading .footerBlurb::after,
+.mxLoading .footerColTitle::after,
+.mxLoading .footerCopy::after,
+.mxLoading .heroTagWord::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.12) 55%, transparent 100%);
+  animation: mxSkeletonShine 1.15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mxLoading .sectionKicker,
+.mxLoading .footerColTitle { display: inline-block; padding: 3px 10px; }
+.mxLoading .sectionTitle { display: inline-block; padding: 6px 14px; }
+.mxLoading .svcCardTitle,
+.mxLoading .wpCardTitle { display: inline-block; padding: 4px 10px; }
+.mxLoading .svcCardTag,
+.mxLoading .wpCardTag { display: inline-block; padding: 3px 10px; }
 
 .svcTierTrack:hover { animation-play-state: paused; }
 
@@ -1492,10 +1585,7 @@ strong { font-weight: 600; color: var(--gold); }
   overflow-y: visible;
   justify-content: flex-start;
   padding: 8px 0 20px;
-  scrollbar-width: none;
-  scrollbar-color: rgba(255,215,0,0.2) transparent;
   cursor: grab;
-  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   width: 100%;
   -ms-overflow-style: none;
@@ -2623,10 +2713,6 @@ strong { font-weight: 600; color: var(--gold); }
 ::-webkit-scrollbar-thumb { background: var(--black-5); }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold-faint); }
 
-html {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 215, 0, 0.22) rgba(0,0,0,0.25);
-}
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track {
   background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.55));
@@ -2689,6 +2775,27 @@ html {
 
 /* ─── SELECTION ──────────────────────────────────────────────────────────────── */
 ::selection { background: var(--gold-faint); color: var(--white); }
+
+/* Route fade (page changes) */
+.routeFade {
+  opacity: 1;
+  transition: opacity 180ms ease;
+  will-change: opacity;
+}
+.routeFadeOut { opacity: 0; }
+.routeFadeIn { opacity: 1; }
+
+/* Scroll jump fade (for in-page nav) */
+.scrollFadeOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(120% 120% at 50% 30%, rgba(255,215,0,0.06), rgba(0,0,0,0.42));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 80;
+}
+.scrollFadeOverlayShow { opacity: 1; }
 
 /* ─── PAYMENT & HOW-TO-PAY (Imported from MaurAIR) ─────────────────────────── */
 @keyframes bg-morph {

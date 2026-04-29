@@ -52,6 +52,12 @@ export const STRINGS = {
   'nav.contact':  { en: 'Contact',  fr: 'Contact',  es: 'Contacto',  ht: 'Kontakte' },
   'nav.cta':      { en: 'Get Started', fr: 'Commencer', es: 'Empezar', ht: 'Kòmanse' },
 
+  // ── UI ────────────────────────────────────────────────────────────────────
+  'ui.back':       { en: 'Back',        fr: 'Retour',        es: 'Atrás',   ht: 'Retounen' },
+  'ui.buy':        { en: 'Buy',         fr: 'Acheter',       es: 'Comprar', ht: 'Achte' },
+  'ui.startingAt': { en: 'Starting at', fr: 'À partir de',   es: 'Desde',   ht: 'Apati de' },
+  'ui.tier':       { en: 'Tier',        fr: 'Niveau',        es: 'Nivel',   ht: 'Nivo' },
+
   // ── HERO ──────────────────────────────────────────────────────────────────
   'hero.tagline.word1': { en: 'SERVICES', fr: 'SERVICES', es: 'SERVICIOS', ht: 'SÈVIS' },
   'hero.tagline.word2': { en: 'THAT',     fr: 'QUI',      es: 'QUE',       ht: 'KI' },
@@ -247,10 +253,12 @@ export const STRINGS = {
   },
   'contact.field.name':    { en: 'Name',    fr: 'Nom',     es: 'Nombre',  ht: 'Non' },
   'contact.field.email':   { en: 'Email',   fr: 'Email',   es: 'Correo',  ht: 'Imèl' },
+  'contact.field.phone':   { en: 'Phone',   fr: 'Téléphone', es: 'Teléfono', ht: 'Telefòn' },
   'contact.field.service': { en: 'Service', fr: 'Service', es: 'Servicio', ht: 'Sèvis' },
   'contact.field.message': { en: 'Message', fr: 'Message', es: 'Mensaje', ht: 'Mesaj' },
   'contact.placeholder.name':    { en: 'Name',               fr: 'Nom',                es: 'Nombre',           ht: 'Non ou' },
   'contact.placeholder.email':   { en: 'hello@example.com',  fr: 'bonjour@exemple.com', es: 'hola@ejemplo.com', ht: 'bonjou@egzanp.com' },
+  'contact.placeholder.phone':   { en: '+1 (555) 555-5555',  fr: '+33 6 12 34 56 78',   es: '+34 612 34 56 78', ht: '+509 46 00 0000' },
   'contact.placeholder.message': {
     en: 'Describe your idea — scope, timeline, budget…',
     fr: 'Décrivez votre idée — périmètre, calendrier, budget…',

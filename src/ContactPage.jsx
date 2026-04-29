@@ -19,11 +19,12 @@ const Linkedin = ({ size = 24 }) => (
 );
 
 export default function ContactPage() {
-  const [fields, setFields] = useState({ name: '', email: '', service: '', message: '' });
+  const [fields, setFields] = useState({ name: '', email: '', phone: '', service: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-  const isTyping = fields.name || fields.email || fields.service || fields.message;
+  const isTyping = fields.name || fields.email || fields.phone || fields.service || fields.message;
   const t = useT();
+
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const set = (k) => (e) => setFields(f => ({ ...f, [k]: e.target.value }));
 
@@ -56,24 +57,33 @@ export default function ContactPage() {
     setFields((f) => (f.service ? f : { ...f, service }));
   }, [serviceLabels]);
 
-  const handleEmail = async (e) => {
+  const handleEmail = (e) => {
     e.preventDefault();
-    setSending(true);
-    try {
-      await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(fields),
-      });
-      setSubmitted(true);
-    } catch {
-      setSending(false);
-    }
+
+    const subjectParts = [
+      'Maurinex — New inquiry',
+      serviceLabels[fields.service] ? `(${serviceLabels[fields.service]})` : '',
+    ].filter(Boolean);
+
+    const body = [
+      `Name: ${fields.name || ''}`,
+      `Email: ${fields.email || ''}`,
+      `Phone: ${fields.phone || ''}`,
+      `Service: ${serviceLabels[fields.service] || ''}`,
+      '',
+      'Message:',
+      fields.message || '',
+    ].join('\n');
+
+    const mailto = `mailto:Maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
   };
 
   const handleWhatsApp = () => {
     const parts = [
       `Hi, I'm ${fields.name || 'a potential client'}.`,
+      fields.email ? `Email: ${fields.email}.` : '',
+      fields.phone ? `Phone: ${fields.phone}.` : '',
       fields.service ? `I'm interested in: ${serviceLabels[fields.service] || fields.service}.` : '',
       fields.message ? `Here's what I need:\n${fields.message}` : '',
     ].filter(Boolean).join('\n');
@@ -93,7 +103,7 @@ export default function ContactPage() {
       <section className="section ctaSection" style={{ paddingTop: '160px' }}>
         <div className="sectionInner ctaInner">
           <button type="button" className="svcBackBtn svcBackBtnPage" onClick={handleBack} aria-label="Back">
-            Back
+            {t('ui.back')}
           </button>
           <div className="sectionKicker">{t('contact.kicker')}</div>
           <h2 className="sectionTitle ctaTitle">{t('contact.title')}</h2>
@@ -115,6 +125,10 @@ export default function ContactPage() {
                   <label className="ctaLabel" htmlFor="cta-email">{t('contact.field.email')}</label>
                   <input id="cta-email" className="ctaInput" type="email" placeholder={t('contact.placeholder.email')} value={fields.email} onChange={set('email')} />
                 </div>
+              </div>
+              <div className="ctaFieldWrap">
+                <label className="ctaLabel" htmlFor="cta-phone">{t('contact.field.phone')}</label>
+                <input id="cta-phone" className="ctaInput" type="tel" placeholder={t('contact.placeholder.phone')} value={fields.phone} onChange={set('phone')} />
               </div>
               <div className="ctaFieldWrap">
                 <label className="ctaLabel" htmlFor="cta-service">{t('contact.field.service')}</label>
@@ -139,9 +153,9 @@ export default function ContactPage() {
                 </div>
                 {isTyping ? (
                   <div className="ctaSendRow">
-                    <button type="button" className="ctaSendBtn ctaSendEmail" onClick={handleEmail} disabled={sending}>
+                    <button type="button" className="ctaSendBtn ctaSendEmail" onClick={handleEmail}>
                       <span className="ctaSendBtnIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                      <span className="ctaSendBtnLabel">{sending ? t('contact.send.sending') : t('contact.send.email')}</span>
+                      <span className="ctaSendBtnLabel">{t('contact.send.email')}</span>
                     </button>
                     <button type="button" className="ctaSendBtn ctaSendWA" onClick={handleWhatsApp}>
                       <span className="ctaSendBtnIcon"><WhatsApp size={18} /></span>

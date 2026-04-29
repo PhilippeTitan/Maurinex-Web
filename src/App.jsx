@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { LangProvider, useLang, useT } from './i18n';
 import WorkPage from './WorkPage';
 import ContactPage from './ContactPage';
+import PrivacyPage from './PrivacyPage';
+import TermsPage from './TermsPage';
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
@@ -213,7 +215,25 @@ function useLazyBg(url) {
     if (!el || !url) return;
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        el.style.backgroundImage = `url(${url})`;
+        if (el.dataset.bgLoaded === url) {
+          el.classList.add('mxBgLoaded');
+          el.classList.remove('mxSkeleton');
+          obs.disconnect();
+          return;
+        }
+
+        el.classList.add('mxSkeleton');
+        const img = new Image();
+        img.onload = () => {
+          el.style.backgroundImage = `url(${url})`;
+          el.dataset.bgLoaded = url;
+          el.classList.add('mxBgLoaded');
+          el.classList.remove('mxSkeleton');
+        };
+        img.onerror = () => {
+          el.classList.remove('mxSkeleton');
+        };
+        img.src = url;
         obs.disconnect();
       }
     }, { rootMargin: '200px' });
@@ -410,7 +430,7 @@ function HudButton({ href, label, className = '', onClick, ariaLabel }) {
 
 function LazySvcCardImg({ image }) {
   const ref = useLazyBg(image);
-  return <div className="svcCardImg" ref={ref} />;
+  return <div className="svcCardImg mxSkeleton" ref={ref} />;
 }
 
 
@@ -466,10 +486,10 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
           <div className="svcTierNotchBorder" aria-hidden="true" />
           <div className="svcTierPlateContent">
             <div className="svcTierID">
-              Tier 0{tierIndex + 1}
+              {t('ui.tier')} 0{tierIndex + 1}
             </div>
             {isPremium && <span className="svcTierBadge">{t('svc.badge.premium')}</span>}
-            <div className="svcTierPriceFrom">Starting at</div>
+            <div className="svcTierPriceFrom">{t('ui.startingAt')}</div>
             <div className="svcTierPriceVal">{tier.priceRange}</div>
             <div className="svcTierName">{tier.name}</div>
             <p className="svcTierDesc" style={{fontSize:'13px',color:'rgba(255,255,255,0.38)',lineHeight:'1.55'}}>{tier.desc}</p>
@@ -489,7 +509,7 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
           <span className="hudBrkt hudBrktBl" aria-hidden="true" />
           <span className="hudBrkt hudBrktBr" aria-hidden="true" />
           <span className="hudCenter" aria-hidden="true">
-            <span className="link-text">BUY</span>
+            <span className="link-text">{t('ui.buy')}</span>
             <svg viewBox="0 0 24 24" width="18" height="18" className="link-icon">
               <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6a6.006 6.006 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4a4.005 4.005 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2a2 2 0 0 0-2-2Z" />
             </svg>
@@ -710,9 +730,9 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
             <div className="fcard-notch-fill" />
             <div className="fcard-notch-border" />
             <div className="fcard-plate-content">
-              <div className="fcard-tier-id">Tier 0{tierIndex + 1}</div>
+              <div className="fcard-tier-id">{t('ui.tier')} 0{tierIndex + 1}</div>
               <div className="fcard-badge-fire">⬡ Full Platform</div>
-              <div className="fcard-price-from">Starting at</div>
+              <div className="fcard-price-from">{t('ui.startingAt')}</div>
               <div className="fcard-price-val">{tier.priceRange}</div>
               <div className="fcard-tier-name">{tier.name}</div>
               <p className="fcard-tier-desc">{tier.desc}</p>
@@ -731,7 +751,7 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
             <span className="fcard-hb fcard-hbbl" />
             <span className="fcard-hb fcard-hbbr" />
             <span className="fcard-hcenter">
-              <span className="fcard-htext">BUY</span>
+              <span className="fcard-htext">{t('ui.buy')}</span>
               <svg viewBox="0 0 24 24" width="18" height="18" className="fcard-hicon">
                 <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2 2 2 0 0 0-2-2Z"/>
               </svg>
@@ -839,33 +859,40 @@ function ServicesPortal() {
       setActiveId(id);
       setTransitioning(false);
 
-      setTimeout(() => {
-        const el = tierViewRef.current;
+      // Double rAF ensures React has fully painted the tier cards before measuring
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const view = tierViewRef.current;
         const navbar = document.querySelector('.navbar');
         const navHeight = navbar ? navbar.offsetHeight : 0;
         document.documentElement.style.setProperty('--nav-h', `${navHeight}px`);
-        if (!el) return;
+        if (!view) return;
 
-        const rect = el.getBoundingClientRect();
-        const elTop = rect.top + window.scrollY;
+        // Target the tier cards themselves — not the full svcTierView which
+        // includes the back button above, skewing the center for shorter layouts.
+        const tierCards =
+          view.querySelector('.svcTierCarouselWrap') ||
+          view.querySelector('.svcTierGrid');
+
+        const target = tierCards || view;
+        const rect = target.getBoundingClientRect();
+        const elTop    = rect.top + window.scrollY;
         const elHeight = rect.height;
-        const viewHeight = window.innerHeight;
-        const availH = viewHeight - navHeight;
+        const availH   = window.innerHeight - navHeight;
 
-        // center the tier view within the viewport area below the navbar
+        // Center the tier cards in the available viewport below the navbar
         const targetScrollY = elTop + elHeight / 2 - navHeight - availH / 2;
-        const finalScrollY = Math.max(0, targetScrollY);
+        const finalScrollY  = Math.max(0, targetScrollY);
 
         window.scrollTo({ top: finalScrollY, behavior: 'smooth' });
 
-        // lock scroll after smooth scroll lands (~600ms)
+        // Lock scroll after smooth scroll lands (~600ms)
         setTimeout(() => {
-          document.body.style.overflow = 'hidden';
-          document.body.style.position = 'fixed';
-          document.body.style.top = `-${finalScrollY}px`;
-          document.body.style.width = '100%';
+          document.body.style.overflow   = 'hidden';
+          document.body.style.position   = 'fixed';
+          document.body.style.top        = `-${finalScrollY}px`;
+          document.body.style.width      = '100%';
         }, 650);
-      }, 80);
+      }));
     }, 180);
   };
 
@@ -1079,7 +1106,7 @@ const LANGS = [
   { code: 'en', label: 'EN' },
   { code: 'fr', label: 'FR' },
   { code: 'es', label: 'ES' },
-  { code: 'ht', label: 'KR' },
+  { code: 'ht', label: 'HT' },
 ];
 
 function LangSwitcher() {
@@ -1155,6 +1182,7 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
       window.history.pushState({}, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate'));
       setTimeout(() => {
+        window.dispatchEvent(new Event('mxScrollFade'));
         if (sectionId === '#services') scrollToServicesCentered();
         else {
           const el = document.getElementById(sectionId.replace('#', ''));
@@ -1162,6 +1190,7 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
         }
       }, 100);
     } else {
+      window.dispatchEvent(new Event('mxScrollFade'));
       if (sectionId === '#services') scrollToServicesCentered();
       else {
         const el = document.getElementById(sectionId.replace('#', ''));
@@ -1238,10 +1267,33 @@ export default function App() {
   );
 }
 
-function AppInner({ path, setPath }) {  if (path === '/work') return <WorkPage setPath={setPath} />;
+function RouteView({ path, setPath }) {
+  if (path === '/work') return <WorkPage setPath={setPath} />;
   if (path === '/contact') return <ContactPage setPath={setPath} />;
-
+  if (path === '/legal/privacy') return <PrivacyPage setPath={setPath} />;
+  if (path === '/legal/terms') return <TermsPage setPath={setPath} />;
   return <HomeView setPath={setPath} />;
+}
+
+function AppInner({ path, setPath }) {
+  const [renderedPath, setRenderedPath] = useState(path);
+  const [phase, setPhase] = useState('in'); // 'in' | 'out'
+
+  useEffect(() => {
+    if (path === renderedPath) return;
+    setPhase('out');
+    const t = setTimeout(() => {
+      setRenderedPath(path);
+      setPhase('in');
+    }, 180);
+    return () => clearTimeout(t);
+  }, [path, renderedPath]);
+
+  return (
+    <div className={phase === 'out' ? 'routeFade routeFadeOut' : 'routeFade routeFadeIn'}>
+      <RouteView path={renderedPath} setPath={setPath} />
+    </div>
+  );
 }
 
 
@@ -1249,6 +1301,7 @@ function HomeView({ setPath }) {
   const [scrolled, setScrolled] = useState(false);
   const [heroScroll, setHeroScroll] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollFade, setScrollFade] = useState(false);
   const heroRef = useRef(null);
   const t = useT();
 
@@ -1265,9 +1318,19 @@ function HomeView({ setPath }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const onFade = () => {
+      setScrollFade(true);
+      setTimeout(() => setScrollFade(false), 260);
+    };
+    window.addEventListener('mxScrollFade', onFade);
+    return () => window.removeEventListener('mxScrollFade', onFade);
+  }, []);
+
   return (
     <div className="app">
       <Navbar scrolled={scrolled} />
+      <div className={scrollFade ? 'scrollFadeOverlay scrollFadeOverlayShow' : 'scrollFadeOverlay'} aria-hidden="true" />
 
       {/* ── HERO ── */}
       <section

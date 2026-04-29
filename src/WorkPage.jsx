@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
 import maurAirWorkImg from './assets/img/services/MaurAIR-work.webp';
@@ -82,13 +82,30 @@ const PROJECTS = [
 const NOISE = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 function ProjectCard({ project, cardIndex }) {
-  const getImage = (id) => {
-    if (id === 'maurair') return maurAirWorkImg;
-    if (id === 'maurtransfer') return maurTransferImg;
-    if (id === 'mccee') return mcceeIcon;
-    if (id === 'victoria') return mauricelleIcon;
+  const imageUrl = useMemo(() => {
+    if (project.id === 'maurair') return maurAirWorkImg;
+    if (project.id === 'maurtransfer') return maurTransferImg;
+    if (project.id === 'mccee') return mcceeIcon;
+    if (project.id === 'victoria') return mauricelleIcon;
     return null;
-  };
+  }, [project.id]);
+
+  const bgRef = useRef(null);
+
+  useEffect(() => {
+    const el = bgRef.current;
+    if (!el || !imageUrl) return;
+    el.classList.add('mxSkeleton');
+    const img = new Image();
+    img.onload = () => {
+      el.style.backgroundImage = `url(${imageUrl})`;
+      el.dataset.bgLoaded = imageUrl;
+      el.classList.add('mxBgLoaded');
+      el.classList.remove('mxSkeleton');
+    };
+    img.onerror = () => el.classList.remove('mxSkeleton');
+    img.src = imageUrl;
+  }, [imageUrl, bgRef]);
 
   const CardContent = (
     <article
@@ -102,8 +119,8 @@ function ProjectCard({ project, cardIndex }) {
     >
       {project.id !== 'maurmarket' && <div className="wpCardLaser" aria-hidden="true" />}
       <div 
-        className="wpCardImg" 
-        style={getImage(project.id) ? { backgroundImage: `url(${getImage(project.id)})` } : {}}
+        className={imageUrl ? 'wpCardImg mxSkeleton' : 'wpCardImg'}
+        ref={bgRef}
         aria-hidden="true"
       >
         {project.id === 'maurmarket' && (
