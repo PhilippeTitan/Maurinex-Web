@@ -32,12 +32,12 @@ export default defineConfig({
 
   server: {
     historyApiFallback: true,
-    allowedHosts: ['meaning-frequently-response-weekend.trycloudflare.com'],
+    allowedHosts: ['somewhat-reductions-records-maintains.trycloudflare.com'],
   },
 
   preview: {
     historyApiFallback: true,
-    allowedHosts: ['meaning-frequently-response-weekend.trycloudflare.com'],
+    allowedHosts: ['somewhat-reductions-records-maintains.trycloudflare.com'],
   },
 
   // Ensure assets (images, fonts) get content-hash filenames for long-term caching

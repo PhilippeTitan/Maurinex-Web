@@ -5,6 +5,40 @@
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 
+  .navbar {
+    gap: 12px;
+    padding: 10px 16px;
+  }
+
+  .navScrolled {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .navBrand {
+    gap: 7px;
+  }
+
+  .navLogoMark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mx-nav {
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding-left: 2px;
+  }
+
+  .navBurger {
+    gap: 4px;
+    padding: 7px 4px;
+  }
+
+  .navBurger span {
+    width: 20px;
+  }
+
   .hero {
     position: relative;
     height: min(760px, calc(100svh - 16px));
@@ -148,17 +182,50 @@
     padding: 16px 8px;
   }
 
-  .howGrid {
-    grid-template-columns: 1fr;
-  }
-
   .howTimeline {
     margin-top: 28px;
   }
 
+  .howGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
   .howCard {
     min-height: 0;
-    padding: 28px 18px;
+    padding: 24px 14px;
+  }
+
+  .howCard:hover {
+    background: transparent;
+  }
+
+  .howCard:nth-child(3),
+  .howCard:nth-child(4) {
+    min-height: 190px;
+  }
+
+  .howStepNum {
+    font-size: 36px;
+    margin-bottom: 12px;
+    opacity: 1;
+  }
+
+  .howTitle {
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+
+  .howBody {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .howAccent {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
   }
 
   .servicesSection {
@@ -193,6 +260,15 @@
     width: 100%;
     height: 330px;
     flex: none;
+  }
+
+  .svcCard:hover {
+    border-color: rgba(255, 215, 0, 0.2);
+    box-shadow: none;
+  }
+
+  .svcCard:hover .svcCardImg {
+    transform: none;
   }
 
   .svcCardChainHole {
@@ -260,6 +336,48 @@
     width: min(88vw, 320px);
   }
 
+  .svcTier:hover,
+  .svcTierPremium:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: none;
+  }
+
+  .hudBtn:hover {
+    color: var(--gold);
+  }
+
+  .hudBtn:hover .hudBrkt {
+    width: 8px;
+    height: 8px;
+    background: transparent;
+    z-index: auto;
+  }
+
+  .hudBtn:hover .hudCenter {
+    color: currentColor;
+  }
+
+  .hudBtn:hover .link-text,
+  .hudBtnTier:hover .link-text {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hudBtn:hover .link-icon,
+  .hudBtnTier:hover .link-icon {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .hudBtnTier:hover {
+    color: var(--gold);
+  }
+
+  .hudBtnTier:hover .hudBrkt,
+  .hudBtnTierPremium:hover .hudBrkt {
+    background: transparent;
+  }
+
   .pay-section {
     margin-top: 28px;
     padding: 18px;
@@ -322,6 +440,15 @@
     border-radius: 16px;
   }
 
+  .howpay-step:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .howpay-step:hover .howpay-n {
+    transform: none;
+  }
+
   .howpay-step:nth-child(3) {
     grid-column: 1 / -1;
     min-height: 185px;
@@ -374,6 +501,10 @@
     min-height: 250px;
   }
 
+  .ctaCard:hover {
+    box-shadow: none;
+  }
+
   .ctaCardInner {
     padding: 22px 14px;
   }
@@ -412,6 +543,12 @@
     padding: 14px 10px;
   }
 
+  .ctaSocialCard:hover,
+  .socialPortalCard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
   .ctaSocialCard:first-child {
     grid-column: 1 / -1;
   }
@@ -446,6 +583,15 @@
   .workCard {
     height: 260px;
     min-height: 0;
+  }
+
+  .workCard:hover {
+    border-color: rgba(255, 215, 0, 0.2);
+    box-shadow: none;
+  }
+
+  .workCard:hover .workCardImg {
+    transform: none;
   }
 
   .workCard:nth-child(2) {
@@ -578,6 +724,10 @@
 
   .svcCard {
     height: 360px;
+  }
+
+  .howGrid {
+    grid-template-columns: 1fr;
   }
 
   .pay-wrap,
