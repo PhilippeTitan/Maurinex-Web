@@ -2705,6 +2705,7 @@ strong { font-weight: 600; color: var(--gold); }
   .aboutLeft { display: none; }
   .howGrid { grid-template-columns: 1fr; }
   .footerInner { grid-template-columns: 1fr; gap: 32px; }
+  .app { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
 /* ─── SCROLLBAR ──────────────────────────────────────────────────────────────── */

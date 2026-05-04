@@ -4,6 +4,7 @@ import WorkPage from './WorkPage';
 import ContactPage from './ContactPage';
 import PrivacyPage from './PrivacyPage';
 import TermsPage from './TermsPage';
+import MobileNav from './components/MobileNav';
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
@@ -204,6 +205,19 @@ const HOW_WE_WORK_KEYS = [
 
 function clamp(n, min, max) {
   return Math.min(max, Math.max(min, n));
+}
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isMobile;
 }
 
 // ─── LAZY BG IMAGE HOOK ───────────────────────────────────────────────────────
@@ -1278,6 +1292,7 @@ function RouteView({ path, setPath }) {
 function AppInner({ path, setPath }) {
   const [renderedPath, setRenderedPath] = useState(path);
   const [phase, setPhase] = useState('in'); // 'in' | 'out'
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (path === renderedPath) return;
@@ -1290,9 +1305,12 @@ function AppInner({ path, setPath }) {
   }, [path, renderedPath]);
 
   return (
-    <div className={phase === 'out' ? 'routeFade routeFadeOut' : 'routeFade routeFadeIn'}>
-      <RouteView path={renderedPath} setPath={setPath} />
-    </div>
+    <>
+      <div className={phase === 'out' ? 'routeFade routeFadeOut' : 'routeFade routeFadeIn'}>
+        <RouteView path={renderedPath} setPath={setPath} />
+      </div>
+      {isMobile && <MobileNav path={path} setPath={setPath} />}
+    </>
   );
 }
 
