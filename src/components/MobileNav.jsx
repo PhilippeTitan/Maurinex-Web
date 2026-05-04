@@ -11,6 +11,14 @@ const WorkIcon = () => (
   </svg>
 );
 
+const HomeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 10.8 12 3l9 7.8" />
+    <path d="M5.5 9.5V20h13V9.5" />
+    <path d="M9.5 20v-6h5v6" />
+  </svg>
+);
+
 const AboutIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="5" y="3.5" width="14" height="17" rx="2" />
@@ -52,9 +60,10 @@ export default function MobileNav({ path, setPath }) {
   };
 
   const items = [
-    { id: 'about', label: t('nav.about'), target: '/about', icon: <AboutIcon />, active: path === '/about' },
+    { id: 'home', label: 'Home', target: '/', icon: <HomeIcon />, active: path === '/' },
     { id: 'work', label: t('nav.work'), target: '/work', icon: <WorkIcon />, active: path === '/work' },
     { id: 'contact', label: t('nav.contact'), target: '/contact', icon: <ContactIcon />, active: path === '/contact' },
+    { id: 'about', label: 'About Me', target: '/about', icon: <AboutIcon />, active: path === '/about' },
   ];
 
   return (

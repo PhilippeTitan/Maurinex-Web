@@ -296,6 +296,11 @@
     gap: 22px;
   }
 
+  .homeAboutSection,
+  .aboutSection {
+    display: none;
+  }
+
   .aboutLeft {
     display: block;
     width: min(100%, 250px);

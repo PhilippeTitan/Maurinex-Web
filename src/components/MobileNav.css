@@ -37,9 +37,10 @@
 }
 
 .mobile-nav-item span {
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 9px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .mobile-nav-item.active {
