@@ -808,8 +808,69 @@ const TIER_CAP = [
   { pct: 90, dots: 5, filled: 4 },
 ];
 
-function TierCarousel({ tiers, serviceId, t }) {
-  const isMarquee = tiers.length >= 3;
+function MobileTierCard({ tier, serviceId, tierIndex, t }) {
+  const isPremium = !!tier.highlight || !!tier.phoenix;
+  const inheritLabel = tierIndex > 0 ? tier.inheritLabel || null : null;
+  const cls = [
+    'svcMobileTier',
+    isPremium ? 'svcMobileTierPremium' : '',
+    tier.phoenix ? 'svcMobileTierFire' : '',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <article className={cls}>
+      <div className="svcMobileTierInner" aria-hidden="true" />
+      <div className="svcMobileTierHead">
+        <div className="svcMobileTierHole" aria-hidden="true" />
+        <div className="svcMobileTierPlate">
+          <div className="svcMobileTierScan" aria-hidden="true" />
+          <div className="svcMobileTierNotchFill" aria-hidden="true" />
+          <div className="svcMobileTierNotchBorder" aria-hidden="true" />
+          <div className="svcMobileTierPlateContent">
+            <div className="svcMobileTierId">{t('ui.tier')} 0{tierIndex + 1}</div>
+            {isPremium && <span className="svcMobileTierBadge">{tier.phoenix ? 'Full Platform' : t('svc.badge.premium')}</span>}
+            <div className="svcMobileTierPrice">{tier.priceRange}</div>
+            <h3 className="svcMobileTierName">{tier.name}</h3>
+            <p className="svcMobileTierDesc">{tier.desc}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="svcMobileTierActions">
+        <details className="svcMobileTierDetails">
+          <summary>
+            <span>{tier.features.length} includes</span>
+            <ArrowRight size={13} />
+          </summary>
+          <div className="svcMobileTierFeatureWrap">
+            {inheritLabel && (
+              <div className="svcMobileTierInherit">{inheritLabel}</div>
+            )}
+            <ul className="svcMobileTierFeatures">
+              {tier.features.map((f, fi) => (
+                <li key={fi}>
+                  {isPremium ? <TierCheckGold /> : <TierCheckSilver />}
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+
+        <a
+          href={serviceId ? `/contact?service=${encodeURIComponent(serviceId)}` : '/contact'}
+          className="svcMobileTierBuy"
+          onClick={(e) => { e.preventDefault(); goToContactWithService(serviceId); }}
+        >
+          {t('ui.buy')} <ArrowRight size={14} />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function TierCarousel({ tiers, serviceId, t, isMobile = false }) {
+  const isMarquee = tiers.length >= 3 && !isMobile;
 
   if (isMarquee) {
     const looped = [...tiers, ...tiers];
@@ -834,9 +895,15 @@ function TierCarousel({ tiers, serviceId, t }) {
 
   // 1–2 tiers: centred static grid
   return (
-    <div className="svcTierGrid">
+    <div className={isMobile ? 'svcTierGrid svcTierGridMobile' : 'svcTierGrid'}>
       {tiers.map((tier, i) => {
+        if (isMobile) {
+          return <MobileTierCard key={tier.name} tier={tier} serviceId={serviceId} t={t} tierIndex={i} />;
+        }
         const cap = TIER_CAP[i] || TIER_CAP[0];
+        if (tier.phoenix) {
+          return <PhoenixTierCard key={tier.name} tier={tier} serviceId={serviceId} t={t} tierIndex={i} />;
+        }
         return (
           <TierCard key={tier.name} tier={tier} serviceId={serviceId} t={t}
             tierIndex={i} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />
@@ -853,6 +920,7 @@ function ServicesPortal() {
   const [activeId, setActiveId] = useState(null);
   const [transitioning, setTransitioning] = useState(false);
   const tierViewRef = useRef(null);
+  const isMobile = useIsMobile();
   const t = useT();
 
   // Merge i18n into services data
@@ -873,6 +941,18 @@ function ServicesPortal() {
     setTimeout(() => {
       setActiveId(id);
       setTransitioning(false);
+
+      if (isMobile) {
+        requestAnimationFrame(() => {
+          const services = document.getElementById('services');
+          const navbar = document.querySelector('.navbar');
+          const navHeight = navbar ? navbar.offsetHeight : 0;
+          if (!services) return;
+          const top = services.getBoundingClientRect().top + window.scrollY - navHeight - 10;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        });
+        return;
+      }
 
       // Double rAF ensures React has fully painted the tier cards before measuring
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -915,13 +995,15 @@ function ServicesPortal() {
     // Clear persisted selection
     window.history.replaceState({}, '', '/');
 
-    // restore scroll position before unlocking
-    const lockedScrollY = parseInt(document.body.style.top || '0') * -1;
-    document.body.style.overflow = '';
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+    if (!isMobile) {
+      // restore scroll position before unlocking
+      const lockedScrollY = parseInt(document.body.style.top || '0') * -1;
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+    }
 
     setTransitioning(true);
     setTimeout(() => {
@@ -976,7 +1058,7 @@ function ServicesPortal() {
           {!activeId && (
             <div className="svcCarousel">
               <div className="svcTrack">
-                {[...SERVICES, ...SERVICES].map((svc, idx) => (
+                {(isMobile ? SERVICES : [...SERVICES, ...SERVICES]).map((svc, idx) => (
                   <button
                     key={`${svc.id}-${idx}`}
                     onClick={() => selectService(svc.id)}
@@ -1032,7 +1114,7 @@ function ServicesPortal() {
               >
                 {t('svc.back')}
               </button>
-              <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} />
+              <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} isMobile={isMobile} />
             </div>
           )}
         </div>
@@ -1255,7 +1337,6 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
           {navLinks.map(l => (
             <a key={l.href} href={l.href} className="navMobileLink" onClick={(e) => handleNav(e, l.href)}>{t(l.labelKey)}</a>
           ))}
-          <div className="navMobileLang"><LangSwitcher /></div>
           <HudButton href="#contact" label={t('nav.cta')} className="hudBtnMobileNav" onClick={(e) => handleNav(e, '#contact')} />
         </div>
       )}

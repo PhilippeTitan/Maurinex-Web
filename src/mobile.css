@@ -22,22 +22,26 @@
   }
 
   .navLogoMark {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 48px;
-    height: 48px;
-    transform: translate(-50%, -50%);
+    position: static;
+    transform: none;
+    width: 50px;
+    height: 50px;
   }
 
   .navBrandText {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     margin-left: 0;
+    display: flex;
+    align-items: center;
   }
 
   .mx-nav {
-    font-size: 12px;
-    letter-spacing: 2px;
-    padding-left: 2px;
+    font-size: 18px;
+    letter-spacing: 4px;
+    padding-left: 4px;
   }
 
   .navRight {
@@ -536,11 +540,288 @@
 
   .svcTierView {
     min-height: 0;
+    align-items: stretch;
+  }
+
+  .svcBackBtn,
+  .svcBackBtnInline {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    align-self: flex-start;
+    margin: 0 0 18px;
+    z-index: 2;
+  }
+
+  .svcBackBtn:hover,
+  .svcBackBtnInline:hover {
+    transform: none;
   }
 
   .svcTierGrid,
   .svcTierTrack {
     gap: 14px;
+  }
+
+  .svcTierGridMobile {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 0;
+    justify-items: center;
+  }
+
+  .svcMobileTier {
+    width: min(100%, 360px);
+    background: var(--black-3);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .svcMobileTier::before {
+    content: '';
+    position: absolute;
+    inset: -150%;
+    background: conic-gradient(from 0deg, transparent 0%, transparent 20%, rgba(255, 215, 0, 0.55) 25%, rgba(255, 215, 0, 0.55) 35%, transparent 40%, transparent 70%, rgba(255, 215, 0, 0.45) 75%, rgba(255, 215, 0, 0.45) 85%, transparent 90%, transparent 100%);
+    animation: rotateLaser 5s linear infinite;
+    z-index: 0;
+    opacity: 0.26;
+    filter: blur(8px);
+  }
+
+  .svcMobileTierFire::before {
+    background: conic-gradient(from 0deg, transparent 0%, transparent 18%, #ff6a00 24%, #ff9a24 31%, transparent 38%, transparent 64%, #d84c0c 70%, #ff7a18 78%, transparent 84%, transparent 100%);
+  }
+
+  .svcMobileTierInner {
+    position: absolute;
+    inset: 2px;
+    background: var(--black-3);
+    z-index: 1;
+  }
+
+  .svcMobileTier > *:not(.svcMobileTierInner) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .svcMobileTierHead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .svcMobileTierHole {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #060606;
+    border: 1.5px solid rgba(212, 168, 67, 0.5);
+    margin-bottom: -1px;
+    z-index: 3;
+  }
+
+  .svcMobileTierPlate {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+    background: linear-gradient(160deg, #141418 0%, #1c1c22 18%, #222228 32%, #161618 50%, #1e1e24 65%, #141418 82%, #1a1a20 100%);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .svcMobileTierPremium .svcMobileTierPlate {
+    background: linear-gradient(160deg, #1a1508 0%, #1e1a09 18%, #2a210d 32%, #1c1708 50%, #241e0a 65%, #1a1508 82%, #201b09 100%);
+  }
+
+  .svcMobileTierFire .svcMobileTierPlate {
+    background: linear-gradient(160deg, #110601 0%, #1a0a02 18%, #220d03 34%, #130702 52%, #1e0c03 70%, #110601 100%);
+  }
+
+  .svcMobileTierScan {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255, 255, 255, 0.012) 3px, rgba(255, 255, 255, 0.012) 4px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .svcMobileTierNotchFill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: #060606;
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    z-index: 4;
+  }
+
+  .svcMobileTierNotchBorder {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-top: 15px solid rgba(212, 168, 67, 0.28);
+    border-left: 15px solid transparent;
+    z-index: 5;
+  }
+
+  .svcMobileTierPlateContent {
+    position: relative;
+    z-index: 6;
+    padding: 12px 13px 14px;
+  }
+
+  .svcMobileTierId {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(180, 160, 100, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .svcMobileTierId::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(180, 160, 100, 0.22), transparent);
+  }
+
+  .svcMobileTierBadge {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 2px 7px;
+    border: 1px solid rgba(212, 168, 67, 0.32);
+    background: rgba(212, 168, 67, 0.12);
+    color: #d4a843;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .svcMobileTierFire .svcMobileTierBadge {
+    border-color: rgba(255, 110, 20, 0.36);
+    background: rgba(255, 100, 0, 0.1);
+    color: #e06020;
+  }
+
+  .svcMobileTierPrice {
+    font-family: var(--ff-display);
+    font-size: 23px;
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .svcMobileTierName {
+    font-family: var(--ff-display);
+    font-size: 17px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .svcMobileTierDesc {
+    font-family: var(--ff-serif);
+    font-size: 12px;
+    line-height: 1.35;
+    color: rgba(232, 232, 232, 0.66);
+  }
+
+  .svcMobileTierActions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .svcMobileTierDetails {
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .svcMobileTierDetails summary {
+    min-height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .svcMobileTierDetails summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .svcMobileTierDetails[open] summary svg {
+    transform: rotate(90deg);
+  }
+
+  .svcMobileTierFeatureWrap {
+    border-top: 1px solid rgba(255, 215, 0, 0.1);
+    padding: 8px 12px 10px;
+  }
+
+  .svcMobileTierInherit {
+    margin-bottom: 6px;
+    padding: 7px 9px;
+    background: rgba(212, 168, 67, 0.05);
+    color: rgba(212, 168, 67, 0.72);
+    font-size: 9px;
+    line-height: 1.35;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .svcMobileTierFeatures {
+    display: grid;
+    gap: 7px;
+    list-style: none;
+  }
+
+  .svcMobileTierFeatures li {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    gap: 9px;
+    align-items: start;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.38;
+  }
+
+  .svcMobileTierBuy {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid rgba(255, 215, 0, 0.24);
+    background: rgba(255, 215, 0, 0.06);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 800;
   }
 
   .svcTier,
