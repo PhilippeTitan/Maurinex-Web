@@ -1238,17 +1238,16 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
       <div className="navRight">
         <LangSwitcher />
         <HudButton href="#services" label={t('nav.services')} className="hudBtnNav hudBtnHero" onClick={(e) => handleNav(e, '#services')} />
+        <button
+          className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+          type="button"
+          aria-expanded={open}
+        >
+          <span /><span /><span />
+        </button>
       </div>
-
-      <button
-        className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
-        onClick={() => setOpen(!open)}
-        aria-label="Toggle menu"
-        type="button"
-        aria-expanded={open}
-      >
-        <span /><span /><span />
-      </button>
 
       {open && (
         <div className="navMobile" role="dialog" aria-modal="true" aria-label="Mobile menu">

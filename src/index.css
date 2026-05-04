@@ -126,7 +126,6 @@ strong { font-weight: 600; color: var(--gold); }
   flex-direction: column;
   gap: 5px;
   padding: 4px;
-  margin-left: auto;
   cursor: pointer;
 }
 .navBurger span {
