@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px;
+  padding: 7px;
   border: 1px solid rgba(255, 215, 0, 0.18);
   background: rgba(8, 8, 8, 0.92);
   -webkit-backdrop-filter: blur(10px);
@@ -23,22 +23,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   color: rgba(255, 255, 255, 0.72);
-  padding: 8px 4px;
-  border-radius: 12px;
+  padding: 7px 3px;
+  border-radius: 11px;
   border: 1px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .mobile-nav-item svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .mobile-nav-item span {
-  font-size: 9px;
-  letter-spacing: 0.05em;
+  font-size: 8px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
 }

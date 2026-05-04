@@ -79,6 +79,47 @@
     color: var(--white-dim);
   }
 
+  .mobileServicesPage {
+    min-height: 100vh;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    background:
+      linear-gradient(180deg, rgba(255,215,0,0.035), transparent 260px),
+      var(--black-2);
+    color: var(--white-dim);
+  }
+
+  .mobileServicesShell {
+    width: min(100%, 430px);
+    margin: 0 auto;
+    padding: 86px 18px 0;
+  }
+
+  .mobileServicesHeader {
+    margin-bottom: 22px;
+  }
+
+  .mobileServicesHeader .sectionTitle {
+    font-size: 32px;
+  }
+
+  .mobileServicesGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mobileServicesCard {
+    width: 100%;
+    height: 330px;
+    flex: none;
+  }
+
+  .mobileServicesTiers {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .mobileAboutShell {
     width: min(100%, 430px);
     margin: 0 auto;
@@ -1213,6 +1254,10 @@
   }
 
   .svcTrack {
+    grid-template-columns: 1fr;
+  }
+
+  .mobileServicesGrid {
     grid-template-columns: 1fr;
   }
 
