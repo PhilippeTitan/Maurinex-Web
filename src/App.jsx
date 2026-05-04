@@ -1363,7 +1363,7 @@ function HomeView({ setPath }) {
           pointerEvents: !isMobile && heroScroll > 0.8 ? 'none' : 'auto',
         }}
       >
-        <HeroBackground />
+        {!isMobile && <HeroBackground />}
         <div className="heroPattern" aria-hidden="true" />
         <div className="heroGlow" aria-hidden="true" />
 

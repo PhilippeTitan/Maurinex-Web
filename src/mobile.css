@@ -53,6 +53,12 @@
     opacity: 0.18;
   }
 
+  .heroBg,
+  .heroThreeMount,
+  .heroCanvas {
+    display: none;
+  }
+
   .heroGlow {
     width: 360px;
     height: 220px;
