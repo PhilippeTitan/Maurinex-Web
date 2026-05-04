@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { LangProvider, useLang, useT } from './i18n';
 import WorkPage from './WorkPage';
 import ContactPage from './ContactPage';
@@ -1201,10 +1202,10 @@ function ServicesPortal() {
 // ─── LANG SWITCHER ────────────────────────────────────────────────────────────
 
 const LANGS = [
-  { code: 'en', label: 'EN' },
-  { code: 'fr', label: 'FR' },
-  { code: 'es', label: 'ES' },
-  { code: 'ht', label: 'HT' },
+  { code: 'en', label: 'EN', name: 'English', region: 'United States' },
+  { code: 'fr', label: 'FR', name: 'Français', region: 'France' },
+  { code: 'es', label: 'ES', name: 'Español', region: 'España' },
+  { code: 'ht', label: 'HT', name: 'Kreyòl', region: 'Ayiti' },
 ];
 
 function LangSwitcher() {
@@ -1234,7 +1235,7 @@ function LangSwitcher() {
           <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
-      {open && (
+      {open && createPortal((
         <div className="langDropdown" role="listbox" aria-label="Language selection">
           {LANGS.map(l => (
             <button
@@ -1249,16 +1250,82 @@ function LangSwitcher() {
             </button>
           ))}
         </div>
-      )}
+      ), document.body)}
+    </div>
+  );
+}
+
+function MobileLangPanel({ onDone }) {
+  const { lang, setLang } = useLang();
+
+  return (
+    <div className="navMobileLangPanel" role="listbox" aria-label="Language selection">
+      <div className="navMobileLangEyebrow">Language</div>
+      <div className="navMobileLangGrid">
+        {LANGS.map((l) => (
+          <button
+            key={l.code}
+            type="button"
+            role="option"
+            aria-selected={l.code === lang}
+            className={`navMobileLangCard navMobileLangCard-${l.code} ${l.code === lang ? 'navMobileLangCardActive' : ''}`}
+            onClick={() => { setLang(l.code); onDone?.(); }}
+          >
+            <span className="navMobileLangShade" aria-hidden="true" />
+            <span className="navMobileLangCode">{l.label}</span>
+            <span className="navMobileLangName">{l.name}</span>
+            <span className="navMobileLangRegion">{l.region}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
 
 // ─── NAVBAR ───────────────────────────────────────────────────────────────────
 
+function FloatingLangSwitcher() {
+  const { lang, setLang } = useLang();
+  const [open, setOpen] = useState(false);
+  const current = LANGS.find(l => l.code === lang) || LANGS[0];
+
+  return (
+    <div className={`floatingLang ${open ? 'floatingLangOpen' : ''}`} aria-label="Language switcher">
+      <div className="floatingLangOptions" aria-hidden={!open}>
+        {LANGS.filter(l => l.code !== lang).map((l, i) => (
+          <button
+            key={l.code}
+            type="button"
+            className={`floatingLangBall floatingLangFlag floatingLangFlag-${l.code}`}
+            style={{ '--i': i }}
+            onClick={() => { setLang(l.code); setOpen(false); }}
+            aria-label={`Switch language to ${l.name}`}
+          />
+        ))}
+      </div>
+      <button
+        type="button"
+        className={`floatingLangBall floatingLangMain floatingLangFlag floatingLangFlag-${current.code}`}
+        onClick={() => setOpen(o => !o)}
+        aria-label="Open language switcher"
+        aria-expanded={open}
+      />
+    </div>
+  );
+}
+
 export const Navbar = ({ scrolled, context = 'home' }) => {
   const [open, setOpen] = useState(false);
   const t = useT();
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
 
   const scrollToServicesCentered = () => {
     const target = document.querySelector('.svcCarousel') || document.getElementById('services');
@@ -1306,7 +1373,7 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
   ];
 
   return (
-    <nav className={`navbar ${scrolled ? 'navScrolled' : ''}`} aria-label="Primary navigation">
+    <nav className={`navbar ${scrolled ? 'navScrolled' : ''} ${open ? 'navMenuOpen' : ''}`} aria-label="Primary navigation">
       <a className="navBrand" href="/" aria-label="Maurinex Home">
         <img src="/assets/img/logo.png" className="navLogoMark" alt="Maurinex Logo" />
         <span className="navBrandText" aria-label="Maurinex"><MetallicWordmark size="nav" /></span>
@@ -1319,7 +1386,6 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
       </div>
 
       <div className="navRight">
-        <LangSwitcher />
         <HudButton href="#services" label={t('nav.services')} className="hudBtnNav hudBtnHero" onClick={(e) => handleNav(e, '#services')} />
         <button
           className={`navBurger ${open ? 'navBurgerOpen' : ''}`}
@@ -1333,12 +1399,9 @@ export const Navbar = ({ scrolled, context = 'home' }) => {
       </div>
 
       {open && (
-        <div className="navMobile" role="dialog" aria-modal="true" aria-label="Mobile menu">
+        <div className="navMobile navMobilePortal" role="dialog" aria-modal="true" aria-label="Mobile menu">
           <button className="navMobileClose" onClick={() => setOpen(false)} type="button" aria-label="Close menu">✕</button>
-          {navLinks.map(l => (
-            <a key={l.href} href={l.href} className="navMobileLink" onClick={(e) => handleNav(e, l.href)}>{t(l.labelKey)}</a>
-          ))}
-          <HudButton href="#contact" label={t('nav.cta')} className="hudBtnMobileNav" onClick={(e) => handleNav(e, '#contact')} />
+          <MobileLangPanel onDone={() => setOpen(false)} />
         </div>
       )}
     </nav>
@@ -1394,6 +1457,7 @@ function AppInner({ path, setPath }) {
         <RouteView path={renderedPath} setPath={setPath} />
       </div>
       {isMobile && <MobileNav path={path} setPath={setPath} />}
+      {!isMobile && <FloatingLangSwitcher />}
     </>
   );
 }

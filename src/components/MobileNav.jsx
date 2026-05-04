@@ -69,9 +69,9 @@ export default function MobileNav({ path, setPath }) {
   };
 
   const items = [
-    { id: 'home', label: 'Home', target: '/', icon: <HomeIcon />, active: path === '/' },
-    { id: 'services', label: t('nav.services'), target: '/services', icon: <ServicesIcon />, active: path === '/services' },
     { id: 'work', label: t('nav.work'), target: '/work', icon: <WorkIcon />, active: path === '/work' },
+    { id: 'services', label: t('nav.services'), target: '/services', icon: <ServicesIcon />, active: path === '/services' },
+    { id: 'home', label: 'Home', target: '/', icon: <HomeIcon />, active: path === '/' },
     { id: 'contact', label: t('nav.contact'), target: '/contact', icon: <ContactIcon />, active: path === '/contact' },
     { id: 'about', label: 'About', target: '/about', icon: <AboutIcon />, active: path === '/about' },
   ];
