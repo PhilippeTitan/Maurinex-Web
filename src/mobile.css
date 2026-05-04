@@ -81,27 +81,33 @@
   }
 
   .heroTagline {
-    width: min(100%, 340px);
-    flex-wrap: wrap;
-    gap: 10px;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 6px;
     margin-top: 0;
     letter-spacing: 0;
+    overflow: visible;
   }
 
   .heroTagWord {
-    min-width: 104px;
-    padding: 7px 13px;
-    font-size: 13px;
-    letter-spacing: 3px;
+    min-width: 0;
+    padding: 6px 9px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    white-space: nowrap;
   }
 
   .heroTagDot {
-    width: 7px;
-    height: 7px;
+    width: 5px;
+    height: 5px;
   }
 
   .heroActions {
+    position: absolute;
+    top: calc(100% + 66px);
+    left: 50%;
     margin-top: 0;
+    transform: translateX(-50%);
   }
 
   .hudBtnHero {
@@ -709,13 +715,13 @@
   }
 
   .heroTagline {
-    width: 280px;
+    gap: 4px;
   }
 
   .heroTagWord {
-    min-width: 92px;
-    font-size: 12px;
-    letter-spacing: 2px;
+    padding: 5px 7px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
   }
 
   .svcTrack {
