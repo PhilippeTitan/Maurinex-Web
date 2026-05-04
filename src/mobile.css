@@ -148,9 +148,7 @@
     padding: 16px 8px;
   }
 
-  .howGrid,
-  .pay-wrap,
-  .howpay-steps {
+  .howGrid {
     grid-template-columns: 1fr;
   }
 
@@ -268,25 +266,163 @@
     border-radius: 18px;
   }
 
+  .pay-section-label {
+    margin-bottom: 14px;
+  }
+
+  .pay-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pay-card {
+    min-width: 0;
+    padding: 18px 14px 16px;
+    border-radius: 14px;
+  }
+
+  .pay-top {
+    gap: 6px;
+  }
+
+  .pay-badge {
+    font-size: 8px;
+    padding: 3px 7px;
+    letter-spacing: 0.08em;
+  }
+
   .pay-num {
-    font-size: 30px;
+    font-size: 23px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .pay-sub {
+    font-size: 10px;
+    line-height: 1.35;
   }
 
   .howpay {
     margin-top: 52px;
   }
 
-  .howpay-step {
-    padding: 32px 24px;
+  .howpay-title {
+    margin-bottom: 24px;
+    letter-spacing: 0.28em;
   }
 
-  .ctaPortalGrid,
+  .howpay-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .howpay-step {
+    min-height: 210px;
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .howpay-step:nth-child(3) {
+    grid-column: 1 / -1;
+    min-height: 185px;
+  }
+
+  .howpay-badge {
+    width: 70px;
+    height: 70px;
+    padding: 9px 9px 0 0;
+  }
+
+  .howpay-phase {
+    font-size: 8px;
+  }
+
+  .howpay-n {
+    font-size: 28px;
+  }
+
+  .howpay-icon-wrap {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+  }
+
+  .howpay-k {
+    font-size: 16px;
+    line-height: 1.05;
+    margin-bottom: 9px;
+  }
+
+  .howpay-v {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .ctaPortalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
   .ctaSocialRow {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .ctaCard {
-    min-height: 320px;
+    min-height: 250px;
+  }
+
+  .ctaCardInner {
+    padding: 22px 14px;
+  }
+
+  .ctaCardIcon {
+    margin-bottom: 14px;
+  }
+
+  .ctaCardChannel {
+    font-size: 8px;
+    letter-spacing: 0.26em;
+  }
+
+  .ctaCardTitle {
+    font-size: 19px;
+    letter-spacing: 1.4px;
+  }
+
+  .ctaCardDesc {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+
+  .ctaCardPrompt {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+
+  .ctaPortalDivider {
+    margin: 20px 0 18px;
+  }
+
+  .ctaSocialCard {
+    min-width: 0;
+    padding: 14px 10px;
+  }
+
+  .ctaSocialCard:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ctaSocialName {
+    letter-spacing: 0.2em;
+  }
+
+  .ctaSocialHandle {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .workSection .sectionInner {
@@ -312,9 +448,14 @@
     min-height: 0;
   }
 
-  .workCard:nth-child(3) {
+  .workCard:nth-child(2) {
+    order: 3;
     grid-column: 1 / -1;
     height: 220px;
+  }
+
+  .workCard:nth-child(3) {
+    order: 2;
   }
 
   .workCardImg {
@@ -329,9 +470,14 @@
     background-size: 68%;
   }
 
-  .workCard:nth-child(3) .workCardImg {
-    background-size: 42%;
-    background-position: 78% center;
+  .workCard:nth-child(2) .workCardImgMaurair {
+    background-image: url('./assets/img/services/MaurAIR-work.webp');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .workCard:nth-child(2) .workCardImg {
+    opacity: 0.82;
   }
 
   .workCardInfo {
@@ -339,7 +485,7 @@
     background: linear-gradient(to top, rgba(6, 6, 6, 0.98) 0%, rgba(6, 6, 6, 0.72) 58%, transparent 100%);
   }
 
-  .workCard:nth-child(3) .workCardInfo {
+  .workCard:nth-child(2) .workCardInfo {
     max-width: 58%;
     height: 100%;
     display: flex;
@@ -432,6 +578,26 @@
 
   .svcCard {
     height: 360px;
+  }
+
+  .pay-wrap,
+  .howpay-steps,
+  .ctaPortalGrid,
+  .ctaSocialRow {
+    grid-template-columns: 1fr;
+  }
+
+  .howpay-step:nth-child(3),
+  .ctaSocialCard:first-child {
+    grid-column: auto;
+  }
+
+  .pay-num {
+    font-size: 28px;
+  }
+
+  .ctaCard {
+    min-height: 230px;
   }
 }
 
