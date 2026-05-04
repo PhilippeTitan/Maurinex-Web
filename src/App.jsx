@@ -4,6 +4,7 @@ import WorkPage from './WorkPage';
 import ContactPage from './ContactPage';
 import PrivacyPage from './PrivacyPage';
 import TermsPage from './TermsPage';
+import MobileAboutPage from './MobileAboutPage';
 import MobileNav from './components/MobileNav';
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -1282,6 +1283,7 @@ export default function App() {
 }
 
 function RouteView({ path, setPath }) {
+  if (path === '/about') return <MobileAboutPage setPath={setPath} />;
   if (path === '/work') return <WorkPage setPath={setPath} />;
   if (path === '/contact') return <ContactPage setPath={setPath} />;
   if (path === '/legal/privacy') return <PrivacyPage setPath={setPath} />;

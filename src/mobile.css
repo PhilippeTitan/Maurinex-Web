@@ -39,6 +39,149 @@
     width: 20px;
   }
 
+  .mobileAboutPage {
+    min-height: 100vh;
+    padding-bottom: calc(98px + env(safe-area-inset-bottom));
+    background:
+      linear-gradient(180deg, rgba(255,215,0,0.035), transparent 240px),
+      var(--black);
+    color: var(--white-dim);
+  }
+
+  .mobileAboutShell {
+    width: min(100%, 430px);
+    margin: 0 auto;
+    padding: 86px 18px 0;
+  }
+
+  .mobileAboutHero {
+    display: grid;
+    gap: 18px;
+  }
+
+  .mobileAboutPortrait {
+    position: relative;
+    width: min(72vw, 250px);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.22);
+    background: var(--black-3);
+  }
+
+  .mobileAboutPortrait::before {
+    content: '';
+    position: absolute;
+    inset: -120%;
+    background: conic-gradient(from 0deg, transparent 0%, transparent 24%, rgba(255,215,0,0.7) 32%, transparent 40%, transparent 72%, rgba(255,215,0,0.45) 80%, transparent 88%);
+    animation: rotateLaser 6s linear infinite;
+    filter: blur(8px);
+    opacity: 0.35;
+  }
+
+  .mobileAboutPortrait img {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .mobileAboutPortraitShade {
+    position: absolute;
+    inset: 2px;
+    background: linear-gradient(180deg, transparent 50%, rgba(6,6,6,0.78));
+    pointer-events: none;
+  }
+
+  .mobileAboutIntro {
+    text-align: center;
+  }
+
+  .mobileAboutIntro h1 {
+    font-family: var(--ff-display);
+    font-size: 31px;
+    line-height: 1.02;
+    letter-spacing: 1.2px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .mobileAboutRole {
+    margin-top: 10px;
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gold-mid);
+  }
+
+  .mobileAboutCopy {
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .mobileAboutCopy p {
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    line-height: 1.58;
+    color: rgba(232,232,232,0.78);
+  }
+
+  .mobileAboutLead {
+    margin-bottom: 12px;
+    color: var(--white) !important;
+    font-size: 17px !important;
+  }
+
+  .mobileAboutStats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .mobileAboutStat {
+    min-width: 0;
+    padding: 13px 7px;
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    background: var(--black-3);
+    text-align: center;
+  }
+
+  .mobileAboutStat span {
+    display: block;
+    font-family: var(--ff-display);
+    font-size: 23px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .mobileAboutStat small {
+    display: block;
+    margin-top: 7px;
+    font-size: 8px;
+    line-height: 1.2;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--white-faint);
+  }
+
+  .mobileAboutCta {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 215, 0, 0.28);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    background: rgba(255, 215, 0, 0.045);
+  }
+
   .hero {
     position: relative;
     height: min(760px, calc(100svh - 16px));
@@ -150,12 +293,12 @@
 
   .aboutInner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 22px;
   }
 
   .aboutLeft {
     display: block;
-    width: min(100%, 320px);
+    width: min(100%, 250px);
     margin: 0 auto;
     order: 1;
   }
@@ -167,31 +310,57 @@
   }
 
   .aboutCard {
-    height: 430px;
+    height: 334px;
   }
 
   .aboutFrameMeta {
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 8px;
+  }
+
+  .aboutFrameMeta span {
+    font-size: 8px;
+    letter-spacing: 1.4px;
   }
 
   .aboutTitle {
     max-width: 100%;
+    font-size: 30px;
   }
 
   .aboutBioBlock {
-    margin-top: 22px;
+    margin-top: 16px;
+  }
+
+  .aboutBioLead {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .aboutBody {
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .aboutStats {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-top: 24px;
+    margin-top: 18px;
   }
 
   .aboutStat {
-    padding: 16px 8px;
+    padding: 12px 6px;
+  }
+
+  .aboutStatNum {
+    font-size: 24px;
+  }
+
+  .aboutStatLabel {
+    font-size: 8px;
+    letter-spacing: 1.4px;
   }
 
   .howTimeline {
