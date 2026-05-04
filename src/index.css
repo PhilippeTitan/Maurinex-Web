@@ -2638,16 +2638,6 @@ strong { font-weight: 600; color: var(--gold); }
   color: var(--white-faint);
 }
 
-@media (max-width: 640px) {
-  .ctaFormRow { grid-template-columns: 1fr; }
-  .ctaSendRow { grid-template-columns: 1fr; }
-  .socialPortalGrid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 420px) {
-  .socialPortalGrid { grid-template-columns: 1fr; }
-}
-
 /* ─── FOOTER ─────────────────────────────────────────────────────────────────── */
 .footer {
   background: var(--black);
@@ -2696,16 +2686,6 @@ strong { font-weight: 600; color: var(--gold); }
   .howGrid { grid-template-columns: repeat(2, 1fr); }
   .howTimelineTrack { display: none; }
   .aboutInner { grid-template-columns: 200px 1fr; gap: 36px; }
-}
-
-@media (max-width: 768px) {
-  .navLinks, .hudBtnNav { display: none; }
-  .navBurger { display: flex; }
-  .aboutInner { grid-template-columns: 1fr; }
-  .aboutLeft { display: none; }
-  .howGrid { grid-template-columns: 1fr; }
-  .footerInner { grid-template-columns: 1fr; gap: 32px; }
-  .app { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
 /* ─── SCROLLBAR ──────────────────────────────────────────────────────────────── */
@@ -3104,9 +3084,6 @@ strong { font-weight: 600; color: var(--gold); }
   line-height: 1.75;
 }
 
-@media (max-width: 768px) {
-  .pay-wrap, .howpay-steps { grid-template-columns: 1fr; }
-}
 .contactPage { padding: 120px 24px; max-width: 800px; margin: 0 auto; text-align: center; }
 .contactForm { display: flex; flex-direction: column; gap: 16px; margin: 48px auto; max-width: 400px; }
 .contactForm input { padding: 16px; background: var(--black-3); border: 1px solid var(--black-5); color: var(--white); border-radius: var(--radius); font-family: var(--ff-ui); }

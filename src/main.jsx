@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
+import './mobile.css'
 
 // Skeleton loading (Youtube-style): keep layout stable while fonts/assets are still loading
 document.documentElement.classList.add('mxLoading');

@@ -1,0 +1,52 @@
+/* Mobile layout system. Keep phone-specific arrangement here so desktop CSS stays stable. */
+
+@media (max-width: 768px) {
+  .app {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .navLinks,
+  .hudBtnNav {
+    display: none;
+  }
+
+  .navBurger {
+    display: flex;
+  }
+
+  .aboutInner {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutLeft {
+    display: none;
+  }
+
+  .howGrid,
+  .pay-wrap,
+  .howpay-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .footerInner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ctaFormRow,
+  .ctaSendRow {
+    grid-template-columns: 1fr;
+  }
+
+  .socialPortalGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .socialPortalGrid {
+    grid-template-columns: 1fr;
+  }
+}
