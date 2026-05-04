@@ -5,6 +5,94 @@
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
 
+  .hero {
+    position: relative;
+    height: min(760px, calc(100svh - 16px));
+    min-height: 560px;
+    align-items: center;
+    padding: 86px 18px 104px;
+    will-change: auto;
+  }
+
+  .heroPattern {
+    background-size: 34px 34px;
+    opacity: 0.18;
+  }
+
+  .heroGlow {
+    width: 360px;
+    height: 220px;
+    bottom: 36px;
+    opacity: 0.9;
+  }
+
+  .heroContent {
+    width: 100%;
+    gap: 24px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: -4px;
+  }
+
+  .heroTitle {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .h1-brand.metallic-wordmark {
+    font-size: 42px;
+    letter-spacing: 9px;
+    padding-left: 9px;
+  }
+
+  .heroTagline {
+    width: min(100%, 340px);
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0;
+    letter-spacing: 0;
+  }
+
+  .heroTagWord {
+    min-width: 104px;
+    padding: 7px 13px;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .heroTagDot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .heroActions {
+    margin-top: 0;
+  }
+
+  .hudBtnHero {
+    padding: 12px 22px;
+  }
+
+  .scrollHint,
+  .scrollTopBtn {
+    display: none;
+  }
+
+  .section {
+    padding: 64px 18px;
+  }
+
+  .sectionKicker {
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+  }
+
+  .sectionTitle {
+    font-size: 34px;
+    line-height: 1.03;
+  }
+
   .navLinks,
   .hudBtnNav {
     display: none;
@@ -16,10 +104,48 @@
 
   .aboutInner {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .aboutLeft {
-    display: none;
+    display: block;
+    width: min(100%, 320px);
+    margin: 0 auto;
+    order: 1;
+  }
+
+  .aboutRight {
+    order: 2;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .aboutCard {
+    height: 430px;
+  }
+
+  .aboutFrameMeta {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .aboutTitle {
+    max-width: 100%;
+  }
+
+  .aboutBioBlock {
+    margin-top: 22px;
+  }
+
+  .aboutStats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .aboutStat {
+    padding: 16px 8px;
   }
 
   .howGrid,
@@ -28,9 +154,247 @@
     grid-template-columns: 1fr;
   }
 
+  .howTimeline {
+    margin-top: 28px;
+  }
+
+  .howCard {
+    min-height: 0;
+    padding: 28px 18px;
+  }
+
+  .servicesSection {
+    overflow: hidden;
+  }
+
+  .svcHeader {
+    margin-bottom: 28px;
+  }
+
+  .svcCarousel {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .svcTrack {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 0 38px;
+    animation: none;
+    cursor: default;
+  }
+
+  .svcTrack .svcCard:nth-child(n+5) {
+    display: none;
+  }
+
+  .svcCard {
+    width: 100%;
+    height: 330px;
+    flex: none;
+  }
+
+  .svcCardChainHole {
+    width: 9px;
+    height: 9px;
+  }
+
+  .svcCardPlate {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .svcCardPlateContent {
+    padding: 12px 12px 14px;
+  }
+
+  .svcCardID {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    margin-bottom: 8px;
+  }
+
+  .svcCardTitle {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  .svcCardTag {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .svcCardPrompt {
+    opacity: 1;
+    transform: none;
+    padding: 10px 12px;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+  }
+
+  .svcCardTierBar {
+    height: 30px;
+  }
+
+  .svcCardTierCount {
+    font-size: 18px;
+  }
+
+  .svcCardTierLabel {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .svcTierView {
+    min-height: 0;
+  }
+
+  .svcTierGrid,
+  .svcTierTrack {
+    gap: 14px;
+  }
+
+  .svcTier,
+  .fcard {
+    flex-basis: min(88vw, 320px);
+    width: min(88vw, 320px);
+  }
+
+  .pay-section {
+    margin-top: 28px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .pay-num {
+    font-size: 30px;
+  }
+
+  .howpay {
+    margin-top: 52px;
+  }
+
+  .howpay-step {
+    padding: 32px 24px;
+  }
+
+  .ctaPortalGrid,
+  .ctaSocialRow {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaCard {
+    min-height: 320px;
+  }
+
+  .workSection .sectionInner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workTeaser {
+    margin-top: 12px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .workPortalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .workCard {
+    height: 260px;
+    min-height: 0;
+  }
+
+  .workCard:nth-child(3) {
+    grid-column: 1 / -1;
+    height: 220px;
+  }
+
+  .workCardImg {
+    inset: 2px;
+    background-size: 70%;
+    opacity: 0.9;
+  }
+
+  .workCardImgMaurair,
+  .workCardImgMccee,
+  .workCardImgMauricelle {
+    background-size: 68%;
+  }
+
+  .workCard:nth-child(3) .workCardImg {
+    background-size: 42%;
+    background-position: 78% center;
+  }
+
+  .workCardInfo {
+    padding: 18px 14px;
+    background: linear-gradient(to top, rgba(6, 6, 6, 0.98) 0%, rgba(6, 6, 6, 0.72) 58%, transparent 100%);
+  }
+
+  .workCard:nth-child(3) .workCardInfo {
+    max-width: 58%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(90deg, rgba(6, 6, 6, 0.98) 0%, rgba(6, 6, 6, 0.86) 64%, transparent 100%);
+  }
+
+  .workCardTitle {
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+
+  .workCardTitle::after {
+    width: 22px;
+    margin-top: 8px;
+  }
+
+  .workCardTag {
+    font-size: 12px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .workCardPrompt {
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+  }
+
+  .workCardContent,
+  .ctaCardContent {
+    transform: none;
+  }
+
+  .workCardPrompt,
+  .ctaCardPrompt {
+    opacity: 1;
+    transform: none;
+  }
+
+  .workViewAll {
+    width: 100%;
+    padding: 13px 16px;
+    letter-spacing: 0.24em;
+  }
+
   .footerInner {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .footer {
+    padding: 48px 18px 112px;
   }
 }
 
@@ -42,6 +406,32 @@
 
   .socialPortalGrid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .h1-brand.metallic-wordmark {
+    font-size: 34px;
+    letter-spacing: 7px;
+    padding-left: 7px;
+  }
+
+  .heroTagline {
+    width: 280px;
+  }
+
+  .heroTagWord {
+    min-width: 92px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .svcTrack {
+    grid-template-columns: 1fr;
+  }
+
+  .svcCard {
+    height: 360px;
   }
 }
 

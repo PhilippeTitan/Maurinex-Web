@@ -1321,6 +1321,7 @@ function HomeView({ setPath }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollFade, setScrollFade] = useState(false);
   const heroRef = useRef(null);
+  const isMobile = useIsMobile();
   const t = useT();
 
   useEffect(() => {
@@ -1356,10 +1357,10 @@ function HomeView({ setPath }) {
         aria-label="Hero"
         ref={heroRef}
         style={{
-          filter: `blur(${heroScroll * 12}px)`,
-          opacity: 1 - heroScroll * 0.85,
-          transform: `scale(${1 - heroScroll * 0.04})`,
-          pointerEvents: heroScroll > 0.8 ? 'none' : 'auto',
+          filter: isMobile ? 'none' : `blur(${heroScroll * 12}px)`,
+          opacity: isMobile ? 1 : 1 - heroScroll * 0.85,
+          transform: isMobile ? 'none' : `scale(${1 - heroScroll * 0.04})`,
+          pointerEvents: !isMobile && heroScroll > 0.8 ? 'none' : 'auto',
         }}
       >
         <HeroBackground />
