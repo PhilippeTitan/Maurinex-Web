@@ -71,12 +71,6 @@ strong { font-weight: 600; color: var(--gold); }
   border-bottom: 1px solid transparent;
 }
 
-@media (min-width: 769px) {
-  .navbar {
-    position: relative;
-  }
-}
-
 .navMenuOpen {
   z-index: 1200;
 }
@@ -97,25 +91,10 @@ strong { font-weight: 600; color: var(--gold); }
   flex-shrink: 0;
 }
 
-@media (min-width: 769px) {
-  .navBrand {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-  }
-}
-
 .navLogoMark {
   width: 54px;
   height: 54px;
   object-fit: contain;
-}
-
-@media (min-width: 769px) {
-  .navLogoMark {
-    display: none;
-  }
 }
 
 .navBrandText {
