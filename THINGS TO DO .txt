@@ -1,0 +1,7 @@
+Notes for Maurinex:
+
+Work on udpating and ensuring the translation logic transitions well without overlapping
+
+Remove one of the services buttons in the desktop header
+
+Compare the logic of Philippedezign and Maurinex to understand why Maurinex is heavier than Philippedezign
