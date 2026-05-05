@@ -51,16 +51,6 @@
     margin-left: auto;
   }
 
-  .navRight .langSwitcherBtn {
-    padding: 6px 7px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-  }
-
-  .navRight .langDropdown {
-    right: 0;
-  }
-
   .navBurger {
     gap: 4px;
     padding: 7px 4px;

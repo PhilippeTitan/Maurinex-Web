@@ -6,12 +6,11 @@ import MobileNav from './components/MobileNav';
 import MetallicWordmark from './components/MetallicWordmark.jsx';
 import HudButton from './components/HudButton.jsx';
 import HeroBackground from './components/HeroBackground.jsx';
-import ServicesPortal from './components/ServicesPortal.jsx';
 
 // Data
-import { SERVICES } from './data/services';
 
 // Lazy-loaded pages
+const ServicesPortal = lazy(() => import('./components/ServicesPortal.jsx'));
 const WorkPage = lazy(() => import('./WorkPage'));
 const ContactPage = lazy(() => import('./ContactPage'));
 const PrivacyPage = lazy(() => import('./PrivacyPage'));
@@ -92,39 +91,86 @@ function LazySvcCardImg({ image }) {
 // ─── LANG SWITCHER ────────────────────────────────────────────────────────────
 
 const LANGS = [
-  { code: 'en', label: 'EN' },
-  { code: 'fr', label: 'FR' },
-  { code: 'es', label: 'ES' },
-  { code: 'ht', label: 'HT' },
+  { code: 'en', label: 'EN', name: 'English', region: 'United States' },
+  { code: 'fr', label: 'FR', name: 'Francais', region: 'France' },
+  { code: 'es', label: 'ES', name: 'Espanol', region: 'Spain' },
+  { code: 'ht', label: 'HT', name: 'Kreyol', region: 'Haiti' },
 ];
 
-function LangSwitcher() {
+function MobileLangPanel({ onDone }) {
+  const { lang, setLang } = useLang();
+
+  return (
+    <div className="navMobileLangPanel">
+      <div className="navMobileLangEyebrow">Language</div>
+      <div className="navMobileLangGrid" role="listbox" aria-label="Choose language">
+        {LANGS.map((l) => (
+          <button
+            key={l.code}
+            className={`navMobileLangCard navMobileLangCard-${l.code} ${l.code === lang ? 'navMobileLangCardActive' : ''}`}
+            type="button"
+            role="option"
+            aria-selected={l.code === lang}
+            onClick={() => {
+              setLang(l.code);
+              onDone?.();
+            }}
+          >
+            <span className="navMobileLangCode">{l.label}</span>
+            <span className="navMobileLangName">{l.name}</span>
+            <span className="navMobileLangRegion">{l.region}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FloatingLangSwitcher() {
   const { lang, setLang } = useLang();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+
   useEffect(() => {
-    const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const handler = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
+
   const current = LANGS.find(l => l.code === lang) || LANGS[0];
+
   return (
-    <div className="langSwitcher" ref={ref}>
-      <button className="langSwitcherBtn" onClick={() => setOpen(o => !o)} type="button" aria-label="Switch language" aria-expanded={open}>
-        <span className="langSwitcherCurrent">{current.label}</span>
-        <svg className={`langSwitcherChevron ${open ? 'langSwitcherChevronOpen' : ''}`} width="10" height="10" viewBox="0 0 10 10" fill="none">
-          <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
+    <div className={`floatingLang ${open ? 'floatingLangOpen' : ''}`} ref={ref}>
+      <button
+        className={`floatingLangBall floatingLangMain floatingLangFlag-${current.code}`}
+        type="button"
+        aria-label="Switch language"
+        aria-expanded={open}
+        onClick={() => setOpen(o => !o)}
+      >
+        <span className="floatingLangLabel">{current.label}</span>
       </button>
-      {open && (
-        <div className="langDropdown" role="listbox">
-          {LANGS.map(l => (
-            <button key={l.code} className={`langOption ${l.code === lang ? 'langOptionActive' : ''}`} onClick={() => { setLang(l.code); setOpen(false); }} type="button" role="option" aria-selected={l.code === lang}>
-              {l.label}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="floatingLangOptions" role="listbox" aria-label="Choose language">
+        {LANGS.filter(l => l.code !== lang).map((l, i) => (
+          <button
+            key={l.code}
+            className={`floatingLangBall floatingLangFlag-${l.code}`}
+            style={{ '--i': i }}
+            type="button"
+            role="option"
+            aria-selected={false}
+            aria-label={l.name}
+            onClick={() => {
+              setLang(l.code);
+              setOpen(false);
+            }}
+          >
+            <span className="floatingLangLabel">{l.label}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -177,7 +223,6 @@ export const Navbar = ({ scrolled }) => {
         ))}
       </div>
       <div className="navRight">
-        <LangSwitcher />
         <HudButton href="#services" label={t('nav.services')} className="hudBtnNav" onClick={(e) => handleNav(e, '#services')} />
         <button className={`navBurger ${open ? 'navBurgerOpen' : ''}`} onClick={() => setOpen(!open)} type="button" aria-expanded={open} aria-label="Menu">
           <span /><span /><span />
@@ -186,10 +231,7 @@ export const Navbar = ({ scrolled }) => {
       {open && (
         <div className="navMobile">
           <button className="navMobileClose" onClick={() => setOpen(false)}>✕</button>
-          {navLinks.map(l => (
-            <a key={l.href} href={l.href} className="navMobileLink" onClick={(e) => handleNav(e, l.href)}>{t(l.labelKey)}</a>
-          ))}
-          <HudButton href="#contact" label={t('nav.cta')} className="hudBtnMobileNav" onClick={(e) => handleNav(e, '#contact')} />
+          <MobileLangPanel onDone={() => setOpen(false)} />
         </div>
       )}
     </nav>
@@ -246,6 +288,7 @@ function AppInner({ path, setPath }) {
         <RouteView path={renderedPath} setPath={setPath} />
       </div>
       {isMobile && <MobileNav path={path} setPath={setPath} />}
+      {!isMobile && <FloatingLangSwitcher />}
     </>
   );
 }
@@ -355,7 +398,11 @@ function HomeView({ setPath }) {
         </div>
       </section>
 
-      <ServicesPortal />
+      {!isMobile && (
+        <Suspense fallback={null}>
+          <ServicesPortal />
+        </Suspense>
+      )}
 
       <section className="section workSection" id="work">
         <div className="sectionInner">
