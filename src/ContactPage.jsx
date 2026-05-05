@@ -65,78 +65,39 @@ export default function ContactPage({ setPath }) {
   return (
     <div className="page contactPage">
       <Navbar scrolled={true} context="contact" />
-      <section className="section ctaSection" style={{ paddingTop: '160px' }}>
-        <div className="sectionInner ctaInner">
-          <button type="button" className="svcBackBtn svcBackBtnPage" onClick={handleBack} aria-label="Back">
-            {t('ui.back')}
-          </button>
+      <section className="section ctaSection" style={{ paddingTop: '80px', paddingBottom: '60px' }}>
+        <div className="sectionInner">
           <div className="sectionKicker">{t('contact.kicker')}</div>
-          <h2 className="sectionTitle ctaTitle">{t('contact.title')}</h2>
-          <p className="ctaBody">{t('contact.body')}</p>
+          <h2 className="sectionTitle">{t('contact.title')}</h2>
+          
           <div className="ctaCompose">
-            <div className="ctaFormRow">
-              <div className="ctaFieldWrap">
-                <label className="ctaLabel" htmlFor="cta-name">{t('contact.field.name')}</label>
-                <input id="cta-name" className="ctaInput" type="text" placeholder={t('contact.placeholder.name')} value={fields.name} onChange={set('name')} />
-              </div>
-              <div className="ctaFieldWrap">
-                <label className="ctaLabel" htmlFor="cta-email">{t('contact.field.email')}</label>
-                <input id="cta-email" className="ctaInput" type="email" placeholder={t('contact.placeholder.email')} value={fields.email} onChange={set('email')} />
-              </div>
-            </div>
-            <div className="ctaFieldWrap">
-              <label className="ctaLabel" htmlFor="cta-phone">{t('contact.field.phone')}</label>
-              <input id="cta-phone" className="ctaInput" type="tel" placeholder={t('contact.placeholder.phone')} value={fields.phone} onChange={set('phone')} />
-            </div>
-            <div className="ctaFieldWrap">
-              <label className="ctaLabel" htmlFor="cta-service">{t('contact.field.service')}</label>
-              <select id="cta-service" className="ctaInput ctaSelect" value={fields.service} onChange={set('service')}>
-                <option value="">{t('contact.service.placeholder')}</option>
-                <option value="web">{t('contact.service.web')}</option>
-                <option value="video">{t('contact.service.video')}</option>
-                <option value="stream">{t('contact.service.stream')}</option>
-                <option value="tech">{t('contact.service.tech')}</option>
-                <option value="other">{t('contact.service.other')}</option>
-              </select>
-            </div>
-            <div className="ctaFieldWrap">
-              <label className="ctaLabel" htmlFor="cta-message">{t('contact.field.message')}</label>
-              <textarea id="cta-message" className="ctaInput ctaTextarea" placeholder={t('contact.placeholder.message')} value={fields.message} onChange={set('message')} />
-            </div>
-            <div className={`ctaChannels ${isTyping ? 'ctaChannelsActive' : ''}`}>
-              <div className="ctaChannelsDivider">
-                <span className="socialPortalLine" />
-                <span className="socialPortalLabel">{isTyping ? t('contact.send.divider.typing') : t('contact.send.divider.idle')}</span>
-                <span className="socialPortalLine" />
-              </div>
-              {isTyping ? (
-                <div className="ctaSendRow">
-                  <button type="button" className="ctaSendBtn ctaSendEmail" onClick={handleEmail}>
-                    <span className="ctaSendBtnIcon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                    <span className="ctaSendBtnLabel">{t('contact.send.email')}</span>
-                  </button>
-                  <button type="button" className="ctaSendBtn ctaSendWA" onClick={handleWhatsApp}>
-                    <span className="ctaSendBtnIcon"><WhatsApp size={18} /></span>
-                    <span className="ctaSendBtnLabel">{t('contact.send.whatsapp')}</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="socialPortalGrid">
-                  <a href="https://wa.me/50646056792" className="socialPortalCard socialPortalWhatsapp" target="_blank" rel="noopener noreferrer">
-                    <span className="socialPortalIcon"><WhatsApp size={20} /></span>
-                    <span className="socialPortalName">WhatsApp</span>
-                    <span className="socialPortalHandle">+509 46 05 6792</span>
+             {/* ... Form fields remain for functionality but styled compactly ... */}
+             <div className="ctaFormRow">
+              <div className="ctaFieldWrap"><input className="ctaInput" type="text" placeholder={t('contact.placeholder.name')} value={fields.name} onChange={set('name')} /></div>
+              <div className="ctaFieldWrap"><input className="ctaInput" type="email" placeholder={t('contact.placeholder.email')} value={fields.email} onChange={set('email')} /></div>
+             </div>
+             <div className="ctaFieldWrap"><textarea className="ctaInput ctaTextarea" placeholder={t('contact.placeholder.message')} value={fields.message} onChange={set('message')} /></div>
+
+             <div className="ctaChannels">
+               <div className="ctaChannelsDivider">
+                <span className="socialPortalLine" /><span className="socialPortalLabel">Connect</span><span className="socialPortalLine" />
+               </div>
+               
+               <div className="ctaSocialRow">
+                  <a href="https://wa.me/50646056792" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
+                    <span className="ctaSocialIcon"><WhatsApp size={20} /></span>
+                    <span className="ctaSocialName">WhatsApp</span>
                   </a>
-                  {SOCIALS.map(s => (
-                    <a key={s.label} href={s.href} className={`socialPortalCard ${s.cls}`} target="_blank" rel="noopener noreferrer">
-                      <span className="socialPortalIcon">{s.icon}</span>
-                      <span className="socialPortalName">{s.label}</span>
-                      <span className="socialPortalHandle">{s.handle}</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+                  <a href="#" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
+                    <span className="ctaSocialIcon"><Instagram size={20} /></span>
+                    <span className="ctaSocialName">Instagram</span>
+                  </a>
+                  <a href="https://www.facebook.com/profile.php?id=61586755045304" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
+                    <span className="ctaSocialIcon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+                    <span className="ctaSocialName">Facebook</span>
+                  </a>
+               </div>
+             </div>
           </div>
         </div>
       </section>
