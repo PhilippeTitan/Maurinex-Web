@@ -32,12 +32,12 @@ export default defineConfig({
 
   server: {
     historyApiFallback: true,
-    allowedHosts: ['retrieve-trans-weekly-joined.trycloudflare.com'],
+    allowedHosts: ['split-functionality-bow-originally.trycloudflare.com'],
   },
 
   preview: {
     historyApiFallback: true,
-    allowedHosts: ['retrieve-trans-weekly-joined.trycloudflare.com'],
+    allowedHosts: ['split-functionality-bow-originally.trycloudflare.com'],
   },
 
   // Ensure assets (images, fonts) get content-hash filenames for long-term caching

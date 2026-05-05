@@ -1172,55 +1172,113 @@
     margin-bottom: 22px;
   }
 
-  .ctaSocialRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
   .ctaCard {
-    min-height: 250px;
-  }
-
-  .ctaCard:hover {
-    box-shadow: none;
+    height: 220px;
+    min-height: 0;
+    padding: 0;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 215, 0, 0.15);
   }
 
   .ctaCardInner {
-    padding: 22px 14px;
+    padding: 0;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+  }
+
+  .ctaCardContent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   .ctaCardIcon {
-    margin-bottom: 14px;
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 215, 0, 0.1);
+    color: var(--gold);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    z-index: 2;
+  }
+
+  .ctaCardIcon svg {
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
   }
 
   .ctaCardChannel {
-    font-size: 8px;
-    letter-spacing: 0.26em;
+    display: none;
   }
 
   .ctaCardTitle {
-    font-size: 19px;
-    letter-spacing: 1.4px;
+    position: absolute;
+    bottom: 42px;
+    left: 14px;
+    right: 14px;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .ctaCardTitle::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    margin-top: 8px;
   }
 
   .ctaCardDesc {
-    font-size: 12px;
-    line-height: 1.45;
-    margin-bottom: 16px;
+    display: none;
   }
 
   .ctaCardPrompt {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 14px;
     font-size: 9px;
     letter-spacing: 0.22em;
+    background: linear-gradient(to top, rgba(6, 6, 6, 0.95) 0%, rgba(6, 6, 6, 0.6) 70%, transparent 100%);
+    z-index: 1;
   }
 
   .ctaPortalDivider {
     margin: 20px 0 18px;
   }
 
+  .ctaSocialRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
   .ctaSocialCard {
     min-width: 0;
-    padding: 14px 10px;
+    padding: 18px 8px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .ctaSocialCard:hover,
@@ -1230,16 +1288,17 @@
   }
 
   .ctaSocialCard:first-child {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 
   .ctaSocialName {
-    letter-spacing: 0.2em;
+    letter-spacing: 0.15em;
+    margin-top: 6px;
+    font-size: 8px;
   }
 
   .ctaSocialHandle {
-    max-width: 100%;
-    overflow-wrap: anywhere;
+    display: none;
   }
 
   .workSection .sectionInner {
@@ -1415,23 +1474,8 @@
   }
 
   .pay-wrap,
-  .howpay-steps,
-  .ctaPortalGrid,
-  .ctaSocialRow {
+  .howpay-steps {
     grid-template-columns: 1fr;
-  }
-
-  .howpay-step:nth-child(3),
-  .ctaSocialCard:first-child {
-    grid-column: auto;
-  }
-
-  .pay-num {
-    font-size: 28px;
-  }
-
-  .ctaCard {
-    min-height: 230px;
   }
 }
 
