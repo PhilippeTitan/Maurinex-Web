@@ -962,7 +962,7 @@ strong { font-weight: 600; color: var(--gold); }
   font-family: var(--ff-serif);
   font-size: 12px;
   font-style: italic;
-  color: var(--gold-dim);
+  color: var(--gold-mid);
   letter-spacing: 4px;
   text-transform: uppercase;
   margin-bottom: 12px;
@@ -2527,7 +2527,7 @@ strong { font-weight: 600; color: var(--gold); }
 .ctaSocialCard:hover { border-color: rgba(255, 215, 0, 0.15); box-shadow: none; }
 .ctaSocialIcon { color: var(--gold); position: relative; z-index: 2; display: flex; }
 .ctaSocialName { font-size: 9px; letter-spacing: 0.25em; color: rgba(245,245,245,0.5); text-transform: uppercase; position: relative; z-index: 2; }
-.ctaSocialHandle { font-size: 10px; color: rgba(245,245,245,0.3); position: relative; z-index: 2; }
+.ctaSocialHandle { font-size: 10px; color: rgba(245,245,245,0.72); position: relative; z-index: 2; }
 
 /* ── Contact Compose ── */
 

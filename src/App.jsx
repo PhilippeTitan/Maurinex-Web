@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-import React, { Suspense, lazy, useEffect, useRef, useState, useCallback } from 'react';
-import { createPortal } from 'react-dom';
-import { LangProvider, useLang, useT } from './i18n';
-import MobileNav from './components/MobileNav';
-
-=======
 import React, { useEffect, useRef, useState, useCallback, lazy, Suspense } from 'react';
 import { LangProvider, useLang, useT } from './i18n';
 
@@ -19,17 +12,12 @@ import ServicesPortal from './components/ServicesPortal.jsx';
 import { SERVICES } from './data/services';
 
 // Lazy-loaded pages
->>>>>>> 710b64b4b59cc9705d71e86c52d9872969275f94
 const WorkPage = lazy(() => import('./WorkPage'));
 const ContactPage = lazy(() => import('./ContactPage'));
 const PrivacyPage = lazy(() => import('./PrivacyPage'));
 const TermsPage = lazy(() => import('./TermsPage'));
 const MobileAboutPage = lazy(() => import('./MobileAboutPage'));
-<<<<<<< HEAD
 const MobileServicesPage = lazy(() => import('./MobileServicesPage'));
-=======
-
->>>>>>> 710b64b4b59cc9705d71e86c52d9872969275f94
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
@@ -178,16 +166,10 @@ export const Navbar = ({ scrolled }) => {
     { labelKey: 'nav.contact',  href: '#contact' },
   ];
   return (
-<<<<<<< HEAD
     <nav className={`navbar ${scrolled ? 'navScrolled' : ''} ${open ? 'navMenuOpen' : ''}`} aria-label="Primary navigation">
-      <a className="navBrand" href="/" aria-label="Maurinex Home">
-        <img src="/assets/img/logo.webp" className="navLogoMark" alt="Maurinex Logo" />
-=======
-    <nav className={`navbar ${scrolled ? 'navScrolled' : ''}`}>
       <a className="navBrand" href="/">
-        <img src="/assets/img/logo.webp" className="navLogoMark" alt="Logo" />
->>>>>>> 710b64b4b59cc9705d71e86c52d9872969275f94
-        <span className="navBrandText" aria-label="Maurinex"><MetallicWordmark size="nav" /></span>
+        <img src="/assets/img/logo.webp" className="navLogoMark" alt="Maurinex" />
+        <span className="navBrandText"><MetallicWordmark size="nav" /></span>
       </a>
       <div className="navLinks">
         {navLinks.map(l => (
@@ -233,18 +215,10 @@ export default function App() {
 }
 
 function RouteView({ path, setPath }) {
-<<<<<<< HEAD
-  if (path === '/about') return <Suspense fallback={null}><MobileAboutPage setPath={setPath} /></Suspense>;
-  if (path === '/services') return <Suspense fallback={null}><MobileServicesPage setPath={setPath} /></Suspense>;
-  if (path === '/work') return <Suspense fallback={null}><WorkPage setPath={setPath} /></Suspense>;
-  if (path === '/contact') return <Suspense fallback={null}><ContactPage setPath={setPath} /></Suspense>;
-  if (path === '/legal/privacy') return <Suspense fallback={null}><PrivacyPage setPath={setPath} /></Suspense>;
-  if (path === '/legal/terms') return <Suspense fallback={null}><TermsPage setPath={setPath} /></Suspense>;
-  return <HomeView setPath={setPath} />;
-=======
   return (
     <Suspense fallback={<div className="routeLoading" />}>
       {path === '/about' ? <MobileAboutPage setPath={setPath} /> :
+       path === '/services' ? <MobileServicesPage setPath={setPath} /> :
        path === '/work' ? <WorkPage setPath={setPath} /> :
        path === '/contact' ? <ContactPage setPath={setPath} /> :
        path === '/legal/privacy' ? <PrivacyPage setPath={setPath} /> :
@@ -252,7 +226,6 @@ function RouteView({ path, setPath }) {
        <HomeView setPath={setPath} />}
     </Suspense>
   );
->>>>>>> 710b64b4b59cc9705d71e86c52d9872969275f94
 }
 
 function AppInner({ path, setPath }) {
@@ -307,14 +280,15 @@ function HomeView({ setPath }) {
     <div className="app">
       <Navbar scrolled={scrolled} />
       <div className={scrollFade ? 'scrollFadeOverlay scrollFadeOverlayShow' : 'scrollFadeOverlay'} />
-      
+
+      <main>
       <section className="hero" style={{ filter: isMobile ? 'none' : `blur(${heroScroll * 12}px)`, opacity: isMobile ? 1 : 1 - heroScroll * 0.85 }}>
         {!isMobile && <HeroBackground />}
         <div className="heroPattern" />
         <div className="heroGlow" />
         <div className="heroContent">
           <div className="heroEyebrow"><span className="heroSigil">✦</span></div>
-          <h1 className="heroTitle"><MetallicWordmark /></h1>
+          <h1 className="heroTitle" aria-label="Maurinex"><MetallicWordmark /></h1>
           <div className="heroTagline">
             <span className="heroTagWord">{t('hero.tagline.word1')}</span>
             <span className="heroTagDot">.</span>
@@ -459,6 +433,7 @@ function HomeView({ setPath }) {
           </div>
         </div>
       </section>
+      </main>
 
       <footer className="footer">
         <div className="footerInner">
