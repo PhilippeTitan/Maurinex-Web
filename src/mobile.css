@@ -265,7 +265,7 @@
 
   .heroPattern {
     background-size: 34px 34px;
-    opacity: 0.18;
+    opacity: 0.1;
   }
 
   .heroBg,
@@ -275,15 +275,13 @@
   }
 
   .heroGlow {
-    width: 360px;
-    height: 220px;
-    bottom: 36px;
-    opacity: 0.9;
+    display: none;
   }
 
   .heroContent {
     width: 100%;
     gap: 24px;
+    animation: none;
   }
 
   .heroEyebrow {
@@ -316,6 +314,18 @@
     font-size: 11px;
     letter-spacing: 2px;
     white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 2px 8px rgba(0,0,0,0.35);
+  }
+
+  .h1-brand .mx-fill,
+  .mx-nav .mx-fill {
+    animation: none;
+    background-attachment: scroll;
+    filter: none;
+  }
+
+  .heroTagWord::after {
+    display: none;
   }
 
   .heroTagDot {
@@ -342,6 +352,12 @@
 
   .section {
     padding: 64px 18px;
+  }
+
+  .section,
+  .footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 760px;
   }
 
   .sectionKicker {
