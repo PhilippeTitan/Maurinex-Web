@@ -65,7 +65,7 @@ export default function ContactPage({ setPath }) {
   return (
     <div className="page contactPage">
       <Navbar scrolled={true} context="contact" />
-      <section className="section ctaSection" style={{ paddingTop: '80px', paddingBottom: '60px' }}>
+      <section className="section ctaSection" style={{ paddingTop: '0px', paddingBottom: '60px' }}>
         <div className="sectionInner">
           <div className="sectionKicker">{t('contact.kicker')}</div>
           <h2 className="sectionTitle">{t('contact.title')}</h2>
