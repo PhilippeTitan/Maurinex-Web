@@ -1194,6 +1194,23 @@
     margin-top: 28px;
     padding: 18px;
     border-radius: 18px;
+    animation: none;
+    background-size: auto;
+  }
+
+  .pay-section-grain,
+  .blob,
+  .pay-card::before,
+  .pay-card .orb,
+  .pay-wm {
+    animation: none !important;
+    filter: none !important;
+  }
+
+  .pay-section-grain,
+  .blob,
+  .pay-card .orb {
+    display: none;
   }
 
   .pay-section-label {
@@ -1209,6 +1226,8 @@
     min-width: 0;
     padding: 18px 14px 16px;
     border-radius: 14px;
+    animation: none !important;
+    box-shadow: none;
   }
 
   .pay-top {
@@ -1301,16 +1320,39 @@
   .ctaPortalGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
+  }
+
+  .ctaSection {
+    contain: paint;
   }
 
   .ctaCard {
-    height: 220px;
+    height: 260px;
     min-height: 0;
     padding: 0;
     min-width: 0;
     backdrop-filter: none;
     border: 1px solid rgba(255, 215, 0, 0.15);
+    background: #060606;
+    box-shadow: none;
+    contain: paint;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ctaCard:nth-child(2) {
+    background: #060606;
+    border-color: rgba(37, 211, 102, 0.2);
+  }
+
+  .ctaCard::before,
+  .ctaCard::after,
+  .ctaCardGlow,
+  .ctaSocialCard::before,
+  .ctaSocialCard::after {
+    content: none !important;
+    display: none !important;
   }
 
   .ctaCardInner {
@@ -1326,40 +1368,44 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 18px 14px;
+    background: linear-gradient(to top, rgba(6, 6, 6, 0.98) 0%, rgba(6, 6, 6, 0.72) 58%, transparent 100%);
+    position: relative;
+    z-index: 2;
   }
 
   .ctaCardIcon {
     position: absolute;
     left: 50%;
-    top: 42%;
+    top: 38%;
     transform: translate(-50%, -50%);
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
+    width: 96px;
+    height: 96px;
+    border-radius: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-      radial-gradient(circle at 34% 24%, rgba(255,255,255,0.18), transparent 32%),
-      rgba(255, 215, 0, 0.1);
+    background: transparent;
     color: var(--gold);
     backdrop-filter: none;
-    border: 1px solid rgba(255, 215, 0, 0.2);
-    z-index: 2;
+    border: 0;
+    opacity: 0.88;
+    z-index: 1;
   }
 
   .ctaCard:nth-child(2) .ctaCardIcon {
-    background:
-      radial-gradient(circle at 34% 24%, rgba(255,255,255,0.16), transparent 32%),
-      rgba(37, 211, 102, 0.1);
+    background: transparent;
     color: #25D366;
-    border-color: rgba(37, 211, 102, 0.24);
+    border-color: transparent;
   }
 
   .ctaCardIcon svg {
-    width: 30px;
-    height: 30px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    width: 72px;
+    height: 72px;
+    filter: none;
+    stroke-width: 1.15;
   }
 
   .ctaCardChannel {
@@ -1367,14 +1413,12 @@
   }
 
   .ctaCardTitle {
-    position: absolute;
-    bottom: 42px;
-    left: 14px;
-    right: 14px;
     font-size: 17px;
     letter-spacing: 1px;
-    margin: 0;
+    line-height: 1;
+    margin: 0 0 6px;
     z-index: 2;
+    word-break: break-word;
   }
 
   .ctaCardTitle::after {
@@ -1391,15 +1435,13 @@
   }
 
   .ctaCardPrompt {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 14px;
+    position: static;
+    padding: 0;
     font-size: 9px;
     letter-spacing: 0.22em;
-    background: linear-gradient(to top, rgba(6, 6, 6, 0.95) 0%, rgba(6, 6, 6, 0.6) 70%, transparent 100%);
+    background: transparent;
     z-index: 1;
+    gap: 8px;
   }
 
   .ctaPortalDivider {
@@ -1421,6 +1463,21 @@
     align-items: center;
     justify-content: center;
     border-color: rgba(255, 215, 0, 0.16);
+    background: #0b0b0b;
+    box-shadow: none;
+    contain: paint;
+  }
+
+  .ctaSocialCard:nth-child(1) {
+    background: linear-gradient(160deg, #07130c 0%, #090a09 100%);
+  }
+
+  .ctaSocialCard:nth-child(2) {
+    background: linear-gradient(160deg, #170710 0%, #0b0b0b 100%);
+  }
+
+  .ctaSocialCard:nth-child(3) {
+    background: linear-gradient(160deg, #07101b 0%, #0b0b0b 100%);
   }
 
   .ctaSocialCard:hover,
@@ -1630,6 +1687,64 @@
 
   .footerCopy {
     font-size: 11px;
+  }
+
+  .mobileHeroBackdrop,
+  .mobileHeroAura,
+  .mobileHeroGrid,
+  .mobileHeroSparks,
+  .mobileAboutPortrait::before,
+  .mobileAboutChoice::before,
+  .svcCard::before,
+  .svcCardShine,
+  .svcMobileTier::before,
+  .svcTierShine,
+  .ctaCard::before,
+  .ctaCardGlow,
+  .ctaSocialCard::before,
+  .workCardLaser {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .mobileHeroAura,
+  .mobileAboutPortrait::before,
+  .svcMobileTier::before {
+    filter: none !important;
+  }
+
+  .mobileHeroAura {
+    opacity: 0.34;
+  }
+
+  .svcMobileTier::before {
+    inset: 0;
+    background:
+      linear-gradient(145deg, rgba(255, 215, 0, 0.18), transparent 42%),
+      linear-gradient(320deg, rgba(255, 255, 255, 0.08), transparent 36%);
+    opacity: 0.2;
+  }
+
+  .svcMobileTierFire::before {
+    background:
+      linear-gradient(145deg, rgba(255, 106, 0, 0.2), transparent 42%),
+      linear-gradient(320deg, rgba(255, 190, 110, 0.1), transparent 36%);
+  }
+
+  .mobileAboutPortrait::before {
+    opacity: 0.2;
+  }
+
+  .svcCard,
+  .svcCardImg,
+  .svcMobileTier,
+  .mobileAboutChoice,
+  .ctaCard,
+  .ctaSocialCard,
+  .workCard,
+  .workCardImg,
+  .workViewAll {
+    transition: none !important;
   }
 }
 

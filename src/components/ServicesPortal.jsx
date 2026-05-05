@@ -141,7 +141,174 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
 function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
   return (
     <div style={{ position: 'relative', flexShrink: 0 }}>
-      {/* (Styles omitted for brevity, keeping existing Phoenix card aesthetic) */}
+      <style>{`
+        .fcard {
+          width: 320px; position: relative; flex-shrink: 0;
+          display: flex; flex-direction: column;
+          background: #0a0602;
+          border: 1px solid rgba(220,100,20,0.3);
+          overflow: hidden;
+          font-family: var(--ff-ui);
+        }
+        .fcard-fire-laser {
+          position: absolute; inset: -140%; z-index: 0;
+          background: conic-gradient(from 0deg, transparent 0%, transparent 18%, #ff6a00 22%, #ff8c00 28%, #ffa500 33%, transparent 38%, transparent 62%, #ff4500 66%, #ff6a00 72%, #ff8c00 78%, transparent 82%, transparent 100%);
+          animation: fireLaser 3s linear infinite;
+          opacity: 0.55; filter: blur(7px);
+        }
+        @keyframes fireLaser { to { transform: rotate(360deg); } }
+        .fcard-inner-cover { position: absolute; inset: 2px; background: #0a0602; z-index: 1; }
+        .fcard > *:not(.fcard-fire-laser):not(.fcard-inner-cover) { position: relative; z-index: 2; }
+        .fcard-head { display: flex; flex-direction: column; align-items: center; }
+        .fcard-chain-hole {
+          width: 12px; height: 12px; border-radius: 50%;
+          background: #080401;
+          border: 1.5px solid rgba(220,100,20,0.5);
+          margin-bottom: -1px; z-index: 3; position: relative;
+          box-shadow: inset 0 1px 3px rgba(0,0,0,1), 0 0 0 2px rgba(220,100,20,0.15), 0 0 8px rgba(200,80,10,0.2);
+        }
+        .fcard-plate {
+          width: 100%; position: relative; overflow: hidden;
+          border-bottom: 1px solid rgba(220,90,10,0.2);
+          background: linear-gradient(160deg, #110601 0%, #1a0a02 14%, #220d03 28%, #130702 42%, #1e0c03 56%, #110601 70%, #190b03 85%, #110601 100%);
+          clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+        }
+        .fcard-plate::before {
+          content: ''; position: absolute; inset: 0;
+          background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,100,0,0.025) 3px, rgba(255,100,0,0.025) 4px);
+          pointer-events: none; z-index: 1;
+        }
+        .fcard-notch-fill {
+          position: absolute; top: 0; right: 0; width: 18px; height: 18px;
+          background: #050301; clip-path: polygon(100% 0, 0 0, 100% 100%); z-index: 4;
+        }
+        .fcard-notch-border {
+          position: absolute; top: 0; right: 0; width: 0; height: 0;
+          border-top: 19px solid rgba(220,90,10,0.4);
+          border-left: 19px solid transparent; z-index: 5;
+        }
+        .fcard-plate-shine {
+          position: absolute; inset: 0; overflow: hidden;
+          clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+          z-index: 3; pointer-events: none;
+        }
+        .fcard-plate-shine::after {
+          content: ''; position: absolute; top: -100%; left: -60%; width: 40%; height: 300%;
+          background: linear-gradient(105deg, transparent 0%, rgba(255,160,40,0) 35%, rgba(255,160,40,0.1) 48%, rgba(255,200,80,0.18) 50%, rgba(255,160,40,0.1) 52%, rgba(255,160,40,0) 65%, transparent 100%);
+          animation: fcFireShine 2.8s cubic-bezier(0.4,0,0.6,1) infinite; animation-delay: 0.4s;
+        }
+        @keyframes fcFireShine {
+          0%{transform:translateX(0);opacity:0} 6%{opacity:1}
+          52%{transform:translateX(480px);opacity:1} 58%{opacity:0;transform:translateX(520px)} 100%{transform:translateX(520px);opacity:0}
+        }
+        .fcard-plate-content { position: relative; z-index: 6; padding: 18px 20px; }
+        .fcard-tier-id {
+          font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+          font-weight: 700; color: rgba(200,100,30,0.55);
+          display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+        }
+        .fcard-tier-id::after {
+          content: ''; flex: 1; height: 1px;
+          background: linear-gradient(90deg, rgba(200,100,30,0.22) 0%, transparent 100%);
+        }
+        .fcard-badge-fire {
+          display: inline-block; font-size: 8px; letter-spacing: 2.5px;
+          text-transform: uppercase; font-weight: 700;
+          padding: 2px 8px; margin-bottom: 10px;
+          background: rgba(255,100,0,0.1); border: 1px solid rgba(255,100,0,0.3);
+          color: #e05010; text-shadow: 0 0 8px rgba(255,100,0,0.5);
+        }
+        .fcard-price-from {
+          font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+          color: rgba(255,255,255,0.18); margin-bottom: 3px;
+        }
+        .fcard-price-val {
+          font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; margin-bottom: 10px;
+          background: linear-gradient(180deg, #ffcc44 0%, #ff6a00 45%, #e03000 100%);
+          -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+          filter: drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4));
+          animation: fcEmberPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes fcEmberPulse {
+          0%,100%{filter:drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4))}
+          50%{filter:drop-shadow(0 0 14px rgba(255,170,0,0.9)) drop-shadow(0 0 30px rgba(255,80,0,0.6))}
+        }
+        .fcard-tier-name {
+          font-size: 16px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px;
+          color: rgba(255,180,80,0.92);
+          text-shadow: 0 0 10px rgba(255,120,0,0.5), 0 -1px 0 rgba(0,0,0,0.7);
+          animation: fcNameFire 2.5s ease-in-out infinite; animation-delay: 0.3s;
+        }
+        @keyframes fcNameFire {
+          0%,100%{text-shadow:0 0 10px rgba(255,120,0,0.5),0 -1px 0 rgba(0,0,0,0.7)}
+          50%{text-shadow:0 0 18px rgba(255,170,0,0.75),0 -1px 0 rgba(0,0,0,0.7)}
+        }
+        .fcard-tier-desc { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.55; }
+        .fcard-cta-area {
+          padding: 14px 20px;
+          border-bottom: 1px solid rgba(200,80,10,0.12);
+          display: flex; flex-direction: column; gap: 8px;
+        }
+        .fcard-hud {
+          position: relative; display: flex; align-items: center; justify-content: center;
+          width: 100%; padding: 14px 0;
+          font-size: 18px; font-weight: 800; letter-spacing: 6px; text-transform: uppercase;
+          cursor: pointer; overflow: hidden; background: transparent;
+          border: 1px solid rgba(220,90,20,0.38); color: #e06020;
+          transition: color 0.25s ease; text-decoration: none;
+        }
+        .fcard-hb { position: absolute; width: 7px; height: 7px; border-color: rgba(220,100,20,0.55); border-style: solid; transition: all 0.28s ease; }
+        .fcard-hbtl{top:0;left:0;border-width:1px 0 0 1px} .fcard-hbtr{top:0;right:0;border-width:1px 1px 0 0}
+        .fcard-hbbl{bottom:0;left:0;border-width:0 0 1px 1px} .fcard-hbbr{bottom:0;right:0;border-width:0 1px 1px 0}
+        .fcard-hcenter { display: flex; align-items: center; justify-content: center; height: 22px; overflow: hidden; position: relative; }
+        .fcard-htext,.fcard-hicon { display: block; transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.4,0,0.2,1); }
+        .fcard-hicon { position: absolute; opacity: 0; transform: translate(14px, 14px); color: #e06020; }
+        .fcard-hscan { position: absolute; top: -100%; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,120,0,0.7), transparent); transition: top 0.4s ease; z-index: 2; }
+        .fcard-hud:hover .fcard-hb { width: 100%; height: 100%; background: #d05810; border-color: #d05810; }
+        .fcard-hud:hover { color: #fff8f0; }
+        .fcard-hud:hover .fcard-hcenter { position: relative; z-index: 3; }
+        .fcard-hud:hover .fcard-htext { opacity: 0; transform: translate(-14px, -14px); }
+        .fcard-hud:hover .fcard-hicon { opacity: 1; transform: translate(0,0); color: #fff8f0; }
+        .fcard-hud:hover .fcard-hscan { top: 100%; }
+        .fcard-cta-note { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.22); text-align: center; }
+        .fcard-feat-zone {
+          padding: 0 0 8px; flex: 1; overflow-y: auto; max-height: 260px;
+        }
+        .fcard-feat-zone::-webkit-scrollbar { width: 3px; }
+        .fcard-feat-zone::-webkit-scrollbar-track { background: transparent; }
+        .fcard-feat-zone::-webkit-scrollbar-thumb { background: rgba(255,100,0,0.25); border-radius: 0; }
+        .fcard-list-label {
+          padding: 12px 20px 8px; font-size: 8px; letter-spacing: 4px;
+          text-transform: uppercase; color: rgba(255,255,255,0.18);
+          display: flex; align-items: center; gap: 10px;
+        }
+        .fcard-list-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,80,0,0.1); }
+        .fcard-inherit-row {
+          display: flex; align-items: center; gap: 8px;
+          padding: 8px 20px; margin-bottom: 2px;
+          background: rgba(220,80,0,0.05);
+          border-top: 1px solid rgba(220,80,0,0.12);
+          border-bottom: 1px solid rgba(220,80,0,0.12);
+          font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+          color: rgba(220,110,20,0.6);
+        }
+        .fcard-feat-items { padding: 0 20px 12px; list-style: none; display: flex; flex-direction: column; }
+        .fcard-feat-items li {
+          display: flex; align-items: flex-start; gap: 10px;
+          padding: 7px 0; border-bottom: 1px solid rgba(255,60,0,0.06);
+          font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.72);
+        }
+        .fcard-feat-items li:last-child { border-bottom: none; }
+        .fcard-rank-tag {
+          position: absolute; top: 10px; right: 10px; z-index: 4;
+          font-size: 9px; letter-spacing: 3px; text-transform: uppercase; font-weight: 800;
+          color: #ffd06a; white-space: nowrap; padding: 5px 14px;
+          border: 1px solid rgba(255,170,40,0.62);
+          background: linear-gradient(180deg, rgba(90,36,4,0.98), rgba(26,9,1,0.98));
+          box-shadow: 0 0 14px rgba(255,120,0,0.38), inset 0 1px 0 rgba(255,220,120,0.28);
+          text-shadow: 0 0 8px rgba(255,180,60,0.75);
+        }
+      `}</style>
       <div className="fcard">
         <div className="fcard-fire-laser" />
         <div className="fcard-inner-cover" />
@@ -162,7 +329,23 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
           </div>
         </div>
         <div className="fcard-cta-area">
-          <HudButton label={t('ui.buy')} className="fcard-hud-btn" onClick={() => goToContactWithService(serviceId)} />
+          <a
+            href={serviceId ? `/contact?service=${encodeURIComponent(serviceId)}` : '/contact'}
+            className="fcard-hud"
+            onClick={(e) => { e.preventDefault(); goToContactWithService(serviceId); }}
+          >
+            <span className="fcard-hb fcard-hbtl" />
+            <span className="fcard-hb fcard-hbtr" />
+            <span className="fcard-hb fcard-hbbl" />
+            <span className="fcard-hb fcard-hbbr" />
+            <span className="fcard-hcenter">
+              <span className="fcard-htext">{t('ui.buy')}</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" className="fcard-hicon">
+                <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4Zm0-6a2 2 0 1 0 2 2 2 2 0 0 0-2-2Z"/>
+              </svg>
+            </span>
+            <span className="fcard-hscan" />
+          </a>
           <div className="fcard-cta-note">Custom scope — let's talk</div>
         </div>
         <div className="fcard-feat-zone">

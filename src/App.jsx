@@ -6,11 +6,11 @@ import { LangProvider, useLang, useT } from './i18n';
 import MobileNav from './components/MobileNav';
 import MetallicWordmark from './components/MetallicWordmark.jsx';
 import HudButton from './components/HudButton.jsx';
-import HeroBackground from './components/HeroBackground.jsx';
 
 // Data
 
 // Lazy-loaded pages
+const HeroBackground = lazy(() => import('./components/HeroBackground.jsx'));
 const ServicesPortal = lazy(() => import('./components/ServicesPortal.jsx'));
 const WorkPage = lazy(() => import('./WorkPage'));
 const ContactPage = lazy(() => import('./ContactPage'));
@@ -259,7 +259,7 @@ export const Navbar = ({ scrolled }) => {
   return (
     <nav className={`navbar ${scrolled ? 'navScrolled' : ''} ${open ? 'navMenuOpen' : ''}`} aria-label="Primary navigation">
       <a className="navBrand" href="/">
-        <img src="/assets/img/logo.webp" className="navLogoMark" alt="Maurinex" />
+        <img src="/assets/img/logo-nav.webp" className="navLogoMark" alt="Maurinex" />
         <span className="navBrandText"><MetallicWordmark size="nav" /></span>
       </a>
       <div className="navLinks">
@@ -355,17 +355,68 @@ function HomeView({ setPath }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollFade, setScrollFade] = useState(false);
   const isMobile = useIsMobile();
+  const [renderBelowFold, setRenderBelowFold] = useState(() => !isMobile);
   const t = useT();
+
   useEffect(() => {
-    const onScroll = () => {
+    if (!isMobile) {
+      setRenderBelowFold(true);
+      return;
+    }
+
+    setRenderBelowFold(false);
+    let cancelled = false;
+    const reveal = () => {
+      if (!cancelled) setRenderBelowFold(true);
+    };
+    const id = window.requestIdleCallback
+      ? window.requestIdleCallback(reveal, { timeout: 700 })
+      : window.setTimeout(reveal, 250);
+
+    return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback && typeof id === 'number') window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, [isMobile]);
+
+  useEffect(() => {
+    let raf = 0;
+    let lastScrolled = false;
+    let lastShowScrollTop = false;
+    let lastHeroScroll = 0;
+
+    const updateScrollState = () => {
+      raf = 0;
       const sy = window.scrollY;
-      setScrolled(sy > 40);
-      setShowScrollTop(sy > 900);
+      const nextScrolled = sy > 40;
+      const nextShowScrollTop = sy > 900;
       const progress = Math.min(1, Math.max(0, (sy - window.innerHeight * 0.2) / (window.innerHeight * 0.7)));
-      setHeroScroll(progress);
+
+      if (nextScrolled !== lastScrolled) {
+        lastScrolled = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      if (nextShowScrollTop !== lastShowScrollTop) {
+        lastShowScrollTop = nextShowScrollTop;
+        setShowScrollTop(nextShowScrollTop);
+      }
+      if (Math.abs(progress - lastHeroScroll) > 0.015 || progress === 0 || progress === 1) {
+        lastHeroScroll = progress;
+        setHeroScroll(progress);
+      }
+    };
+
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(updateScrollState);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    updateScrollState();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
   useEffect(() => {
     const onFade = () => {
@@ -382,7 +433,11 @@ function HomeView({ setPath }) {
 
       <main>
       <section className="hero" style={{ filter: isMobile ? 'none' : `blur(${heroScroll * 12}px)`, opacity: isMobile ? 1 - heroScroll * 0.62 : 1 - heroScroll * 0.85 }}>
-        {!isMobile && <HeroBackground />}
+        {!isMobile && (
+          <Suspense fallback={null}>
+            <HeroBackground />
+          </Suspense>
+        )}
         {isMobile && (
           <div className="mobileHeroAmbient" aria-hidden="true">
             <span className="mobileHeroBackdrop" />
@@ -415,6 +470,8 @@ function HomeView({ setPath }) {
         </div>
       </section>
 
+      {renderBelowFold && (
+      <>
       <section className="section aboutSection" id="about">
         <div className="sectionInner aboutInner">
           <div className="aboutLeft">
@@ -551,8 +608,12 @@ function HomeView({ setPath }) {
           </div>
         </div>
       </section>
+      </>
+      )}
       </main>
 
+      {renderBelowFold && (
+      <>
       <footer className="footer">
         <div className="footerInner">
           <div className="footerBrand">
@@ -579,6 +640,8 @@ function HomeView({ setPath }) {
       <button type="button" className={`scrollTopBtn ${showScrollTop ? 'scrollTopBtnShow' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5l-7 7m7-7l7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
+      </>
+      )}
     </div>
   );
 }
