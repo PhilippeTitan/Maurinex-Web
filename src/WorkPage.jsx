@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
 import maurAirWorkImg from './assets/img/services/MaurAIR-work.webp';
+import maurAirMobileImg from './assets/img/services/maurair-icon.webp';
 import maurTransferImg from './assets/img/services/MaurTransfer.webp';
 import mcceeIcon from './assets/img/services/MCCEE-icon.webp';
 import mauricelleIcon from './assets/img/services/MauricElle-icon.webp';
@@ -81,14 +82,28 @@ const PROJECTS = [
 
 const NOISE = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
-function ProjectCard({ project, cardIndex }) {
+function useMobileWorkCards() {
+  const [isMobileWork, setIsMobileWork] = useState(() => window.matchMedia?.('(max-width: 640px)').matches ?? false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 640px)');
+    const onChange = (e) => setIsMobileWork(e.matches);
+    setIsMobileWork(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isMobileWork;
+}
+
+function ProjectCard({ project, cardIndex, isMobileWork }) {
   const imageUrl = useMemo(() => {
-    if (project.id === 'maurair') return maurAirWorkImg;
+    if (project.id === 'maurair') return isMobileWork ? maurAirMobileImg : maurAirWorkImg;
     if (project.id === 'maurtransfer') return maurTransferImg;
     if (project.id === 'mccee') return mcceeIcon;
     if (project.id === 'victoria') return mauricelleIcon;
     return null;
-  }, [project.id]);
+  }, [project.id, isMobileWork]);
 
   const bgRef = useRef(null);
 
@@ -155,6 +170,7 @@ function ProjectCard({ project, cardIndex }) {
 
 export default function WorkPage({ setPath }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  const isMobileWork = useMobileWorkCards();
   const t = useT();
 
   const goContact = (e) => {
@@ -189,7 +205,7 @@ export default function WorkPage({ setPath }) {
         </div>
       </header>
       <main className="wpGrid">
-        {PROJECTS.map((p, i) => <ProjectCard key={p.id} project={p} cardIndex={i} />)}
+        {PROJECTS.map((p, i) => <ProjectCard key={p.id} project={p} cardIndex={i} isMobileWork={isMobileWork} />)}
       </main>
       <footer className="wp-foot">
         <div className="wp-foot-line" aria-hidden="true" />

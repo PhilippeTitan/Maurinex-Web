@@ -27,12 +27,17 @@ export default function ContactPage({ setPath }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   useEffect(() => {
+    const queryService = new URLSearchParams(window.location.search).get('service');
     const savedService = sessionStorage.getItem('selectedService');
-    if (savedService) {
-      const found = Object.entries(serviceLabels).find(([_, label]) => label === savedService || savedService.includes(label));
-      if (found) {
-        setFields(f => ({ ...f, service: found[0] }));
-      }
+    const requestedService = queryService || savedService;
+
+    if (requestedService) {
+      const found = Object.entries(serviceLabels).find(([key, label]) => (
+        key === requestedService ||
+        label === requestedService ||
+        requestedService.includes(label)
+      ));
+      if (found) setFields(f => ({ ...f, service: found[0] }));
       sessionStorage.removeItem('selectedService');
     }
   }, [serviceLabels]);
@@ -76,6 +81,12 @@ export default function ContactPage({ setPath }) {
               <div className="ctaFieldWrap"><input className="ctaInput" type="text" placeholder={t('contact.placeholder.name')} value={fields.name} onChange={set('name')} /></div>
               <div className="ctaFieldWrap"><input className="ctaInput" type="email" placeholder={t('contact.placeholder.email')} value={fields.email} onChange={set('email')} /></div>
              </div>
+             <div className="ctaFieldWrap">
+              <select className="ctaInput ctaSelect" value={fields.service} onChange={set('service')} aria-label={t('contact.field.service')}>
+                <option value="">{t('contact.service.placeholder')}</option>
+                {Object.entries(serviceLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+              </select>
+             </div>
              <div className="ctaFieldWrap"><textarea className="ctaInput ctaTextarea" placeholder={t('contact.placeholder.message')} value={fields.message} onChange={set('message')} /></div>
 
              <div className="ctaChannels">
@@ -84,7 +95,7 @@ export default function ContactPage({ setPath }) {
                </div>
                
                <div className="ctaSocialRow">
-                  <a href="https://wa.me/50646056792" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
+                  <a href="https://wa.me/50646056792" className="ctaSocialCard" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); handleWhatsApp(); }}>
                     <span className="ctaSocialIcon"><WhatsApp size={20} /></span>
                     <span className="ctaSocialName">WhatsApp</span>
                   </a>

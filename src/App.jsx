@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState, useCallback, lazy, Suspense } from 'react';
+import React, { Component, useEffect, useRef, useState, useCallback, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { LangProvider, useLang, useT } from './i18n';
 
 // Components
@@ -21,6 +22,40 @@ const MobileHowWorkPage = lazy(() => import('./MobileHowWorkPage'));
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
+
+class RouteErrorBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error) {
+    const message = String(error?.message || error || '');
+    const chunkLoadFailed = /import|module|chunk|fetch|loading/i.test(message);
+    if (chunkLoadFailed && !sessionStorage.getItem('mx-route-reload')) {
+      sessionStorage.setItem('mx-route-reload', '1');
+      window.location.reload();
+    }
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.path !== this.props.path && this.state.failed) {
+      this.setState({ failed: false });
+    }
+  }
+
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="routeError">
+          <button type="button" onClick={() => window.location.reload()}>Reload</button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const Instagram = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -181,6 +216,15 @@ function FloatingLangSwitcher() {
 export const Navbar = ({ scrolled }) => {
   const [open, setOpen] = useState(false);
   const t = useT();
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   const scrollToServicesCentered = () => {
     const target = document.querySelector('.svcCarousel') || document.getElementById('services');
     if (!target) return;
@@ -229,11 +273,12 @@ export const Navbar = ({ scrolled }) => {
           <span /><span /><span />
         </button>
       </div>
-      {open && (
-        <div className="navMobile">
+      {open && createPortal(
+        <div className="navMobile navMobilePortal">
           <button className="navMobileClose" onClick={() => setOpen(false)}>✕</button>
           <MobileLangPanel onDone={() => setOpen(false)} />
-        </div>
+        </div>,
+        document.body
       )}
     </nav>
   );
@@ -250,25 +295,29 @@ export default function App() {
   }, []);
   return (
     <LangProvider>
-      <Suspense fallback={<div className="mxLoadingScreen" />}>
-        <AppInner path={path} setPath={setPath} />
-      </Suspense>
+      <RouteErrorBoundary path={path}>
+        <Suspense fallback={<div className="mxLoadingScreen routeLoading" aria-label="Loading" />}>
+          <AppInner path={path} setPath={setPath} />
+        </Suspense>
+      </RouteErrorBoundary>
     </LangProvider>
   );
 }
 
 function RouteView({ path, setPath }) {
   return (
-    <Suspense fallback={<div className="routeLoading" />}>
-      {path === '/about' ? <MobileAboutPage setPath={setPath} /> :
-       path === '/services' ? <MobileServicesPage setPath={setPath} /> :
-       path === '/how' ? <MobileHowWorkPage setPath={setPath} /> :
-       path === '/work' ? <WorkPage setPath={setPath} /> :
-       path === '/contact' ? <ContactPage setPath={setPath} /> :
-       path === '/legal/privacy' ? <PrivacyPage setPath={setPath} /> :
-       path === '/legal/terms' ? <TermsPage setPath={setPath} /> :
-       <HomeView setPath={setPath} />}
-    </Suspense>
+    <RouteErrorBoundary path={path}>
+      <Suspense fallback={<div className="routeLoading" aria-label="Loading" />}>
+        {path === '/about' ? <MobileAboutPage setPath={setPath} /> :
+         path === '/services' ? <MobileServicesPage setPath={setPath} /> :
+         path === '/how' ? <MobileHowWorkPage setPath={setPath} /> :
+         path === '/work' ? <WorkPage setPath={setPath} /> :
+         path === '/contact' ? <ContactPage setPath={setPath} /> :
+         path === '/legal/privacy' ? <PrivacyPage setPath={setPath} /> :
+         path === '/legal/terms' ? <TermsPage setPath={setPath} /> :
+         <HomeView setPath={setPath} />}
+      </Suspense>
+    </RouteErrorBoundary>
   );
 }
 
@@ -278,12 +327,17 @@ function AppInner({ path, setPath }) {
   const isMobile = useIsMobile();
   useEffect(() => {
     if (path === renderedPath) return;
+    if (isMobile) {
+      setRenderedPath(path);
+      setPhase('in');
+      return;
+    }
     setPhase('out');
     setTimeout(() => {
       setRenderedPath(path);
       setPhase('in');
     }, 180);
-  }, [path, renderedPath]);
+  }, [path, renderedPath, isMobile]);
   return (
     <>
       <div className={phase === 'out' ? 'routeFade routeFadeOut' : 'routeFade routeFadeIn'}>
@@ -327,12 +381,20 @@ function HomeView({ setPath }) {
       <div className={scrollFade ? 'scrollFadeOverlay scrollFadeOverlayShow' : 'scrollFadeOverlay'} />
 
       <main>
-      <section className="hero" style={{ filter: isMobile ? 'none' : `blur(${heroScroll * 12}px)`, opacity: isMobile ? 1 : 1 - heroScroll * 0.85 }}>
+      <section className="hero" style={{ filter: isMobile ? 'none' : `blur(${heroScroll * 12}px)`, opacity: isMobile ? 1 - heroScroll * 0.62 : 1 - heroScroll * 0.85 }}>
         {!isMobile && <HeroBackground />}
+        {isMobile && (
+          <div className="mobileHeroAmbient" aria-hidden="true">
+            <span className="mobileHeroBackdrop" />
+            <span className="mobileHeroAura mobileHeroAuraGold" />
+            <span className="mobileHeroAura mobileHeroAuraRed" />
+            <span className="mobileHeroGrid" />
+            <span className="mobileHeroSparks" />
+          </div>
+        )}
         <div className="heroPattern" />
         <div className="heroGlow" />
         <div className="heroContent">
-          <div className="heroEyebrow"><span className="heroSigil">✦</span></div>
           <h1 className="heroTitle" aria-label="Maurinex"><MetallicWordmark /></h1>
           <div className="heroTagline">
             <span className="heroTagWord">{t('hero.tagline.word1')}</span>
@@ -345,7 +407,12 @@ function HomeView({ setPath }) {
             <HudButton href="#contact" label={t('nav.cta')} className="hudBtnHero" />
           </div>
         </div>
-        <div className="scrollHint"><span className="scrollText">{t('hero.scroll')}</span><div className="scrollLine" /></div>
+        <div className="scrollHint" aria-hidden="true">
+          <div className="scrollArrows">
+            <span className="scrollArrow" />
+            <span className="scrollArrow" />
+          </div>
+        </div>
       </section>
 
       <section className="section aboutSection" id="about">
