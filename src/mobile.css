@@ -116,6 +116,98 @@
     padding: 86px 18px 0;
   }
 
+  .mobileAboutHeader {
+    margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .mobileAboutHeader h1 {
+    font-family: var(--ff-display);
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .mobileAboutChoiceGrid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .mobileAboutChoice {
+    min-height: 210px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 18px;
+    border: 1px solid rgba(255, 215, 0, 0.16);
+    background:
+      linear-gradient(145deg, rgba(255,215,0,0.08), transparent 52%),
+      var(--black-3);
+    text-align: left;
+  }
+
+  .mobileAboutChoice::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.45;
+  }
+
+  .mobileAboutChoiceProfile {
+    background:
+      linear-gradient(145deg, rgba(255,215,0,0.11), transparent 50%),
+      linear-gradient(180deg, rgba(255,255,255,0.035), transparent),
+      var(--black-3);
+  }
+
+  .mobileAboutChoiceProcess {
+    background:
+      linear-gradient(145deg, rgba(120,155,255,0.13), transparent 52%),
+      linear-gradient(180deg, rgba(255,215,0,0.05), transparent),
+      var(--black-3);
+  }
+
+  .mobileAboutChoiceKicker,
+  .mobileAboutChoiceTitle,
+  .mobileAboutChoiceBody {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mobileAboutChoiceKicker {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-mid);
+  }
+
+  .mobileAboutChoiceTitle {
+    margin-top: 8px;
+    font-family: var(--ff-display);
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .mobileAboutChoiceBody {
+    margin-top: 12px;
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    line-height: 1.45;
+    color: rgba(232,232,232,0.76);
+  }
+
   .mobileAboutHero {
     display: grid;
     gap: 18px;
@@ -242,6 +334,53 @@
     letter-spacing: 0.24em;
     text-transform: uppercase;
     background: rgba(255, 215, 0, 0.045);
+  }
+
+  .mobileHowList {
+    display: grid;
+    gap: 12px;
+  }
+
+  .mobileHowCard {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid rgba(255, 215, 0, 0.13);
+    background: rgba(255,255,255,0.025);
+  }
+
+  .mobileHowStep {
+    font-family: var(--ff-display);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .mobileHowCard h2 {
+    font-family: var(--ff-display);
+    font-size: 17px;
+    letter-spacing: 1.4px;
+    line-height: 1.05;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .mobileHowCard p {
+    margin-top: 8px;
+    font-family: var(--ff-serif);
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(232,232,232,0.76);
+  }
+
+  .mobileHowCard span {
+    display: block;
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-mid);
   }
 
   .hero {

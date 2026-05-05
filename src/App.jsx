@@ -17,6 +17,7 @@ const PrivacyPage = lazy(() => import('./PrivacyPage'));
 const TermsPage = lazy(() => import('./TermsPage'));
 const MobileAboutPage = lazy(() => import('./MobileAboutPage'));
 const MobileServicesPage = lazy(() => import('./MobileServicesPage'));
+const MobileHowWorkPage = lazy(() => import('./MobileHowWorkPage'));
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
@@ -261,6 +262,7 @@ function RouteView({ path, setPath }) {
     <Suspense fallback={<div className="routeLoading" />}>
       {path === '/about' ? <MobileAboutPage setPath={setPath} /> :
        path === '/services' ? <MobileServicesPage setPath={setPath} /> :
+       path === '/how' ? <MobileHowWorkPage setPath={setPath} /> :
        path === '/work' ? <WorkPage setPath={setPath} /> :
        path === '/contact' ? <ContactPage setPath={setPath} /> :
        path === '/legal/privacy' ? <PrivacyPage setPath={setPath} /> :
@@ -376,27 +378,29 @@ function HomeView({ setPath }) {
         </div>
       </section>
 
-      <section className="section howSection" id="how">
-        <div className="sectionInner">
-          <div className="sectionKicker">{t('how.kicker')}</div>
-          <h2 className="sectionTitle">{t('how.title')}</h2>
-          <div className="howTimeline">
-            <div className="howTimelineTrack"><div className="howTimelineLine" /></div>
-            <div className="howGrid">
-              {HOW_WE_WORK_KEYS.map(step => (
-                <article className="howCard" key={step.step}>
-                  <div className="howStepNum">{step.step}</div>
-                  <div className="howCardBody">
-                    <h3 className="howTitle">{t(step.titleKey)}</h3>
-                    <p className="howBody">{t(step.bodyKey)}</p>
-                    <div className="howAccent">{t(step.accentKey)}</div>
-                  </div>
-                </article>
-              ))}
+      {!isMobile && (
+        <section className="section howSection" id="how">
+          <div className="sectionInner">
+            <div className="sectionKicker">{t('how.kicker')}</div>
+            <h2 className="sectionTitle">{t('how.title')}</h2>
+            <div className="howTimeline">
+              <div className="howTimelineTrack"><div className="howTimelineLine" /></div>
+              <div className="howGrid">
+                {HOW_WE_WORK_KEYS.map(step => (
+                  <article className="howCard" key={step.step}>
+                    <div className="howStepNum">{step.step}</div>
+                    <div className="howCardBody">
+                      <h3 className="howTitle">{t(step.titleKey)}</h3>
+                      <p className="howBody">{t(step.bodyKey)}</p>
+                      <div className="howAccent">{t(step.accentKey)}</div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {!isMobile && (
         <Suspense fallback={null}>
