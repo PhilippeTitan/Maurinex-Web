@@ -701,8 +701,13 @@ strong { font-weight: 600; color: var(--gold); }
   flex: 0 1 auto;
   width: 100%;
   max-width: 100%;
-  margin-top: 120px;
   animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (min-width: 769px) {
+  .heroContent {
+    margin-top: 120px;
+  }
 }
 
 @keyframes heroReveal {
