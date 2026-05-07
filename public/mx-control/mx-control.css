@@ -162,6 +162,13 @@ body::before {
   align-items: end;
 }
 .form-panel { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+.create-strip {
+  display: grid;
+  grid-template-columns: minmax(130px, .8fr) minmax(190px, 1.2fr) minmax(120px, .8fr) minmax(260px, 1.5fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 0 18px 18px;
+}
 .grow { flex: 1; min-width: 240px; }
 input, select {
   width: 100%;
@@ -246,5 +253,6 @@ code {
   .top { flex-direction: column; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .form-panel { grid-template-columns: 1fr; }
+  .create-strip { grid-template-columns: 1fr; }
   .project-meta, .mini-grid, .recent-item { grid-template-columns: 1fr; }
 }

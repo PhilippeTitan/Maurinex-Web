@@ -19,8 +19,6 @@
 
       <nav class="nav">
         <button class="nav-btn is-active" data-view="licenses">Licenses</button>
-        <button class="nav-btn" data-view="projects">Projects</button>
-        <button class="nav-btn" data-view="create">Create</button>
         <button class="nav-btn" data-view="database">Database</button>
       </nav>
 
@@ -89,6 +87,37 @@
                 </select>
               </label>
             </div>
+            <div class="create-strip">
+              <label>
+                Create for
+                <select id="createProject">
+                  <option value="maurair">MaurAIR</option>
+                  <option value="mauricelle">MauricElle</option>
+                  <option value="mmr">MMR</option>
+                  <option value="mccee">MCCEE</option>
+                </select>
+              </label>
+              <label>
+                Email optional
+                <input id="createEmail" placeholder="customer@email.com" autocomplete="off" />
+              </label>
+              <label>
+                Duration
+                <select id="createDays">
+                  <option value="30">30 days</option>
+                  <option value="365">1 year</option>
+                  <option value="7">7 days</option>
+                </select>
+              </label>
+              <label class="grow">
+                Code
+                <div class="code-row">
+                  <input id="createCode" readonly />
+                  <button class="ghost" id="regenBtn">Regenerate</button>
+                </div>
+              </label>
+              <button class="primary button" id="createBtn">Create</button>
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -104,54 +133,7 @@
                 <tbody id="rows"></tbody>
               </table>
             </div>
-          </div>
-        </section>
-
-        <section class="view" id="view-projects" hidden>
-          <div class="panel">
-            <div class="diag-head">
-              <div>
-                <h2>Projects & Databases</h2>
-                <p>Per-project license/email counts and masked database connection details.</p>
-              </div>
-              <button class="ghost" id="projectsBtn">Load projects</button>
-            </div>
-            <div class="project-grid" id="projectGrid"></div>
             <div class="project-detail" id="projectDetail" hidden></div>
-          </div>
-        </section>
-
-        <section class="view" id="view-create" hidden>
-          <div class="panel form-panel">
-            <label>
-              Project
-              <select id="createProject">
-                <option value="maurair">MaurAIR</option>
-                <option value="mauricelle">MauricElle</option>
-                <option value="mmr">MMR</option>
-                <option value="mccee">MCCEE</option>
-              </select>
-            </label>
-            <label>
-              Email optional
-              <input id="createEmail" placeholder="customer@email.com" autocomplete="off" />
-            </label>
-            <label>
-              Duration
-              <select id="createDays">
-                <option value="30">30 days</option>
-                <option value="365">1 year</option>
-                <option value="7">7 days</option>
-              </select>
-            </label>
-            <label>
-              Code
-              <div class="code-row">
-                <input id="createCode" readonly />
-                <button class="ghost" id="regenBtn">Regenerate</button>
-              </div>
-            </label>
-            <button class="primary button" id="createBtn">Create license</button>
           </div>
         </section>
 

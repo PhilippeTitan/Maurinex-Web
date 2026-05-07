@@ -9,8 +9,6 @@ const els = {
   nav: Array.from(document.querySelectorAll('.nav-btn')),
   views: {
     licenses: $('view-licenses'),
-    projects: $('view-projects'),
-    create: $('view-create'),
     database: $('view-database'),
   },
   viewTitle: $('viewTitle'),
@@ -31,15 +29,12 @@ const els = {
   createCode: $('createCode'),
   regenBtn: $('regenBtn'),
   createBtn: $('createBtn'),
-  projectsBtn: $('projectsBtn'),
-  projectGrid: $('projectGrid'),
   projectDetail: $('projectDetail'),
   diagBtn: $('diagBtn'),
   diagGrid: $('diagGrid'),
 };
 
 let licenses = [];
-let projects = [];
 let projectDetail = null;
 let detailTab = 'accounts';
 
@@ -95,9 +90,7 @@ function setView(view) {
   for (const [key, node] of Object.entries(els.views)) node.hidden = key !== view;
   for (const btn of els.nav) btn.classList.toggle('is-active', btn.dataset.view === view);
   const titles = {
-    licenses: ['Licenses', 'Central license source of truth for MAURINEX projects.'],
-    projects: ['Projects', 'Project database inventory, license counts, and recent keys.'],
-    create: ['Create', 'Generate a new central license key.'],
+    licenses: ['Licenses', 'Select a project to inspect accounts, local data, central keys, and create licenses.'],
     database: ['Database', 'Central schema, counts, and latest migration.'],
   };
   els.viewTitle.textContent = titles[view][0];
@@ -152,52 +145,7 @@ async function loadLicenses() {
   licenses = Array.isArray(data.items) ? data.items : [];
   els.dbStatus.textContent = 'Connected';
   renderRows();
-}
-
-function renderProjects() {
-  els.projectGrid.innerHTML = projects.map((project) => {
-    const recent = (project.recent || []).map((item) => `
-      <div class="recent-item">
-        <span>${item.email ? escapeHtml(item.email) : '<span class="muted">Unassigned</span>'}</span>
-        <code>${escapeHtml(item.code)}</code>
-        <span>${escapeHtml(item.status || 'active')}</span>
-      </div>
-    `).join('');
-    const expected = (project.expected_env || []).join(', ');
-    const source = (project.source_env || []).join(', ');
-    return `
-      <article class="project-card">
-        <div class="project-head">
-          <div>
-            <h3>${escapeHtml(project.name)}</h3>
-            <p>${escapeHtml(project.kind)}</p>
-          </div>
-          ${project.db?.configured ? '<span class="badge active">DB linked</span>' : '<span class="badge paused">Not linked</span>'}
-        </div>
-        <div class="project-meta">
-          <div><span>Licenses</span><strong>${project.license_count || 0}</strong></div>
-          <div><span>Active</span><strong>${project.active_count || 0}</strong></div>
-          <div><span>Accounts</span><strong>${project.account_count ?? '-'}</strong></div>
-          <div><span>Expired</span><strong>${project.expired_count || 0}</strong></div>
-        </div>
-        <div class="mini-grid">
-          <div class="mini-row"><span>Panel env</span><strong>${escapeHtml(project.configured_env || expected || '-')}</strong></div>
-          <div class="mini-row"><span>Host</span><strong>${escapeHtml(project.db?.host || '-')}</strong></div>
-          <div class="mini-row"><span>Database</span><strong>${escapeHtml(project.db?.database || '-')}</strong></div>
-        </div>
-        <div class="mini-grid">
-          <div class="mini-row"><span>Local project env</span><strong>${escapeHtml(source || 'No DB env found')}</strong></div>
-          <div class="mini-row"><span>User</span><strong>${escapeHtml(project.db?.user || '-')}</strong></div>
-          <div class="mini-row"><span>SSL</span><strong>${escapeHtml(project.db?.sslmode || '-')}</strong></div>
-        </div>
-        <div class="recent-list">
-          <h4>Recent licenses</h4>
-          ${recent || '<div class="muted">No central licenses for this project yet.</div>'}
-        </div>
-        <button class="ghost" data-project-open="${escapeHtml(project.id)}">Open details</button>
-      </article>
-    `;
-  }).join('');
+  await loadSelectedProjectDetail();
 }
 
 function renderSimpleRows(rows, columns) {
@@ -299,8 +247,8 @@ function renderDetailPane(detail) {
 
 function renderProjectDetail() {
   if (!projectDetail) {
-    els.projectDetail.hidden = true;
-    els.projectDetail.innerHTML = '';
+    els.projectDetail.hidden = false;
+    els.projectDetail.innerHTML = '<div class="empty-state">Select a project to inspect its accounts, licenses, and tables.</div>';
     return;
   }
 
@@ -333,14 +281,17 @@ async function openProjectDetail(projectId) {
   detailTab = 'accounts';
   projectDetail = await api(`/.netlify/functions/mx_project_detail?project=${encodeURIComponent(projectId)}`);
   renderProjectDetail();
-  els.projectDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-async function loadProjects() {
-  els.projectGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading</span></div>';
-  const data = await api('/.netlify/functions/mx_projects');
-  projects = Array.isArray(data.projects) ? data.projects : [];
-  renderProjects();
+async function loadSelectedProjectDetail() {
+  const project = els.projectFilter.value;
+  if (project === 'all') {
+    projectDetail = null;
+    renderProjectDetail();
+    return;
+  }
+  els.createProject.value = project;
+  await openProjectDetail(project);
 }
 
 async function checkAuth() {
@@ -375,7 +326,6 @@ async function checkAuth() {
   if (authenticated) {
     try {
       await loadLicenses();
-      await loadProjects();
     } catch (err) {
       console.error('Database load failed:', err);
       els.dbStatus.textContent = err.message || 'Error';
@@ -425,7 +375,11 @@ async function loadDiagnostics() {
 
 function wire() {
   els.nav.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
-  [els.search, els.projectFilter, els.statusFilter].forEach((node) => node.addEventListener('input', renderRows));
+  [els.search, els.statusFilter].forEach((node) => node.addEventListener('input', renderRows));
+  els.projectFilter.addEventListener('change', async () => {
+    renderRows();
+    await loadSelectedProjectDetail();
+  });
   els.refreshBtn.addEventListener('click', loadLicenses);
   els.exportBtn.addEventListener('click', async () => {
     await copyText(JSON.stringify(licenses, null, 2));
@@ -433,6 +387,11 @@ function wire() {
     setTimeout(() => (els.exportBtn.textContent = 'Copy JSON'), 900);
   });
   els.regenBtn.addEventListener('click', () => { els.createCode.value = randomHex(16); });
+  els.createProject.addEventListener('change', async () => {
+    els.projectFilter.value = els.createProject.value;
+    renderRows();
+    await loadSelectedProjectDetail();
+  });
   els.createBtn.addEventListener('click', async () => {
     const email = String(els.createEmail.value || '').trim();
     if (email && !email.includes('@')) return alert('Enter a valid email or leave it blank.');
@@ -448,8 +407,11 @@ function wire() {
     await copyText(data.item.code);
     els.createCode.value = randomHex(16);
     els.createEmail.value = '';
-    setView('licenses');
+    els.projectFilter.value = data.item.project_id;
+    els.createProject.value = data.item.project_id;
     await loadLicenses();
+    renderRows();
+    await loadSelectedProjectDetail();
   });
   els.rows.addEventListener('click', async (e) => {
     const btn = e.target.closest('button[data-act]');
@@ -464,12 +426,6 @@ function wire() {
     await doAction(act, project, code);
   });
   els.diagBtn.addEventListener('click', loadDiagnostics);
-  els.projectsBtn.addEventListener('click', loadProjects);
-  els.projectGrid.addEventListener('click', async (e) => {
-    const btn = e.target.closest('button[data-project-open]');
-    if (!btn) return;
-    await openProjectDetail(btn.dataset.projectOpen);
-  });
   els.projectDetail.addEventListener('click', (e) => {
     const close = e.target.closest('button[data-detail-close]');
     if (close) {
@@ -486,4 +442,5 @@ function wire() {
 
 els.createCode.value = randomHex(16);
 wire();
+renderProjectDetail();
 checkAuth();
