@@ -128,14 +128,7 @@ function renderRows() {
       <td><code>${escapeHtml(item.code)}</code></td>
       <td>${escapeHtml(fmtDate(item.expires_at))}</td>
       <td>${badge(item)}</td>
-      <td>
-        <div class="row-actions">
-          <button data-act="copy" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">Copy</button>
-          <button data-act="m1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">+1 Month</button>
-          <button data-act="y1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">+1 Year</button>
-          <button data-act="toggle" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">Toggle</button>
-        </div>
-      </td>
+      <td><button class="action-trigger" data-act-trigger data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">Actions ▾</button></td>
     </tr>
   `).join('');
 }
@@ -373,6 +366,62 @@ async function loadDiagnostics() {
   els.diagGrid.innerHTML = rows.map(([k, v]) => `<div class="kv"><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`).join('');
 }
 
+
+// ── Bubble popover ─────────────────────────────────────────────────────────
+let activeBubble = null;
+
+function closeBubble() {
+  if (activeBubble) { activeBubble.remove(); activeBubble = null; }
+}
+
+function openBubble(triggerBtn, item) {
+  closeBubble();
+  const bubble = document.createElement('div');
+  bubble.className = 'action-bubble';
+  bubble.innerHTML = `
+    <div class="bubble-header">
+      <code class="bubble-code">${escapeHtml(item.code)}</code>
+      <button class="bubble-close" data-bubble-close>✕</button>
+    </div>
+    <div class="bubble-actions">
+      <button class="bubble-btn" data-bact="copy" data-code="${escapeHtml(item.code)}"><span class="bubble-icon">⎘</span>Copy code</button>
+      <button class="bubble-btn" data-bact="m1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}"><span class="bubble-icon">＋</span>Extend 1 month</button>
+      <button class="bubble-btn" data-bact="y1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}"><span class="bubble-icon">＋</span>Extend 1 year</button>
+      <button class="bubble-btn bubble-btn-warn" data-bact="toggle" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}"><span class="bubble-icon">⏸</span>${item.status === 'paused' ? 'Resume' : 'Pause'}</button>
+    </div>
+  `;
+  document.body.appendChild(bubble);
+  activeBubble = bubble;
+  activeBubble.dataset.forCode = item.code;
+
+  const rect = triggerBtn.getBoundingClientRect();
+  const bw = 220;
+  let left = rect.left + rect.width / 2 - bw / 2 + window.scrollX;
+  let top = rect.bottom + window.scrollY + 8;
+  if (left + bw > window.innerWidth - 12) left = window.innerWidth - bw - 12;
+  if (left < 12) left = 12;
+  if (rect.bottom + 185 > window.innerHeight) top = rect.top + window.scrollY - 185 - 4;
+  bubble.style.cssText = `left:${left}px;top:${top}px;width:${bw}px`;
+
+  bubble.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-bubble-close]')) { closeBubble(); return; }
+    const btn = e.target.closest('[data-bact]');
+    if (!btn) return;
+    const { bact, project, code } = btn.dataset;
+    if (bact === 'copy') {
+      await copyText(code);
+      btn.innerHTML = '<span class="bubble-icon">✓</span>Copied!';
+      btn.classList.add('bubble-btn-success');
+      setTimeout(closeBubble, 700);
+      return;
+    }
+    btn.innerHTML = '<span class="bubble-icon">…</span>Working';
+    btn.disabled = true;
+    try { await doAction(bact, project, code); } catch(e) { console.error(e); }
+    closeBubble();
+  });
+}
+
 function wire() {
   els.nav.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
   [els.search, els.statusFilter].forEach((node) => node.addEventListener('input', renderRows));
@@ -413,17 +462,22 @@ function wire() {
     renderRows();
     await loadSelectedProjectDetail();
   });
-  els.rows.addEventListener('click', async (e) => {
-    const btn = e.target.closest('button[data-act]');
-    if (!btn) return;
-    const { act, project, code } = btn.dataset;
-    if (act === 'copy') {
-      await copyText(code);
-      btn.textContent = 'Copied';
-      setTimeout(() => (btn.textContent = 'Copy'), 900);
-      return;
-    }
-    await doAction(act, project, code);
+  els.rows.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-act-trigger]');
+    if (!trigger) return;
+    const { project, code } = trigger.dataset;
+    if (activeBubble && activeBubble.dataset.forCode === code) { closeBubble(); return; }
+    const item = licenses.find((l) => l.code === code && l.project_id === project);
+    if (item) openBubble(trigger, item);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!activeBubble) return;
+    if (!activeBubble.contains(e.target) && !e.target.closest('[data-act-trigger]')) closeBubble();
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeBubble();
   });
   els.diagBtn.addEventListener('click', loadDiagnostics);
   els.projectDetail.addEventListener('click', (e) => {

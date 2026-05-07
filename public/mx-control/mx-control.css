@@ -256,3 +256,110 @@ code {
   .create-strip { grid-template-columns: 1fr; }
   .project-meta, .mini-grid, .recent-item { grid-template-columns: 1fr; }
 }
+
+/* ── Font size bumps ─────────────────────────── */
+body { font-size: 15px; }
+td { font-size: 14px; padding: 14px; }
+th { font-size: 11px; padding: 12px 14px; }
+input, select { font-size: 14px; }
+.nav-btn, button { font-size: 13.5px; }
+code { font-size: 12.5px; }
+.badge { font-size: 11px; }
+.metrics strong { font-size: 28px; }
+
+/* ── Action trigger button ───────────────────── */
+.action-trigger {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font: 500 12.5px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .13s;
+}
+.action-trigger:hover {
+  color: var(--gold);
+  border-color: rgba(214,169,75,.45);
+  background: rgba(214,169,75,.08);
+}
+
+/* ── Action bubble ───────────────────────────── */
+.action-bubble {
+  position: absolute;
+  z-index: 9999;
+  background: var(--panel);
+  border: 1px solid rgba(214,169,75,.25);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.3);
+  overflow: hidden;
+  animation: bubblePop .13s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes bubblePop {
+  from { opacity: 0; transform: scale(.92) translateY(-4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel2);
+}
+.bubble-code {
+  font: 11px var(--mono);
+  color: var(--gold);
+  background: rgba(214,169,75,.08);
+  border: 1px solid rgba(214,169,75,.18);
+  border-radius: 5px;
+  padding: 2px 7px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bubble-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.bubble-close:hover { color: var(--text); }
+
+.bubble-actions {
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bubble-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: 500 13px var(--sans);
+  cursor: pointer;
+  transition: background .1s, border-color .1s;
+}
+.bubble-btn:hover { background: rgba(255,255,255,.04); border-color: var(--line); }
+.bubble-btn:disabled { opacity: .5; cursor: not-allowed; }
+.bubble-icon { font-size: 13px; width: 18px; text-align: center; flex-shrink: 0; color: var(--muted); }
+.bubble-btn-warn { color: var(--amber); }
+.bubble-btn-warn .bubble-icon { color: var(--amber); }
+.bubble-btn-warn:hover { background: rgba(228,168,91,.08); border-color: rgba(228,168,91,.2); }
+.bubble-btn-success { color: var(--green) !important; }
