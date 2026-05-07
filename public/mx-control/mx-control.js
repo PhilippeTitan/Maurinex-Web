@@ -161,6 +161,7 @@ function renderProjects() {
       </div>
     `).join('');
     const expected = (project.expected_env || []).join(', ');
+    const source = (project.source_env || []).join(', ');
     return `
       <article class="project-card">
         <div class="project-head">
@@ -177,9 +178,14 @@ function renderProjects() {
           <div><span>Expired</span><strong>${project.expired_count || 0}</strong></div>
         </div>
         <div class="mini-grid">
-          <div class="mini-row"><span>Env</span><strong>${escapeHtml(project.configured_env || expected || '-')}</strong></div>
+          <div class="mini-row"><span>Panel env</span><strong>${escapeHtml(project.configured_env || expected || '-')}</strong></div>
           <div class="mini-row"><span>Host</span><strong>${escapeHtml(project.db?.host || '-')}</strong></div>
           <div class="mini-row"><span>Database</span><strong>${escapeHtml(project.db?.database || '-')}</strong></div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-row"><span>Local project env</span><strong>${escapeHtml(source || 'No DB env found')}</strong></div>
+          <div class="mini-row"><span>User</span><strong>${escapeHtml(project.db?.user || '-')}</strong></div>
+          <div class="mini-row"><span>SSL</span><strong>${escapeHtml(project.db?.sslmode || '-')}</strong></div>
         </div>
         <div class="recent-list">
           <h4>Recent licenses</h4>
