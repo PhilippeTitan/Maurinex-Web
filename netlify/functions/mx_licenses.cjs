@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const { query } = require('./_mx_db.cjs');
 const { requireAdmin } = require('./_mx_auth.cjs');
-const { json, methodNotAllowed } = require('./_mx_http.cjs');
+const { json, methodNotAllowed, serverError } = require('./_mx_http.cjs');
 
 function item(row) {
   return {
@@ -34,73 +34,77 @@ exports.handler = async (event) => {
   const denied = requireAdmin(event);
   if (denied) return denied;
 
-  if (event.httpMethod === 'GET') {
-    const res = await query(`
-      select
-        l.project_id,
-        p.name as project_name,
-        l.code,
-        l.email,
-        l.status,
-        l.expires_at,
-        l.created_at,
-        l.assigned_at,
-        l.source_system
-      from license_keys l
-      left join maurinex_projects p on p.id = l.project_id
-      order by l.created_at desc
-      limit 1000
-    `);
-    return json(200, { items: res.rows.map(item) });
-  }
-
-  if (event.httpMethod === 'POST') {
-    let body;
-    try {
-      body = JSON.parse(event.body || '{}');
-    } catch {
-      return json(400, { error: 'invalid_json' });
+  try {
+    if (event.httpMethod === 'GET') {
+      const res = await query(`
+        select
+          l.project_id,
+          p.name as project_name,
+          l.code,
+          l.email,
+          l.status,
+          l.expires_at,
+          l.created_at,
+          l.assigned_at,
+          l.source_system
+        from license_keys l
+        left join maurinex_projects p on p.id = l.project_id
+        order by l.created_at desc
+        limit 1000
+      `);
+      return json(200, { items: res.rows.map(item) });
     }
 
-    const projectId = String(body.project_id || '').trim().toLowerCase();
-    if (!projectId) return json(400, { error: 'missing_project_id' });
+    if (event.httpMethod === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(event.body || '{}');
+      } catch {
+        return json(400, { error: 'invalid_json' });
+      }
 
-    const projectName = String(body.project_name || projectId).trim();
-    const code = String(body.code || '').trim() || randomCode();
-    const email = normalizeEmail(body.email);
-    const status = normalizeStatus(body.status);
-    const days = Number.isFinite(Number(body.days)) ? Math.max(1, Math.min(3650, Number(body.days))) : 30;
-    const expires = body.expires_at ? new Date(String(body.expires_at)) : new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-    if (!Number.isFinite(expires.getTime())) return json(400, { error: 'invalid_expires_at' });
+      const projectId = String(body.project_id || '').trim().toLowerCase();
+      if (!projectId) return json(400, { error: 'missing_project_id' });
 
-    await query(
-      `
-      insert into maurinex_projects (id, name, source_note, updated_at)
-      values ($1, $2, 'Created from mx-control', now())
-      on conflict (id) do update set name = excluded.name, updated_at = now()
-      `,
-      [projectId, projectName]
-    );
+      const projectName = String(body.project_name || projectId).trim();
+      const code = String(body.code || '').trim() || randomCode();
+      const email = normalizeEmail(body.email);
+      const status = normalizeStatus(body.status);
+      const days = Number.isFinite(Number(body.days)) ? Math.max(1, Math.min(3650, Number(body.days))) : 30;
+      const expires = body.expires_at ? new Date(String(body.expires_at)) : new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+      if (!Number.isFinite(expires.getTime())) return json(400, { error: 'invalid_expires_at' });
 
-    const res = await query(
-      `
-      insert into license_keys (
-        project_id, code, email, status, expires_at, created_at, assigned_at,
-        source_system, source_table, source_payload, migrated_at
-      )
-      values ($1,$2,$3,$4,$5,now(),$6,'maurinex-panel','mx-control', '{}'::jsonb, now())
-      on conflict (project_id, code) do update set
-        email = excluded.email,
-        status = excluded.status,
-        expires_at = excluded.expires_at,
-        assigned_at = coalesce(license_keys.assigned_at, excluded.assigned_at),
-        migrated_at = now()
-      returning *
-      `,
-      [projectId, code, email, status, expires.toISOString(), email ? new Date().toISOString() : null]
-    );
+      await query(
+        `
+        insert into maurinex_projects (id, name, source_note, updated_at)
+        values ($1, $2, 'Created from mx-control', now())
+        on conflict (id) do update set name = excluded.name, updated_at = now()
+        `,
+        [projectId, projectName]
+      );
 
-    return json(200, { item: item(res.rows[0]) });
+      const res = await query(
+        `
+        insert into license_keys (
+          project_id, code, email, status, expires_at, created_at, assigned_at,
+          source_system, source_table, source_payload, migrated_at
+        )
+        values ($1,$2,$3,$4,$5,now(),$6,'maurinex-panel','mx-control', '{}'::jsonb, now())
+        on conflict (project_id, code) do update set
+          email = excluded.email,
+          status = excluded.status,
+          expires_at = excluded.expires_at,
+          assigned_at = coalesce(license_keys.assigned_at, excluded.assigned_at),
+          migrated_at = now()
+        returning *
+        `,
+        [projectId, code, email, status, expires.toISOString(), email ? new Date().toISOString() : null]
+      );
+
+      return json(200, { item: item(res.rows[0]) });
+    }
+  } catch (error) {
+    return serverError(error);
   }
 
   return methodNotAllowed();

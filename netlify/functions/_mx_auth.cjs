@@ -78,6 +78,36 @@ function currentUser(event) {
   }
 }
 
+function sessionDebug(event) {
+  const cookies = parseCookies(event);
+  const token = cookies[COOKIE_NAME];
+  const [body = '', sig = ''] = String(token || '').split('.');
+  const debug = {
+    cookieHeaderPresent: !!(event.headers.cookie || event.headers.Cookie),
+    cookieNames: Object.keys(cookies),
+    sessionCookiePresent: !!token,
+    sessionTokenParts: token ? String(token).split('.').length : 0,
+    sessionSecretConfigured: !!String(process.env.MX_CONTROL_JWT_SECRET || process.env.MAURINEX_CONTROL_JWT_SECRET || process.env.MAURAIR_JWT_SECRET || '').trim(),
+    adminEmail: ADMIN_EMAIL,
+  };
+
+  if (!body || !sig) return debug;
+
+  try {
+    const expected = crypto.createHmac('sha256', secret()).update(body).digest('base64url');
+    const payload = JSON.parse(fromBase64url(body));
+    debug.payloadEmail = String(payload.email || '').toLowerCase();
+    debug.payloadExpired = Number(payload.exp || 0) < Math.floor(Date.now() / 1000);
+    debug.adminEmailMatches = debug.payloadEmail === ADMIN_EMAIL;
+    debug.signatureLengthMatches = Buffer.from(sig).length === Buffer.from(expected).length;
+    debug.signatureMatches = debug.signatureLengthMatches && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+  } catch (error) {
+    debug.verifyError = String(error?.message || error || 'verify_failed');
+  }
+
+  return debug;
+}
+
 function requireAdmin(event) {
   const user = currentUser(event);
   if (!user) {
@@ -106,5 +136,6 @@ module.exports = {
   originFromEvent,
   parseCookies,
   requireAdmin,
+  sessionDebug,
   sessionCookie,
 };
