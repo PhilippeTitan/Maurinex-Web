@@ -14,8 +14,8 @@ const PROJECTS = [
     id: 'maurair',
     name: 'MaurAIR',
     kind: 'license + confirmation',
-    env: ['MAURAIR_SITE_DB_URL', 'LICENSE_OVERLORD', 'LICENSE_CODE'],
-    sourceEnv: ['MAURAIR_SITE_DB_URL', 'LICENSE_OVERLORD', 'LICENSE_CODE'],
+    env: ['MAURAIR_SITE_DB_URL'],
+    sourceEnv: ['MAURAIR_SITE_DB_URL'],
   },
   {
     id: 'mauricelle',
