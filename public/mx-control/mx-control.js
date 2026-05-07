@@ -150,17 +150,31 @@ async function checkAuth() {
   const params = new URLSearchParams(location.search);
   const error = params.get('error');
   if (error) els.gateError.textContent = `Access error: ${error}`;
+  
+  let authenticated = false;
   try {
     const data = await api('/.netlify/functions/mx_auth_me');
     els.sessionStatus.textContent = data.user?.email || 'Admin';
     els.gate.hidden = true;
     els.app.hidden = false;
-    await loadLicenses();
-  } catch {
+    authenticated = true;
+  } catch (err) {
+    console.error('Auth check failed:', err);
     els.sessionStatus.textContent = 'Signed out';
     els.dbStatus.textContent = 'Locked';
     els.gate.hidden = false;
     els.app.hidden = true;
+    return;
+  }
+
+  if (authenticated) {
+    try {
+      await loadLicenses();
+    } catch (err) {
+      console.error('Database load failed:', err);
+      els.dbStatus.textContent = err.message || 'Error';
+      // We stay in the app so user can click 'Database' tab for diagnostics
+    }
   }
 }
 
