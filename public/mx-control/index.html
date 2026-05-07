@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAURINEX Control</title>
+  <link rel="stylesheet" href="./mx-control.css" />
+</head>
+<body>
+  <main class="shell">
+    <aside class="side">
+      <div class="brand">
+        <div class="mark">MX</div>
+        <div>
+          <div class="brand-title">MAURINEX</div>
+          <div class="brand-sub">Control</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn is-active" data-view="licenses">Licenses</button>
+        <button class="nav-btn" data-view="create">Create</button>
+        <button class="nav-btn" data-view="database">Database</button>
+      </nav>
+
+      <div class="status">
+        <div><span>Session</span><strong id="sessionStatus">Checking</strong></div>
+        <div><span>Database</span><strong id="dbStatus">Unknown</strong></div>
+      </div>
+
+      <a class="logout" href="/.netlify/functions/mx_auth_logout">Sign out</a>
+    </aside>
+
+    <section class="main">
+      <section class="gate" id="gate">
+        <div class="gate-box">
+          <div class="eyebrow">Owner access</div>
+          <h1>MAURINEX Control</h1>
+          <p>Sign in with the authorized Maurinex admin account to manage central license keys.</p>
+          <a class="primary" href="/.netlify/functions/mx_auth_start">Continue with Google</a>
+          <div class="gate-error" id="gateError"></div>
+        </div>
+      </section>
+
+      <section class="app" id="app" hidden>
+        <header class="top">
+          <div>
+            <h1 id="viewTitle">Licenses</h1>
+            <p id="viewSub">Central license source of truth for MaurAIR, MauricElle, MMR, MCCEE, and future projects.</p>
+          </div>
+          <div class="top-actions">
+            <button class="ghost" id="refreshBtn">Refresh</button>
+            <button class="ghost" id="exportBtn">Copy JSON</button>
+          </div>
+        </header>
+
+        <section class="metrics">
+          <div><span>Total</span><strong id="totalMetric">0</strong></div>
+          <div><span>Active</span><strong id="activeMetric">0</strong></div>
+          <div><span>Unassigned</span><strong id="unassignedMetric">0</strong></div>
+          <div><span>Expired</span><strong id="expiredMetric">0</strong></div>
+        </section>
+
+        <section class="view" id="view-licenses">
+          <div class="panel">
+            <div class="filters">
+              <label>
+                Project
+                <select id="projectFilter">
+                  <option value="all">All projects</option>
+                  <option value="maurair">MaurAIR</option>
+                  <option value="mauricelle">MauricElle</option>
+                  <option value="mmr">MMR</option>
+                  <option value="mccee">MCCEE</option>
+                </select>
+              </label>
+              <label class="grow">
+                Search
+                <input id="search" placeholder="email, project, or code" autocomplete="off" />
+              </label>
+              <label>
+                Status
+                <select id="statusFilter">
+                  <option value="all">All</option>
+                  <option value="active">Active</option>
+                  <option value="paused">Paused</option>
+                  <option value="expired">Expired</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Project</th>
+                    <th>Email</th>
+                    <th>Code</th>
+                    <th>Expires</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-create" hidden>
+          <div class="panel form-panel">
+            <label>
+              Project
+              <select id="createProject">
+                <option value="maurair">MaurAIR</option>
+                <option value="mauricelle">MauricElle</option>
+                <option value="mmr">MMR</option>
+                <option value="mccee">MCCEE</option>
+              </select>
+            </label>
+            <label>
+              Email optional
+              <input id="createEmail" placeholder="customer@email.com" autocomplete="off" />
+            </label>
+            <label>
+              Duration
+              <select id="createDays">
+                <option value="30">30 days</option>
+                <option value="365">1 year</option>
+                <option value="7">7 days</option>
+              </select>
+            </label>
+            <label>
+              Code
+              <div class="code-row">
+                <input id="createCode" readonly />
+                <button class="ghost" id="regenBtn">Regenerate</button>
+              </div>
+            </label>
+            <button class="primary button" id="createBtn">Create license</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-database" hidden>
+          <div class="panel">
+            <div class="diag-head">
+              <div>
+                <h2>Central DB</h2>
+                <p>Shows schema and counts only. Connection strings stay server-side.</p>
+              </div>
+              <button class="ghost" id="diagBtn">Load diagnostics</button>
+            </div>
+            <div class="diag-grid" id="diagGrid"></div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="./mx-control.js"></script>
+</body>
+</html>

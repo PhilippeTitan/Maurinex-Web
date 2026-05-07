@@ -1,0 +1,251 @@
+const $ = (id) => document.getElementById(id);
+
+const els = {
+  gate: $('gate'),
+  app: $('app'),
+  gateError: $('gateError'),
+  sessionStatus: $('sessionStatus'),
+  dbStatus: $('dbStatus'),
+  nav: Array.from(document.querySelectorAll('.nav-btn')),
+  views: {
+    licenses: $('view-licenses'),
+    create: $('view-create'),
+    database: $('view-database'),
+  },
+  viewTitle: $('viewTitle'),
+  viewSub: $('viewSub'),
+  rows: $('rows'),
+  projectFilter: $('projectFilter'),
+  statusFilter: $('statusFilter'),
+  search: $('search'),
+  refreshBtn: $('refreshBtn'),
+  exportBtn: $('exportBtn'),
+  totalMetric: $('totalMetric'),
+  activeMetric: $('activeMetric'),
+  unassignedMetric: $('unassignedMetric'),
+  expiredMetric: $('expiredMetric'),
+  createProject: $('createProject'),
+  createEmail: $('createEmail'),
+  createDays: $('createDays'),
+  createCode: $('createCode'),
+  regenBtn: $('regenBtn'),
+  createBtn: $('createBtn'),
+  diagBtn: $('diagBtn'),
+  diagGrid: $('diagGrid'),
+};
+
+let licenses = [];
+
+function randomHex(bytes = 16) {
+  const arr = new Uint8Array(bytes);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function isExpired(item) {
+  const d = new Date(item.expires_at);
+  return Number.isFinite(d.getTime()) && d.getTime() <= Date.now();
+}
+
+function fmtDate(value) {
+  const d = new Date(value);
+  return Number.isFinite(d.getTime()) ? d.toLocaleString() : '-';
+}
+
+function badge(item) {
+  if (isExpired(item)) return '<span class="badge expired">Expired</span>';
+  if (item.status === 'paused') return '<span class="badge paused">Paused</span>';
+  return '<span class="badge active">Active</span>';
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: {
+      'content-type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || `http_${res.status}`);
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+function setView(view) {
+  for (const [key, node] of Object.entries(els.views)) node.hidden = key !== view;
+  for (const btn of els.nav) btn.classList.toggle('is-active', btn.dataset.view === view);
+  const titles = {
+    licenses: ['Licenses', 'Central license source of truth for MAURINEX projects.'],
+    create: ['Create', 'Generate a new central license key.'],
+    database: ['Database', 'Central schema, counts, and latest migration.'],
+  };
+  els.viewTitle.textContent = titles[view][0];
+  els.viewSub.textContent = titles[view][1];
+}
+
+function filtered() {
+  const q = String(els.search.value || '').trim().toLowerCase();
+  const project = els.projectFilter.value;
+  const status = els.statusFilter.value;
+  return licenses.filter((item) => {
+    const expired = isExpired(item);
+    if (project !== 'all' && item.project_id !== project) return false;
+    if (status === 'expired' && !expired) return false;
+    if (status !== 'all' && status !== 'expired' && (expired || item.status !== status)) return false;
+    if (!q) return true;
+    return [item.project_id, item.project_name, item.email, item.code].some((v) => String(v || '').toLowerCase().includes(q));
+  });
+}
+
+function renderMetrics() {
+  els.totalMetric.textContent = licenses.length;
+  els.activeMetric.textContent = licenses.filter((x) => !isExpired(x) && x.status !== 'paused').length;
+  els.unassignedMetric.textContent = licenses.filter((x) => !String(x.email || '').trim()).length;
+  els.expiredMetric.textContent = licenses.filter(isExpired).length;
+}
+
+function renderRows() {
+  const rows = filtered();
+  renderMetrics();
+  els.rows.innerHTML = rows.map((item) => `
+    <tr>
+      <td>${escapeHtml(item.project_name || item.project_id)}</td>
+      <td>${item.email ? escapeHtml(item.email) : '<span class="muted">Unassigned</span>'}</td>
+      <td><code>${escapeHtml(item.code)}</code></td>
+      <td>${escapeHtml(fmtDate(item.expires_at))}</td>
+      <td>${badge(item)}</td>
+      <td>
+        <div class="row-actions">
+          <button data-act="copy" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">Copy</button>
+          <button data-act="m1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">+1 Month</button>
+          <button data-act="y1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">+1 Year</button>
+          <button data-act="toggle" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">Toggle</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function loadLicenses() {
+  const data = await api('/.netlify/functions/mx_licenses');
+  licenses = Array.isArray(data.items) ? data.items : [];
+  els.dbStatus.textContent = 'Connected';
+  renderRows();
+}
+
+async function checkAuth() {
+  const params = new URLSearchParams(location.search);
+  const error = params.get('error');
+  if (error) els.gateError.textContent = `Access error: ${error}`;
+  try {
+    const data = await api('/.netlify/functions/mx_auth_me');
+    els.sessionStatus.textContent = data.user?.email || 'Admin';
+    els.gate.hidden = true;
+    els.app.hidden = false;
+    await loadLicenses();
+  } catch {
+    els.sessionStatus.textContent = 'Signed out';
+    els.dbStatus.textContent = 'Locked';
+    els.gate.hidden = false;
+    els.app.hidden = true;
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+}
+
+async function doAction(action, projectId, code) {
+  await api('/.netlify/functions/mx_license_action', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: action === 'toggle' ? 'toggle' : 'extend',
+      project_id: projectId,
+      code,
+      months: action === 'm1' ? 1 : undefined,
+      years: action === 'y1' ? 1 : undefined,
+    }),
+  });
+  await loadLicenses();
+}
+
+async function loadDiagnostics() {
+  els.diagGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading</span></div>';
+  const data = await api('/.netlify/functions/mx_db_diag');
+  const rows = [
+    ['Configured', data.configured ? 'yes' : 'no'],
+    ['Tables', (data.tables || []).join(', ') || '-'],
+    ['Counts', JSON.stringify(data.counts || [], null, 2)],
+    ['Latest migration', data.latestMigration ? `${data.latestMigration.id} at ${fmtDate(data.latestMigration.created_at)}` : '-'],
+  ];
+  els.diagGrid.innerHTML = rows.map(([k, v]) => `<div class="kv"><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`).join('');
+}
+
+function wire() {
+  els.nav.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
+  [els.search, els.projectFilter, els.statusFilter].forEach((node) => node.addEventListener('input', renderRows));
+  els.refreshBtn.addEventListener('click', loadLicenses);
+  els.exportBtn.addEventListener('click', async () => {
+    await copyText(JSON.stringify(licenses, null, 2));
+    els.exportBtn.textContent = 'Copied';
+    setTimeout(() => (els.exportBtn.textContent = 'Copy JSON'), 900);
+  });
+  els.regenBtn.addEventListener('click', () => { els.createCode.value = randomHex(16); });
+  els.createBtn.addEventListener('click', async () => {
+    const email = String(els.createEmail.value || '').trim();
+    if (email && !email.includes('@')) return alert('Enter a valid email or leave it blank.');
+    const data = await api('/.netlify/functions/mx_licenses', {
+      method: 'POST',
+      body: JSON.stringify({
+        project_id: els.createProject.value,
+        code: els.createCode.value,
+        email: email || undefined,
+        days: Number(els.createDays.value || 30),
+      }),
+    });
+    await copyText(data.item.code);
+    els.createCode.value = randomHex(16);
+    els.createEmail.value = '';
+    setView('licenses');
+    await loadLicenses();
+  });
+  els.rows.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const { act, project, code } = btn.dataset;
+    if (act === 'copy') {
+      await copyText(code);
+      btn.textContent = 'Copied';
+      setTimeout(() => (btn.textContent = 'Copy'), 900);
+      return;
+    }
+    await doAction(act, project, code);
+  });
+  els.diagBtn.addEventListener('click', loadDiagnostics);
+}
+
+els.createCode.value = randomHex(16);
+wire();
+checkAuth();

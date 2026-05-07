@@ -4,3 +4,16 @@
 
 [build.environment]
   NODE_VERSION = "18"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/mx-control"
+  to = "/mx-control/"
+  status = 301
+
+[[redirects]]
+  from = "/mx-control/*"
+  to = "/mx-control/index.html"
+  status = 200

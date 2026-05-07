@@ -29,3 +29,7 @@ logs/
 
 # Cache
 .cache/
+.npm-cache/
+
+# Local Netlify folder
+.netlify
