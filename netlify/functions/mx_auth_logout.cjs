@@ -4,7 +4,9 @@ exports.handler = async () => ({
   statusCode: 302,
   headers: {
     Location: '/mx-control/',
-    'Set-Cookie': clearCookie('mx_control_session'),
+  },
+  multiValueHeaders: {
+    'Set-Cookie': [clearCookie('mx_control_session')],
   },
   body: '',
 });

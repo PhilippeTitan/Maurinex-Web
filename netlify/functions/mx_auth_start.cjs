@@ -27,7 +27,9 @@ exports.handler = async (event) => {
     statusCode: 302,
     headers: {
       Location: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`,
-      'Set-Cookie': cookie(STATE_COOKIE, state, { maxAge: 10 * 60 }),
+    },
+    multiValueHeaders: {
+      'Set-Cookie': [cookie(STATE_COOKIE, state, { maxAge: 10 * 60 })],
     },
     body: '',
   };

@@ -5,8 +5,8 @@ function redirect(location, cookies = []) {
     statusCode: 302,
     headers: {
       Location: location,
-      ...(cookies.length ? { 'Set-Cookie': cookies } : {}),
     },
+    ...(cookies.length ? { multiValueHeaders: { 'Set-Cookie': cookies } } : {}),
     body: '',
   };
 }
