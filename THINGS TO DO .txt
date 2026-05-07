@@ -4,4 +4,32 @@ Work on udpating and ensuring the translation logic transitions well without ove
 
 Remove one of the services buttons in the desktop header
 
-Compare the logic of Philippedezign and Maurinex to understand why Maurinex is heavier than Philippedezign
+Performance comparison: PhilippeDezign vs Maurinex
+
+PhilippeDezign feels faster on mobile/desktop even though it loads more images.
+The main difference does not seem to be image weight. Maurinex actually ships
+smaller optimized local image assets, but it has more runtime visual complexity,
+more CSS, more animated layers, and more first-screen UI systems.
+
+Observed numbers:
+- Maurinex built CSS: about 94 KB.
+- PhilippeDezign built CSS: about 26 KB.
+- Maurinex initial app JS: about 49 KB, with React/ReactDOM/Three split into chunks.
+- PhilippeDezign main JS: about 793 KB, monolithic.
+- PhilippeDezign has about 345 remote gallery image URLs, but only a small set is used on the homepage at first.
+- Existing Maurinex Lighthouse report showed FCP around 7.5s, LCP around 12.1s, TBT around 180ms, CLS 0.
+
+Likely reasons Maurinex feels heavier:
+- CSS is much larger and includes many filters, blurs, shadows, animations, skeleton effects, fixed/sticky surfaces, and page styles all loaded together.
+- Mobile hero uses several ambient animated layers and blur/filter effects.
+- Desktop hero applies scroll-based blur/opacity and uses a Three.js background, although Three is already lazy-loaded and skipped on mobile.
+- Home page manages custom routing, language UI, skeleton loading, delayed below-fold render, scroll effects, mobile/desktop branching, and multiple animated sections.
+- The issue is probably main-thread/rendering/perceived speed more than raw image loading.
+
+Optimization plan for later:
+- Split or trim CSS by mobile/desktop/page where possible.
+- Reduce mobile hero animation/filter/blur work first.
+- Simplify or shorten the skeleton/font-loading behavior in main.jsx.
+- Keep below-fold sections delayed, but also defer their heavy styles/effects where possible.
+- Review repeated shadows, backdrop-filter, filter blur/drop-shadow, and infinite animations.
+- Run fresh Lighthouse tests against both projects under the same local conditions after changes.
