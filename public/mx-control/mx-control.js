@@ -33,12 +33,15 @@ const els = {
   createBtn: $('createBtn'),
   projectsBtn: $('projectsBtn'),
   projectGrid: $('projectGrid'),
+  projectDetail: $('projectDetail'),
   diagBtn: $('diagBtn'),
   diagGrid: $('diagGrid'),
 };
 
 let licenses = [];
 let projects = [];
+let projectDetail = null;
+let detailTab = 'accounts';
 
 function randomHex(bytes = 16) {
   const arr = new Uint8Array(bytes);
@@ -174,7 +177,7 @@ function renderProjects() {
         <div class="project-meta">
           <div><span>Licenses</span><strong>${project.license_count || 0}</strong></div>
           <div><span>Active</span><strong>${project.active_count || 0}</strong></div>
-          <div><span>Emails</span><strong>${project.email_count || 0}</strong></div>
+          <div><span>Accounts</span><strong>${project.account_count ?? '-'}</strong></div>
           <div><span>Expired</span><strong>${project.expired_count || 0}</strong></div>
         </div>
         <div class="mini-grid">
@@ -191,9 +194,146 @@ function renderProjects() {
           <h4>Recent licenses</h4>
           ${recent || '<div class="muted">No central licenses for this project yet.</div>'}
         </div>
+        <button class="ghost" data-project-open="${escapeHtml(project.id)}">Open details</button>
       </article>
     `;
   }).join('');
+}
+
+function renderSimpleRows(rows, columns) {
+  if (!rows?.length) return '<div class="empty-state">No rows found.</div>';
+  return `
+    <div class="table-wrap">
+      <table class="compact-table">
+        <thead><tr>${columns.map((c) => `<th>${escapeHtml(c.label)}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${rows.map((row) => `
+            <tr>${columns.map((c) => `<td>${c.code ? `<code>${escapeHtml(row[c.key] || '-')}</code>` : escapeHtml(row[c.key] || '-')}</td>`).join('')}</tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderDetailPane(detail) {
+  if (detailTab === 'accounts') {
+    return `
+      <div class="detail-pane">
+        <div class="project-meta">
+          <div><span>Table</span><strong>${escapeHtml(detail.accounts?.table || 'Not found')}</strong></div>
+          <div><span>Accounts</span><strong>${detail.accounts?.count || 0}</strong></div>
+          <div><span>Shown</span><strong>${detail.accounts?.rows?.length || 0}</strong></div>
+          <div><span>Source</span><strong>${escapeHtml(detail.project?.configured_env || '-')}</strong></div>
+        </div>
+        ${renderSimpleRows(detail.accounts?.rows || [], [
+          { key: 'email', label: 'Email' },
+          { key: 'name', label: 'Name' },
+          { key: 'username', label: 'Username' },
+          { key: 'provider', label: 'Provider' },
+          { key: 'role', label: 'Role/Status' },
+          { key: 'created_at', label: 'Created' },
+        ])}
+      </div>
+    `;
+  }
+
+  if (detailTab === 'projectLicenses') {
+    return `
+      <div class="detail-pane">
+        <div class="project-meta">
+          <div><span>Table</span><strong>${escapeHtml(detail.projectLicenses?.table || 'Not found')}</strong></div>
+          <div><span>Licenses</span><strong>${detail.projectLicenses?.count || 0}</strong></div>
+          <div><span>Shown</span><strong>${detail.projectLicenses?.rows?.length || 0}</strong></div>
+          <div><span>Source</span><strong>${escapeHtml(detail.project?.configured_env || '-')}</strong></div>
+        </div>
+        ${renderSimpleRows(detail.projectLicenses?.rows || [], [
+          { key: 'code', label: 'Code', code: true },
+          { key: 'email', label: 'Email' },
+          { key: 'status', label: 'Status' },
+          { key: 'expires_at', label: 'Expires' },
+          { key: 'assigned_at', label: 'Assigned' },
+          { key: 'created_at', label: 'Created' },
+        ])}
+      </div>
+    `;
+  }
+
+  if (detailTab === 'centralLicenses') {
+    return `
+      <div class="detail-pane">
+        <div class="project-meta">
+          <div><span>Central rows</span><strong>${detail.centralLicenses?.length || 0}</strong></div>
+          <div><span>Source</span><strong>MAURINEX_PANEL_DB</strong></div>
+          <div><span>Project</span><strong>${escapeHtml(detail.project?.id || '-')}</strong></div>
+          <div><span>Mode</span><strong>Source of truth</strong></div>
+        </div>
+        ${renderSimpleRows(detail.centralLicenses || [], [
+          { key: 'code', label: 'Code', code: true },
+          { key: 'email', label: 'Email' },
+          { key: 'status', label: 'Status' },
+          { key: 'expires_at', label: 'Expires' },
+          { key: 'assigned_at', label: 'Assigned' },
+          { key: 'source_system', label: 'Source' },
+        ])}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="detail-pane">
+      <div class="project-meta">
+        <div><span>Tables</span><strong>${detail.tables?.length || 0}</strong></div>
+        <div><span>Host</span><strong>${escapeHtml(detail.project?.db?.host || '-')}</strong></div>
+        <div><span>Database</span><strong>${escapeHtml(detail.project?.db?.database || '-')}</strong></div>
+        <div><span>User</span><strong>${escapeHtml(detail.project?.db?.user || '-')}</strong></div>
+      </div>
+      ${renderSimpleRows(detail.tableCounts || [], [
+        { key: 'table', label: 'Table' },
+        { key: 'count', label: 'Rows' },
+        { key: 'error', label: 'Error' },
+      ])}
+    </div>
+  `;
+}
+
+function renderProjectDetail() {
+  if (!projectDetail) {
+    els.projectDetail.hidden = true;
+    els.projectDetail.innerHTML = '';
+    return;
+  }
+
+  const tabs = [
+    ['accounts', 'Accounts'],
+    ['projectLicenses', 'Local licenses'],
+    ['centralLicenses', 'Central licenses'],
+    ['tables', 'Tables'],
+  ];
+
+  els.projectDetail.hidden = false;
+  els.projectDetail.innerHTML = `
+    <div class="detail-head">
+      <div>
+        <h3>${escapeHtml(projectDetail.project?.name || 'Project')}</h3>
+        <p>${escapeHtml(projectDetail.project?.kind || '')}</p>
+      </div>
+      <button class="ghost" data-detail-close>Close</button>
+    </div>
+    <div class="detail-tabs">
+      ${tabs.map(([id, label]) => `<button class="detail-tab ${detailTab === id ? 'is-active' : ''}" data-detail-tab="${id}">${label}</button>`).join('')}
+    </div>
+    ${renderDetailPane(projectDetail)}
+  `;
+}
+
+async function openProjectDetail(projectId) {
+  els.projectDetail.hidden = false;
+  els.projectDetail.innerHTML = '<div class="kv"><span>Status</span><span>Loading project details</span></div>';
+  detailTab = 'accounts';
+  projectDetail = await api(`/.netlify/functions/mx_project_detail?project=${encodeURIComponent(projectId)}`);
+  renderProjectDetail();
+  els.projectDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function loadProjects() {
@@ -325,6 +465,23 @@ function wire() {
   });
   els.diagBtn.addEventListener('click', loadDiagnostics);
   els.projectsBtn.addEventListener('click', loadProjects);
+  els.projectGrid.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-project-open]');
+    if (!btn) return;
+    await openProjectDetail(btn.dataset.projectOpen);
+  });
+  els.projectDetail.addEventListener('click', (e) => {
+    const close = e.target.closest('button[data-detail-close]');
+    if (close) {
+      projectDetail = null;
+      renderProjectDetail();
+      return;
+    }
+    const tab = e.target.closest('button[data-detail-tab]');
+    if (!tab) return;
+    detailTab = tab.dataset.detailTab;
+    renderProjectDetail();
+  });
 }
 
 els.createCode.value = randomHex(16);

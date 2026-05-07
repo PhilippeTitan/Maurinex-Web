@@ -1,72 +1,44 @@
+const { Pool } = require('pg');
 const { query } = require('./_mx_db.cjs');
 const { requireAdmin } = require('./_mx_auth.cjs');
 const { json, serverError } = require('./_mx_http.cjs');
+const { PROJECTS, firstEnv, maskConnection } = require('./_mx_projects_config.cjs');
 
-const PROJECTS = [
-  {
-    id: 'maurinex-panel',
-    name: 'MAURINEX Panel',
-    kind: 'central source of truth',
-    env: ['MAURINEX_PANEL_DB'],
-    sourceEnv: ['MAURINEX_PANEL_DB'],
-  },
-  {
-    id: 'maurair',
-    name: 'MaurAIR',
-    kind: 'license + confirmation',
-    env: ['MAURAIR_SITE_DB_URL'],
-    sourceEnv: ['MAURAIR_SITE_DB_URL'],
-  },
-  {
-    id: 'mauricelle',
-    name: 'MauricElle',
-    kind: 'license system',
-    env: ['MAURICELLE_DATABASE_URL', 'VCM_DATABASE_URL'],
-    sourceEnv: ['DATABASE_URL'],
-  },
-  {
-    id: 'mmr',
-    name: 'MMR',
-    kind: 'users/auth/profile',
-    env: ['MMR_DB_URL', 'MMR_DATABASE_URL'],
-    sourceEnv: ['DB_URL'],
-  },
-  {
-    id: 'mccee',
-    name: 'MCCEE',
-    kind: 'static site, no DB found locally',
-    env: [],
-    sourceEnv: [],
-  },
-];
+const pools = new Map();
 
-function firstEnv(names) {
-  for (const name of names) {
-    const value = String(process.env[name] || '').trim();
-    if (value) return { name, value };
-  }
-  return null;
+function quoteIdent(name) {
+  return `"${String(name).replace(/"/g, '""')}"`;
 }
 
-function maskConnection(value) {
+function poolFor(name, connectionString) {
+  if (!pools.has(name)) {
+    pools.set(name, new Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false },
+      max: 1,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 6_000,
+    }));
+  }
+  return pools.get(name);
+}
+
+async function accountCount(project, env) {
+  if (!env) return null;
   try {
-    const url = new URL(value);
-    const database = decodeURIComponent(url.pathname || '').replace(/^\//, '') || '-';
-    return {
-      type: url.protocol.replace(':', '') || 'unknown',
-      host: url.hostname || '-',
-      database,
-      user: url.username ? `${url.username.slice(0, 2)}...${url.username.slice(-2)}` : '-',
-      sslmode: url.searchParams.get('sslmode') || '-',
-    };
-  } catch {
-    return {
-      type: 'unknown',
-      host: 'unparseable',
-      database: '-',
-      user: '-',
-      sslmode: '-',
-    };
+    const pool = poolFor(project.id, env.value);
+    const tables = await pool.query(`
+      select table_schema, table_name
+      from information_schema.tables
+      where table_schema = 'public'
+        and table_type = 'BASE TABLE'
+    `);
+    const table = tables.rows.find((row) => ['users', 'user', 'accounts', 'account'].includes(row.table_name.toLowerCase()));
+    if (!table) return null;
+    const res = await pool.query(`select count(*)::int as count from ${quoteIdent(table.table_schema)}.${quoteIdent(table.table_name)}`);
+    return { table: table.table_name, count: res.rows[0]?.count || 0 };
+  } catch (error) {
+    return { error: String(error?.message || error) };
   }
 }
 
@@ -101,9 +73,10 @@ exports.handler = async (event) => {
       if (recentByProject.get(row.project_id).length < 8) recentByProject.get(row.project_id).push(row);
     }
 
-    const projects = PROJECTS.map((project) => {
+    const projects = await Promise.all(PROJECTS.map(async (project) => {
       const env = firstEnv(project.env);
       const stats = summaryByProject.get(project.id) || {};
+      const accounts = await accountCount(project, env);
       return {
         id: project.id,
         name: project.name,
@@ -116,10 +89,13 @@ exports.handler = async (event) => {
         active_count: stats.active_count || 0,
         expired_count: stats.expired_count || 0,
         email_count: stats.email_count || 0,
+        account_count: accounts?.count ?? null,
+        account_table: accounts?.table || null,
+        account_error: accounts?.error || null,
         latest_license_at: stats.latest_license_at || null,
         recent: recentByProject.get(project.id) || [],
       };
-    });
+    }));
 
     return json(200, { projects });
   } catch (error) {
