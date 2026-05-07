@@ -160,6 +160,14 @@ async function checkAuth() {
     authenticated = true;
   } catch (err) {
     console.error('Auth check failed:', err);
+    if (err.data && err.data.debug) {
+      console.log('Auth Debug:', err.data.debug);
+      if (err.data.debug.verifyError) {
+        els.gateError.textContent = `Auth verification error: ${err.data.debug.verifyError}`;
+      } else if (!err.data.debug.sessionCookiePresent) {
+        els.gateError.textContent = 'No session cookie found. Please sign in.';
+      }
+    }
     els.sessionStatus.textContent = 'Signed out';
     els.dbStatus.textContent = 'Locked';
     els.gate.hidden = false;
