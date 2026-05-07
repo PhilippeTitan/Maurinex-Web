@@ -9,6 +9,7 @@ const els = {
   nav: Array.from(document.querySelectorAll('.nav-btn')),
   views: {
     licenses: $('view-licenses'),
+    projects: $('view-projects'),
     create: $('view-create'),
     database: $('view-database'),
   },
@@ -30,11 +31,14 @@ const els = {
   createCode: $('createCode'),
   regenBtn: $('regenBtn'),
   createBtn: $('createBtn'),
+  projectsBtn: $('projectsBtn'),
+  projectGrid: $('projectGrid'),
   diagBtn: $('diagBtn'),
   diagGrid: $('diagGrid'),
 };
 
 let licenses = [];
+let projects = [];
 
 function randomHex(bytes = 16) {
   const arr = new Uint8Array(bytes);
@@ -89,6 +93,7 @@ function setView(view) {
   for (const btn of els.nav) btn.classList.toggle('is-active', btn.dataset.view === view);
   const titles = {
     licenses: ['Licenses', 'Central license source of truth for MAURINEX projects.'],
+    projects: ['Projects', 'Project database inventory, license counts, and recent keys.'],
     create: ['Create', 'Generate a new central license key.'],
     database: ['Database', 'Central schema, counts, and latest migration.'],
   };
@@ -146,6 +151,52 @@ async function loadLicenses() {
   renderRows();
 }
 
+function renderProjects() {
+  els.projectGrid.innerHTML = projects.map((project) => {
+    const recent = (project.recent || []).map((item) => `
+      <div class="recent-item">
+        <span>${item.email ? escapeHtml(item.email) : '<span class="muted">Unassigned</span>'}</span>
+        <code>${escapeHtml(item.code)}</code>
+        <span>${escapeHtml(item.status || 'active')}</span>
+      </div>
+    `).join('');
+    const expected = (project.expected_env || []).join(', ');
+    return `
+      <article class="project-card">
+        <div class="project-head">
+          <div>
+            <h3>${escapeHtml(project.name)}</h3>
+            <p>${escapeHtml(project.kind)}</p>
+          </div>
+          ${project.db?.configured ? '<span class="badge active">DB linked</span>' : '<span class="badge paused">Not linked</span>'}
+        </div>
+        <div class="project-meta">
+          <div><span>Licenses</span><strong>${project.license_count || 0}</strong></div>
+          <div><span>Active</span><strong>${project.active_count || 0}</strong></div>
+          <div><span>Emails</span><strong>${project.email_count || 0}</strong></div>
+          <div><span>Expired</span><strong>${project.expired_count || 0}</strong></div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-row"><span>Env</span><strong>${escapeHtml(project.configured_env || expected || '-')}</strong></div>
+          <div class="mini-row"><span>Host</span><strong>${escapeHtml(project.db?.host || '-')}</strong></div>
+          <div class="mini-row"><span>Database</span><strong>${escapeHtml(project.db?.database || '-')}</strong></div>
+        </div>
+        <div class="recent-list">
+          <h4>Recent licenses</h4>
+          ${recent || '<div class="muted">No central licenses for this project yet.</div>'}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function loadProjects() {
+  els.projectGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading</span></div>';
+  const data = await api('/.netlify/functions/mx_projects');
+  projects = Array.isArray(data.projects) ? data.projects : [];
+  renderProjects();
+}
+
 async function checkAuth() {
   const params = new URLSearchParams(location.search);
   const error = params.get('error');
@@ -178,6 +229,7 @@ async function checkAuth() {
   if (authenticated) {
     try {
       await loadLicenses();
+      await loadProjects();
     } catch (err) {
       console.error('Database load failed:', err);
       els.dbStatus.textContent = err.message || 'Error';
@@ -266,6 +318,7 @@ function wire() {
     await doAction(act, project, code);
   });
   els.diagBtn.addEventListener('click', loadDiagnostics);
+  els.projectsBtn.addEventListener('click', loadProjects);
 }
 
 els.createCode.value = randomHex(16);

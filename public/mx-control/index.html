@@ -19,6 +19,7 @@
 
       <nav class="nav">
         <button class="nav-btn is-active" data-view="licenses">Licenses</button>
+        <button class="nav-btn" data-view="projects">Projects</button>
         <button class="nav-btn" data-view="create">Create</button>
         <button class="nav-btn" data-view="database">Database</button>
       </nav>
@@ -103,6 +104,19 @@
                 <tbody id="rows"></tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-projects" hidden>
+          <div class="panel">
+            <div class="diag-head">
+              <div>
+                <h2>Projects & Databases</h2>
+                <p>Per-project license/email counts and masked database connection details.</p>
+              </div>
+              <button class="ghost" id="projectsBtn">Load projects</button>
+            </div>
+            <div class="project-grid" id="projectGrid"></div>
           </div>
         </section>
 
