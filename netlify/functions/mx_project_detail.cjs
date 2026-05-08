@@ -15,16 +15,20 @@ function qTable(table) {
 }
 
 function poolFor(name, connectionString) {
-  if (!pools.has(name)) {
-    pools.set(name, new Pool({
-      connectionString,
-      ssl: { rejectUnauthorized: false },
-      max: 2,
-      idleTimeoutMillis: 10_000,
-      connectionTimeoutMillis: 10_000,
-    }));
+  // Always create a fresh pool — Neon free tier pauses and cached pools go stale
+  if (pools.has(name)) {
+    try { pools.get(name).end(); } catch (_) {}
+    pools.delete(name);
   }
-  return pools.get(name);
+  const pool = new Pool({
+    connectionString,
+    ssl: { rejectUnauthorized: false },
+    max: 2,
+    idleTimeoutMillis: 20_000,
+    connectionTimeoutMillis: 25_000, // Neon cold start can take ~10-15s
+  });
+  pools.set(name, pool);
+  return pool;
 }
 
 function pickTable(tables, names) {
@@ -61,12 +65,10 @@ async function getTables(pool) {
 
 async function getColumns(pool, table) {
   const res = await pool.query(
-    `
-    select column_name, data_type
-    from information_schema.columns
-    where table_schema = $1 and table_name = $2
-    order by ordinal_position
-    `,
+    `select column_name, data_type
+     from information_schema.columns
+     where table_schema = $1 and table_name = $2
+     order by ordinal_position`,
     [table.table_schema, table.table_name]
   );
   return res.rows;
@@ -138,13 +140,11 @@ async function readProjectLicenses(pool, tables) {
 
 async function centralLicenses(projectId) {
   const res = await centralQuery(
-    `
-    select project_id, code, email, status, expires_at, assigned_at, created_at, source_system
-    from license_keys
-    where project_id = $1
-    order by created_at desc
-    limit 100
-    `,
+    `select project_id, code, email, status, expires_at, assigned_at, created_at, source_system
+     from license_keys
+     where project_id = $1
+     order by created_at desc
+     limit 100`,
     [projectId]
   );
   return res.rows;
