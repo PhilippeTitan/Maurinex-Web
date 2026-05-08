@@ -17,14 +17,14 @@ const PROJECTS = [
     id: 'mauricelle',
     name: 'MauricElle',
     kind: 'license system',
-    env: ['MAURICELLE_DATABASE_URL', 'VCM_DATABASE_URL'],
+    env: ['DATABASE_URL', 'MAURICELLE_DATABASE_URL', 'VCM_DATABASE_URL'],
     sourceEnv: ['DATABASE_URL'],
   },
   {
     id: 'mmr',
     name: 'MMR',
     kind: 'users/auth/profile',
-    env: ['MMR_DB_URL', 'MMR_DATABASE_URL'],
+    env: ['DB_URL', 'MMR_DB_URL', 'MMR_DATABASE_URL'],
     sourceEnv: ['DB_URL'],
   },
   {
