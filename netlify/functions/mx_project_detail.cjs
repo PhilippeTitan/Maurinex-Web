@@ -15,7 +15,6 @@ function qTable(table) {
 }
 
 function poolFor(name, connectionString) {
-  // Always create a fresh pool — Neon free tier pauses and cached pools go stale
   if (pools.has(name)) {
     try { pools.get(name).end(); } catch (_) {}
     pools.delete(name);
@@ -25,7 +24,7 @@ function poolFor(name, connectionString) {
     ssl: { rejectUnauthorized: false },
     max: 2,
     idleTimeoutMillis: 20_000,
-    connectionTimeoutMillis: 25_000, // Neon cold start can take ~10-15s
+    connectionTimeoutMillis: 25_000,
   });
   pools.set(name, pool);
   return pool;
@@ -113,29 +112,66 @@ async function readAccounts(pool, tables) {
 }
 
 async function readProjectLicenses(pool, tables) {
-  const table = pickTable(tables, ['license_keys', 'licenses', 'License', 'license']);
-  if (!table) return { table: null, columns: [], rows: [], count: 0 };
+  const licenseTable = pickTable(tables, ['license_keys', 'licenses', 'License', 'license']);
 
-  const columns = await getColumns(pool, table);
-  const code = selectExpr(columns, ['code', 'license_code', 'key'], 'code');
-  const email = selectExpr(columns, ['email', 'owner_email', 'user_email'], 'email');
-  const status = selectExpr(columns, ['status', 'state'], 'status');
+  // Project has a license table — use it as before
+  if (licenseTable) {
+    const columns = await getColumns(pool, licenseTable);
+    const code    = selectExpr(columns, ['code', 'license_code', 'key'], 'code');
+    const email   = selectExpr(columns, ['email', 'owner_email', 'user_email'], 'email');
+    const status  = selectExpr(columns, ['status', 'state'], 'status');
+    const created = pickColumn(columns, ['created_at', 'createdAt', 'created']);
+    const expires = pickColumn(columns, ['expires_at', 'expiresAt', 'expires']);
+    const assigned = pickColumn(columns, ['assigned_at', 'assignedAt']);
+    const order   = created ? `order by ${quoteIdent(created)} desc nulls last` : '';
+
+    const res = await pool.query(`
+      select ${code}, ${email}, ${status},
+        ${expires  ? `${quoteIdent(expires)}::text`   : 'null::text'} as expires_at,
+        ${assigned ? `${quoteIdent(assigned)}::text`  : 'null::text'} as assigned_at,
+        ${created  ? `${quoteIdent(created)}::text`   : 'null::text'} as created_at
+      from ${qTable(licenseTable)}
+      ${order}
+      limit 100
+    `);
+    const count = await pool.query(`select count(*)::int as count from ${qTable(licenseTable)}`);
+    return {
+      table: licenseTable.table_name,
+      source: 'licenses',
+      columns,
+      rows: res.rows,
+      count: count.rows[0]?.count || 0,
+    };
+  }
+
+  // No license table — fall back to accounts/users table
+  const accountTable = pickTable(tables, ['users', 'user', 'User', 'accounts', 'account']);
+  if (!accountTable) return { table: null, source: 'none', columns: [], rows: [], count: 0 };
+
+  const columns = await getColumns(pool, accountTable);
+  const email   = selectExpr(columns, ['email', 'mail'], 'email');
+  const status  = selectExpr(columns, ['role', 'status', 'plan'], 'status');
   const created = pickColumn(columns, ['created_at', 'createdAt', 'created']);
-  const expires = pickColumn(columns, ['expires_at', 'expiresAt', 'expires']);
-  const assigned = pickColumn(columns, ['assigned_at', 'assignedAt']);
-  const order = created ? `order by ${quoteIdent(created)} desc nulls last` : '';
+  const order   = created ? `order by ${quoteIdent(created)} desc nulls last` : '';
 
   const res = await pool.query(`
-    select ${code}, ${email}, ${status},
-      ${expires ? `${quoteIdent(expires)}::text` : 'null::text'} as expires_at,
-      ${assigned ? `${quoteIdent(assigned)}::text` : 'null::text'} as assigned_at,
+    select ${email}, ${status},
+      null::text as code,
+      null::text as expires_at,
+      null::text as assigned_at,
       ${created ? `${quoteIdent(created)}::text` : 'null::text'} as created_at
-    from ${qTable(table)}
+    from ${qTable(accountTable)}
     ${order}
     limit 100
   `);
-  const count = await pool.query(`select count(*)::int as count from ${qTable(table)}`);
-  return { table: table.table_name, columns, rows: res.rows, count: count.rows[0]?.count || 0 };
+  const count = await pool.query(`select count(*)::int as count from ${qTable(accountTable)}`);
+  return {
+    table: accountTable.table_name,
+    source: 'accounts',
+    columns,
+    rows: res.rows,
+    count: count.rows[0]?.count || 0,
+  };
 }
 
 async function centralLicenses(projectId) {
@@ -177,7 +213,7 @@ exports.handler = async (event) => {
         tables: [],
         tableCounts: [],
         accounts: { table: null, count: 0, rows: [] },
-        projectLicenses: { table: null, count: 0, rows: [] },
+        projectLicenses: { table: null, source: 'none', count: 0, rows: [] },
         centralLicenses: central,
       });
     }
