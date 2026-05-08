@@ -16,6 +16,7 @@ const els = {
   rows: $('rows'),
   projectFilter: $('projectFilter'),
   statusFilter: $('statusFilter'),
+  sortFilter: $('sortFilter'),
   search: $('search'),
   refreshBtn: $('refreshBtn'),
   exportBtn: $('exportBtn'),
@@ -23,7 +24,6 @@ const els = {
   activeMetric: $('activeMetric'),
   unassignedMetric: $('unassignedMetric'),
   expiredMetric: $('expiredMetric'),
-  createProject: $('createProject'),
   createEmail: $('createEmail'),
   createDays: $('createDays'),
   createCode: $('createCode'),
@@ -86,17 +86,36 @@ function setView(view) {
   for (const [key, node] of Object.entries(els.views)) node.hidden = key !== view;
   for (const btn of els.nav) btn.classList.toggle('is-active', btn.dataset.view === view);
   const titles = {
-    licenses: ['Licenses', 'Select a project to load its license data.'],
+    licenses: ['Licenses', 'Central license source of truth for MaurAIR, MauricElle, MMR, MCCEE, and future projects.'],
     database: ['Database', 'Central schema, counts, and latest migration.'],
   };
   els.viewTitle.textContent = titles[view][0];
   els.viewSub.textContent = titles[view][1];
 }
 
+function sorted(rows) {
+  const key = els.sortFilter.value;
+  return [...rows].sort((a, b) => {
+    switch (key) {
+      case 'created_desc': return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+      case 'created_asc':  return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+      case 'expires_asc':  return new Date(a.expires_at || 0) - new Date(b.expires_at || 0);
+      case 'expires_desc': return new Date(b.expires_at || 0) - new Date(a.expires_at || 0);
+      case 'email_asc':    return String(a.email || '').localeCompare(String(b.email || ''));
+      case 'email_desc':   return String(b.email || '').localeCompare(String(a.email || ''));
+      case 'status': {
+        const rank = (x) => isExpired(x) ? 2 : x.status === 'paused' ? 1 : 0;
+        return rank(a) - rank(b);
+      }
+      default: return 0;
+    }
+  });
+}
+
 function filtered() {
   const q = String(els.search.value || '').trim().toLowerCase();
   const status = els.statusFilter.value;
-  return licenses.filter((item) => {
+  const base = licenses.filter((item) => {
     const expired = isExpired(item);
     if (status === 'expired' && !expired) return false;
     if (status !== 'all' && status !== 'expired' && (expired || item.status !== status)) return false;
@@ -105,6 +124,7 @@ function filtered() {
       (v) => String(v || '').toLowerCase().includes(q)
     );
   });
+  return sorted(base);
 }
 
 function renderMetrics() {
@@ -154,6 +174,7 @@ async function loadProjectLicenses(projectId) {
       email: row.email || '',
       code: row.code || '',
       expires_at: row.expires_at || null,
+      created_at: row.created_at || null,
       status: row.status || 'active',
     }));
     renderRows();
@@ -175,15 +196,21 @@ async function loadLicenses() {
 }
 
 async function loadDiagnostics() {
-  els.diagGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading</span></div>';
-  const data = await api('/.netlify/functions/mx_db_diag');
-  const rows = [
-    ['Configured', data.configured ? 'yes' : 'no'],
-    ['Tables', (data.tables || []).join(', ') || '-'],
-    ['Counts', JSON.stringify(data.counts || [], null, 2)],
-    ['Latest migration', data.latestMigration ? `${data.latestMigration.id} at ${fmtDate(data.latestMigration.created_at)}` : '-'],
-  ];
-  els.diagGrid.innerHTML = rows.map(([k, v]) => `<div class="kv"><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`).join('');
+  els.diagGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading…</span></div>';
+  try {
+    const data = await api('/.netlify/functions/mx_db_diag');
+    const rows = [
+      ['Configured', data.configured ? 'yes' : 'no'],
+      ['Tables', (data.tables || []).join(', ') || '-'],
+      ['Counts', JSON.stringify(data.counts || [], null, 2)],
+      ['Latest migration', data.latestMigration ? `${data.latestMigration.id} at ${fmtDate(data.latestMigration.created_at)}` : '-'],
+    ];
+    els.diagGrid.innerHTML = rows
+      .map(([k, v]) => `<div class="kv"><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`)
+      .join('');
+  } catch (err) {
+    els.diagGrid.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
+  }
 }
 
 async function copyText(text) {
@@ -199,16 +226,17 @@ async function copyText(text) {
   }
 }
 
-async function doAction(action, projectId, code) {
+async function doAction(action, projectId, code, extendAmt, extendUnit) {
+  const body = { action, project_id: projectId, code };
+  if (action === 'extend') {
+    const amt = Number(extendAmt) || 1;
+    if (extendUnit === 'days')   body.days   = amt;
+    if (extendUnit === 'months') body.months = amt;
+    if (extendUnit === 'years')  body.years  = amt;
+  }
   await api('/.netlify/functions/mx_license_action', {
     method: 'POST',
-    body: JSON.stringify({
-      action: action === 'toggle' ? 'toggle' : 'extend',
-      project_id: projectId,
-      code,
-      months: action === 'm1' ? 1 : undefined,
-      years: action === 'y1' ? 1 : undefined,
-    }),
+    body: JSON.stringify(body),
   });
   await loadLicenses();
 }
@@ -230,18 +258,41 @@ function openBubble(triggerBtn, item) {
       <button class="bubble-close" data-bubble-close>✕</button>
     </div>
     <div class="bubble-actions">
+
       <button class="bubble-btn" data-bact="copy" data-code="${escapeHtml(item.code)}">
-        <span class="bubble-icon">⎘</span>Copy code
+        <span class="bubble-icon"><i class="ti ti-copy" aria-hidden="true"></i></span>Copy code
       </button>
-      <button class="bubble-btn" data-bact="m1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
-        <span class="bubble-icon">＋</span>Extend 1 month
+
+      <div class="bubble-extend-row">
+        <input id="bubbleExtendAmt" type="number" min="1" max="999" value="1"
+          style="width:56px;padding:6px 8px;font-size:13px;border-radius:7px;" />
+        <select id="bubbleExtendUnit"
+          style="flex:1;padding:6px 8px;font-size:13px;border-radius:7px;">
+          <option value="days">days</option>
+          <option value="months" selected>months</option>
+          <option value="years">years</option>
+        </select>
+        <button class="bubble-btn bubble-extend-btn"
+          data-bact="extend"
+          data-project="${escapeHtml(item.project_id)}"
+          data-code="${escapeHtml(item.code)}">
+          <span class="bubble-icon"><i class="ti ti-plus" aria-hidden="true"></i></span>Extend
+        </button>
+      </div>
+
+      <button class="bubble-btn bubble-btn-warn" data-bact="toggle"
+        data-project="${escapeHtml(item.project_id)}"
+        data-code="${escapeHtml(item.code)}">
+        <span class="bubble-icon"><i class="ti ti-player-${item.status === 'paused' ? 'play' : 'pause'}" aria-hidden="true"></i></span>
+        ${item.status === 'paused' ? 'Resume' : 'Pause'}
       </button>
-      <button class="bubble-btn" data-bact="y1" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
-        <span class="bubble-icon">＋</span>Extend 1 year
+
+      <button class="bubble-btn bubble-btn-danger" data-bact="revoke"
+        data-project="${escapeHtml(item.project_id)}"
+        data-code="${escapeHtml(item.code)}">
+        <span class="bubble-icon"><i class="ti ti-trash" aria-hidden="true"></i></span>Revoke license
       </button>
-      <button class="bubble-btn bubble-btn-warn" data-bact="toggle" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
-        <span class="bubble-icon">⏸</span>${item.status === 'paused' ? 'Resume' : 'Pause'}
-      </button>
+
     </div>
   `;
   document.body.appendChild(bubble);
@@ -249,12 +300,12 @@ function openBubble(triggerBtn, item) {
   activeBubble.dataset.forCode = item.code;
 
   const rect = triggerBtn.getBoundingClientRect();
-  const bw = 220;
+  const bw = 240;
   let left = rect.left + rect.width / 2 - bw / 2 + window.scrollX;
   let top = rect.bottom + window.scrollY + 8;
   if (left + bw > window.innerWidth - 12) left = window.innerWidth - bw - 12;
   if (left < 12) left = 12;
-  if (rect.bottom + 200 > window.innerHeight) top = rect.top + window.scrollY - 200 - 4;
+  if (rect.bottom + 240 > window.innerHeight) top = rect.top + window.scrollY - 240 - 4;
   bubble.style.cssText = `left:${left}px;top:${top}px;width:${bw}px`;
 
   bubble.addEventListener('click', async (e) => {
@@ -262,28 +313,38 @@ function openBubble(triggerBtn, item) {
     const btn = e.target.closest('[data-bact]');
     if (!btn) return;
     const { bact, project, code } = btn.dataset;
+
     if (bact === 'copy') {
       await copyText(code);
-      btn.innerHTML = '<span class="bubble-icon">✓</span>Copied!';
+      btn.innerHTML = '<span class="bubble-icon"><i class="ti ti-check" aria-hidden="true"></i></span>Copied!';
       btn.classList.add('bubble-btn-success');
       setTimeout(closeBubble, 700);
       return;
     }
+
+    if (bact === 'revoke') {
+      const confirmed = confirm(`Revoke license ${code}? This cannot be undone.`);
+      if (!confirmed) return;
+    }
+
+    const amt  = bubble.querySelector('#bubbleExtendAmt')?.value;
+    const unit = bubble.querySelector('#bubbleExtendUnit')?.value;
+
     btn.innerHTML = '<span class="bubble-icon">…</span>Working';
     btn.disabled = true;
-    try { await doAction(bact, project, code); } catch (e) { console.error(e); }
+    try { await doAction(bact, project, code, amt, unit); } catch (err) { console.error(err); }
     closeBubble();
   });
 }
 
 function wire() {
   els.nav.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
-  [els.search, els.statusFilter].forEach((node) => node.addEventListener('input', renderRows));
 
-  els.projectFilter.addEventListener('change', async () => {
-    els.createProject.value = els.projectFilter.value;
-    await loadLicenses();
-  });
+  [els.search, els.statusFilter, els.sortFilter].forEach((node) =>
+    node.addEventListener('input', renderRows)
+  );
+
+  els.projectFilter.addEventListener('change', loadLicenses);
 
   els.refreshBtn.addEventListener('click', loadLicenses);
 
@@ -295,18 +356,15 @@ function wire() {
 
   els.regenBtn.addEventListener('click', () => { els.createCode.value = randomHex(16); });
 
-  els.createProject.addEventListener('change', async () => {
-    els.projectFilter.value = els.createProject.value;
-    await loadLicenses();
-  });
-
   els.createBtn.addEventListener('click', async () => {
+    const projectId = els.projectFilter.value;
+    if (projectId === 'all') return alert('Select a project first.');
     const email = String(els.createEmail.value || '').trim();
     if (email && !email.includes('@')) return alert('Enter a valid email or leave it blank.');
     const data = await api('/.netlify/functions/mx_licenses', {
       method: 'POST',
       body: JSON.stringify({
-        project_id: els.createProject.value,
+        project_id: projectId,
         code: els.createCode.value,
         email: email || undefined,
         days: Number(els.createDays.value || 30),
@@ -315,8 +373,6 @@ function wire() {
     await copyText(data.item.code);
     els.createCode.value = randomHex(16);
     els.createEmail.value = '';
-    els.projectFilter.value = data.item.project_id;
-    els.createProject.value = data.item.project_id;
     await loadLicenses();
   });
 
@@ -367,7 +423,7 @@ async function checkAuth() {
     return;
   }
 
-  renderRows(); // show "select a project" prompt
+  renderRows();
 }
 
 els.createCode.value = randomHex(16);
