@@ -125,6 +125,39 @@ async function readProjectLicenses(pool, tables) {
     const assigned = pickColumn(columns, ['assigned_at', 'assignedAt']);
     const order   = created ? `order by ${quoteIdent(created)} desc nulls last` : '';
 
+    const count = await pool.query(`select count(*)::int as count from ${qTable(licenseTable)}`);
+    const licenseCount = count.rows[0]?.count || 0;
+
+    // License table exists but is empty — fall through to accounts
+    if (licenseCount === 0) {
+      const accountTable = pickTable(tables, ['users', 'user', 'User', 'accounts', 'account']);
+      if (accountTable) {
+        const aCols    = await getColumns(pool, accountTable);
+        const aEmail   = selectExpr(aCols, ['email', 'mail'], 'email');
+        const aStatus  = selectExpr(aCols, ['role', 'status', 'plan'], 'status');
+        const aCreated = pickColumn(aCols, ['created_at', 'createdAt', 'created']);
+        const aOrder   = aCreated ? `order by ${quoteIdent(aCreated)} desc nulls last` : '';
+        const aRes = await pool.query(`
+          select ${aEmail}, ${aStatus},
+            null::text as code,
+            null::text as expires_at,
+            null::text as assigned_at,
+            ${aCreated ? `${quoteIdent(aCreated)}::text` : 'null::text'} as created_at
+          from ${qTable(accountTable)}
+          ${aOrder}
+          limit 100
+        `);
+        const aCount = await pool.query(`select count(*)::int as count from ${qTable(accountTable)}`);
+        return {
+          table: accountTable.table_name,
+          source: 'accounts',
+          columns: aCols,
+          rows: aRes.rows,
+          count: aCount.rows[0]?.count || 0,
+        };
+      }
+    }
+
     const res = await pool.query(`
       select ${code}, ${email}, ${status},
         ${expires  ? `${quoteIdent(expires)}::text`   : 'null::text'} as expires_at,
@@ -134,13 +167,12 @@ async function readProjectLicenses(pool, tables) {
       ${order}
       limit 100
     `);
-    const count = await pool.query(`select count(*)::int as count from ${qTable(licenseTable)}`);
     return {
       table: licenseTable.table_name,
       source: 'licenses',
       columns,
       rows: res.rows,
-      count: count.rows[0]?.count || 0,
+      count: licenseCount,
     };
   }
 
