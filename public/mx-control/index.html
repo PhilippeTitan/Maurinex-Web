@@ -11,7 +11,7 @@
   <main class="shell">
     <aside class="side">
       <div class="brand">
-        <div class="mark">MX</div>
+        <img class="mark mark-logo" src="./assets/maurinex-logo.jpeg" alt="Maurinex" />
         <div>
           <div class="brand-title">MAURINEX</div>
           <div class="brand-sub">Control</div>
@@ -102,7 +102,7 @@
             </div>
 
             <div class="create-strip"
-              style="grid-template-columns: minmax(190px,1.2fr) minmax(140px,.8fr) minmax(260px,1.5fr) auto;">
+              style="grid-template-columns: minmax(190px,1.1fr) minmax(140px,.7fr) minmax(150px,.8fr) minmax(180px,1fr) minmax(260px,1.5fr) auto;">
               <label>
                 Email <span style="color:var(--muted);font-size:11px;">(optional)</span>
                 <input id="createEmail" placeholder="customer@email.com" autocomplete="off" />
@@ -118,8 +118,25 @@
                   <option value="180">6 months</option>
                   <option value="365">1 year</option>
                   <option value="730">2 years</option>
-                  <option value="36500">Lifetime</option>
+                  <option value="3650">10 years</option>
+                  <option value="9125">25 years</option>
+                  <option value="18250">50 years</option>
+                  <option value="36500">100 years</option>
                 </select>
+              </label>
+              <label>
+                Type
+                <select id="createPlanLabel">
+                  <option value="Admin issued" selected>Admin issued</option>
+                  <option value="Gift">Gift</option>
+                  <option value="Staff">Staff</option>
+                  <option value="Partner">Partner</option>
+                  <option value="Lifetime">Lifetime</option>
+                </select>
+              </label>
+              <label>
+                Note
+                <input id="createNotes" placeholder="Reason / context" autocomplete="off" />
               </label>
               <label class="grow">
                 Code
@@ -138,6 +155,7 @@
                     <th>Project</th>
                     <th>Email</th>
                     <th>Code</th>
+                    <th>Type</th>
                     <th>Expires</th>
                     <th>Status</th>
                     <th>Actions</th>

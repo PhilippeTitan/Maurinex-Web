@@ -120,6 +120,10 @@ async function readProjectLicenses(pool, tables) {
     const code    = selectExpr(columns, ['code', 'license_code', 'key'], 'code');
     const email   = selectExpr(columns, ['email', 'owner_email', 'user_email'], 'email');
     const status  = selectExpr(columns, ['status', 'state'], 'status');
+    const source  = selectExpr(columns, ['source'], 'source');
+    const planLabel = selectExpr(columns, ['plan_label'], 'plan_label');
+    const notes = selectExpr(columns, ['notes'], 'notes');
+    const issuedBy = selectExpr(columns, ['issued_by'], 'issued_by');
     const created = pickColumn(columns, ['created_at', 'createdAt', 'created']);
     const expires = pickColumn(columns, ['expires_at', 'expiresAt', 'expires']);
     const assigned = pickColumn(columns, ['assigned_at', 'assignedAt']);
@@ -159,7 +163,7 @@ async function readProjectLicenses(pool, tables) {
     }
 
     const res = await pool.query(`
-      select ${code}, ${email}, ${status},
+      select ${code}, ${email}, ${status}, ${source}, ${planLabel}, ${notes}, ${issuedBy},
         ${expires  ? `${quoteIdent(expires)}::text`   : 'null::text'} as expires_at,
         ${assigned ? `${quoteIdent(assigned)}::text`  : 'null::text'} as assigned_at,
         ${created  ? `${quoteIdent(created)}::text`   : 'null::text'} as created_at

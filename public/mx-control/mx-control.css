@@ -70,6 +70,10 @@ body::before {
   background: rgba(214,169,75,.08);
   font: 700 13px var(--mono);
 }
+.mark-logo {
+  object-fit: cover;
+  padding: 0;
+}
 .brand-title { font-weight: 800; letter-spacing: .04em; }
 .brand-sub { color: var(--muted); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .12em; margin-top: 2px; }
 

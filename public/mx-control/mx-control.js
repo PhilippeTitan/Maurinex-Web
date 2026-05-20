@@ -28,6 +28,8 @@ const els = {
   expiredMetric: $('expiredMetric'),
   createEmail: $('createEmail'),
   createDays: $('createDays'),
+  createPlanLabel: $('createPlanLabel'),
+  createNotes: $('createNotes'),
   createCode: $('createCode'),
   regenBtn: $('regenBtn'),
   createBtn: $('createBtn'),
@@ -165,7 +167,7 @@ function filtered() {
     if (status === 'expired' && !expired) return false;
     if (status !== 'all' && status !== 'expired' && (expired || item.status !== status)) return false;
     if (!q) return true;
-    return [item.project_id, item.project_name, item.email, item.code].some(
+    return [item.project_id, item.project_name, item.email, item.code, item.plan_label, item.source].some(
       (v) => String(v || '').toLowerCase().includes(q)
     );
   });
@@ -187,7 +189,7 @@ function renderRows() {
     const msg = project === 'all'
       ? 'Select a project above to load its licenses.'
       : 'No licenses found for this project.';
-    els.rows.innerHTML = `<tr><td colspan="6" class="empty-td">${msg}</td></tr>`;
+    els.rows.innerHTML = `<tr><td colspan="7" class="empty-td">${msg}</td></tr>`;
     return;
   }
   els.rows.innerHTML = rows.map((item) => `
@@ -195,6 +197,7 @@ function renderRows() {
       <td><span class="project-tag">${escapeHtml(item.project_name || item.project_id)}</span></td>
       <td class="td-email">${item.email ? escapeHtml(item.email) : '<span class="muted">—</span>'}</td>
       <td><code>${escapeHtml(item.code)}</code></td>
+      <td><span class="project-tag">${escapeHtml(item.plan_label || item.source || 'Standard')}</span></td>
       <td class="td-date">${escapeHtml(fmtDate(item.expires_at))}</td>
       <td>${badge(item)}</td>
       <td>
@@ -221,12 +224,16 @@ async function loadProjectLicenses(projectId) {
       expires_at: row.expires_at || null,
       created_at: row.created_at || null,
       status: row.status || 'active',
+      source: row.source || row.source_system || '',
+      plan_label: row.plan_label || '',
+      notes: row.notes || '',
+      issued_by: row.issued_by || '',
     }));
     renderRows();
   } catch (err) {
     console.error('Failed to load project licenses:', err);
     els.dbStatus.textContent = err.message || 'Error';
-    els.rows.innerHTML = `<tr><td colspan="6" class="empty-td" style="color:var(--red)">Failed to load: ${escapeHtml(err.message)}</td></tr>`;
+    els.rows.innerHTML = `<tr><td colspan="7" class="empty-td" style="color:var(--red)">Failed to load: ${escapeHtml(err.message)}</td></tr>`;
   }
 }
 
@@ -667,11 +674,16 @@ function wire() {
         code: els.createCode.value,
         email: email || undefined,
         days: Number(els.createDays.value || 30),
+        source: 'manual',
+        plan_label: els.createPlanLabel.value || 'Admin issued',
+        notes: els.createNotes.value || undefined,
       }),
     });
     await copyText(data.item.code);
     els.createCode.value = randomMaurairCode();
     els.createEmail.value = '';
+    els.createPlanLabel.value = 'Admin issued';
+    els.createNotes.value = '';
     await loadLicenses();
   });
 
