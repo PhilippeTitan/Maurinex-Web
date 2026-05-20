@@ -11,6 +11,7 @@ const els = {
     licenses: $('view-licenses'),
     payments: $('view-payments'),
     database: $('view-database'),
+    support: $('view-support'),
   },
   viewTitle: $('viewTitle'),
   viewSub: $('viewSub'),
@@ -49,15 +50,28 @@ const els = {
   smsPaymentRows: $('smsPaymentRows'),
   smsReviewRows: $('smsReviewRows'),
   smsProcessLog: $('smsProcessLog'),
+  supportRefreshBtn: $('supportRefreshBtn'),
+  supportTicketRows: $('supportTicketRows'),
+  supportThreadTitle: $('supportThreadTitle'),
+  supportThreadRows: $('supportThreadRows'),
+  supportReply: $('supportReply'),
+  supportSendBtn: $('supportSendBtn'),
+  supportCloseBtn: $('supportCloseBtn'),
 };
 
 let licenses = [];
 let smsDashboard = { rules: [], payments: [], recent: [] };
+let supportTickets = [];
+let activeSupportTicket = null;
 
 function randomHex(bytes = 16) {
   const arr = new Uint8Array(bytes);
   crypto.getRandomValues(arr);
   return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function randomMaurairCode() {
+  return `MAUR-${randomHex(4).toUpperCase()}-${randomHex(4).toUpperCase()}`;
 }
 
 function escapeHtml(value) {
@@ -116,10 +130,12 @@ function setView(view) {
     licenses: ['Licenses', 'Central license source of truth for MaurAIR, MauricElle, MMR, MCCEE, and future projects.'],
     payments: ['Payments', 'MaurAIR SMS receipts, payment rules, and automatic license activation.'],
     database: ['Database', 'Project tables and rows, grouped like Neon tables.'],
+    support: ['Support', 'Incoming MaurAIR website chat tickets and replies.'],
   };
   els.viewTitle.textContent = titles[view][0];
   els.viewSub.textContent = titles[view][1];
   if (view === 'payments') loadSmsDashboard();
+  if (view === 'support') loadSupportTickets();
 }
 
 function sorted(rows) {
@@ -384,6 +400,81 @@ async function deleteSmsReceipt(transcode) {
   }
 }
 
+function renderSupportTickets() {
+  if (!supportTickets.length) {
+    els.supportTicketRows.innerHTML = '<div class="empty-state">No open support tickets.</div>';
+    return;
+  }
+  els.supportTicketRows.innerHTML = supportTickets.map((ticket) => `
+    <button class="support-ticket-admin ${activeSupportTicket?.id === ticket.id ? 'is-active' : ''}" data-support-ticket="${escapeHtml(ticket.id)}">
+      <span>
+        <strong>${escapeHtml(ticket.subject || ticket.ticket_number)}</strong>
+        <small>${escapeHtml(ticket.contact_email || ticket.user_email || 'anonymous')} · ${escapeHtml(ticket.ticket_number)}</small>
+      </span>
+      ${ticket.unread ? `<em>${escapeHtml(ticket.unread)} new</em>` : `<em>${escapeHtml(ticket.status)}</em>`}
+    </button>
+  `).join('');
+}
+
+async function loadSupportTickets() {
+  els.supportTicketRows.innerHTML = '<div class="empty-state">Loading support tickets...</div>';
+  try {
+    const data = await api('/.netlify/functions/mx_support');
+    supportTickets = data.tickets || [];
+    renderSupportTickets();
+    if (!activeSupportTicket && supportTickets[0]) await loadSupportThread(supportTickets[0].id);
+  } catch (err) {
+    els.supportTicketRows.innerHTML = `<div class="empty-state" style="color:var(--red)">Failed to load: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function loadSupportThread(ticketId) {
+  const data = await api(`/.netlify/functions/mx_support?action=thread&ticket_id=${encodeURIComponent(ticketId)}`);
+  activeSupportTicket = data.ticket;
+  els.supportThreadTitle.textContent = `${data.ticket.ticket_number} · ${data.ticket.contact_email || data.ticket.user_email || 'anonymous'}`;
+  els.supportThreadRows.innerHTML = (data.messages || []).length
+    ? data.messages.map((msg) => `
+      <div class="support-admin-msg ${msg.sender_type === 'admin' ? 'admin' : 'user'}">
+        <div>${escapeHtml(msg.body)}</div>
+        <small>${escapeHtml(msg.sender_email || msg.sender_type)} · ${escapeHtml(new Date(msg.created_at).toLocaleString())}</small>
+      </div>
+    `).join('')
+    : '<div class="empty-state">No messages.</div>';
+  const userTyping = (data.typing || []).some((item) => item.side === 'user' && Date.now() - new Date(item.updated_at).getTime() < 9000);
+  if (userTyping) els.supportThreadRows.innerHTML += '<div class="support-admin-typing">User is typing...</div>';
+  renderSupportTickets();
+}
+
+async function sendSupportReply() {
+  if (!activeSupportTicket || !els.supportReply.value.trim()) return;
+  await api('/.netlify/functions/mx_support', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'reply', ticket_id: activeSupportTicket.id, message: els.supportReply.value }),
+  });
+  els.supportReply.value = '';
+  await loadSupportThread(activeSupportTicket.id);
+  await loadSupportTickets();
+}
+
+async function closeSupportTicket() {
+  if (!activeSupportTicket || !confirm(`Close ${activeSupportTicket.ticket_number}? Conversation messages will be deleted.`)) return;
+  await api('/.netlify/functions/mx_support', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'close', ticket_id: activeSupportTicket.id }),
+  });
+  activeSupportTicket = null;
+  els.supportThreadRows.innerHTML = '<div class="empty-state">Select a ticket.</div>';
+  await loadSupportTickets();
+}
+
+function pingAdminTyping() {
+  if (!activeSupportTicket) return;
+  api('/.netlify/functions/mx_support', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'typing', ticket_id: activeSupportTicket.id }),
+  }).catch(() => {});
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -562,7 +653,7 @@ function wire() {
     setTimeout(() => (els.exportBtn.textContent = 'Copy JSON'), 900);
   });
 
-  els.regenBtn.addEventListener('click', () => { els.createCode.value = randomHex(16); });
+  els.regenBtn.addEventListener('click', () => { els.createCode.value = randomMaurairCode(); });
 
   els.createBtn.addEventListener('click', async () => {
     const projectId = els.projectFilter.value;
@@ -579,7 +670,7 @@ function wire() {
       }),
     });
     await copyText(data.item.code);
-    els.createCode.value = randomHex(16);
+    els.createCode.value = randomMaurairCode();
     els.createEmail.value = '';
     await loadLicenses();
   });
@@ -615,6 +706,14 @@ function wire() {
     const btn = e.target.closest('[data-delete-sms]');
     if (btn) deleteSmsReceipt(btn.dataset.deleteSms);
   });
+  els.supportRefreshBtn.addEventListener('click', loadSupportTickets);
+  els.supportTicketRows.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-support-ticket]');
+    if (btn) loadSupportThread(btn.dataset.supportTicket);
+  });
+  els.supportSendBtn.addEventListener('click', sendSupportReply);
+  els.supportCloseBtn.addEventListener('click', closeSupportTicket);
+  els.supportReply.addEventListener('input', pingAdminTyping);
 }
 
 async function checkAuth() {
@@ -646,6 +745,6 @@ async function checkAuth() {
   renderRows();
 }
 
-els.createCode.value = randomHex(16);
+els.createCode.value = randomMaurairCode();
 wire();
 checkAuth();

@@ -22,6 +22,7 @@
         <button class="nav-btn is-active" data-view="licenses">Licenses</button>
         <button class="nav-btn" data-view="payments">Payments</button>
         <button class="nav-btn" data-view="database">Database</button>
+        <button class="nav-btn" data-view="support">Support</button>
       </nav>
 
       <div class="status">
@@ -266,6 +267,7 @@
                 <select id="dbProjectFilter">
                   <option value="maurinex-panel">MAURINEX Panel</option>
                   <option value="maurair">MaurAIR</option>
+                  <option value="support">Support</option>
                   <option value="sms">SMS Payments</option>
                   <option value="mauricelle">MauricElle</option>
                   <option value="mmr">MMR</option>
@@ -283,6 +285,32 @@
                 <thead id="dbTableHead"></thead>
                 <tbody id="dbTableRows"></tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-support" hidden>
+          <div class="panel support-admin">
+            <div class="diag-head">
+              <div>
+                <h2>Support Inbox</h2>
+                <p>Reply to MaurAIR website chat tickets from the admin side.</p>
+              </div>
+              <button class="ghost" id="supportRefreshBtn">Refresh</button>
+            </div>
+            <div class="support-admin-grid">
+              <div class="support-ticket-list" id="supportTicketRows"></div>
+              <div class="support-conversation">
+                <div class="mini-title" id="supportThreadTitle">Conversation</div>
+                <div class="support-thread" id="supportThreadRows"></div>
+                <div class="support-reply">
+                  <textarea id="supportReply" placeholder="Reply to this user"></textarea>
+                  <div class="top-actions">
+                    <button class="primary" id="supportSendBtn">Send</button>
+                    <button class="ghost" id="supportCloseBtn">Close ticket</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

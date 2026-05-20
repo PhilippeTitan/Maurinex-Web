@@ -27,7 +27,7 @@ function normalizeStatus(status) {
 }
 
 function randomCode() {
-  return crypto.randomBytes(16).toString('hex');
+  return `MAUR-${crypto.randomBytes(4).toString('hex').toUpperCase()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 }
 
 exports.handler = async (event) => {

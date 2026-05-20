@@ -31,6 +31,14 @@ function resolveProject(projectId) {
       env: value ? { name: 'SMS_DB_URL', value } : null,
     };
   }
+  if (projectId === 'support') {
+    const value = String(process.env.MAURAIR_SITE_DB_URL || '').trim();
+    return {
+      id: 'support',
+      name: 'Support',
+      env: value ? { name: 'MAURAIR_SITE_DB_URL', value } : null,
+    };
+  }
   const project = PROJECTS.find((item) => item.id === projectId);
   const env = project ? firstEnv(project.env) : null;
   return project ? { id: project.id, name: project.name, env } : null;

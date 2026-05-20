@@ -268,6 +268,50 @@ code {
 .sms-table-wrap table { min-width: 0; }
 .sms-table-wrap code { white-space: nowrap; }
 .danger-mini { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, var(--line)); }
+.support-admin-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, .8fr) minmax(420px, 1.2fr);
+  gap: 16px;
+  padding: 18px;
+}
+.support-ticket-list { display: grid; gap: 8px; align-content: start; }
+.support-ticket-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px;
+}
+.support-ticket-admin.is-active { border-color: rgba(214,169,75,.55); background: rgba(214,169,75,.10); }
+.support-ticket-admin strong,
+.support-ticket-admin small { display: block; }
+.support-ticket-admin small { color: var(--muted); font: 11px var(--mono); margin-top: 4px; }
+.support-ticket-admin em { color: var(--gold); font: 11px var(--mono); font-style: normal; white-space: nowrap; }
+.support-conversation { border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); padding: 14px; min-width: 0; }
+.support-thread { min-height: 360px; max-height: 520px; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px; }
+.support-admin-msg { max-width: 82%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel); }
+.support-admin-msg.user { align-self: flex-start; border-color: rgba(73,208,132,.26); }
+.support-admin-msg.admin { align-self: flex-end; border-color: rgba(214,169,75,.35); background: rgba(214,169,75,.08); }
+.support-admin-msg small { display: block; color: var(--muted); font: 10px var(--mono); margin-top: 6px; }
+.support-admin-typing { color: var(--gold); font: 12px var(--mono); }
+.support-reply { display: grid; gap: 10px; margin-top: 12px; }
+.support-reply textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: 14px var(--sans);
+  outline: 0;
+}
 .bubble-field { display: grid; gap: 4px; font-size: 11px; color: var(--muted); }
 .bubble-field input,
 .bubble-field select {
