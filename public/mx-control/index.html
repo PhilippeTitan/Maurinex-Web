@@ -23,6 +23,7 @@
         <button class="nav-btn" data-view="payments">Payments</button>
         <button class="nav-btn" data-view="database">Database</button>
         <button class="nav-btn" data-view="support">Support</button>
+        <button class="nav-btn" data-view="settings">Settings</button>
       </nav>
 
       <div class="status">
@@ -330,6 +331,19 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings" hidden>
+          <div class="panel env-panel">
+            <div class="diag-head">
+              <div>
+                <h2>Environment Vault</h2>
+                <p>Project env values stored in ENV_SECRETS, grouped by project and sorted alphabetically.</p>
+              </div>
+              <button class="ghost" id="envRefreshBtn">Refresh</button>
+            </div>
+            <div class="env-list" id="envProjectList"></div>
           </div>
         </section>
       </section>

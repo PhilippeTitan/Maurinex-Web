@@ -12,6 +12,7 @@ const els = {
     payments: $('view-payments'),
     database: $('view-database'),
     support: $('view-support'),
+    settings: $('view-settings'),
   },
   viewTitle: $('viewTitle'),
   viewSub: $('viewSub'),
@@ -59,12 +60,15 @@ const els = {
   supportReply: $('supportReply'),
   supportSendBtn: $('supportSendBtn'),
   supportCloseBtn: $('supportCloseBtn'),
+  envRefreshBtn: $('envRefreshBtn'),
+  envProjectList: $('envProjectList'),
 };
 
 let licenses = [];
 let smsDashboard = { rules: [], payments: [], recent: [] };
 let supportTickets = [];
 let activeSupportTicket = null;
+let envProjects = [];
 
 function randomHex(bytes = 16) {
   const arr = new Uint8Array(bytes);
@@ -133,11 +137,13 @@ function setView(view) {
     payments: ['Payments', 'MaurAIR SMS receipts, payment rules, and automatic license activation.'],
     database: ['Database', 'Project tables and rows, grouped like Neon tables.'],
     support: ['Support', 'Incoming MaurAIR website chat tickets and replies.'],
+    settings: ['Settings', 'Project environment vault values, grouped and editable by source.'],
   };
   els.viewTitle.textContent = titles[view][0];
   els.viewSub.textContent = titles[view][1];
   if (view === 'payments') loadSmsDashboard();
   if (view === 'support') loadSupportTickets();
+  if (view === 'settings') loadEnvSecrets();
 }
 
 function sorted(rows) {
@@ -482,6 +488,91 @@ function pingAdminTyping() {
   }).catch(() => {});
 }
 
+function renderEnvSecrets() {
+  const projects = [...(envProjects || [])].sort((a, b) =>
+    String(a.name || a.id || '').localeCompare(String(b.name || b.id || ''))
+  );
+
+  if (!projects.length) {
+    els.envProjectList.innerHTML = '<div class="empty-state">No env projects found.</div>';
+    return;
+  }
+
+  els.envProjectList.innerHTML = projects.map((project) => {
+    const secrets = [...(project.secrets || [])].sort((a, b) =>
+      String(a.key_name || '').localeCompare(String(b.key_name || ''))
+    );
+    const rows = secrets.length ? secrets.map((secret) => `
+      <div class="env-row" data-secret-id="${escapeHtml(secret.id)}">
+        <div class="env-key" title="${escapeHtml(secret.key_name)}">${escapeHtml(secret.key_name)}</div>
+        <input class="env-origin" data-env-source value="${escapeHtml(secret.source || '')}" aria-label="Origin for ${escapeHtml(secret.key_name)}" />
+        <div class="env-value-wrap">
+          <input class="env-value" data-env-value type="password" value="${escapeHtml(secret.secret_value || '')}" aria-label="Value for ${escapeHtml(secret.key_name)}" />
+          <button class="ghost env-mini" data-env-reveal>Reveal</button>
+          <button class="ghost env-mini" data-env-copy>Copy</button>
+          <button class="primary env-mini" data-env-save>Save</button>
+        </div>
+      </div>
+    `).join('') : '<div class="empty-state">No env values seeded for this project.</div>';
+
+    return `
+      <section class="env-project-group">
+        <div class="env-project-head">
+          <strong>${escapeHtml(project.name || project.id)}</strong>
+          <span>${escapeHtml(secrets.length)} values</span>
+        </div>
+        <div class="env-column-head">
+          <span>Value name</span>
+          <span>Origin</span>
+          <span>Value</span>
+        </div>
+        <div class="env-rows">${rows}</div>
+      </section>
+    `;
+  }).join('');
+}
+
+async function loadEnvSecrets() {
+  els.envProjectList.innerHTML = '<div class="empty-state">Loading environment vault...</div>';
+  try {
+    const data = await api('/.netlify/functions/mx_env_secrets');
+    envProjects = data.projects || [];
+    renderEnvSecrets();
+  } catch (err) {
+    els.envProjectList.innerHTML = `<div class="empty-state" style="color:var(--red)">Failed to load: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function saveEnvSecret(row) {
+  const id = row.dataset.secretId;
+  const source = row.querySelector('[data-env-source]')?.value || '';
+  const secretValue = row.querySelector('[data-env-value]')?.value || '';
+  const btn = row.querySelector('[data-env-save]');
+  if (!id || !btn) return;
+
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Saving';
+  try {
+    await api('/.netlify/functions/mx_env_secrets', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'update',
+        id,
+        source,
+        secret_value: secretValue,
+      }),
+    });
+    btn.textContent = 'Saved';
+    setTimeout(() => (btn.textContent = oldText), 900);
+  } catch (err) {
+    alert(`Could not save env value: ${err.message}`);
+    btn.textContent = oldText;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -726,6 +817,32 @@ function wire() {
   els.supportSendBtn.addEventListener('click', sendSupportReply);
   els.supportCloseBtn.addEventListener('click', closeSupportTicket);
   els.supportReply.addEventListener('input', pingAdminTyping);
+  els.envRefreshBtn.addEventListener('click', loadEnvSecrets);
+  els.envProjectList.addEventListener('click', async (e) => {
+    const row = e.target.closest('.env-row');
+    if (!row) return;
+
+    const valueInput = row.querySelector('[data-env-value]');
+    if (e.target.closest('[data-env-reveal]')) {
+      const btn = e.target.closest('[data-env-reveal]');
+      const visible = valueInput.type === 'text';
+      valueInput.type = visible ? 'password' : 'text';
+      btn.textContent = visible ? 'Reveal' : 'Hide';
+      return;
+    }
+
+    if (e.target.closest('[data-env-copy]')) {
+      const btn = e.target.closest('[data-env-copy]');
+      await copyText(valueInput.value || '');
+      btn.textContent = 'Copied';
+      setTimeout(() => (btn.textContent = 'Copy'), 900);
+      return;
+    }
+
+    if (e.target.closest('[data-env-save]')) {
+      await saveEnvSecret(row);
+    }
+  });
 }
 
 async function checkAuth() {
