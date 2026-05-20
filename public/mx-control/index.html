@@ -20,6 +20,7 @@
 
       <nav class="nav">
         <button class="nav-btn is-active" data-view="licenses">Licenses</button>
+        <button class="nav-btn" data-view="payments">Payments</button>
         <button class="nav-btn" data-view="database">Database</button>
       </nav>
 
@@ -144,6 +145,83 @@
                 <tbody id="rows"></tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-payments" hidden>
+          <div class="panel">
+            <div class="diag-head">
+              <div>
+                <h2>MaurAIR SMS Automation</h2>
+                <p>Map payment amounts to license durations, then process verified SMS receipts into licenses.</p>
+              </div>
+              <div class="top-actions">
+                <button class="primary" id="processPaymentsBtn">Process matches</button>
+                <button class="ghost" id="loadPaymentsBtn">Refresh</button>
+              </div>
+            </div>
+
+            <div class="create-strip sms-rule-strip"
+              style="grid-template-columns: minmax(150px,1fr) minmax(120px,.7fr) minmax(120px,.7fr) minmax(120px,.7fr) auto;">
+              <label>
+                Plan label
+                <input id="smsRuleLabel" placeholder="Monthly" autocomplete="off" />
+              </label>
+              <label>
+                Amount HTG
+                <input id="smsRuleAmount" type="number" min="1" step="0.01" placeholder="500" />
+              </label>
+              <label>
+                License days
+                <input id="smsRuleDays" type="number" min="1" max="36500" value="30" />
+              </label>
+              <label>
+                Status
+                <select id="smsRuleStatus">
+                  <option value="active">Active</option>
+                  <option value="paused">Paused</option>
+                </select>
+              </label>
+              <button class="primary button" id="saveSmsRuleBtn">Save rule</button>
+            </div>
+
+            <div class="sms-grid">
+              <div>
+                <div class="mini-title">Rules</div>
+                <div class="table-wrap sms-table-wrap">
+                  <table class="compact-table">
+                    <thead>
+                      <tr>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Days</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="smsRulesRows"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <div class="mini-title">Unmatched SMS Payments</div>
+                <div class="table-wrap sms-table-wrap">
+                  <table class="compact-table">
+                    <thead>
+                      <tr>
+                        <th>Phone</th>
+                        <th>Amount</th>
+                        <th>User</th>
+                        <th>Rule</th>
+                        <th>Transcode</th>
+                      </tr>
+                    </thead>
+                    <tbody id="smsPaymentRows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="diag-grid" id="smsProcessLog"></div>
           </div>
         </section>
 

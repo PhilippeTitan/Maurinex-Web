@@ -9,6 +9,7 @@ const els = {
   nav: Array.from(document.querySelectorAll('.nav-btn')),
   views: {
     licenses: $('view-licenses'),
+    payments: $('view-payments'),
     database: $('view-database'),
   },
   viewTitle: $('viewTitle'),
@@ -31,9 +32,20 @@ const els = {
   createBtn: $('createBtn'),
   diagBtn: $('diagBtn'),
   diagGrid: $('diagGrid'),
+  loadPaymentsBtn: $('loadPaymentsBtn'),
+  processPaymentsBtn: $('processPaymentsBtn'),
+  smsRuleLabel: $('smsRuleLabel'),
+  smsRuleAmount: $('smsRuleAmount'),
+  smsRuleDays: $('smsRuleDays'),
+  smsRuleStatus: $('smsRuleStatus'),
+  saveSmsRuleBtn: $('saveSmsRuleBtn'),
+  smsRulesRows: $('smsRulesRows'),
+  smsPaymentRows: $('smsPaymentRows'),
+  smsProcessLog: $('smsProcessLog'),
 };
 
 let licenses = [];
+let smsDashboard = { rules: [], payments: [], recent: [] };
 
 function randomHex(bytes = 16) {
   const arr = new Uint8Array(bytes);
@@ -87,10 +99,12 @@ function setView(view) {
   for (const btn of els.nav) btn.classList.toggle('is-active', btn.dataset.view === view);
   const titles = {
     licenses: ['Licenses', 'Central license source of truth for MaurAIR, MauricElle, MMR, MCCEE, and future projects.'],
+    payments: ['Payments', 'MaurAIR SMS receipts, payment rules, and automatic license activation.'],
     database: ['Database', 'Central schema, counts, and latest migration.'],
   };
   els.viewTitle.textContent = titles[view][0];
   els.viewSub.textContent = titles[view][1];
+  if (view === 'payments') loadSmsDashboard();
 }
 
 function sorted(rows) {
@@ -210,6 +224,96 @@ async function loadDiagnostics() {
       .join('');
   } catch (err) {
     els.diagGrid.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
+  }
+}
+
+function renderSmsDashboard() {
+  const rules = smsDashboard.rules || [];
+  const payments = smsDashboard.payments || [];
+
+  if (!rules.length) {
+    els.smsRulesRows.innerHTML = '<tr><td colspan="4" class="empty-td">No payment rules configured.</td></tr>';
+  } else {
+    els.smsRulesRows.innerHTML = rules.map((rule) => `
+      <tr>
+        <td>${escapeHtml(rule.label)}</td>
+        <td><code>${escapeHtml(rule.amount_htg)} HTG</code></td>
+        <td>${escapeHtml(rule.license_days)}</td>
+        <td>${rule.status === 'paused' ? '<span class="badge paused">Paused</span>' : '<span class="badge active">Active</span>'}</td>
+      </tr>
+    `).join('');
+  }
+
+  if (!payments.length) {
+    els.smsPaymentRows.innerHTML = '<tr><td colspan="5" class="empty-td">No unmatched SMS payments.</td></tr>';
+  } else {
+    els.smsPaymentRows.innerHTML = payments.map((payment) => {
+      const hasUser = !!payment.matched_user_email;
+      const hasRule = !!payment.rule_id;
+      return `
+        <tr>
+          <td><code>${escapeHtml(payment.sender_phone || '-')}</code></td>
+          <td>${escapeHtml(payment.amount)} ${escapeHtml(payment.currency || 'HTG')}</td>
+          <td>${hasUser ? escapeHtml(payment.matched_user_email) : '<span class="badge paused">No user</span>'}</td>
+          <td>${hasRule ? `${escapeHtml(payment.rule_label)} / ${escapeHtml(payment.rule_days)}d` : '<span class="badge expired">No rule</span>'}</td>
+          <td><code>${escapeHtml(payment.transcode)}</code></td>
+        </tr>
+      `;
+    }).join('');
+  }
+}
+
+async function loadSmsDashboard() {
+  els.smsProcessLog.innerHTML = '<div class="kv"><span>Status</span><span>Loading MaurAIR SMS data...</span></div>';
+  try {
+    smsDashboard = await api('/.netlify/functions/mx_maurair_sms');
+    renderSmsDashboard();
+    els.smsProcessLog.innerHTML = `<div class="kv"><span>Status</span><span>${escapeHtml((smsDashboard.payments || []).length)} unmatched payments loaded.</span></div>`;
+  } catch (err) {
+    els.smsProcessLog.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
+  }
+}
+
+async function saveSmsRule() {
+  const body = {
+    action: 'upsert_rule',
+    label: els.smsRuleLabel.value,
+    amount_htg: Number(els.smsRuleAmount.value),
+    license_days: Number(els.smsRuleDays.value),
+    status: els.smsRuleStatus.value,
+  };
+  try {
+    await api('/.netlify/functions/mx_maurair_sms', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    });
+    els.smsRuleLabel.value = '';
+    els.smsRuleAmount.value = '';
+    els.smsRuleDays.value = '30';
+    els.smsRuleStatus.value = 'active';
+    await loadSmsDashboard();
+  } catch (err) {
+    els.smsProcessLog.innerHTML = `<div class="kv"><span>Rule error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
+  }
+}
+
+async function processSmsPayments() {
+  els.processPaymentsBtn.disabled = true;
+  els.smsProcessLog.innerHTML = '<div class="kv"><span>Status</span><span>Processing eligible SMS payments...</span></div>';
+  try {
+    const data = await api('/.netlify/functions/mx_maurair_sms', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'process' }),
+    });
+    const rows = data.processed || [];
+    els.smsProcessLog.innerHTML = rows.length
+      ? rows.map((item) => `<div class="kv"><span>${escapeHtml(item.amount)} HTG</span><span>${escapeHtml(item.email)} -> ${escapeHtml(item.license_code)} (${escapeHtml(item.license_days)} days)</span></div>`).join('')
+      : '<div class="kv"><span>Status</span><span>No eligible payments found. Payments need both a matching user phone and an active amount rule.</span></div>';
+    await loadSmsDashboard();
+  } catch (err) {
+    els.smsProcessLog.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
+  } finally {
+    els.processPaymentsBtn.disabled = false;
   }
 }
 
@@ -395,6 +499,9 @@ function wire() {
   });
 
   els.diagBtn.addEventListener('click', loadDiagnostics);
+  els.loadPaymentsBtn.addEventListener('click', loadSmsDashboard);
+  els.saveSmsRuleBtn.addEventListener('click', saveSmsRule);
+  els.processPaymentsBtn.addEventListener('click', processSmsPayments);
 }
 
 async function checkAuth() {

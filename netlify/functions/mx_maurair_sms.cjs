@@ -1,0 +1,273 @@
+const crypto = require('crypto');
+const { Pool } = require('pg');
+const { requireAdmin } = require('./_mx_auth.cjs');
+const { json, methodNotAllowed, serverError } = require('./_mx_http.cjs');
+
+let pool;
+
+function getMaurairPool() {
+  const connectionString = process.env.MAURAIR_SITE_DB_URL;
+  if (!connectionString) throw new Error('missing_maurair_site_db_url');
+  if (!pool) {
+    pool = new Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false },
+      max: 3,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 20_000,
+    });
+  }
+  return pool;
+}
+
+function normalizePhone(phone) {
+  const digits = String(phone || '').replace(/\D+/g, '');
+  if (!digits) return '';
+  if (digits.length === 8) return `509${digits}`;
+  if (digits.length === 11 && digits.startsWith('509')) return digits;
+  return digits;
+}
+
+function randomCode() {
+  return `MAUR-${crypto.randomBytes(4).toString('hex').toUpperCase()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+async function ensureSchema(client) {
+  await client.query(`
+    create table if not exists public.sms_payment_rules (
+      id uuid primary key default gen_random_uuid(),
+      label text not null,
+      amount_htg numeric(12, 2) not null unique,
+      license_days integer not null check (license_days > 0 and license_days <= 36500),
+      status text not null default 'active' check (status in ('active', 'paused')),
+      created_at timestamptz not null default now(),
+      updated_at timestamptz not null default now()
+    )
+  `);
+
+  await client.query(`
+    insert into public.sms_payment_rules (label, amount_htg, license_days)
+    values
+      ('Monthly', 679, 30),
+      ('Yearly', 6786, 365)
+    on conflict (amount_htg) do nothing
+  `);
+}
+
+async function dashboard(client) {
+  await ensureSchema(client);
+  const [rules, payments, recent] = await Promise.all([
+    client.query(`
+      select id, label, amount_htg, license_days, status, created_at, updated_at
+      from public.sms_payment_rules
+      order by amount_htg asc
+    `),
+    client.query(`
+      select
+        p.transcode,
+        p.amount,
+        p.currency,
+        p.sender_name,
+        p.sender_phone,
+        p.sms_date,
+        p.sms_time,
+        p.status,
+        p.matched_email,
+        p.matched_license_code,
+        p.first_seen_at,
+        u.email as matched_user_email,
+        u.phone as matched_user_phone,
+        u.phone_normalized as matched_user_phone_normalized,
+        r.id as rule_id,
+        r.label as rule_label,
+        r.license_days as rule_days
+      from public.sms_payments p
+      left join public.users u
+        on (
+          case
+            when length(regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')) = 8
+              then '509' || regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
+            else regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
+          end
+        ) = coalesce(u.phone_normalized, '')
+      left join public.sms_payment_rules r
+        on r.status = 'active' and r.amount_htg = p.amount
+      where p.status = 'unmatched'
+      order by p.first_seen_at desc
+      limit 100
+    `),
+    client.query(`
+      select transcode, amount, currency, sender_phone, status, matched_email, matched_license_code, first_seen_at, last_seen_at
+      from public.sms_payments
+      order by last_seen_at desc
+      limit 25
+    `),
+  ]);
+
+  return {
+    rules: rules.rows,
+    payments: payments.rows,
+    recent: recent.rows,
+  };
+}
+
+async function upsertRule(client, body) {
+  const label = String(body.label || '').trim();
+  const amount = Number(body.amount_htg);
+  const days = Number(body.license_days);
+  const status = String(body.status || 'active').trim().toLowerCase() === 'paused' ? 'paused' : 'active';
+
+  if (!label) return { statusCode: 400, body: { error: 'missing_label' } };
+  if (!Number.isFinite(amount) || amount <= 0) return { statusCode: 400, body: { error: 'invalid_amount' } };
+  if (!Number.isFinite(days) || days <= 0 || days > 36500) return { statusCode: 400, body: { error: 'invalid_days' } };
+
+  await ensureSchema(client);
+  const res = await client.query(
+    `
+    insert into public.sms_payment_rules (label, amount_htg, license_days, status, updated_at)
+    values ($1, $2, $3, $4, now())
+    on conflict (amount_htg) do update set
+      label = excluded.label,
+      license_days = excluded.license_days,
+      status = excluded.status,
+      updated_at = now()
+    returning *
+    `,
+    [label, amount, Math.floor(days), status]
+  );
+
+  return { statusCode: 200, body: { rule: res.rows[0] } };
+}
+
+async function processPayments(client) {
+  await ensureSchema(client);
+  await client.query('begin');
+
+  try {
+    const candidates = await client.query(`
+      select
+        p.transcode,
+        p.amount,
+        p.sender_phone,
+        u.email,
+        r.label,
+        r.license_days
+      from public.sms_payments p
+      join public.sms_payment_rules r
+        on r.status = 'active' and r.amount_htg = p.amount
+      join public.users u
+        on (
+          case
+            when length(regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')) = 8
+              then '509' || regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
+            else regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
+          end
+        ) = coalesce(u.phone_normalized, '')
+      where p.status = 'unmatched'
+      order by p.first_seen_at asc
+      limit 25
+      for update of p skip locked
+    `);
+
+    const processed = [];
+    for (const row of candidates.rows) {
+      const email = String(row.email || '').trim().toLowerCase();
+      if (!email) continue;
+
+      const existing = await client.query(
+        `select code from public.licenses where lower(email) = lower($1) limit 1 for update`,
+        [email]
+      );
+
+      let license;
+      if (existing.rowCount) {
+        const upd = await client.query(
+          `
+          update public.licenses
+          set expires_at = greatest(expires_at, now()) + ($2::int * interval '1 day'),
+              status = 'active'
+          where lower(email) = lower($1)
+          returning code, expires_at, status
+          `,
+          [email, row.license_days]
+        );
+        license = upd.rows[0];
+      } else {
+        const ins = await client.query(
+          `
+          insert into public.licenses (email, code, expires_at, status, assigned_at)
+          values ($1, $2, now() + ($3::int * interval '1 day'), 'active', now())
+          returning code, expires_at, status
+          `,
+          [email, randomCode(), row.license_days]
+        );
+        license = ins.rows[0];
+      }
+
+      await client.query(
+        `
+        update public.sms_payments
+        set status = 'matched',
+            matched_email = $1,
+            matched_license_code = $2,
+            last_seen_at = now()
+        where transcode = $3
+        `,
+        [email, license.code, row.transcode]
+      );
+
+      processed.push({
+        transcode: row.transcode,
+        amount: row.amount,
+        email,
+        plan: row.label,
+        license_days: row.license_days,
+        license_code: license.code,
+        expires_at: license.expires_at,
+      });
+    }
+
+    await client.query('commit');
+    return { processed };
+  } catch (error) {
+    try { await client.query('rollback'); } catch (_) {}
+    throw error;
+  }
+}
+
+exports.handler = async (event) => {
+  const denied = requireAdmin(event);
+  if (denied) return denied;
+
+  const client = await getMaurairPool().connect();
+  try {
+    if (event.httpMethod === 'GET') {
+      return json(200, await dashboard(client));
+    }
+
+    if (event.httpMethod === 'POST') {
+      let body;
+      try {
+        body = JSON.parse(event.body || '{}');
+      } catch {
+        return json(400, { error: 'invalid_json' });
+      }
+
+      const action = String(body.action || '').trim().toLowerCase();
+      if (action === 'upsert_rule') {
+        const result = await upsertRule(client, body);
+        return json(result.statusCode, result.body);
+      }
+      if (action === 'process') {
+        return json(200, await processPayments(client));
+      }
+      return json(400, { error: 'unknown_action' });
+    }
+  } catch (error) {
+    return serverError(error, { configured: !!process.env.MAURAIR_SITE_DB_URL });
+  } finally {
+    client.release();
+  }
+
+  return methodNotAllowed();
+};
