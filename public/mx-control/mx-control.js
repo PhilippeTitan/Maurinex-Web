@@ -61,6 +61,7 @@ const els = {
   supportSendBtn: $('supportSendBtn'),
   supportCloseBtn: $('supportCloseBtn'),
   envRefreshBtn: $('envRefreshBtn'),
+  envProjectFilter: $('envProjectFilter'),
   envProjectList: $('envProjectList'),
 };
 
@@ -492,44 +493,64 @@ function renderEnvSecrets() {
   const projects = [...(envProjects || [])].sort((a, b) =>
     String(a.name || a.id || '').localeCompare(String(b.name || b.id || ''))
   );
+  const keyUsage = new Map();
+  for (const project of projects) {
+    for (const secret of project.secrets || []) {
+      const key = String(secret.key_name || '').trim().toLowerCase();
+      if (!key) continue;
+      if (!keyUsage.has(key)) keyUsage.set(key, new Set());
+      keyUsage.get(key).add(project.id);
+    }
+  }
 
   if (!projects.length) {
+    els.envProjectFilter.innerHTML = '';
     els.envProjectList.innerHTML = '<div class="empty-state">No env projects found.</div>';
     return;
   }
 
-  els.envProjectList.innerHTML = projects.map((project) => {
-    const secrets = [...(project.secrets || [])].sort((a, b) =>
-      String(a.key_name || '').localeCompare(String(b.key_name || ''))
-    );
-    const rows = secrets.length ? secrets.map((secret) => `
-      <div class="env-row" data-secret-id="${escapeHtml(secret.id)}">
-        <div class="env-key" title="${escapeHtml(secret.key_name)}">${escapeHtml(secret.key_name)}</div>
-        <input class="env-origin" data-env-source value="${escapeHtml(secret.source || '')}" aria-label="Origin for ${escapeHtml(secret.key_name)}" />
-        <div class="env-value-wrap">
-          <input class="env-value" data-env-value type="password" value="${escapeHtml(secret.secret_value || '')}" aria-label="Value for ${escapeHtml(secret.key_name)}" />
-          <button class="ghost env-mini" data-env-reveal>Reveal</button>
-          <button class="ghost env-mini" data-env-copy>Copy</button>
-          <button class="primary env-mini" data-env-save>Save</button>
-        </div>
-      </div>
-    `).join('') : '<div class="empty-state">No env values seeded for this project.</div>';
+  const previous = els.envProjectFilter.value;
+  els.envProjectFilter.innerHTML = projects.map((project) =>
+    `<option value="${escapeHtml(project.id)}">${escapeHtml(project.name || project.id)}</option>`
+  ).join('');
+  els.envProjectFilter.value = projects.some((project) => project.id === previous) ? previous : projects[0].id;
 
-    return `
-      <section class="env-project-group">
-        <div class="env-project-head">
-          <strong>${escapeHtml(project.name || project.id)}</strong>
-          <span>${escapeHtml(secrets.length)} values</span>
-        </div>
-        <div class="env-column-head">
-          <span>Value name</span>
-          <span>Origin</span>
-          <span>Value</span>
-        </div>
-        <div class="env-rows">${rows}</div>
-      </section>
-    `;
-  }).join('');
+  const selected = projects.find((project) => project.id === els.envProjectFilter.value) || projects[0];
+  const secrets = [...(selected.secrets || [])].sort((a, b) =>
+    String(a.key_name || '').localeCompare(String(b.key_name || ''))
+  );
+  const rows = secrets.length ? secrets.map((secret) => `
+    <div class="env-row" data-secret-id="${escapeHtml(secret.id)}">
+      <div class="env-key" title="${escapeHtml(secret.key_name)}">
+        ${escapeHtml(secret.key_name)}
+        ${(keyUsage.get(String(secret.key_name || '').trim().toLowerCase())?.size || 0) > 1
+          ? `<span class="env-repeat">${escapeHtml(keyUsage.get(String(secret.key_name || '').trim().toLowerCase()).size)} projects</span>`
+          : ''}
+      </div>
+      <input class="env-origin" data-env-source value="${escapeHtml(secret.source || '')}" aria-label="Origin for ${escapeHtml(secret.key_name)}" />
+      <div class="env-value-wrap">
+        <input class="env-value" data-env-value type="password" value="${escapeHtml(secret.secret_value || '')}" aria-label="Value for ${escapeHtml(secret.key_name)}" />
+        <button class="ghost env-mini" data-env-reveal>Reveal</button>
+        <button class="ghost env-mini" data-env-copy>Copy</button>
+        <button class="primary env-mini" data-env-save>Save</button>
+      </div>
+    </div>
+  `).join('') : '<div class="empty-state">No env values seeded for this project.</div>';
+
+  els.envProjectList.innerHTML = `
+    <section class="env-project-group">
+      <div class="env-project-head">
+        <strong>${escapeHtml(selected.name || selected.id)}</strong>
+        <span>${escapeHtml(secrets.length)} values</span>
+      </div>
+      <div class="env-column-head">
+        <span>Value name</span>
+        <span>Origin</span>
+        <span>Value</span>
+      </div>
+      <div class="env-rows">${rows}</div>
+    </section>
+  `;
 }
 
 async function loadEnvSecrets() {
@@ -818,6 +839,7 @@ function wire() {
   els.supportCloseBtn.addEventListener('click', closeSupportTicket);
   els.supportReply.addEventListener('input', pingAdminTyping);
   els.envRefreshBtn.addEventListener('click', loadEnvSecrets);
+  els.envProjectFilter.addEventListener('change', renderEnvSecrets);
   els.envProjectList.addEventListener('click', async (e) => {
     const row = e.target.closest('.env-row');
     if (!row) return;

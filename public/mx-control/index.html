@@ -339,9 +339,15 @@
             <div class="diag-head">
               <div>
                 <h2>Environment Vault</h2>
-                <p>Project env values stored in ENV_SECRETS, grouped by project and sorted alphabetically.</p>
+                <p>Project env values stored in ENV_SECRETS, sorted alphabetically by key.</p>
               </div>
               <button class="ghost" id="envRefreshBtn">Refresh</button>
+            </div>
+            <div class="filters">
+              <label>
+                Project
+                <select id="envProjectFilter"></select>
+              </label>
             </div>
             <div class="env-list" id="envProjectList"></div>
           </div>

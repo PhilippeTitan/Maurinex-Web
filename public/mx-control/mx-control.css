@@ -369,6 +369,17 @@ code {
   font: 12px var(--mono);
   overflow-wrap: anywhere;
 }
+.env-repeat {
+  display: inline-flex;
+  margin-left: 8px;
+  color: var(--amber);
+  border: 1px solid rgba(228,168,91,.28);
+  background: rgba(228,168,91,.08);
+  border-radius: 999px;
+  padding: 2px 7px;
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
 .env-origin,
 .env-value {
   font: 12px var(--mono);
