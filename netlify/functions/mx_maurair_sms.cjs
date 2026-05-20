@@ -183,17 +183,23 @@ async function dashboard(smsClient, maurairClient) {
     }
   }
 
+  const enrichedPayments = payments.rows.map((payment) => {
+    const user = usersByPhone.get(normalizePhone(payment.sender_phone));
+    return {
+      ...payment,
+      matched_user_email: user?.email || null,
+      matched_user_phone: user?.phone || null,
+      matched_user_phone_normalized: user?.phone_normalized || null,
+    };
+  });
+
+  const actionable = enrichedPayments.filter((payment) => payment.rule_id && payment.matched_user_email);
+  const review = enrichedPayments.filter((payment) => !payment.rule_id || !payment.matched_user_email);
+
   return {
     rules: rules.rows,
-    payments: payments.rows.map((payment) => {
-      const user = usersByPhone.get(normalizePhone(payment.sender_phone));
-      return {
-        ...payment,
-        matched_user_email: user?.email || null,
-        matched_user_phone: user?.phone || null,
-        matched_user_phone_normalized: user?.phone_normalized || null,
-      };
-    }),
+    payments: actionable,
+    review,
     recent: recent.rows,
   };
 }

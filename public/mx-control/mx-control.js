@@ -43,6 +43,7 @@ const els = {
   saveSmsRuleBtn: $('saveSmsRuleBtn'),
   smsRulesRows: $('smsRulesRows'),
   smsPaymentRows: $('smsPaymentRows'),
+  smsReviewRows: $('smsReviewRows'),
   smsProcessLog: $('smsProcessLog'),
 };
 
@@ -232,6 +233,7 @@ async function loadDiagnostics() {
 function renderSmsDashboard() {
   const rules = smsDashboard.rules || [];
   const payments = smsDashboard.payments || [];
+  const review = smsDashboard.review || [];
 
   if (!rules.length) {
     els.smsRulesRows.innerHTML = '<tr><td colspan="5" class="empty-td">No payment rules configured.</td></tr>';
@@ -248,17 +250,34 @@ function renderSmsDashboard() {
   }
 
   if (!payments.length) {
-    els.smsPaymentRows.innerHTML = '<tr><td colspan="5" class="empty-td">No unmatched SMS payments.</td></tr>';
+    els.smsPaymentRows.innerHTML = '<tr><td colspan="5" class="empty-td">No payments are ready to process.</td></tr>';
   } else {
     els.smsPaymentRows.innerHTML = payments.map((payment) => {
-      const hasUser = !!payment.matched_user_email;
-      const hasRule = !!payment.rule_id;
       return `
         <tr>
           <td><code>${escapeHtml(payment.sender_phone || '-')}</code></td>
           <td>${escapeHtml(payment.amount)} ${escapeHtml(payment.currency || 'HTG')}</td>
-          <td>${hasUser ? escapeHtml(payment.matched_user_email) : '<span class="badge paused">No user</span>'}</td>
-          <td>${hasRule ? `${escapeHtml(payment.rule_label)} / ${escapeHtml(payment.rule_days)}d` : '<span class="badge expired">No rule</span>'}</td>
+          <td>${escapeHtml(payment.matched_user_email)}</td>
+          <td>${escapeHtml(payment.rule_label)} / ${escapeHtml(payment.rule_days)}d</td>
+          <td><code>${escapeHtml(payment.transcode)}</code></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  if (!review.length) {
+    els.smsReviewRows.innerHTML = '<tr><td colspan="5" class="empty-td">No receipts need manual review.</td></tr>';
+  } else {
+    els.smsReviewRows.innerHTML = review.map((payment) => {
+      const issues = [];
+      if (!payment.matched_user_email) issues.push('No user');
+      if (!payment.rule_id) issues.push('No rule');
+      return `
+        <tr>
+          <td><code>${escapeHtml(payment.sender_phone || '-')}</code></td>
+          <td>${escapeHtml(payment.amount)} ${escapeHtml(payment.currency || 'HTG')}</td>
+          <td>${payment.matched_user_email ? escapeHtml(payment.matched_user_email) : '<span class="badge paused">No user</span>'}</td>
+          <td>${issues.map((issue) => `<span class="badge expired">${escapeHtml(issue)}</span>`).join(' ')}</td>
           <td><code>${escapeHtml(payment.transcode)}</code></td>
         </tr>
       `;
@@ -271,7 +290,7 @@ async function loadSmsDashboard() {
   try {
     smsDashboard = await api('/.netlify/functions/mx_maurair_sms');
     renderSmsDashboard();
-    els.smsProcessLog.innerHTML = `<div class="kv"><span>Status</span><span>${escapeHtml((smsDashboard.payments || []).length)} unmatched payments loaded.</span></div>`;
+    els.smsProcessLog.innerHTML = `<div class="kv"><span>Status</span><span>${escapeHtml((smsDashboard.payments || []).length)} ready, ${escapeHtml((smsDashboard.review || []).length)} need review.</span></div>`;
   } catch (err) {
     els.smsProcessLog.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
   }
