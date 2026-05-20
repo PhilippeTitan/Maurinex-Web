@@ -49,6 +49,9 @@ async function ensureSchema(client) {
       status text not null default 'unmatched',
       matched_email text null,
       matched_license_code text null,
+      matched_rule_label text null,
+      matched_license_days integer null,
+      matched_at timestamptz null,
       first_seen_at timestamptz not null default now(),
       last_seen_at timestamptz not null default now(),
       constraint sms_payments_status_check
@@ -236,10 +239,13 @@ async function processPayments(client) {
         set status = 'matched',
             matched_email = $1,
             matched_license_code = $2,
+            matched_rule_label = $4,
+            matched_license_days = $5,
+            matched_at = now(),
             last_seen_at = now()
         where transcode = $3
         `,
-        [email, license.code, row.transcode]
+        [email, license.code, row.transcode, row.label, row.license_days]
       );
 
       processed.push({
