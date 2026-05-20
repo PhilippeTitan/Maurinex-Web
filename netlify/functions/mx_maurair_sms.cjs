@@ -67,19 +67,40 @@ async function ensureSchema(client) {
       id uuid primary key default gen_random_uuid(),
       label text not null,
       amount_htg numeric(12, 2) not null unique,
+      min_amount_htg numeric(12, 2),
+      max_amount_htg numeric(12, 2),
       license_days integer not null check (license_days > 0 and license_days <= 36500),
       status text not null default 'active' check (status in ('active', 'paused')),
       created_at timestamptz not null default now(),
       updated_at timestamptz not null default now()
     )
   `);
+  await client.query(`alter table public.sms_payment_rules add column if not exists min_amount_htg numeric(12, 2)`);
+  await client.query(`alter table public.sms_payment_rules add column if not exists max_amount_htg numeric(12, 2)`);
 
   await client.query(`
-    insert into public.sms_payment_rules (label, amount_htg, license_days)
+    insert into public.sms_payment_rules (label, amount_htg, min_amount_htg, max_amount_htg, license_days)
     values
-      ('Monthly', 679, 30),
-      ('Yearly', 6786, 365)
+      ('Monthly', 679, 650, 749, 30),
+      ('Yearly', 6786, 6500, 7499, 365)
     on conflict (amount_htg) do nothing
+  `);
+
+  await client.query(`
+    update public.sms_payment_rules
+    set license_days = 365,
+        updated_at = now()
+    where lower(label) = 'yearly'
+      and amount_htg = 6786
+      and license_days = 379
+  `);
+  await client.query(`
+    update public.sms_payment_rules
+    set min_amount_htg = coalesce(min_amount_htg, amount_htg),
+        max_amount_htg = coalesce(max_amount_htg, amount_htg),
+        updated_at = now()
+    where min_amount_htg is null
+       or max_amount_htg is null
   `);
 }
 
@@ -87,7 +108,7 @@ async function dashboard(client) {
   await ensureSchema(client);
   const [rules, payments, recent] = await Promise.all([
     client.query(`
-      select id, label, amount_htg, license_days, status, created_at, updated_at
+      select id, label, amount_htg, min_amount_htg, max_amount_htg, license_days, status, created_at, updated_at
       from public.sms_payment_rules
       order by amount_htg asc
     `),
@@ -109,7 +130,9 @@ async function dashboard(client) {
         u.phone_normalized as matched_user_phone_normalized,
         r.id as rule_id,
         r.label as rule_label,
-        r.license_days as rule_days
+        r.license_days as rule_days,
+        r.min_amount_htg as rule_min_amount,
+        r.max_amount_htg as rule_max_amount
       from public.sms_payments p
       left join public.users u
         on (
@@ -119,8 +142,14 @@ async function dashboard(client) {
             else regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
           end
         ) = coalesce(u.phone_normalized, '')
-      left join public.sms_payment_rules r
-        on r.status = 'active' and r.amount_htg = p.amount
+      left join lateral (
+        select id, label, license_days, min_amount_htg, max_amount_htg, amount_htg
+        from public.sms_payment_rules
+        where status = 'active'
+          and p.amount between coalesce(min_amount_htg, amount_htg) and coalesce(max_amount_htg, amount_htg)
+        order by abs(p.amount - amount_htg) asc
+        limit 1
+      ) r on true
       where p.status = 'unmatched'
       order by p.first_seen_at desc
       limit 100
@@ -143,26 +172,32 @@ async function dashboard(client) {
 async function upsertRule(client, body) {
   const label = String(body.label || '').trim();
   const amount = Number(body.amount_htg);
+  const minAmount = body.min_amount_htg === undefined || body.min_amount_htg === '' ? amount : Number(body.min_amount_htg);
+  const maxAmount = body.max_amount_htg === undefined || body.max_amount_htg === '' ? amount : Number(body.max_amount_htg);
   const days = Number(body.license_days);
   const status = String(body.status || 'active').trim().toLowerCase() === 'paused' ? 'paused' : 'active';
 
   if (!label) return { statusCode: 400, body: { error: 'missing_label' } };
   if (!Number.isFinite(amount) || amount <= 0) return { statusCode: 400, body: { error: 'invalid_amount' } };
+  if (!Number.isFinite(minAmount) || minAmount <= 0) return { statusCode: 400, body: { error: 'invalid_min_amount' } };
+  if (!Number.isFinite(maxAmount) || maxAmount < minAmount) return { statusCode: 400, body: { error: 'invalid_max_amount' } };
   if (!Number.isFinite(days) || days <= 0 || days > 36500) return { statusCode: 400, body: { error: 'invalid_days' } };
 
   await ensureSchema(client);
   const res = await client.query(
     `
-    insert into public.sms_payment_rules (label, amount_htg, license_days, status, updated_at)
-    values ($1, $2, $3, $4, now())
+    insert into public.sms_payment_rules (label, amount_htg, min_amount_htg, max_amount_htg, license_days, status, updated_at)
+    values ($1, $2, $3, $4, $5, $6, now())
     on conflict (amount_htg) do update set
       label = excluded.label,
+      min_amount_htg = excluded.min_amount_htg,
+      max_amount_htg = excluded.max_amount_htg,
       license_days = excluded.license_days,
       status = excluded.status,
       updated_at = now()
     returning *
     `,
-    [label, amount, Math.floor(days), status]
+    [label, amount, minAmount, maxAmount, Math.floor(days), status]
   );
 
   return { statusCode: 200, body: { rule: res.rows[0] } };
@@ -182,8 +217,14 @@ async function processPayments(client) {
         r.label,
         r.license_days
       from public.sms_payments p
-      join public.sms_payment_rules r
-        on r.status = 'active' and r.amount_htg = p.amount
+      join lateral (
+        select label, license_days, amount_htg
+        from public.sms_payment_rules
+        where status = 'active'
+          and p.amount between coalesce(min_amount_htg, amount_htg) and coalesce(max_amount_htg, amount_htg)
+        order by abs(p.amount - amount_htg) asc
+        limit 1
+      ) r on true
       join public.users u
         on (
           case
