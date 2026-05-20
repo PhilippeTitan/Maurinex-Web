@@ -33,6 +33,32 @@ function randomCode() {
 }
 
 async function ensureSchema(client) {
+  await client.query(`create extension if not exists pgcrypto`);
+  await client.query(`
+    create table if not exists public.sms_payments (
+      transcode text primary key,
+      amount numeric(12, 2) not null,
+      currency text not null default 'HTG',
+      sender_name text,
+      sender_phone text,
+      sms_date date,
+      sms_time time,
+      sms_received_at timestamptz,
+      raw_text text not null,
+      source text not null default 'google_messages_web',
+      status text not null default 'unmatched',
+      matched_email text null,
+      matched_license_code text null,
+      first_seen_at timestamptz not null default now(),
+      last_seen_at timestamptz not null default now(),
+      constraint sms_payments_status_check
+        check (status in ('unmatched', 'matched', 'ignored', 'refunded', 'disputed'))
+    )
+  `);
+  await client.query(`create index if not exists sms_payments_sender_phone_idx on public.sms_payments (sender_phone)`);
+  await client.query(`create index if not exists sms_payments_status_idx on public.sms_payments (status)`);
+  await client.query(`create index if not exists sms_payments_first_seen_at_idx on public.sms_payments (first_seen_at desc)`);
+
   await client.query(`
     create table if not exists public.sms_payment_rules (
       id uuid primary key default gen_random_uuid(),
