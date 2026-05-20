@@ -372,6 +372,16 @@ exports.handler = async (event) => {
       if (action === 'process') {
         return json(200, await processPayments(smsClient, maurairClient));
       }
+      if (action === 'delete_receipt') {
+        const transcode = String(body.transcode || '').trim();
+        if (!transcode) return json(400, { error: 'missing_transcode' });
+        const res = await smsClient.query(
+          `delete from public.sms_payments where transcode = $1 returning transcode`,
+          [transcode]
+        );
+        if (!res.rowCount) return json(404, { error: 'not_found' });
+        return json(200, { deleted: res.rows[0] });
+      }
       return json(400, { error: 'unknown_action' });
     }
   } catch (error) {

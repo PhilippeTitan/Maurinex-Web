@@ -32,6 +32,10 @@ const els = {
   createBtn: $('createBtn'),
   diagBtn: $('diagBtn'),
   diagGrid: $('diagGrid'),
+  dbProjectFilter: $('dbProjectFilter'),
+  dbTableFilter: $('dbTableFilter'),
+  dbTableHead: $('dbTableHead'),
+  dbTableRows: $('dbTableRows'),
   loadPaymentsBtn: $('loadPaymentsBtn'),
   processPaymentsBtn: $('processPaymentsBtn'),
   smsRuleLabel: $('smsRuleLabel'),
@@ -77,6 +81,14 @@ function fmtDate(value) {
   return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
+function toDateTimeLocal(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (!Number.isFinite(d.getTime())) return '';
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+
 function badge(item) {
   if (isExpired(item)) return '<span class="badge expired">Expired</span>';
   if (item.status === 'paused') return '<span class="badge paused">Paused</span>';
@@ -103,7 +115,7 @@ function setView(view) {
   const titles = {
     licenses: ['Licenses', 'Central license source of truth for MaurAIR, MauricElle, MMR, MCCEE, and future projects.'],
     payments: ['Payments', 'MaurAIR SMS receipts, payment rules, and automatic license activation.'],
-    database: ['Database', 'Central schema, counts, and latest migration.'],
+    database: ['Database', 'Project tables and rows, grouped like Neon tables.'],
   };
   els.viewTitle.textContent = titles[view][0];
   els.viewSub.textContent = titles[view][1];
@@ -213,18 +225,31 @@ async function loadLicenses() {
 }
 
 async function loadDiagnostics() {
-  els.diagGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading…</span></div>';
+  els.diagGrid.innerHTML = '<div class="kv"><span>Status</span><span>Loading table...</span></div>';
   try {
-    const data = await api('/.netlify/functions/mx_db_diag');
+    const project = els.dbProjectFilter.value;
+    const table = els.dbTableFilter.value;
+    const data = await api(`/.netlify/functions/mx_table?project=${encodeURIComponent(project)}&table=${encodeURIComponent(table)}`);
+    const current = data.selectedTable || data.tables?.[0] || '';
+    els.dbTableFilter.innerHTML = (data.tables || [])
+      .map((name) => `<option value="${escapeHtml(name)}" ${name === current ? 'selected' : ''}>${escapeHtml(name)}</option>`)
+      .join('');
     const rows = [
-      ['Configured', data.configured ? 'yes' : 'no'],
-      ['Tables', (data.tables || []).join(', ') || '-'],
-      ['Counts', JSON.stringify(data.counts || [], null, 2)],
-      ['Latest migration', data.latestMigration ? `${data.latestMigration.id} at ${fmtDate(data.latestMigration.created_at)}` : '-'],
+      ['Project', data.project?.name || project],
+      ['DB', data.project?.db?.configured ? `${data.project.db.database} @ ${data.project.db.host}` : 'Not configured'],
+      ['Table', current || '-'],
+      ['Rows', data.rowCount ?? 0],
     ];
     els.diagGrid.innerHTML = rows
       .map(([k, v]) => `<div class="kv"><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`)
       .join('');
+    const columns = (data.columns || []).map((col) => col.column_name);
+    els.dbTableHead.innerHTML = columns.length
+      ? `<tr>${columns.map((col) => `<th>${escapeHtml(col)}</th>`).join('')}</tr>`
+      : '';
+    els.dbTableRows.innerHTML = (data.rows || []).length
+      ? data.rows.map((row) => `<tr>${columns.map((col) => `<td>${escapeHtml(row[col] ?? '')}</td>`).join('')}</tr>`).join('')
+      : `<tr><td class="empty-td" colspan="${Math.max(columns.length, 1)}">No rows.</td></tr>`;
   } catch (err) {
     els.diagGrid.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
   }
@@ -266,7 +291,7 @@ function renderSmsDashboard() {
   }
 
   if (!review.length) {
-    els.smsReviewRows.innerHTML = '<tr><td colspan="5" class="empty-td">No receipts need manual review.</td></tr>';
+    els.smsReviewRows.innerHTML = '<tr><td colspan="6" class="empty-td">No receipts need manual review.</td></tr>';
   } else {
     els.smsReviewRows.innerHTML = review.map((payment) => {
       const issues = [];
@@ -279,6 +304,7 @@ function renderSmsDashboard() {
           <td>${payment.matched_user_email ? escapeHtml(payment.matched_user_email) : '<span class="badge paused">No user</span>'}</td>
           <td>${issues.map((issue) => `<span class="badge expired">${escapeHtml(issue)}</span>`).join(' ')}</td>
           <td><code>${escapeHtml(payment.transcode)}</code></td>
+          <td><button class="ghost danger-mini" data-delete-sms="${escapeHtml(payment.transcode)}">Delete</button></td>
         </tr>
       `;
     }).join('');
@@ -343,6 +369,21 @@ async function processSmsPayments() {
   }
 }
 
+async function deleteSmsReceipt(transcode) {
+  const confirmed = confirm(`Delete SMS receipt ${transcode} from the SMS database?`);
+  if (!confirmed) return;
+  els.smsProcessLog.innerHTML = '<div class="kv"><span>Status</span><span>Deleting SMS receipt...</span></div>';
+  try {
+    await api('/.netlify/functions/mx_maurair_sms', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'delete_receipt', transcode }),
+    });
+    await loadSmsDashboard();
+  } catch (err) {
+    els.smsProcessLog.innerHTML = `<div class="kv"><span>Error</span><span style="color:var(--red)">${escapeHtml(err.message)}</span></div>`;
+  }
+}
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -356,8 +397,8 @@ async function copyText(text) {
   }
 }
 
-async function doAction(action, projectId, code, extendAmt, extendUnit) {
-  const body = { action, project_id: projectId, code };
+async function doAction(action, projectId, code, extendAmt, extendUnit, extra = {}) {
+  const body = { action, project_id: projectId, code, ...extra };
   if (action === 'extend') {
     const amt = Number(extendAmt) || 1;
     if (extendUnit === 'days')   body.days   = amt;
@@ -417,6 +458,30 @@ function openBubble(triggerBtn, item) {
         ${item.status === 'paused' ? 'Resume' : 'Pause'}
       </button>
 
+      <label class="bubble-field">
+        Email
+        <input id="bubbleEditEmail" value="${escapeHtml(item.email || '')}" />
+      </label>
+
+      <label class="bubble-field">
+        Expires
+        <input id="bubbleEditExpires" type="datetime-local" value="${escapeHtml(toDateTimeLocal(item.expires_at))}" />
+      </label>
+
+      <label class="bubble-field">
+        Status
+        <select id="bubbleEditStatus">
+          <option value="active" ${item.status !== 'paused' ? 'selected' : ''}>Active</option>
+          <option value="paused" ${item.status === 'paused' ? 'selected' : ''}>Paused</option>
+        </select>
+      </label>
+
+      <button class="bubble-btn" data-bact="edit"
+        data-project="${escapeHtml(item.project_id)}"
+        data-code="${escapeHtml(item.code)}">
+        <span class="bubble-icon"><i class="ti ti-device-floppy" aria-hidden="true"></i></span>Save changes
+      </button>
+
       <button class="bubble-btn bubble-btn-danger" data-bact="revoke"
         data-project="${escapeHtml(item.project_id)}"
         data-code="${escapeHtml(item.code)}">
@@ -459,10 +524,23 @@ function openBubble(triggerBtn, item) {
 
     const amt  = bubble.querySelector('#bubbleExtendAmt')?.value;
     const unit = bubble.querySelector('#bubbleExtendUnit')?.value;
+    const editEmail = bubble.querySelector('#bubbleEditEmail')?.value;
+    const editExpires = bubble.querySelector('#bubbleEditExpires')?.value;
+    const editStatus = bubble.querySelector('#bubbleEditStatus')?.value;
 
     btn.innerHTML = '<span class="bubble-icon">…</span>Working';
     btn.disabled = true;
-    try { await doAction(bact, project, code, amt, unit); } catch (err) { console.error(err); }
+    try {
+      if (bact === 'edit') {
+        await doAction(bact, project, code, amt, unit, {
+          email: editEmail,
+          expires_at: editExpires,
+          status: editStatus,
+        });
+      } else {
+        await doAction(bact, project, code, amt, unit);
+      }
+    } catch (err) { console.error(err); }
     closeBubble();
   });
 }
@@ -525,9 +603,18 @@ function wire() {
   });
 
   els.diagBtn.addEventListener('click', loadDiagnostics);
+  els.dbProjectFilter.addEventListener('change', () => {
+    els.dbTableFilter.innerHTML = '';
+    loadDiagnostics();
+  });
+  els.dbTableFilter.addEventListener('change', loadDiagnostics);
   els.loadPaymentsBtn.addEventListener('click', loadSmsDashboard);
   els.saveSmsRuleBtn.addEventListener('click', saveSmsRule);
   els.processPaymentsBtn.addEventListener('click', processSmsPayments);
+  els.smsReviewRows.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-delete-sms]');
+    if (btn) deleteSmsReceipt(btn.dataset.deleteSms);
+  });
 }
 
 async function checkAuth() {

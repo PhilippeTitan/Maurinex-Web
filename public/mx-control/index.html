@@ -240,6 +240,7 @@
                     <th>User</th>
                     <th>Issue</th>
                     <th>Transcode</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody id="smsReviewRows"></tbody>
@@ -254,12 +255,35 @@
           <div class="panel">
             <div class="diag-head">
               <div>
-                <h2>Central DB</h2>
-                <p>Shows schema and counts only. Connection strings stay server-side.</p>
+                <h2>Database Tables</h2>
+                <p>Browse each configured project database by table. Connection strings stay server-side.</p>
               </div>
-              <button class="ghost" id="diagBtn">Load diagnostics</button>
+              <button class="ghost" id="diagBtn">Load table</button>
+            </div>
+            <div class="filters">
+              <label>
+                Project
+                <select id="dbProjectFilter">
+                  <option value="maurinex-panel">MAURINEX Panel</option>
+                  <option value="maurair">MaurAIR</option>
+                  <option value="sms">SMS Payments</option>
+                  <option value="mauricelle">MauricElle</option>
+                  <option value="mmr">MMR</option>
+                  <option value="mccee">MCCEE</option>
+                </select>
+              </label>
+              <label>
+                Table
+                <select id="dbTableFilter"></select>
+              </label>
             </div>
             <div class="diag-grid" id="diagGrid"></div>
+            <div class="table-wrap">
+              <table class="compact-table" id="dbTable">
+                <thead id="dbTableHead"></thead>
+                <tbody id="dbTableRows"></tbody>
+              </table>
+            </div>
           </div>
         </section>
       </section>

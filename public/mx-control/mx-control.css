@@ -267,6 +267,18 @@ code {
 }
 .sms-table-wrap table { min-width: 0; }
 .sms-table-wrap code { white-space: nowrap; }
+.danger-mini { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, var(--line)); }
+.bubble-field { display: grid; gap: 4px; font-size: 11px; color: var(--muted); }
+.bubble-field input,
+.bubble-field select {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
 
 /* ── Project cards ───────────────────────────── */
 .project-grid { display: grid; gap: 12px; padding: 18px; }
