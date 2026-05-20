@@ -3,13 +3,14 @@ const { Pool } = require('pg');
 const { requireAdmin } = require('./_mx_auth.cjs');
 const { json, methodNotAllowed, serverError } = require('./_mx_http.cjs');
 
-let pool;
+let maurairPool;
+let smsPool;
 
 function getMaurairPool() {
   const connectionString = process.env.MAURAIR_SITE_DB_URL;
   if (!connectionString) throw new Error('missing_maurair_site_db_url');
-  if (!pool) {
-    pool = new Pool({
+  if (!maurairPool) {
+    maurairPool = new Pool({
       connectionString,
       ssl: { rejectUnauthorized: false },
       max: 3,
@@ -17,7 +18,22 @@ function getMaurairPool() {
       connectionTimeoutMillis: 20_000,
     });
   }
-  return pool;
+  return maurairPool;
+}
+
+function getSmsPool() {
+  const connectionString = process.env.SMS_DB_URL;
+  if (!connectionString) throw new Error('missing_sms_db_url');
+  if (!smsPool) {
+    smsPool = new Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false },
+      max: 3,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 20_000,
+    });
+  }
+  return smsPool;
 }
 
 function normalizePhone(phone) {
@@ -104,15 +120,15 @@ async function ensureSchema(client) {
   `);
 }
 
-async function dashboard(client) {
-  await ensureSchema(client);
+async function dashboard(smsClient, maurairClient) {
+  await ensureSchema(smsClient);
   const [rules, payments, recent] = await Promise.all([
-    client.query(`
+    smsClient.query(`
       select id, label, amount_htg, min_amount_htg, max_amount_htg, license_days, status, created_at, updated_at
       from public.sms_payment_rules
       order by amount_htg asc
     `),
-    client.query(`
+    smsClient.query(`
       select
         p.transcode,
         p.amount,
@@ -125,23 +141,12 @@ async function dashboard(client) {
         p.matched_email,
         p.matched_license_code,
         p.first_seen_at,
-        u.email as matched_user_email,
-        u.phone as matched_user_phone,
-        u.phone_normalized as matched_user_phone_normalized,
         r.id as rule_id,
         r.label as rule_label,
         r.license_days as rule_days,
         r.min_amount_htg as rule_min_amount,
         r.max_amount_htg as rule_max_amount
       from public.sms_payments p
-      left join public.users u
-        on (
-          case
-            when length(regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')) = 8
-              then '509' || regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
-            else regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
-          end
-        ) = coalesce(u.phone_normalized, '')
       left join lateral (
         select id, label, license_days, min_amount_htg, max_amount_htg, amount_htg
         from public.sms_payment_rules
@@ -154,7 +159,7 @@ async function dashboard(client) {
       order by p.first_seen_at desc
       limit 100
     `),
-    client.query(`
+    smsClient.query(`
       select transcode, amount, currency, sender_phone, status, matched_email, matched_license_code, first_seen_at, last_seen_at
       from public.sms_payments
       order by last_seen_at desc
@@ -162,14 +167,38 @@ async function dashboard(client) {
     `),
   ]);
 
+  const normalizedPhones = [...new Set(payments.rows.map((row) => normalizePhone(row.sender_phone)).filter(Boolean))];
+  const usersByPhone = new Map();
+  if (normalizedPhones.length > 0) {
+    const users = await maurairClient.query(
+      `
+      select email, phone, phone_normalized
+      from public.users
+      where phone_normalized = any($1::text[])
+      `,
+      [normalizedPhones]
+    );
+    for (const user of users.rows) {
+      usersByPhone.set(user.phone_normalized, user);
+    }
+  }
+
   return {
     rules: rules.rows,
-    payments: payments.rows,
+    payments: payments.rows.map((payment) => {
+      const user = usersByPhone.get(normalizePhone(payment.sender_phone));
+      return {
+        ...payment,
+        matched_user_email: user?.email || null,
+        matched_user_phone: user?.phone || null,
+        matched_user_phone_normalized: user?.phone_normalized || null,
+      };
+    }),
     recent: recent.rows,
   };
 }
 
-async function upsertRule(client, body) {
+async function upsertRule(smsClient, body) {
   const label = String(body.label || '').trim();
   const amount = Number(body.amount_htg);
   const minAmount = body.min_amount_htg === undefined || body.min_amount_htg === '' ? amount : Number(body.min_amount_htg);
@@ -183,8 +212,8 @@ async function upsertRule(client, body) {
   if (!Number.isFinite(maxAmount) || maxAmount < minAmount) return { statusCode: 400, body: { error: 'invalid_max_amount' } };
   if (!Number.isFinite(days) || days <= 0 || days > 36500) return { statusCode: 400, body: { error: 'invalid_days' } };
 
-  await ensureSchema(client);
-  const res = await client.query(
+  await ensureSchema(smsClient);
+  const res = await smsClient.query(
     `
     insert into public.sms_payment_rules (label, amount_htg, min_amount_htg, max_amount_htg, license_days, status, updated_at)
     values ($1, $2, $3, $4, $5, $6, now())
@@ -203,17 +232,17 @@ async function upsertRule(client, body) {
   return { statusCode: 200, body: { rule: res.rows[0] } };
 }
 
-async function processPayments(client) {
-  await ensureSchema(client);
-  await client.query('begin');
+async function processPayments(smsClient, maurairClient) {
+  await ensureSchema(smsClient);
+  await smsClient.query('begin');
+  await maurairClient.query('begin');
 
   try {
-    const candidates = await client.query(`
+    const candidates = await smsClient.query(`
       select
         p.transcode,
         p.amount,
         p.sender_phone,
-        u.email,
         r.label,
         r.license_days
       from public.sms_payments p
@@ -225,14 +254,6 @@ async function processPayments(client) {
         order by abs(p.amount - amount_htg) asc
         limit 1
       ) r on true
-      join public.users u
-        on (
-          case
-            when length(regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')) = 8
-              then '509' || regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
-            else regexp_replace(coalesce(p.sender_phone, ''), '\\D', '', 'g')
-          end
-        ) = coalesce(u.phone_normalized, '')
       where p.status = 'unmatched'
       order by p.first_seen_at asc
       limit 25
@@ -241,17 +262,22 @@ async function processPayments(client) {
 
     const processed = [];
     for (const row of candidates.rows) {
-      const email = String(row.email || '').trim().toLowerCase();
+      const phone = normalizePhone(row.sender_phone);
+      const user = await maurairClient.query(
+        `select email from public.users where phone_normalized = $1 limit 1`,
+        [phone]
+      );
+      const email = String(user.rows[0]?.email || '').trim().toLowerCase();
       if (!email) continue;
 
-      const existing = await client.query(
+      const existing = await maurairClient.query(
         `select code from public.licenses where lower(email) = lower($1) limit 1 for update`,
         [email]
       );
 
       let license;
       if (existing.rowCount) {
-        const upd = await client.query(
+        const upd = await maurairClient.query(
           `
           update public.licenses
           set expires_at = greatest(expires_at, now()) + ($2::int * interval '1 day'),
@@ -263,7 +289,7 @@ async function processPayments(client) {
         );
         license = upd.rows[0];
       } else {
-        const ins = await client.query(
+        const ins = await maurairClient.query(
           `
           insert into public.licenses (email, code, expires_at, status, assigned_at)
           values ($1, $2, now() + ($3::int * interval '1 day'), 'active', now())
@@ -274,7 +300,7 @@ async function processPayments(client) {
         license = ins.rows[0];
       }
 
-      await client.query(
+      await smsClient.query(
         `
         update public.sms_payments
         set status = 'matched',
@@ -300,10 +326,12 @@ async function processPayments(client) {
       });
     }
 
-    await client.query('commit');
+    await maurairClient.query('commit');
+    await smsClient.query('commit');
     return { processed };
   } catch (error) {
-    try { await client.query('rollback'); } catch (_) {}
+    try { await maurairClient.query('rollback'); } catch (_) {}
+    try { await smsClient.query('rollback'); } catch (_) {}
     throw error;
   }
 }
@@ -312,10 +340,14 @@ exports.handler = async (event) => {
   const denied = requireAdmin(event);
   if (denied) return denied;
 
-  const client = await getMaurairPool().connect();
+  let maurairClient;
+  let smsClient;
   try {
+    maurairClient = await getMaurairPool().connect();
+    smsClient = await getSmsPool().connect();
+
     if (event.httpMethod === 'GET') {
-      return json(200, await dashboard(client));
+      return json(200, await dashboard(smsClient, maurairClient));
     }
 
     if (event.httpMethod === 'POST') {
@@ -328,18 +360,22 @@ exports.handler = async (event) => {
 
       const action = String(body.action || '').trim().toLowerCase();
       if (action === 'upsert_rule') {
-        const result = await upsertRule(client, body);
+        const result = await upsertRule(smsClient, body);
         return json(result.statusCode, result.body);
       }
       if (action === 'process') {
-        return json(200, await processPayments(client));
+        return json(200, await processPayments(smsClient, maurairClient));
       }
       return json(400, { error: 'unknown_action' });
     }
   } catch (error) {
-    return serverError(error, { configured: !!process.env.MAURAIR_SITE_DB_URL });
+    return serverError(error, {
+      maurairConfigured: !!process.env.MAURAIR_SITE_DB_URL,
+      smsConfigured: !!process.env.SMS_DB_URL,
+    });
   } finally {
-    client.release();
+    if (maurairClient) maurairClient.release();
+    if (smsClient) smsClient.release();
   }
 
   return methodNotAllowed();
