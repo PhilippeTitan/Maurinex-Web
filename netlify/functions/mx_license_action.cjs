@@ -29,7 +29,8 @@ function normalizeEmail(email) {
 }
 
 function normalizeStatus(status) {
-  return String(status || 'active').trim().toLowerCase() === 'paused' ? 'paused' : 'active';
+  const value = String(status || 'active').trim().toLowerCase();
+  return ['active', 'paused', 'revoked'].includes(value) ? value : 'active';
 }
 
 async function findLicenseTable(client) {

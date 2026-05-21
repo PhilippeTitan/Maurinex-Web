@@ -111,6 +111,7 @@ function toDateTimeLocal(value) {
 }
 
 function badge(item) {
+  if (item.status === 'revoked') return '<span class="badge revoked">Revoked</span>';
   if (isExpired(item)) return '<span class="badge expired">Expired</span>';
   if (item.status === 'paused') return '<span class="badge paused">Paused</span>';
   return '<span class="badge active">Active</span>';
@@ -183,7 +184,7 @@ function filtered() {
 
 function renderMetrics() {
   els.totalMetric.textContent = licenses.length;
-  els.activeMetric.textContent = licenses.filter((x) => !isExpired(x) && x.status !== 'paused').length;
+  els.activeMetric.textContent = licenses.filter((x) => !isExpired(x) && x.status !== 'paused' && x.status !== 'revoked').length;
   els.unassignedMetric.textContent = licenses.filter((x) => !String(x.email || '').trim()).length;
   els.expiredMetric.textContent = licenses.filter(isExpired).length;
 }
@@ -755,6 +756,115 @@ function openBubble(triggerBtn, item) {
   });
 }
 
+function openLicenseModal(item) {
+  closeBubble();
+  const modal = document.createElement('div');
+  modal.className = 'license-modal-backdrop';
+  modal.dataset.forCode = item.code;
+  modal.innerHTML = `
+    <div class="license-modal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+      <div class="license-modal-head">
+        <div>
+          <div class="eyebrow">License editor</div>
+          <h2 id="licenseModalTitle">${escapeHtml(item.project_name || item.project_id)}</h2>
+        </div>
+        <button class="modal-close-btn" data-bubble-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="license-code-panel">
+        <div>
+          <span>Code</span>
+          <code>${escapeHtml(item.code)}</code>
+        </div>
+        <button class="ghost" data-bact="copy" data-code="${escapeHtml(item.code)}"><i class="ti ti-copy" aria-hidden="true"></i>Copy</button>
+      </div>
+      <div class="license-edit-grid">
+        <label>
+          Owner email
+          <input id="bubbleEditEmail" value="${escapeHtml(item.email || '')}" placeholder="customer@email.com" autocomplete="off" />
+        </label>
+        <label>
+          Status
+          <select id="bubbleEditStatus">
+            <option value="active" ${item.status === 'active' ? 'selected' : ''}>Active</option>
+            <option value="paused" ${item.status === 'paused' ? 'selected' : ''}>Paused</option>
+            <option value="revoked" ${item.status === 'revoked' ? 'selected' : ''}>Revoked</option>
+          </select>
+        </label>
+        <label>
+          Expires
+          <input id="bubbleEditExpires" type="datetime-local" value="${escapeHtml(toDateTimeLocal(item.expires_at))}" />
+        </label>
+        <label>
+          Quick extend
+          <div class="modal-combo-row">
+            <input id="bubbleExtendAmt" type="number" min="1" max="999" value="1" />
+            <select id="bubbleExtendUnit">
+              <option value="days">Days</option>
+              <option value="months" selected>Months</option>
+              <option value="years">Years</option>
+            </select>
+          </div>
+        </label>
+      </div>
+      <div class="license-modal-actions">
+        <button class="primary" data-bact="edit" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
+          <i class="ti ti-device-floppy" aria-hidden="true"></i>Save edits
+        </button>
+        <button class="ghost" data-bact="extend" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
+          <i class="ti ti-calendar-plus" aria-hidden="true"></i>Apply extension
+        </button>
+        <button class="ghost" data-bact="toggle" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
+          <i class="ti ti-player-${item.status === 'paused' ? 'play' : 'pause'}" aria-hidden="true"></i>${item.status === 'paused' ? 'Resume' : 'Pause'}
+        </button>
+        <button class="ghost danger-mini" data-bact="revoke" data-project="${escapeHtml(item.project_id)}" data-code="${escapeHtml(item.code)}">
+          <i class="ti ti-trash" aria-hidden="true"></i>Revoke
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  activeBubble = modal;
+
+  modal.addEventListener('click', async (e) => {
+    if (e.target === modal || e.target.closest('[data-bubble-close]')) { closeBubble(); return; }
+    const btn = e.target.closest('[data-bact]');
+    if (!btn) return;
+    const { bact, project, code } = btn.dataset;
+
+    if (bact === 'copy') {
+      await copyText(code);
+      btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Copied';
+      setTimeout(() => { btn.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>Copy'; }, 900);
+      return;
+    }
+
+    if (bact === 'revoke' && !confirm(`Revoke license ${code}? This cannot be undone.`)) return;
+
+    const amt = modal.querySelector('#bubbleExtendAmt')?.value;
+    const unit = modal.querySelector('#bubbleExtendUnit')?.value;
+    const oldHtml = btn.innerHTML;
+    btn.innerHTML = '<i class="ti ti-loader-2" aria-hidden="true"></i>Working';
+    btn.disabled = true;
+    try {
+      if (bact === 'edit') {
+        await doAction(bact, project, code, amt, unit, {
+          email: modal.querySelector('#bubbleEditEmail')?.value,
+          expires_at: modal.querySelector('#bubbleEditExpires')?.value,
+          status: modal.querySelector('#bubbleEditStatus')?.value,
+        });
+      } else {
+        await doAction(bact, project, code, amt, unit);
+      }
+      closeBubble();
+    } catch (err) {
+      console.error(err);
+      alert(`License action failed: ${err.message || err}`);
+      btn.innerHTML = oldHtml;
+      btn.disabled = false;
+    }
+  });
+}
+
 function wire() {
   els.nav.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
 
@@ -805,7 +915,7 @@ function wire() {
     const { project, code } = trigger.dataset;
     if (activeBubble && activeBubble.dataset.forCode === code) { closeBubble(); return; }
     const item = licenses.find((l) => l.code === code && l.project_id === project);
-    if (item) openBubble(trigger, item);
+    if (item) openLicenseModal(item);
   });
 
   document.addEventListener('click', (e) => {
