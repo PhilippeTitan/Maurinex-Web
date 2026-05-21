@@ -1,6 +1,7 @@
 const { Pool } = require('pg');
 const { requireAdmin, currentUser } = require('./_mx_auth.cjs');
 const { json, serverError } = require('./_mx_http.cjs');
+const { publishAbly } = require('./_mx_ably.cjs');
 
 let pool;
 
@@ -67,6 +68,14 @@ function clean(value, max = 4000) {
   return String(value || '').trim().slice(0, max);
 }
 
+async function emitSupport(channel, name, data) {
+  try {
+    await publishAbly(channel, name, data);
+  } catch (error) {
+    console.warn('ably support publish failed', error?.message || error);
+  }
+}
+
 exports.handler = async (event) => {
   const denied = requireAdmin(event);
   if (denied) return denied;
@@ -83,6 +92,7 @@ exports.handler = async (event) => {
         if (!id) return json(400, { error: 'missing_ticket_id' });
         const ticket = await client.query(`select * from public.support_tickets where id = $1 limit 1`, [id]);
         if (!ticket.rows[0]) return json(404, { error: 'ticket_not_found' });
+        await client.query(`delete from public.support_typing where ticket_id = $1 and updated_at < now() - interval '10 seconds'`, [id]);
         await client.query(`update public.support_messages set read_by_admin_at = now() where ticket_id = $1 and sender_type = 'user'`, [id]);
         const messages = await client.query(`select * from public.support_messages where ticket_id = $1 order by created_at asc`, [id]);
         const typing = await client.query(`select side, actor_email, updated_at from public.support_typing where ticket_id = $1`, [id]);
@@ -114,6 +124,8 @@ exports.handler = async (event) => {
       if (!message) return json(400, { error: 'missing_message' });
       await client.query(`insert into public.support_messages (ticket_id, sender_type, sender_email, body) values ($1, 'admin', $2, $3)`, [id, admin?.email || 'admin', message]);
       await client.query(`update public.support_tickets set status = 'pending_user', updated_at = now() where id = $1`, [id]);
+      await emitSupport('admin:support', 'message.created', { ticketId: id, sender: 'admin' });
+      await emitSupport(`ticket:${id}`, 'message.created', { ticketId: id, sender: 'admin' });
       return json(200, { success: true });
     }
 
@@ -123,6 +135,7 @@ exports.handler = async (event) => {
         values ($1, 'admin', $2, now())
         on conflict (ticket_id, side) do update set actor_email = excluded.actor_email, updated_at = now()
       `, [id, admin?.email || 'admin']);
+      await emitSupport(`ticket:${id}`, 'typing', { ticketId: id, side: 'admin' });
       return json(200, { success: true });
     }
 
@@ -130,6 +143,8 @@ exports.handler = async (event) => {
       await client.query(`update public.support_tickets set status = 'closed', closed_at = now(), updated_at = now() where id = $1`, [id]);
       await client.query(`delete from public.support_typing where ticket_id = $1`, [id]);
       await client.query(`delete from public.support_messages where ticket_id = $1`, [id]);
+      await emitSupport('admin:support', 'ticket.closed', { ticketId: id });
+      await emitSupport(`ticket:${id}`, 'ticket.closed', { ticketId: id });
       return json(200, { success: true });
     }
 

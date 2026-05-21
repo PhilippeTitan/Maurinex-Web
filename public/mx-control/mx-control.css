@@ -323,6 +323,17 @@ code {
   gap: 16px;
   padding: 18px;
 }
+.env-add-row {
+  display: grid;
+  grid-template-columns: minmax(160px, .8fr) minmax(140px, .6fr) minmax(220px, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding: 0 18px 18px;
+}
+.env-add-row input {
+  width: 100%;
+  min-width: 0;
+}
 .env-project-group {
   border: 1px solid var(--line);
   background: var(--panel2);
@@ -399,6 +410,10 @@ code {
   padding: 8px 10px;
   font-size: 12px;
   white-space: nowrap;
+}
+.env-mini.danger {
+  color: var(--red);
+  border-color: rgba(255, 90, 90, .24);
 }
 .bubble-field { display: grid; gap: 4px; font-size: 11px; color: var(--muted); }
 .bubble-field input,
@@ -695,6 +710,9 @@ code {
   .env-row {
     grid-template-columns: 1fr;
     align-items: stretch;
+  }
+  .env-add-row {
+    grid-template-columns: 1fr;
   }
   .env-value-wrap { flex-wrap: wrap; }
   .license-edit-grid { grid-template-columns: 1fr; }

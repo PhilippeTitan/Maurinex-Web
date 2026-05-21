@@ -71,6 +71,35 @@ exports.handler = async (event) => {
     if (event.httpMethod === 'POST') {
       const body = JSON.parse(event.body || '{}');
       const action = clean(body.action || 'update', 40);
+
+      if (action === 'create') {
+        const projectId = clean(body.project_id, 120);
+        const keyName = clean(body.key_name, 180);
+        const source = clean(body.source || 'manual', 120);
+        const secretValue = clean(body.secret_value, 12_000);
+        if (!projectId || !keyName) return json(400, { error: 'missing_project_or_key' });
+
+        const result = await client.query(`
+          insert into public.env_secrets (project_id, key_name, secret_value, source, scope)
+          values ($1, $2, $3, $4, coalesce(nullif($5, ''), 'production'))
+          on conflict (project_id, key_name, scope) do update
+          set secret_value = excluded.secret_value,
+              source = excluded.source,
+              updated_at = now()
+          returning id, project_id, key_name, source, updated_at
+        `, [projectId, keyName, secretValue, source, clean(body.scope || 'production', 80)]);
+
+        return json(200, { success: true, secret: result.rows[0] });
+      }
+
+      if (action === 'delete') {
+        const id = clean(body.id, 80);
+        if (!id) return json(400, { error: 'missing_secret_id' });
+        const result = await client.query(`delete from public.env_secrets where id = $1 returning id`, [id]);
+        if (!result.rows[0]) return json(404, { error: 'secret_not_found' });
+        return json(200, { success: true, deleted: result.rows[0].id });
+      }
+
       if (action !== 'update') return json(400, { error: 'unknown_action' });
 
       const id = clean(body.id, 80);

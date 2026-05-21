@@ -63,6 +63,10 @@ const els = {
   envRefreshBtn: $('envRefreshBtn'),
   envProjectFilter: $('envProjectFilter'),
   envProjectList: $('envProjectList'),
+  envNewKey: $('envNewKey'),
+  envNewSource: $('envNewSource'),
+  envNewValue: $('envNewValue'),
+  envAddBtn: $('envAddBtn'),
 };
 
 let licenses = [];
@@ -70,6 +74,11 @@ let smsDashboard = { rules: [], payments: [], recent: [] };
 let supportTickets = [];
 let activeSupportTicket = null;
 let envProjects = [];
+let ablyClient = null;
+let ablyAdminChannel = null;
+let ablyTicketChannel = null;
+let supportPoller = null;
+let lastAdminTypingAt = 0;
 
 function randomHex(bytes = 16) {
   const arr = new Uint8Array(bytes);
@@ -100,6 +109,71 @@ function fmtDate(value) {
   const d = new Date(value);
   if (!Number.isFinite(d.getTime())) return '-';
   return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function loadAblySdk() {
+  if (window.Ably?.Realtime) return Promise.resolve(window.Ably);
+  if (window.__mxAblyLoader) return window.__mxAblyLoader;
+  window.__mxAblyLoader = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.ably.com/lib/ably.min-1.js';
+    script.async = true;
+    script.onload = () => resolve(window.Ably);
+    script.onerror = () => reject(new Error('ably_sdk_load_failed'));
+    document.head.appendChild(script);
+  });
+  return window.__mxAblyLoader;
+}
+
+async function getAblyClient() {
+  if (ablyClient) return ablyClient;
+  const Ably = await loadAblySdk();
+  ablyClient = new Ably.Realtime({ authUrl: '/.netlify/functions/mx_ably_token' });
+  return ablyClient;
+}
+
+async function startSupportRealtime() {
+  try {
+    const client = await getAblyClient();
+    if (!ablyAdminChannel) {
+      ablyAdminChannel = client.channels.get('admin:support');
+      ablyAdminChannel.subscribe(() => {
+        loadSupportTickets().catch(() => {});
+        if (activeSupportTicket?.id) loadSupportThread(activeSupportTicket.id).catch(() => {});
+      });
+    }
+  } catch (err) {
+    console.warn('Support realtime unavailable:', err.message || err);
+  }
+
+  if (!supportPoller) {
+    supportPoller = setInterval(() => {
+      if (els.views.support.hidden) return;
+      loadSupportTickets().catch(() => {});
+      if (activeSupportTicket?.id) loadSupportThread(activeSupportTicket.id).catch(() => {});
+    }, 10000);
+  }
+}
+
+async function subscribeSupportTicket(ticketId) {
+  if (!ticketId) return;
+  try {
+    const client = await getAblyClient();
+    const channelName = `ticket:${ticketId}`;
+    if (ablyTicketChannel?.name === channelName) return;
+    if (ablyTicketChannel) ablyTicketChannel.unsubscribe();
+    ablyTicketChannel = client.channels.get(channelName);
+    ablyTicketChannel.subscribe((msg) => {
+      if (msg?.name === 'ticket.closed') {
+        activeSupportTicket = null;
+        els.supportThreadRows.innerHTML = '<div class="empty-state">Select a ticket.</div>';
+      }
+      loadSupportTickets().catch(() => {});
+      if (activeSupportTicket?.id) loadSupportThread(activeSupportTicket.id).catch(() => {});
+    });
+  } catch (err) {
+    console.warn('Ticket realtime unavailable:', err.message || err);
+  }
 }
 
 function toDateTimeLocal(value) {
@@ -446,6 +520,7 @@ async function loadSupportTickets() {
 async function loadSupportThread(ticketId) {
   const data = await api(`/.netlify/functions/mx_support?action=thread&ticket_id=${encodeURIComponent(ticketId)}`);
   activeSupportTicket = data.ticket;
+  subscribeSupportTicket(ticketId).catch(() => {});
   els.supportThreadTitle.textContent = `${data.ticket.ticket_number} · ${data.ticket.contact_email || data.ticket.user_email || 'anonymous'}`;
   els.supportThreadRows.innerHTML = (data.messages || []).length
     ? data.messages.map((msg) => `
@@ -484,6 +559,9 @@ async function closeSupportTicket() {
 
 function pingAdminTyping() {
   if (!activeSupportTicket) return;
+  const now = Date.now();
+  if (now - lastAdminTypingAt < 1800) return;
+  lastAdminTypingAt = now;
   api('/.netlify/functions/mx_support', {
     method: 'POST',
     body: JSON.stringify({ action: 'typing', ticket_id: activeSupportTicket.id }),
@@ -533,6 +611,7 @@ function renderEnvSecrets() {
         <input class="env-value" data-env-value type="password" value="${escapeHtml(secret.secret_value || '')}" aria-label="Value for ${escapeHtml(secret.key_name)}" />
         <button class="ghost env-mini" data-env-reveal>Reveal</button>
         <button class="ghost env-mini" data-env-copy>Copy</button>
+        <button class="ghost env-mini danger" data-env-delete>Delete</button>
         <button class="primary env-mini" data-env-save>Save</button>
       </div>
     </div>
@@ -592,6 +671,55 @@ async function saveEnvSecret(row) {
     btn.textContent = oldText;
   } finally {
     btn.disabled = false;
+  }
+}
+
+async function addEnvSecret() {
+  const projectId = els.envProjectFilter.value;
+  const keyName = els.envNewKey.value.trim();
+  const source = els.envNewSource.value.trim() || 'manual';
+  const secretValue = els.envNewValue.value;
+  if (!projectId || !keyName) {
+    alert('Pick a project and enter an env name.');
+    return;
+  }
+  els.envAddBtn.disabled = true;
+  els.envAddBtn.textContent = 'Adding';
+  try {
+    await api('/.netlify/functions/mx_env_secrets', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'create',
+        project_id: projectId,
+        key_name: keyName,
+        source,
+        secret_value: secretValue,
+      }),
+    });
+    els.envNewKey.value = '';
+    els.envNewSource.value = '';
+    els.envNewValue.value = '';
+    await loadEnvSecrets();
+  } catch (err) {
+    alert(`Could not add env value: ${err.message}`);
+  } finally {
+    els.envAddBtn.disabled = false;
+    els.envAddBtn.textContent = 'Add env';
+  }
+}
+
+async function deleteEnvSecret(row) {
+  const id = row.dataset.secretId;
+  const key = row.querySelector('.env-key')?.childNodes?.[0]?.textContent?.trim() || 'this env';
+  if (!id || !confirm(`Delete ${key} from this project?`)) return;
+  try {
+    await api('/.netlify/functions/mx_env_secrets', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'delete', id }),
+    });
+    await loadEnvSecrets();
+  } catch (err) {
+    alert(`Could not delete env value: ${err.message}`);
   }
 }
 
@@ -950,6 +1078,7 @@ function wire() {
   els.supportReply.addEventListener('input', pingAdminTyping);
   els.envRefreshBtn.addEventListener('click', loadEnvSecrets);
   els.envProjectFilter.addEventListener('change', renderEnvSecrets);
+  els.envAddBtn.addEventListener('click', addEnvSecret);
   els.envProjectList.addEventListener('click', async (e) => {
     const row = e.target.closest('.env-row');
     if (!row) return;
@@ -971,6 +1100,11 @@ function wire() {
       return;
     }
 
+    if (e.target.closest('[data-env-delete]')) {
+      await deleteEnvSecret(row);
+      return;
+    }
+
     if (e.target.closest('[data-env-save]')) {
       await saveEnvSecret(row);
     }
@@ -987,6 +1121,7 @@ async function checkAuth() {
     els.sessionStatus.textContent = data.user?.email || 'Admin';
     els.gate.hidden = true;
     els.app.hidden = false;
+    startSupportRealtime();
   } catch (err) {
     console.error('Auth check failed:', err);
     if (err.data?.debug) {
