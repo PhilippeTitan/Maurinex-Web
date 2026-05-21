@@ -498,7 +498,7 @@
     inset: 0;
     background:
       linear-gradient(180deg, rgba(6,6,6,0.22), rgba(6,6,6,0.08) 42%, rgba(6,6,6,0.72)),
-      url('/assets/img/Sophisticated%20Matte%20Black%20and%20Polished%20Gold%20Symmetrical%20Wing%20Design%20for%20Premium%20Posters.jfif') center / cover no-repeat;
+      url('./assets/img/mobile-home-bg.jfif') center / cover no-repeat;
     opacity: 0.72;
     transform: scale(1.04);
     animation: mobileHeroImageDrift 14s ease-in-out infinite;
