@@ -90,7 +90,14 @@ exports.handler = async (event) => {
       if (action === 'thread') {
         const id = clean(event.queryStringParameters?.ticket_id, 80);
         if (!id) return json(400, { error: 'missing_ticket_id' });
-        const ticket = await client.query(`select * from public.support_tickets where id = $1 limit 1`, [id]);
+        const ticket = await client.query(`
+          select t.*, u.name as display_name, u.avatar_url
+          from public.support_tickets t
+          left join public.users u
+            on lower(u.email) = lower(coalesce(t.user_email, t.contact_email))
+          where t.id = $1
+          limit 1
+        `, [id]);
         if (!ticket.rows[0]) return json(404, { error: 'ticket_not_found' });
         await client.query(`delete from public.support_typing where ticket_id = $1 and updated_at < now() - interval '10 seconds'`, [id]);
         await client.query(`update public.support_messages set read_by_admin_at = now() where ticket_id = $1 and sender_type = 'user'`, [id]);
@@ -101,12 +108,16 @@ exports.handler = async (event) => {
 
       const tickets = await client.query(`
         select t.*,
+          u.name as display_name,
+          u.avatar_url,
           count(m.id) filter (where m.sender_type = 'user' and m.read_by_admin_at is null)::int as unread,
-          max(m.created_at) as last_message_at
+          max(m.created_at) as last_message_at,
+          (array_agg(m.body order by m.created_at desc) filter (where m.id is not null))[1] as last_message
         from public.support_tickets t
         left join public.support_messages m on m.ticket_id = t.id
+        left join public.users u on lower(u.email) = lower(coalesce(t.user_email, t.contact_email))
         where t.status <> 'closed'
-        group by t.id
+        group by t.id, u.name, u.avatar_url
         order by coalesce(max(m.created_at), t.updated_at) desc
         limit 100
       `);

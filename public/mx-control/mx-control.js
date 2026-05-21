@@ -23,6 +23,7 @@ const els = {
   search: $('search'),
   refreshBtn: $('refreshBtn'),
   exportBtn: $('exportBtn'),
+  licenseMetrics: $('licenseMetrics'),
   totalMetric: $('totalMetric'),
   activeMetric: $('activeMetric'),
   unassignedMetric: $('unassignedMetric'),
@@ -109,6 +110,23 @@ function fmtDate(value) {
   const d = new Date(value);
   if (!Number.isFinite(d.getTime())) return '-';
   return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function profileName(item = {}) {
+  return item.display_name || item.name || item.contact_email || item.user_email || 'Guest';
+}
+
+function profileEmail(item = {}) {
+  return item.contact_email || item.user_email || 'anonymous';
+}
+
+function avatarHtml(item = {}, size = 'md') {
+  const name = profileName(item);
+  const initial = String(name || '?').trim().slice(0, 1).toUpperCase() || '?';
+  if (item.avatar_url) {
+    return `<span class="support-avatar ${size}"><img src="${escapeHtml(item.avatar_url)}" alt="${escapeHtml(name)}"></span>`;
+  }
+  return `<span class="support-avatar ${size}" aria-hidden="true">${escapeHtml(initial)}</span>`;
 }
 
 function loadAblySdk() {
@@ -217,6 +235,7 @@ function setView(view) {
   };
   els.viewTitle.textContent = titles[view][0];
   els.viewSub.textContent = titles[view][1];
+  if (els.licenseMetrics) els.licenseMetrics.hidden = view !== 'licenses';
   if (view === 'payments') loadSmsDashboard();
   if (view === 'support') loadSupportTickets();
   if (view === 'settings') loadEnvSecrets();
@@ -505,12 +524,53 @@ function renderSupportTickets() {
   `).join('');
 }
 
+function renderSupportTicketsV2() {
+  if (!supportTickets.length) {
+    els.supportTicketRows.innerHTML = '<div class="empty-state">No open support tickets.</div>';
+    return;
+  }
+  els.supportTicketRows.innerHTML = supportTickets.map((ticket) => {
+    const status = ticket.unread ? `${ticket.unread} new` : ticket.status;
+    return `
+      <button class="support-ticket-admin ${activeSupportTicket?.id === ticket.id ? 'is-active' : ''}" data-support-ticket="${escapeHtml(ticket.id)}">
+        ${avatarHtml(ticket)}
+        <span class="support-ticket-copy">
+          <strong>${escapeHtml(profileName(ticket))}</strong>
+          <small>${escapeHtml(ticket.last_message || ticket.subject || ticket.ticket_number)}</small>
+        </span>
+        <em>${escapeHtml(status)}</em>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderSupportThread(data) {
+  els.supportThreadTitle.innerHTML = `
+    ${avatarHtml(data.ticket, 'sm')}
+    <span><strong>${escapeHtml(profileName(data.ticket))}</strong><small>${escapeHtml(profileEmail(data.ticket))}</small></span>
+  `;
+  els.supportThreadRows.innerHTML = (data.messages || []).length
+    ? data.messages.map((msg) => {
+      const isUser = msg.sender_type === 'user';
+      return `
+        <div class="support-admin-msg-line ${isUser ? 'user' : 'admin'}">
+          ${isUser ? avatarHtml(data.ticket, 'sm') : ''}
+          <div class="support-admin-msg ${isUser ? 'user' : 'admin'}">
+            <div>${escapeHtml(msg.body)}</div>
+            <small>${escapeHtml(new Date(msg.created_at).toLocaleString())}</small>
+          </div>
+        </div>
+      `;
+    }).join('')
+    : '<div class="empty-state">No messages.</div>';
+}
+
 async function loadSupportTickets() {
   els.supportTicketRows.innerHTML = '<div class="empty-state">Loading support tickets...</div>';
   try {
     const data = await api('/.netlify/functions/mx_support');
     supportTickets = data.tickets || [];
-    renderSupportTickets();
+    renderSupportTicketsV2();
     if (!activeSupportTicket && supportTickets[0]) await loadSupportThread(supportTickets[0].id);
   } catch (err) {
     els.supportTicketRows.innerHTML = `<div class="empty-state" style="color:var(--red)">Failed to load: ${escapeHtml(err.message)}</div>`;
@@ -521,6 +581,11 @@ async function loadSupportThread(ticketId) {
   const data = await api(`/.netlify/functions/mx_support?action=thread&ticket_id=${encodeURIComponent(ticketId)}`);
   activeSupportTicket = data.ticket;
   subscribeSupportTicket(ticketId).catch(() => {});
+  renderSupportThread(data);
+  const freshUserTyping = (data.typing || []).some((item) => item.side === 'user' && Date.now() - new Date(item.updated_at).getTime() < 9000);
+  if (freshUserTyping) els.supportThreadRows.innerHTML += '<div class="support-admin-typing">User is typing...</div>';
+  renderSupportTicketsV2();
+  return;
   els.supportThreadTitle.textContent = `${data.ticket.ticket_number} · ${data.ticket.contact_email || data.ticket.user_email || 'anonymous'}`;
   els.supportThreadRows.innerHTML = (data.messages || []).length
     ? data.messages.map((msg) => `
@@ -532,7 +597,7 @@ async function loadSupportThread(ticketId) {
     : '<div class="empty-state">No messages.</div>';
   const userTyping = (data.typing || []).some((item) => item.side === 'user' && Date.now() - new Date(item.updated_at).getTime() < 9000);
   if (userTyping) els.supportThreadRows.innerHTML += '<div class="support-admin-typing">User is typing...</div>';
-  renderSupportTickets();
+  renderSupportTicketsV2();
 }
 
 async function sendSupportReply() {
@@ -1068,7 +1133,7 @@ function wire() {
     const btn = e.target.closest('[data-delete-sms]');
     if (btn) deleteSmsReceipt(btn.dataset.deleteSms);
   });
-  els.supportRefreshBtn.addEventListener('click', loadSupportTickets);
+  els.supportRefreshBtn?.addEventListener('click', loadSupportTickets);
   els.supportTicketRows.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-support-ticket]');
     if (btn) loadSupportThread(btn.dataset.supportTicket);
