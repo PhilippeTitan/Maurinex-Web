@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
-import WebDevImg from './assets/img/services/Web Development.webp';
-import VideoEditImg from './assets/img/services/Video Editing.webp';
-import StreamImg from './assets/img/services/Streaming Setup.webp';
-import TechImg from './assets/img/services/Tech Support.webp';
+import { SERVICES } from './data/services';
+import MetallicWordmark from './components/MetallicWordmark';
 
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -27,49 +25,6 @@ const TierCheckGold = () => (
   </svg>
 );
 
-const SERVICES = [
-  {
-    id: 'web',
-    titleKey: 'svc.web.title',
-    taglineKey: 'svc.web.tagline',
-    image: WebDevImg,
-    tiers: [
-      { name: 'Brand Only', priceRange: '$80 - $200', desc: 'You need an identity. No site yet.', features: ['Brand naming options tailored to your vision', 'Logo design + variants', 'Color palette (HEX/RGB/CMYK)', 'Typography selection and hierarchy', 'Instagram, TikTok, Facebook created and linked'] },
-      { name: 'Web + Identity', priceRange: '$350 - $600', desc: 'Brand and site built together from zero.', inheritLabel: 'Everything in Brand Only', highlight: true, features: ['Static landing page built around your identity', 'Mobile-responsive design', 'Clean UI/UX', 'Contact integration', 'Lightweight backend'] },
-      { name: 'Full Platform', priceRange: '1k - 3k', desc: 'A complete brand ecosystem and a site that actually does something.', inheritLabel: 'Everything in Web + Identity', phoenix: true, features: ['YouTube, Twitch, X setup + linked', 'Auto DMs configured all platforms', 'Banner templates all formats', 'User authentication + accounts', 'Dynamic content + data storage', 'Product store + payment processing', 'Brand PDF guidelines + tech handoff'] },
-    ],
-  },
-  {
-    id: 'video',
-    titleKey: 'svc.video.title',
-    taglineKey: 'svc.video.tagline',
-    image: VideoEditImg,
-    tiers: [
-      { name: 'Starter Pack', priceRange: '$150 - $400', desc: 'Clean edit for straightforward content.', features: ['Footage selection and organization', 'Single camera edit', 'Color grading and correction', 'Audio cleanup and leveling', 'Basic titles and lower thirds', 'Single format export (16:9)'] },
-      { name: 'Premium Pack', priceRange: '$400 - $900', desc: 'Full production for brand-facing content.', highlight: true, features: ['Everything in Starter Pack', 'Multi-camera synchronization', 'Custom motion graphics and animated elements', 'Advanced sound design and SFX', 'Multi-format export', 'Pacing and retention optimization', 'Branded PDF project breakdown'] },
-    ],
-  },
-  {
-    id: 'stream',
-    titleKey: 'svc.stream.title',
-    taglineKey: 'svc.stream.tagline',
-    image: StreamImg,
-    tiers: [
-      { name: 'Solo Stream', priceRange: '$140 - $180', desc: 'One person, one setup, go live across all platforms.', features: ['Gear assessment and setup evaluation', 'OBS installation and configuration', 'Camera and audio signal calibration', 'Live platform connection', 'Full signal routing'] },
-      { name: 'Full Broadcast', priceRange: '$300 - $500', desc: 'Full show infrastructure for 2+ creators.', inheritLabel: 'Everything in Solo Stream', highlight: true, features: ['Multi-camera and microphone routing', 'Co-host signal configuration', 'Scene design and switching logic', 'MaurAIR integration', 'Branded PDF setup documentation'] },
-    ],
-  },
-  {
-    id: 'tech',
-    titleKey: 'svc.tech.title',
-    taglineKey: 'svc.tech.tagline',
-    image: TechImg,
-    tiers: [
-      { name: 'Full System Checkup', priceRange: '$100 - $200', desc: 'Hardware assessment + software optimization, all in one.', highlight: true, features: ['Hardware health assessment', 'Driver and OS updates', 'Bloatware removal and app cleanup', 'Right apps installed for your workflow', 'Browser and software optimization', 'Quality of life improvements', 'Branded PDF hardware report', '1 free remote follow-up session'] },
-    ],
-  },
-];
-
 function goToContactWithService(serviceId) {
   const qs = serviceId ? `?service=${encodeURIComponent(serviceId)}` : '';
   window.history.pushState({}, '', `/contact${qs}`);
@@ -83,40 +38,42 @@ function goToContactWithService(serviceId) {
 function MobileTierCard({ tier, serviceId, tierIndex, t }) {
   const isPremium = !!tier.highlight || !!tier.phoenix;
   const inheritLabel = tierIndex > 0 ? tier.inheritLabel || null : null;
-  const cls = ['svcMobileTier', isPremium ? 'svcMobileTierPremium' : '', tier.phoenix ? 'svcMobileTierFire' : ''].filter(Boolean).join(' ');
+  const cls = ['svcTier', isPremium ? 'svcTierPremium' : '', tier.phoenix ? 'svcTierFire' : ''].filter(Boolean).join(' ');
 
   return (
     <article className={cls}>
-      <div className="svcMobileTierInner" aria-hidden="true" />
-      <div className="svcMobileTierHead">
-        <div className="svcMobileTierHole" aria-hidden="true" />
-        <div className="svcMobileTierPlate">
-          <div className="svcMobileTierScan" aria-hidden="true" />
-          <div className="svcMobileTierNotchFill" aria-hidden="true" />
-          <div className="svcMobileTierNotchBorder" aria-hidden="true" />
-          <div className="svcMobileTierPlateContent">
-            <div className="svcMobileTierId">{t('ui.tier')} 0{tierIndex + 1}</div>
-            {isPremium && <span className="svcMobileTierBadge">{tier.phoenix ? 'Full Platform' : t('svc.badge.premium')}</span>}
-            <div className="svcMobileTierPrice">{tier.priceRange}</div>
-            <h3 className="svcMobileTierName">{tier.name}</h3>
-            <p className="svcMobileTierDesc">{tier.desc}</p>
+      <div className="svcTierInner" aria-hidden="true" />
+      <div className="svcTierHead">
+        <div className="svcTierHole" aria-hidden="true" />
+        <div className="svcTierPlate">
+          <div className="svcTierScan" aria-hidden="true" />
+          <div className="svcTierNotchFill" aria-hidden="true" />
+          <div className="svcTierNotchBorder" aria-hidden="true" />
+          <div className="svcTierPlateContent">
+            <div className="svcTierId">{t('ui.tier')} 0{tierIndex + 1}</div>
+            <span className="svcTierBadge" style={{ visibility: isPremium ? 'visible' : 'hidden' }}>
+              {tier.phoenix ? 'Full Platform' : t('svc.badge.premium')}
+            </span>
+            <div className="svcTierPrice">{tier.priceRange}</div>
+            <h3 className="svcTierName">{tier.name}</h3>
+            <p className="svcTierDesc">{tier.desc}</p>
           </div>
         </div>
       </div>
 
-      <div className="svcMobileTierActions">
-        <details className="svcMobileTierDetails">
+      <div className="svcTierActions">
+        <details className="svcTierDetails">
           <summary><span>{tier.features.length} includes</span><ArrowRight size={13} /></summary>
-          <div className="svcMobileTierFeatureWrap">
-            {inheritLabel && <div className="svcMobileTierInherit">{inheritLabel}</div>}
-            <ul className="svcMobileTierFeatures">
+          <div className="svcTierFeatureWrap">
+            {inheritLabel && <div className="svcTierInherit">{inheritLabel}</div>}
+            <ul className="svcTierFeatures">
               {tier.features.map((f, fi) => (
                 <li key={fi}>{isPremium ? <TierCheckGold /> : <TierCheckSilver />}<span>{f}</span></li>
               ))}
             </ul>
           </div>
         </details>
-        <a href={`/contact?service=${encodeURIComponent(serviceId)}`} className="svcMobileTierBuy" onClick={(e) => { e.preventDefault(); goToContactWithService(serviceId); }}>
+        <a href={`/contact?service=${encodeURIComponent(serviceId)}`} className="svcTierBuy" onClick={(e) => { e.preventDefault(); goToContactWithService(serviceId); }}>
           {t('ui.buy')} <ArrowRight size={14} />
         </a>
       </div>
@@ -143,20 +100,35 @@ export default function MobileServicesPage({ setPath }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const SVC_I18N = {
+    web:    { title: t('svc.web.title'),    tagline: t('svc.web.tagline') },
+    video:  { title: t('svc.video.title'),  tagline: t('svc.video.tagline') },
+    stream: { title: t('svc.stream.title'), tagline: t('svc.stream.tagline') },
+    tech:   { title: t('svc.tech.title'),   tagline: t('svc.tech.tagline') },
+  };
+
   return (
     <div className="mobileServicesPage">
       <Navbar scrolled={true} context="services" />
       <main className="mobileServicesShell" aria-label="Services">
         <div className="svcHeader mobileServicesHeader">
           <div className="sectionKicker">{t('svc.kicker')}</div>
-          <h1 className="sectionTitle">{active ? t(active.titleKey) : t('svc.title')}</h1>
+          <h1 className="sectionTitle">
+            {active ? (SVC_I18N[active.id]?.title || active.title) : t('svc.title')}
+          </h1>
         </div>
 
         {!active && (
           <div className="mobileServicesGrid">
             {SERVICES.map((svc, idx) => (
-              <button key={svc.id} type="button" className="svcCard mobileServicesCard" onClick={() => selectService(svc.id)}>
+              <button key={svc.id} type="button" className={`svcCard mobileServicesCard ${svc.id === 'media-management' ? 'svcCardMediaManagement phoenix' : ''}`} onClick={() => selectService(svc.id)}>
                 <div className="svcCardInner" aria-hidden="true" />
+                {svc.id === 'media-management' && (
+                  <>
+                    <div className="fcard-fire-laser" style={{ opacity: 0.8, zIndex: 0 }} />
+                    <div className="svcCardFlames" aria-hidden="true" />
+                  </>
+                )}
                 <div className="svcCardHead">
                   <div className="svcCardChainHole" aria-hidden="true" />
                   <div className="svcCardPlate">
@@ -166,8 +138,19 @@ export default function MobileServicesPage({ setPath }) {
                     <div className="svcCardNotchBorder" aria-hidden="true" />
                     <div className="svcCardPlateContent">
                       <div className="svcCardID">SVC - 0{idx + 1}</div>
-                      <h2 className="svcCardTitle">{t(svc.titleKey)}</h2>
-                      <p className="svcCardTag">{t(svc.taglineKey)}</p>
+                      <h2 className={`svcCardTitle ${svc.id === 'media-management' ? 'svcCardTitleSplit' : ''}`}>
+                        {svc.id === 'media-management' ? (
+                          <>
+                            <span className="svcCardTitleMain">
+                              <MetallicWordmark size="nav" />
+                            </span>
+                            <span className="svcCardTitleSub">MEDIA MANAGEMENT</span>
+                          </>
+                        ) : (
+                          SVC_I18N[svc.id]?.title || svc.title
+                        )}
+                      </h2>
+                      <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                     </div>
                   </div>
                 </div>
@@ -184,7 +167,7 @@ export default function MobileServicesPage({ setPath }) {
         )}
 
         {active && (
-          <section className="mobileServicesTiers" aria-label={t(active.titleKey)}>
+          <section className="mobileServicesTiers" aria-label={SVC_I18N[active.id]?.title || active.title}>
             <button type="button" className="svcBackBtn svcBackBtnInline" onClick={goBack}>{t('svc.back')}</button>
             <div className="svcTierGrid svcTierGridMobile">
               {active.tiers.map((tier, i) => (
