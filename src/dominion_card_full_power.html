@@ -1,0 +1,321 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.stage {
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 52px 24px; background: #080600; border-radius: 20px;
+}
+
+.card-wrap { position: relative; flex-shrink: 0; }
+
+.card {
+  width: 260px; position: relative;
+  display: flex; flex-direction: column;
+  background: #0a0700;
+  border: 1px solid rgba(200,150,30,0.28);
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.gold-laser {
+  position: absolute; inset: -140%; z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%, transparent 16%,
+    #c87800 20%, #e8a800 26%, #ffd040 31%, #e8a800 36%,
+    transparent 40%, transparent 60%,
+    #b06000 64%, #d49000 70%, #f0c030 75%,
+    transparent 80%, transparent 100%
+  );
+  animation: goldLaser 4s linear infinite;
+  opacity: 0.6; filter: blur(8px);
+}
+@keyframes goldLaser { to { transform: rotate(360deg); } }
+
+.inner-cover {
+  position: absolute; inset: 2px;
+  background: #0a0700; z-index: 1;
+}
+
+.card > *:not(.gold-laser):not(.inner-cover) { position: relative; z-index: 2; }
+
+.chain-hole {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #060500;
+  border: 1.5px solid rgba(210,158,30,0.55);
+  margin: 0 auto;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,1), 0 0 0 2px rgba(200,150,20,0.12), 0 0 9px rgba(180,120,10,0.25);
+  position: relative; z-index: 5;
+}
+
+.plate {
+  width: 100%; position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(210,150,20,0.18);
+  background: linear-gradient(160deg,
+    #110900 0%, #1c0f02 12%, #240d00 26%,
+    #150a01 40%, #1f0e02 54%,
+    #110900 68%, #1a0c02 82%, #110900 100%
+  );
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.plate::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(200,140,0,0.025) 3px, rgba(200,140,0,0.025) 4px);
+  pointer-events: none; z-index: 1;
+}
+
+.notch-fill {
+  position: absolute; top: 0; right: 0; width: 18px; height: 18px;
+  background: #060400; clip-path: polygon(100% 0, 0 0, 100% 100%); z-index: 4;
+}
+.notch-border {
+  position: absolute; top: 0; right: 0; width: 0; height: 0; z-index: 5;
+  border-top: 19px solid rgba(210,158,30,0.45);
+  border-left: 19px solid transparent;
+}
+
+.plate-shine {
+  position: absolute; inset: 0; overflow: hidden; z-index: 3; pointer-events: none;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.plate-shine::after {
+  content: ''; position: absolute; top: -100%; left: -60%; width: 40%; height: 300%;
+  background: linear-gradient(105deg,
+    transparent 0%, rgba(240,180,30,0) 35%,
+    rgba(240,180,30,0.10) 48%, rgba(255,220,80,0.20) 50%,
+    rgba(240,180,30,0.10) 52%, rgba(240,180,30,0) 65%, transparent 100%
+  );
+  animation: plateShine 3s cubic-bezier(0.4,0,0.6,1) infinite; animation-delay: 0.5s;
+}
+@keyframes plateShine {
+  0%{transform:translateX(0);opacity:0} 6%{opacity:1}
+  52%{transform:translateX(460px);opacity:1} 58%{opacity:0;transform:translateX(500px)} 100%{transform:translateX(500px);opacity:0}
+}
+
+.plate-content { position: relative; z-index: 6; padding: 14px 18px 16px; }
+
+.svc-id {
+  font-size: 8px; letter-spacing: 5px; font-weight: 700; text-transform: uppercase;
+  color: rgba(200,148,28,0.55);
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+}
+.svc-id::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(200,148,28,0.22), transparent);
+}
+
+.title-main {
+  display: block;
+  font-size: 24px; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; line-height: 1;
+  background: linear-gradient(180deg, #ffe566 0%, #d4900a 45%, #a86000 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 9px rgba(220,158,10,0.85)) drop-shadow(0 0 22px rgba(180,110,0,0.5));
+  animation: goldNamePulse 2.8s ease-in-out infinite;
+  margin-bottom: 3px;
+}
+@keyframes goldNamePulse {
+  0%,100%{filter:drop-shadow(0 0 9px rgba(220,158,10,0.85)) drop-shadow(0 0 22px rgba(180,110,0,0.5))}
+  50%{filter:drop-shadow(0 0 16px rgba(255,210,30,1)) drop-shadow(0 0 36px rgba(220,150,10,0.75))}
+}
+
+.title-sub {
+  display: block;
+  font-size: 9px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase;
+  color: rgba(210,162,48,0.55);
+  animation: subPulse 2.8s ease-in-out infinite; animation-delay: 0.4s;
+  margin-bottom: 12px;
+}
+@keyframes subPulse {
+  0%,100%{color:rgba(210,162,48,0.55)} 50%{color:rgba(240,190,60,0.78)}
+}
+
+.card-tag {
+  font-size: 12px; color: rgba(255,255,255,0.30); line-height: 1.55; margin: 0;
+}
+
+.img-zone {
+  position: relative; z-index: 2; height: 190px; overflow: hidden;
+  background: #080500; flex-shrink: 0;
+}
+.img-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.img-scanlines {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px);
+}
+.img-border-t {
+  position: absolute; top: 0; left: 0; right: 0; height: 1px; z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(200,150,20,0.3) 50%, transparent);
+}
+.img-border-b {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px; z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(200,150,20,0.3) 50%, transparent);
+}
+
+.card-prompt {
+  position: relative; z-index: 2; padding: 10px 18px;
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(200,148,28,0.5); display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid rgba(180,120,10,0.08);
+}
+
+.tier-bar {
+  position: relative; z-index: 2; padding: 9px 18px;
+  display: flex; align-items: center; gap: 5px;
+}
+.tier-count {
+  font-size: 13px; font-weight: 800;
+  color: rgba(210,155,25,0.7);
+}
+.tier-label {
+  font-size: 8px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(200,148,28,0.38);
+}
+
+.rank-tag {
+  position: absolute; top: 12px; right: 12px; z-index: 20;
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase; font-weight: 800;
+  color: #ffd06a; white-space: nowrap; padding: 4px 12px;
+  border: 1px solid rgba(255,180,40,0.6);
+  background: linear-gradient(180deg, rgba(80,42,2,0.98), rgba(22,12,0,0.98));
+  box-shadow: 0 0 14px rgba(220,140,0,0.35), inset 0 1px 0 rgba(255,220,100,0.22);
+  text-shadow: 0 0 8px rgba(255,190,50,0.8);
+}
+</style>
+
+<h2 class="sr-only">Molten Dominion card with Phoenix-level laser border — Maurinex Media Management</h2>
+
+<div class="stage">
+  <div class="card-wrap">
+    <div class="card">
+      <div class="gold-laser"></div>
+      <div class="inner-cover"></div>
+
+      <div class="chain-hole"></div>
+
+      <div class="plate">
+        <div class="plate-shine"></div>
+        <div class="notch-fill"></div>
+        <div class="notch-border"></div>
+        <div class="plate-content">
+          <div class="svc-id">SVC — 03</div>
+          <span class="title-main">MAURINEX</span>
+          <span class="title-sub">MEDIA MANAGEMENT</span>
+          <p class="card-tag">Full-scale control of your brand, channels &amp; growth infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="img-zone">
+        <canvas class="img-canvas" id="imgCanvas" width="260" height="190"></canvas>
+        <div class="img-scanlines"></div>
+        <div class="img-border-t"></div>
+        <div class="img-border-b"></div>
+      </div>
+
+      <div class="card-prompt">
+        Tap to explore
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+
+      <div class="tier-bar">
+        <span class="tier-count">3</span>
+        <span class="tier-label">TIERS</span>
+      </div>
+    </div>
+    <div class="rank-tag">DOMINION</div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('imgCanvas');
+const ctx = canvas.getContext('2d');
+const W = 260, H = 190;
+let t0 = null;
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0e0900'); bg.addColorStop(0.4, '#0a0600'); bg.addColorStop(1, '#140c00');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const cx = W / 2;
+  const rg = ctx.createRadialGradient(cx, 110, 0, cx, 110, 105);
+  rg.addColorStop(0, 'rgba(170,115,10,0.22)'); rg.addColorStop(1, 'transparent');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+  const base = H - 16;
+  const b = [
+    {x:4,w:7,h:50},{x:14,w:5,h:34},{x:21,w:9,h:60},{x:33,w:5,h:40},
+    {x:41,w:13,h:75},{x:57,w:5,h:46},{x:64,w:7,h:32},{x:74,w:15,h:85},
+    {x:92,w:5,h:55},{x:100,w:9,h:68},{x:112,w:5,h:44},{x:120,w:18,h:95},
+    {x:141,w:6,h:50},{x:150,w:11,h:65},{x:164,w:5,h:38},{x:172,w:8,h:54},
+    {x:183,w:16,h:80},{x:202,w:5,h:36},{x:210,w:7,h:58},{x:220,w:11,h:68},
+    {x:234,w:6,h:44},{x:242,w:12,h:52},{x:256,w:4,h:38},
+  ];
+
+  b.forEach((bd, i) => {
+    const p = 0.5 + 0.5 * Math.sin(t * 0.45 + i * 0.42);
+    ctx.fillStyle = `rgba(170,120,18,${0.10 + 0.055 * p})`;
+    ctx.fillRect(bd.x, base - bd.h, bd.w, bd.h);
+    if (i % 3 === 0) {
+      const wa = 0.28 + 0.22 * Math.sin(t * 1.1 + i * 0.75);
+      ctx.fillStyle = `rgba(220,170,50,${wa})`;
+      ctx.fillRect(bd.x + 1, base - bd.h + 9, Math.max(2, bd.w - 3), 3);
+    }
+  });
+
+  const hg = ctx.createLinearGradient(0, base - 28, 0, base);
+  hg.addColorStop(0, 'transparent'); hg.addColorStop(1, 'rgba(160,110,8,0.15)');
+  ctx.fillStyle = hg; ctx.fillRect(0, base - 28, W, 28);
+
+  for (let i = 0; i < 26; i++) {
+    const sx = (i * 71 + 13) % W, sy = 6 + (i * 47) % (base - 28);
+    const sa = 0.18 + 0.45 * Math.abs(Math.sin(t * 0.28 + i * 1.05));
+    ctx.fillStyle = `rgba(240,200,100,${sa})`; ctx.fillRect(sx, sy, 1, 1);
+  }
+
+  const mx = 195, my = 28, mr = 13;
+  const mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 3.2);
+  mg.addColorStop(0, 'rgba(220,175,55,0.18)'); mg.addColorStop(1, 'transparent');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 3.2, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = 'rgba(215,170,50,0.55)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(195,148,35,0.22)'; ctx.lineWidth = 0.5;
+  ctx.beginPath(); ctx.arc(mx, my, mr + 5, 0, Math.PI * 2); ctx.stroke();
+
+  for (let i = 0; i < 5; i++) {
+    const angle = -Math.PI / 2 + (i - 2) * 0.27 + 0.04 * Math.sin(t * 0.38 + i);
+    const len = 72 + 18 * Math.sin(t * 0.28 + i * 0.85);
+    const bx2 = mx + Math.cos(angle) * mr, by2 = my + Math.sin(angle) * mr;
+    const ex = mx + Math.cos(angle) * (mr + len), ey = my + Math.sin(angle) * (mr + len);
+    const lg = ctx.createLinearGradient(bx2, by2, ex, ey);
+    lg.addColorStop(0, 'rgba(215,170,50,0.20)'); lg.addColorStop(1, 'rgba(215,170,50,0)');
+    ctx.strokeStyle = lg; ctx.lineWidth = 0.8 + (4 - i) * 0.25;
+    ctx.beginPath(); ctx.moveTo(bx2, by2); ctx.lineTo(ex, ey); ctx.stroke();
+  }
+
+  const fg = ctx.createLinearGradient(0, base - 4, 0, H);
+  fg.addColorStop(0, 'rgba(8,5,0,0)'); fg.addColorStop(1, 'rgba(8,5,0,0.88)');
+  ctx.fillStyle = fg; ctx.fillRect(0, base - 4, W, H - base + 4);
+
+  const vl = ctx.createLinearGradient(0, 0, 0, H);
+  vl.addColorStop(0, 'rgba(8,5,0,0.32)'); vl.addColorStop(0.35, 'transparent');
+  vl.addColorStop(0.68, 'transparent'); vl.addColorStop(1, 'rgba(8,5,0,0.52)');
+  ctx.fillStyle = vl; ctx.fillRect(0, 0, W, H);
+
+  const hl = ctx.createLinearGradient(0, 0, W, 0);
+  hl.addColorStop(0, 'rgba(8,5,0,0.42)'); hl.addColorStop(0.18, 'transparent');
+  hl.addColorStop(0.82, 'transparent'); hl.addColorStop(1, 'rgba(8,5,0,0.42)');
+  ctx.fillStyle = hl; ctx.fillRect(0, 0, W, H);
+}
+
+function animate(ts) {
+  if (!t0) t0 = ts;
+  draw((ts - t0) / 1000);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+</script>

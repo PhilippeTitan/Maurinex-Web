@@ -1681,6 +1681,185 @@ strong { font-weight: 600; color: var(--gold); }
   100% { transform: translateX(560px); opacity: 0; }
 }
 
+.svcCardMediaManagement {
+  border-color: rgba(255,90,25,0.9);
+  box-shadow: 0 0 32px rgba(255, 80, 15, 0.28);
+}
+.svcCardMediaManagement::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 120, 35, 0.03) 24%, rgba(255, 90, 20, 0.08) 40%, rgba(165, 50, 15, 0.18) 60%, rgba(20, 8, 4, 0.7) 100%);
+  opacity: 0.55;
+  filter: blur(10px);
+}
+.svcCardMediaManagement:hover::before {
+  opacity: 0.75;
+}
+
+.svcCardMediaManagement .svcCardFlames {
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  bottom: -16px;
+  height: 38%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 20% 110%, rgba(255, 140, 60, 0.16), transparent 18%),
+              radial-gradient(circle at 50% 112%, rgba(255, 95, 35, 0.14), transparent 16%),
+              radial-gradient(circle at 80% 104%, rgba(255, 65, 25, 0.12), transparent 14%);
+  filter: blur(10px);
+}
+.svcCardMediaManagement .svcCardFlames::before,
+.svcCardMediaManagement .svcCardFlames::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 18% 10%, rgba(255,195,120,0.18), transparent 18%),
+              radial-gradient(circle at 82% 18%, rgba(255,110,50,0.16), transparent 18%),
+              radial-gradient(circle at 50% 70%, rgba(255,75,20,0.14), transparent 18%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  animation: svcCardFlamePulse 2.8s ease-in-out infinite;
+}
+.svcCardMediaManagement .svcCardFlames::after {
+  transform: scale(1.12) translateY(-8px);
+  opacity: 0.4;
+}
+.svcCardMediaManagement:hover .svcCardFlames::before,
+.svcCardMediaManagement:hover .svcCardFlames::after {
+  opacity: 0.75;
+}
+
+.svcCardMediaManagement .svcCardInner {
+  background: #090402;
+}
+
+.svcCardMediaManagement .svcCardPlate {
+  position: relative;
+  border-bottom-color: rgba(255,80,20,0.28);
+  background: linear-gradient(160deg, #1e0700 0%, #300c01 20%, #460f03 35%, #2b0700 52%, #3c0f05 68%, #190301 84%, #100200 100%);
+}
+.svcCardMediaManagement .svcCardPlate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 18%, rgba(255,120,40,0.14), transparent 24%),
+              radial-gradient(circle at 82% 20%, rgba(255,180,90,0.08), transparent 20%),
+              radial-gradient(circle at 50% 90%, rgba(255,90,20,0.10), transparent 22%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.svcCardMediaManagement .svcCardTag {
+  color: rgba(255,190,140,0.95);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.svcCardMediaManagement .svcCardTitleMain {
+  color: #ffd87f;
+  text-shadow: 0 0 14px rgba(255,140,50,0.55);
+}
+
+.svcCardMediaManagement .svcCardTitleSub {
+  color: #fff1b0;
+  text-shadow: 0 0 12px rgba(255,140,55,0.42);
+}
+
+.svcCardMediaManagement .svcCardPrompt {
+  background: linear-gradient(to top, rgba(22, 10, 6, 0.96) 0%, rgba(50, 14, 6, 0.78) 70%, transparent 100%);
+  color: #ffd88f;
+}
+
+.svcCardMediaManagement .svcCardTierBar {
+  background: linear-gradient(90deg, #3d0500 0%, #b93a06 22%, #ff9f1e 48%, #d04b0f 72%, #3f0600 100%);
+  box-shadow: inset 0 0 24px rgba(255,80,25,0.28);
+}
+
+.svcCardMediaManagement .svcCardTierCount {
+  color: #fff;
+  text-shadow: 0 0 16px rgba(255,120,35,0.6);
+}
+
+.svcCardMediaManagement .svcCardTierLabel {
+  color: rgba(255,245,205,0.96);
+}
+
+.svcCardMediaManagement .svcCardGlow {
+  background: radial-gradient(circle at 70% 22%, rgba(255,120,30,0.18), transparent 24%),
+              radial-gradient(circle at 22% 72%, rgba(255,60,20,0.18), transparent 18%),
+              linear-gradient(135deg, rgba(255,140,40,0.08), transparent 28%, rgba(255,210,120,0.12));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.svcCardMediaManagement:hover .svcCardGlow {
+  opacity: 1;
+}
+
+.svcCardMediaManagement .svcCardFlames {
+  position: absolute;
+  inset: -16px;
+  z-index: 12;
+  pointer-events: none;
+  background: radial-gradient(circle at 24% 18%, rgba(255,150,70,0.24), transparent 16%),
+              radial-gradient(circle at 76% 18%, rgba(255,90,25,0.16), transparent 14%),
+              radial-gradient(circle at 50% 95%, rgba(255,80,20,0.14), transparent 20%),
+              linear-gradient(180deg, rgba(35, 12, 7, 0.4), transparent 60%);
+  filter: blur(10px);
+}
+.svcCardMediaManagement .svcCardFlames::before,
+.svcCardMediaManagement .svcCardFlames::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 8%, rgba(255,200,95,0.24), transparent 20%),
+              radial-gradient(circle at 78% 16%, rgba(255,120,55,0.22), transparent 16%),
+              radial-gradient(circle at 50% 72%, rgba(255,70,20,0.16), transparent 20%);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+  animation: svcCardFlamePulse 2.8s ease-in-out infinite;
+}
+.svcCardMediaManagement .svcCardFlames::after {
+  transform: scale(1.12) translateY(-8px);
+  opacity: 0.55;
+}
+.svcCardMediaManagement:hover .svcCardFlames::before,
+.svcCardMediaManagement:hover .svcCardFlames::after {
+  opacity: 1;
+}
+
+.svcCardMediaManagement::after {
+  content: 'PHOENIX';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #fff3da;
+  padding: 4px 12px;
+  border: 1px solid rgba(255,120,40,0.82);
+  background: linear-gradient(180deg, rgba(90, 24, 12, 0.98), rgba(25, 8, 5, 0.95));
+  box-shadow: 0 0 20px rgba(255,140,50,0.4), inset 0 1px 0 rgba(255,220,140,0.24);
+  text-shadow: 0 0 10px rgba(255,155,60,0.95);
+}
+
+@keyframes svcCardFireFlicker {
+  0% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-6px, 4px) scale(1.015); }
+  40% { transform: translate(4px, -5px) scale(1.01); }
+  60% { transform: translate(-3px, 5px) scale(1.02); }
+  80% { transform: translate(2px, -2px) scale(1.005); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
 /* corner notch — top-right, same as tier card */
 .svcCardNotchFill {
   position: absolute;
@@ -1735,6 +1914,106 @@ strong { font-weight: 600; color: var(--gold); }
   line-height: 1.1;
   margin-bottom: 6px;
   text-transform: uppercase;
+}
+
+.svcCardTitleMain {
+  display: block;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+.svcCardTitleSplit {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.svcCardTitleSplit .metallic-wordmark.mx-nav {
+  font-size: 36px;
+  letter-spacing: 4px;
+  padding-left: 4px;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit {
+  position: relative;
+  z-index: 20;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav {
+  position: relative;
+  z-index: 25;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-fill {
+  filter: drop-shadow(0 0 4px rgba(255, 160, 80, 0.3));
+  text-shadow: 0 0 4px rgba(255, 180, 90, 0.18);
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-gold .mx-fill {
+  background-image:
+    linear-gradient(105deg, transparent 30%, rgba(255,255,220,0.5) 50%, transparent 70%),
+    linear-gradient(180deg, #FFF2A5 0%, #FFD700 18%, #E8B42D 42%, #FFD75B 58%, #C19119 78%, #FFD700 92%, #8B6000 100%);
+  background-size: 250vw 100%, 100% 100%;
+  background-attachment: fixed, scroll;
+  animation: mx-ray 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 175, 60, 0.35));
+  text-shadow: 0 0 8px rgba(255, 190, 90, 0.28);
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-crimson .mx-fill {
+  background-image: linear-gradient(180deg, #FFB3B3 0%, #FF4B4B 18%, #A51010 45%, #FF6B6B 60%, #820000 78%, #D50000 92%, #330000 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 95, 30, 0.55));
+  text-shadow: 0 0 6px rgba(255, 100, 40, 0.45), 0 0 10px rgba(255, 80, 25, 0.18);
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-letter {
+  position: relative;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-letter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 80%;
+  height: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-crimson::after {
+  background: radial-gradient(circle at 50% 10%, rgba(255, 190, 90, 0.25), transparent 22%),
+              radial-gradient(circle at 50% 32%, rgba(255, 100, 30, 0.16), transparent 20%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  filter: blur(2px);
+  animation: mx-crimson-flare 2.4s ease-in-out infinite;
+}
+
+@keyframes mx-crimson-flare {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-1px) scale(1.01); }
+  60% { transform: translateY(1px) scale(1.005); }
+}
+
+@keyframes mx-burn-flicker {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  20% { transform: translateY(-1px) scale(1.01); opacity: 0.95; }
+  40% { transform: translateY(1px) scale(1.005); opacity: 0.98; }
+  60% { transform: translateY(-0.5px) scale(1.01); opacity: 1; }
+  80% { transform: translateY(0.5px) scale(1.002); opacity: 0.96; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.svcCardTitleSub {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-top: 4px;
 }
 
 .svcCardTag {
@@ -1997,6 +2276,28 @@ strong { font-weight: 600; color: var(--gold); }
   position: relative; z-index: 6; padding: 18px 20px;
 }
 
+/* Right-align and enlarge price block to save vertical space */
+.svcTierPlateContent .svcTierPriceFrom,
+.svcTierPlateContent .svcTierPriceVal {
+  position: absolute;
+  right: 18px;
+  text-align: right;
+}
+.svcTierPlateContent .svcTierPriceFrom {
+  top: 26px; /* moved lower */
+  margin: 0;
+  font-size: 11px; /* slightly larger */
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 2.5px;
+}
+.svcTierPlateContent .svcTierPriceVal {
+  top: 46px; /* moved lower */
+  font-size: 38px; /* larger price */
+  margin: 0 0 6px 0;
+  letter-spacing: -0.6px;
+  line-height: 1;
+}
+
 .svcTierID {
   font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
   font-weight: 700; color: rgba(180,185,200,0.5);
@@ -2047,7 +2348,7 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .svcTierName {
-  font-size: 16px; letter-spacing: 3px; text-transform: uppercase;
+  font-size: 18px; letter-spacing: 3px; text-transform: uppercase;
   font-weight: 600; color: rgba(210,215,230,0.88); margin-bottom: 6px;
   text-shadow: 0 0 8px rgba(180,190,220,0.3), 0 -1px 0 rgba(0,0,0,0.6);
   animation: tierNameSilver 3s ease-in-out infinite; animation-delay: 0.4s;

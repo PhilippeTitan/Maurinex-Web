@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useT } from '../i18n';
 import { SERVICES } from '../data/services';
 import HudButton from './HudButton';
+import MetallicWordmark from './MetallicWordmark';
 
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -115,7 +116,7 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
           {capPct >= 90 ? 'Limited — 1 spot available' : capPct >= 50 ? 'No upfront commitment' : 'Open — no waitlist'}
         </div>
       </div>
-      <div className="svcTierList" style={{overflowY:'auto',maxHeight:'260px'}}>
+      <div className="svcTierList" style={{overflowY:'auto',maxHeight:'360px'}}>
         {inheritLabel && (
           <div className="svcTierInherit">
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
@@ -202,10 +203,14 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
           52%{transform:translateX(480px);opacity:1} 58%{opacity:0;transform:translateX(520px)} 100%{transform:translateX(520px);opacity:0}
         }
         .fcard-plate-content { position: relative; z-index: 6; padding: 18px 20px; }
+        /* Price absolutely positioned to right — does not affect left column flow */
+        .fcard-price-from { position: absolute; right: 18px; top: 26px; margin: 0; font-size: 9px; color: rgba(255,255,255,0.18); letter-spacing: 2.5px; }
+        .fcard-price-val { position: absolute; right: 18px; top: 46px; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; background: linear-gradient(180deg, #ffcc44 0%, #ff6a00 45%, #e03000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4)); animation: fcEmberPulse 2.5s ease-in-out infinite; }
+
         .fcard-tier-id {
           font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
           font-weight: 700; color: rgba(200,100,30,0.55);
-          display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+          display: flex; align-items: center; gap: 8px; margin-bottom: 36px;
         }
         .fcard-tier-id::after {
           content: ''; flex: 1; height: 1px;
@@ -214,27 +219,16 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
         .fcard-badge-fire {
           display: inline-block; font-size: 8px; letter-spacing: 2.5px;
           text-transform: uppercase; font-weight: 700;
-          padding: 2px 8px; margin-bottom: 10px;
+          padding: 2px 8px; margin-bottom: 28px;
           background: rgba(255,100,0,0.1); border: 1px solid rgba(255,100,0,0.3);
           color: #e05010; text-shadow: 0 0 8px rgba(255,100,0,0.5);
-        }
-        .fcard-price-from {
-          font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
-          color: rgba(255,255,255,0.18); margin-bottom: 3px;
-        }
-        .fcard-price-val {
-          font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; margin-bottom: 10px;
-          background: linear-gradient(180deg, #ffcc44 0%, #ff6a00 45%, #e03000 100%);
-          -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-          filter: drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4));
-          animation: fcEmberPulse 2.5s ease-in-out infinite;
         }
         @keyframes fcEmberPulse {
           0%,100%{filter:drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4))}
           50%{filter:drop-shadow(0 0 14px rgba(255,170,0,0.9)) drop-shadow(0 0 30px rgba(255,80,0,0.6))}
         }
         .fcard-tier-name {
-          font-size: 16px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px;
+          font-size: 18px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px;
           color: rgba(255,180,80,0.92);
           text-shadow: 0 0 10px rgba(255,120,0,0.5), 0 -1px 0 rgba(0,0,0,0.7);
           animation: fcNameFire 2.5s ease-in-out infinite; animation-delay: 0.3s;
@@ -272,7 +266,7 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
         .fcard-hud:hover .fcard-hscan { top: 100%; }
         .fcard-cta-note { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.22); text-align: center; }
         .fcard-feat-zone {
-          padding: 0 0 8px; flex: 1; overflow-y: auto; max-height: 260px;
+          padding: 0 0 8px; flex: 1; overflow-y: auto; max-height: 360px;
         }
         .fcard-feat-zone::-webkit-scrollbar { width: 3px; }
         .fcard-feat-zone::-webkit-scrollbar-track { background: transparent; }
@@ -499,8 +493,9 @@ export default function ServicesPortal() {
             <div className="svcCarousel">
               <div className="svcTrack">
                 {[...SERVICES, ...SERVICES].map((svc, idx) => (
-                  <button key={`${svc.id}-${idx}`} onClick={() => selectService(svc.id)} className="svcCard">
+                  <button key={`${svc.id}-${idx}`} onClick={() => selectService(svc.id)} className={`svcCard ${svc.id === 'media-management' ? 'svcCardMediaManagement' : ''}`}>
                     <div className="svcCardInner" aria-hidden="true" />
+                    {svc.id === 'media-management' && <div className="svcCardFlames" aria-hidden="true" />}
                     <div className="svcCardHead">
                       <div className="svcCardChainHole" aria-hidden="true" />
                       <div className="svcCardPlate">
@@ -510,7 +505,18 @@ export default function ServicesPortal() {
                         <div className="svcCardNotchBorder" aria-hidden="true" />
                         <div className="svcCardPlateContent">
                           <div className="svcCardID">SVC — 0{idx % SERVICES.length + 1}</div>
-                          <h3 className="svcCardTitle">{SVC_I18N[svc.id]?.title || svc.title}</h3>
+                          <h3 className={`svcCardTitle ${svc.id === 'media-management' ? 'svcCardTitleSplit' : ''}`}>
+                            {svc.id === 'media-management' ? (
+                              <>
+                                <span className="svcCardTitleMain">
+                                  <MetallicWordmark size="nav" />
+                                </span>
+                                <span className="svcCardTitleSub">MEDIA MANAGEMENT</span>
+                              </>
+                            ) : (
+                              SVC_I18N[svc.id]?.title || svc.title
+                            )}
+                          </h3>
                           <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                         </div>
                       </div>

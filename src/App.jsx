@@ -253,7 +253,6 @@ export const Navbar = ({ scrolled }) => {
   const navLinks = [
     { labelKey: 'nav.about',    href: '#about' },
     { labelKey: 'nav.work',     href: '#work' },
-    { labelKey: 'nav.services', href: '#services' },
     { labelKey: 'nav.contact',  href: '#contact' },
   ];
   return (
@@ -481,7 +480,6 @@ function HomeView({ setPath }) {
             </div>
             <div className="aboutCornerTl" /><div className="aboutCorner" />
             <div className="aboutFrameMeta">
-              <span className="aboutMetaRole">{t('about.role')}</span>
               <span>{t('about.location')}</span>
               <span>{t('about.est')}</span>
             </div>

@@ -71,10 +71,10 @@ export const STRINGS = {
   'about.location':     { en: 'Port-au-Prince, Haiti', fr: 'Port-au-Prince, Haïti', es: 'Puerto Príncipe, Haití', ht: 'Pòtoprens, Ayiti' },
   'about.est':          { en: 'Est. 2023', fr: 'Fondé 2023', es: 'Fundado 2023', ht: 'Kòmanse 2023' },
   'about.bio.lead':     {
-    en: 'Founder & Lead Developer — developer, video editor, and graphic designer. I built the Maurinex ecosystem.',
-    fr: 'Fondateur & Développeur Principal — développeur, monteur vidéo et graphiste. J\'ai construit l\'écosystème Maurinex.',
-    es: 'Fundador y Desarrollador Principal — desarrollador, editor de vídeo y diseñador gráfico. Yo construí el ecosistema Maurinex.',
-    ht: 'Fondatè & Devlopè Prensipal — devlopè, editè videyo, ak deziyen grafik. Mwen te bati ekosistèm Maurinex la.',
+    en: 'Founder & Lead Developer, video editor, and graphic designer. I built the Maurinex ecosystem.',
+    fr: 'Fondateur & Développeur Principal, monteur vidéo et graphiste. J\'ai construit l\'écosystème Maurinex.',
+    es: 'Fundador y Desarrollador Principal, editor de vídeo y diseñador gráfico. Yo construí el ecosistema Maurinex.',
+    ht: 'Fondatè & Devlopè Prensipal, editè videyo, ak deziyen grafik. Mwen te bati ekosistèm Maurinex la.',
   },
   'about.bio.body':     {
     en: '3 years of experience shipping web platforms, video systems, broadcast tools, and brand identities. Everything handled directly by me — my services reflect you.',
@@ -92,10 +92,10 @@ export const STRINGS = {
 
   'how.step1.title': { en: 'You reach out',    fr: 'Vous nous contactez',  es: 'Tú te comunicas',   ht: 'Ou kontakte nou' },
   'how.step1.body':  {
-    en: 'Send a message via WhatsApp or email. Describe what you need — no formal brief required. We respond within 24 hours.',
-    fr: 'Envoyez un message via WhatsApp ou email. Décrivez vos besoins — aucun brief formel requis. Nous répondons sous 24 heures.',
-    es: 'Envía un mensaje por WhatsApp o correo. Describe lo que necesitas — no se requiere brief formal. Respondemos en 24 horas.',
-    ht: 'Voye yon mesaj via WhatsApp oswa imèl. Dekri sa ou bezwen — pa gen brifing fòmèl ki obligatwa. Nou reponn nan 24 èdtan.',
+    en: 'Send a message via WhatsApp or email. Describe what you need. We respond within 24 hours.',
+    fr: 'Envoyez un message via WhatsApp ou email. Décrivez vos besoins. Nous répondons sous 24 heures.',
+    es: 'Envía un mensaje por WhatsApp o correo. Describe lo que necesitas. Respondemos en 24 horas.',
+    ht: 'Voye yon mesaj via WhatsApp oswa imèl. Dekri sa ou bezwen. Nou reponn nan 24 èdtan.',
   },
   'how.step1.accent': { en: 'WhatsApp · Email', fr: 'WhatsApp · Email', es: 'WhatsApp · Email', ht: 'WhatsApp · Imèl' },
 
@@ -131,7 +131,7 @@ export const STRINGS = {
   'svc.title':          { en: 'Service Portals',  fr: 'Portails de services', es: 'Portales de servicios', ht: 'Pòtay Sèvis' },
   'svc.tap':            { en: 'TAP TO VIEW TIERS', fr: 'VOIR LES OFFRES', es: 'VER NIVELES', ht: 'WETE POU WÈOFRANN' },
   'svc.back':           { en: '← Back',           fr: '← Retour',        es: '← Volver',     ht: '← Tounen' },
-  'svc.badge.premium':  { en: '✦ Premium',         fr: '✦ Premium',       es: '✦ Premium',    ht: '✦ Premium' },
+  'svc.badge.premium':  { en: '✦ Best Value',      fr: '✦ Meilleur Choix', es: '✦ Mejor Valor', ht: '✦ Pi bon Valè' },
   'svc.tier.select':    { en: 'Select Tier',       fr: 'Choisir l\'offre', es: 'Elegir nivel', ht: 'Chwazi Nivo' },
 
   // Services data — titles and taglines

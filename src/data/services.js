@@ -3,6 +3,7 @@ import VideoEditImg from '../assets/img/services/Video Editing.webp';
 import BrandImg from '../assets/img/services/Brand & Identity.jpeg';
 import StreamImg from '../assets/img/services/Streaming Setup.webp';
 import TechImg from '../assets/img/services/Tech Support.webp';
+import MediaManagementImg from '../assets/img/services/Maurinex Media Management.webp';
 import MeImg from '../assets/img/services/Me.webp';
 
 export const SERVICES = [
@@ -96,6 +97,63 @@ export const SERVICES = [
           'Branded PDF — full project breakdown + delivery notes',
         ],
         highlight: true,
+      },
+    ],
+  },
+  {
+    id: 'media-management',
+    icon: '▢',
+    title: 'MAURINEX MEDIA MANAGEMENT',
+    tagline: 'Manage your creative content, uploads, and channel brand.',
+    image: MediaManagementImg,
+    tiers: [
+      {
+        name: 'Entry',
+        price: 'Entry',
+        priceRange: '$150/month',
+        desc: 'Lightweight media operations for ongoing live presence.',
+        features: [
+          '1 stream/week',
+          'Remote live supervision',
+          'Multi-platform streaming (YouTube, Facebook, TikTok)',
+          'Post-stream recording delivery',
+          'Thumbnail per stream',
+          'Basic stream overlay setup',
+        ],
+      },
+      {
+        name: 'Standard',
+        price: 'Standard',
+        priceRange: '$320/month',
+        desc: 'Regular multi-stream support with post production and publishing.',
+        features: [
+          'Up to 3 streams/week',
+          'Remote live supervision',
+          'Multi-platform streaming',
+          'Full post-stream edited video',
+          '1 short-form clip per stream (Reel/Short)',
+          'Thumbnails & graphics',
+          'Scheduling & publishing',
+        ],
+        highlight: true,
+      },
+      {
+        name: 'Advanced',
+        price: 'Advanced',
+        priceRange: '$550/month',
+        desc: 'Complete channel management and priority support for serious creators.',
+        inheritLabel: 'Everything in Standard',
+        phoenix: true,
+        highlight: true,
+        features: [
+          'Unlimited streams',
+          'Remote live supervision',
+          'Multi-platform streaming',
+          'Full post-stream edit + multiple short-form cuts',
+          'Complete graphics suite (thumbnails, overlays, intros)',
+          'Scheduling, publishing & content calendar',
+          'Priority response time',
+        ],
       },
     ],
   },
