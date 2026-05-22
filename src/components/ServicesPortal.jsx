@@ -97,12 +97,12 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
         <div className="svcTierChainHole" aria-hidden="true" />
         <div className="svcTierPlate">
           <div className="svcTierScanLines" aria-hidden="true" />
-          {isPremium && <div className="svcTierShine" aria-hidden="true" />}
+          <div className="svcTierShine" aria-hidden="true" style={{ opacity: isPremium ? 1 : 0 }} />
           <div className="svcTierNotchFill" aria-hidden="true" />
           <div className="svcTierNotchBorder" aria-hidden="true" />
           <div className="svcTierPlateContent">
             <div className="svcTierID">{t('ui.tier')} 0{tierIndex + 1}</div>
-            {isPremium && <span className="svcTierBadge">{t('svc.badge.premium')}</span>}
+            <span className="svcTierBadge" style={{ visibility: isPremium ? 'visible' : 'hidden' }}>{t('svc.badge.premium')}</span>
             <div className="svcTierPriceFrom">{t('ui.startingAt')}</div>
             <div className="svcTierPriceVal">{tier.priceRange}</div>
             <div className="svcTierName">{tier.name}</div>
@@ -312,13 +312,13 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
             <div className="fcard-plate-shine" />
             <div className="fcard-notch-fill" />
             <div className="fcard-notch-border" />
-            <div className="fcard-plate-content">
-              <div className="fcard-tier-id">{t('ui.tier')} 0{tierIndex + 1}</div>
-              <div className="fcard-badge-fire">⬡ Full Platform</div>
-              <div className="fcard-price-from">{t('ui.startingAt')}</div>
-              <div className="fcard-price-val">{tier.priceRange}</div>
-              <div className="fcard-tier-name">{tier.name}</div>
-              <p className="fcard-tier-desc">{tier.desc}</p>
+            <div className="svcTierPlateContent">
+              <div className="svcTierID">{t('ui.tier')} 0{tierIndex + 1}</div>
+              <span className="svcTierBadge">⬡ Full Platform</span>
+              <div className="svcTierPriceFrom">{t('ui.startingAt')}</div>
+              <div className="svcTierPriceVal">{tier.priceRange}</div>
+              <div className="svcTierName">{tier.name}</div>
+              <p className="svcTierDesc">{tier.desc}</p>
             </div>
           </div>
         </div>
