@@ -138,17 +138,8 @@ export default function MobileServicesPage({ setPath }) {
                     <div className="svcCardNotchBorder" aria-hidden="true" />
                     <div className="svcCardPlateContent">
                       <div className="svcCardID">SVC - 0{idx + 1}</div>
-                      <h2 className={`svcCardTitle ${svc.id === 'media-management' ? 'svcCardTitleSplit' : ''}`}>
-                        {svc.id === 'media-management' ? (
-                          <>
-                            <span className="svcCardTitleMain">
-                              <MetallicWordmark size="nav" />
-                            </span>
-                            <span className="svcCardTitleSub">MEDIA MANAGEMENT</span>
-                          </>
-                        ) : (
-                          SVC_I18N[svc.id]?.title || svc.title
-                        )}
+                      <h2 className="svcCardTitle">
+                        {SVC_I18N[svc.id]?.title || svc.title}
                       </h2>
                       <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                     </div>

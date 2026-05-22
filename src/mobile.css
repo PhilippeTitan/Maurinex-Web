@@ -1154,8 +1154,7 @@
     font-weight: 800;
   }
 
-  .svcTier,
-  .fcard {
+  .svcTier, .fcard { min-height: auto; 
     flex-basis: min(88vw, 320px);
     width: min(88vw, 320px);
   }
