@@ -831,15 +831,17 @@
   }
 
   .svcCardTitleSplit .metallic-wordmark.mx-nav {
-    font-size: 14px;
-    letter-spacing: 2px;
-    padding-left: 2px;
+    font-size: 17px;
+    letter-spacing: 1px;
+    padding-left: 0;
+    line-height: 1;
   }
 
   .svcCardTitleSub {
-    font-size: 11px;
-    letter-spacing: 1px;
+    font-size: 12px;
+    letter-spacing: 0.75px;
     margin-top: 2px;
+    line-height: 1.1;
   }
 
   .svcCardTag, .svcCardMediaManagement .svcCardTag { font-family: var(--ff-ui); font-size: 11px; text-align: center; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
