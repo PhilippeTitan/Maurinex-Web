@@ -17,7 +17,7 @@ export const SERVICES = [
       {
         name: 'Brand Only',
         price: 'Starter',
-        priceRange: '$80 – $200',
+        priceRange: '$200',
         desc: 'You need an identity. No site yet.',
         features: [
           'Brand naming options tailored to your vision',
@@ -30,7 +30,7 @@ export const SERVICES = [
       {
         name: 'Web + Identity',
         price: 'Starter Bundle',
-        priceRange: '$350 – $600',
+        priceRange: '$600',
         desc: 'Brand and site built together from zero.',
         inheritLabel: 'Everything in Brand Only',
         features: [
@@ -45,7 +45,7 @@ export const SERVICES = [
       {
         name: 'Full Platform',
         price: 'Premium',
-        priceRange: '1k - 3k',
+        priceRange: '$3000',
         desc: 'A complete brand ecosystem and a site that actually does something.',
         phoenix: true,
         inheritLabel: 'Everything in Web + Identity',
@@ -71,7 +71,7 @@ export const SERVICES = [
       {
         name: 'Starter Pack',
         price: 'Starter',
-        priceRange: '$150 – $400',
+        priceRange: '$400',
         desc: 'Clean edit for straightforward content.',
         features: [
           'Footage selection and organization',
@@ -85,7 +85,7 @@ export const SERVICES = [
       {
         name: 'Premium Pack',
         price: 'Premium',
-        priceRange: '$400 – $900',
+        priceRange: '$900',
         desc: 'Full production for brand-facing content.',
         features: [
           'Everything in Starter Pack',
@@ -110,7 +110,7 @@ export const SERVICES = [
       {
         name: 'Entry',
         price: 'Entry',
-        priceRange: '$150/month',
+        priceRange: '$150',
         desc: 'Lightweight media operations for ongoing live presence.',
         features: [
           '1 stream/week',
@@ -124,7 +124,7 @@ export const SERVICES = [
       {
         name: 'Standard',
         price: 'Standard',
-        priceRange: '$320/month',
+        priceRange: '$320',
         desc: 'Regular multi-stream support with post production and publishing.',
         features: [
           'Up to 3 streams/week',
@@ -140,7 +140,7 @@ export const SERVICES = [
       {
         name: 'Advanced',
         price: 'Advanced',
-        priceRange: '$550/month',
+        priceRange: '$550',
         desc: 'Complete channel management and priority support for serious creators.',
         inheritLabel: 'Everything in Standard',
         phoenix: true,
@@ -159,7 +159,7 @@ export const SERVICES = [
   },
   {
     id: 'stream',
-    icon: '◉',
+    icon: '◎',
     title: 'Streaming Setup',
     tagline: 'Go live without the guesswork.',
     image: StreamImg,
@@ -167,7 +167,7 @@ export const SERVICES = [
       {
         name: 'Solo Stream',
         price: 'Starter',
-        priceRange: '$140 – $180',
+        priceRange: '$180',
         desc: 'One person, one setup, go live across all platforms.',
         features: [
           'Gear assessment and setup evaluation',
@@ -180,14 +180,14 @@ export const SERVICES = [
       {
         name: 'Full Broadcast',
         price: 'Premium',
-        priceRange: '$300 – $500',
+        priceRange: '$500',
         desc: 'Full show infrastructure for 2+ creators.',
         features: [
           'Everything in Solo Stream',
           'Multi-camera and microphone routing',
           'Co-host signal configuration',
           'Scene design and switching logic',
-          'MaurAIR integration — auto recording, file renaming, organized by name/date/time',
+          'MaurAIR integration — auto sound recording, file renaming, organized by name/date/time',
           'Branded PDF — full setup documentation + tips to level up',
         ],
         highlight: true,
@@ -204,7 +204,7 @@ export const SERVICES = [
       {
         name: 'Full System Checkup',
         price: 'Premium',
-        priceRange: '$100 – $200',
+        priceRange: '$200',
         desc: 'Hardware assessment + software optimization, all in one.',
         features: [
           'Hardware health assessment — CPU, RAM, GPU, battery, storage',
