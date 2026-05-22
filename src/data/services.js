@@ -11,7 +11,7 @@ export const SERVICES = [
     id: 'web',
     icon: '⬡',
     title: 'Web & Identity',
-    tagline: 'Built together. Looks like it.',
+    tagline: 'Built to reflect your identity',
     image: WebDevImg,
     tiers: [
       {

@@ -136,7 +136,7 @@ export const STRINGS = {
 
   // Services data — titles and taglines
   'svc.web.title':    { en: 'Web & Identity',      fr: 'Web & Identité',       es: 'Web e Identidad',       ht: 'Web & Idantite' },
-  'svc.web.tagline':  { en: 'Built together. Looks like it.', fr: 'Construit ensemble. Ça se voit.', es: 'Construido juntos. Se nota.', ht: 'Bati ansanm. Sa parèt.' },
+  'svc.web.tagline':  { en: 'Built to reflect your identity', fr: 'Construit ensemble. Ça se voit.', es: 'Construido juntos. Se nota.', ht: 'Bati ansanm. Sa parèt.' },
   'svc.video.title':  { en: 'Video Editing',        fr: 'Montage Vidéo',        es: 'Edición de Video',      ht: 'Montaj Videyo' },
   'svc.video.tagline':{ en: 'Cuts that hold attention.', fr: 'Des coupes qui captent l\'attention.', es: 'Cortes que retienen la atención.', ht: 'Koup ki kenbe atansyon.' },
   'svc.stream.title': { en: 'Streaming Setup',      fr: 'Configuration Stream', es: 'Configuración Stream',  ht: 'Konfigirasyon Stream' },
