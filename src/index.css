@@ -3750,3 +3750,11 @@ strong { font-weight: 600; color: var(--gold); }
 .contactSocials { display: flex; justify-content: center; gap: 24px; margin-top: 48px; }
 .contactSocials a { color: var(--white-faint); transition: color var(--transition); }
 .contactSocials a:hover { color: var(--gold); }
+
+@keyframes fireLaser { to { transform: rotate(360deg); } }
+.fcard-fire-laser {
+  position: absolute; inset: -140%; z-index: 0;
+  background: conic-gradient(from 0deg, transparent 0%, transparent 18%, #ff6a00 22%, #ff8c00 28%, #ffa500 33%, transparent 38%, transparent 62%, #ff4500 66%, #ff6a00 72%, #ff8c00 78%, transparent 82%, transparent 100%);
+  animation: fireLaser 3s linear infinite;
+  opacity: 0.55; filter: blur(7px);
+}

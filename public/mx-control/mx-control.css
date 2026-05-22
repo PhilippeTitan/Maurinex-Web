@@ -272,7 +272,7 @@ code {
 }
 .sms-table-wrap table { min-width: 0; }
 .sms-table-wrap code { white-space: nowrap; }
-.danger-mini { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, var(--line)); }
+.danger-mini { color: var(--red); border-color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, var(--line)); }
 .support-admin { min-height: calc(100vh - 170px); overflow: hidden; }
 .support-admin-grid {
   display: grid;
@@ -518,6 +518,7 @@ code {
   place-items: center;
   padding: 22px;
   background: rgba(0,0,0,.72);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 .license-modal {

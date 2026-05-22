@@ -36,7 +36,7 @@ const SERVICES = [
     tiers: [
       { name: 'Brand Only', priceRange: '$80 - $200', desc: 'You need an identity. No site yet.', features: ['Brand naming options tailored to your vision', 'Logo design + variants', 'Color palette (HEX/RGB/CMYK)', 'Typography selection and hierarchy', 'Instagram, TikTok, Facebook created and linked'] },
       { name: 'Web + Identity', priceRange: '$350 - $600', desc: 'Brand and site built together from zero.', inheritLabel: 'Everything in Brand Only', highlight: true, features: ['Static landing page built around your identity', 'Mobile-responsive design', 'Clean UI/UX', 'Contact integration', 'Lightweight backend'] },
-      { name: 'Full Platform', priceRange: '$1,000 - $3,000+', desc: 'A complete brand ecosystem and a site that actually does something.', inheritLabel: 'Everything in Web + Identity', phoenix: true, features: ['YouTube, Twitch, X setup + linked', 'Auto DMs configured all platforms', 'Banner templates all formats', 'User authentication + accounts', 'Dynamic content + data storage', 'Product store + payment processing', 'Brand PDF guidelines + tech handoff'] },
+      { name: 'Full Platform', priceRange: '1k - 3k', desc: 'A complete brand ecosystem and a site that actually does something.', inheritLabel: 'Everything in Web + Identity', phoenix: true, features: ['YouTube, Twitch, X setup + linked', 'Auto DMs configured all platforms', 'Banner templates all formats', 'User authentication + accounts', 'Dynamic content + data storage', 'Product store + payment processing', 'Brand PDF guidelines + tech handoff'] },
     ],
   },
   {

@@ -538,8 +538,8 @@
       linear-gradient(rgba(255,215,0,0.14) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,215,0,0.14) 1px, transparent 1px);
     background-size: 28px 28px;
-    mask-image: radial-gradient(ellipse at center, #000 0 36%, transparent 72%);
     -webkit-mask-image: radial-gradient(ellipse at center, #000 0 36%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 0 36%, transparent 72%);
     animation: mobileHeroGridDrift 12s linear infinite;
   }
 
@@ -553,8 +553,8 @@
       radial-gradient(circle, rgba(255,255,255,0.55) 0 1px, transparent 1.6px);
     background-size: 74px 94px, 118px 86px, 96px 132px;
     background-position: 14px 18px, 42px 8px, 8px 64px;
-    mask-image: radial-gradient(ellipse at center, #000 0 34%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse at center, #000 0 34%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 0 34%, transparent 75%);
     animation: mobileHeroSparkDrift 8s ease-in-out infinite;
   }
 

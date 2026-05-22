@@ -207,36 +207,6 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
         .fcard-price-from { position: absolute; right: 18px; top: 26px; margin: 0; font-size: 9px; color: rgba(255,255,255,0.18); letter-spacing: 2.5px; }
         .fcard-price-val { position: absolute; right: 18px; top: 46px; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; background: linear-gradient(180deg, #ffcc44 0%, #ff6a00 45%, #e03000 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4)); animation: fcEmberPulse 2.5s ease-in-out infinite; }
 
-        .fcard-tier-id {
-          font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
-          font-weight: 700; color: rgba(200,100,30,0.55);
-          display: flex; align-items: center; gap: 8px; margin-bottom: 36px;
-        }
-        .fcard-tier-id::after {
-          content: ''; flex: 1; height: 1px;
-          background: linear-gradient(90deg, rgba(200,100,30,0.22) 0%, transparent 100%);
-        }
-        .fcard-badge-fire {
-          display: inline-block; font-size: 8px; letter-spacing: 2.5px;
-          text-transform: uppercase; font-weight: 700;
-          padding: 2px 8px; margin-bottom: 28px;
-          background: rgba(255,100,0,0.1); border: 1px solid rgba(255,100,0,0.3);
-          color: #e05010; text-shadow: 0 0 8px rgba(255,100,0,0.5);
-        }
-        @keyframes fcEmberPulse {
-          0%,100%{filter:drop-shadow(0 0 8px rgba(255,120,0,0.7)) drop-shadow(0 0 20px rgba(220,60,0,0.4))}
-          50%{filter:drop-shadow(0 0 14px rgba(255,170,0,0.9)) drop-shadow(0 0 30px rgba(255,80,0,0.6))}
-        }
-        .fcard-tier-name {
-          font-size: 18px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px;
-          color: rgba(255,180,80,0.92);
-          text-shadow: 0 0 10px rgba(255,120,0,0.5), 0 -1px 0 rgba(0,0,0,0.7);
-          animation: fcNameFire 2.5s ease-in-out infinite; animation-delay: 0.3s;
-        }
-        @keyframes fcNameFire {
-          0%,100%{text-shadow:0 0 10px rgba(255,120,0,0.5),0 -1px 0 rgba(0,0,0,0.7)}
-          50%{text-shadow:0 0 18px rgba(255,170,0,0.75),0 -1px 0 rgba(0,0,0,0.7)}
-        }
         .fcard-tier-desc { font-size: 13px; color: rgba(255,255,255,0.38); line-height: 1.55; }
         .fcard-cta-area {
           padding: 14px 20px;
@@ -312,7 +282,7 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
             <div className="fcard-plate-shine" />
             <div className="fcard-notch-fill" />
             <div className="fcard-notch-border" />
-            <div className="svcTierPlateContent">
+            <div className="svcTierPlateContent svcTierPremium">
               <div className="svcTierID">{t('ui.tier')} 0{tierIndex + 1}</div>
               <span className="svcTierBadge">⬡ Full Platform</span>
               <div className="svcTierPriceFrom">{t('ui.startingAt')}</div>
@@ -493,9 +463,14 @@ export default function ServicesPortal() {
             <div className="svcCarousel">
               <div className="svcTrack">
                 {[...SERVICES, ...SERVICES].map((svc, idx) => (
-                  <button key={`${svc.id}-${idx}`} onClick={() => selectService(svc.id)} className={`svcCard ${svc.id === 'media-management' ? 'svcCardMediaManagement' : ''}`}>
+                  <button key={`${svc.id}-${idx}`} onClick={() => selectService(svc.id)} className={`svcCard ${svc.id === 'media-management' ? 'svcCardMediaManagement phoenix' : ''}`}>
                     <div className="svcCardInner" aria-hidden="true" />
-                    {svc.id === 'media-management' && <div className="svcCardFlames" aria-hidden="true" />}
+                    {svc.id === 'media-management' && (
+                      <>
+                        <div className="fcard-fire-laser" style={{ opacity: 0.8, zIndex: 0 }} />
+                        <div className="svcCardFlames" aria-hidden="true" />
+                      </>
+                    )}
                     <div className="svcCardHead">
                       <div className="svcCardChainHole" aria-hidden="true" />
                       <div className="svcCardPlate">

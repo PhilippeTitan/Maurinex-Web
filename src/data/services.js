@@ -3,7 +3,7 @@ import VideoEditImg from '../assets/img/services/Video Editing.webp';
 import BrandImg from '../assets/img/services/Brand & Identity.jpeg';
 import StreamImg from '../assets/img/services/Streaming Setup.webp';
 import TechImg from '../assets/img/services/Tech Support.webp';
-import MediaManagementImg from '../assets/img/services/Maurinex Media Management.webp';
+import MediaManagementImg from '../assets/img/services/ChatGPT Image May 21, 2026, 11_01_04 PM.png';
 import MeImg from '../assets/img/services/Me.webp';
 
 export const SERVICES = [
@@ -45,7 +45,7 @@ export const SERVICES = [
       {
         name: 'Full Platform',
         price: 'Premium',
-        priceRange: '$1,000 – $3,000+',
+        priceRange: '1k - 3k',
         desc: 'A complete brand ecosystem and a site that actually does something.',
         phoenix: true,
         inheritLabel: 'Everything in Web + Identity',
@@ -146,7 +146,7 @@ export const SERVICES = [
         phoenix: true,
         highlight: true,
         features: [
-          'Unlimited streams',
+          '4–6 days/week streaming',
           'Remote live supervision',
           'Multi-platform streaming',
           'Full post-stream edit + multiple short-form cuts',
