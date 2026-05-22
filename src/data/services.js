@@ -103,8 +103,8 @@ export const SERVICES = [
   {
     id: 'media-management',
     icon: '▢',
-    title: 'MAURINEX MEDIA MANAGEMENT',
-    tagline: 'Manage your creative content, uploads, and channel brand.',
+    title: 'MAURINEX MEDIA SETUP',
+    tagline: 'We manage your creative content',
     image: MediaManagementImg,
     tiers: [
       {

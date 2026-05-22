@@ -114,7 +114,7 @@ export default function MobileServicesPage({ setPath }) {
         <div className="svcHeader mobileServicesHeader">
           <div className="sectionKicker">{t('svc.kicker')}</div>
           <h1 className="sectionTitle">
-            {active ? (SVC_I18N[active.id]?.title || active.title) : t('svc.title')}
+            {active ? (active.id === 'media-management' ? 'MAURINEX MEDIA SETUP' : (SVC_I18N[active.id]?.title || active.title)) : t('svc.title')}
           </h1>
         </div>
 
@@ -138,8 +138,17 @@ export default function MobileServicesPage({ setPath }) {
                     <div className="svcCardNotchBorder" aria-hidden="true" />
                     <div className="svcCardPlateContent">
                       <div className="svcCardID">SVC - 0{idx + 1}</div>
-                      <h2 className="svcCardTitle">
-                        {SVC_I18N[svc.id]?.title || svc.title}
+                      <h2 className={`svcCardTitle ${svc.id === 'media-management' ? 'svcCardTitleSplit' : ''}`}>
+                        {svc.id === 'media-management' ? (
+                          <>
+                            <span className="svcCardTitleMain">
+                              <MetallicWordmark size="nav" />
+                            </span>
+                            <span className="svcCardTitleSub">MEDIA SETUP</span>
+                          </>
+                        ) : (
+                          SVC_I18N[svc.id]?.title || svc.title
+                        )}
                       </h2>
                       <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                     </div>
@@ -158,7 +167,7 @@ export default function MobileServicesPage({ setPath }) {
         )}
 
         {active && (
-          <section className="mobileServicesTiers" aria-label={SVC_I18N[active.id]?.title || active.title}>
+          <section className="mobileServicesTiers" aria-label={active.id === 'media-management' ? 'MAURINEX MEDIA SETUP' : (SVC_I18N[active.id]?.title || active.title)}>
             <button type="button" className="svcBackBtn svcBackBtnInline" onClick={goBack}>{t('svc.back')}</button>
             <div className="svcTierGrid svcTierGridMobile">
               {active.tiers.map((tier, i) => (

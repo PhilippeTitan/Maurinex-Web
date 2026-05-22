@@ -842,10 +842,7 @@
     margin-top: 2px;
   }
 
-  .svcCardTag {
-    font-size: 12px;
-    line-height: 1.25;
-  }
+  .svcCardTag { font-family: var(--ff-ui); font-size: 11px; text-align: center; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
 
   .svcCardPrompt {
     opacity: 1;
