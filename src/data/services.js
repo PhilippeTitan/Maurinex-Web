@@ -140,7 +140,7 @@ export const SERVICES = [
       {
         name: 'Advanced',
         price: 'Advanced',
-        priceRange: '$2,500 – $4,500/mo',
+        priceRange: '$2.5k – $4.5k/mo',
         desc: 'Maurinex For Hire — Your dedicated, end-to-end media department.',
         inheritLabel: 'Everything in Standard',
         features: [
