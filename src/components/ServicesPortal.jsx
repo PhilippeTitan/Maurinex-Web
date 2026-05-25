@@ -116,7 +116,7 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
           {capPct >= 90 ? 'Limited — 1 spot available' : capPct >= 50 ? 'No upfront commitment' : 'Open — no waitlist'}
         </div>
       </div>
-      <div className="svcTierList" style={{overflowY:'auto',maxHeight:'360px'}}>
+      <div className="svcTierList">
         {inheritLabel && (
           <div className="svcTierInherit">
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">

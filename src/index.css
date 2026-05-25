@@ -2450,6 +2450,11 @@ strong { font-weight: 600; color: var(--gold); }
   padding: 0 0 8px; flex: 1;
   overflow-y: auto; max-height: 260px;
 }
+@media (min-width: 900px) {
+  .svcTierList {
+    max-height: none;
+  }
+}
 .svcTierList::-webkit-scrollbar { width: 3px; }
 .svcTierList::-webkit-scrollbar-track { background: transparent; }
 .svcTierList::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 0; }
