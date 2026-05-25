@@ -44,7 +44,7 @@ export const SERVICES = [
       {
         name: 'Full Platform',
         price: 'Premium',
-        priceRange: '$150/m',
+        priceRange: '$150/mo',
         desc: 'Your brand, Handled. Everything, Represented.',
         inheritLabel: 'Everything in Web + Identity',
         features: [
@@ -70,7 +70,7 @@ export const SERVICES = [
       {
         name: 'Starter Pack',
         price: 'Starter',
-        priceRange: '$150 – $225 / video',
+        priceRange: '$150 – $225',
         desc: 'Clean edit for straightforward content.',
         features: [
           'Output: 30s – 5m edits | Source Footage: 10–15m limits',
@@ -87,7 +87,7 @@ export const SERVICES = [
       {
         name: 'Premium Pack',
         price: 'Premium',
-        priceRange: '$2,400 / month',
+        priceRange: '$2,400/mo',
         desc: 'Full production for brand-facing content.',
         inheritLabel: 'Premium upgrades to all core editing features',
         features: [
@@ -112,7 +112,7 @@ export const SERVICES = [
       {
         name: 'Entry',
         price: 'Entry',
-        priceRange: '$65 / stream day',
+        priceRange: '$65/d',
         desc: 'Lightweight media operations for ongoing live presence.',
         features: [
           'Up to 2 streams/week',
@@ -125,7 +125,7 @@ export const SERVICES = [
       {
         name: 'Standard',
         price: 'Standard',
-        priceRange: '$1,200 / month',
+        priceRange: '$1,200/mo',
         desc: 'Full-service stream management, multi-platform execution, and short-form distribution.',
         inheritLabel: 'Everything in Entry',
         features: [
@@ -140,7 +140,7 @@ export const SERVICES = [
       {
         name: 'Advanced',
         price: 'Advanced',
-        priceRange: '$2,500 – $4,500 / month',
+        priceRange: '$2,500 – $4,500/mo',
         desc: 'Maurinex For Hire — Your dedicated, end-to-end media department.',
         inheritLabel: 'Everything in Standard',
         features: [
@@ -167,7 +167,7 @@ export const SERVICES = [
       {
         name: 'Solo Stream',
         price: 'Starter',
-        priceRange: '$50 / stream day',
+        priceRange: '$50/d',
         desc: 'One person, one setup, go live across all platforms.',
         features: [
           '1-3 streams/week',
@@ -182,7 +182,7 @@ export const SERVICES = [
       {
         name: 'Full Broadcast',
         price: 'Premium',
-        priceRange: '$75 / stream day',
+        priceRange: '$75/d',
         desc: 'Full show infrastructure for 2+ creators.',
         inheritLabel: 'Everything in Solo Stream',
         features: [
