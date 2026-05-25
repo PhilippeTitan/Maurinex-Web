@@ -89,7 +89,7 @@ export const SERVICES = [
         price: 'Premium',
         priceRange: '$450 – $750',
         desc: 'Full production for brand-facing content.',
-        inheritLabel: 'Premium upgrades to all core editing features',
+        inheritLabel: 'Everything in Starter Pack',
         features: [
           'Output: 10m – 30m edits | Source Footage: Uncapped limits',
           'Multi-cam synchronization with high-pacing retention cuts.',
@@ -138,7 +138,7 @@ export const SERVICES = [
       {
         name: 'Advanced',
         price: 'Advanced',
-        priceRange: 'Contact For Details',
+        priceRange: 'Contact for details',
         desc: 'Maurinex For Hire.',
         inheritLabel: 'Everything in Standard',
         features: [
@@ -165,7 +165,7 @@ export const SERVICES = [
       {
         name: 'Solo Stream',
         price: 'Starter',
-        priceRange: '$40/day',
+        priceRange: '$35 / stream day',
         desc: 'One person, one setup, go live across all platforms.',
         features: [
           '1-3 streams/week',
@@ -180,12 +180,12 @@ export const SERVICES = [
       {
         name: 'Full Broadcast',
         price: 'Premium',
-        priceRange: '$55/day',
+        priceRange: '$35 / stream day',
         desc: 'Full show infrastructure for 2+ creators.',
         inheritLabel: 'Everything in Solo Stream',
         features: [
           'Up to 4 streams/week',
-          '1 Month MaurAIR License/Integration',
+          '1 Month MaurAIR License/Integration (Free Trial)',
           'Branded PDF: Secure digital vault for credentials, keys, assets, and MaurAIR data.',
         ],
         highlight: true,
