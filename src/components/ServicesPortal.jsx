@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useT } from '../i18n';
 import { SERVICES } from '../data/services';
 import HudButton from './HudButton';
