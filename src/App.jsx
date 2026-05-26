@@ -12,26 +12,28 @@ import HudButton from './components/HudButton.jsx';
 // Lazy-loaded pages
 const HeroBackground = lazy(() => import('./components/HeroBackground.jsx'));
 const ServicesPortal = lazy(() => import('./components/ServicesPortal.jsx'));
-const WorkPage = lazy(() => import('./WorkPage'));
-const ContactPage = lazy(() => import('./ContactPage'));
-const PrivacyPage = lazy(() => import('./PrivacyPage'));
-const TermsPage = lazy(() => import('./TermsPage'));
-const MobileAboutPage = lazy(() => import('./MobileAboutPage'));
-const MobileServicesPage = lazy(() => import('./MobileServicesPage'));
-const MobileHowWorkPage = lazy(() => import('./MobileHowWorkPage'));
+const WorkPage = lazy(() => import('./WorkPage.jsx'));
+const ContactPage = lazy(() => import('./ContactPage.jsx'));
+const PrivacyPage = lazy(() => import('./PrivacyPage.jsx'));
+const TermsPage = lazy(() => import('./TermsPage.jsx'));
+const MobileAboutPage = lazy(() => import('./MobileAboutPage.jsx'));
+const MobileServicesPage = lazy(() => import('./MobileServicesPage.jsx'));
+const MobileHowWorkPage = lazy(() => import('./MobileHowWorkPage.jsx'));
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 );
 
 class RouteErrorBoundary extends Component {
-  state = { failed: false };
+  state = { failed: false, error: null };
 
-  static getDerivedStateFromError() {
-    return { failed: true };
+  static getDerivedStateFromError(error) {
+    return { failed: true, error };
   }
 
   componentDidCatch(error) {
     const message = String(error?.message || error || '');
+    console.error('Route Error:', error);
+    
     const chunkLoadFailed = /import|module|chunk|fetch|loading/i.test(message);
     if (chunkLoadFailed && !sessionStorage.getItem('mx-route-reload')) {
       sessionStorage.setItem('mx-route-reload', '1');
@@ -41,15 +43,26 @@ class RouteErrorBoundary extends Component {
 
   componentDidUpdate(prevProps) {
     if (prevProps.path !== this.props.path && this.state.failed) {
-      this.setState({ failed: false });
+      this.setState({ failed: false, error: null });
     }
   }
 
   render() {
     if (this.state.failed) {
+      // If it's a known non-critical error, we could ignore it, but for now let's just allow manual reload
       return (
         <div className="routeError">
-          <button type="button" onClick={() => window.location.reload()}>Reload</button>
+          <div className="routeErrorContent">
+            <button type="button" onClick={() => {
+              sessionStorage.removeItem('mx-route-reload');
+              window.location.reload();
+            }}>Reload</button>
+            {process.env.NODE_ENV === 'development' && this.state.error && (
+              <pre style={{ color: 'rgba(255,255,255,0.3)', fontSize: '9px', marginTop: '20px' }}>
+                {this.state.error.message}
+              </pre>
+            )}
+          </div>
         </div>
       );
     }
@@ -288,6 +301,9 @@ export const Navbar = ({ scrolled }) => {
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
   useEffect(() => {
+    // Clear the reload flag on mount so we can auto-reload again if a new chunk failure occurs
+    sessionStorage.removeItem('mx-route-reload');
+
     const onLocationChange = () => setPath(window.location.pathname);
     window.addEventListener('popstate', onLocationChange);
     return () => window.removeEventListener('popstate', onLocationChange);
@@ -324,19 +340,31 @@ function AppInner({ path, setPath }) {
   const [renderedPath, setRenderedPath] = useState(path);
   const [phase, setPhase] = useState('in');
   const isMobile = useIsMobile();
+  const timeoutRef = useRef(null);
+
   useEffect(() => {
     if (path === renderedPath) return;
+    
     if (isMobile) {
       setRenderedPath(path);
       setPhase('in');
       return;
     }
+    
     setPhase('out');
-    setTimeout(() => {
+    
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => {
       setRenderedPath(path);
       setPhase('in');
+      timeoutRef.current = null;
     }, 180);
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, [path, renderedPath, isMobile]);
+
   return (
     <>
       <div className={phase === 'out' ? 'routeFade routeFadeOut' : 'routeFade routeFadeIn'}>
