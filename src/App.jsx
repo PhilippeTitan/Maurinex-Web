@@ -349,6 +349,18 @@ function AppInner({ path, setPath }) {
   const [phase, setPhase] = useState('in');
   const isMobile = useIsMobile();
   const timeoutRef = useRef(null);
+  const [svcActive, setSvcActive] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setSvcActive(true);
+    const onClose = () => setSvcActive(false);
+    window.addEventListener('svcOverlayOpen', onOpen);
+    window.addEventListener('svcOverlayClose', onClose);
+    return () => {
+      window.removeEventListener('svcOverlayOpen', onOpen);
+      window.removeEventListener('svcOverlayClose', onClose);
+    };
+  }, []);
 
   useEffect(() => {
     if (path === renderedPath) return;
@@ -379,7 +391,7 @@ function AppInner({ path, setPath }) {
         <RouteView path={renderedPath} setPath={setPath} />
       </div>
       {isMobile && <MobileNav path={path} setPath={setPath} />}
-      {!isMobile && <FloatingLangSwitcher />}
+      {!isMobile && !svcActive && <FloatingLangSwitcher />}
     </>
   );
 }
@@ -475,7 +487,7 @@ function HomeView({ setPath }) {
   }, []);
   return (
     <div className="app">
-      <Navbar scrolled={scrolled} />
+      {!svcOverlayActive && <Navbar scrolled={scrolled} />}
       <div className={scrollFade ? 'scrollFadeOverlay scrollFadeOverlayShow' : 'scrollFadeOverlay'} />
 
       <main>
@@ -685,7 +697,7 @@ function HomeView({ setPath }) {
 
       <button
         type="button"
-        className={`scrollTopBtn ${showScrollTop ? 'scrollTopBtnShow' : ''} ${svcOverlayActive ? 'scrollTopBtnOverlay' : ''}`}
+        className={`scrollTopBtn ${(showScrollTop || svcOverlayActive) ? 'scrollTopBtnShow' : ''} ${svcOverlayActive ? 'scrollTopBtnOverlay' : ''}`}
         onClick={() => {
           if (svcOverlayActive) {
             try { window.dispatchEvent(new CustomEvent('svcOverlayRequestClose')); } catch { window.dispatchEvent(new Event('svcOverlayRequestClose')); }
