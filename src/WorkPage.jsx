@@ -14,7 +14,7 @@ const PROJECTS = [
     name: 'MaurAIR',
     type: 'Broadcast Automation',
     year: '2026',
-    badge: 'Launching May 20',
+    badge: 'OUT NOW',
     desc: 'Desktop app for automatic broadcast recording, renaming, and folder monitoring. Built for operators who need zero-friction capture pipelines.',
     stack: ['Electron', 'Node.js', 'Folder Watcher', 'Tray UI'],
     url: 'https://maurair.netlify.app',
