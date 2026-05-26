@@ -11,6 +11,27 @@ const ArrowRight = ({ size = 24 }) => (
   </svg>
 );
 
+function translateOr(t, key, fallback) {
+  const value = t(key);
+  return value === key ? fallback : value;
+}
+
+function getTierTranslationId(serviceId) {
+  return serviceId === 'media-management' ? 'media' : serviceId;
+}
+
+function getLocalizedTier(tier, serviceId, tierIndex, t) {
+  const svcKey = getTierTranslationId(serviceId);
+  const name = translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.name`, tier.name);
+  const desc = translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.desc`, tier.desc);
+  const inheritLabel = tier.inheritLabel
+    ? translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.inherit`, tier.inheritLabel)
+    : null;
+  const translatedFeatures = t(`svc.${svcKey}.tier${tierIndex + 1}.features`);
+  const features = Array.isArray(translatedFeatures) ? translatedFeatures : tier.features;
+  return { ...tier, name, desc, inheritLabel, features };
+}
+
 const TierCheckSilver = () => (
   <svg viewBox="0 0 10 10" width="14" height="14" className="svcTierCheck" aria-hidden="true">
     <rect x="1.5" y="1.5" width="7" height="7" rx="1" fill="none" stroke="rgba(180,190,220,0.4)" strokeWidth="1.2" />
@@ -52,7 +73,7 @@ function MobileTierCard({ tier, serviceId, tierIndex, t }) {
           <div className="svcTierPlateContent">
             <div className="svcTierId">{t('ui.tier')} 0{tierIndex + 1}</div>
             <span className="svcTierBadge" style={{ visibility: isPremium ? 'visible' : 'hidden' }}>
-              {tier.phoenix ? 'Full Platform' : t('svc.badge.premium')}
+              {tier.phoenix ? t('svc.badge.fullPlatform') : t('svc.badge.premium')}
             </span>
             <div className="svcTierPrice">{tier.priceRange}</div>
             <h3 className="svcTierName">{tier.name}</h3>
@@ -63,7 +84,7 @@ function MobileTierCard({ tier, serviceId, tierIndex, t }) {
 
       <div className="svcTierActions">
         <details className="svcTierDetails">
-          <summary><span>{tier.features.length} includes</span><ArrowRight size={13} /></summary>
+          <summary><span>{tier.features.length} {t('svc.tier.includes')}</span><ArrowRight size={13} /></summary>
           <div className="svcTierFeatureWrap">
             {inheritLabel && <div className="svcTierInherit">{inheritLabel}</div>}
             <ul className="svcTierFeatures">
@@ -105,6 +126,7 @@ export default function MobileServicesPage({ setPath }) {
     video:  { title: t('svc.video.title'),  tagline: t('svc.video.tagline') },
     stream: { title: t('svc.stream.title'), tagline: t('svc.stream.tagline') },
     tech:   { title: t('svc.tech.title'),   tagline: t('svc.tech.tagline') },
+    'media-management': { title: t('svc.media.title'), tagline: t('svc.media.tagline') },
   };
 
   return (
@@ -114,7 +136,7 @@ export default function MobileServicesPage({ setPath }) {
         <div className="svcHeader mobileServicesHeader">
           <div className="sectionKicker">{t('svc.kicker')}</div>
           <h1 className="sectionTitle">
-            {active ? (active.id === 'media-management' ? 'MAURINEX MEDIA SETUP' : (SVC_I18N[active.id]?.title || active.title)) : t('svc.title')}
+            {active ? (SVC_I18N[active.id]?.title || active.title) : t('svc.title')}
           </h1>
         </div>
 
@@ -144,7 +166,7 @@ export default function MobileServicesPage({ setPath }) {
                             <span className="svcCardTitleMain">
                               <MetallicWordmark size="nav" />
                             </span>
-                            <span className="svcCardTitleSub">MEDIA SETUP</span>
+                            <span className="svcCardTitleSub">{SVC_I18N[svc.id]?.title || svc.title}</span>
                           </>
                         ) : (
                           SVC_I18N[svc.id]?.title || svc.title
@@ -158,7 +180,7 @@ export default function MobileServicesPage({ setPath }) {
                 <div className="svcCardPrompt">{t('svc.tap')} <ArrowRight size={14} /></div>
                 <div className="svcCardTierBar" aria-hidden="true">
                   <span className="svcCardTierCount">{svc.tiers.length}</span>
-                  <span className="svcCardTierLabel">{svc.tiers.length === 1 ? 'TIER' : 'TIERS'}</span>
+                  <span className="svcCardTierLabel">{t(svc.tiers.length === 1 ? 'svc.tier.label.single' : 'svc.tier.label.multiple')}</span>
                 </div>
                 <div className="svcCardGlow" />
               </button>
@@ -167,12 +189,13 @@ export default function MobileServicesPage({ setPath }) {
         )}
 
         {active && (
-          <section className="mobileServicesTiers" aria-label={active.id === 'media-management' ? 'MAURINEX MEDIA SETUP' : (SVC_I18N[active.id]?.title || active.title)}>
+          <section className="mobileServicesTiers" aria-label={SVC_I18N[active.id]?.title || active.title}>
             <button type="button" className="svcBackBtn svcBackBtnInline" onClick={goBack}>{t('svc.back')}</button>
             <div className="svcTierGrid svcTierGridMobile">
-              {active.tiers.map((tier, i) => (
-                <MobileTierCard key={tier.name} tier={tier} serviceId={active.id} tierIndex={i} t={t} />
-              ))}
+              {active.tiers.map((tier, i) => {
+                const localizedTier = getLocalizedTier(tier, active.id, i, t);
+                return <MobileTierCard key={`${localizedTier.name}-${i}`} tier={localizedTier} serviceId={active.id} tierIndex={i} t={t} />;
+              })}
             </div>
           </section>
         )}

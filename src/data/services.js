@@ -170,7 +170,6 @@ export const SERVICES = [
         priceRange: '$50/d',
         desc: 'One person, one setup, go live across all platforms.',
         features: [
-          '1-3 streams/week',
           'Remote live supervision',
           'Gear assessment and setup evaluation',
           'OBS/Wirecast installation and configuration',

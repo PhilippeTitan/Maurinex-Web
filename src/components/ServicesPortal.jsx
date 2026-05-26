@@ -50,6 +50,27 @@ function LazySvcCardImg({ image }) {
   return <div className="svcCardImg mxSkeleton" ref={ref} />;
 }
 
+function translateOr(t, key, fallback) {
+  const value = t(key);
+  return value === key ? fallback : value;
+}
+
+function getTierTranslationId(serviceId) {
+  return serviceId === 'media-management' ? 'media' : serviceId;
+}
+
+function getLocalizedTier(tier, serviceId, tierIndex, t) {
+  const svcKey = getTierTranslationId(serviceId);
+  const name = translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.name`, tier.name);
+  const desc = translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.desc`, tier.desc);
+  const inheritLabel = tier.inheritLabel
+    ? translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.inherit`, tier.inheritLabel)
+    : null;
+  const translatedFeatures = t(`svc.${svcKey}.tier${tierIndex + 1}.features`);
+  const features = Array.isArray(translatedFeatures) ? translatedFeatures : tier.features;
+  return { ...tier, name, desc, inheritLabel, features };
+}
+
 // Capacity data per-tier-index (0-based)
 const TIER_CAP = [
   { pct: 40, dots: 5, filled: 2 },
@@ -125,7 +146,7 @@ function TierCard({ tier, serviceId, capPct, capDots, capDotsFilled, tierIndex, 
             {inheritLabel}
           </div>
         )}
-        <div className="svcTierListLabel">{inheritLabel ? 'Also includes' : "What's included"}</div>
+        <div className="svcTierListLabel">{inheritLabel ? t('svc.tier.listLabel.alsoIncludes') : t('svc.tier.listLabel.default')}</div>
         <ul className="svcTierItems">
           {tier.features.map((f, fi) => (
             <li key={fi}>
@@ -284,7 +305,7 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
             <div className="fcard-notch-border" />
             <div className="svcTierPlateContent svcTierPremium">
               <div className="svcTierID">{t('ui.tier')} 0{tierIndex + 1}</div>
-              <span className="svcTierBadge">⬡ Full Platform</span>
+              <span className="svcTierBadge">{t('svc.badge.fullPlatform')}</span>
               <div className="svcTierPriceFrom">{t('ui.startingAt')}</div>
               <div className="svcTierPriceVal">{tier.priceRange}</div>
               <div className="svcTierName">{tier.name}</div>
@@ -321,7 +342,9 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
               {tier.inheritLabel}
             </div>
           )}
-          <div className="fcard-list-label">Also includes</div>
+          <div className="fcard-list-label">
+            {tier.inheritLabel ? t('svc.tier.listLabel.alsoIncludes') : t('svc.tier.listLabel.default')}
+          </div>
           <ul className="fcard-feat-items">
             {tier.features.map((f, fi) => (
               <li key={fi}>
@@ -332,7 +355,7 @@ function PhoenixTierCard({ tier, serviceId, tierIndex, t }) {
           </ul>
         </div>
       </div>
-      <div className="fcard-rank-tag">Premium</div>
+      <div className="fcard-rank-tag">{t('svc.badge.premium')}</div>
     </div>
   );
 }
@@ -347,8 +370,9 @@ function TierCarousel({ tiers, serviceId, t }) {
           {looped.map((tier, i) => {
             const idx = i % tiers.length;
             const cap = TIER_CAP[idx] || TIER_CAP[0];
-            if (tier.phoenix) return <PhoenixTierCard key={`${tier.name}-${i}`} tier={tier} serviceId={serviceId} t={t} tierIndex={idx} />;
-            return <TierCard key={`${tier.name}-${i}`} tier={tier} serviceId={serviceId} t={t} tierIndex={idx} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />;
+            const localizedTier = getLocalizedTier(tier, serviceId, idx, t);
+            if (tier.phoenix) return <PhoenixTierCard key={`${localizedTier.name}-${i}`} tier={localizedTier} serviceId={serviceId} t={t} tierIndex={idx} />;
+            return <TierCard key={`${localizedTier.name}-${i}`} tier={localizedTier} serviceId={serviceId} t={t} tierIndex={idx} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />;
           })}
         </div>
       </div>
@@ -358,7 +382,8 @@ function TierCarousel({ tiers, serviceId, t }) {
     <div className="svcTierGrid">
       {tiers.map((tier, i) => {
         const cap = TIER_CAP[i] || TIER_CAP[0];
-        return <TierCard key={tier.name} tier={tier} serviceId={serviceId} t={t} tierIndex={i} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />;
+        const localizedTier = getLocalizedTier(tier, serviceId, i, t);
+        return <TierCard key={`${localizedTier.name}-${i}`} tier={localizedTier} serviceId={serviceId} t={t} tierIndex={i} capPct={cap.pct} capDots={cap.dots} capDotsFilled={cap.filled} />;
       })}
     </div>
   );
@@ -375,6 +400,7 @@ export default function ServicesPortal() {
     video:  { title: t('svc.video.title'),  tagline: t('svc.video.tagline') },
     stream: { title: t('svc.stream.title'), tagline: t('svc.stream.tagline') },
     tech:   { title: t('svc.tech.title'),   tagline: t('svc.tech.tagline') },
+    'media-management': { title: t('svc.media.title'), tagline: t('svc.media.tagline') },
   };
 
   const active = SERVICES.find(s => s.id === activeId);
@@ -486,7 +512,7 @@ export default function ServicesPortal() {
                                 <span className="svcCardTitleMain">
                                   <MetallicWordmark size="nav" />
                                 </span>
-                                <span className="svcCardTitleSub">MEDIA SETUP</span>
+                                <span className="svcCardTitleSub">{SVC_I18N[svc.id]?.title || svc.title}</span>
                               </>
                             ) : (
                               SVC_I18N[svc.id]?.title || svc.title
@@ -500,7 +526,7 @@ export default function ServicesPortal() {
                     <div className="svcCardPrompt">{t('svc.tap')} <ArrowRight size={14} /></div>
                     <div className="svcCardTierBar" aria-hidden="true">
                       <span className="svcCardTierCount">{svc.tiers.length}</span>
-                      <span className="svcCardTierLabel">{svc.tiers.length === 1 ? 'TIER' : 'TIERS'}</span>
+                      <span className="svcCardTierLabel">{t(svc.tiers.length === 1 ? 'svc.tier.label.single' : 'svc.tier.label.multiple')}</span>
                     </div>
                     <div className="svcCardGlow" />
                   </button>
