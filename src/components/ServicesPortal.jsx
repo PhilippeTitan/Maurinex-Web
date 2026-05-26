@@ -415,26 +415,42 @@ export default function ServicesPortal() {
     }, 180);
   };
 
-  const goBack = useCallback(() => {
-    if (!activeId) return;
-    window.history.replaceState({}, '', '/');
+  const goBack = useCallback((fromEvent = false) => {
+    if (!activeId || transitioning) return;
+    
+    // Only modify history if we're internally closing, not responding to navigation
+    if (!fromEvent) {
+      window.history.replaceState({}, '', '/');
+    }
+    
     setTransitioning(true);
+    
     setTimeout(() => {
       setActiveId(null);
       setTransitioning(false);
-      try { window.dispatchEvent(new CustomEvent('svcOverlayClose')); } catch { window.dispatchEvent(new Event('svcOverlayClose')); }
+      
+      if (!fromEvent) {
+        try { 
+          window.dispatchEvent(new CustomEvent('svcOverlayClose')); 
+        } catch { 
+          window.dispatchEvent(new Event('svcOverlayClose')); 
+        }
+      }
     }, 180);
-  }, [activeId]);
+  }, [activeId, transitioning]);
 
   useEffect(() => {
-    const onRequestClose = () => goBack();
+    const onRequestClose = () => goBack(false);
+    const onExternalClose = () => goBack(true);
+    
     window.addEventListener('svcOverlayRequestClose', onRequestClose);
-    window.addEventListener('svcOverlayClose', onRequestClose);
-    window.addEventListener('popstate', onRequestClose);
+    window.addEventListener('svcOverlayClose', onExternalClose);
+    window.addEventListener('popstate', onExternalClose);
+    
     return () => {
       window.removeEventListener('svcOverlayRequestClose', onRequestClose);
-      window.removeEventListener('svcOverlayClose', onRequestClose);
-      window.removeEventListener('popstate', onRequestClose);
+      window.removeEventListener('svcOverlayClose', onExternalClose);
+      window.removeEventListener('popstate', onExternalClose);
     };
   }, [goBack]);
 

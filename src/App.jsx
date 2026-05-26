@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { LangProvider, useLang, useT } from './i18n';
 
 // Components
-import MobileNav from './components/MobileNav';
+import MobileNav from './components/MobileNav.jsx';
 import MetallicWordmark from './components/MetallicWordmark.jsx';
 import HudButton from './components/HudButton.jsx';
 
