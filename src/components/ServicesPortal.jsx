@@ -411,56 +411,15 @@ export default function ServicesPortal() {
     setTimeout(() => {
       setActiveId(id);
       setTransitioning(false);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const view = tierViewRef.current;
-        const navbar = document.querySelector('.navbar');
-        const navHeight = navbar ? navbar.offsetHeight : 0;
-        document.documentElement.style.setProperty('--nav-h', `${navHeight}px`);
-        if (!view) return;
-        const tierCards = view.querySelector('.svcTierCarouselWrap') || view.querySelector('.svcTierGrid');
-        const target = tierCards || view;
-        const rect = target.getBoundingClientRect();
-        const elTop = rect.top + window.scrollY;
-        const elHeight = rect.height;
-        const availH = window.innerHeight - navHeight;
-        const targetScrollY = elTop + elHeight / 2 - navHeight - availH / 2;
-        const finalScrollY = Math.max(0, targetScrollY);
-        window.scrollTo({ top: finalScrollY, behavior: 'smooth' });
-        setTimeout(() => {
-          document.body.style.overflow = 'hidden';
-          document.body.style.position = 'fixed';
-          document.body.style.top = `-${finalScrollY}px`;
-          document.body.style.width = '100%';
-        }, 650);
-      }));
     }, 180);
   };
 
   const goBack = () => {
     window.history.replaceState({}, '', '/');
-    const lockedScrollY = parseInt(document.body.style.top || '0') * -1;
-    document.body.style.overflow = '';
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
     setTransitioning(true);
     setTimeout(() => {
       setActiveId(null);
       setTransitioning(false);
-      setTimeout(() => {
-        const el = document.querySelector('.svcCarousel');
-        if (!el) return;
-        const navbar = document.querySelector('.navbar');
-        const navHeight = navbar ? navbar.offsetHeight : 0;
-        const rect = el.getBoundingClientRect();
-        const elTop = rect.top + window.scrollY;
-        const elHeight = rect.height;
-        const viewHeight = window.innerHeight;
-        const availH = viewHeight - navHeight;
-        const targetScrollY = elTop + elHeight / 2 - navHeight - availH / 2;
-        window.scrollTo({ top: Math.max(0, targetScrollY), behavior: 'smooth' });
-      }, 50);
     }, 180);
   };
 
@@ -484,60 +443,61 @@ export default function ServicesPortal() {
             ) : t('svc.title')}
           </h2>
         </div>
-        <div className={`svcBody ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`}>
-          {!activeId && (
-            <div className="svcCarousel">
-              <div className="svcTrack">
-                {[...SERVICES, ...SERVICES].map((svc, idx) => (
-                  <button key={`${svc.id}-${idx}`} onClick={() => selectService(svc.id)} className={`svcCard ${svc.id === 'media-management' ? 'svcCardMediaManagement phoenix' : ''}`}>
-                    <div className="svcCardInner" aria-hidden="true" />
-                    {svc.id === 'media-management' && (
-                      <>
-                        <div className="fcard-fire-laser" style={{ opacity: 0.8, zIndex: 0 }} />
-                        <div className="svcCardFlames" aria-hidden="true" />
-                      </>
-                    )}
-                    <div className="svcCardHead">
-                      <div className="svcCardChainHole" aria-hidden="true" />
-                      <div className="svcCardPlate">
-                        <div className="svcCardScanLines" aria-hidden="true" />
-                        <div className="svcCardShine" aria-hidden="true" />
-                        <div className="svcCardNotchFill" aria-hidden="true" />
-                        <div className="svcCardNotchBorder" aria-hidden="true" />
-                        <div className="svcCardPlateContent">
-                          <div className="svcCardID">SVC — 0{idx % SERVICES.length + 1}</div>
-                          <h3 className={`svcCardTitle ${svc.id === 'media-management' ? 'svcCardTitleSplit' : ''}`}>
-                            {svc.id === 'media-management' ? (
-                              <>
-                                <span className="svcCardTitleMain">
-                                  <MetallicWordmark size="nav" />
-                                </span>
-                                <span className="svcCardTitleSub">{SVC_I18N[svc.id]?.title || svc.title}</span>
-                              </>
-                            ) : (
-                              SVC_I18N[svc.id]?.title || svc.title
-                            )}
-                          </h3>
-                          <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
-                        </div>
+        <div className={`svcBody ${transitioning ? 'svcFadeOut' : 'svcFadeIn'} ${activeId ? 'svcOverlayActive' : ''}`}>
+          <div className="svcCarousel">
+            <div className="svcTrack">
+              {[...SERVICES, ...SERVICES].map((svc, idx) => (
+                <button key={`${svc.id}-${idx}`} onClick={() => selectService(svc.id)} className={`svcCard ${svc.id === 'media-management' ? 'svcCardMediaManagement phoenix' : ''}`}>
+                  <div className="svcCardInner" aria-hidden="true" />
+                  {svc.id === 'media-management' && (
+                    <>
+                      <div className="fcard-fire-laser" style={{ opacity: 0.8, zIndex: 0 }} />
+                      <div className="svcCardFlames" aria-hidden="true" />
+                    </>
+                  )}
+                  <div className="svcCardHead">
+                    <div className="svcCardChainHole" aria-hidden="true" />
+                    <div className="svcCardPlate">
+                      <div className="svcCardScanLines" aria-hidden="true" />
+                      <div className="svcCardShine" aria-hidden="true" />
+                      <div className="svcCardNotchFill" aria-hidden="true" />
+                      <div className="svcCardNotchBorder" aria-hidden="true" />
+                      <div className="svcCardPlateContent">
+                        <div className="svcCardID">SVC — 0{idx % SERVICES.length + 1}</div>
+                        <h3 className={`svcCardTitle ${svc.id === 'media-management' ? 'svcCardTitleSplit' : ''}`}>
+                          {svc.id === 'media-management' ? (
+                            <>
+                              <span className="svcCardTitleMain">
+                                <MetallicWordmark size="nav" />
+                              </span>
+                              <span className="svcCardTitleSub">{SVC_I18N[svc.id]?.title || svc.title}</span>
+                            </>
+                          ) : (
+                            SVC_I18N[svc.id]?.title || svc.title
+                          )}
+                        </h3>
+                        <p className="svcCardTag">{SVC_I18N[svc.id]?.tagline || svc.tagline}</p>
                       </div>
                     </div>
-                    <LazySvcCardImg image={svc.image} />
-                    <div className="svcCardPrompt">{t('svc.tap')} <ArrowRight size={14} /></div>
-                    <div className="svcCardTierBar" aria-hidden="true">
-                      <span className="svcCardTierCount">{svc.tiers.length}</span>
-                      <span className="svcCardTierLabel">{t(svc.tiers.length === 1 ? 'svc.tier.label.single' : 'svc.tier.label.multiple')}</span>
-                    </div>
-                    <div className="svcCardGlow" />
-                  </button>
-                ))}
-              </div>
+                  </div>
+                  <LazySvcCardImg image={svc.image} />
+                  <div className="svcCardPrompt">{t('svc.tap')} <ArrowRight size={14} /></div>
+                  <div className="svcCardTierBar" aria-hidden="true">
+                    <span className="svcCardTierCount">{svc.tiers.length}</span>
+                    <span className="svcCardTierLabel">{t(svc.tiers.length === 1 ? 'svc.tier.label.single' : 'svc.tier.label.multiple')}</span>
+                  </div>
+                  <div className="svcCardGlow" />
+                </button>
+              ))}
             </div>
-          )}
+          </div>
+
           {activeId && active && (
-            <div className="svcTierView" ref={tierViewRef}>
-              <button className={active.tiers.length <= 2 ? 'svcBackBtn svcBackBtnInline' : 'svcBackBtn'} onClick={goBack} type="button" aria-label="Back to services">{t('svc.back')}</button>
-              <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} />
+            <div className={`svcTierOverlay ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`} ref={tierViewRef}>
+              <div className="svcTierOverlayPanel">
+                <button className="svcBackBtn svcBackBtnPage" onClick={goBack} type="button" aria-label="Back to services">{t('svc.back')}</button>
+                <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} />
+              </div>
             </div>
           )}
         </div>
