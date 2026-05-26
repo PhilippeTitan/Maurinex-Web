@@ -54,7 +54,20 @@ export default function ContactPage({ setPath }) {
     e.preventDefault();
     const subjectParts = ['Maurinex — New inquiry', serviceLabels[fields.service] ? `(${serviceLabels[fields.service]})` : ''].filter(Boolean);
     const body = [`Name: ${fields.name || ''}`, `Email: ${fields.email || ''}`, `Phone: ${fields.phone || ''}`, `Service: ${serviceLabels[fields.service] || ''}`, '', 'Message:', fields.message || ''].join('\n');
-    window.location.href = `mailto:maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
+    
+    // On desktop, window.location.href can be silent if no mail client is set.
+    // Try window.open first, it's generally more reliable across different desktop browsers.
+    const mailWindow = window.open(mailto, '_self');
+    
+    // Fallback: if after 500ms the window hasn't lost focus, the mail client might not have opened.
+    // We don't want to alert every time, but we can log or provide a visual hint.
+    setTimeout(() => {
+      if (document.hasFocus()) {
+        console.warn('Mail client failed to open. Ensure a default mail app is configured.');
+        // Optional: show a small toast or change button text
+      }
+    }, 500);
   };
 
   const handleWhatsApp = () => {
