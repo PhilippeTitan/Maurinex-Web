@@ -415,7 +415,8 @@ export default function ServicesPortal() {
     }, 180);
   };
 
-  const goBack = () => {
+  const goBack = useCallback(() => {
+    if (!activeId) return;
     window.history.replaceState({}, '', '/');
     setTransitioning(true);
     setTimeout(() => {
@@ -423,13 +424,19 @@ export default function ServicesPortal() {
       setTransitioning(false);
       try { window.dispatchEvent(new CustomEvent('svcOverlayClose')); } catch { window.dispatchEvent(new Event('svcOverlayClose')); }
     }, 180);
-  };
+  }, [activeId]);
 
   useEffect(() => {
     const onRequestClose = () => goBack();
     window.addEventListener('svcOverlayRequestClose', onRequestClose);
-    return () => window.removeEventListener('svcOverlayRequestClose', onRequestClose);
-  }, []);
+    window.addEventListener('svcOverlayClose', onRequestClose);
+    window.addEventListener('popstate', onRequestClose);
+    return () => {
+      window.removeEventListener('svcOverlayRequestClose', onRequestClose);
+      window.removeEventListener('svcOverlayClose', onRequestClose);
+      window.removeEventListener('popstate', onRequestClose);
+    };
+  }, [goBack]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
