@@ -2469,12 +2469,7 @@ strong { font-weight: 600; color: var(--gold); }
 /* ─── FEATURES ZONE ─── */
 .svcTierList {
   padding: 0 0 8px; flex: 1;
-  overflow-y: auto; max-height: 260px;
-}
-@media (min-width: 900px) {
-  .svcTierList {
-    max-height: none;
-  }
+  overflow-y: auto; max-height: 320px;
 }
 .svcTierList::-webkit-scrollbar { width: 3px; }
 .svcTierList::-webkit-scrollbar-track { background: transparent; }
