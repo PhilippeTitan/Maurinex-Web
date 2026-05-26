@@ -411,6 +411,7 @@ export default function ServicesPortal() {
     setTimeout(() => {
       setActiveId(id);
       setTransitioning(false);
+      try { window.dispatchEvent(new CustomEvent('svcOverlayOpen', { detail: { id } })); } catch { window.dispatchEvent(new Event('svcOverlayOpen')); }
     }, 180);
   };
 
@@ -420,8 +421,15 @@ export default function ServicesPortal() {
     setTimeout(() => {
       setActiveId(null);
       setTransitioning(false);
+      try { window.dispatchEvent(new CustomEvent('svcOverlayClose')); } catch { window.dispatchEvent(new Event('svcOverlayClose')); }
     }, 180);
   };
+
+  useEffect(() => {
+    const onRequestClose = () => goBack();
+    window.addEventListener('svcOverlayRequestClose', onRequestClose);
+    return () => window.removeEventListener('svcOverlayRequestClose', onRequestClose);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -495,9 +503,8 @@ export default function ServicesPortal() {
           {activeId && active && (
             <div className={`svcTierOverlay ${transitioning ? 'svcFadeOut' : 'svcFadeIn'}`} ref={tierViewRef}>
               <div className="svcTierOverlayPanel">
-                <button className="svcBackBtn svcBackBtnPage" onClick={goBack} type="button" aria-label="Back to services">{t('svc.back')}</button>
-                <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} />
-              </div>
+                  <TierCarousel tiers={active.tiers} serviceId={activeId} t={t} />
+                </div>
             </div>
           )}
         </div>

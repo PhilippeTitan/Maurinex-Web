@@ -1424,6 +1424,7 @@ strong { font-weight: 600; color: var(--gold); }
   padding: calc(var(--nav-h, 60px) + 16px) 16px 24px;
   overflow-y: auto;
   background: rgba(5, 5, 5, 0.95);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -1438,6 +1439,7 @@ strong { font-weight: 600; color: var(--gold); }
 .svcBody.svcOverlayActive .svcCarousel {
   filter: blur(1px) brightness(0.8);
   pointer-events: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -3400,6 +3402,11 @@ strong { font-weight: 600; color: var(--gold); }
   transform: translateY(-2px) scale(1.02);
 }
 .scrollTopBtn svg { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45)); }
+
+.scrollTopBtnOverlay {
+  border-color: rgba(255,120,0,0.4);
+  background: linear-gradient(180deg, rgba(255,120,0,0.14), rgba(20,12,10,0.9));
+}
 
 /* ─── SELECTION ──────────────────────────────────────────────────────────────── */
 ::selection { background: var(--gold-faint); color: var(--white); }

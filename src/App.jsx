@@ -356,6 +356,7 @@ function HomeView({ setPath }) {
   const isMobile = useIsMobile();
   const [renderBelowFold, setRenderBelowFold] = useState(() => !isMobile);
   const t = useT();
+  const [svcOverlayActive, setSvcOverlayActive] = useState(false);
 
   useEffect(() => {
     if (!isMobile) {
@@ -386,6 +387,10 @@ function HomeView({ setPath }) {
     let lastHeroScroll = 0;
 
     const updateScrollState = () => {
+      const onSvcOpen = () => setSvcOverlayActive(true);
+      const onSvcClose = () => setSvcOverlayActive(false);
+      window.addEventListener('svcOverlayOpen', onSvcOpen);
+      window.addEventListener('svcOverlayClose', onSvcClose);
       raf = 0;
       const sy = window.scrollY;
       const nextScrolled = sy > 40;
@@ -415,6 +420,8 @@ function HomeView({ setPath }) {
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('svcOverlayOpen', onSvcOpen);
+      window.removeEventListener('svcOverlayClose', onSvcClose);
     };
   }, []);
   useEffect(() => {
@@ -635,8 +642,23 @@ function HomeView({ setPath }) {
         <div className="footerBottom"><div className="footerLine" /><div className="footerCopy">{t('footer.copy')}</div></div>
       </footer>
 
-      <button type="button" className={`scrollTopBtn ${showScrollTop ? 'scrollTopBtnShow' : ''}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Scroll to top">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5l-7 7m7-7l7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <button
+        type="button"
+        className={`scrollTopBtn ${showScrollTop ? 'scrollTopBtnShow' : ''} ${svcOverlayActive ? 'scrollTopBtnOverlay' : ''}`}
+        onClick={() => {
+          if (svcOverlayActive) {
+            try { window.dispatchEvent(new CustomEvent('svcOverlayRequestClose')); } catch { window.dispatchEvent(new Event('svcOverlayRequestClose')); }
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
+        aria-label={svcOverlayActive ? 'Close service details' : 'Scroll to top'}
+      >
+        {svcOverlayActive ? (
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        ) : (
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5l-7 7m7-7l7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        )}
       </button>
       </>
       )}
