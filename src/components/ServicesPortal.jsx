@@ -455,6 +455,15 @@ export default function ServicesPortal() {
   }, [goBack]);
 
   useEffect(() => {
+    if (!activeId) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeId]);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const svc = params.get('svc');
     if (svc && !activeId && SERVICES.some(s => s.id === svc)) selectService(svc);
