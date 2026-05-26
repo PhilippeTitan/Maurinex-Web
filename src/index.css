@@ -1639,30 +1639,9 @@ strong { font-weight: 600; color: var(--gold); }
   width: 100%;
   position: relative;
   overflow: hidden;
-  min-height: 180px;
   border-bottom: 1px solid rgba(212, 168, 67, 0.15);
   background: linear-gradient(160deg, #1a1508 0%, #1e1a09 18%, #2a210d 32%, #1c1708 50%, #241e0a 65%, #1a1508 82%, #201b09 100%);
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
-}
-
-.svcCardPlateContent {
-  position: relative;
-  z-index: 6;
-  padding: 16px 20px 20px;
-  min-height: 140px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-.svcCardTitle,
-.svcCardTitleSub,
-.svcCardTag {
-  word-break: break-word;
-}
-
-.svcCardTag {
-  min-height: 36px;
 }
 
 /* scan lines texture */
@@ -1776,13 +1755,10 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .svcCardMediaManagement .svcCardTag {
-  font-family: var(--ff-ui);
-  font-size: 14px;
-  font-weight: 500;
-  text-align: center;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255,190,140,0.95);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 5px;
 }
 
 .svcCardMediaManagement .svcCardTitleMain {
@@ -2041,13 +2017,11 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .svcCardTag {
-  font-family: var(--ff-ui);
-  font-size: 14px;
-  font-weight: 500;
-  text-align: center;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--ff-serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: rgba(200, 169, 58, 0.75);
 }
 
 /* ── PHOTO — fills remaining space below the plate ── */
@@ -2469,7 +2443,7 @@ strong { font-weight: 600; color: var(--gold); }
 /* ─── FEATURES ZONE ─── */
 .svcTierList {
   padding: 0 0 8px; flex: 1;
-  overflow-y: auto; max-height: 320px;
+  overflow-y: auto; max-height: 260px;
 }
 .svcTierList::-webkit-scrollbar { width: 3px; }
 .svcTierList::-webkit-scrollbar-track { background: transparent; }
