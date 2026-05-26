@@ -54,12 +54,12 @@ export default function ContactPage({ setPath }) {
     e.preventDefault();
     const subjectParts = ['Maurinex — New inquiry', serviceLabels[fields.service] ? `(${serviceLabels[fields.service]})` : ''].filter(Boolean);
     const body = [`Name: ${fields.name || ''}`, `Email: ${fields.email || ''}`, `Phone: ${fields.phone || ''}`, `Service: ${serviceLabels[fields.service] || ''}`, '', 'Message:', fields.message || ''].join('\n');
-    window.location.href = `mailto:Maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
   };
 
   const handleWhatsApp = () => {
     const parts = [`Hi, I'm ${fields.name || 'a potential client'}.`, fields.email ? `Email: ${fields.email}.` : '', fields.phone ? `Phone: ${fields.phone}.` : '', fields.service ? `I'm interested in: ${serviceLabels[fields.service] || fields.service}.` : '', fields.message ? `Here's what I need:\n${fields.message}` : ''].filter(Boolean).join('\n');
-    window.open(`https://wa.me/50646056792?text=${encodeURIComponent(parts)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/50946056792?text=${encodeURIComponent(parts)}`, '_blank', 'noopener');
   };
 
   const SOCIALS = [
@@ -95,11 +95,17 @@ export default function ContactPage({ setPath }) {
                </div>
                
                <div className="ctaSocialRow">
-                  <a href="https://wa.me/50646056792" className="ctaSocialCard" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); handleWhatsApp(); }}>
+                  <a href="https://wa.me/50946056792" className="ctaSocialCard" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); handleWhatsApp(); }}>
                     <span className="ctaSocialIcon"><WhatsApp size={20} /></span>
                     <span className="ctaSocialName">WhatsApp</span>
                   </a>
-                  <a href="#" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
+                  <a href="mailto:maurinexus.contact@gmail.com" className="ctaSocialCard" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); handleEmail(e); }}>
+                    <span className="ctaSocialIcon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </span>
+                    <span className="ctaSocialName">Email</span>
+                  </a>
+                  <a href="https://www.instagram.com/maurinexofficial/" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
                     <span className="ctaSocialIcon"><Instagram size={20} /></span>
                     <span className="ctaSocialName">Instagram</span>
                   </a>
