@@ -249,6 +249,14 @@ export const Navbar = ({ scrolled }) => {
   };
   const handleNav = (e, sectionId) => {
     e.preventDefault();
+    
+    // Close any open overlays when navigating
+    try {
+      window.dispatchEvent(new CustomEvent('svcOverlayClose'));
+    } catch {
+      window.dispatchEvent(new Event('svcOverlayClose'));
+    }
+
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
       window.dispatchEvent(new PopStateEvent('popstate'));

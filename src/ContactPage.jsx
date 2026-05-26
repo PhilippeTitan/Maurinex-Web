@@ -53,6 +53,19 @@ export default function ContactPage({ setPath }) {
   const [emailMenuOpen, setEmailMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const emailMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!emailMenuOpen) return;
+    const handleClickOutside = (e) => {
+      if (emailMenuRef.current && !emailMenuRef.current.contains(e.target)) {
+        setEmailMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [emailMenuOpen]);
+
   const handleEmail = (e) => {
     e.preventDefault();
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -61,7 +74,7 @@ export default function ContactPage({ setPath }) {
       const body = [`Name: ${fields.name || ''}`, `Email: ${fields.email || ''}`, `Phone: ${fields.phone || ''}`, `Service: ${serviceLabels[fields.service] || ''}`, '', 'Message:', fields.message || ''].join('\n');
       window.location.href = `mailto:maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
     } else {
-      setEmailMenuOpen(true);
+      setEmailMenuOpen(!emailMenuOpen);
     }
   };
 
@@ -142,7 +155,7 @@ export default function ContactPage({ setPath }) {
                     <span className="ctaSocialName">Email</span>
 
                     {emailMenuOpen && (
-                      <div className="ctaEmailMenu" onClick={(e) => e.stopPropagation()}>
+                      <div className="ctaEmailMenu" ref={emailMenuRef} onClick={(e) => e.stopPropagation()}>
                         <button className="ctaEmailMenuOption" onClick={() => openWebmail('gmail')}>Gmail</button>
                         <button className="ctaEmailMenuOption" onClick={() => openWebmail('outlook')}>Outlook</button>
                         <button className="ctaEmailMenuOption" onClick={() => {
@@ -151,7 +164,6 @@ export default function ContactPage({ setPath }) {
                           setEmailMenuOpen(false);
                         }}>Default App</button>
                         <button className="ctaEmailMenuOption" onClick={copyEmail}>{copied ? 'Copied!' : 'Copy Email'}</button>
-                        <button className="ctaEmailMenuClose" onClick={() => setEmailMenuOpen(false)}>Cancel</button>
                       </div>
                     )}
                   </div>
