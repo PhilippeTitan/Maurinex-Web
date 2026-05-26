@@ -50,24 +50,47 @@ export default function ContactPage({ setPath }) {
     setPath?.('/');
   };
 
+  const [emailMenuOpen, setEmailMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
   const handleEmail = (e) => {
     e.preventDefault();
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) {
+      const subjectParts = ['Maurinex — New inquiry', serviceLabels[fields.service] ? `(${serviceLabels[fields.service]})` : ''].filter(Boolean);
+      const body = [`Name: ${fields.name || ''}`, `Email: ${fields.email || ''}`, `Phone: ${fields.phone || ''}`, `Service: ${serviceLabels[fields.service] || ''}`, '', 'Message:', fields.message || ''].join('\n');
+      window.location.href = `mailto:maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
+    } else {
+      setEmailMenuOpen(true);
+    }
+  };
+
+  const getEmailData = () => {
     const subjectParts = ['Maurinex — New inquiry', serviceLabels[fields.service] ? `(${serviceLabels[fields.service]})` : ''].filter(Boolean);
     const body = [`Name: ${fields.name || ''}`, `Email: ${fields.email || ''}`, `Phone: ${fields.phone || ''}`, `Service: ${serviceLabels[fields.service] || ''}`, '', 'Message:', fields.message || ''].join('\n');
-    const mailto = `mailto:maurinexus.contact@gmail.com?subject=${encodeURIComponent(subjectParts.join(' '))}&body=${encodeURIComponent(body)}`;
-    
-    // On desktop, window.location.href can be silent if no mail client is set.
-    // Try window.open first, it's generally more reliable across different desktop browsers.
-    const mailWindow = window.open(mailto, '_self');
-    
-    // Fallback: if after 500ms the window hasn't lost focus, the mail client might not have opened.
-    // We don't want to alert every time, but we can log or provide a visual hint.
-    setTimeout(() => {
-      if (document.hasFocus()) {
-        console.warn('Mail client failed to open. Ensure a default mail app is configured.');
-        // Optional: show a small toast or change button text
-      }
-    }, 500);
+    return {
+      to: 'maurinexus.contact@gmail.com',
+      subject: subjectParts.join(' '),
+      body: body
+    };
+  };
+
+  const openWebmail = (provider) => {
+    const { to, subject, body } = getEmailData();
+    let url = '';
+    if (provider === 'gmail') {
+      url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } else if (provider === 'outlook') {
+      url = `https://outlook.live.com/owa/?path=/mail/action/compose&to=${encodeURIComponent(to)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+    window.open(url, '_blank', 'noopener');
+    setEmailMenuOpen(false);
+  };
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText('maurinexus.contact@gmail.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleWhatsApp = () => {
@@ -112,12 +135,26 @@ export default function ContactPage({ setPath }) {
                     <span className="ctaSocialIcon"><WhatsApp size={20} /></span>
                     <span className="ctaSocialName">WhatsApp</span>
                   </a>
-                  <a href="mailto:maurinexus.contact@gmail.com" className="ctaSocialCard" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); handleEmail(e); }}>
+                  <div className={`ctaSocialCard ctaSocialCardEmail ${emailMenuOpen ? 'ctaSocialCardEmailOpen' : ''}`} onClick={handleEmail}>
                     <span className="ctaSocialIcon">
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>
                     </span>
                     <span className="ctaSocialName">Email</span>
-                  </a>
+
+                    {emailMenuOpen && (
+                      <div className="ctaEmailMenu" onClick={(e) => e.stopPropagation()}>
+                        <button className="ctaEmailMenuOption" onClick={() => openWebmail('gmail')}>Gmail</button>
+                        <button className="ctaEmailMenuOption" onClick={() => openWebmail('outlook')}>Outlook</button>
+                        <button className="ctaEmailMenuOption" onClick={() => {
+                          const { to, subject, body } = getEmailData();
+                          window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                          setEmailMenuOpen(false);
+                        }}>Default App</button>
+                        <button className="ctaEmailMenuOption" onClick={copyEmail}>{copied ? 'Copied!' : 'Copy Email'}</button>
+                        <button className="ctaEmailMenuClose" onClick={() => setEmailMenuOpen(false)}>Cancel</button>
+                      </div>
+                    )}
+                  </div>
                   <a href="https://www.instagram.com/maurinexofficial/" className="ctaSocialCard" target="_blank" rel="noopener noreferrer">
                     <span className="ctaSocialIcon"><Instagram size={20} /></span>
                     <span className="ctaSocialName">Instagram</span>

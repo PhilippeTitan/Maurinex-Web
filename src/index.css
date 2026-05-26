@@ -3455,8 +3455,97 @@ strong { font-weight: 600; color: var(--gold); }
   font-size: 11px;
 }
 
-@keyframes routeSpin {
-  to { transform: rotate(360deg); }
+.ctaSocialCardEmail {
+  position: relative;
+  cursor: pointer;
+  overflow: visible !important;
+}
+
+.ctaSocialCardEmail::after {
+  display: none; /* Hide the bottom shade if menu is open to prevent overlapping */
+}
+
+.ctaSocialCardEmailOpen::after {
+  display: none;
+}
+
+.ctaEmailMenu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  background: rgba(18, 18, 18, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  animation: emailMenuIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes emailMenuIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.ctaEmailMenuOption {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 10px 14px;
+  text-align: left;
+  font-family: var(--barlow);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ctaEmailMenuOption:hover {
+  background: rgba(255, 215, 0, 0.08);
+  color: var(--gold);
+  padding-left: 18px;
+}
+
+.ctaEmailMenuClose {
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 215, 0, 0.1);
+  padding-top: 8px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 10px;
+  text-align: center;
+}
+
+.ctaEmailMenuClose:hover {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .ctaEmailMenu {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    transform: none;
+    animation: emailMenuInMobile 0.3s ease forwards;
+  }
+
+  @keyframes emailMenuInMobile {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
 
 /* Scroll jump fade (for in-page nav) */
