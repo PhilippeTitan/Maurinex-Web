@@ -409,16 +409,23 @@ function HomeView({ setPath }) {
   }, [isMobile]);
 
   useEffect(() => {
+    const onSvcOpen = () => setSvcOverlayActive(true);
+    const onSvcClose = () => setSvcOverlayActive(false);
+    window.addEventListener('svcOverlayOpen', onSvcOpen);
+    window.addEventListener('svcOverlayClose', onSvcClose);
+    return () => {
+      window.removeEventListener('svcOverlayOpen', onSvcOpen);
+      window.removeEventListener('svcOverlayClose', onSvcClose);
+    };
+  }, []);
+
+  useEffect(() => {
     let raf = 0;
     let lastScrolled = false;
     let lastShowScrollTop = false;
     let lastHeroScroll = 0;
 
     const updateScrollState = () => {
-      const onSvcOpen = () => setSvcOverlayActive(true);
-      const onSvcClose = () => setSvcOverlayActive(false);
-      window.addEventListener('svcOverlayOpen', onSvcOpen);
-      window.addEventListener('svcOverlayClose', onSvcClose);
       raf = 0;
       const sy = window.scrollY;
       const nextScrolled = sy > 40;
@@ -448,8 +455,6 @@ function HomeView({ setPath }) {
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener('svcOverlayOpen', onSvcOpen);
-      window.removeEventListener('svcOverlayClose', onSvcClose);
     };
   }, []);
   useEffect(() => {
