@@ -63,4 +63,15 @@ async function publishAbly(channel, name, data) {
   return true;
 }
 
-module.exports = { createTokenRequest, publishAbly };
+async function handler() {
+  return {
+    statusCode: 404,
+    headers: {
+      'content-type': 'application/json',
+      'cache-control': 'no-store',
+    },
+    body: JSON.stringify({ error: 'helper_module_not_callable' }),
+  };
+}
+
+module.exports = { createTokenRequest, publishAbly, handler };
