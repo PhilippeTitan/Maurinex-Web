@@ -110,17 +110,37 @@ function ProjectCard({ project, cardIndex, isMobileWork }) {
   useEffect(() => {
     const el = bgRef.current;
     if (!el || !imageUrl) return;
-    el.classList.add('mxSkeleton');
-    const img = new Image();
-    img.onload = () => {
-      el.style.backgroundImage = `url(${imageUrl})`;
-      el.dataset.bgLoaded = imageUrl;
-      el.classList.add('mxBgLoaded');
-      el.classList.remove('mxSkeleton');
+    let cancelled = false;
+    let timer = 0;
+
+    const loadImage = () => {
+      if (cancelled) return;
+      el.classList.add('mxSkeleton');
+      const img = new Image();
+      img.onload = () => {
+        if (cancelled) return;
+        el.style.backgroundImage = `url(${imageUrl})`;
+        el.dataset.bgLoaded = imageUrl;
+        el.classList.add('mxBgLoaded');
+        el.classList.remove('mxSkeleton');
+      };
+      img.onerror = () => {
+        if (!cancelled) el.classList.remove('mxSkeleton');
+      };
+      img.src = imageUrl;
     };
-    img.onerror = () => el.classList.remove('mxSkeleton');
-    img.src = imageUrl;
-  }, [imageUrl, bgRef]);
+
+    if (isMobileWork && cardIndex > 0) {
+      timer = window.setTimeout(loadImage, 90 + cardIndex * 120);
+    } else {
+      loadImage();
+    }
+
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [imageUrl, bgRef, isMobileWork, cardIndex]);
 
   const CardContent = (
     <article
@@ -281,20 +301,21 @@ export default function WorkPage({ setPath }) {
           .wpGrid > a,
           .wpGrid > div { grid-column: span 1 !important; min-width: 0; }
           .wpCard,
-          .wpCardWide { min-height: 0; height: 100%; display: flex; flex-direction: column; background: #0d0d0d; border-color: rgba(255, 215, 0, 0.14); overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+          .wpCardWide { min-height: 0; height: 100%; display: flex; flex-direction: column; background: #0d0d0d; border-color: rgba(255, 215, 0, 0.14); overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.22); animation: none; transition: none; }
           .wpCardDim { opacity: 0.82; }
+          .wp-noise,
           .wpCardLaser,
           .wpCardGlow { display: none; }
-          .wpCardImg { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1.12 / 1; flex: 0 0 auto; background-size: cover; background-position: center; transform: none !important; z-index: 1; }
-          .wpCardImgOverlay { background: linear-gradient(to top, rgba(0,0,0,0.16), rgba(0,0,0,0.02)); }
+          .wpCardImg { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 1.12 / 1; flex: 0 0 auto; background-size: cover; background-position: center; transform: none !important; z-index: 1; transition: none; }
+          .wpCardImgOverlay { background: linear-gradient(to top, rgba(0,0,0,0.16), rgba(0,0,0,0.02)); transition: none; }
           .wpCardIndex { top: 8px; right: 9px; z-index: 4; font-size: 8px; letter-spacing: 2px; color: rgba(255,255,255,0.46); }
           .wpCardBadge { top: 8px; left: 8px; z-index: 4; max-width: calc(100% - 42px); padding: 4px 6px; font-size: 7px; letter-spacing: 1px; line-height: 1.15; background: rgba(0,0,0,0.58); }
           .wpCardInfo { position: relative; inset: auto; z-index: 2; flex: 1 1 auto; padding: 11px 9px 10px; background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(0,0,0,0)); border-top: 1px solid rgba(255,255,255,0.06); }
           .wpCardContent { height: 100%; display: flex; flex-direction: column; transform: none !important; }
-          .wpCardStack { order: 4; opacity: 1; transform: none; gap: 4px; margin: auto 0 0; padding-top: 9px; }
+          .wpCardStack { order: 4; opacity: 1; transform: none; gap: 4px; margin: auto 0 0; padding-top: 9px; transition: none; }
           .wpCardChip { max-width: 100%; font-size: 6px; letter-spacing: 1px; padding: 3px 5px; color: rgba(255,255,255,0.62); border-color: rgba(255,255,255,0.12); overflow-wrap: anywhere; }
-          .wpCardTitle { font-size: 15px; letter-spacing: 1px; line-height: 1.02; margin-bottom: 5px; color: #fff; overflow-wrap: anywhere; }
-          .wpCardTitle::after { width: 18px; height: 1px; margin-top: 7px; }
+          .wpCardTitle { font-size: 15px; letter-spacing: 1px; line-height: 1.02; margin-bottom: 5px; color: #fff; overflow-wrap: anywhere; transition: none; }
+          .wpCardTitle::after { width: 18px; height: 1px; margin-top: 7px; transition: none; }
           .wpCardTag { font-size: 11px; line-height: 1.2; margin-bottom: 7px; }
           .wpCardDesc { font-size: 11px; line-height: 1.38; color: rgba(255,255,255,0.7); text-shadow: none; opacity: 1; transform: none; margin-bottom: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
           .wp-foot { padding: 0 18px 48px; }

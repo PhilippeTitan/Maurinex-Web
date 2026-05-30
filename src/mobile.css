@@ -897,6 +897,30 @@
     transform: none;
   }
 
+  .mobileServicesCard::before,
+  .mobileServicesCard::after,
+  .mobileServicesCard .fcard-fire-laser,
+  .mobileServicesCard .svcCardFlames,
+  .mobileServicesCard .svcCardFlames::before,
+  .mobileServicesCard .svcCardFlames::after,
+  .mobileServicesCard .svcCardGlow,
+  .mobileServicesCard .svcCardShine,
+  .mobileServicesCard .svcCardShine::after {
+    content: none !important;
+    display: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+
+  .mobileServicesCard .svcCardImg {
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  .mobileServicesCard .svcCardImg.mxBgLoaded {
+    opacity: 0.9;
+  }
+
   .svcCardChainHole {
     width: 9px;
     height: 9px;

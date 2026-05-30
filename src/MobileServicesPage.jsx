@@ -104,11 +104,27 @@ function MobileTierCard({ tier, serviceId, tierIndex, t }) {
 
 export default function MobileServicesPage({ setPath }) {
   const [activeId, setActiveId] = useState(null);
+  const [showImages, setShowImages] = useState(false);
   const t = useT();
   const active = useMemo(() => SERVICES.find((svc) => svc.id === activeId), [activeId]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const reveal = () => {
+      if (!cancelled) setShowImages(true);
+    };
+    const id = window.requestIdleCallback
+      ? window.requestIdleCallback(reveal, { timeout: 450 })
+      : window.setTimeout(reveal, 120);
+    return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback && typeof id === 'number') window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
   }, []);
 
   const selectService = (id) => {
@@ -176,7 +192,10 @@ export default function MobileServicesPage({ setPath }) {
                     </div>
                   </div>
                 </div>
-                <div className="svcCardImg mxBgLoaded" style={{ backgroundImage: `url(${svc.image})` }} />
+                <div
+                  className={`svcCardImg ${showImages ? 'mxBgLoaded' : ''}`}
+                  style={showImages ? { backgroundImage: `url(${svc.image})` } : undefined}
+                />
                 <div className="svcCardPrompt">{t('svc.tap')} <ArrowRight size={14} /></div>
                 <div className="svcCardTierBar" aria-hidden="true">
                   <span className="svcCardTierCount">{svc.tiers.length}</span>

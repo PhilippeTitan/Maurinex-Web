@@ -352,6 +352,27 @@ function AppInner({ path, setPath }) {
   const [svcActive, setSvcActive] = useState(false);
 
   useEffect(() => {
+    if (!isMobile) return;
+
+    let cancelled = false;
+    const warmRoutes = () => {
+      if (cancelled) return;
+      import('./MobileServicesPage.jsx');
+      import('./WorkPage.jsx');
+    };
+    const runWhenIdle = () => window.setTimeout(warmRoutes, 1100);
+    const id = window.requestIdleCallback
+      ? window.requestIdleCallback(runWhenIdle, { timeout: 1800 })
+      : window.setTimeout(warmRoutes, 1400);
+
+    return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback && typeof id === 'number') window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, [isMobile]);
+
+  useEffect(() => {
     const onOpen = () => setSvcActive(true);
     const onClose = () => setSvcActive(false);
     window.addEventListener('svcOverlayOpen', onOpen);
@@ -495,7 +516,7 @@ function HomeView({ setPath }) {
   }, []);
   return (
     <div className="app">
-      {!isMobile && !svcOverlayActive && <Navbar scrolled={scrolled} />}
+      {!svcOverlayActive && <Navbar scrolled={isMobile ? true : scrolled} />}
       <div className={scrollFade ? 'scrollFadeOverlay scrollFadeOverlayShow' : 'scrollFadeOverlay'} />
 
       <main>
