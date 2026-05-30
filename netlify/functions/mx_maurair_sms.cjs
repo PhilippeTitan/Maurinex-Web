@@ -48,7 +48,7 @@ function randomCode() {
   return `MAUR-${crypto.randomBytes(4).toString('hex').toUpperCase()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 }
 
-async function ensureSchema(client) {
+async function ensureSmsSchema(client) {
   await client.query(`create extension if not exists pgcrypto`);
   await client.query(`
     create table if not exists public.sms_payments (
@@ -77,33 +77,50 @@ async function ensureSchema(client) {
   await client.query(`create index if not exists sms_payments_sender_phone_idx on public.sms_payments (sender_phone)`);
   await client.query(`create index if not exists sms_payments_status_idx on public.sms_payments (status)`);
   await client.query(`create index if not exists sms_payments_first_seen_at_idx on public.sms_payments (first_seen_at desc)`);
+}
 
+async function ensurePaymentRulesSchema(client) {
+  await client.query(`create extension if not exists pgcrypto`);
   await client.query(`
-    create table if not exists public.sms_payment_rules (
+    create table if not exists public.payment_rules (
       id uuid primary key default gen_random_uuid(),
       label text not null,
-      amount_htg numeric(12, 2) not null unique,
-      min_amount_htg numeric(12, 2),
-      max_amount_htg numeric(12, 2),
+      provider text not null default 'mobile_money' check (provider in ('mobile_money', 'binance')),
+      amount_htg numeric(12, 2) null,
+      min_amount_htg numeric(12, 2) null,
+      max_amount_htg numeric(12, 2) null,
+      amount_crypto numeric(18, 8) null,
+      asset text null,
       license_days integer not null check (license_days > 0 and license_days <= 36500),
       status text not null default 'active' check (status in ('active', 'paused')),
       created_at timestamptz not null default now(),
       updated_at timestamptz not null default now()
     )
   `);
-  await client.query(`alter table public.sms_payment_rules add column if not exists min_amount_htg numeric(12, 2)`);
-  await client.query(`alter table public.sms_payment_rules add column if not exists max_amount_htg numeric(12, 2)`);
-
+  await client.query(`alter table public.payment_rules add column if not exists provider text not null default 'mobile_money'`);
+  await client.query(`alter table public.payment_rules add column if not exists amount_crypto numeric(18, 8) null`);
+  await client.query(`alter table public.payment_rules add column if not exists asset text null`);
+  await client.query(`alter table public.payment_rules add column if not exists min_amount_htg numeric(12, 2) null`);
+  await client.query(`alter table public.payment_rules add column if not exists max_amount_htg numeric(12, 2) null`);
+  await client.query(`create unique index if not exists payment_rules_htg_unique on public.payment_rules (provider, amount_htg) where amount_htg is not null`);
+  await client.query(`create unique index if not exists payment_rules_crypto_unique on public.payment_rules (provider, asset, amount_crypto) where asset is not null and amount_crypto is not null`);
+  await client.query(`create index if not exists payment_rules_status_idx on public.payment_rules (status)`);
   await client.query(`
-    insert into public.sms_payment_rules (label, amount_htg, min_amount_htg, max_amount_htg, license_days)
+    insert into public.payment_rules (label, provider, amount_htg, min_amount_htg, max_amount_htg, license_days)
     values
-      ('Monthly', 679, 650, 749, 30),
-      ('Yearly', 6786, 6500, 7499, 365)
-    on conflict (amount_htg) do nothing
+      ('Monthly', 'mobile_money', 679, 650, 749, 30),
+      ('Yearly', 'mobile_money', 6786, 6500, 7499, 365)
+    on conflict do nothing
   `);
-
   await client.query(`
-    update public.sms_payment_rules
+    insert into public.payment_rules (label, provider, amount_crypto, asset, license_days)
+    values
+      ('Monthly (USDT)', 'binance', 5, 'USDT', 30),
+      ('Yearly (USDT)', 'binance', 50, 'USDT', 365)
+    on conflict do nothing
+  `);
+  await client.query(`
+    update public.payment_rules
     set license_days = 365,
         updated_at = now()
     where lower(label) = 'yearly'
@@ -111,22 +128,39 @@ async function ensureSchema(client) {
       and license_days = 379
   `);
   await client.query(`
-    update public.sms_payment_rules
+    update public.payment_rules
     set min_amount_htg = coalesce(min_amount_htg, amount_htg),
         max_amount_htg = coalesce(max_amount_htg, amount_htg),
         updated_at = now()
-    where min_amount_htg is null
-       or max_amount_htg is null
+    where provider = 'mobile_money'
+      and (min_amount_htg is null or max_amount_htg is null)
   `);
 }
 
+function matchMobileMoneyRule(payment, rules) {
+  const amount = Number(payment.amount);
+  if (!Number.isFinite(amount)) return null;
+  return rules
+    .filter((rule) => {
+      const target = Number(rule.amount_htg);
+      const min = Number(rule.min_amount_htg ?? rule.amount_htg);
+      const max = Number(rule.max_amount_htg ?? rule.amount_htg);
+      return Number.isFinite(target) && Number.isFinite(min) && Number.isFinite(max) && amount >= min && amount <= max;
+    })
+    .sort((a, b) => Math.abs(amount - Number(a.amount_htg)) - Math.abs(amount - Number(b.amount_htg)))[0] || null;
+}
+
 async function dashboard(smsClient, maurairClient) {
-  await ensureSchema(smsClient);
+  await Promise.all([ensureSmsSchema(smsClient), ensurePaymentRulesSchema(maurairClient)]);
   const [rules, payments, recent] = await Promise.all([
-    smsClient.query(`
-      select id, label, amount_htg, min_amount_htg, max_amount_htg, license_days, status, created_at, updated_at
-      from public.sms_payment_rules
-      order by amount_htg asc
+    maurairClient.query(`
+      select id, label, provider, amount_htg, min_amount_htg, max_amount_htg, amount_crypto, asset, license_days, status, created_at, updated_at
+      from public.payment_rules
+      order by
+        case provider when 'mobile_money' then 1 when 'binance' then 2 else 3 end,
+        coalesce(amount_htg, 0) asc,
+        coalesce(asset, '') asc,
+        coalesce(amount_crypto, 0) asc
     `),
     smsClient.query(`
       select
@@ -140,21 +174,8 @@ async function dashboard(smsClient, maurairClient) {
         p.status,
         p.matched_email,
         p.matched_license_code,
-        p.first_seen_at,
-        r.id as rule_id,
-        r.label as rule_label,
-        r.license_days as rule_days,
-        r.min_amount_htg as rule_min_amount,
-        r.max_amount_htg as rule_max_amount
+        p.first_seen_at
       from public.sms_payments p
-      left join lateral (
-        select id, label, license_days, min_amount_htg, max_amount_htg, amount_htg
-        from public.sms_payment_rules
-        where status = 'active'
-          and p.amount between coalesce(min_amount_htg, amount_htg) and coalesce(max_amount_htg, amount_htg)
-        order by abs(p.amount - amount_htg) asc
-        limit 1
-      ) r on true
       where p.status = 'unmatched'
       order by p.first_seen_at desc
       limit 100
@@ -167,7 +188,19 @@ async function dashboard(smsClient, maurairClient) {
     `),
   ]);
 
-  const normalizedPhones = [...new Set(payments.rows.map((row) => normalizePhone(row.sender_phone)).filter(Boolean))];
+  const activeMobileMoneyRules = rules.rows.filter((rule) => rule.provider === 'mobile_money' && rule.status === 'active');
+  const paymentsWithRules = payments.rows.map((payment) => {
+    const rule = matchMobileMoneyRule(payment, activeMobileMoneyRules);
+    return {
+      ...payment,
+      rule_id: rule?.id || null,
+      rule_label: rule?.label || null,
+      rule_days: rule?.license_days || null,
+      rule_min_amount: rule?.min_amount_htg || rule?.amount_htg || null,
+      rule_max_amount: rule?.max_amount_htg || rule?.amount_htg || null,
+    };
+  });
+  const normalizedPhones = [...new Set(paymentsWithRules.map((row) => normalizePhone(row.sender_phone)).filter(Boolean))];
   const usersByPhone = new Map();
   if (normalizedPhones.length > 0) {
     const users = await maurairClient.query(
@@ -183,7 +216,7 @@ async function dashboard(smsClient, maurairClient) {
     }
   }
 
-  const enrichedPayments = payments.rows.map((payment) => {
+  const enrichedPayments = paymentsWithRules.map((payment) => {
     const user = usersByPhone.get(normalizePhone(payment.sender_phone));
     return {
       ...payment,
@@ -204,42 +237,93 @@ async function dashboard(smsClient, maurairClient) {
   };
 }
 
-async function upsertRule(smsClient, body) {
+async function upsertRule(maurairClient, body) {
   const label = String(body.label || '').trim();
-  const amount = Number(body.amount_htg);
+  const provider = String(body.provider || 'mobile_money').trim().toLowerCase() === 'binance' ? 'binance' : 'mobile_money';
+  const amount = body.amount_htg === undefined || body.amount_htg === '' ? null : Number(body.amount_htg);
   const minAmount = body.min_amount_htg === undefined || body.min_amount_htg === '' ? amount : Number(body.min_amount_htg);
   const maxAmount = body.max_amount_htg === undefined || body.max_amount_htg === '' ? amount : Number(body.max_amount_htg);
+  const cryptoAmount = body.amount_crypto === undefined || body.amount_crypto === '' ? null : Number(body.amount_crypto);
+  const asset = String(body.asset || '').trim().toUpperCase();
   const days = Number(body.license_days);
   const status = String(body.status || 'active').trim().toLowerCase() === 'paused' ? 'paused' : 'active';
 
   if (!label) return { statusCode: 400, body: { error: 'missing_label' } };
-  if (!Number.isFinite(amount) || amount <= 0) return { statusCode: 400, body: { error: 'invalid_amount' } };
-  if (!Number.isFinite(minAmount) || minAmount <= 0) return { statusCode: 400, body: { error: 'invalid_min_amount' } };
-  if (!Number.isFinite(maxAmount) || maxAmount < minAmount) return { statusCode: 400, body: { error: 'invalid_max_amount' } };
+  if (provider === 'mobile_money') {
+    if (!Number.isFinite(amount) || amount <= 0) return { statusCode: 400, body: { error: 'invalid_amount' } };
+    if (!Number.isFinite(minAmount) || minAmount <= 0) return { statusCode: 400, body: { error: 'invalid_min_amount' } };
+    if (!Number.isFinite(maxAmount) || maxAmount < minAmount) return { statusCode: 400, body: { error: 'invalid_max_amount' } };
+  } else {
+    if (!Number.isFinite(cryptoAmount) || cryptoAmount <= 0) return { statusCode: 400, body: { error: 'invalid_crypto_amount' } };
+    if (!asset) return { statusCode: 400, body: { error: 'missing_asset' } };
+  }
   if (!Number.isFinite(days) || days <= 0 || days > 36500) return { statusCode: 400, body: { error: 'invalid_days' } };
 
-  await ensureSchema(smsClient);
-  const res = await smsClient.query(
-    `
-    insert into public.sms_payment_rules (label, amount_htg, min_amount_htg, max_amount_htg, license_days, status, updated_at)
-    values ($1, $2, $3, $4, $5, $6, now())
-    on conflict (amount_htg) do update set
-      label = excluded.label,
-      min_amount_htg = excluded.min_amount_htg,
-      max_amount_htg = excluded.max_amount_htg,
-      license_days = excluded.license_days,
-      status = excluded.status,
-      updated_at = now()
-    returning *
-    `,
-    [label, amount, minAmount, maxAmount, Math.floor(days), status]
+  await ensurePaymentRulesSchema(maurairClient);
+  const existing = await maurairClient.query(
+    provider === 'mobile_money'
+      ? `select id from public.payment_rules where provider = 'mobile_money' and amount_htg = $1 limit 1`
+      : `select id from public.payment_rules where provider = 'binance' and asset = $1 and amount_crypto = $2 limit 1`,
+    provider === 'mobile_money' ? [amount] : [asset, cryptoAmount]
   );
+  const id = String(body.id || existing.rows[0]?.id || '').trim();
+  let res;
+  if (id) {
+    res = await maurairClient.query(
+      `
+      update public.payment_rules
+      set label = $2,
+          provider = $3,
+          amount_htg = $4,
+          min_amount_htg = $5,
+          max_amount_htg = $6,
+          amount_crypto = $7,
+          asset = $8,
+          license_days = $9,
+          status = $10,
+          updated_at = now()
+      where id = $1
+      returning *
+      `,
+      [
+        id,
+        label,
+        provider,
+        provider === 'mobile_money' ? amount : null,
+        provider === 'mobile_money' ? minAmount : null,
+        provider === 'mobile_money' ? maxAmount : null,
+        provider === 'binance' ? cryptoAmount : null,
+        provider === 'binance' ? asset : null,
+        Math.floor(days),
+        status,
+      ]
+    );
+  } else {
+    res = await maurairClient.query(
+      `
+      insert into public.payment_rules (label, provider, amount_htg, min_amount_htg, max_amount_htg, amount_crypto, asset, license_days, status, updated_at)
+      values ($1, $2, $3, $4, $5, $6, $7, $8, $9, now())
+      returning *
+      `,
+      [
+        label,
+        provider,
+        provider === 'mobile_money' ? amount : null,
+        provider === 'mobile_money' ? minAmount : null,
+        provider === 'mobile_money' ? maxAmount : null,
+        provider === 'binance' ? cryptoAmount : null,
+        provider === 'binance' ? asset : null,
+        Math.floor(days),
+        status,
+      ]
+    );
+  }
 
   return { statusCode: 200, body: { rule: res.rows[0] } };
 }
 
 async function processPayments(smsClient, maurairClient) {
-  await ensureSchema(smsClient);
+  await Promise.all([ensureSmsSchema(smsClient), ensurePaymentRulesSchema(maurairClient)]);
   await smsClient.query('begin');
   await maurairClient.query('begin');
 
@@ -248,26 +332,23 @@ async function processPayments(smsClient, maurairClient) {
       select
         p.transcode,
         p.amount,
-        p.sender_phone,
-        r.label,
-        r.license_days
+        p.sender_phone
       from public.sms_payments p
-      join lateral (
-        select label, license_days, amount_htg
-        from public.sms_payment_rules
-        where status = 'active'
-          and p.amount between coalesce(min_amount_htg, amount_htg) and coalesce(max_amount_htg, amount_htg)
-        order by abs(p.amount - amount_htg) asc
-        limit 1
-      ) r on true
       where p.status = 'unmatched'
       order by p.first_seen_at asc
       limit 25
       for update of p skip locked
     `);
+    const rules = await maurairClient.query(`
+      select id, label, amount_htg, min_amount_htg, max_amount_htg, license_days
+      from public.payment_rules
+      where provider = 'mobile_money' and status = 'active'
+    `);
 
     const processed = [];
     for (const row of candidates.rows) {
+      const rule = matchMobileMoneyRule(row, rules.rows);
+      if (!rule) continue;
       const phone = normalizePhone(row.sender_phone);
       const user = await maurairClient.query(
         `select email from public.users where phone_normalized = $1 limit 1`,
@@ -291,7 +372,7 @@ async function processPayments(smsClient, maurairClient) {
           where lower(email) = lower($1)
           returning code, expires_at, status
           `,
-          [email, row.license_days]
+          [email, rule.license_days]
         );
         license = upd.rows[0];
       } else {
@@ -301,7 +382,7 @@ async function processPayments(smsClient, maurairClient) {
           values ($1, $2, now() + ($3::int * interval '1 day'), 'active', now())
           returning code, expires_at, status
           `,
-          [email, randomCode(), row.license_days]
+          [email, randomCode(), rule.license_days]
         );
         license = ins.rows[0];
       }
@@ -318,15 +399,15 @@ async function processPayments(smsClient, maurairClient) {
             last_seen_at = now()
         where transcode = $3
         `,
-        [email, license.code, row.transcode, row.label, row.license_days]
+        [email, license.code, row.transcode, rule.label, rule.license_days]
       );
 
       processed.push({
         transcode: row.transcode,
         amount: row.amount,
         email,
-        plan: row.label,
-        license_days: row.license_days,
+        plan: rule.label,
+        license_days: rule.license_days,
         license_code: license.code,
         expires_at: license.expires_at,
       });
@@ -366,7 +447,7 @@ exports.handler = async (event) => {
 
       const action = String(body.action || '').trim().toLowerCase();
       if (action === 'upsert_rule') {
-        const result = await upsertRule(smsClient, body);
+        const result = await upsertRule(maurairClient, body);
         return json(result.statusCode, result.body);
       }
       if (action === 'process') {

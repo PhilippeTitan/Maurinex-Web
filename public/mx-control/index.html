@@ -185,14 +185,21 @@
             </div>
 
             <div class="create-strip sms-rule-strip"
-              style="grid-template-columns: minmax(150px,1fr) repeat(4, minmax(110px,.7fr)) auto;">
+              style="grid-template-columns: minmax(130px,.8fr) minmax(150px,1fr) repeat(6, minmax(100px,.7fr)) auto;">
+              <label>
+                Provider
+                <select id="smsRuleProvider">
+                  <option value="mobile_money">NatCash / MonCash</option>
+                  <option value="binance">Binance</option>
+                </select>
+              </label>
               <label>
                 Plan label
                 <input id="smsRuleLabel" placeholder="Monthly" autocomplete="off" />
               </label>
               <label>
                 Amount HTG
-                <input id="smsRuleAmount" type="number" min="1" step="0.01" placeholder="500" />
+                <input id="smsRuleAmount" type="number" min="1" step="0.01" placeholder="679" />
               </label>
               <label>
                 Min HTG
@@ -201,6 +208,14 @@
               <label>
                 Max HTG
                 <input id="smsRuleMax" type="number" min="1" step="0.01" placeholder="749" />
+              </label>
+              <label>
+                Crypto
+                <input id="smsRuleCrypto" type="number" min="0" step="0.00000001" placeholder="5" />
+              </label>
+              <label>
+                Asset
+                <input id="smsRuleAsset" placeholder="USDT" autocomplete="off" />
               </label>
               <label>
                 License days
@@ -224,8 +239,10 @@
                     <thead>
                       <tr>
                         <th>Plan</th>
+                        <th>Provider</th>
                         <th>Target</th>
                         <th>Accepted</th>
+                        <th>Crypto</th>
                         <th>Days</th>
                         <th>Status</th>
                       </tr>

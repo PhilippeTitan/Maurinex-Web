@@ -43,10 +43,13 @@ const els = {
   dbTableRows: $('dbTableRows'),
   loadPaymentsBtn: $('loadPaymentsBtn'),
   processPaymentsBtn: $('processPaymentsBtn'),
+  smsRuleProvider: $('smsRuleProvider'),
   smsRuleLabel: $('smsRuleLabel'),
   smsRuleAmount: $('smsRuleAmount'),
   smsRuleMin: $('smsRuleMin'),
   smsRuleMax: $('smsRuleMax'),
+  smsRuleCrypto: $('smsRuleCrypto'),
+  smsRuleAsset: $('smsRuleAsset'),
   smsRuleDays: $('smsRuleDays'),
   smsRuleStatus: $('smsRuleStatus'),
   saveSmsRuleBtn: $('saveSmsRuleBtn'),
@@ -385,13 +388,15 @@ function renderSmsDashboard() {
   const review = smsDashboard.review || [];
 
   if (!rules.length) {
-    els.smsRulesRows.innerHTML = '<tr><td colspan="5" class="empty-td">No payment rules configured.</td></tr>';
+    els.smsRulesRows.innerHTML = '<tr><td colspan="7" class="empty-td">No payment rules configured.</td></tr>';
   } else {
     els.smsRulesRows.innerHTML = rules.map((rule) => `
       <tr>
         <td>${escapeHtml(rule.label)}</td>
-        <td><code>${escapeHtml(rule.amount_htg)} HTG</code></td>
-        <td><code>${escapeHtml(rule.min_amount_htg || rule.amount_htg)}-${escapeHtml(rule.max_amount_htg || rule.amount_htg)}</code></td>
+        <td>${escapeHtml(rule.provider === 'binance' ? 'Binance' : 'NatCash / MonCash')}</td>
+        <td><code>${rule.amount_htg ? `${escapeHtml(rule.amount_htg)} HTG` : '-'}</code></td>
+        <td><code>${rule.amount_htg ? `${escapeHtml(rule.min_amount_htg || rule.amount_htg)}-${escapeHtml(rule.max_amount_htg || rule.amount_htg)}` : '-'}</code></td>
+        <td><code>${rule.amount_crypto ? `${escapeHtml(rule.amount_crypto)} ${escapeHtml(rule.asset || '')}` : '-'}</code></td>
         <td>${escapeHtml(rule.license_days)}</td>
         <td>${rule.status === 'paused' ? '<span class="badge paused">Paused</span>' : '<span class="badge active">Active</span>'}</td>
       </tr>
@@ -449,10 +454,13 @@ async function loadSmsDashboard() {
 async function saveSmsRule() {
   const body = {
     action: 'upsert_rule',
+    provider: els.smsRuleProvider.value,
     label: els.smsRuleLabel.value,
-    amount_htg: Number(els.smsRuleAmount.value),
+    amount_htg: els.smsRuleAmount.value,
     min_amount_htg: els.smsRuleMin.value,
     max_amount_htg: els.smsRuleMax.value,
+    amount_crypto: els.smsRuleCrypto.value,
+    asset: els.smsRuleAsset.value,
     license_days: Number(els.smsRuleDays.value),
     status: els.smsRuleStatus.value,
   };
@@ -461,10 +469,13 @@ async function saveSmsRule() {
       method: 'POST',
       body: JSON.stringify(body),
     });
+    els.smsRuleProvider.value = 'mobile_money';
     els.smsRuleLabel.value = '';
     els.smsRuleAmount.value = '';
     els.smsRuleMin.value = '';
     els.smsRuleMax.value = '';
+    els.smsRuleCrypto.value = '';
+    els.smsRuleAsset.value = '';
     els.smsRuleDays.value = '30';
     els.smsRuleStatus.value = 'active';
     await loadSmsDashboard();
