@@ -12,6 +12,7 @@ export default function LazyBackground({
 }) {
   const ref = useRef(null);
   const [loaded, setLoaded] = useState(false);
+  const lazyClass = image ? (loaded ? 'mxBgLoaded' : 'mxLazyBgPending') : '';
 
   useEffect(() => {
     const el = ref.current;
@@ -65,7 +66,7 @@ export default function LazyBackground({
   return (
     <Tag
       ref={ref}
-      className={`${className} ${image && !loaded ? 'mxLazyBgPending' : ''}`.trim()}
+      className={`${className} ${lazyClass}`.trim()}
       style={style}
       {...props}
     >
