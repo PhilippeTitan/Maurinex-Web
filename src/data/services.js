@@ -3,7 +3,7 @@ import VideoEditImg from '../assets/img/services/Video Editing.webp';
 import BrandImg from '../assets/img/services/Brand & Identity.jpeg';
 import StreamImg from '../assets/img/services/Streaming Setup.webp';
 import TechImg from '../assets/img/services/Tech Support.webp';
-import MediaManagementImg from '../assets/img/services/ChatGPT Image May 21, 2026, 11_01_04 PM.png';
+import MediaManagementImg from '../assets/img/services/Maurinex Media Management.webp';
 import MeImg from '../assets/img/services/Me.webp';
 
 export const SERVICES = [

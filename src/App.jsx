@@ -396,37 +396,45 @@ function AppInner({ path, setPath }) {
   );
 }
 
+function MobileHomeHub({ setPath }) {
+  const t = useT();
+  const goTo = (target) => {
+    window.history.pushState({}, '', target);
+    setPath(target);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const cards = [
+    { target: '/services', kicker: t('nav.services'), title: t('svc.title'), body: t('svc.kicker') },
+    { target: '/work', kicker: t('nav.work'), title: t('work.title'), body: t('work.kicker') },
+    { target: '/about', kicker: t('nav.about'), title: 'About', body: t('about.kicker') },
+    { target: '/contact', kicker: t('nav.contact'), title: t('nav.cta'), body: t('cta.kicker') },
+  ];
+
+  return (
+    <section className="mobileHomeHub" aria-label="Maurinex mobile shortcuts">
+      <div className="mobileHomeHubInner">
+        {cards.map((card) => (
+          <button key={card.target} type="button" className="mobileHomeHubCard" onClick={() => goTo(card.target)}>
+            <span className="mobileHomeHubKicker">{card.kicker}</span>
+            <span className="mobileHomeHubTitle">{card.title}</span>
+            <span className="mobileHomeHubBody">{card.body}</span>
+            <span className="mobileHomeHubArrow"><ArrowRight size={14} /></span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function HomeView({ setPath }) {
   const [scrolled, setScrolled] = useState(false);
   const [heroScroll, setHeroScroll] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollFade, setScrollFade] = useState(false);
   const isMobile = useIsMobile();
-  const [renderBelowFold, setRenderBelowFold] = useState(() => !isMobile);
   const t = useT();
   const [svcOverlayActive, setSvcOverlayActive] = useState(false);
-
-  useEffect(() => {
-    if (!isMobile) {
-      setRenderBelowFold(true);
-      return;
-    }
-
-    setRenderBelowFold(false);
-    let cancelled = false;
-    const reveal = () => {
-      if (!cancelled) setRenderBelowFold(true);
-    };
-    const id = window.requestIdleCallback
-      ? window.requestIdleCallback(reveal, { timeout: 700 })
-      : window.setTimeout(reveal, 250);
-
-    return () => {
-      cancelled = true;
-      if (window.cancelIdleCallback && typeof id === 'number') window.cancelIdleCallback(id);
-      else window.clearTimeout(id);
-    };
-  }, [isMobile]);
 
   useEffect(() => {
     const onSvcOpen = () => setSvcOverlayActive(true);
@@ -487,7 +495,7 @@ function HomeView({ setPath }) {
   }, []);
   return (
     <div className="app">
-      {!svcOverlayActive && <Navbar scrolled={scrolled} />}
+      {!isMobile && !svcOverlayActive && <Navbar scrolled={scrolled} />}
       <div className={scrollFade ? 'scrollFadeOverlay scrollFadeOverlayShow' : 'scrollFadeOverlay'} />
 
       <main>
@@ -529,7 +537,9 @@ function HomeView({ setPath }) {
         </div>
       </section>
 
-      {renderBelowFold && (
+      {isMobile ? (
+        <MobileHomeHub setPath={setPath} />
+      ) : (
       <>
       <section className="section aboutSection" id="about">
         <div className="sectionInner aboutInner">
@@ -670,7 +680,7 @@ function HomeView({ setPath }) {
       )}
       </main>
 
-      {renderBelowFold && (
+      {!isMobile && (
       <>
       <footer className="footer">
         <div className="footerInner">
