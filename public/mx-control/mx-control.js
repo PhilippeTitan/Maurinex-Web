@@ -1076,7 +1076,12 @@ function wire() {
     node.addEventListener('input', renderRows)
   );
 
-  els.projectFilter.addEventListener('change', loadLicenses);
+  els.projectFilter.addEventListener('change', () => {
+    els.search.value = '';
+    els.statusFilter.value = 'all';
+    els.sortFilter.value = 'created_desc';
+    loadLicenses();
+  });
 
   els.refreshBtn.addEventListener('click', loadLicenses);
 

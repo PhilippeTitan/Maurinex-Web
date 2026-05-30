@@ -65,12 +65,17 @@ async function publishAbly(channel, name, data) {
 
 async function handler() {
   return {
-    statusCode: 404,
+    statusCode: 200,
     headers: {
       'content-type': 'application/json',
       'cache-control': 'no-store',
     },
-    body: JSON.stringify({ error: 'helper_module_not_callable' }),
+    body: JSON.stringify({
+      ok: true,
+      module: '_mx_ably',
+      message: 'helper_module_ok',
+      callableTokenEndpoint: '/.netlify/functions/mx_ably_token',
+    }),
   };
 }
 
