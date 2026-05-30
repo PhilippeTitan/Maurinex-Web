@@ -226,6 +226,12 @@ async function api(path, options = {}) {
   return data;
 }
 
+function resetLicenseFilters() {
+  if (els.search) els.search.value = '';
+  if (els.statusFilter) els.statusFilter.value = 'all';
+  if (els.sortFilter) els.sortFilter.value = 'created_desc';
+}
+
 function setView(view) {
   for (const [key, node] of Object.entries(els.views)) node.hidden = key !== view;
   for (const btn of els.nav) btn.classList.toggle('is-active', btn.dataset.view === view);
@@ -1077,9 +1083,7 @@ function wire() {
   );
 
   els.projectFilter.addEventListener('change', () => {
-    els.search.value = '';
-    els.statusFilter.value = 'all';
-    els.sortFilter.value = 'created_desc';
+    resetLicenseFilters();
     loadLicenses();
   });
 
