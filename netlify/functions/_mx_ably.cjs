@@ -1,7 +1,14 @@
 const crypto = require('crypto');
 
 function getAblyKey() {
-  return String(process.env.ABLY_API_KEY || process.env.ABLY_TOKEN || '').trim();
+  const direct = String(process.env.ABLY_API_KEY || process.env.ABLY_KEY || process.env.ABLY_TOKEN || '').trim();
+  if (direct.includes(':')) return direct;
+
+  const keyName = String(process.env.ABLY_KEY_NAME || process.env.ABLY_APP_KEY || process.env.ABLY_APP_ID || '').trim();
+  const keySecret = String(process.env.ABLY_KEY_SECRET || process.env.ABLY_SECRET || '').trim();
+  if (keyName && keySecret) return `${keyName}:${keySecret}`;
+
+  return direct;
 }
 
 function splitKey() {

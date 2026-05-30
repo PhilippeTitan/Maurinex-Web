@@ -211,15 +211,19 @@ async function readProjectLicenses(pool, tables) {
 }
 
 async function centralLicenses(projectId) {
-  const res = await centralQuery(
-    `select project_id, code, email, status, expires_at, assigned_at, created_at, source_system
-     from license_keys
-     where project_id = $1
-     order by created_at desc
-     limit 100`,
-    [projectId]
-  );
-  return res.rows;
+  try {
+    const res = await centralQuery(
+      `select project_id, code, email, status, expires_at, assigned_at, created_at, source_system
+       from license_keys
+       where project_id = $1
+       order by created_at desc
+       limit 100`,
+      [projectId]
+    );
+    return { rows: res.rows, error: null };
+  } catch (error) {
+    return { rows: [], error: String(error?.message || error || 'central_license_lookup_failed').slice(0, 240) };
+  }
 }
 
 exports.handler = async (event) => {
@@ -250,7 +254,8 @@ exports.handler = async (event) => {
         tableCounts: [],
         accounts: { table: null, count: 0, rows: [] },
         projectLicenses: { table: null, source: 'none', count: 0, rows: [] },
-        centralLicenses: central,
+        centralLicenses: central.rows,
+        centralLicenseError: central.error,
       });
     }
 
@@ -268,7 +273,8 @@ exports.handler = async (event) => {
       tableCounts,
       accounts,
       projectLicenses,
-      centralLicenses: central,
+      centralLicenses: central.rows,
+        centralLicenseError: central.error,
     });
   } catch (error) {
     return serverError(error, { project: base });

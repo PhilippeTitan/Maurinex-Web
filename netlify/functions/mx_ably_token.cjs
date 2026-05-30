@@ -14,6 +14,10 @@ exports.handler = async (event) => {
       'ticket:*': ['subscribe'],
     }));
   } catch (error) {
-    return serverError(error);
+    return serverError(error, {
+      ablyConfigured: !!String(process.env.ABLY_API_KEY || process.env.ABLY_KEY || process.env.ABLY_TOKEN || '').trim(),
+      ablyKeyNameConfigured: !!String(process.env.ABLY_KEY_NAME || process.env.ABLY_APP_KEY || process.env.ABLY_APP_ID || '').trim(),
+      ablySecretConfigured: !!String(process.env.ABLY_KEY_SECRET || process.env.ABLY_SECRET || '').trim(),
+    });
   }
 };
