@@ -348,6 +348,10 @@ async function loadProjectLicenses(projectId) {
 }
 
 async function loadLicenses() {
+  if (document.activeElement !== els.search) {
+    els.search.value = '';
+    delete els.search.dataset.userTyped;
+  }
   const project = els.projectFilter.value;
   if (project === 'all') {
     licenses = [];
@@ -1226,6 +1230,23 @@ async function checkAuth() {
   renderRows();
 }
 
+resetLicenseFilters();
+window.addEventListener('pageshow', () => {
+  resetLicenseFilters();
+  renderRows();
+});
+window.addEventListener('DOMContentLoaded', () => {
+  resetLicenseFilters();
+  requestAnimationFrame(resetLicenseFilters);
+});
+setTimeout(resetLicenseFilters, 0);
+setTimeout(resetLicenseFilters, 250);
+els.search.addEventListener('focus', () => {
+  if (els.search.value && !els.search.dataset.userTyped) els.search.value = '';
+});
+els.search.addEventListener('input', () => {
+  els.search.dataset.userTyped = '1';
+});
 els.createCode.value = randomMaurairCode();
 wire();
 checkAuth();
