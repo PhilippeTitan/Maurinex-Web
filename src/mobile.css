@@ -917,6 +917,13 @@
     transition: opacity 0.16s ease;
   }
 
+  .mobileServicesCard .svcCardImg.mxLazyBgPending,
+  .wpCardImg.mxLazyBgPending {
+    background:
+      linear-gradient(145deg, rgba(255, 215, 0, 0.08), transparent 52%),
+      #0b0b0b;
+  }
+
   .mobileServicesCard .svcCardImg.mxBgLoaded {
     opacity: 0.9;
   }

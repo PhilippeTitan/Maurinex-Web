@@ -3,6 +3,7 @@ import { Navbar } from './App';
 import { useT } from './i18n';
 import { SERVICES } from './data/services';
 import MetallicWordmark from './components/MetallicWordmark';
+import LazyBackground from './components/LazyBackground';
 
 const ArrowRight = ({ size = 24 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -104,27 +105,11 @@ function MobileTierCard({ tier, serviceId, tierIndex, t }) {
 
 export default function MobileServicesPage({ setPath }) {
   const [activeId, setActiveId] = useState(null);
-  const [showImages, setShowImages] = useState(false);
   const t = useT();
   const active = useMemo(() => SERVICES.find((svc) => svc.id === activeId), [activeId]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    const reveal = () => {
-      if (!cancelled) setShowImages(true);
-    };
-    const id = window.requestIdleCallback
-      ? window.requestIdleCallback(reveal, { timeout: 450 })
-      : window.setTimeout(reveal, 120);
-    return () => {
-      cancelled = true;
-      if (window.cancelIdleCallback && typeof id === 'number') window.cancelIdleCallback(id);
-      else window.clearTimeout(id);
-    };
   }, []);
 
   const selectService = (id) => {
@@ -192,9 +177,12 @@ export default function MobileServicesPage({ setPath }) {
                     </div>
                   </div>
                 </div>
-                <div
-                  className={`svcCardImg ${showImages ? 'mxBgLoaded' : ''}`}
-                  style={showImages ? { backgroundImage: `url(${svc.image})` } : undefined}
+                <LazyBackground
+                  className="svcCardImg"
+                  image={svc.image}
+                  rootMargin="360px"
+                  delay={idx * 70}
+                  aria-hidden="true"
                 />
                 <div className="svcCardPrompt">{t('svc.tap')} <ArrowRight size={14} /></div>
                 <div className="svcCardTierBar" aria-hidden="true">

@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
+import LazyBackground from './components/LazyBackground';
 import maurAirWorkImg from './assets/img/services/MaurAIR-work.webp';
 import maurAirMobileImg from './assets/img/services/maurair-icon.webp';
 import maurTransferImg from './assets/img/services/MaurTransfer.webp';
@@ -105,43 +106,6 @@ function ProjectCard({ project, cardIndex, isMobileWork }) {
     return null;
   }, [project.id, isMobileWork]);
 
-  const bgRef = useRef(null);
-
-  useEffect(() => {
-    const el = bgRef.current;
-    if (!el || !imageUrl) return;
-    let cancelled = false;
-    let timer = 0;
-
-    const loadImage = () => {
-      if (cancelled) return;
-      el.classList.add('mxSkeleton');
-      const img = new Image();
-      img.onload = () => {
-        if (cancelled) return;
-        el.style.backgroundImage = `url(${imageUrl})`;
-        el.dataset.bgLoaded = imageUrl;
-        el.classList.add('mxBgLoaded');
-        el.classList.remove('mxSkeleton');
-      };
-      img.onerror = () => {
-        if (!cancelled) el.classList.remove('mxSkeleton');
-      };
-      img.src = imageUrl;
-    };
-
-    if (isMobileWork && cardIndex > 0) {
-      timer = window.setTimeout(loadImage, 90 + cardIndex * 120);
-    } else {
-      loadImage();
-    }
-
-    return () => {
-      cancelled = true;
-      if (timer) window.clearTimeout(timer);
-    };
-  }, [imageUrl, bgRef, isMobileWork, cardIndex]);
-
   const CardContent = (
     <article
       className={`wpCard ${project.span === 2 ? 'wpCardWide' : ''} ${project.badge === 'In Development' ? 'wpCardDim' : ''}`}
@@ -153,9 +117,11 @@ function ProjectCard({ project, cardIndex, isMobileWork }) {
       role="article"
     >
       {project.id !== 'maurmarket' && <div className="wpCardLaser" aria-hidden="true" />}
-      <div 
+      <LazyBackground
         className={imageUrl ? 'wpCardImg mxSkeleton' : 'wpCardImg'}
-        ref={bgRef}
+        image={imageUrl}
+        rootMargin={isMobileWork ? '340px' : '520px'}
+        delay={isMobileWork ? cardIndex * 90 : 0}
         aria-hidden="true"
       >
         {project.id === 'maurmarket' && (
@@ -164,7 +130,7 @@ function ProjectCard({ project, cardIndex, isMobileWork }) {
           </div>
         )}
         <div className="wpCardImgOverlay" />
-      </div>
+      </LazyBackground>
       <div className="wpCardGlow" aria-hidden="true" />
       <span className="wpCardIndex" aria-hidden="true">{project.index}</span>
       {project.badge && <div className="wpCardBadge">{project.badge}</div>}
