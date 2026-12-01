@@ -1284,3 +1284,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q017, Q050, Q073, Q077
+
+
+## Q080 — Core Flow 1 client delivery presentation
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** After internal quality control, how should Maurinex deliver completed work to the client?
+- **Options presented:** A. Send files or links with minimal explanation. B. Present deliverables clearly, explain what was completed, provide access and relevant documentation, identify known limitations and explain next steps. C. Provide a full technical handover for every project. D. Give access and let the client explore independently.
+- **Assistant recommendation:** B, matching the basic handover for all projects and detailed handover for complex projects.
+- **Owner answer:** B.
+- **Status:** Locked
+- **Decision:** Maurinex presents deliverables clearly, explains what was completed, provides access and relevant documentation, identifies known limitations and explains the next steps.
+- **Why:** A clear delivery presentation helps clients understand and use what they received, while setting appropriate expectations about limitations and follow-up.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q059, Q060, Q063, Q073, Q079
