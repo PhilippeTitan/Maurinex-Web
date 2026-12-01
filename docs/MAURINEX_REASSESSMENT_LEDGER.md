@@ -1194,3 +1194,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q012, Q009, Q053, Q058, Q072
+
+
+## Q074 — Core Flow 1 authorization to begin execution
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** What formally authorizes Maurinex to begin executing a client project?
+- **Options presented:** A. Verbal interest. B. Proposal acceptance regardless of payment or agreement. C. Proposal approval, an agreed contract or documented agreement, and any required initial payment or milestone conditions satisfied. D. Begin immediately and formalize afterward.
+- **Assistant recommendation:** C, to establish clear authorization and resource commitment.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Maurinex begins execution after client approval of the proposal, an agreed contract or documented agreement, and satisfaction of any required initial payment or milestone conditions.
+- **Why:** This establishes authorization, documented expectations and any financial prerequisites before committing resources.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q009, Q053, Q061, Q073
