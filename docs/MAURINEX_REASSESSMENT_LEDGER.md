@@ -984,3 +984,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q013, Q053, Q054, Q055
+
+
+## Q060 — Minimum handover record contents
+- **Spine area:** Done
+- **Question:** What should the handover record include at minimum?
+- **Context:** Q059 established a basic handover record for every completed project and more detailed documentation for complex projects.
+- **Options presented:** A. Final deliverables and completion summary. B. Deliverables, relevant access credentials or ownership transfer, and basic usage instructions. C. Deliverables, ownership/access arrangements, documentation, known limitations and applicable support terms. D. A project-specific checklist based on the client agreement.
+- **Assistant recommendation:** C, with contents adapted to the project and credentials transferred securely rather than casually included in the handover document.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** The minimum handover record covers deliverables, ownership and access arrangements, documentation, known limitations, and applicable support terms.
+- **Why:** These elements clarify what was delivered, who controls and can access it, how it should be used, what limitations remain, and what support obligations apply. Sensitive credentials must be transferred securely.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q059
