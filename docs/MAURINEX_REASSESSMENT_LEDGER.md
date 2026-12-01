@@ -495,3 +495,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q002, Q003, Q004, Q005, Q015, Q016, Q018, Q024.
+
+
+
+### Q028 — Data categories Maurinex must manage
+- **Spine area:** Data.
+- **Question:** What categories of information should Maurinex's systems be designed to store or manage?
+- **Context:** The Data area begins by establishing the broad information scope. Data sources, access, visibility, retention and safeguards remain separate decisions.
+- **Options presented:** (A) Client information and project records; (B) client, project, financial and transaction records; (C) all business operations, including clients, projects, finances, collaborators, products and internal records; (D) all of the above plus marketing, analytics and business-development data; or something else.
+- **Assistant recommendation:** D, because Maurinex's hybrid service-and-product model needs visibility across both delivery and business operations, while specific data handling rules should be decided separately.
+- **User answer:** D — all of the above, plus marketing, analytics and business-development data.
+- **Status:** Locked.
+- **Decision:** Maurinex's information-management scope includes client, project, financial, transaction, collaborator, product, internal operational, marketing, analytics and business-development data.
+- **Why:** Maurinex needs an integrated operational picture across its services, owned products and business-development activities. This decision defines categories only; it does not authorize collecting every possible data point or determine storage, access, retention or privacy rules.
+- **Source:** Owner answer selecting option D.
+- **Date:** 2026-11-30.
+- **Depends on:** Q002, Q003, Q016, Q021, Q024, Q025, Q027.
