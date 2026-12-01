@@ -759,3 +759,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q033, Q034, Q035.
+
+
+## Q045 — Founder-led crisis prioritization
+- **Spine area:** Failure Modes
+- **Question:** When the founder is personally responsible for several competing problems, how should Maurinex prioritize them?
+- **Context:** Maurinex is currently founder-led. The decision should reflect the actual operating structure rather than assume a separate management hierarchy. Q017 establishes Maurinex's accountability; Q019 and Q034 establish capacity and workload management.
+- **Options presented:** A. Founder decides based on situation and judgment. B. Prioritize by urgency, severity, client impact and available resources, using founder judgment. C. Handle the most important client commitments first unless safety or serious risks require otherwise. D. Something else.
+- **Assistant recommendation:** B, preserving founder authority while providing a rational prioritization framework.
+- **User answer:** B.
+- **Status:** Locked.
+- **Decision:** While Maurinex is founder-led, the founder will prioritize simultaneous problems by urgency, severity, client impact and available resources, applying personal judgment to the situation.
+- **Why:** This reflects Maurinex's current structure and helps allocate limited founder time and resources rationally without creating an unnecessary management hierarchy.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q017, Q019, Q034.
