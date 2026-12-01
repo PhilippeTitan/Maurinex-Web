@@ -511,3 +511,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option D.
 - **Date:** 2026-11-30.
 - **Depends on:** Q002, Q003, Q016, Q021, Q024, Q025, Q027.
+
+
+
+### Q029 — Data sources and information inputs
+- **Spine area:** Data.
+- **Question:** Where should Maurinex's information come from?
+- **Context:** Q028 establishes the broad categories of information Maurinex must manage. This decision identifies the legitimate input channels, without yet defining permissions, validation, storage or privacy.
+- **Options presented:** (A) Primarily manual entry by authorized staff; (B) staff entry and direct client/user submissions; (C) a combination of manual input, client submissions, system-generated records and authorized external integrations; (D) mostly automated input; or something else.
+- **Assistant recommendation:** C, to support automation while retaining manual and user-submitted channels and controlled integrations.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex may obtain information through a combination of manual entry, client or user submissions, system-generated records and authorized external integrations.
+- **Why:** Multiple legitimate input channels support the company's broad operational needs and allow appropriate automation without depending entirely on it. The word "authorized" makes clear that external integrations must be approved; detailed consent, validation and access rules remain to be defined.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q028.
