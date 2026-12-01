@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 10.
-- **Decisions recorded:** Q001 through Q010 (confirmed).
+- **Question count:** 11.
+- **Decisions recorded:** Q001 through Q011 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -179,3 +179,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** A combination of these approaches.
 - **Status:** Confirmed.
 - **Implication:** Maurinex does not intend to impose one rigid client-experience model on every engagement. It will draw on informal flexibility, professional structure and personal collaboration, adapting the balance to the service, project complexity and client. The later operational review should define which stages are essential for every project and where flexibility is appropriate.
+
+
+### Q011 — Client communication and transparency
+- **Question:** How transparent should Maurinex be with clients during a project?
+- **Context:** Establish expectations for progress updates, challenges, delays and decisions during delivery.
+- **Options presented:** (A) Communicate when asked or when important; (B) updates at predefined milestones; (C) frequent communication throughout; (D) adapt frequency to the project while always informing clients about important progress, delays and decisions; (E) client-facing project dashboard; (F) combine approaches; or custom.
+- **Assistant recommendation:** D, guaranteeing transparency while allowing communication frequency to vary.
+- **User answer:** Adapt communication frequency to the project, while always keeping clients informed about important progress, delays and decisions.
+- **Status:** Confirmed.
+- **Implication:** Communication cadence is project-dependent, but transparency about material progress, delays and decisions is a consistent client commitment. Later workflow design should define what counts as a material update and establish a reliable way to deliver it.
