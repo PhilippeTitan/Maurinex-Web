@@ -699,3 +699,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q016, Q017, Q019, Q034.
+
+
+## Q041 — Client non-response or unmet obligations
+- **Spine area:** Failure Modes
+- **Question:** What should Maurinex do if a client stops communicating, providing required materials or making agreed payments during a project?
+- **Context:** Q009 establishes installments while preserving scope; Q011 communication expectations; Q018 project viability; Q034 deadline and workload management.
+- **Options presented:** A. Continue working and try to reach the client later. B. Pause immediately until response. C. Send reminders, document outstanding obligations, pause affected work when necessary, and agree on resumption or closure. D. Terminate after a fixed period of silence. E. Something else.
+- **Assistant recommendation:** C, to protect Maurinex from indefinite unpaid work while giving clients a fair opportunity to resolve the issue.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** When a client stops responding or meeting required obligations, Maurinex will follow a defined process: send reminders, document outstanding obligations, pause affected work when necessary, and agree on resumption or closure.
+- **Why:** This balances fair client treatment with protection of Maurinex's time, workload, payment expectations and delivery commitments.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q009, Q011, Q018, Q034.
