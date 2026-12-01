@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 14.
-- **Decisions recorded:** Q001 through Q014 (confirmed).
+- **Question count:** 15.
+- **Decisions recorded:** Q001 through Q015 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -219,3 +219,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Combine direct communication, fair investigation and appropriate corrective action based on responsibility and the original agreement.
 - **Status:** Confirmed.
 - **Implication:** Maurinex should listen and investigate before deciding how to resolve dissatisfaction. Remedies should reflect the facts, who is responsible and what was originally agreed, rather than automatically granting or refusing refunds or extra work. A later policy should define escalation, documentation and possible remedies.
+
+
+### Q015 — Client relationships and retention
+- **Question:** How should Maurinex build and maintain client relationships?
+- **Context:** Determine whether client engagements are treated as isolated transactions or opportunities for longer-term relationships.
+- **Options presented:** (A) Deliver well and let clients return; (B) periodic follow-ups and check-ins; (C) build long-term partnerships around evolving needs; (D) combine excellent delivery, appropriate follow-ups and mutually beneficial long-term partnerships; (E) prioritize recurring revenue through subscriptions, retainers and ongoing agreements; (F) adapt by client and service; or custom.
+- **Assistant recommendation:** D, letting long-term relationships grow from trust and demonstrated value rather than sales pressure.
+- **User answer:** Combine excellent project delivery, appropriate follow-ups and long-term partnerships where mutually beneficial.
+- **Status:** Confirmed.
+- **Implication:** Maurinex wants strong project delivery to be the foundation of client retention, with appropriate follow-ups and longer partnerships when they benefit both sides. This does not imply forcing recurring contracts or unnecessary contact. Later workflows should define useful follow-up moments and relationship ownership.
