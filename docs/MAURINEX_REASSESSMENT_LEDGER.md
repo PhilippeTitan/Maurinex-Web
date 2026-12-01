@@ -669,3 +669,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q011, Q017, Q031, Q033, Q034, Q035.
+
+
+## Q039 — Financial failure or unexpected costs
+- **Spine area:** Failure Modes
+- **Question:** What should Maurinex do if a project or product becomes financially unsustainable, or unexpected costs threaten its completion?
+- **Context:** Q008–Q009 establish pricing flexibility and installments while preserving scope; Q018 establishes viability assessment; Q032 establishes financial-resource principles.
+- **Options presented:** A. Absorb extra costs whenever possible. B. Renegotiate the budget. C. Assess financial impact, identify cause, communicate transparently and agree on a viable adjustment before proceeding. D. Pause or terminate if no longer viable. E. Something else.
+- **Assistant recommendation:** C, to protect financial discipline without abandoning commitments or hiding problems from clients.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** When unexpected costs threaten a project's or product's financial viability, Maurinex will assess the impact, identify the cause, communicate transparently, and agree on a viable adjustment before proceeding.
+- **Why:** This balances financial responsibility, transparency and delivery commitments rather than automatically absorbing costs or continuing without a sustainable plan.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q008, Q009, Q018, Q032.
