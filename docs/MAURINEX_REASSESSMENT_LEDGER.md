@@ -1134,3 +1134,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q028, Q029, Q030, Q031, Q037, Q059, Q060
+
+
+## Q070 — Core Flow 1 trigger: client inquiry to project delivery
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** What should trigger the inquiry-to-project-delivery process?
+- **Options presented:** A. Any inquiry, even if the request is not yet clearly defined. B. Only when the client has identified the exact service. C. When the client expresses serious interest and Maurinex begins assessment. D. When a formal project request or proposal is submitted.
+- **Assistant recommendation:** A, because helping clarify the client's problem is part of Maurinex's value proposition.
+- **Owner answer:** A.
+- **Status:** Locked
+- **Decision:** The inquiry-to-project-delivery flow begins when a potential client contacts Maurinex with an inquiry, even if the request is not yet clearly defined.
+- **Why:** Maurinex can help clients identify and clarify their problem or needs, so the flow should begin at initial contact rather than requiring a fully specified request.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q023, Q024
