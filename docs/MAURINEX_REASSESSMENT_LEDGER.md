@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 3.
-- **Decisions recorded:** Q001, Q002 and Q003 (confirmed).
+- **Question count:** 4.
+- **Decisions recorded:** Q001 through Q004 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -103,3 +103,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** A hybrid company — services fund and support the development of owned products.
 - **Status:** Confirmed.
 - **Implication:** Services and client work are a revenue engine supporting development and growth of Maurinex's own products. Owned products are a strategic component rather than a separate unrelated ambition.
+
+
+### Q004 — Geographical market
+- **Question:** Where should Maurinex's geographical market focus be?
+- **Context:** Geography influences pricing, marketing, language, payments, customer acquisition, and delivery.
+- **Options presented:** (A) Haiti first; (B) Haiti and Haitian diaspora simultaneously; (C) International from the start; (D) Caribbean first; (E) Flexible/opportunistic; or custom.
+- **Assistant recommendation:** Option B, maintaining a local base while pursuing diaspora opportunities.
+- **User answer:** Haiti and the Haitian diaspora — serve local clients and Haitians abroad simultaneously.
+- **Status:** Confirmed.
+- **Implication:** Market strategy will address both Haiti and the Haitian diaspora, not treat diaspora expansion as a later phase by default.
