@@ -729,3 +729,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q014, Q017, Q020.
+
+
+## Q043 — Legal or regulatory changes
+- **Spine area:** Failure Modes
+- **Question:** What should Maurinex do when a law, regulation or platform policy changes and affects its services, products or operations?
+- **Context:** Q020 establishes exclusions for illegal or harmful work and work conflicting with Maurinex's values; Q018 establishes project viability and risk assessment.
+- **Options presented:** A. Continue until formally required to change. B. Review the change and update affected operations when necessary. C. Monitor relevant changes, assess impact, seek qualified advice when needed, and adapt or suspend affected activities to remain compliant. D. Stop all potentially affected activities until fully clear. E. Something else.
+- **Assistant recommendation:** C, to make compliance proactive while distinguishing manageable changes from activities that must be paused.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will monitor relevant legal, regulatory and platform-policy changes, assess their impact, seek qualified advice when needed, and adapt or suspend affected activities to remain compliant.
+- **Why:** Proactive monitoring and proportionate action reduce legal and operational risk without unnecessarily stopping unaffected activities.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q018, Q020.
