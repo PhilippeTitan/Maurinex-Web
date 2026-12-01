@@ -1149,3 +1149,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q023, Q024
+
+
+## Q071 — Core Flow 1 first step: understand the inquiry
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** After the initial inquiry, what should Maurinex do first?
+- **Options presented:** A. Immediately recommend a service based on the first message. B. Send a standardized intake form before discussion. C. Communicate to understand the problem, needs, expectations, context and constraints before recommending a solution. D. Schedule a formal consultation for every inquiry.
+- **Assistant recommendation:** C, to avoid prescribing prematurely while retaining flexibility.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** After an inquiry, Maurinex should communicate with the client to understand the problem, needs, expectations, context and constraints before recommending a solution.
+- **Why:** A grounded assessment supports tailored recommendations without imposing unnecessary forms or meetings on every client.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q070, Q023, Q018
