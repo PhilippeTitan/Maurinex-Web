@@ -1119,3 +1119,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q011, Q053, Q055, Q059, Q060
+
+
+## Q069 — Client project files and working assets
+- **Spine area:** Done
+- **Question:** How should Maurinex handle client project files and working assets during active projects?
+- **Context:** Q028–Q031 established data categories, sources, access controls, retention and security; Q037 established incident handling; Q059–Q060 established handover expectations.
+- **Options presented:** A. Store everything locally on the founder's computer. B. Organized project storage with backups and controlled access. C. Any convenient storage method provided files are available. D. Standardized project storage with access controls, backups, versioning where appropriate and recovery procedures.
+- **Assistant recommendation:** D, to reduce loss, version confusion and unauthorized access.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Maurinex should use a standardized project-storage system with access controls, backups, versioning where appropriate and recovery procedures.
+- **Why:** Consistent storage and safeguards support continuity, confidentiality, collaboration and recoverability as project volume grows.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q028, Q029, Q030, Q031, Q037, Q059, Q060
