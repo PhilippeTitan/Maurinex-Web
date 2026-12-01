@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 13.
-- **Decisions recorded:** Q001 through Q013 (confirmed).
+- **Question count:** 14.
+- **Decisions recorded:** Q001 through Q014 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -209,3 +209,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Combine B and C: include limited post-delivery support, with optional ongoing paid maintenance.
 - **Status:** Confirmed.
 - **Implication:** Projects should include a defined, limited post-delivery support period, with ongoing maintenance available as an optional paid service. Later policy design must specify support duration, coverage, exclusions, response expectations and which service types need maintenance.
+
+
+### Q014 — Client complaints and dissatisfaction
+- **Question:** How should Maurinex handle client complaints or dissatisfaction?
+- **Context:** Establish a fair way to investigate complaints, determine responsibility and decide on corrective action.
+- **Options presented:** (A) Resolve individually through direct discussion; (B) formal documented complaint process; (C) prioritize correction even at Maurinex's expense; (D) combine direct communication, fair investigation and corrective action based on responsibility and the original agreement; (E) refunds or partial refunds when dissatisfied; (F) case-by-case without predefined policy; or custom.
+- **Assistant recommendation:** D, ensuring complaints are taken seriously while remedies remain grounded in responsibility and the agreement.
+- **User answer:** Combine direct communication, fair investigation and appropriate corrective action based on responsibility and the original agreement.
+- **Status:** Confirmed.
+- **Implication:** Maurinex should listen and investigate before deciding how to resolve dissatisfaction. Remedies should reflect the facts, who is responsible and what was originally agreed, rather than automatically granting or refusing refunds or extra work. A later policy should define escalation, documentation and possible remedies.
