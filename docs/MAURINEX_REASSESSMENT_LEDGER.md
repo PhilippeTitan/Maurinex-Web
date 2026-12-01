@@ -145,20 +145,20 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 
 ## Audit Mode — Spine Coverage Review
 
-This is a preliminary mapping of the 18 prior answers to the eight Spine areas. It prevents repetition but does not treat adjacent policy decisions as proof that an entire area is complete.
+This is the current mapping of the locked Q&A decisions to the eight Spine areas. It prevents repetition but does not treat adjacent policy decisions as proof that an entire area is complete.
 
 | Spine area | Existing coverage | Status |
 |---|---|---|
 | Purpose | Q001 and Q022 define the fundamental purpose and the unmet need/consequence; Q003, Q005 and Q006 add the company model, differentiation and client promise. | Covered at basic level |
 | Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora; Q023 confirms Maurinex serves specific-service needs, ongoing-partner needs, and clients who need help identifying a solution. | Covered at basic level |
-| Scope | Q007 addresses capability expansion when viable; the current service catalogue is visible in the site audit. Explicit inclusions, exclusions and boundaries are not yet locked. | Partial — Open gap |
+| Scope | Q007 establishes that viable new capabilities may be developed; Q020 defines ethical/legal exclusions; Q021 locks the six intended service categories. Exact deliverables and operational boundaries remain for later depth work. | Covered at basic level |
 | Core Flows | Q010–Q017 establish client experience, communication, revisions, aftercare, complaints, retention, collaboration and quality accountability. They are policies, not yet 3–5 explicit end-to-end flows. | Open |
 | Data | No prior answer defines stored data, data sources, access or visibility. | Open |
 | Constraints | Q004, Q007–Q009 and Q018 cover geography, capability growth, pricing, affordability and project viability. Time, technical constraints, connectivity, payment realities, devices and capacity still need evidence/decisions. | Partial — Open gap |
 | Failure Modes | Q014 covers dissatisfaction; Q017 covers quality accountability; Q018 includes risk in project selection. Operational failure scenarios and user impact are not yet mapped. | Partial — Open gap |
 | Done | Q012 defines revision boundaries and Q017 requires review before delivery. Service-specific completion criteria and measurable acceptance tests are not yet defined. | Partial — Open gap |
 
-**Pass 1 is not complete.** The prior Q&A is useful and remains locked, but it was not originally structured around this Spine. We will map existing decisions first and ask only for genuine gaps or conflicts. The next pending decision, Q019, concerns capacity and belongs primarily to Constraints.
+**Pass 1 is not complete.** The prior Q&A is useful and remains locked, but it was not originally structured around this Spine. Existing decisions are mapped first; questions address only genuine gaps or conflicts. The next pending decision, Q019, concerns capacity and belongs primarily to Constraints.
 
 ## Initial Audit Notes
 
