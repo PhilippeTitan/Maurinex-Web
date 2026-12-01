@@ -1309,3 +1309,14 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q053, Q054, Q080
+
+
+## Q082 — Final payment and financial closure
+- **Pass:** Pass 2 — Depth
+- **Area:** Core Flow 1 — Inquiry-to-project delivery
+- **Status:** Locked
+- **Decision:** After client acceptance, verify the agreed payment milestones, collect any outstanding balance, issue a payment record, and mark the project financially closed.
+- **Why:** Financial closure should follow the agreed payment terms and leave a clear record of settlement.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q073, Q074, Q081
