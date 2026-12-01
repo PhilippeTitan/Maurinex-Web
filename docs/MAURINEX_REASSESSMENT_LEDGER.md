@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 22 (Q001–Q022 locked).
-- **Decisions recorded:** Q001 through Q022 (locked).
+- **Question count:** 23 (Q001–Q023 locked).
+- **Decisions recorded:** Q001 through Q023 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; next assess remaining Users gaps without re-asking Q002 or Q004.
+- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Next: assess remaining Scope gaps without repeating Q007, Q020 or Q021.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -149,8 +149,8 @@ This is a preliminary mapping of the 18 prior answers to the eight Spine areas. 
 
 | Spine area | Existing coverage | Status |
 |---|---|---|
-| Purpose | Q001 defines the fundamental purpose; Q003, Q005 and Q006 add the company model, differentiation and client promise. The consequence of Maurinex not existing is not yet explicit. | Partial — Open gap |
-| Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora. User situations and contexts are not yet defined. | Partial — Open gap |
+| Purpose | Q001 and Q022 define the fundamental purpose and the unmet need/consequence; Q003, Q005 and Q006 add the company model, differentiation and client promise. | Covered at basic level |
+| Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora; Q023 confirms Maurinex serves specific-service needs, ongoing-partner needs, and clients who need help identifying a solution. | Covered at basic level |
 | Scope | Q007 addresses capability expansion when viable; the current service catalogue is visible in the site audit. Explicit inclusions, exclusions and boundaries are not yet locked. | Partial — Open gap |
 | Core Flows | Q010–Q017 establish client experience, communication, revisions, aftercare, complaints, retention, collaboration and quality accountability. They are policies, not yet 3–5 explicit end-to-end flows. | Open |
 | Data | No prior answer defines stored data, data sources, access or visibility. | Open |
@@ -417,3 +417,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q001, Q002, Q003, Q004, Q006.
+
+
+
+### Q023 — User situations and needs
+- **Spine area:** Users.
+- **Question:** In what situations should Maurinex be designed to help its users?
+- **Context:** Q002 establishes that individuals, businesses and organizations are equally important audiences; Q004 establishes Haiti and the Haitian diaspora as the target market. This decision clarifies the kinds of needs that bring those users to Maurinex.
+- **Options presented:** (A) People who need a specific technological or creative service; (B) people who need an ongoing technology and creative partner for multiple needs; (C) people who have a problem but do not necessarily know which service or solution they need; (D) all three, depending on the client and situation; or something else.
+- **Assistant recommendation:** D, because it supports the tailored-solution promise without requiring clients to know Maurinex's service catalogue before approaching the company.
+- **User answer:** All three, depending on the client and situation.
+- **Status:** Locked.
+- **Decision:** Maurinex serves people seeking a specific technological or creative service, people seeking an ongoing partner for multiple needs, and people who know they have a problem but need help identifying the right solution. Which situation applies depends on the client and circumstances.
+- **Why:** Maurinex should be approachable both to clients who know exactly what they need and to those who need guidance, while remaining open to longer-term partnerships.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q002, Q004, Q006, Q015, Q021.
