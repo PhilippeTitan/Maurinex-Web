@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 17.
-- **Decisions recorded:** Q001 through Q017 (confirmed).
+- **Question count:** 18.
+- **Decisions recorded:** Q001 through Q018 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -249,3 +249,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Maurinex retains final accountability, with contributors responsible for their assigned work and a review process before delivery.
 - **Status:** Confirmed.
 - **Implication:** Maurinex remains accountable to the client for the delivered result. Individual contributors remain responsible for their assigned tasks, while a defined review process must catch issues before delivery. Later workflow design should specify review criteria, approvers, evidence of testing and how defects are corrected.
+
+
+### Q018 — Project acceptance criteria
+- **Question:** How should Maurinex decide which projects to accept?
+- **Context:** A project may be technically possible but still be unsuitable because of profitability, risk, workload or strategic fit.
+- **Options presented:** (A) Accept when technically deliverable; (B) prioritize profitability; (C) prioritize mission and long-term direction; (D) evaluate technical feasibility, profitability, client needs, workload, risk and strategic value together; (E) assess each opportunity individually while remaining broadly open; (F) combine approaches; or custom.
+- **Assistant recommendation:** D, because neither technical possibility nor revenue alone is enough to establish that a project is viable.
+- **User answer:** Evaluate technical feasibility, profitability, client needs, workload, risk and strategic value together.
+- **Status:** Confirmed.
+- **Implication:** Project acceptance should be based on a balanced assessment of delivery capability, commercial viability, client value, available capacity, exposure to risk and strategic alignment. Later workflow design should turn these factors into a practical project qualification process without making it unnecessarily bureaucratic.
