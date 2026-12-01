@@ -789,3 +789,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q018, Q020, Q039.
+
+
+## Q047 — Founder accountability for mistakes
+- **Spine area:** Failure Modes
+- **Question:** If the founder makes a wrong decision that causes a client or Maurinex to suffer a loss, what should happen?
+- **Context:** Q014 establishes fair investigation and corrective action; Q017 establishes Maurinex's final accountability; Q042 establishes fact-based, professional responses.
+- **Options presented:** A. Correct the mistake and move forward. B. Acknowledge it, apologize where appropriate and correct the damage. C. Acknowledge responsibility, communicate honestly, assess the impact, make reasonable corrections or restitution where justified, and learn from the mistake. D. Founder evaluates each situation and decides what is fair. E. Something else.
+- **Assistant recommendation:** C, because accountability must apply to the founder as well as employees and collaborators.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** When the founder makes a mistake that causes loss or harm, the founder will acknowledge responsibility, communicate honestly, assess the impact, make reasonable corrections or restitution where justified, and learn from the mistake.
+- **Why:** Maurinex's accountability standards must apply consistently to its founder; responsible correction requires honesty, proportionate remedy and learning.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q014, Q017, Q042.
