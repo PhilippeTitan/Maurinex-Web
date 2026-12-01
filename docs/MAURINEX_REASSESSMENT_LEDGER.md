@@ -55,9 +55,9 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 9.
-- **Decisions recorded:** Q001 through Q009 (confirmed).
-- **Checkpoint:** Q001–Q009 decisions consolidated below in checkpoint summary.
+- **Question count:** 10.
+- **Decisions recorded:** Q001 through Q010 (confirmed).
+- **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -169,3 +169,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 ## Checkpoint — Q001–Q009
 
 All nine decisions confirmed. Maurinex aims to solve technological and creative problems for individuals, businesses and organizations equally, serving Haiti and the Haitian diaspora. It is intended as a hybrid services-and-products company: client work supports owned products. Its differentiation combines accessibility, versatility, quality, innovation, trust and partnership. Its client promise is tailored solutions. For viable requests beyond current capability, Maurinex is prepared to research and develop capability. Pricing combines standardized packages, flexibility and value-based considerations. When affordability is an issue, installment payments may preserve scope. These are strategic preferences; feasibility, safeguards and actual execution still require auditing. No implementation changes have been authorized.
+
+
+### Q010 — Client experience
+- **Question:** What should the client experience be like from first contact to project completion?
+- **Context:** Define how Maurinex operates with clients, balancing flexibility, professionalism, collaboration and efficient processes.
+- **Options presented:** (A) Informal and flexible; (B) structured and professional; (C) personal and collaborative; (D) structured but personal, with clear steps and transparent communication; (E) service-dependent; (F) a combination of these approaches; or custom.
+- **Assistant recommendation:** D, combining clear processes with personal collaboration and avoiding unnecessary bureaucracy.
+- **User answer:** A combination of these approaches.
+- **Status:** Confirmed.
+- **Implication:** Maurinex does not intend to impose one rigid client-experience model on every engagement. It will draw on informal flexibility, professional structure and personal collaboration, adapting the balance to the service, project complexity and client. The later operational review should define which stages are essential for every project and where flexibility is appropriate.
