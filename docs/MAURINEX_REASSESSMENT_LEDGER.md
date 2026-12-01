@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 19 (Q001–Q018 locked; Q019 open).
-- **Decisions recorded:** Q001 through Q018 (locked).
+- **Question count:** 19 (Q001–Q019 locked).
+- **Decisions recorded:** Q001 through Q019 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Q019, capacity when Maurinex cannot take on a project (Constraints).
+- **Current next item:** Continue Pass 1 with the remaining Scope gap before moving to Core Flows.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -365,10 +365,25 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Context:** Maurinex may have the skills to deliver but lack available time, personnel or operational capacity because of existing commitments.
 - **Options presented:** (A) Decline rather than risk overcommitting; (B) accept and extend the timeline; (C) bring in trusted collaborators; (D) assess and choose between rescheduling, collaboration or declining; (E) accept only if the project's strategic or financial value justifies rearranging priorities; or custom.
 - **Assistant recommendation:** D, because it preserves opportunities without compromising existing commitments or delivery quality.
+- **User answer:** Evaluate the situation and choose the appropriate combination of rescheduling, collaboration or declining.
+- **Status:** Locked.
+- **Decision:** When Maurinex lacks capacity, assess the situation and select the appropriate response: reschedule, engage trusted collaborators, or decline the project.
+- **Why:** This protects existing commitments and delivery quality without unnecessarily rejecting viable opportunities.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q016, Q017, Q018.
+
+
+### Q020 — Explicit service boundaries
+- **Spine area:** Scope.
+- **Question:** Which types of work should Maurinex explicitly refuse or exclude, even when a client is willing to pay?
+- **Context:** The existing service catalogue and Q007's willingness to develop new capabilities establish breadth, but do not define ethical, legal, operational or strategic exclusions. This decision prevents “tailored solutions” from being interpreted as “we accept anything.”
+- **Options presented:** (A) Exclude only illegal or clearly harmful work; (B) exclude illegal/harmful work and work that conflicts with Maurinex's values; (C) also exclude work Maurinex cannot responsibly deliver to its quality standard, even if technically legal; (D) define exclusions case by case through project evaluation; or custom.
+- **Assistant recommendation:** C, with case-by-case evaluation for edge cases. Legal permissibility alone is not enough if Maurinex cannot responsibly deliver the work.
 - **User answer:** Pending.
 - **Status:** Open.
 - **Decision:** Not yet decided.
-- **Why:** A capacity policy is needed to protect delivery quality and existing commitments while allowing viable opportunities.
+- **Why:** Explicit boundaries are necessary to define the service scope and protect clients and the company.
 - **Source:** Open question; no owner decision yet.
 - **Date:** 2026-11-30.
-- **Depends on:** Q016, Q017, Q018.
+- **Depends on:** Q001, Q006, Q007, Q017, Q018.
