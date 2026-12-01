@@ -1239,3 +1239,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q011, Q034, Q075
+
+
+## Q077 — Core Flow 1 milestone review and client feedback
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** When Maurinex completes a milestone or deliverable requiring client input, how should review work?
+- **Options presented:** A. Continue without review unless client complains. B. Present milestone/deliverable for review, request feedback or approval when required, and resolve agreed revisions before proceeding where applicable. C. Review only at the end. D. Require written approval for every minor task.
+- **Assistant recommendation:** B, to establish useful checkpoints without creating unnecessary approval bottlenecks.
+- **Owner answer:** B.
+- **Status:** Locked
+- **Decision:** Maurinex presents milestones or deliverables for review, requests feedback or approval when required, and resolves agreed revisions before proceeding where applicable.
+- **Why:** Appropriate review checkpoints ensure alignment and catch issues while preserving efficient execution.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q012, Q053, Q075, Q076
