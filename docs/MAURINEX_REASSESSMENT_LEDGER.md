@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 12.
-- **Decisions recorded:** Q001 through Q012 (confirmed).
+- **Question count:** 13.
+- **Decisions recorded:** Q001 through Q013 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -199,3 +199,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Include reasonable revisions based on project scope, with additional work or major changes quoted separately.
 - **Status:** Confirmed.
 - **Implication:** Revision allowances should be proportionate to each project's agreed scope. Requests that constitute additional work or major changes fall outside the original scope and should receive a separate quotation. Later policy design should clarify what qualifies as a revision versus a scope change.
+
+
+### Q013 — Post-delivery support and maintenance
+- **Question:** What should happen when a project is completed?
+- **Context:** Define Maurinex's responsibility after delivery and whether ongoing assistance is included or offered separately.
+- **Options presented:** (A) Delivery ends the engagement; (B) short post-delivery support period; (C) optional paid maintenance/support plans; (D) limited included support plus optional ongoing paid maintenance; (E) long-term check-ins and assistance for every client; (F) aftercare varies by service and project; or custom.
+- **Assistant recommendation:** D, qualified by F because different services require different aftercare.
+- **User answer:** Combine B and C: include limited post-delivery support, with optional ongoing paid maintenance.
+- **Status:** Confirmed.
+- **Implication:** Projects should include a defined, limited post-delivery support period, with ongoing maintenance available as an optional paid service. Later policy design must specify support duration, coverage, exclusions, response expectations and which service types need maintenance.
