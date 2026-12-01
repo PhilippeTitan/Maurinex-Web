@@ -1331,3 +1331,14 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q059, Q060, Q081, Q082
+
+
+## Q084 — Requests after project closure
+- **Pass:** Pass 2 — Depth
+- **Area:** Core Flow 1 — Inquiry-to-project delivery
+- **Status:** Locked
+- **Decision:** Assess whether a post-closure request falls under existing support or warranty obligations, corrects accepted work, or constitutes genuinely new work; handle it under the appropriate process.
+- **Why:** This distinguishes existing obligations from new scope and prevents confusion about responsibilities, pricing, and project status.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q013, Q053, Q058, Q081, Q083
