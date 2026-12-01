@@ -864,3 +864,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q049, Q050
+
+
+## Q052 — Post-launch maintenance accountability
+- **Spine area:** Done
+- **Question:** Who should be accountable for post-launch maintenance?
+- **Context:** Q049 established launch readiness criteria; Q050 established validation/testing; Q051 established that launch completes the initial version and future improvements occur through separately evaluated development phases.
+- **Options presented:** A. Founder remains accountable and personally handles maintenance. B. Founder remains accountable but can assign maintenance to internal or external contributors. C. Responsibility is agreed with the client or product owner for each project. D. Maurinex retains accountability for its own products, while client projects follow individual maintenance agreements.
+- **Assistant recommendation:** D, to distinguish Maurinex-owned products from client projects.
+- **Owner answer:** A.
+- **Status:** Locked
+- **Decision:** The founder remains accountable for post-launch maintenance and personally handles it.
+- **Why:** The current operating model is founder-led, and the owner has chosen to retain direct responsibility for maintenance rather than delegate it or vary accountability by project.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q049, Q050, Q051
