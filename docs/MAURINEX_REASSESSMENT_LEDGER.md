@@ -1074,3 +1074,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q063
+
+
+## Q066 — Client account and infrastructure ownership
+- **Spine area:** Done
+- **Question:** Who owns and controls the accounts, domains and infrastructure created for a client project?
+- **Context:** Q063–Q065 established ownership of deliverables, reusable IP and third-party licensing responsibilities; Q060 established handover expectations.
+- **Options presented:** A. Maurinex owns and manages everything. B. Client owns accounts and infrastructure, while Maurinex receives working access. C. Ownership, administrator access, billing and transfer arrangements are clearly agreed per project. D. Maurinex initially manages everything and transfers control after final payment.
+- **Assistant recommendation:** C, to prevent ownership and access disputes.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Account, domain and infrastructure ownership, administrator access, billing responsibility and transfer arrangements must be clearly established in the agreement for each project.
+- **Why:** Projects may have different operational arrangements, but explicit agreements prevent ambiguity and disputes involving domains, hosting, cloud infrastructure, social media and subscriptions.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q060, Q063, Q064, Q065
