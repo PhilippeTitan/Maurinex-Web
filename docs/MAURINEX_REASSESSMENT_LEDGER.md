@@ -1209,3 +1209,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q009, Q053, Q061, Q073
+
+
+## Q075 — Core Flow 1 project preparation before execution
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** Once a project is formally authorized, what should happen immediately before actual work begins?
+- **Options presented:** A. Start immediately using the proposal alone. B. Organize the project, confirm requirements and assets, prepare tools/resources, establish milestones and internal priorities, and communicate the kickoff plan. C. Wait passively for the client to send everything. D. Hold a mandatory kickoff meeting for every project.
+- **Assistant recommendation:** B, for organized execution without mandatory meetings.
+- **Owner answer:** B.
+- **Status:** Locked
+- **Decision:** Before work begins, Maurinex organizes the project, confirms requirements and assets, prepares tools and resources, establishes milestones and internal priorities, and communicates the kickoff plan to the client.
+- **Why:** This creates a deliberate transition from authorization to execution, clarifies readiness and supports organized delivery without imposing a meeting on every project.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q024, Q073, Q074
