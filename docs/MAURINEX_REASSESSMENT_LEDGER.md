@@ -1059,3 +1059,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q063
+
+
+## Q065 — Third-party assets, software and licenses
+- **Spine area:** Done
+- **Question:** How should Maurinex handle third-party assets, software, fonts, plugins and licenses used in client projects?
+- **Context:** Q063 established client deliverable ownership and Maurinex retained reusable assets, with third-party components subject to their licenses.
+- **Options presented:** A. Maurinex manages licensing and informs the client. B. Client handles all third-party licenses. C. Responsibility, costs, restrictions, ownership and renewal obligations are disclosed and agreed before use. D. Avoid third-party assets whenever possible.
+- **Assistant recommendation:** C, to prevent hidden licensing costs and clarify ongoing obligations.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Third-party licensing responsibilities, costs, restrictions, ownership and renewal obligations must be disclosed and agreed before assets, software, fonts, plugins or other licensed components are used.
+- **Why:** This ensures transparency, informed client decisions and compliance with applicable license terms.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q063
