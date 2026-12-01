@@ -1320,3 +1320,14 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q073, Q074, Q081
+
+
+## Q083 — Formal project closure
+- **Pass:** Pass 2 — Depth
+- **Area:** Core Flow 1 — Inquiry-to-project delivery
+- **Status:** Locked
+- **Decision:** After financial closure, complete a project closure checklist: confirm handover, organize project records, document outstanding limitations or obligations, and communicate closure to the client.
+- **Why:** Formal closure ensures the project is properly handed over, documented, and no unresolved obligations are overlooked.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q059, Q060, Q081, Q082
