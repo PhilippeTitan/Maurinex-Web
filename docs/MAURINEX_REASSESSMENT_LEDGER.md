@@ -623,3 +623,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q004, Q006, Q018, Q021, Q025, Q033.
+
+
+
+### Q036 — Project delivery failure and corrective response
+- **Spine area:** Failure Modes.
+- **Question:** What should Maurinex do when it cannot deliver a project as originally agreed because of technical problems, unexpected obstacles or internal mistakes?
+- **Context:** Q011 establishes transparent communication about important progress, delays and decisions; Q014 establishes fair investigation and corrective action; Q017 establishes Maurinex's final accountability; and Q019/Q034 address capacity and timeline changes. This decision combines those principles into a response to delivery failure.
+- **Options presented:** (A) Inform the client and renegotiate the deadline; (B) investigate, fix and deliver as soon as possible; (C) communicate promptly, investigate responsibility, present a corrective plan and agree on a fair resolution with the client; (D) use external collaborators or replacement solutions whenever necessary; or something else.
+- **Assistant recommendation:** C, because it combines accountability, transparency and corrective action without assuming every failure has the same cause or remedy.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** When Maurinex cannot deliver as agreed, it will communicate promptly, investigate the cause and responsibility, present a corrective plan and agree on a fair resolution with the client.
+- **Why:** This creates a consistent response that protects client trust, preserves accountability and allows the remedy to reflect the actual cause and impact of the failure.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q011, Q014, Q017, Q019, Q034.
