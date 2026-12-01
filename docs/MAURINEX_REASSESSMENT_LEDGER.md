@@ -1409,3 +1409,56 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 7. Keep discovery separate from implementation. No code, public policy, pricing or deployment changes without explicit authorization.
 
 **Next audit work:** Inspect remaining project routes, work/portfolio claims, translation coverage, actual backend endpoint exposure and access controls, and production behavior. Then consolidate findings into a prioritized gap register. Do not resume generic Pass 2 founder Q&A until the code-backed audit identifies a concrete decision that requires the owner's input.
+
+
+## Capability and Advertised-Promise Audit (2026-12-01)
+
+**Owner's added requirement:** Verify that the founder can actually deliver what Maurinex advertises. Catalogue inclusion alone is not proof of delivery capability. Every advertised deliverable, tier, time commitment and support promise must be checked against demonstrated skill, tools/equipment, repeatable workflow, available capacity, dependencies and quality assurance.
+
+### Capability states
+
+- **Ready to deliver:** Demonstrated ability, adequate tools/access, repeatable workflow, realistic capacity and a way to verify quality.
+- **Deliverable with conditions:** Feasible only with clearly stated prerequisites, client-provided assets, collaborators, paid third-party tools, limited scope, or other disclosed constraints.
+- **Not ready yet:** Missing skill, equipment, access, workflow, tested integration or sustainable capacity.
+- **Unverified:** Evidence is insufficient to assign one of the above. Do not market this as ready until verified.
+
+A founder's confidence or willingness to learn is not proof. A prototype is not automatically production-ready. A single successful delivery does not establish unlimited capacity.
+
+### Preliminary evidence map (not final readiness decisions)
+
+| Service area | Evidence already available | Main promises requiring verification |
+|---|---|---|
+| Web Development | Portfolio lists MaurAIR, MaurTransfer, Victoria's Platform and MCCEE. Repository demonstrates a React/Vite website, Netlify functions, database/auth-related administration interfaces and multilingual UI. | Whether each advertised tier can be delivered and maintained reliably; production authentication, database, payments, stores, integrations, security, backups, handover and ongoing support. |
+| Brand & Identity | User is a graphic designer; repository contains brand-related assets and a Brand Foundation package. | Original logo/identity quality, vector/source-file workflow, brand guidelines, print-ready exports, revision workflow, social account setup/access security, and a credible portfolio of finished client work. |
+| Video Editing | User's media/broadcast work provides adjacent production context. | Editing software and workflow, audio cleanup, color grading, multicamera synchronization, motion graphics, sound design, export QA, turnaround capacity and especially the $2,400/month package's uncapped source footage and deliverables. |
+| Streaming Setup | User has operational IT/streaming experience at Shalom FM, with OBS/Wirecast, ATEM, camera, Restream and network/broadcast equipment context. | Which configurations can be installed and supported independently; remote vs on-site limits; multi-camera/audio routing; client equipment prerequisites; failover, testing, documentation and post-setup support. |
+| Tech Support | User works in technical/IT support context and has experience with broadcast/network/computer systems. | Supported device/OS scope, diagnostics process, safe remote access, repair boundaries, data handling, escalation, service-level expectations and whether each promised report/follow-up can be completed consistently. |
+| Maurinex Media Management | User has real broadcast/streaming operations and media workflow context. | End-to-end content planning, live supervision, editing, thumbnails/graphics, short-form volume, scheduling/publishing, platform analytics, account permissions, staffing, weekly capacity and any 24/7 response promise. |
+
+**Source qualification:** Portfolio/service claims are read from repository code; user experience/equipment references are from prior conversations. The evidence above identifies what is worth testing; it does not certify any service as ready.
+
+### High-risk package promises to test explicitly
+
+1. Web & Identity Full Platform ($150/month): authentication/accounts, dynamic content/data storage, product store/payment processing, automated DMs across platforms, site management and brand/technical handoff.
+2. Video Editing Premium ($2,400/month): uncapped source footage, 10–30 minute outputs, multi-camera synchronization, bespoke motion graphics, cinematic sound design/SFX, multi-format exports and three revision rounds.
+3. Maurinex Media Management Advanced ($2.5k+/month): uncapped weekly streams, remote/on-set production, advanced routing, complete post-stream edits, infinite short-form cuts, 24/7 priority support and automated publishing.
+4. Streaming Setup Full Broadcast ($75/day): multi-creator infrastructure, MaurAIR integration/license, live management and credential vault handoff.
+5. Tech Support Full System Checkup (from $50): hardware assessment, OS/driver updates, cleanup, optimization, written report and remote follow-up.
+
+The words **uncapped**, **infinite**, **24/7**, **full**, **automated**, and **payment processing** create especially strong obligations and must be removed, limited or substantiated if they do not match actual capacity.
+
+### Required evidence before marking any offer Ready
+
+For every advertised package, record:
+- Exact deliverables and explicit exclusions.
+- Founder skill demonstrated by a real completed example or repeatable test.
+- Required hardware, software, subscriptions, credentials and client-provided assets.
+- Step-by-step delivery workflow and quality checks.
+- Realistic time per job/month and maximum concurrent clients.
+- Third-party/collaborator dependencies and contingency plan.
+- Support, revisions, maintenance and handover obligations.
+- A clear acceptance test showing the promised outcome was achieved.
+
+### Next audit step
+
+Build a deliverable-level capability matrix from the exact public package copy. Mark each claim as demonstrated, conditional, unverified or not ready, then ask the owner only for evidence or missing operational facts that cannot be established from the repository. Do not alter advertised copy or pricing until the audit identifies the gap and the owner authorizes a change.
