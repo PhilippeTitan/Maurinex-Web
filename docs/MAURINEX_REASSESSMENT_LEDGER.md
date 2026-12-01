@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 22 (Q001–Q021 locked; Q022 open).
-- **Decisions recorded:** Q001 through Q021 (locked); Q022 open.
+- **Question count:** 22 (Q001–Q022 locked).
+- **Decisions recorded:** Q001 through Q022 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Q022 resolves the remaining Purpose gap: the specific need or consequence Maurinex addresses if it did not exist. Continue in Spine order before Users and Scope.
+- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; next assess remaining Users gaps without re-asking Q002 or Q004.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -410,10 +410,10 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Context:** This is not a repetition of Q001. Q001 defines what Maurinex does; this decision identifies why its existence matters and what gap it fills. Existing repository evidence confirms the public website and service catalogue, but does not clearly state this counterfactual.
 - **Options presented:** (A) Individuals and organizations would have fewer accessible, tailored options for solving technology and creative problems; (B) clients would lose a dependable partner that can bring multiple technological and creative services together; (C) Haiti and its diaspora would lose a locally rooted company building solutions and developing products for their needs; (D) a combination of these; or something else.
 - **Assistant recommendation:** D, if all three accurately describe the gap Maurinex intends to address. This reflects the locked audience, geography, hybrid model and tailored-solution promise without reducing the company to one service.
-- **User answer:** Pending.
-- **Status:** Open.
-- **Decision:** Not yet decided.
-- **Why:** The Purpose area requires both the reason Maurinex operates and the unmet need or consequence its existence addresses.
-- **Source:** Inferred gap based on Q001–Q006 and existing repository/site evidence; owner confirmation pending.
+- **User answer:** A combination of all three.
+- **Status:** Locked.
+- **Decision:** Without Maurinex, individuals and organizations would have fewer accessible, tailored options for solving technological and creative problems; clients would lose a dependable partner bringing multiple such services together; and Haiti and its diaspora would lose a locally rooted company developing solutions and products for their needs.
+- **Why:** This expresses the unmet need behind Maurinex's existence across accessibility, integrated partnership and a locally rooted company serving Haiti and its diaspora.
+- **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q001, Q002, Q003, Q004, Q006.
