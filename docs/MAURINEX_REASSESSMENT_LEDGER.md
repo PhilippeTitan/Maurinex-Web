@@ -527,3 +527,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q028.
+
+
+
+### Q030 — Data access and visibility
+- **Spine area:** Data.
+- **Question:** Who should be able to see Maurinex's information?
+- **Context:** Q028 defines the categories of information Maurinex manages, and Q029 defines legitimate input channels. This decision establishes the basic access model; detailed permissions and safeguards can be specified later.
+- **Options presented:** (A) Only the company owner; (B) owner and authorized internal staff; (C) role-based access, where each person sees only information needed for their responsibilities and clients see their own relevant records; (D) broad internal access with restrictions only for highly sensitive information; or something else.
+- **Assistant recommendation:** C, because it supports delegated work while protecting client confidentiality and internal business information.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will use role-based access. Each person may access only the information needed for their responsibilities, while clients may access their own relevant records.
+- **Why:** This balances operational collaboration with confidentiality and limits unnecessary exposure of client and company information.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q016, Q017, Q028, Q029.
