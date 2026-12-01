@@ -57,6 +57,7 @@ The scope will be refined collaboratively and may include:
 - **Phase:** Initial audit and reassessment setup.
 - **Question count:** 9.
 - **Decisions recorded:** Q001 through Q009 (confirmed).
+- **Checkpoint:** Q001–Q009 decisions consolidated below in checkpoint summary.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -163,3 +164,8 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** Offer payment installments while keeping the project scope intact.
 - **Status:** Confirmed.
 - **Implication:** Maurinex may use installment payments to help clients afford projects without reducing the agreed scope. Later operational review should define payment schedules, upfront deposits, milestones and protections against nonpayment and cash-flow risk.
+
+
+## Checkpoint — Q001–Q009
+
+All nine decisions confirmed. Maurinex aims to solve technological and creative problems for individuals, businesses and organizations equally, serving Haiti and the Haitian diaspora. It is intended as a hybrid services-and-products company: client work supports owned products. Its differentiation combines accessibility, versatility, quality, innovation, trust and partnership. Its client promise is tailored solutions. For viable requests beyond current capability, Maurinex is prepared to research and develop capability. Pricing combines standardized packages, flexibility and value-based considerations. When affordability is an issue, installment payments may preserve scope. These are strategic preferences; feasibility, safeguards and actual execution still require auditing. No implementation changes have been authorized.
