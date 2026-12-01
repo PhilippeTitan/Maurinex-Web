@@ -1179,3 +1179,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q018, Q071
+
+
+## Q073 — Core Flow 1 proposal contents
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** What must a client proposal clearly communicate?
+- **Options presented:** A. Service name and price only. B. Scope, deliverables and price, with other details later. C. Proposed solution, scope, deliverables, pricing/payment terms, timeline, responsibilities, limitations and applicable support/revision terms. D. Flexible estimate adjustable freely after work begins.
+- **Assistant recommendation:** C, to establish clear expectations and boundaries.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Client proposals should clearly communicate the proposed solution, scope, deliverables, pricing and payment terms, timeline, responsibilities, limitations, and applicable support or revision terms.
+- **Why:** Clear proposals help both parties understand commitments, expectations, cost and boundaries before work begins.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q012, Q009, Q053, Q058, Q072
