@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 23 (Q001–Q023 locked).
-- **Decisions recorded:** Q001 through Q023 (locked).
+- **Question count:** 24 (Q001–Q024 locked).
+- **Decisions recorded:** Q001 through Q024 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Next: assess remaining Scope gaps without repeating Q007, Q020 or Q021.
+- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Scope is covered at the basic level by Q007, Q020 and Q021. Core Flow 1 (client inquiry to project delivery) is confirmed by Q024; identify the remaining essential flows without duplicating this lifecycle.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -152,7 +152,7 @@ This is the current mapping of the locked Q&A decisions to the eight Spine areas
 | Purpose | Q001 and Q022 define the fundamental purpose and the unmet need/consequence; Q003, Q005 and Q006 add the company model, differentiation and client promise. | Covered at basic level |
 | Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora; Q023 confirms Maurinex serves specific-service needs, ongoing-partner needs, and clients who need help identifying a solution. | Covered at basic level |
 | Scope | Q007 establishes that viable new capabilities may be developed; Q020 defines ethical/legal exclusions; Q021 locks the six intended service categories. Exact deliverables and operational boundaries remain for later depth work. | Covered at basic level |
-| Core Flows | Q010–Q017 establish client experience, communication, revisions, aftercare, complaints, retention, collaboration and quality accountability. They are policies, not yet 3–5 explicit end-to-end flows. | Open |
+| Core Flows | Q024 confirms the client inquiry-to-project-delivery lifecycle as an essential flow. Other essential flows still need to be identified at the basic level. | Partial — Open gap |
 | Data | No prior answer defines stored data, data sources, access or visibility. | Open |
 | Constraints | Q004, Q007–Q009 and Q018 cover geography, capability growth, pricing, affordability and project viability. Time, technical constraints, connectivity, payment realities, devices and capacity still need evidence/decisions. | Partial — Open gap |
 | Failure Modes | Q014 covers dissatisfaction; Q017 covers quality accountability; Q018 includes risk in project selection. Operational failure scenarios and user impact are not yet mapped. | Partial — Open gap |
@@ -433,3 +433,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q002, Q004, Q006, Q015, Q021.
+
+
+### Q024 — Core Flow 1: Client inquiry to project delivery
+- **Spine area:** Core Flows.
+- **Question:** Should the inferred journey from a client's first inquiry through project delivery be recognized as one of Maurinex's essential Core Flows?
+- **Context:** Existing decisions establish Maurinex's tailored-solution promise, project qualification criteria, client communication principles, scope/revision boundaries, quality accountability and post-delivery support. The audit therefore proposed an end-to-end flow rather than asking the owner to recreate those policies.
+- **Proposed flow:** Client discovers Maurinex or a relevant service; explains a need or problem; Maurinex assesses the need, feasibility and viability; both sides agree on scope, price and timeline; Maurinex executes and reviews the work; client receives the deliverable with applicable post-delivery support.
+- **Options presented:** (A) Yes, this is an essential end-to-end flow; (B) yes, but begin earlier with marketing and client discovery; (C) partially, with significant changes; (D) no; or something else.
+- **Assistant recommendation:** A, as the basic client-to-delivery lifecycle, with marketing/discovery potentially represented as a separate flow if it proves independently essential.
+- **User answer:** Yes. This is an essential end-to-end flow.
+- **Status:** Locked.
+- **Decision:** Maurinex recognizes the client inquiry-to-project-delivery journey as an essential Core Flow, from the client's initial inquiry and needs assessment through agreement, execution, review, delivery and applicable aftercare.
+- **Why:** This flow translates the existing client promise and delivery policies into a fundamental end-to-end company operation.
+- **Source:** Owner answer confirming the proposed flow.
+- **Date:** 2026-11-30.
+- **Depends on:** Q006, Q010, Q011, Q012, Q013, Q017, Q018, Q021, Q023.
