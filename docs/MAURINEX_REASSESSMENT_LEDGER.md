@@ -1353,3 +1353,25 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q018, Q049, Q053, Q081, Q082
+
+
+## Pass 2 Audit Checkpoint — Core Flow 1 (2026-12-01)
+
+**Review scope:** Q070–Q085, checked against the governing anti-repetition rule and earlier locked decisions.
+
+| Entries | Audit finding | Treatment |
+|---|---|---|
+| Q070–Q080 | Define the inquiry-to-delivery trigger and operational sequence: understand needs, assess, propose, authorize, prepare, track, review, manage scope changes, quality-check and present deliverables. | Retain as substantive workflow-depth decisions. |
+| Q081 | Client acceptance substantially overlaps Q053 (agreed acceptance process) and Q054 (handling unmet requirements/disputes). | Retain as an operational clarification; do not ask a second acceptance-policy question. |
+| Q082 | Final settlement, payment record and financial closure add a distinct post-acceptance step beyond proposal/payment terms in Q073–Q074. | Retain as a substantive workflow step. |
+| Q083 | Formal closure checklist largely consolidates handover and documentation in Q059–Q060, retention in Q055, and communication/storage controls in Q068–Q069. | Retain as a concise consolidation; do not ask another general closure question. |
+| Q084 | Post-closure request classification overlaps support terms in Q013 and additional-request handling in Q058. | Retain as a useful clarification; no follow-up question unless a concrete unresolved boundary emerges. |
+| Q085 | Success measurement relates to completion/testing in Q049–Q050, but adds client satisfaction, financial outcome and achievement of intended purpose. | Retain as a distinct outcome-measurement decision. |
+
+**Audit conclusion:** Q070–Q080 and Q082 provide the substantive workflow sequence. Q081, Q083 and Q084 are overlapping clarifications, not grounds for more questions on those same policies. Q085 adds outcome measurement. Existing failure-mode decisions, including Q036, Q041, Q046, Q047 and Q061–Q062, already cover delivery failure, client nonresponse, stopping work, founder error and termination. Do not generate another generic Core Flow 1 failure question without identifying a specific uncovered failure and user impact.
+
+**Next-question gate:** Before every new question, compare it against all relevant locked decisions, including earlier Q&A, and classify it as (1) genuinely new decision, (2) necessary clarification/confirmation, or (3) duplicate. Ask only categories 1 or 2, explain why it earns a place, and record the audit result with each new ledger answer. If the audit finds no useful question, state that and move to the next uncovered part of the Spine/Pass rather than inventing one.
+
+**Pass 2 status:** Core Flow 1's trigger, main steps, expected outcome and major failure handling are sufficiently represented by Q024, Q036, Q041, Q046–Q047, Q053–Q060, Q070–Q085 and related locked decisions. Treat Core Flow 1 depth as covered for now; revisit only if Pass 3 adversarial testing exposes a concrete gap. Continue Pass 2 with Core Flow 2 (Q025), then Core Flow 3 (Q026) and the other essential flows identified in Pass 1.
+
+**Current-state correction:** This checkpoint supersedes the stale Current State text earlier in this ledger. The latest recorded question is Q085; Q086 has not been answered or locked. The ledger contains 85 numbered question headings (through Q085) and 85 entries explicitly marked Locked, 1 Open and 0 Deferred by the entry-status format. These counts are a ledger-format count, not proof that all eight Spine areas or all Pass 2 flows are complete.
