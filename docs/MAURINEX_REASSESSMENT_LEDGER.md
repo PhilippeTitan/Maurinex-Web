@@ -999,3 +999,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q059
+
+
+## Q061 — Client-initiated early project termination
+- **Spine area:** Done
+- **Question:** How should Maurinex handle a project when the client wants to terminate it before completion?
+- **Context:** Q009 established installments while keeping scope intact; Q014 established fair investigation and corrective action for complaints; Q053–Q060 established acceptance, dispute handling, retention and handover.
+- **Options presented:** A. Stop immediately and charge for completed work. B. Review the agreement, work completed, expenses and outstanding obligations, then calculate a fair settlement. C. Require full original price regardless of progress. D. Handle case by case through discussion, with a documented agreement on termination, payment and asset handover.
+- **Assistant recommendation:** D, guided by the original agreement and a fair accounting.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Early termination initiated by a client is handled case by case through discussion and a documented agreement covering termination, payment, and asset handover, taking the original agreement, completed work, expenses and outstanding obligations into account.
+- **Why:** This allows fair, context-sensitive closure while protecting both parties and documenting what happens to payment and project assets.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q009, Q014, Q053, Q054, Q055, Q059, Q060
