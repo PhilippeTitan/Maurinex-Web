@@ -1299,3 +1299,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q059, Q060, Q063, Q073, Q079
+
+
+## Q081 — Client acceptance after delivery
+- **Pass:** Pass 2 — Depth, Core Flow 1 (Inquiry-to-project-delivery)
+- **Status:** Locked
+- **Decision:** Follow the acceptance and review process agreed before work began, obtain client confirmation where required, and address reported issues under the agreement.
+- **Why:** Acceptance should follow the project's documented terms rather than an arbitrary automatic rule, while preserving a fair process for both Maurinex and the client.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q053, Q054, Q080
