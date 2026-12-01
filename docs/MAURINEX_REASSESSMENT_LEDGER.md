@@ -939,3 +939,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q030, Q031, Q053, Q054, Q055
+
+
+## Q057 — Client testimonials and reviews
+- **Spine area:** Done
+- **Question:** How should Maurinex handle client testimonials and reviews?
+- **Context:** Q015 established appropriate follow-ups and mutually beneficial long-term partnerships. Q056 established permission requirements for using client work in portfolios and promotion.
+- **Options presented:** A. Request testimonials after successful projects and publish with permission. B. Allow independent client reviews without actively requesting them. C. Invite honest feedback, request permission before publishing testimonials, and never alter the meaning of a client's words. D. Avoid public testimonials and rely on the portfolio alone.
+- **Assistant recommendation:** C, to encourage genuine feedback without manufacturing or manipulating reputation.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Maurinex may invite honest client feedback and request testimonials, but must obtain permission before publishing them and preserve the meaning of the client's words.
+- **Why:** This supports authentic reputation-building while respecting client consent and testimonial integrity.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q015, Q056
