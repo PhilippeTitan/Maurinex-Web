@@ -1029,3 +1029,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q020, Q046, Q061
+
+
+## Q063 — Client deliverables and intellectual property ownership
+- **Spine area:** Done
+- **Question:** How should Maurinex handle intellectual property ownership of client deliverables?
+- **Context:** Q016 established collaboration and partnerships; Q017 established Maurinex's quality accountability; Q053–Q060 established acceptance, handover and documentation practices.
+- **Options presented:** A. Client owns everything created for the project once payment is completed. B. Maurinex retains ownership but licenses deliverables to clients. C. Ownership and usage rights are defined individually, including third-party assets and reusable components. D. Custom deliverables belong to the client after agreed payment, while Maurinex retains reusable tools, frameworks, pre-existing assets and third-party components subject to their licenses.
+- **Assistant recommendation:** D, to distinguish client-specific work from reusable Maurinex assets and third-party licensing.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Custom deliverables belong to the client after agreed payment. Maurinex retains ownership of reusable tools, frameworks and pre-existing assets; third-party components remain subject to their applicable licenses.
+- **Why:** This provides clients ownership of paid custom work while protecting Maurinex's reusable intellectual property and respecting third-party rights.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q016, Q017, Q059, Q060
