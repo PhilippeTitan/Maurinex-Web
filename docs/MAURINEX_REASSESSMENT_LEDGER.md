@@ -607,3 +607,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q011, Q017, Q019, Q018.
+
+
+
+### Q035 — Connectivity and payment realities
+- **Spine area:** Constraints.
+- **Question:** Considering Maurinex's Haitian market, how should its services and products handle unreliable connectivity and payment limitations?
+- **Context:** Q004 establishes Haiti and the Haitian diaspora as Maurinex's target market. This decision sets a practical design principle for connectivity and payment constraints without prescribing a single payment provider or offline architecture.
+- **Options presented:** (A) Require reliable internet and online payment wherever possible; (B) support alternative payment methods while keeping services primarily online; (C) design for practical flexibility through alternative payment methods, low-bandwidth experiences, offline-friendly processes where feasible and clear fallback procedures; (D) build primarily for offline use and manual payment handling; or something else.
+- **Assistant recommendation:** C, because Maurinex should account for varied real-world connectivity and payment conditions without assuming every workflow can be fully offline.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will aim for practical flexibility in connectivity and payments, including alternative payment methods, low-bandwidth experiences, offline-friendly processes where feasible and clear fallback procedures.
+- **Why:** This makes Maurinex's services and products more usable in its target markets while recognizing that offline capability and payment alternatives must be evaluated for each specific workflow.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q004, Q006, Q018, Q021, Q025, Q033.
