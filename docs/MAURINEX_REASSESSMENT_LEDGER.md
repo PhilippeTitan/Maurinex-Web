@@ -819,3 +819,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q036, Q037, Q038, Q039, Q040, Q041, Q042, Q043, Q044, Q045, Q046, Q047.
+
+
+## Q049 — Public launch readiness
+- **Spine area:** Done
+- **Question:** When should the Maurinex platform be considered ready for public launch?
+- **Context:** Q001–Q048 establish Maurinex's purpose, audiences, scope, workflows, data practices, constraints and failure responses. This defines the launch-readiness standard, not an implementation authorization.
+- **Options presented:** A. When the website looks professional and all pages are present. B. When advertised services, contact methods and essential features work. C. When the platform meets essential business, functional, technical, security, content and user-experience requirements, with critical flows tested successfully. D. When the founder is satisfied and ready. E. Something else.
+- **Assistant recommendation:** C, because a professional appearance alone does not establish that a business platform functions reliably or can be trusted.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex is ready for public launch when it meets its essential business, functional, technical, security, content and user-experience requirements, and its critical user flows have been tested successfully.
+- **Why:** Launch readiness must be demonstrated across the platform's essential requirements and tested user journeys, not judged by appearance or founder satisfaction alone.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q001–Q048.
