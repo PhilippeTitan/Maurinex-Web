@@ -654,3 +654,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q028, Q029, Q030, Q031.
+
+
+## Q038 — Service or system outages
+- **Spine area:** Failure Modes
+- **Question:** What should happen when a Maurinex service or system becomes unavailable?
+- **Context:** Q011, Q017, Q031, Q033–Q035 establish communication, accountability, data protection, infrastructure and real-world continuity expectations.
+- **Options presented:** A. Restore as quickly as possible. B. Inform affected users and provide estimated recovery time. C. Follow an outage process: assess impact, communicate appropriately, restore or provide a workaround, and review the cause afterward. D. Handle case by case without a standard process. E. Something else.
+- **Assistant recommendation:** C, because recovery, communication, continuity and learning all matter.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will follow a standard outage process: assess impact, communicate appropriately with affected users, restore service or provide a workable alternative, and review the cause afterward.
+- **Why:** Rapid restoration alone does not address user impact, communication, continuity or prevention of repeat incidents.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q011, Q017, Q031, Q033, Q034, Q035.
