@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 8.
-- **Decisions recorded:** Q001 through Q008 (confirmed).
+- **Question count:** 9.
+- **Decisions recorded:** Q001 through Q009 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -153,3 +153,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** A combination of standardized packages, flexible pricing and value-based pricing.
 - **Status:** Confirmed.
 - **Implication:** Maurinex's pricing approach combines transparent packages, reasonable flexibility according to client circumstances, and consideration of the value/impact delivered. Later review must ensure flexibility does not undermine profitability or consistency and that value-based pricing is communicated fairly.
+
+
+### Q009 — Clients whose budget is insufficient
+- **Question:** How should Maurinex handle a client whose budget is insufficient?
+- **Context:** Test the flexible pricing philosophy while protecting sustainability and quality.
+- **Options presented:** (A) Reduce scope; (B) offer payment installments while keeping scope intact; (C) discount strategically; (D) recommend a cheaper alternative; (E) combine scope adjustments, installments and alternatives; (F) individual assessment; or custom.
+- **Assistant recommendation:** E, find an attainable solution without absorbing losses.
+- **User answer:** Offer payment installments while keeping the project scope intact.
+- **Status:** Confirmed.
+- **Implication:** Maurinex may use installment payments to help clients afford projects without reducing the agreed scope. Later operational review should define payment schedules, upfront deposits, milestones and protections against nonpayment and cash-flow risk.
