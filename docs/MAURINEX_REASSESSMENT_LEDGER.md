@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 1.
-- **Decisions recorded:** Q001 (confirmed).
+- **Question count:** 2.
+- **Decisions recorded:** Q001 and Q002 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -83,3 +83,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** To solve technological and creative problems for individuals and businesses.
 - **Status:** Confirmed.
 - **Implication:** Maurinex's fundamental purpose is problem-solving across technological and creative domains for both individuals and businesses. This does not yet define its target segments, specific services, or positioning.
+
+
+### Q002 — Primary audience
+- **Question:** Who is Maurinex primarily meant to serve?
+- **Context:** Determine who is prioritized in service, pricing, marketing, and operational decisions.
+- **Options presented:** (A) Individuals; (B) Small businesses and entrepreneurs; (C) Organizations; (D) All three equally; (E) Businesses and organizations primarily; or custom.
+- **Assistant recommendation:** Option E, prioritizing businesses and organizations while retaining individuals as secondary clients.
+- **User answer:** All three equally — individuals, businesses and organizations without a primary segment.
+- **Status:** Confirmed.
+- **Implication:** Maurinex intends to serve individuals, businesses, and organizations equally, without a designated primary audience at this stage. This is a positioning choice to evaluate against marketing clarity and operational capacity later.
