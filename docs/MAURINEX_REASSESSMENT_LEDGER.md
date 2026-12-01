@@ -774,3 +774,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q017, Q019, Q034.
+
+
+## Q046 — When to stop a project
+- **Spine area:** Failure Modes
+- **Question:** When should Maurinex stop a project rather than continue if it becomes harmful, impossible to deliver responsibly or fundamentally unviable?
+- **Context:** Q018 establishes multi-factor project viability; Q020 establishes exclusions for illegal, harmful or values-conflicting work; Q039 establishes a response to financial unsustainability.
+- **Options presented:** A. Only when absolutely impossible to complete. B. When no longer profitable. C. Stop when continued work would be illegal, harmful, unsafe, technically impossible or unreasonably unsustainable, after evaluating responsible alternatives. D. Founder decides based on circumstances. E. Something else.
+- **Assistant recommendation:** C, to protect Maurinex's values, clients and long-term sustainability without treating every difficult project as disposable.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex should stop a project when continued work would be illegal, harmful, unsafe, technically impossible or unreasonably unsustainable, after evaluating responsible alternatives.
+- **Why:** This defines clear stopping conditions while requiring consideration of viable alternatives before ending work.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q018, Q020, Q039.
