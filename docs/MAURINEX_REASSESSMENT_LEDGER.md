@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 21 (Q001–Q020 locked; Q021 open).
-- **Decisions recorded:** Q001 through Q020 (locked); Q021 open.
+- **Question count:** 21 (Q001–Q021 locked).
+- **Decisions recorded:** Q001 through Q021 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Q021 confirms whether the website's existing six service categories represent Maurinex's intended scope; then resolve remaining Scope gaps before Core Flows.
+- **Current next item:** Continue Audit Mode for Scope. The six public service categories are now confirmed as intended scope; verify repository/site evidence and identify any remaining scope boundaries before advancing to Core Flows.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -395,10 +395,10 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Context:** Audit Mode requires existing project information to be prefilled as inferred rather than asking the owner to recreate it. The website's public catalogue is evidence of what is presented, but it does not by itself prove that every category remains an intended, active offering.
 - **Options presented:** (A) Yes, all six represent the intended service scope; (B) they are public-facing categories, but not a definitive statement of current service scope; (C) some should be added, removed or renamed; specify the changes; or something else.
 - **Assistant recommendation:** A only if all six remain services Maurinex intends to offer, subject to later capability and delivery audit. Otherwise choose B or C; website presence alone is not proof of operational readiness.
-- **User answer:** Pending.
-- **Status:** Open.
-- **Decision:** Not yet decided.
-- **Why:** The scope must distinguish intended services from marketing copy and verified delivery capability.
-- **Source:** Inferred from the existing website audit; owner confirmation pending.
+- **User answer:** Yes. All six represent Maurinex's intended service scope.
+- **Status:** Locked.
+- **Decision:** Maurinex's intended service scope includes Web Development, Video Editing, Brand & Identity, Streaming Setup, Tech Support, and Maurinex Media Management.
+- **Why:** The owner confirms that all six existing public-facing service categories represent intended Maurinex services. Operational readiness and exact deliverables remain subject to the later capability and delivery audit.
+- **Source:** Owner answer (confirming the existing website catalogue).
 - **Date:** 2026-11-30.
 - **Depends on:** Q001, Q006, Q007, Q018, Q020.
