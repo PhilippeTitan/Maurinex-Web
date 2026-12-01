@@ -1089,3 +1089,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q060, Q063, Q064, Q065
+
+
+## Q067 — Client credential sharing and access security
+- **Spine area:** Done
+- **Question:** How should Maurinex handle a client who wants to share their account passwords directly with Maurinex?
+- **Context:** Q030 established role-based access and need-to-know permissions; Q037 established formal data-security incident handling; Q066 established account ownership and access arrangements.
+- **Options presented:** A. Accept passwords when necessary, provided they are handled securely. B. Prefer delegated access, role-based permissions or temporary access whenever possible, avoiding direct password sharing. C. Accept password sharing only when no alternative exists, with safeguards, and remove or rotate access afterward. D. Prefer safer delegated access, but use controlled temporary credentials when unavoidable.
+- **Assistant recommendation:** D.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Maurinex should prefer delegated, role-based or temporary access and avoid direct password sharing; controlled temporary credentials may be used only when safer alternatives are unavailable, with appropriate safeguards and removal or rotation afterward.
+- **Why:** This reduces credential exposure and preserves a workable fallback when platforms or client circumstances do not support delegated access.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q030, Q037, Q066
