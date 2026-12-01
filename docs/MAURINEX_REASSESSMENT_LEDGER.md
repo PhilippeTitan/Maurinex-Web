@@ -849,3 +849,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q017, Q049.
+
+
+## Q051 — Post-launch continuity
+- **Spine area:** Done
+- **Question:** What happens after launch?
+- **Context:** Q049 defines launch readiness; Q050 defines validation and testing.
+- **Options:** A. Launch means complete, with essential maintenance only. B. Continuously monitor, maintain and improve based on usage, feedback, performance and business needs. C. Launch completes the initial version; future improvements happen through planned, separately evaluated development phases. D. Something else.
+- **Assistant recommendation:** C, to distinguish delivery completion from ongoing business evolution without creating endless uncontrolled development.
+- **Owner answer:** C
+- **Status:** Locked
+- **Decision:** Launch completes the initial version. Improvements after launch are handled through planned, separately evaluated development phases.
+- **Why:** This establishes a clear completion point while allowing future development to respond to real usage, feedback, performance and business needs through deliberate prioritization.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q049, Q050
