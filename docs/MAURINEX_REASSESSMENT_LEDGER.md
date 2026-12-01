@@ -639,3 +639,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q011, Q014, Q017, Q019, Q034.
+
+
+## Q037 — Data loss, security incidents and privacy breaches
+- **Spine area:** Failure Modes
+- **Question:** How should Maurinex respond to data loss, unauthorized access or exposure of confidential information?
+- **Context:** Q028–Q031 establish the data scope, sources, access controls, and protection/retention expectations. This decision defines incident response.
+- **Options presented:** A. Restore backups and fix the technical problem. B. Investigate, secure systems and inform affected parties when necessary. C. Formal incident process: contain, investigate, recover, notify affected parties as legally or practically required, and prevent recurrence. D. Handle informally based on severity. E. Something else.
+- **Assistant recommendation:** C, because it addresses technical recovery and responsibility toward affected clients.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will follow a formal incident-response process: contain the incident, investigate it, recover affected systems or data, notify affected parties when legally or practically required, and take steps to prevent recurrence.
+- **Why:** Data incidents can affect clients, confidential information, finances and trust; restoring systems alone is insufficient.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q028, Q029, Q030, Q031.
