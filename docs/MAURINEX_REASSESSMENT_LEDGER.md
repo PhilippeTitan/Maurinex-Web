@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 2.
-- **Decisions recorded:** Q001 and Q002 (confirmed).
+- **Question count:** 3.
+- **Decisions recorded:** Q001, Q002 and Q003 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -93,3 +93,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** All three equally — individuals, businesses and organizations without a primary segment.
 - **Status:** Confirmed.
 - **Implication:** Maurinex intends to serve individuals, businesses, and organizations equally, without a designated primary audience at this stage. This is a positioning choice to evaluate against marketing clarity and operational capacity later.
+
+
+### Q003 — Long-term company model
+- **Question:** What kind of company do you want Maurinex to ultimately become?
+- **Context:** Define the company's long-term nature, beyond its current service list.
+- **Options presented:** (A) Service company; (B) Technology/product company; (C) Hybrid services-and-owned-products company; (D) Holding/ecosystem company; (E) Diversified large company; or custom.
+- **Assistant recommendation:** Option C as the initial operating model, potentially evolving into broader structures later.
+- **User answer:** A hybrid company — services fund and support the development of owned products.
+- **Status:** Confirmed.
+- **Implication:** Services and client work are a revenue engine supporting development and growth of Maurinex's own products. Owned products are a strategic component rather than a separate unrelated ambition.
