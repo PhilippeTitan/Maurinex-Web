@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 24 (Q001–Q024 locked).
-- **Decisions recorded:** Q001 through Q024 (locked).
+- **Question count:** 25 (Q001–Q025 locked).
+- **Decisions recorded:** Q001 through Q025 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Scope is covered at the basic level by Q007, Q020 and Q021. Core Flow 1 (client inquiry to project delivery) is confirmed by Q024; identify the remaining essential flows without duplicating this lifecycle.
+- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Scope is covered at the basic level by Q007, Q020 and Q021. Core Flow 1 (client inquiry to project delivery) is confirmed by Q024; Core Flow 2 (product research, validation and lifecycle) is confirmed by Q025. Identify the remaining essential flows without duplicating these.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -152,7 +152,7 @@ This is the current mapping of the locked Q&A decisions to the eight Spine areas
 | Purpose | Q001 and Q022 define the fundamental purpose and the unmet need/consequence; Q003, Q005 and Q006 add the company model, differentiation and client promise. | Covered at basic level |
 | Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora; Q023 confirms Maurinex serves specific-service needs, ongoing-partner needs, and clients who need help identifying a solution. | Covered at basic level |
 | Scope | Q007 establishes that viable new capabilities may be developed; Q020 defines ethical/legal exclusions; Q021 locks the six intended service categories. Exact deliverables and operational boundaries remain for later depth work. | Covered at basic level |
-| Core Flows | Q024 confirms the client inquiry-to-project-delivery lifecycle as an essential flow. Other essential flows still need to be identified at the basic level. | Partial — Open gap |
+| Core Flows | Q024 confirms the client inquiry-to-project-delivery lifecycle; Q025 confirms the owned-product lifecycle, beginning with market research and validation. Other essential flows still need to be identified at the basic level. | Partial — Open gap |
 | Data | No prior answer defines stored data, data sources, access or visibility. | Open |
 | Constraints | Q004, Q007–Q009 and Q018 cover geography, capability growth, pricing, affordability and project viability. Time, technical constraints, connectivity, payment realities, devices and capacity still need evidence/decisions. | Partial — Open gap |
 | Failure Modes | Q014 covers dissatisfaction; Q017 covers quality accountability; Q018 includes risk in project selection. Operational failure scenarios and user impact are not yet mapped. | Partial — Open gap |
@@ -449,3 +449,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer confirming the proposed flow.
 - **Date:** 2026-11-30.
 - **Depends on:** Q006, Q010, Q011, Q012, Q013, Q017, Q018, Q021, Q023.
+
+
+### Q025 — Core Flow 2: Product research, validation and lifecycle
+- **Spine area:** Core Flows.
+- **Question:** Should product development be recognized as another essential Maurinex Core Flow?
+- **Context:** Q003 establishes a hybrid company model in which services fund and support owned products. A complete product flow should account for validating needs and viability before committing development resources.
+- **Options presented:** (A) Product development, launch, maintenance and improvement; (B) include market research and validation before development; (C) product development is secondary to the service business; or something else.
+- **Assistant recommendation:** B, because validating real needs, demand and viability reduces the risk of investing in products without a sound basis.
+- **User answer:** B — include market research and validation before development.
+- **Status:** Locked.
+- **Decision:** Maurinex recognizes an owned-product lifecycle as an essential Core Flow, beginning with market research and validation before development, and continuing through launch, maintenance and improvement.
+- **Why:** Maurinex's hybrid model depends on developing owned products responsibly; validating needs and viability helps direct limited resources toward products with a justified purpose.
+- **Source:** Owner answer selecting option B.
+- **Date:** 2026-11-30.
+- **Depends on:** Q003, Q007, Q016, Q018, Q021.
