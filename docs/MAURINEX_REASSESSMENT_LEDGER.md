@@ -2,7 +2,90 @@
 
 > Persistent source of truth for the collaborative reassessment of Maurinex's identity, promises, services, operations, capabilities, pricing, website, and future direction. This ledger is updated as discussions produce decisions. It is not authorization to implement changes.
 
-## Operating Protocol
+## Governing Ledger Protocol
+
+The owner-supplied **LEDGER PROTOCOL** below governs all future discovery in this project. It supersedes any conflicting question, batching, status, or sequencing rules in the earlier operating notes. The existing Q&A history is retained; prior explicit confirmations are migrated to **Locked** status.
+
+### 0. Instructions to the AI
+- Follow the Spine in order. Do not skip areas.
+- Follow the Question Rules for every question.
+- Follow the Passes in order.
+- Keep this file updated after every locked decision.
+- Because Maurinex already exists, operate in Audit Mode before asking new questions.
+- Never ask a question already answered by the ledger.
+
+### 1. The Spine
+1. **Purpose:** Why does this exist? What happens if it doesn't?
+2. **Users:** Who uses it, and in what situation?
+3. **Scope:** What is in? What is explicitly out?
+4. **Core Flows:** The 3 to 5 things it must do, step by step.
+5. **Data:** What does it store? Where does it come from? Who can see it?
+6. **Constraints:** Money, time, technology, and real-world conditions, including connectivity, payments, devices, and local realities in Haiti.
+7. **Failure Modes:** What can break? What happens to the user when it does?
+8. **Done:** How do we know it is finished? What is the test?
+
+An area is complete only when every entry in it is Locked or Deferred.
+
+### 2. Question Rules
+1. Ask one question at a time.
+2. Each question must end in a decision. Offer 2–4 concrete options when possible, plus “something else.”
+3. Ask only when a question creates a new decision or resolves a conflict.
+4. Before asking, scan locked entries. If the answer is already implied, state it and ask for confirmation instead of repeating it.
+5. If a new answer contradicts a locked entry, stop and identify the contradiction before continuing.
+6. Recommend an option with reasoning when useful, then let the owner decide.
+
+### 3. Passes
+1. **Pass 1 — Spine:** Fill all eight areas at a basic level. No depth yet.
+2. **Pass 2 — Depth:** For each Core Flow, lock its trigger, steps, expected result, and error state.
+3. **Pass 3 — Adversarial:** Challenge every Core Flow with realistic edge cases. Each challenge must end in a new decision or confirmation of an existing one.
+4. **Pass 4 — Audit:** Report contradictions, gaps/Open entries, entries without reasoning, and Deferred items that block progress.
+
+Do not begin a pass until the previous pass is complete.
+
+### 4. Audit Mode
+For this existing project:
+1. Read the code, README, notes, and existing ledger before questioning.
+2. Prefill the Spine from existing evidence, marking entries **Locked (from code)** or **Inferred** where appropriate.
+3. Present the prefilled ledger for owner confirmation.
+4. Ask only about gaps, conflicts, and inferred entries needing confirmation.
+5. Continue through Pass 3 and Pass 4.
+
+Never make the owner re-answer what the project already establishes.
+
+### 5. Ledger Entry Format
+Each decision entry must use:
+- **ID and title**
+- **Status:** Open | Locked | Deferred
+- **Decision:** One or two sentences
+- **Why:** Reason
+- **Source:** Owner answer | From code | Inferred
+- **Date:** YYYY-MM-DD
+- **Depends on:** Other entry IDs, if any
+
+**Status rules**
+- **Open:** Not decided; blocks completion of its area.
+- **Locked:** Decided; may be changed only by reopening with a stated reason.
+- **Deferred:** Consciously postponed, with a trigger for revisiting it.
+
+Reopening a Locked entry requires a written reason in the entry. Preserve the previous decision as history.
+
+### 6. Session Start Checklist
+At the start of each session:
+1. Read this ledger.
+2. Report counts of Locked, Open, and Deferred entries, plus the current area and pass.
+3. Propose the single next question that earns its place under the anti-repetition rule.
+
+### 7. Definition of Complete
+The ledger is complete only when:
+- All eight areas have zero Open entries.
+- Pass 3 has been run on every Core Flow.
+- Pass 4 reports no contradictions.
+- Every Deferred entry has a revisit trigger.
+
+---
+
+## Legacy Operating Notes
+
 
 ### 1. Audit before questioning
 Review existing project files, public-facing copy, service listings, pricing, workflows, and relevant evidence before asking questions. Distinguish verified facts, user-reported facts, assumptions, proposals, and open questions. Avoid asking about things already answered or established.
@@ -46,21 +129,36 @@ The scope will be refined collaboratively and may include:
 - Website technical structure, SEO, privacy, contact flows, and maintenance
 
 ## Status Definitions
-- **Confirmed:** Explicitly agreed by the user.
-- **Provisional:** A working suggestion or assumption awaiting confirmation.
-- **Open:** Not yet answered or decided.
-- **Deferred:** Deliberately postponed.
-- **Revisited:** A prior decision is reopened; its original history remains recorded.
+The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier entries marked Confirmed have been migrated to Locked. Provisional and Revisited may appear only in historical notes, not as current decision statuses.
 
 ## Current State
 
-- **Phase:** Initial audit and reassessment setup.
-- **Question count:** 18.
-- **Decisions recorded:** Q001 through Q018 (confirmed).
-- **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
+- **Phase:** Pass 1 — Spine, Audit Mode in progress.
+- **Question count:** 19 (Q001–Q018 locked; Q019 open).
+- **Decisions recorded:** Q001 through Q018 (locked).
+- **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
+- **Implementation authorized:** No.
+- **Current next item:** Q019, capacity when Maurinex cannot take on a project (Constraints).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
+
+## Audit Mode — Spine Coverage Review
+
+This is a preliminary mapping of the 18 prior answers to the eight Spine areas. It prevents repetition but does not treat adjacent policy decisions as proof that an entire area is complete.
+
+| Spine area | Existing coverage | Status |
+|---|---|---|
+| Purpose | Q001 defines the fundamental purpose; Q003, Q005 and Q006 add the company model, differentiation and client promise. The consequence of Maurinex not existing is not yet explicit. | Partial — Open gap |
+| Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora. User situations and contexts are not yet defined. | Partial — Open gap |
+| Scope | Q007 addresses capability expansion when viable; the current service catalogue is visible in the site audit. Explicit inclusions, exclusions and boundaries are not yet locked. | Partial — Open gap |
+| Core Flows | Q010–Q017 establish client experience, communication, revisions, aftercare, complaints, retention, collaboration and quality accountability. They are policies, not yet 3–5 explicit end-to-end flows. | Open |
+| Data | No prior answer defines stored data, data sources, access or visibility. | Open |
+| Constraints | Q004, Q007–Q009 and Q018 cover geography, capability growth, pricing, affordability and project viability. Time, technical constraints, connectivity, payment realities, devices and capacity still need evidence/decisions. | Partial — Open gap |
+| Failure Modes | Q014 covers dissatisfaction; Q017 covers quality accountability; Q018 includes risk in project selection. Operational failure scenarios and user impact are not yet mapped. | Partial — Open gap |
+| Done | Q012 defines revision boundaries and Q017 requires review before delivery. Service-specific completion criteria and measurable acceptance tests are not yet defined. | Partial — Open gap |
+
+**Pass 1 is not complete.** The prior Q&A is useful and remains locked, but it was not originally structured around this Spine. We will map existing decisions first and ask only for genuine gaps or conflicts. The next pending decision, Q019, concerns capacity and belongs primarily to Constraints.
 
 ## Initial Audit Notes
 
@@ -82,7 +180,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Solve technological and creative problems for individuals and businesses; (B) Transform ideas into functional solutions; (C) Build and manage digital, technological and media solutions; (D) Create an interconnected ecosystem; (E) Establish a Haitian-rooted company with international expansion potential; or custom.
 - **Assistant recommendation:** Option B, as a broad value-oriented statement.
 - **User answer:** To solve technological and creative problems for individuals and businesses.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex's fundamental purpose is problem-solving across technological and creative domains for both individuals and businesses. This does not yet define its target segments, specific services, or positioning.
 
 
@@ -92,7 +190,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Individuals; (B) Small businesses and entrepreneurs; (C) Organizations; (D) All three equally; (E) Businesses and organizations primarily; or custom.
 - **Assistant recommendation:** Option E, prioritizing businesses and organizations while retaining individuals as secondary clients.
 - **User answer:** All three equally — individuals, businesses and organizations without a primary segment.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex intends to serve individuals, businesses, and organizations equally, without a designated primary audience at this stage. This is a positioning choice to evaluate against marketing clarity and operational capacity later.
 
 
@@ -102,7 +200,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Service company; (B) Technology/product company; (C) Hybrid services-and-owned-products company; (D) Holding/ecosystem company; (E) Diversified large company; or custom.
 - **Assistant recommendation:** Option C as the initial operating model, potentially evolving into broader structures later.
 - **User answer:** A hybrid company — services fund and support the development of owned products.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Services and client work are a revenue engine supporting development and growth of Maurinex's own products. Owned products are a strategic component rather than a separate unrelated ambition.
 
 
@@ -112,7 +210,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Haiti first; (B) Haiti and Haitian diaspora simultaneously; (C) International from the start; (D) Caribbean first; (E) Flexible/opportunistic; or custom.
 - **Assistant recommendation:** Option B, maintaining a local base while pursuing diaspora opportunities.
 - **User answer:** Haiti and the Haitian diaspora — serve local clients and Haitians abroad simultaneously.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Market strategy will address both Haiti and the Haitian diaspora, not treat diaspora expansion as a later phase by default.
 
 
@@ -122,7 +220,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Accessibility; (B) Versatility; (C) Quality; (D) Innovation; (E) Trust and partnership; (F) A combination of all these qualities; or custom.
 - **Assistant recommendation:** Option B supported by C and E: versatility as a structural advantage, supported by quality and reliability.
 - **User answer:** A combination of all these qualities, without one defining advantage.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex's intended differentiation is multidimensional—accessibility, versatility, quality, innovation, trust, and partnership—rather than centered on a single defining attribute. Execution and consistency will be needed to make this credible.
 
 
@@ -132,7 +230,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Tailored solutions; (B) Simplifying complex technology and creative problems; (C) Combining creativity, technology and practical execution; (D) Dependable service, clear communication and usable results; (E) Helping clients move from ideas to finished solutions; (F) Combination; or custom.
 - **Assistant recommendation:** F, a combination grounded in deliverable work.
 - **User answer:** We deliver solutions tailored to each client's needs.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex's client promise centers on needs-based customization. The work should be shaped around the client's specific problem rather than forcing clients into standardized solutions, while still maintaining viable scope and repeatable processes.
 
 
@@ -142,7 +240,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Decline; (B) Research, learn and develop capability when viable; (C) Partner with qualified freelancers; (D) Combine B and C, declining when neither viable; (E) Accept most requests and bridge gaps heavily with AI/tools; or custom.
 - **Assistant recommendation:** D, growth with partnerships and clear viability boundaries.
 - **User answer:** Research, learn and develop the capability when the project is viable, even if it isn't currently offered.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex is willing to expand capabilities through research and learning when a project justifies it. Viability is the gate; the company must assess learning time, project risk, delivery standards and feasibility before committing.
 
 
@@ -152,7 +250,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Fixed pricing; (B) custom quotations; (C) hybrid packages and quotes; (D) flexible budget-based pricing; (E) value-based pricing; (F) a combination of standardized packages, flexible pricing and value-based pricing; or custom.
 - **Assistant recommendation:** C, standardized packages for routine services and custom quotations for complex work.
 - **User answer:** A combination of standardized packages, flexible pricing and value-based pricing.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex's pricing approach combines transparent packages, reasonable flexibility according to client circumstances, and consideration of the value/impact delivered. Later review must ensure flexibility does not undermine profitability or consistency and that value-based pricing is communicated fairly.
 
 
@@ -162,7 +260,7 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **Options presented:** (A) Reduce scope; (B) offer payment installments while keeping scope intact; (C) discount strategically; (D) recommend a cheaper alternative; (E) combine scope adjustments, installments and alternatives; (F) individual assessment; or custom.
 - **Assistant recommendation:** E, find an attainable solution without absorbing losses.
 - **User answer:** Offer payment installments while keeping the project scope intact.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex may use installment payments to help clients afford projects without reducing the agreed scope. Later operational review should define payment schedules, upfront deposits, milestones and protections against nonpayment and cash-flow risk.
 
 
@@ -177,7 +275,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Informal and flexible; (B) structured and professional; (C) personal and collaborative; (D) structured but personal, with clear steps and transparent communication; (E) service-dependent; (F) a combination of these approaches; or custom.
 - **Assistant recommendation:** D, combining clear processes with personal collaboration and avoiding unnecessary bureaucracy.
 - **User answer:** A combination of these approaches.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex does not intend to impose one rigid client-experience model on every engagement. It will draw on informal flexibility, professional structure and personal collaboration, adapting the balance to the service, project complexity and client. The later operational review should define which stages are essential for every project and where flexibility is appropriate.
 
 
@@ -187,7 +285,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Communicate when asked or when important; (B) updates at predefined milestones; (C) frequent communication throughout; (D) adapt frequency to the project while always informing clients about important progress, delays and decisions; (E) client-facing project dashboard; (F) combine approaches; or custom.
 - **Assistant recommendation:** D, guaranteeing transparency while allowing communication frequency to vary.
 - **User answer:** Adapt communication frequency to the project, while always keeping clients informed about important progress, delays and decisions.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Communication cadence is project-dependent, but transparency about material progress, delays and decisions is a consistent client commitment. Later workflow design should define what counts as a material update and establish a reliable way to deliver it.
 
 
@@ -197,7 +295,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Unlimited revisions; (B) fixed revision count with extra revisions charged; (C) handle feedback individually without a standard policy; (D) reasonable revisions based on project scope, with additional work or major changes quoted separately; (E) feedback throughout development with formal approvals at key stages; (F) combine approaches; or custom.
 - **Assistant recommendation:** A combination of D and E, protecting scope while involving clients at meaningful stages.
 - **User answer:** Include reasonable revisions based on project scope, with additional work or major changes quoted separately.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Revision allowances should be proportionate to each project's agreed scope. Requests that constitute additional work or major changes fall outside the original scope and should receive a separate quotation. Later policy design should clarify what qualifies as a revision versus a scope change.
 
 
@@ -207,7 +305,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Delivery ends the engagement; (B) short post-delivery support period; (C) optional paid maintenance/support plans; (D) limited included support plus optional ongoing paid maintenance; (E) long-term check-ins and assistance for every client; (F) aftercare varies by service and project; or custom.
 - **Assistant recommendation:** D, qualified by F because different services require different aftercare.
 - **User answer:** Combine B and C: include limited post-delivery support, with optional ongoing paid maintenance.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Projects should include a defined, limited post-delivery support period, with ongoing maintenance available as an optional paid service. Later policy design must specify support duration, coverage, exclusions, response expectations and which service types need maintenance.
 
 
@@ -217,7 +315,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Resolve individually through direct discussion; (B) formal documented complaint process; (C) prioritize correction even at Maurinex's expense; (D) combine direct communication, fair investigation and corrective action based on responsibility and the original agreement; (E) refunds or partial refunds when dissatisfied; (F) case-by-case without predefined policy; or custom.
 - **Assistant recommendation:** D, ensuring complaints are taken seriously while remedies remain grounded in responsibility and the agreement.
 - **User answer:** Combine direct communication, fair investigation and appropriate corrective action based on responsibility and the original agreement.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex should listen and investigate before deciding how to resolve dissatisfaction. Remedies should reflect the facts, who is responsible and what was originally agreed, rather than automatically granting or refusing refunds or extra work. A later policy should define escalation, documentation and possible remedies.
 
 
@@ -227,7 +325,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Deliver well and let clients return; (B) periodic follow-ups and check-ins; (C) build long-term partnerships around evolving needs; (D) combine excellent delivery, appropriate follow-ups and mutually beneficial long-term partnerships; (E) prioritize recurring revenue through subscriptions, retainers and ongoing agreements; (F) adapt by client and service; or custom.
 - **Assistant recommendation:** D, letting long-term relationships grow from trust and demonstrated value rather than sales pressure.
 - **User answer:** Combine excellent project delivery, appropriate follow-ups and long-term partnerships where mutually beneficial.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex wants strong project delivery to be the foundation of client retention, with appropriate follow-ups and longer partnerships when they benefit both sides. This does not imply forcing recurring contracts or unnecessary contact. Later workflows should define useful follow-up moments and relationship ownership.
 
 
@@ -237,7 +335,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Build all capabilities internally; (B) use freelancers/specialists only to fill capability gaps; (C) build a trusted recurring collaborator network; (D) combine internal development with trusted external collaborators and strategic partnerships when beneficial; (E) prioritize strategic business partnerships; (F) assess opportunities individually; or custom.
 - **Assistant recommendation:** D, allowing Maurinex to grow internally without becoming dependent on external providers.
 - **User answer:** Combine internal development with trusted external collaborators and strategic partnerships when beneficial.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex intends to develop and retain internal capabilities while using trusted external collaborators and strategic partnerships when they add value. Later operating policies should clarify partner selection, quality control, client communication, confidentiality, accountability and ownership of deliverables.
 
 
@@ -247,7 +345,7 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Direct contributors own quality; (B) project lead reviews and approves; (C) shared contributor responsibility; (D) Maurinex retains final accountability, contributors own assigned work, and a review process precedes delivery; (E) responsibility depends on the agreement and who performed each part; (F) combine approaches; or custom.
 - **Assistant recommendation:** D, because the client engages Maurinex and Maurinex should own final quality control even when others contribute.
 - **User answer:** Maurinex retains final accountability, with contributors responsible for their assigned work and a review process before delivery.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Maurinex remains accountable to the client for the delivered result. Individual contributors remain responsible for their assigned tasks, while a defined review process must catch issues before delivery. Later workflow design should specify review criteria, approvers, evidence of testing and how defects are corrected.
 
 
@@ -257,5 +355,20 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Options presented:** (A) Accept when technically deliverable; (B) prioritize profitability; (C) prioritize mission and long-term direction; (D) evaluate technical feasibility, profitability, client needs, workload, risk and strategic value together; (E) assess each opportunity individually while remaining broadly open; (F) combine approaches; or custom.
 - **Assistant recommendation:** D, because neither technical possibility nor revenue alone is enough to establish that a project is viable.
 - **User answer:** Evaluate technical feasibility, profitability, client needs, workload, risk and strategic value together.
-- **Status:** Confirmed.
+- **Status:** Locked.
 - **Implication:** Project acceptance should be based on a balanced assessment of delivery capability, commercial viability, client value, available capacity, exposure to risk and strategic alignment. Later workflow design should turn these factors into a practical project qualification process without making it unnecessarily bureaucratic.
+
+
+### Q019 — Capacity constraints and project acceptance
+- **Spine area:** Constraints.
+- **Question:** What should happen when Maurinex lacks the capacity to take on a project?
+- **Context:** Maurinex may have the skills to deliver but lack available time, personnel or operational capacity because of existing commitments.
+- **Options presented:** (A) Decline rather than risk overcommitting; (B) accept and extend the timeline; (C) bring in trusted collaborators; (D) assess and choose between rescheduling, collaboration or declining; (E) accept only if the project's strategic or financial value justifies rearranging priorities; or custom.
+- **Assistant recommendation:** D, because it preserves opportunities without compromising existing commitments or delivery quality.
+- **User answer:** Pending.
+- **Status:** Open.
+- **Decision:** Not yet decided.
+- **Why:** A capacity policy is needed to protect delivery quality and existing commitments while allowing viable opportunities.
+- **Source:** Open question; no owner decision yet.
+- **Date:** 2026-11-30.
+- **Depends on:** Q016, Q017, Q018.
