@@ -1269,3 +1269,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q012, Q053, Q058, Q073, Q076
+
+
+## Q079 — Core Flow 1 internal quality control before client presentation
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** Before presenting completed work to the client, what quality-control process should Maurinex follow?
+- **Options presented:** A. Deliver once work appears finished. B. Basic visual check only. C. Verify deliverables against agreed requirements, test relevant functionality, inspect quality, correct identified issues and complete internal review before client presentation. D. Let the client discover problems during final review.
+- **Assistant recommendation:** C, to operationalize Maurinex's accountability and review commitment.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Before presenting completed work, Maurinex verifies deliverables against agreed requirements, tests relevant functionality, inspects quality, corrects identified issues and completes an internal review.
+- **Why:** A consistent quality-control step reduces avoidable defects and ensures client-facing work is checked against the agreed scope and quality expectations.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q017, Q050, Q073, Q077
