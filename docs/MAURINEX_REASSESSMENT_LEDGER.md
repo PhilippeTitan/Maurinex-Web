@@ -1104,3 +1104,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q030, Q037, Q066
+
+
+## Q068 — Client communication channels and records
+- **Spine area:** Done
+- **Question:** How should Maurinex handle client communication channels and project conversations?
+- **Context:** Q011 established communication frequency and transparency; Q053–Q060 established agreement, acceptance, record retention and handover documentation.
+- **Options presented:** A. Any channel the client prefers. B. Official Maurinex channels only. C. Flexible channels, but formal decisions, approvals, agreements and project records preserved in an official documented channel. D. Email only.
+- **Assistant recommendation:** C, to maintain convenience without losing important project decisions.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Maurinex may use convenient communication channels, but important decisions, approvals, agreements and project records must be preserved in an official documented channel.
+- **Why:** This accommodates clients while ensuring critical project information remains traceable and accessible for accountability and continuity.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q011, Q053, Q055, Q059, Q060
