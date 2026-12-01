@@ -744,3 +744,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q018, Q020.
+
+
+## Q044 — Force majeure and major external disruptions
+- **Spine area:** Failure Modes
+- **Question:** What should Maurinex do when events outside its control, such as natural disasters, political instability, widespread internet outages or other emergencies, disrupt operations?
+- **Context:** Q033–Q035 establish infrastructure resilience, workload management, low-bandwidth and offline-friendly alternatives, and practical payment/connectivity fallbacks.
+- **Options presented:** A. Pause operations until normal conditions return. B. Continue remotely wherever possible. C. Assess safety and operational impact, activate practical continuity alternatives, communicate with affected clients and stakeholders, and adjust or suspend commitments fairly. D. Handle each emergency independently without a standard approach. E. Something else.
+- **Assistant recommendation:** C, because continuity planning must account for safety, infrastructure and conditions outside the company's control.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** During major external disruptions, Maurinex will assess safety and operational impact, activate practical continuity alternatives, communicate with affected clients and stakeholders, and adjust or suspend commitments fairly.
+- **Why:** This balances human safety, operational resilience, stakeholder communication and fair handling of commitments under circumstances Maurinex cannot control.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q033, Q034, Q035.
