@@ -1342,3 +1342,14 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q013, Q053, Q058, Q081, Q083
+
+
+## Q085 — Measuring project success
+- **Pass:** Pass 2 — Depth
+- **Area:** Core Flow 1 — Inquiry-to-project delivery
+- **Status:** Locked
+- **Decision:** Measure project success through a combination of client satisfaction, fulfillment of agreed requirements, quality, delivery performance, financial outcome, and whether the solution achieves its intended purpose.
+- **Why:** Successful delivery must account for both execution and the value the client was meant to receive.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q018, Q049, Q053, Q081, Q082
