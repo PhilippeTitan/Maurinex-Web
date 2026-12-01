@@ -134,11 +134,11 @@ The governing protocol uses only **Open**, **Locked**, and **Deferred**. Earlier
 ## Current State
 
 - **Phase:** Pass 1 — Spine, Audit Mode in progress.
-- **Question count:** 25 (Q001–Q025 locked).
-- **Decisions recorded:** Q001 through Q025 (locked).
+- **Question count:** 26 (Q001–Q026 locked).
+- **Decisions recorded:** Q001 through Q026 (locked).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010–Q018 recorded below.
 - **Implementation authorized:** No.
-- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Scope is covered at the basic level by Q007, Q020 and Q021. Core Flow 1 (client inquiry to project delivery) is confirmed by Q024; Core Flow 2 (product research, validation and lifecycle) is confirmed by Q025. Identify the remaining essential flows without duplicating these.
+- **Current next item:** Continue Pass 1 in Spine order. Purpose is now covered by Q001 and Q022; Users is now covered at the basic Spine level by Q002, Q004 and Q023. Scope is covered at the basic level by Q007, Q020 and Q021. Core Flow 1 (client inquiry to project delivery) is confirmed by Q024; Core Flow 2 (product research, validation and lifecycle) is confirmed by Q025; Core Flow 3 (client support and issue resolution) is confirmed by Q026. Identify any remaining essential flows without duplicating these.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -152,7 +152,7 @@ This is the current mapping of the locked Q&A decisions to the eight Spine areas
 | Purpose | Q001 and Q022 define the fundamental purpose and the unmet need/consequence; Q003, Q005 and Q006 add the company model, differentiation and client promise. | Covered at basic level |
 | Users | Q002 identifies individuals, businesses and organizations equally; Q004 sets Haiti and the Haitian diaspora; Q023 confirms Maurinex serves specific-service needs, ongoing-partner needs, and clients who need help identifying a solution. | Covered at basic level |
 | Scope | Q007 establishes that viable new capabilities may be developed; Q020 defines ethical/legal exclusions; Q021 locks the six intended service categories. Exact deliverables and operational boundaries remain for later depth work. | Covered at basic level |
-| Core Flows | Q024 confirms the client inquiry-to-project-delivery lifecycle; Q025 confirms the owned-product lifecycle, beginning with market research and validation. Other essential flows still need to be identified at the basic level. | Partial — Open gap |
+| Core Flows | Q024 confirms the client inquiry-to-project-delivery lifecycle; Q025 confirms the owned-product lifecycle beginning with market research and validation; Q026 confirms client support and issue resolution. Other essential flows still need to be identified at the basic level. | Partial — Open gap |
 | Data | No prior answer defines stored data, data sources, access or visibility. | Open |
 | Constraints | Q004, Q007–Q009 and Q018 cover geography, capability growth, pricing, affordability and project viability. Time, technical constraints, connectivity, payment realities, devices and capacity still need evidence/decisions. | Partial — Open gap |
 | Failure Modes | Q014 covers dissatisfaction; Q017 covers quality accountability; Q018 includes risk in project selection. Operational failure scenarios and user impact are not yet mapped. | Partial — Open gap |
@@ -464,3 +464,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option B.
 - **Date:** 2026-11-30.
 - **Depends on:** Q003, Q007, Q016, Q018, Q021.
+
+
+### Q026 — Core Flow 3: Client support and issue resolution
+- **Spine area:** Core Flows.
+- **Question:** Should Maurinex have a distinct flow for handling client assistance after delivery, reported problems and ongoing support?
+- **Context:** Q013 establishes limited post-delivery support and optional paid maintenance; Q014 establishes direct communication, fair investigation and corrective action for complaints. This question determines whether these responsibilities form a distinct end-to-end operational flow.
+- **Options presented:** (A) Support requests, troubleshooting, resolution and follow-up; (B) complaints, investigations, corrective action and escalation; (C) combine both into one complete client support and issue-resolution flow; (D) no, these are already part of project delivery; or something else.
+- **Assistant recommendation:** C, because support and complaints are related parts of Maurinex's responsibility to clients, even though their detailed handling steps may differ.
+- **User answer:** C — combine both into one complete client support and issue-resolution flow.
+- **Status:** Locked.
+- **Decision:** Maurinex recognizes client support and issue resolution as an essential Core Flow combining support requests, troubleshooting, complaints, fair investigation, corrective action, escalation where appropriate and follow-up.
+- **Why:** A distinct flow makes post-delivery responsibility and client issue handling visible as an ongoing company function rather than treating all client needs as finished at project delivery.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q011, Q013, Q014, Q015, Q017.
