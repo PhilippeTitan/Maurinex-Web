@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 4.
-- **Decisions recorded:** Q001 through Q004 (confirmed).
+- **Question count:** 5.
+- **Decisions recorded:** Q001 through Q005 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -113,3 +113,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** Haiti and the Haitian diaspora — serve local clients and Haitians abroad simultaneously.
 - **Status:** Confirmed.
 - **Implication:** Market strategy will address both Haiti and the Haitian diaspora, not treat diaspora expansion as a later phase by default.
+
+
+### Q005 — Differentiation
+- **Question:** What should distinguish Maurinex from competitors?
+- **Context:** Establish the decisive value that distinguishes Maurinex from freelancers, agencies, and providers.
+- **Options presented:** (A) Accessibility; (B) Versatility; (C) Quality; (D) Innovation; (E) Trust and partnership; (F) A combination of all these qualities; or custom.
+- **Assistant recommendation:** Option B supported by C and E: versatility as a structural advantage, supported by quality and reliability.
+- **User answer:** A combination of all these qualities, without one defining advantage.
+- **Status:** Confirmed.
+- **Implication:** Maurinex's intended differentiation is multidimensional—accessibility, versatility, quality, innovation, trust, and partnership—rather than centered on a single defining attribute. Execution and consistency will be needed to make this credible.
