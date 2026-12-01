@@ -909,3 +909,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q053
+
+
+## Q055 — Project record retention after closure
+- **Spine area:** Done
+- **Question:** Once a project is accepted and closed, how should its records be handled?
+- **Context:** Q031 established defined retention periods, security controls, backups and appropriate deletion procedures based on data type and legal/business needs. Q053–Q054 established project acceptance and dispute handling.
+- **Options presented:** A. Keep all records indefinitely. B. Retain records for defined periods based on legal, financial, operational and business needs, then securely delete what is no longer needed. C. Keep essential records, deleting working files and unnecessary data after closure. D. Combine defined retention periods with selective retention and deletion.
+- **Assistant recommendation:** D, to preserve important records without accumulating unnecessary client data.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Maurinex will apply defined retention periods and selectively retain essential project records, securely deleting working files and other data when they are no longer needed.
+- **Why:** This balances legal, financial, operational and business recordkeeping needs with data minimization and responsible deletion.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q031, Q053, Q054
