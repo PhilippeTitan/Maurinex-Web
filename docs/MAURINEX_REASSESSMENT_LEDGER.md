@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 15.
-- **Decisions recorded:** Q001 through Q015 (confirmed).
+- **Question count:** 16.
+- **Decisions recorded:** Q001 through Q016 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -229,3 +229,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Combine excellent project delivery, appropriate follow-ups and long-term partnerships where mutually beneficial.
 - **Status:** Confirmed.
 - **Implication:** Maurinex wants strong project delivery to be the foundation of client retention, with appropriate follow-ups and longer partnerships when they benefit both sides. This does not imply forcing recurring contracts or unnecessary contact. Later workflows should define useful follow-up moments and relationship ownership.
+
+
+### Q016 — Partnerships and external collaborators
+- **Question:** How should Maurinex approach partnerships and external collaborators?
+- **Context:** Consider freelancers, agencies, specialists, suppliers and other companies that could help Maurinex deliver projects or expand capabilities.
+- **Options presented:** (A) Build all capabilities internally; (B) use freelancers/specialists only to fill capability gaps; (C) build a trusted recurring collaborator network; (D) combine internal development with trusted external collaborators and strategic partnerships when beneficial; (E) prioritize strategic business partnerships; (F) assess opportunities individually; or custom.
+- **Assistant recommendation:** D, allowing Maurinex to grow internally without becoming dependent on external providers.
+- **User answer:** Combine internal development with trusted external collaborators and strategic partnerships when beneficial.
+- **Status:** Confirmed.
+- **Implication:** Maurinex intends to develop and retain internal capabilities while using trusted external collaborators and strategic partnerships when they add value. Later operating policies should clarify partner selection, quality control, client communication, confidentiality, accountability and ownership of deliverables.
