@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 7.
-- **Decisions recorded:** Q001 through Q007 (confirmed).
+- **Question count:** 8.
+- **Decisions recorded:** Q001 through Q008 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -143,3 +143,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** Research, learn and develop the capability when the project is viable, even if it isn't currently offered.
 - **Status:** Confirmed.
 - **Implication:** Maurinex is willing to expand capabilities through research and learning when a project justifies it. Viability is the gate; the company must assess learning time, project risk, delivery standards and feasibility before committing.
+
+
+### Q008 — Pricing philosophy
+- **Question:** How should Maurinex price its services?
+- **Context:** Establish the pricing philosophy before auditing exact prices.
+- **Options presented:** (A) Fixed pricing; (B) custom quotations; (C) hybrid packages and quotes; (D) flexible budget-based pricing; (E) value-based pricing; (F) a combination of standardized packages, flexible pricing and value-based pricing; or custom.
+- **Assistant recommendation:** C, standardized packages for routine services and custom quotations for complex work.
+- **User answer:** A combination of standardized packages, flexible pricing and value-based pricing.
+- **Status:** Confirmed.
+- **Implication:** Maurinex's pricing approach combines transparent packages, reasonable flexibility according to client circumstances, and consideration of the value/impact delivered. Later review must ensure flexibility does not undermine profitability or consistency and that value-based pricing is communicated fairly.
