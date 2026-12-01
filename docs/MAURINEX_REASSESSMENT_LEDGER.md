@@ -543,3 +543,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q016, Q017, Q028, Q029.
+
+
+
+### Q031 — Data protection and retention
+- **Spine area:** Data.
+- **Question:** How should Maurinex handle information that it stores, especially confidential client and business records?
+- **Context:** Q028–Q030 establish the information categories, input channels and role-based access model. This decision establishes the baseline approach to protecting and retaining information; exact periods and technical controls remain to be specified later.
+- **Options presented:** (A) Keep records indefinitely unless deletion is requested; (B) keep records only while actively needed; (C) use defined retention periods, security controls, backups and appropriate deletion procedures based on data type and legal/business needs; (D) let each department or project decide; or something else.
+- **Assistant recommendation:** C, because different data types have different operational and legal needs and should be governed consistently.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will use defined retention periods, security controls, backups and appropriate deletion procedures according to the data type and applicable legal and business needs.
+- **Why:** This creates a responsible baseline for protecting confidential information, preserving necessary records and avoiding indefinite retention without justification. Specific retention schedules, security standards and deletion workflows remain to be defined.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q028, Q029, Q030.
