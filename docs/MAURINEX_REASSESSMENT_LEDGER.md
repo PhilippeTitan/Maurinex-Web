@@ -591,3 +591,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q004, Q006, Q007, Q018, Q021.
+
+
+
+### Q034 — Time and workload constraints
+- **Spine area:** Constraints.
+- **Question:** How should Maurinex manage deadlines and workload when multiple projects compete for limited time and resources?
+- **Context:** Q019 establishes that capacity constraints should be handled through an appropriate combination of rescheduling, collaboration or declining work. This decision sets the broader principle for balancing time, quality, capacity and project priority.
+- **Options presented:** (A) Prioritize strict deadlines even if workload increases; (B) prioritize quality over speed and adjust timelines when necessary; (C) balance deadlines, quality, capacity and project priority, communicate early and renegotiate when necessary; (D) accept as many projects as possible and manage workload as situations arise; or something else.
+- **Assistant recommendation:** C, because it protects commitments without assuming unlimited capacity.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will balance deadlines, quality, available capacity and project priority; communicate early about risks and renegotiate timelines or commitments when necessary.
+- **Why:** This protects delivery quality and client trust while acknowledging finite time and resources. It also aligns with the existing capacity decision in Q019.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q011, Q017, Q019, Q018.
