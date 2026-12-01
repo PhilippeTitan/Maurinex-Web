@@ -894,3 +894,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q049, Q050, Q051, Q052
+
+
+## Q054 — Disputed project acceptance
+- **Spine area:** Done
+- **Question:** What happens if a client disputes whether delivered work meets the agreement?
+- **Context:** Q053 established that the original agreement defines completion through a review and acceptance process.
+- **Options presented:** A. Founder reviews the agreement and evidence, then makes a final determination. B. Client identifies specific unmet requirements for investigation. C. Both parties review disputed items and agree on a resolution. D. Combine B and C, with the founder coordinating a fair resolution.
+- **Assistant recommendation:** D.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** The client may identify specific unmet requirements; both parties review the disputed items and work toward an agreed resolution, with the founder coordinating the process.
+- **Why:** This grounds the dispute in the agreed requirements, gives the client a fair opportunity to explain the issue, and keeps Maurinex accountable for coordinating a reasonable resolution.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q053
