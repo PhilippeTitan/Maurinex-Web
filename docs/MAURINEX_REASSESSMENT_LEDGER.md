@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 6.
-- **Decisions recorded:** Q001 through Q006 (confirmed).
+- **Question count:** 7.
+- **Decisions recorded:** Q001 through Q007 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -133,3 +133,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** We deliver solutions tailored to each client's needs.
 - **Status:** Confirmed.
 - **Implication:** Maurinex's client promise centers on needs-based customization. The work should be shaped around the client's specific problem rather than forcing clients into standardized solutions, while still maintaining viable scope and repeatable processes.
+
+
+### Q007 — Requests outside current capabilities
+- **Question:** How should Maurinex handle requests outside its current capabilities?
+- **Context:** Establish a boundary and growth approach when clients request services or expertise not currently available.
+- **Options presented:** (A) Decline; (B) Research, learn and develop capability when viable; (C) Partner with qualified freelancers; (D) Combine B and C, declining when neither viable; (E) Accept most requests and bridge gaps heavily with AI/tools; or custom.
+- **Assistant recommendation:** D, growth with partnerships and clear viability boundaries.
+- **User answer:** Research, learn and develop the capability when the project is viable, even if it isn't currently offered.
+- **Status:** Confirmed.
+- **Implication:** Maurinex is willing to expand capabilities through research and learning when a project justifies it. Viability is the gate; the company must assess learning time, project risk, delivery standards and feasibility before committing.
