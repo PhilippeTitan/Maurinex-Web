@@ -1164,3 +1164,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q070, Q023, Q018
+
+
+## Q072 — Core Flow 1 assessment before proposal
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** Once Maurinex understands the client's needs, what happens next?
+- **Options presented:** A. Price immediately and determine execution afterward. B. Evaluate feasibility, scope, resources, risks and value before proposing. C. Create a detailed proposal for every inquiry. D. Let the client dictate the solution and requirements.
+- **Assistant recommendation:** B.
+- **Owner answer:** B.
+- **Status:** Locked
+- **Decision:** After understanding the client's needs, Maurinex evaluates feasibility, scope, resources, risks and value before deciding what solution to propose.
+- **Why:** This evaluation supports responsible commitments, appropriate pricing and sustainable project delivery.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q018, Q071
