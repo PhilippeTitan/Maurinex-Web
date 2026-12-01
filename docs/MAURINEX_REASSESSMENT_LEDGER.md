@@ -1254,3 +1254,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q012, Q053, Q075, Q076
+
+
+## Q078 — Core Flow 1 out-of-scope change requests
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** If a client requests a change outside the agreed scope during execution, what should Maurinex do?
+- **Options presented:** A. Do it automatically. B. Refuse all changes after project start. C. Assess the change, explain its cost, timeline and scope impact, agree the adjustment with the client and document it before proceeding. D. Complete it first and charge afterward.
+- **Assistant recommendation:** C, to manage scope changes transparently.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Maurinex assesses out-of-scope change requests, explains their impact on cost, timeline and scope, agrees on the adjustment with the client, and documents it before proceeding.
+- **Why:** This preserves client choice while preventing unapproved scope expansion, unexpected charges and delivery disputes.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q012, Q053, Q058, Q073, Q076
