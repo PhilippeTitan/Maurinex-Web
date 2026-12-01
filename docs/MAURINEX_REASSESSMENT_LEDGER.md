@@ -1014,3 +1014,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q009, Q014, Q053, Q054, Q055, Q059, Q060
+
+
+## Q062 — Maurinex-initiated project termination
+- **Spine area:** Done
+- **Question:** What happens when Maurinex itself needs to terminate a client project?
+- **Context:** Q020 established exclusions for illegal, harmful or value-conflicting work. Q046 established conditions under which work should stop. Q061 established documented fair closure for client-initiated termination.
+- **Options presented:** A. Terminate when necessary with notice and settlement. B. Only terminate for serious breaches, illegality, safety concerns or impossibility. C. Terminate for any legitimate business reason with fair closure. D. Combine B and C, with notice and fair settlement where practicable.
+- **Assistant recommendation:** D, to protect Maurinex from harmful or unviable projects while treating termination responsibly.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Maurinex may terminate projects for serious breach, illegality, safety concerns, impossibility or other legitimate business reasons, with appropriate notice and a fair settlement and closure process where practicable.
+- **Why:** This preserves the ability to exit projects that cannot responsibly continue while requiring clear communication and fair treatment of outstanding work and obligations.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q020, Q046, Q061
