@@ -924,3 +924,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q031, Q053, Q054
+
+
+## Q056 — Use of client work in portfolios and promotion
+- **Spine area:** Done
+- **Question:** Can Maurinex use completed client projects as portfolio or promotional material?
+- **Context:** Q030 established role-based access and client visibility; Q031 and Q055 established responsible data protection and retention; Q053–Q054 established project acceptance and dispute handling.
+- **Options presented:** A. Freely use completed projects. B. Require explicit client permission. C. Use anonymized work without permission. D. Require permission for identifiable work and use carefully anonymized examples only when identity and confidential information are genuinely protected.
+- **Assistant recommendation:** D, to protect client trust while allowing Maurinex to demonstrate its work.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Maurinex may use identifiable client work for portfolio or promotional purposes only with the client's explicit permission. Anonymized examples may be used without permission only when the client's identity and confidential information are genuinely protected.
+- **Why:** This balances legitimate portfolio and marketing needs with client privacy, confidentiality and trust.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q030, Q031, Q053, Q054, Q055
