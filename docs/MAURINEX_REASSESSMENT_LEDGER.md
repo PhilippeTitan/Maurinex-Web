@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 16.
-- **Decisions recorded:** Q001 through Q016 (confirmed).
+- **Question count:** 17.
+- **Decisions recorded:** Q001 through Q017 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -239,3 +239,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Combine internal development with trusted external collaborators and strategic partnerships when beneficial.
 - **Status:** Confirmed.
 - **Implication:** Maurinex intends to develop and retain internal capabilities while using trusted external collaborators and strategic partnerships when they add value. Later operating policies should clarify partner selection, quality control, client communication, confidentiality, accountability and ownership of deliverables.
+
+
+### Q017 — Project quality and accountability
+- **Question:** Who should own responsibility for the quality of a delivered project?
+- **Context:** Establish accountability when work involves Maurinex staff, AI tools, freelancers, contractors or external partners.
+- **Options presented:** (A) Direct contributors own quality; (B) project lead reviews and approves; (C) shared contributor responsibility; (D) Maurinex retains final accountability, contributors own assigned work, and a review process precedes delivery; (E) responsibility depends on the agreement and who performed each part; (F) combine approaches; or custom.
+- **Assistant recommendation:** D, because the client engages Maurinex and Maurinex should own final quality control even when others contribute.
+- **User answer:** Maurinex retains final accountability, with contributors responsible for their assigned work and a review process before delivery.
+- **Status:** Confirmed.
+- **Implication:** Maurinex remains accountable to the client for the delivered result. Individual contributors remain responsible for their assigned tasks, while a defined review process must catch issues before delivery. Later workflow design should specify review criteria, approvers, evidence of testing and how defects are corrected.
