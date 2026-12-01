@@ -834,3 +834,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q001–Q048.
+
+
+## Q050 — Launch validation and testing
+- **Spine area:** Done
+- **Question:** Who or what should validate that Maurinex is ready for launch?
+- **Context:** Q049 establishes that launch readiness requires essential business, functional, technical, security, content and user-experience requirements plus successful testing of critical flows. This decision defines validation methods and accountability.
+- **Options presented:** A. Founder personally tests everything. B. Automated tests and technical checks. C. Combine founder review, automated testing, technical/security checks and real-user testing of critical journeys. D. External professionals independently validate everything. E. Something else.
+- **Assistant recommendation:** C, because the founder retains final approval but validation should not depend entirely on personal inspection.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex launch validation will combine founder review, automated testing, technical and security checks, and real-user testing of critical user journeys.
+- **Why:** Multiple validation methods catch different classes of problems; founder review retains ownership while automation, specialist checks and real-user feedback broaden coverage.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q017, Q049.
