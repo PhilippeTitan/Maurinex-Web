@@ -575,3 +575,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q003, Q007, Q018, Q025.
+
+
+
+### Q033 — Technology and infrastructure constraints
+- **Spine area:** Constraints.
+- **Question:** How should Maurinex approach technology and infrastructure decisions, considering its operating environment in Haiti and its diaspora market?
+- **Context:** Maurinex serves Haiti and the diaspora (Q004), and its solutions must be tailored to client needs (Q006). This decision establishes the criteria for choosing technology; individual architecture and platform choices remain project-specific.
+- **Options presented:** (A) Prioritize modern technology and the most advanced available tools; (B) prioritize affordable, widely accessible and reliable technology; (C) balance innovation, affordability, reliability, scalability and compatibility with real-world conditions; (D) choose whatever is most convenient per project without a shared standard; or something else.
+- **Assistant recommendation:** C, because a technically advanced solution is not automatically suitable if it is unaffordable, unreliable or difficult to use in the target environment.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will balance innovation, affordability, reliability, scalability and compatibility with real-world operating conditions when making technology and infrastructure decisions.
+- **Why:** This ensures technology choices serve actual client and business needs across Haiti and the diaspora rather than prioritizing novelty at the expense of usability or sustainability.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q004, Q006, Q007, Q018, Q021.
