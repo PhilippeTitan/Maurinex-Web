@@ -479,3 +479,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q011, Q013, Q014, Q015, Q017.
+
+
+
+### Q027 — Business development and client acquisition
+- **Spine area:** Core Flows.
+- **Question:** Should attracting new clients and developing business opportunities be a separate essential Maurinex flow?
+- **Context:** Q024 covers the operational journey after a client makes an inquiry. This decision determines whether Maurinex's own work to create those opportunities—through marketing, acquisition, partnerships and business development—is a separate essential company flow.
+- **Options presented:** (A) Marketing, lead generation, inquiries and client acquisition; (B) include partnerships, referrals and strategic business opportunities; (C) combine marketing, client acquisition, partnerships and business development; (D) these activities are part of the client inquiry flow; or something else.
+- **Assistant recommendation:** C, because client acquisition begins before a client inquiry exists, and partnerships/referrals are additional ways to create opportunities.
+- **User answer:** C — combine marketing, client acquisition, partnerships and business development.
+- **Status:** Locked.
+- **Decision:** Maurinex recognizes business development and client acquisition as an essential Core Flow combining marketing, lead generation, client acquisition, partnerships, referrals and strategic business opportunities.
+- **Why:** This makes the work of creating sustainable opportunities for the company distinct from the client inquiry-to-delivery process that begins after a prospective client approaches Maurinex.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q002, Q003, Q004, Q005, Q015, Q016, Q018, Q024.
