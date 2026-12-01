@@ -559,3 +559,19 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer selecting option C.
 - **Date:** 2026-11-30.
 - **Depends on:** Q028, Q029, Q030.
+
+
+
+### Q032 — Financial resources and funding model
+- **Spine area:** Constraints.
+- **Question:** What financial model should guide Maurinex when planning projects, operations and product development?
+- **Context:** Q003 establishes a hybrid company model in which services fund and support owned products. This decision clarifies the broad funding sources Maurinex may responsibly use; specific budgets, spending limits and approval rules remain open.
+- **Options presented:** (A) Operate strictly within currently available cash; (B) use available funds and reinvest revenue as it comes in; (C) combine current cash, reinvested revenue, planned budgets and carefully evaluated external funding or partnerships; (D) pursue external investment or financing aggressively; or something else.
+- **Assistant recommendation:** C, to support measured growth while tying spending to financial reality and avoiding dependence on unconfirmed financing.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex's financial approach may combine currently available funds, reinvested revenue, planned budgets and carefully evaluated external funding or partnerships.
+- **Why:** This gives Maurinex multiple responsible ways to finance operations and growth while requiring external financing and partnerships to be evaluated rather than assumed. Specific budgets, cash-flow thresholds and spending approvals remain to be determined.
+- **Source:** Owner answer selecting option C.
+- **Date:** 2026-11-30.
+- **Depends on:** Q003, Q007, Q018, Q025.
