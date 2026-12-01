@@ -954,3 +954,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q015, Q056
+
+
+## Q058 — Requests after project acceptance
+- **Spine area:** Done
+- **Question:** What should Maurinex do when a client requests a service or feature after the project has been accepted?
+- **Context:** Q012 established reasonable in-scope revisions and separate quotes for additional work or major changes. Q013 established limited post-delivery support and optional paid maintenance. Q053–Q054 established acceptance and dispute handling.
+- **Options presented:** A. Always treat it as new paid work. B. Check the original agreement and support obligations first. C. Handle small requests as goodwill and quote substantial additions separately. D. Combine agreement review with reasonable goodwill.
+- **Assistant recommendation:** D, to protect the original scope while allowing reasonable goodwill.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Maurinex will first determine whether a post-acceptance request falls under the original agreement or existing support obligations. Requests outside those obligations may be handled as reasonable goodwill when appropriate, while substantial additions are quoted separately.
+- **Why:** This respects the agreed scope and support commitments while preserving flexibility for proportionate goodwill and clearly priced additional work.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q012, Q013, Q053, Q054
