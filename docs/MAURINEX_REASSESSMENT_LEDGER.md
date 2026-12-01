@@ -714,3 +714,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q009, Q011, Q018, Q034.
+
+
+## Q042 — Reputational damage
+- **Spine area:** Failure Modes
+- **Question:** How should Maurinex respond to public criticism, negative reviews or accusations that could damage its reputation?
+- **Context:** Q014 establishes fair investigation and corrective action for complaints; Q017 establishes final accountability; Q020 establishes values-based boundaries.
+- **Options presented:** A. Respond publicly and defend Maurinex immediately. B. Investigate privately and avoid public engagement. C. Verify facts, assess responsibility, respond professionally through the appropriate channel, correct legitimate failures and protect confidential information. D. Let the situation settle unless serious. E. Something else.
+- **Assistant recommendation:** C, because reputation should be protected through truth, accountability and professionalism, not reflexive defensiveness.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** Maurinex will verify the facts, assess responsibility, respond professionally through the appropriate channel, correct legitimate failures and protect confidential information when facing reputational criticism or accusations.
+- **Why:** This balances transparency and accountability with fairness, professionalism and confidentiality.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q014, Q017, Q020.
