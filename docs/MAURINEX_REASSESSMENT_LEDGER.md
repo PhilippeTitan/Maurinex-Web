@@ -684,3 +684,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer.
 - **Date:** 2026-11-30.
 - **Depends on:** Q008, Q009, Q018, Q032.
+
+
+## Q040 — Loss of a key collaborator
+- **Spine area:** Failure Modes
+- **Question:** What should Maurinex do if a key employee, contractor or partner becomes unavailable during an important project?
+- **Context:** Q016 establishes internal development and trusted external collaborators; Q017 establishes Maurinex's final accountability; Q019 and Q034 establish capacity and deadline management.
+- **Options presented:** A. Find a replacement immediately. B. Redistribute internally and adjust deadlines. C. Assess impact, secure project knowledge and assets, then choose internal reassignment, a qualified replacement, schedule adjustment or renegotiation. D. Pause until the original person returns. E. Something else.
+- **Assistant recommendation:** C, to protect continuity and quality without assuming every collaborator can be replaced immediately.
+- **User answer:** C.
+- **Status:** Locked.
+- **Decision:** If a key collaborator becomes unavailable, Maurinex will assess the impact, secure relevant project knowledge and assets, and choose an appropriate response: internal reassignment, a qualified replacement, schedule adjustment or renegotiation.
+- **Why:** This protects project continuity, preserves essential knowledge and assets, and keeps Maurinex accountable for delivery while adapting to the actual situation.
+- **Source:** Owner answer.
+- **Date:** 2026-11-30.
+- **Depends on:** Q016, Q017, Q019, Q034.
