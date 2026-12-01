@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 11.
-- **Decisions recorded:** Q001 through Q011 (confirmed).
+- **Question count:** 12.
+- **Decisions recorded:** Q001 through Q012 (confirmed).
 - **Checkpoint:** Q001–Q009 checkpoint retained; Q010 recorded below.
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
@@ -189,3 +189,13 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **User answer:** Adapt communication frequency to the project, while always keeping clients informed about important progress, delays and decisions.
 - **Status:** Confirmed.
 - **Implication:** Communication cadence is project-dependent, but transparency about material progress, delays and decisions is a consistent client commitment. Later workflow design should define what counts as a material update and establish a reliable way to deliver it.
+
+
+### Q012 — Client feedback and revisions
+- **Question:** How should Maurinex handle client feedback and requested revisions?
+- **Context:** Set expectations for client influence over the final result and establish boundaries for revision work and scope changes.
+- **Options presented:** (A) Unlimited revisions; (B) fixed revision count with extra revisions charged; (C) handle feedback individually without a standard policy; (D) reasonable revisions based on project scope, with additional work or major changes quoted separately; (E) feedback throughout development with formal approvals at key stages; (F) combine approaches; or custom.
+- **Assistant recommendation:** A combination of D and E, protecting scope while involving clients at meaningful stages.
+- **User answer:** Include reasonable revisions based on project scope, with additional work or major changes quoted separately.
+- **Status:** Confirmed.
+- **Implication:** Revision allowances should be proportionate to each project's agreed scope. Requests that constitute additional work or major changes fall outside the original scope and should receive a separate quotation. Later policy design should clarify what qualifies as a revision versus a scope change.
