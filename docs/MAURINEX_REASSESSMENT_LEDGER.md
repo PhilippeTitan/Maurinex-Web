@@ -8,8 +8,7 @@
 Review existing project files, public-facing copy, service listings, pricing, workflows, and relevant evidence before asking questions. Distinguish verified facts, user-reported facts, assumptions, proposals, and open questions. Avoid asking about things already answered or established.
 
 ### 2. Collaborative discovery
-- Begin with a small initial set of foundational questions to establish direction.
-- Follow with batches of 10 questions when appropriate.
+- Present questions as selectable multiple-choice options by default, with a custom-answer option. Use the question count and batching flexibly; do not impose a predetermined total or rigid batch size.
 - Explain context and relevant trade-offs for each question; make a recommendation when it helps.
 - The Visionaire makes final decisions. Assistant recommendations and defaults are not decisions unless explicitly accepted.
 - Keep questions focused and avoid duplicates. Reopen decisions only if requested, new evidence emerges, or circumstances materially change.
@@ -56,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 0.
-- **Decisions recorded:** None yet.
+- **Question count:** 1.
+- **Decisions recorded:** Q001 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -74,3 +73,13 @@ These are preliminary observations from earlier source inspection and must be va
 
 Questions and answers will be added below in sequence, with checkpoints and status annotations as discovery proceeds.
 
+
+
+### Q001 — Foundational identity
+- **Question:** If Maurinex were stripped of its website, services, products, branding and social media presence, what is the one thing it would still fundamentally exist to do?
+- **Context:** Establish the underlying purpose independently of the current activities and offerings.
+- **Options presented:** (A) Solve technological and creative problems for individuals and businesses; (B) Transform ideas into functional solutions; (C) Build and manage digital, technological and media solutions; (D) Create an interconnected ecosystem; (E) Establish a Haitian-rooted company with international expansion potential; or custom.
+- **Assistant recommendation:** Option B, as a broad value-oriented statement.
+- **User answer:** To solve technological and creative problems for individuals and businesses.
+- **Status:** Confirmed.
+- **Implication:** Maurinex's fundamental purpose is problem-solving across technological and creative domains for both individuals and businesses. This does not yet define its target segments, specific services, or positioning.
