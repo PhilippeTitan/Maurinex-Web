@@ -969,3 +969,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-11-30
 - **Depends on:** Q012, Q013, Q053, Q054
+
+
+## Q059 — Project handover documentation
+- **Spine area:** Done
+- **Question:** Should Maurinex formally document project handover at completion?
+- **Context:** Q013 established limited post-delivery support and optional ongoing maintenance. Q053–Q055 established completion, acceptance, dispute handling and record retention.
+- **Options presented:** A. Full handover documentation for every project. B. Only for complex projects or projects involving ongoing maintenance. C. Only when requested by the client. D. Basic handover for all projects, with detailed documentation for complex projects.
+- **Assistant recommendation:** D, to create consistency without imposing unnecessary documentation work on small projects.
+- **Owner answer:** D.
+- **Status:** Locked
+- **Decision:** Every completed project receives a basic handover record; complex projects receive more detailed handover documentation appropriate to their needs.
+- **Why:** A consistent minimum handover supports clarity and continuity, while scaling documentation effort to project complexity.
+- **Source:** Owner answer
+- **Date:** 2026-11-30
+- **Depends on:** Q013, Q053, Q054, Q055
