@@ -1044,3 +1044,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q016, Q017, Q059, Q060
+
+
+## Q064 — Reuse of general knowledge and experience
+- **Spine area:** Done
+- **Question:** Should Maurinex be allowed to reuse techniques, know-how and general experience gained while working on client projects?
+- **Context:** Q063 established that custom deliverables belong to the client after agreed payment, while Maurinex retains reusable tools, frameworks and pre-existing assets; third-party components remain licensed.
+- **Options presented:** A. Freely reuse everything, including project code and designs. B. Reuse general knowledge, skills, techniques and experience, but not client-owned deliverables or confidential information. C. No reuse of anything learned or created. D. Define reuse rights individually in each agreement.
+- **Assistant recommendation:** B, to permit continued learning and expertise development while protecting client property and confidentiality.
+- **Owner answer:** B.
+- **Status:** Locked
+- **Decision:** Maurinex may reuse general skills, knowledge, techniques and experience acquired through client projects, but may not reuse client-owned deliverables or confidential information without authorization.
+- **Why:** General professional expertise can grow and be applied across projects without violating client ownership or confidentiality.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q063
