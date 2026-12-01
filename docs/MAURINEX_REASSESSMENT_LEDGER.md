@@ -1224,3 +1224,18 @@ All nine decisions confirmed. Maurinex aims to solve technological and creative 
 - **Source:** Owner answer
 - **Date:** 2026-12-01
 - **Depends on:** Q024, Q073, Q074
+
+
+## Q076 — Core Flow 1 tracking and communication during execution
+- **Pass:** Pass 2 — Depth
+- **Core Flow:** Q024 — Client inquiry to project delivery
+- **Question:** How should Maurinex track progress and manage the project while work is underway?
+- **Options presented:** A. Informal memory and conversations. B. Internal tracking, communicate only when asked. C. Organized internal tracking and meaningful communication of progress, decisions, delays or issues according to project needs. D. Daily reports for every project.
+- **Assistant recommendation:** C, combining organized management with appropriate client communication.
+- **Owner answer:** C.
+- **Status:** Locked
+- **Decision:** Maurinex maintains organized internal task and progress tracking, and communicates meaningful progress, decisions, delays or issues according to the project's needs.
+- **Why:** This supports execution visibility, accountability and client confidence without unnecessary reporting overhead.
+- **Source:** Owner answer
+- **Date:** 2026-12-01
+- **Depends on:** Q011, Q034, Q075
