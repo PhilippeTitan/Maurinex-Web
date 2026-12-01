@@ -55,8 +55,8 @@ The scope will be refined collaboratively and may include:
 ## Current State
 
 - **Phase:** Initial audit and reassessment setup.
-- **Question count:** 5.
-- **Decisions recorded:** Q001 through Q005 (confirmed).
+- **Question count:** 6.
+- **Decisions recorded:** Q001 through Q006 (confirmed).
 - **Implementation authorized:** No.
 - **Reference website:** https://maurinex.netlify.app
 - **Reference repository:** https://github.com/PhilippeTitan/Maurinex-Web
@@ -123,3 +123,13 @@ Questions and answers will be added below in sequence, with checkpoints and stat
 - **User answer:** A combination of all these qualities, without one defining advantage.
 - **Status:** Confirmed.
 - **Implication:** Maurinex's intended differentiation is multidimensional—accessibility, versatility, quality, innovation, trust, and partnership—rather than centered on a single defining attribute. Execution and consistency will be needed to make this credible.
+
+
+### Q006 — Client promise
+- **Question:** What should Maurinex promise its clients?
+- **Context:** Define the actual promise clients can rely on, rather than a slogan.
+- **Options presented:** (A) Tailored solutions; (B) Simplifying complex technology and creative problems; (C) Combining creativity, technology and practical execution; (D) Dependable service, clear communication and usable results; (E) Helping clients move from ideas to finished solutions; (F) Combination; or custom.
+- **Assistant recommendation:** F, a combination grounded in deliverable work.
+- **User answer:** We deliver solutions tailored to each client's needs.
+- **Status:** Confirmed.
+- **Implication:** Maurinex's client promise centers on needs-based customization. The work should be shaped around the client's specific problem rather than forcing clients into standardized solutions, while still maintaining viable scope and repeatable processes.
