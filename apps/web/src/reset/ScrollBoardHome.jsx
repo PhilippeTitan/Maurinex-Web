@@ -64,8 +64,8 @@ export default function ScrollBoardHome({ title }) {
             <div className="serviceCardTrackViewport">
               <div className="serviceCardTrack">
                 {cards.map((cardIndex) => {
-                  const riseStart = 0.2 + cardIndex * 0.1
-                  const riseProgress = clamp((scrollProgress - riseStart) / 0.1, 0, 1)
+                  const riseStart = 0.2 + cardIndex * 0.075
+                  const riseProgress = clamp((scrollProgress - riseStart) / 0.075, 0, 1)
                   const dropStart = 0.76 + cardIndex * 0.04
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
                   const riseY = (1 - riseProgress) * viewportHeight * 0.45
