@@ -131,7 +131,7 @@ Requirements to design before Phase 5 (no code yet):
 | 0 | Checkpoint tag `pre-reset-2026-12-08` | ✅ done |
 | A | Move app to `apps/web` unchanged, retarget Vite, keep `publish = dist` | build + `/mx-control` + functions verified |
 | B | Extract `packages/{brand,services,i18n}` behind re-export shims | build + visual parity verified |
-| C | Fresh visual system, new IA, real desktop `/about`, `/services`, `/how`, translation of tiers | owner review of designs |
+| C | Fresh visual system, new IA, real desktop `/about`, `/services`, `/how`, full EN/FR/ES/HT service copy | owner review of designs + FR/HT wording (`docs/architecture/PHASE-C-CHECKLIST.md`) |
 | D | Remove legacy `index.css`/`mobile.css`/old pages, drop shims | wordmark screenshot parity |
 | E | Expo app + customer API design | separate approval |
 | F | Backend hardening (secret encryption, helper exposure, migrations) | separate approval |
@@ -148,3 +148,9 @@ Run after every step; all must pass before Phase C starts.
 4. `GET /.netlify/functions/mx_auth_me` returns `401 unauthorized` JSON (not a 404/502).
 5. No file under `netlify/` has changed (`git diff --stat pre-reset-2026-12-08 -- netlify`).
 6. Root `package.json` dependencies and `package-lock.json` are unchanged (so `npm ci` still resolves).
+7. Static MX Control assets are byte-identical to `pre-reset-2026-12-08`
+   (`git diff --stat pre-reset-2026-12-08 -- apps/web/public/mx-control`).
+
+**Note on check 4:** an unauthenticated `401` proves the guard is in front of the
+handler, not that the backend works. Authenticated and database verification is a
+separate task requiring owner credentials — see `docs/architecture/BACKEND-VERIFICATION.md`.
