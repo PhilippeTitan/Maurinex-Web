@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { LANGUAGE_NAMES, LOCALES, useLang, useT } from '@mx/i18n'
+import ScrollBoardHome from './ScrollBoardHome.jsx'
 
 const NAV_ITEMS = [
   { path: '/', key: 'nav.home' },
@@ -84,10 +85,14 @@ export default function BlackScreensApp() {
         </nav>
       </header>
 
-      <main id="main" className="blackScreenMain" tabIndex={-1}>
-        <h1>{title}</h1>
-        {!knownPath && <a href="/">{t('common.returnHome')}</a>}
-      </main>
+      {path === '/' ? (
+        <ScrollBoardHome title={title} />
+      ) : (
+        <main id="main" className="blackScreenMain" tabIndex={-1}>
+          <h1>{title}</h1>
+          {!knownPath && <a href="/">{t('common.returnHome')}</a>}
+        </main>
+      )}
 
       <footer className="blackScreenFooter">
         <nav aria-label={t('footer.legal.title')}>
