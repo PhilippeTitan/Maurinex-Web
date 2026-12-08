@@ -82,6 +82,13 @@ button:focus-visible {
   gap: 24px;
 }
 
+.blackScreenHeader {
+  position: sticky;
+  top: clamp(20px, 4vw, 52px);
+  z-index: 10;
+  background: #000;
+}
+
 .blackScreenHeader nav,
 .blackScreenFooter nav,
 .blackScreenLanguages {
