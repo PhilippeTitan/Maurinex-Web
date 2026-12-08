@@ -43,10 +43,6 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const cardReveal = clamp((scrollProgress - 0.08) / 0.14, 0, 1)
-  const horizontalProgress = clamp((scrollProgress - 0.22) / 0.52, 0, 1)
-  const viewportWidth = typeof window === 'undefined' ? 0 : window.innerWidth
-  const trackX = viewportWidth * 0.82 * (1 - horizontalProgress)
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
@@ -65,24 +61,25 @@ export default function ScrollBoardHome({ title }) {
           </div>
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
             <h2 id="service-board-title">{t('nav.services')}</h2>
-            <div
-              className="serviceCardTrackViewport"
-              style={{
-                opacity: cardReveal,
-                transform: `translate3d(0, ${(1 - cardReveal) * viewportHeight * 0.45}px, 0)`,
-              }}
-            >
-              <div
-                className="serviceCardTrack"
-                style={{ transform: `translate3d(${trackX}px, 0, 0)` }}
-              >
+            <div className="serviceCardTrackViewport">
+              <div className="serviceCardTrack">
                 {cards.map((cardIndex) => {
-                  const dropStart = 0.75 + (cardIndex / Math.max(1, cards.length)) * 0.18
-                  const dropProgress = clamp((scrollProgress - dropStart) / 0.1, 0, 1)
+                  const riseStart = 0.2 + cardIndex * 0.1
+                  const riseProgress = clamp((scrollProgress - riseStart) / 0.1, 0, 1)
+                  const dropStart = 0.76 + cardIndex * 0.04
+                  const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
+                  const riseY = (1 - riseProgress) * viewportHeight * 0.45
                   const dropY = dropProgress * (viewportHeight + 40)
 
                   return (
-                    <div className="serviceCardSlot" key={cardIndex}>
+                    <div
+                      className="serviceCardSlot"
+                      key={cardIndex}
+                      style={{
+                        opacity: riseProgress,
+                        transform: `translate3d(0, ${riseY}px, 0)`,
+                      }}
+                    >
                       <div className="casePlaceholder" aria-hidden="true">
                         <span className="casePlaceholderMedia" />
                         <span className="casePlaceholderBody" />
