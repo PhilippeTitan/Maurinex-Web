@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { fileURLToPath, URL } from 'node:url'
+import { fileURLToPath, URL, pathToFileURL } from 'node:url'
+import path from 'node:path'
 
 // apps/web is the Vite root. The build still lands in the repository-root `dist/`
 // so Netlify's existing `publish = "dist"` contract does not change.
@@ -22,13 +23,43 @@ const mxControlDevIndex = () => ({
   },
 })
 
+// Build-time translation gate. The runtime provider throws the same errors, but
+// Vite never executes app code during a build — so without this plugin a broken
+// dictionary would ship. Any missing locale, unknown locale or catalogue key
+// without copy fails `npm run build`.
+const i18nGuard = () => ({
+  name: 'i18n-guard',
+  async buildStart() {
+    const i18nDir = fileURLToPath(new URL('../../packages/i18n/src', import.meta.url))
+    const catalogPath = fileURLToPath(new URL('../../packages/services/src/catalog.js', import.meta.url))
+
+    const { UI_STRINGS } = await import(pathToFileURL(path.join(i18nDir, 'strings.js')).href)
+    const { SERVICE_STRINGS } = await import(pathToFileURL(path.join(i18nDir, 'services.js')).href)
+    const { requiredServiceKeys } = await import(pathToFileURL(catalogPath).href)
+    const { validateI18n } = await import(pathToFileURL(path.join(i18nDir, 'validate.js')).href)
+
+    const stats = validateI18n({
+      uiStrings: UI_STRINGS,
+      serviceStrings: SERVICE_STRINGS,
+      requiredServiceKeys: requiredServiceKeys(),
+    })
+
+    this.info(
+      `i18n: ${stats.uiKeys} UI keys + ${stats.serviceKeys} service keys × 4 locales validated`,
+    )
+  },
+})
+
 export default defineConfig({
-  plugins: [react(), mxControlDevIndex()],
+  plugins: [react(), mxControlDevIndex(), i18nGuard()],
 
   resolve: {
     alias: {
       '@mx/brand': fileURLToPath(new URL('../../packages/brand/src', import.meta.url)),
+      '@mx/services/catalog': fileURLToPath(new URL('../../packages/services/src/catalog.js', import.meta.url)),
+      '@mx/services/localize': fileURLToPath(new URL('../../packages/services/src/localize.js', import.meta.url)),
       '@mx/services': fileURLToPath(new URL('../../packages/services/src', import.meta.url)),
+      '@mx/i18n/services': fileURLToPath(new URL('../../packages/i18n/src/services.js', import.meta.url)),
       '@mx/i18n': fileURLToPath(new URL('../../packages/i18n/src', import.meta.url)),
     },
   },

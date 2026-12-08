@@ -6,7 +6,11 @@
   "description": "Maurinex translations (EN/FR/ES/HT) and language context",
   "main": "src/index.jsx",
   "exports": {
-    ".": "./src/index.jsx"
+    ".": "./src/index.jsx",
+    "./services": "./src/services.js",
+    "./strings": "./src/strings.js",
+    "./locales": "./src/locales.js",
+    "./validate": "./src/validate.js"
   },
   "peerDependencies": {
     "react": ">=18"

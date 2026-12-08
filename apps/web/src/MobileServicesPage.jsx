@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
+import { localizeTier } from '@mx/services/localize';
 import { SERVICES } from './data/services';
 import MetallicWordmark from './components/MetallicWordmark';
 import LazyBackground from './components/LazyBackground';
@@ -12,25 +13,10 @@ const ArrowRight = ({ size = 24 }) => (
   </svg>
 );
 
-function translateOr(t, key, fallback) {
-  const value = t(key);
-  return value === key ? fallback : value;
-}
-
-function getTierTranslationId(serviceId) {
-  return serviceId === 'media-management' ? 'media' : serviceId;
-}
-
 function getLocalizedTier(tier, serviceId, tierIndex, t) {
-  const svcKey = getTierTranslationId(serviceId);
-  const name = translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.name`, tier.name);
-  const desc = translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.desc`, tier.desc);
-  const inheritLabel = tier.inheritLabel
-    ? translateOr(t, `svc.${svcKey}.tier${tierIndex + 1}.inherit`, tier.inheritLabel)
-    : null;
-  const translatedFeatures = t(`svc.${svcKey}.tier${tierIndex + 1}.features`);
-  const features = Array.isArray(translatedFeatures) ? translatedFeatures : tier.features;
-  return { ...tier, name, desc, inheritLabel, features };
+  // Catalogue tiers carry their own key set; localizeTier resolves every string
+  // through `t` and throws if one is missing.
+  return localizeTier(tier, t);
 }
 
 const TierCheckSilver = () => (
@@ -127,7 +113,7 @@ export default function MobileServicesPage({ setPath }) {
     video:  { title: t('svc.video.title'),  tagline: t('svc.video.tagline') },
     stream: { title: t('svc.stream.title'), tagline: t('svc.stream.tagline') },
     tech:   { title: t('svc.tech.title'),   tagline: t('svc.tech.tagline') },
-    'media-management': { title: t('svc.media.title'), tagline: t('svc.media.tagline') },
+    'media-management': { title: t('svc.media-management.title'), tagline: t('svc.media-management.tagline') },
   };
 
   return (

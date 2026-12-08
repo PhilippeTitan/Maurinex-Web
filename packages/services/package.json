@@ -8,6 +8,8 @@
   "exports": {
     ".": "./src/index.js",
     "./services": "./src/services.js",
+    "./catalog": "./src/catalog.js",
+    "./localize": "./src/localize.js",
     "./projects": "./src/projects.js",
     "./company": "./src/company.js",
     "./assets/*": "./src/assets/*"

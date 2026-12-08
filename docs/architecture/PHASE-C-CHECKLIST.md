@@ -73,11 +73,13 @@ These are **business commitments**, not copy. They stay verbatim:
 5. **Orthography.** French uses proper accents and typographic apostrophes; Haitian
    Creole uses the IPAP-style orthography already used in `packages/i18n`
    (`ou`, `ak`, `pou`, `nan`, `yon`). Spanish uses correct accents.
-6. **Existing i18n defects must be fixed while translating.** The current
-   `packages/i18n/src/index.jsx` contains mojibake sequences (`A�`, `A"`, `Ac`)
-   where accented characters were corrupted at some earlier encoding step. Phase C
-   must repair them, not reproduce them. Verify by reading the file as UTF-8 and
-   asserting no `Ã`, `A�`, `A"` or `Ac` sequences remain.
+6. **Encoding.** The dictionaries are UTF-8 and are read/written as UTF-8 with no
+   BOM. *(Corrected 2026-12-08: an earlier note claimed `index.jsx` contained
+   mojibake. It does not — the file was valid UTF-8; the corruption was an artefact
+   of a terminal rendering it in a legacy code page. Verified by reading raw bytes
+   and asserting code points: `é` is `U+00E9`, not `A©`.)* The guard rejects any
+   `U+FFFD` replacement character, so genuine corruption introduced later fails the
+   build instead of shipping.
 
 ### 1.4 Conditions register
 
@@ -104,11 +106,30 @@ source against each locale is required in the PR description.
 
 ### 1.5 Data model
 
-Translations do not live inside `packages/services/src/services.js`. That file keeps
-the business facts — ids, ordering, prices, flags, images, feature count.
-Human-readable text moves to `packages/i18n/src/services.js`, resolved by key.
-Both files must agree on structure; a missing key is a build-time error, not a
-silent English fallback.
+Implemented as three layers:
+
+| Layer | File | Contains |
+|---|---|---|
+| Structure | `packages/services/src/catalog.js` | ids, tier order, price ranges, flags, feature counts, inheritance relationships. No copy, no images. |
+| Copy | `packages/i18n/src/services.js` | `SERVICE_STRINGS` — all 118 catalogue strings × 4 locales, keyed `svc.<id>.tier<n>.f.<k>`. |
+| Assembly | `packages/services/src/services.js` | joins structure + copy + imagery; exposes `*Key` fields and English mirrors for non-localised callers. |
+
+Enforcement is `packages/i18n/src/validate.js` plus the Vite `i18n-guard` plugin:
+the guard imports the structure and both dictionaries at build time, checks every
+key in all four locales, checks for empty values and unknown locale codes, and
+checks that every key the catalogue will request exists. Any failure throws and
+`npm run build` exits non-zero. The runtime provider runs the same validation at
+module load, and `t()` throws on an unknown key — there is no English fallback
+path in the package.
+
+Proven failure modes (each was tested by deliberately breaking the dictionary and
+re-running the build):
+
+| Break | Result |
+|---|---|
+| locale renamed `ht` → `xx` | build fails: “declares unknown locale”, “missing ht” |
+| one French value emptied | build fails: “has an empty fr” |
+| one catalogue feature key renamed | build fails: “has no entry in SERVICE_STRINGS” |
 
 Acceptance: set language to each of EN/FR/ES/HT and confirm every one of the 118
 strings renders, with no English leaking into a non-English locale.
@@ -181,7 +202,7 @@ strings renders, with no English leaking into a non-English locale.
 - [ ] FR and HT reviewed by the owner (written wording, not machine output)
 - [ ] ES reviewed for accent correctness
 - [ ] Item-by-item check against the conditions register (§1.4)
-- [ ] `packages/i18n` mojibake repaired and verified
+- [x] `packages/i18n` encoding verified (valid UTF-8; earlier "mojibake" was a terminal artefact)
 - [ ] A script or test asserts key parity across all four locales
 
 ---

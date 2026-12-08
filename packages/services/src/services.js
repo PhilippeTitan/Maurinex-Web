@@ -1,222 +1,74 @@
-import WebDevImg from './assets/Web Development.webp';
-import VideoEditImg from './assets/Video Editing.webp';
-import BrandImg from './assets/Brand & Identity.jpeg';
-import StreamImg from './assets/Streaming Setup.webp';
-import TechImg from './assets/Tech Support.webp';
-import MediaManagementImg from './assets/Maurinex Media Management.webp';
+// The Maurinex service catalogue, assembled from three places:
+//
+//   catalog.js      structure — ids, tiers, price ranges, flags, feature counts
+//   images.js       artwork bindings
+//   @mx/i18n        all customer-facing copy (SERVICE_STRINGS)
+//
+// Every tier keeps its `*Key` fields so UI code can translate it. The plain
+// English fields (`title`, `name`, `desc`, `features`, …) are derived from the
+// English source and exist only for non-localised callers; never render them in
+// a multi-language surface — use `localizeService` / `localizeTier`.
 
-export const SERVICES = [
-  {
-    id: 'web',
-    title: 'Web & Identity',
-    tagline: 'Built to reflect your identity',
-    image: WebDevImg,
-    tiers: [
-      {
-        name: 'Brand Foundation',
-        price: 'Starter',
-        priceRange: '$80',
-        desc: 'Start Building Your Brand',
-        features: [
-          'Brand naming options tailored to your vision',
-          'Logo design + variants',
-          'Color palette (HEX/RGB/CMYK)',
-          'Typography selection and hierarchy',
-          'Instagram, TikTok, Facebook — created and linked to your email & WhatsApp',
-        ],
-      },
-      {
-        name: 'Web + Identity',
-        price: 'Starter Bundle',
-        priceRange: '$200',
-        desc: 'Take Your Brand to the Next Level.',
-        inheritLabel: 'Everything in Brand Foundation',
-        features: [
-          'Static landing page built around your identity',
-          'Mobile-responsive design',
-          'Clean UI/UX',
-          'Contact integration',
-          'Lightweight backend',
-        ],
-        highlight: true,
-      },
-      {
-        name: 'Full Platform',
-        price: 'Premium',
-        priceRange: '$150/mo',
-        desc: 'Your brand, Handled. Everything, Represented.',
-        inheritLabel: 'Everything in Web + Identity',
-        features: [
-          'Maurinex Site Management',
-          'Auto DMs configured all platforms',
-          'Banner templates — all formats',
-          'User authentication + accounts',
-          'Dynamic content + data storage',
-          'Product store + payment processing',
-          'Brand PDF — guidelines + tech handoff',
-          'YouTube, Twitch, X — setup + linked',
-        ],
-        phoenix: true,
-      },
-    ],
-  },
-  {
-    id: 'video',
-    title: 'Video Editing',
-    tagline: 'Your Vision, Our Precision.',
-    image: VideoEditImg,
-    tiers: [
-      {
-        name: 'Starter Pack',
-        price: 'Starter',
-        priceRange: '$150 – $225',
-        desc: 'Clean edit for straightforward content.',
-        features: [
-          'Output: 30s – 5m edits | Source Footage: 10–15m limits',
-          'Single-camera edit: Tight narrative pacing.',
-          'Color grading: Balanced skin tones and contrast.',
-          'Audio cleanup: Noise reduction and volume leveling.',
-          'Basic titles: Minimal lower thirds and text.',
-          'Single format: Standard widescreen (16:9) export.',
-          'Extraction cap: Maximum 2 final edits per file.',
-          'Flat-rate billing: Based on footage processed, not used.',
-          'Revision window: 2 rounds of edits or swaps.',
-        ],
-      },
-      {
-        name: 'Premium Pack',
-        price: 'Premium',
-        priceRange: '$2,400/mo',
-        desc: 'Full production for brand-facing content.',
-        inheritLabel: 'Premium upgrades to all core editing features',
-        features: [
-          'Output: 10m – 30m edits | Source Footage: Uncapped limits',
-          'Maurinex Editor for Hire Management',
-          'Production: Multi-cam synchronization with high-pacing retention cuts.',
-          'Enhancements: Bespoke motion graphics, cinematic sound design, and SFX.',
-          'Delivery: Multi-format exports (16:9, 9:16, 1:1) and branded PDF vault.',
-          'Adjustments: 3 rounds of creative revisions and segment swaps included.',
-        ],
-        highlight: true,
-        phoenix: true,
-      },
-    ],
-  },
-  {
-    id: 'media-management',
-    title: 'MAURINEX MEDIA SETUP',
-    tagline: 'Architecting Your Digital Presence.',
-    image: MediaManagementImg,
-    tiers: [
-      {
-        name: 'Entry',
-        price: 'Entry',
-        priceRange: '$65/d',
-        desc: 'Lightweight media operations for ongoing live presence.',
-        features: [
-          'Up to 2 streams/week',
-          'Remote live supervision',
-          'Full post-stream edited video',
-          'Thumbnails per stream',
-          'Basic stream overlay setup',
-        ],
-      },
-      {
-        name: 'Standard',
-        price: 'Standard',
-        priceRange: '$1,200/mo',
-        desc: 'Full-service stream management, multi-platform execution, and short-form distribution.',
-        inheritLabel: 'Everything in Entry',
-        features: [
-          'Up to 4 streams/week managed live',
-          'Multi-platform streaming distribution',
-          '3 high-retention short-form clips per stream (Reels/Shorts)',
-          'Custom engineered thumbnails & broadcast graphics',
-          'Complete feed scheduling & automated publishing (Buffer)',
-        ],
-        highlight: true,
-      },
-      {
-        name: 'Advanced',
-        price: 'Advanced',
-        priceRange: '$2.5k+/mo',
-        desc: 'Maurinex For Hire — Your dedicated, end-to-end media department.',
-        inheritLabel: 'Everything in Standard',
-        features: [
-          'Uncapped weekly streaming allocations',
-          'Remote live supervision / On-set in-person production',
-          'Advanced multi-platform stream routing',
-          'Complete post-stream master edits + infinite short-form cuts',
-          'Full bespoke branding suite (overlays, intros, custom graphics)',
-          '3 Months MaurAIR License/Integration (Free Trial)',
-          'Full 30-day content calendar strategy & automated publishing',
-          'Priority 24/7 support & response times',
-        ],
-        highlight: true,
-        phoenix: true,
-      },
-    ],
-  },
-  {
-    id: 'stream',
-    title: 'Streaming Setup',
-    tagline: 'Go Live with Distinction.',
-    image: StreamImg,
-    tiers: [
-      {
-        name: 'Solo Stream',
-        price: 'Starter',
-        priceRange: '$50/d',
-        desc: 'One person, one setup, go live across all platforms.',
-        features: [
-          'Remote live supervision',
-          'Gear assessment and setup evaluation',
-          'OBS/Wirecast installation and configuration',
-          'Camera and audio signal calibration',
-          'Live platform connection (Restream)',
-          'Full signal routing.',
-        ],
-      },
-      {
-        name: 'Full Broadcast',
-        price: 'Premium',
-        priceRange: '$75/d',
-        desc: 'Full show infrastructure for 2+ creators.',
-        inheritLabel: 'Everything in Solo Stream',
-        features: [
-          'Weekly',
-          'Maurinex Live Stream Management',
-          '1 Month MaurAIR License/Integration (Free Trial)',
-          'Branded PDF: Secure digital vault for credentials, keys, assets, and MaurAIR data.',
-        ],
-        highlight: true,
-        phoenix: true,
-      },
-    ],
-  },
-  {
-    id: 'tech',
-    title: 'Tech Support',
-    tagline: 'We Solve It Before It Stops.',
-    image: TechImg,
-    tiers: [
-      {
-        name: 'Full System Checkup',
-        price: 'Premium',
-        priceRange: 'From $50',
-        desc: 'Hardware assessment + software optimization. Scoped per issue — simple fixes billed lower, full assessments higher.',
-        features: [
-          'Hardware health assessment — CPU, RAM, GPU, battery, storage',
-          'Driver and OS updates',
-          'Bloatware removal and app cleanup',
-          'Maurinex recommendations for your workflow',
-          'Browser and software optimization',
-          'Quality of life improvements',
-          'Branded PDF — full hardware report + software changes + recommendations',
-          '1 free remote follow-up session included',
-        ],
-        highlight: true,
-      },
-    ],
-  },
-];
+import { CATALOG, keys, tierHasInherit } from './catalog.js';
+import { IMAGES } from './images.js';
+import { SERVICE_STRINGS } from '@mx/i18n/services';
+
+function en(key) {
+  const entry = SERVICE_STRINGS[key];
+  if (!entry || typeof entry.en !== 'string') {
+    throw new Error(`[services] no English copy for "${key}"`);
+  }
+  return entry.en;
+}
+
+export const SERVICES = CATALOG.map((service) => {
+  const titleKey = keys.title(service.id);
+  const taglineKey = keys.tagline(service.id);
+
+  const tiers = service.tiers.map((tier, index) => {
+    const n = index + 1;
+    const nameKey = keys.name(service.id, n);
+    const priceKey = keys.price(service.id, n);
+    const descKey = keys.desc(service.id, n);
+    const inheritKey = tierHasInherit(service.id, n) ? keys.inherit(service.id, n) : null;
+    const featureKeys = Array.from({ length: tier.features }, (_, f) =>
+      keys.feature(service.id, n, f + 1),
+    );
+
+    return {
+      index: n,
+      priceRange: tier.priceRange,
+      highlight: !!tier.highlight,
+      phoenix: !!tier.phoenix,
+
+      nameKey,
+      priceKey,
+      descKey,
+      inheritKey,
+      featureKeys,
+
+      // English mirrors (non-localised callers only)
+      name: en(nameKey),
+      price: en(priceKey),
+      desc: en(descKey),
+      inheritLabel: inheritKey ? en(inheritKey) : null,
+      features: featureKeys.map(en),
+    };
+  });
+
+  return {
+    id: service.id,
+    image: IMAGES[service.id],
+    titleKey,
+    taglineKey,
+    title: en(titleKey),
+    tagline: en(taglineKey),
+    tiers,
+  };
+});
+
+export function findService(id) {
+  return SERVICES.find((service) => service.id === id) || null;
+}
+
+export { SERVICE_COUNT, TIER_COUNT, FEATURE_COUNT } from './catalog.js';

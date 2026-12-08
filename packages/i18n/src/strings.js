@@ -1,0 +1,299 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// UI STRINGS — navigation, sections, pages, buttons, legal text.
+// Service catalogue copy lives in ./services.js (SERVICE_STRINGS).
+// Every key must exist in all four locales; ./validate.js enforces it.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const UI_STRINGS = {
+
+  // nav
+  'nav.about': { en: "About", fr: "À propos", es: "Acerca", ht: "Sou" },
+  'nav.work': { en: "Work", fr: "Travaux", es: "Proyectos", ht: "Travay" },
+  'nav.services': { en: "Services", fr: "Services", es: "Servicios", ht: "Sèvis" },
+  'nav.contact': { en: "Contact", fr: "Contact", es: "Contacto", ht: "Kontakte" },
+  'nav.cta': { en: "Get Started", fr: "Commencer", es: "Empezar", ht: "Kòmanse" },
+
+  // ui
+  'ui.back': { en: "Back", fr: "Retour", es: "Atrás", ht: "Retounen" },
+  'ui.buy': { en: "Buy", fr: "Acheter", es: "Comprar", ht: "Achte" },
+  'ui.startingAt': { en: "Starting at", fr: "À partir de", es: "Desde", ht: "Apati de" },
+  'ui.tier': { en: "Tier", fr: "Niveau", es: "Nivel", ht: "Nivo" },
+
+  // hero
+  'hero.tagline.word1': { en: "SERVICES", fr: "SERVICES", es: "SERVICIOS", ht: "SÈVIS" },
+  'hero.tagline.word2': { en: "THAT", fr: "QUI", es: "QUE", ht: "KI" },
+  'hero.tagline.word3': { en: "REFLECT", fr: "REFLÈTENT", es: "REFLEJAN", ht: "REFLETE" },
+  'hero.scroll': { en: "Scroll", fr: "Défiler", es: "Deslizar", ht: "Desann" },
+  'hero.btn.services': { en: "SERVICES", fr: "SERVICES", es: "SERVICIOS", ht: "SÈVIS" },
+
+  // about
+  'about.kicker': { en: "About", fr: "À propos", es: "Acerca", ht: "Sou" },
+  'about.role': {
+    en: "Founder & Lead Developer",
+    fr: "Fondateur & Développeur Principal",
+    es: "Fundador & Desarrollador Principal",
+    ht: "Fondatè & Devlopè Prensipal",
+  },
+  'about.location': { en: "Port-au-Prince, Haiti", fr: "Port-au-Prince, Haïti", es: "Puerto Príncipe, Haití", ht: "Pòtoprens, Ayiti" },
+  'about.est': { en: "Est. 2023", fr: "Fondé 2023", es: "Fundado 2023", ht: "Kòmanse 2023" },
+  'about.bio.lead': {
+    en: "Founder & Lead Developer, video editor, and graphic designer. I built the Maurinex ecosystem.",
+    fr: "Fondateur & Développeur Principal, monteur vidéo et graphiste. J'ai construit l'écosystème Maurinex.",
+    es: "Fundador y Desarrollador Principal, editor de vídeo y diseñador gráfico. Yo construí el ecosistema Maurinex.",
+    ht: "Fondatè & Devlopè Prensipal, editè videyo, ak deziyen grafik. Mwen te bati ekosistèm Maurinex la.",
+  },
+  'about.bio.body': {
+    en: "3 years of experience shipping web platforms, video systems, broadcast tools, and brand identities. Everything handled directly by me — my services reflect you.",
+    fr: "3 ans d'expérience dans la livraison de plateformes web, systèmes vidéo, outils de diffusion et identités de marque. Tout est géré directement par moi — mes services vous reflètent.",
+    es: "3 años de experiencia lanzando plataformas web, sistemas de video, herramientas de transmisión e identidades de marca. Todo gestionado directamente por mí — mis servicios te reflejan.",
+    ht: "3 zan eksperyans nan livrasyon platfòm entènèt, sistèm videyo, zouti difizyon, ak idantite mak. Tout bagay jere dirèkteman pa mwen — sèvis mwen yo reflete ou.",
+  },
+  'about.stat.projects': { en: "Projects Shipped", fr: "Projets Livrés", es: "Proyectos Entregados", ht: "Pwojè Livré" },
+  'about.stat.years': { en: "Years Experience", fr: "Années d'Expérience", es: "Años de Experiencia", ht: "Ane Eksperyans" },
+  'about.stat.access': { en: "Direct Access", fr: "Accès Direct", es: "Acceso Directo", ht: "Aksè Dirèk" },
+
+  // how
+  'how.kicker': { en: "Process", fr: "Processus", es: "Proceso", ht: "Pwosesis" },
+  'how.title': { en: "How we work", fr: "Notre méthode", es: "Cómo trabajamos", ht: "Kouman nou travay" },
+  'how.step1.title': { en: "You reach out", fr: "Vous nous contactez", es: "Tú te comunicas", ht: "Ou kontakte nou" },
+  'how.step1.body': {
+    en: "Send a message via WhatsApp or email. Describe what you need. We respond within 24 hours.",
+    fr: "Envoyez un message via WhatsApp ou email. Décrivez vos besoins. Nous répondons sous 24 heures.",
+    es: "Envía un mensaje por WhatsApp o correo. Describe lo que necesitas. Respondemos en 24 horas.",
+    ht: "Voye yon mesaj via WhatsApp oswa imèl. Dekri sa ou bezwen. Nou reponn nan 24 èdtan.",
+  },
+  'how.step1.accent': { en: "WhatsApp · Email", fr: "WhatsApp · Email", es: "WhatsApp · Email", ht: "WhatsApp · Imèl" },
+  'how.step2.title': { en: "We scope it", fr: "On cadre le projet", es: "Definimos el alcance", ht: "Nou defini pwojè a" },
+  'how.step2.body': {
+    en: "We align on deliverables, timeline, and the right service tier — Starter or Premium. You'll know exactly what you're getting before anything moves.",
+    fr: "Nous alignons les livrables, le calendrier et le bon niveau de service — Starter ou Premium. Vous saurez exactement ce que vous obtenez avant tout démarrage.",
+    es: "Acordamos entregables, plazos y el nivel de servicio adecuado — Starter o Premium. Sabrás exactamente qué recibirás antes de comenzar.",
+    ht: "Nou akòde sou livrab yo, orè a, ak nivo sèvis ki kòrèk la — Starter oswa Premium. Ou pral konnen egzakteman sa ou ap resevwa anvan nenpòt bagay kòmanse.",
+  },
+  'how.step2.accent': {
+    en: "Starter Pack · Premium Pack",
+    fr: "Pack Starter · Pack Premium",
+    es: "Pack Starter · Pack Premium",
+    ht: "Pack Starter · Pack Premium",
+  },
+  'how.step3.title': { en: "You pay to start", fr: "Vous payez pour démarrer", es: "Pagas para empezar", ht: "Ou peye pou kòmanse" },
+  'how.step3.body': {
+    en: "Payment via MonCash or NatCash. A deposit unlocks the production window. Remaining balance on delivery.",
+    fr: "Paiement via MonCash ou NatCash. Un acompte ouvre la fenêtre de production. Le solde restant est dû à la livraison.",
+    es: "Pago via MonCash o NatCash. Un depósito abre la ventana de producción. El saldo restante se paga en la entrega.",
+    ht: "Peman via MonCash oswa NatCash. Yon depozit debloke fenèt pwodiksyon an. Rès balans la peye sou livrezon.",
+  },
+  'how.step3.accent': { en: "MonCash · NatCash", fr: "MonCash · NatCash", es: "MonCash · NatCash", ht: "MonCash · NatCash" },
+  'how.step4.title': { en: "We build & deliver", fr: "On construit & livre", es: "Construimos y entregamos", ht: "Nou bati & livre" },
+  'how.step4.body': {
+    en: "Fast feedback loops. You review, request revisions within your tier, and we ship a clean handoff.",
+    fr: "Boucles de retour rapides. Vous révisez, demandez des modifications dans votre forfait, et nous livrons un transfert propre.",
+    es: "Ciclos de retroalimentación rápidos. Revisas, solicitas cambios dentro de tu nivel, y entregamos una transferencia limpia.",
+    ht: "Sik retouayisman rapid. Ou revize, mande chanjman nan nivo ou a, epi nou livre yon transfè pwòp.",
+  },
+  'how.step4.accent': {
+    en: "Revisions · Clean Handoff",
+    fr: "Révisions · Livraison Nette",
+    es: "Revisiones · Entrega Limpia",
+    ht: "Révizyon · Livrezon Pwòp",
+  },
+
+  // svc
+  'svc.kicker': { en: "What we offer", fr: "Ce que nous offrons", es: "Lo que ofrecemos", ht: "Sa nou ofri" },
+  'svc.title': { en: "Service Portals", fr: "Portails de services", es: "Portales de servicios", ht: "Pòtay Sèvis" },
+  'svc.tap': { en: "TAP TO VIEW TIERS", fr: "VOIR LES OFFRES", es: "VER NIVELES", ht: "WETE POU WÈOFRANN" },
+  'svc.back': { en: "← Back", fr: "← Retour", es: "← Volver", ht: "← Tounen" },
+  'svc.badge.premium': { en: "✦ Best Value", fr: "✦ Meilleur Choix", es: "✦ Mejor Valor", ht: "✦ Pi bon Valè" },
+  'svc.tier.select': { en: "Select Tier", fr: "Choisir l'offre", es: "Elegir nivel", ht: "Chwazi Nivo" },
+  'svc.badge.fullPlatform': { en: "⬡ Full Platform", fr: "⬡ Plateforme Complète", es: "⬡ Plataforma Completa", ht: "⬡ Plas Platfòm" },
+  'svc.tier.label.single': { en: "TIER", fr: "NIVEAU", es: "NIVEL", ht: "NIVO" },
+  'svc.tier.label.multiple': { en: "TIERS", fr: "NIVEAUX", es: "NIVELES", ht: "NIVO" },
+  'svc.tier.includes': { en: "includes", fr: "comprend", es: "incluye", ht: "gen ladan" },
+  'svc.tier.listLabel.default': { en: "What's included", fr: "Ce qui est inclus", es: "Lo que se incluye", ht: "Sa ki enkli" },
+  'svc.tier.listLabel.alsoIncludes': { en: "Also includes", fr: "Comprend aussi", es: "También incluye", ht: "Gen ladan tou" },
+
+  // pay
+  'pay.sendLabel': { en: "Send Payment", fr: "Envoyer le paiement", es: "Enviar pago", ht: "Voye Peman" },
+  'pay.note': {
+    en: "Include your name in note",
+    fr: "Inclure votre nom dans la note",
+    es: "Incluir tu nombre en la nota",
+    ht: "Mete non ou nan nòt la",
+  },
+  'pay.procedure.title': { en: "Payment Procedure", fr: "Procédure de paiement", es: "Procedimiento de pago", ht: "Pwosedi Peman" },
+  'pay.phase1.title': { en: "Transfer Funds", fr: "Transférer les fonds", es: "Transferir fondos", ht: "Transfere Lajan" },
+  'pay.phase1.body': {
+    en: "Send payment via MonCash or NatCash to our official accounts.",
+    fr: "Envoyez le paiement via MonCash ou NatCash à nos comptes officiels.",
+    es: "Envía el pago via MonCash o NatCash a nuestras cuentas oficiales.",
+    ht: "Voye peman via MonCash oswa NatCash nan kont ofisyèl nou yo.",
+  },
+  'pay.phase2.title': { en: "Verify Receipt", fr: "Confirmer la réception", es: "Verificar recibo", ht: "Verifye Resi" },
+  'pay.phase2.body': {
+    en: "Send a screenshot to WhatsApp: +509 46056792 or email us.",
+    fr: "Envoyez une capture d'écran sur WhatsApp : +509 46056792 ou par email.",
+    es: "Envía una captura de pantalla a WhatsApp: +509 46056792 o por correo.",
+    ht: "Voye yon ekran kapti sou WhatsApp: +509 46056792 oswa imèl nou.",
+  },
+  'pay.phase3.title': { en: "Lock in Window", fr: "Réserver la fenêtre", es: "Reservar ventana", ht: "Bloke Fenèt la" },
+  'pay.phase3.body': {
+    en: "Once verified, your project is officially queued in our production calendar.",
+    fr: "Une fois confirmé, votre projet est officiellement dans notre calendrier de production.",
+    es: "Una vez verificado, tu proyecto queda en nuestro calendario de producción.",
+    ht: "Yon fwa verifye, pwojè ou a ofisyèlman nan kalandriye pwodiksyon nou an.",
+  },
+
+  // work
+  'work.kicker': { en: "Portfolio", fr: "Portfolio", es: "Portafolio", ht: "Pòtfòlyo" },
+  'work.title': { en: "Things I've built", fr: "Ce que j'ai construit", es: "Lo que he construido", ht: "Sa mwen te bati" },
+  'work.teaser': {
+    en: "A growing record of shipped platforms, tools, and identities.",
+    fr: "Un bilan croissant de plateformes, d'outils et d'identités livrés.",
+    es: "Un historial creciente de plataformas, herramientas e identidades entregadas.",
+    ht: "Yon dosye k ap grandi de platfòm, zouti, ak idantite livré.",
+  },
+  'work.viewAll': { en: "View all work", fr: "Voir tous les travaux", es: "Ver todo el trabajo", ht: "Wè tout travay" },
+  'work.caseStudy': { en: "View case study", fr: "Voir l'étude de cas", es: "Ver caso de estudio", ht: "Wè etid ka" },
+  'work.tag.mccee': {
+    en: "Editorial institution website",
+    fr: "Site institutionnel éditorial",
+    es: "Sitio editorial institucional",
+    ht: "Sit enstitisyon editorial",
+  },
+  'work.tag.maurair': {
+    en: "Full-stack booking platform",
+    fr: "Plateforme de réservation",
+    es: "Plataforma de reservas",
+    ht: "Platfòm rezèvasyon konplè",
+  },
+  'work.tag.mauricelle': { en: "Brand identity & web", fr: "Identité de marque & web", es: "Identidad de marca & web", ht: "Idantite mak & entènèt" },
+
+  // cta
+  'cta.kicker': { en: "Ready?", fr: "Prêt ?", es: "¿Listo?", ht: "Prè?" },
+  'cta.title': { en: "Let's build something.", fr: "Construisons quelque chose.", es: "Construyamos algo.", ht: "Ann bati yon bagay." },
+  'cta.body': {
+    en: "Describe your idea — then choose how to reach me.",
+    fr: "Décrivez votre idée — puis choisissez comment me contacter.",
+    es: "Describe tu idea — luego elige cómo contactarme.",
+    ht: "Dekri lide ou a — epi chwazi kouman pou kontakte mwen.",
+  },
+  'cta.form.channel': { en: "Form & Email", fr: "Formulaire & Email", es: "Formulario & Correo", ht: "Fòmilè & Imèl" },
+  'cta.form.title': { en: "Contact Form", fr: "Formulaire de contact", es: "Formulario de contacto", ht: "Fòmilè Kontak" },
+  'cta.form.desc': {
+    en: "Describe your project — scope, timeline, budget.",
+    fr: "Décrivez votre projet — périmètre, calendrier, budget.",
+    es: "Describe tu proyecto — alcance, plazos, presupuesto.",
+    ht: "Dekri pwojè ou a — kantite travay, orè, bidjè.",
+  },
+  'cta.form.open': { en: "Open portal", fr: "Ouvrir le portail", es: "Abrir portal", ht: "Ouvri pòtay" },
+  'cta.wa.channel': { en: "Instant Message", fr: "Message instantané", es: "Mensaje instantáneo", ht: "Mesaj Enstantane" },
+  'cta.wa.title': { en: "WhatsApp", fr: "WhatsApp", es: "WhatsApp", ht: "WhatsApp" },
+  'cta.wa.desc': {
+    en: "Fast reply. Opens with your message pre-filled.",
+    fr: "Réponse rapide. S'ouvre avec votre message pré-rempli.",
+    es: "Respuesta rápida. Se abre con tu mensaje precargado.",
+    ht: "Repons rapid. Ouvri ak mesaj ou a deja ranpli.",
+  },
+  'cta.wa.open': { en: "Open chat", fr: "Ouvrir le chat", es: "Abrir chat", ht: "Ouvri chat" },
+  'cta.social.label': { en: "or find me on", fr: "ou retrouvez-moi sur", es: "o encuéntrame en", ht: "oswa jwenn mwen sou" },
+
+  // footer
+  'footer.blurb': {
+    en: "Portfolio-first digital services. Clear offers, clean execution, fast turnaround.",
+    fr: "Services numériques axés sur le portfolio. Offres claires, exécution nette, délais rapides.",
+    es: "Servicios digitales orientados al portafolio. Propuestas claras, ejecución limpia, entrega rápida.",
+    ht: "Sèvis dijital ki pran pòtfòlyo kòm baz. Òf klè, ekzekisyon pwòp, livrezon rapid.",
+  },
+  'footer.nav.title': { en: "Navigate", fr: "Navigation", es: "Navegar", ht: "Navige" },
+  'footer.legal.title': { en: "Legal", fr: "Légal", es: "Legal", ht: "Legal" },
+  'footer.legal.privacy': { en: "Privacy", fr: "Confidentialité", es: "Privacidad", ht: "Vi Prive" },
+  'footer.legal.terms': { en: "Terms", fr: "Conditions", es: "Términos", ht: "Kondisyon" },
+  'footer.social.title': { en: "Social", fr: "Réseaux", es: "Redes", ht: "Rezo" },
+  'footer.copy': {
+    en: "© 2026 Maurinex · Delmas, Haiti · All rights reserved.",
+    fr: "© 2026 Maurinex · Delmas, Haïti · Tous droits réservés.",
+    es: "© 2026 Maurinex · Delmas, Haití · Todos los derechos reservados.",
+    ht: "© 2026 Maurinex · Delmas, Ayiti · Tout dwa rezève.",
+  },
+
+  // contact
+  'contact.kicker': { en: "Ready?", fr: "Prêt ?", es: "¿Listo?", ht: "Prè?" },
+  'contact.title': { en: "Let's build something.", fr: "Construisons quelque chose.", es: "Construyamos algo.", ht: "Ann bati yon bagay." },
+  'contact.body': {
+    en: "Describe your idea — then choose how to send it.",
+    fr: "Décrivez votre idée — puis choisissez comment l'envoyer.",
+    es: "Describe tu idea — luego elige cómo enviarla.",
+    ht: "Dekri lide ou a — epi chwazi kouman pou voye li.",
+  },
+  'contact.sent.title': { en: "Message received.", fr: "Message reçu.", es: "Mensaje recibido.", ht: "Mesaj resevwa." },
+  'contact.sent.sub': {
+    en: "We'll get back to you within 24 hours.",
+    fr: "Nous vous répondrons sous 24 heures.",
+    es: "Te responderemos en 24 horas.",
+    ht: "Nou pral reponn ou nan 24 èdtan.",
+  },
+  'contact.field.name': { en: "Name", fr: "Nom", es: "Nombre", ht: "Non" },
+  'contact.field.email': { en: "Email", fr: "Email", es: "Correo", ht: "Imèl" },
+  'contact.field.phone': { en: "Phone", fr: "Téléphone", es: "Teléfono", ht: "Telefòn" },
+  'contact.field.service': { en: "Service", fr: "Service", es: "Servicio", ht: "Sèvis" },
+  'contact.field.message': { en: "Message", fr: "Message", es: "Mensaje", ht: "Mesaj" },
+  'contact.placeholder.name': { en: "Name", fr: "Nom", es: "Nombre", ht: "Non ou" },
+  'contact.placeholder.email': { en: "hello@example.com", fr: "bonjour@exemple.com", es: "hola@ejemplo.com", ht: "bonjou@egzanp.com" },
+  'contact.placeholder.phone': { en: "+1 (555) 555-5555", fr: "+33 6 12 34 56 78", es: "+34 612 34 56 78", ht: "+509 46 00 0000" },
+  'contact.placeholder.message': {
+    en: "Describe your idea — scope, timeline, budget…",
+    fr: "Décrivez votre idée — périmètre, calendrier, budget…",
+    es: "Describe tu idea — alcance, plazo, presupuesto…",
+    ht: "Dekri lide ou a — kantite travay, orè, bidjè…",
+  },
+  'contact.service.placeholder': { en: "Select a service…", fr: "Choisir un service…", es: "Selecciona un servicio…", ht: "Chwazi yon sèvis…" },
+  'contact.service.web': { en: "Web & Identity", fr: "Web & Identité", es: "Web e Identidad", ht: "Web & Idantite" },
+  'contact.service.video': { en: "Video Editing", fr: "Montage Vidéo", es: "Edición de Video", ht: "Montaj Videyo" },
+  'contact.service.stream': { en: "Streaming Setup", fr: "Configuration Stream", es: "Configuración Stream", ht: "Konfigirasyon Stream" },
+  'contact.service.tech': { en: "Tech Support", fr: "Support Technique", es: "Soporte Técnico", ht: "Sipò Teknik" },
+  'contact.service.other': { en: "Other", fr: "Autre", es: "Otro", ht: "Lòt" },
+  'contact.send.divider.typing': { en: "send via", fr: "envoyer via", es: "enviar via", ht: "voye via" },
+  'contact.send.divider.idle': { en: "or find me on", fr: "ou retrouvez-moi sur", es: "o encuéntrame en", ht: "oswa jwenn mwen sou" },
+  'contact.send.email': { en: "Send via Email", fr: "Envoyer par Email", es: "Enviar por correo", ht: "Voye pa Imèl" },
+  'contact.send.sending': { en: "Sending…", fr: "Envoi en cours…", es: "Enviando…", ht: "Ap voye…" },
+  'contact.send.whatsapp': { en: "Send via WhatsApp", fr: "Envoyer via WhatsApp", es: "Enviar via WhatsApp", ht: "Voye via WhatsApp" },
+
+  // legal
+  'legal.privacy.kicker': { en: "Legal · Privacy", fr: "Légal · Confidentialité", es: "Legal · Privacidad", ht: "Legal · Vi Prive" },
+  'legal.privacy.title': { en: "Privacy Policy", fr: "Politique de confidentialité", es: "Política de Privacidad", ht: "Politik Vi Prive" },
+  'legal.terms.kicker': { en: "Legal · Terms", fr: "Légal · Conditions", es: "Legal · Términos", ht: "Legal · Kondisyon" },
+  'legal.terms.title': { en: "Terms of Service", fr: "Conditions Générales", es: "Términos de Servicio", ht: "Kondisyon Sèvis" },
+  'legal.updated': {
+    en: "Last updated: April 2026",
+    fr: "Dernière mise à jour : Avril 2026",
+    es: "Última actualización: Abril 2026",
+    ht: "Dènye mizajou: Avril 2026",
+  },
+  'legal.also.terms': {
+    en: "Also read our Terms →",
+    fr: "Lire aussi nos Conditions →",
+    es: "Lee también nuestros Términos →",
+    ht: "Li tou Kondisyon nou yo →",
+  },
+  'legal.also.privacy': {
+    en: "Also read our Privacy Policy →",
+    fr: "Lire aussi notre Politique →",
+    es: "Lee también nuestra Política →",
+    ht: "Li tou Politik Vi Prive nou an →",
+  },
+
+  // workpage
+  'workpage.eyebrow': { en: "Selected Work", fr: "Travaux Sélectionnés", es: "Trabajos Seleccionados", ht: "Travay Chwazi" },
+  'workpage.title': { en: "Things\nI've built.", fr: "Ce que\nj'ai construit.", es: "Lo que\nhe construido.", ht: "Sa mwen\nte bati." },
+  'workpage.subtitle': {
+    en: "A growing record of shipped platforms, tools, and identities — each one handled end-to-end.",
+    fr: "Un bilan croissant de plateformes, d'outils et d'identités livrés — chacun géré de bout en bout.",
+    es: "Un historial creciente de plataformas, herramientas e identidades entregadas — cada una gestionada de extremo a extremo.",
+    ht: "Yon dosye k ap grandi de platfòm, zouti, ak idantite livré — chak youn jere depi kòmansman jiska lafen.",
+  },
+  'workpage.stat.projects': { en: "Projects", fr: "Projets", es: "Proyectos", ht: "Pwojè" },
+  'workpage.stat.years': { en: "Years Active", fr: "Années actif", es: "Años activo", ht: "Ane Aktif" },
+  'workpage.stat.access': { en: "Direct Access", fr: "Accès Direct", es: "Acceso Directo", ht: "Aksè Dirèk" },
+  'workpage.more': { en: "More work shipping soon.", fr: "Plus de travaux bientôt.", es: "Más trabajos pronto.", ht: "Plis travay ap vini byento." },
+  'workpage.start': { en: "Start a project →", fr: "Démarrer un projet →", es: "Iniciar un proyecto →", ht: "Kòmanse yon pwojè →" },
+};
