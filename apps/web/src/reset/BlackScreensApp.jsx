@@ -67,7 +67,7 @@ export default function BlackScreensApp() {
   }, [title])
 
   return (
-    <div className="blackScreen">
+    <div className={`blackScreen${path === '/' ? ' blackScreenHomeRoute' : ''}`}>
       <a className="blackScreenSkip" href="#main">{t('common.skipToContent')}</a>
 
       <header className="blackScreenHeader">

@@ -83,10 +83,20 @@ button:focus-visible {
 }
 
 .blackScreenHeader {
-  position: sticky;
-  top: clamp(20px, 4vw, 52px);
+  position: relative;
   z-index: 10;
   background: #000;
+}
+
+.blackScreenHomeRoute .blackScreenHeader {
+  position: fixed;
+  top: clamp(20px, 4vw, 52px);
+  right: clamp(20px, 4vw, 52px);
+  left: clamp(20px, 4vw, 52px);
+}
+
+.blackScreenHomeRoute .blackScreenHomeMain {
+  margin-top: calc(-1 * clamp(20px, 4vw, 52px));
 }
 
 .blackScreenHeader nav,
