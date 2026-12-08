@@ -203,7 +203,33 @@ strings renders, with no English leaking into a non-English locale.
 - [ ] ES reviewed for accent correctness
 - [ ] Item-by-item check against the conditions register (§1.4)
 - [x] `packages/i18n` encoding verified (valid UTF-8; earlier "mojibake" was a terminal artefact)
-- [ ] A script or test asserts key parity across all four locales
+- [x] A script asserts key parity across all four locales — `node scripts/verify-i18n.mjs` (`npm run verify:i18n`)
+
+### 7.1 What the verification script checks
+
+`scripts/verify-i18n.mjs` is dependency-free (Node 18+, no build step) and runs
+the same rules as the Vite guard, without needing Vite:
+
+| Rule | Failure message |
+|---|---|
+| Every dictionary key has a non-empty EN, FR, ES and HT value | `SERVICE_STRINGS: "<key>" has an empty "<locale>"` |
+| No unknown locale is introduced | `... has an unknown locale "<locale>"` |
+| Every key the catalogue requests exists in the dictionary | `catalogue: "<key>" has no entry in SERVICE_STRINGS` |
+| No U+FFFD or double-encoded UTF-8 survives in any value | `... contains U+FFFD` / `... contains a double-encoded UTF-8 sequence` |
+| The 11 monetary values match the approved register | `catalog: price register drifted` |
+| `MAURINEX MEDIA SETUP` is verbatim in all four locales | `product name: ... must be "MAURINEX MEDIA SETUP"` |
+| The 13 conditions in §1.4 still appear in the English copy | `conditions: "<text>" is missing from the English service copy` |
+
+Unused service keys are reported as warnings, not failures, so dead copy is
+visible without blocking a build.
+
+Each failure path was proven on a scratch copy of the repository (never on the
+working tree): emptying one HT value, changing `$80` to `$80.00`, and renaming
+one catalogue key each exit `1` with the specific message above. The clean tree
+exits `0` with `OK — every key resolves in all four locales.`
+
+The script does **not** judge wording quality. That remains owner review
+(§7, items 1–3).
 
 ---
 

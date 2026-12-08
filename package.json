@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite apps/web",
     "build": "vite build apps/web",
-    "preview": "vite preview apps/web"
+    "preview": "vite preview apps/web",
+    "verify:i18n": "node scripts/verify-i18n.mjs"
   },
   "dependencies": {
     "pg": "^8.20.0",
