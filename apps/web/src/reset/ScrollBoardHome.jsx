@@ -41,17 +41,15 @@ export default function ScrollBoardHome({ title }) {
     }
   }, [])
 
+  const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const horizontalProgress = clamp((scrollProgress - 0.08) / 0.64, 0, 1)
+  const cardReveal = clamp((scrollProgress - 0.08) / 0.14, 0, 1)
+  const horizontalProgress = clamp((scrollProgress - 0.22) / 0.52, 0, 1)
   const viewportWidth = typeof window === 'undefined' ? 0 : window.innerWidth
-  const trackX = viewportWidth * (1 - horizontalProgress)
+  const trackX = viewportWidth * 0.82 * (1 - horizontalProgress)
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
-      <section className="blackScreenHomeHero" aria-labelledby="home-title">
-        <h1 id="home-title">{title}</h1>
-      </section>
-
       <section
         ref={chapterRef}
         className="serviceScrollChapter"
@@ -59,14 +57,21 @@ export default function ScrollBoardHome({ title }) {
       >
         <div className="serviceScrollSticky">
           <div
-            className="serviceBoard"
-            style={{
-              opacity: boardProgress,
-              transform: `translateY(${(1 - boardProgress) * 28}px) scale(${0.985 + boardProgress * 0.015})`,
-            }}
+            className="blackScreenHomeHero"
+            aria-labelledby="home-title"
+            style={{ opacity: 1 - homeFade }}
           >
+            <h1 id="home-title">{title}</h1>
+          </div>
+          <div className="serviceBoard" style={{ opacity: boardProgress }}>
             <h2 id="service-board-title">{t('nav.services')}</h2>
-            <div className="serviceCardTrackViewport">
+            <div
+              className="serviceCardTrackViewport"
+              style={{
+                opacity: cardReveal,
+                transform: `translate3d(0, ${(1 - cardReveal) * viewportHeight * 0.45}px, 0)`,
+              }}
+            >
               <div
                 className="serviceCardTrack"
                 style={{ transform: `translate3d(${trackX}px, 0, 0)` }}
