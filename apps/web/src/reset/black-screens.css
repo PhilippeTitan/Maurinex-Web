@@ -1,0 +1,158 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  background: #000;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+.blackScreen {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: clamp(20px, 4vw, 52px);
+  background: #000;
+  color: #fff;
+}
+
+.blackScreenSkip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+}
+
+.blackScreenSkip:focus {
+  transform: translateY(0);
+}
+
+.blackScreenHeader,
+.blackScreenHeader nav,
+.blackScreenFooter,
+.blackScreenFooter nav,
+.blackScreenLanguages {
+  display: flex;
+  align-items: center;
+}
+
+.blackScreenHeader,
+.blackScreenFooter {
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.blackScreenHeader nav,
+.blackScreenFooter nav,
+.blackScreenLanguages {
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+
+.blackScreenHome {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.blackScreenHeader nav a,
+.blackScreenFooter nav a,
+.blackScreenLanguages button {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.blackScreenMain {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  min-height: 55vh;
+  text-align: center;
+}
+
+.blackScreenMain h1 {
+  margin: 0;
+  font-size: clamp(36px, 9vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.blackScreenMain > a {
+  font-size: 13px;
+}
+
+.blackScreenFooter {
+  padding-top: 24px;
+}
+
+.blackScreenLanguages button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.blackScreenLanguages button[aria-pressed='true'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+@media (max-width: 700px) {
+  .blackScreenHeader,
+  .blackScreenFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .blackScreenMain {
+    min-height: 48vh;
+  }
+}

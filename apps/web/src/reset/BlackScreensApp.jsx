@@ -1,0 +1,105 @@
+import React, { useEffect } from 'react'
+import { LANGUAGE_NAMES, LOCALES, useLang, useT } from '@mx/i18n'
+
+const NAV_ITEMS = [
+  { path: '/', key: 'nav.home' },
+  { path: '/services', key: 'nav.services' },
+  { path: '/work', key: 'nav.work' },
+  { path: '/about', key: 'nav.about' },
+  { path: '/how', key: 'nav.how' },
+  { path: '/contact', key: 'nav.contact' },
+]
+
+function normalizePath(path) {
+  const trimmed = path.replace(/\/+$/, '')
+  return trimmed || '/'
+}
+
+function pageTitle(path, t) {
+  const titles = {
+    '/': t('nav.home'),
+    '/services': t('nav.services'),
+    '/work': t('nav.work'),
+    '/about': t('nav.about'),
+    '/how': t('nav.how'),
+    '/contact': t('nav.contact'),
+    '/legal/privacy': t('legal.privacy.title'),
+    '/legal/terms': t('legal.terms.title'),
+  }
+
+  return titles[path] || t('common.notFound')
+}
+
+function LanguagePicker() {
+  const { lang, setLang } = useLang()
+  const t = useT()
+
+  return (
+    <div className="blackScreenLanguages" role="group" aria-label={t('common.language')}>
+      {LOCALES.map((locale) => (
+        <button
+          key={locale}
+          type="button"
+          lang={locale}
+          aria-label={LANGUAGE_NAMES[locale]}
+          aria-pressed={lang === locale}
+          onClick={() => setLang(locale)}
+        >
+          {locale.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default function BlackScreensApp() {
+  const t = useT()
+  const path = normalizePath(window.location.pathname)
+  const title = pageTitle(path, t)
+  const knownPath =
+    NAV_ITEMS.some((item) => item.path === path) ||
+    path === '/legal/privacy' ||
+    path === '/legal/terms'
+
+  useEffect(() => {
+    document.title = `${title} — Maurinex`
+  }, [title])
+
+  return (
+    <div className="blackScreen">
+      <a className="blackScreenSkip" href="#main">{t('common.skipToContent')}</a>
+
+      <header className="blackScreenHeader">
+        <a className="blackScreenHome" href="/" aria-label="Maurinex">Maurinex</a>
+        <nav aria-label={t('footer.nav.title')}>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.path}
+              href={item.path}
+              aria-current={path === item.path ? 'page' : undefined}
+            >
+              {t(item.key)}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main id="main" className="blackScreenMain" tabIndex={-1}>
+        <h1>{title}</h1>
+        {!knownPath && <a href="/">{t('common.returnHome')}</a>}
+      </main>
+
+      <footer className="blackScreenFooter">
+        <nav aria-label={t('footer.legal.title')}>
+          <a href="/legal/privacy" aria-current={path === '/legal/privacy' ? 'page' : undefined}>
+            {t('footer.legal.privacy')}
+          </a>
+          <a href="/legal/terms" aria-current={path === '/legal/terms' ? 'page' : undefined}>
+            {t('footer.legal.terms')}
+          </a>
+        </nav>
+        <LanguagePicker />
+      </footer>
+    </div>
+  )
+}

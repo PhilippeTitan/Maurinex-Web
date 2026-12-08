@@ -7,11 +7,19 @@
 export const UI_STRINGS = {
 
   // nav
+  'nav.home': { en: "Home", fr: "Accueil", es: "Inicio", ht: "Akèy" },
   'nav.about': { en: "About", fr: "À propos", es: "Acerca", ht: "Sou" },
   'nav.work': { en: "Work", fr: "Travaux", es: "Proyectos", ht: "Travay" },
   'nav.services': { en: "Services", fr: "Services", es: "Servicios", ht: "Sèvis" },
+  'nav.how': { en: "How It Works", fr: "Comment ça marche", es: "Cómo funciona", ht: "Kijan li mache" },
   'nav.contact': { en: "Contact", fr: "Contact", es: "Contacto", ht: "Kontakte" },
   'nav.cta': { en: "Get Started", fr: "Commencer", es: "Empezar", ht: "Kòmanse" },
+
+  // black screen reset controls
+  'common.skipToContent': { en: "Skip to main content", fr: "Aller au contenu principal", es: "Saltar al contenido principal", ht: "Ale nan kontni prensipal la" },
+  'common.language': { en: "Language", fr: "Langue", es: "Idioma", ht: "Lang" },
+  'common.notFound': { en: "Not found", fr: "Introuvable", es: "No encontrado", ht: "Pa jwenn" },
+  'common.returnHome': { en: "Return home", fr: "Retour à l'accueil", es: "Volver al inicio", ht: "Retounen lakay" },
 
   // ui
   'ui.back': { en: "Back", fr: "Retour", es: "Atrás", ht: "Retounen" },
