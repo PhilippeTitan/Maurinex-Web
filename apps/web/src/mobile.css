@@ -1688,7 +1688,7 @@
   }
 
   .workCard:nth-child(2) .workCardImgMaurair {
-    background-image: url('./assets/img/services/MaurAIR-work.webp');
+    background-image: url('../../../packages/services/src/assets/MaurAIR-work.webp');
     background-size: cover;
     background-position: center;
   }

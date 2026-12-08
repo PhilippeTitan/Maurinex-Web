@@ -1,0 +1,154 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   MAURINEX WORDMARK — PROTECTED IMPLEMENTATION
+   Extracted verbatim from apps/web/src/index.css (legacy) and mobile.css.
+   Do not redesign, "clean up", or reorder these rules. See
+   docs/architecture/RESET-ARCHITECTURE.md §4 of the Phase 1 report.
+   ───────────────────────────────────────────────────────────────────────────── */
+/* Metallic Wordmark v2 */
+.h1-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.metallic-wordmark {
+  font-size: clamp(32px, 7vw, 88px);
+  line-height: 0.9;
+  letter-spacing: 55px;
+  padding-left: 55px;
+}
+
+.mx-letter { display: inline-block; }
+
+.mx-fill {
+  display: inline-block;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold — sweep ray shared across viewport, only M U R N E X animate */
+.mx-gold .mx-fill {
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 220, 0.5) 50%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      #FFF0A0 0%,
+      #FFD700 20%,
+      #B8860B 45%,
+      #FFE555 60%,
+      #9A6F00 78%,
+      #FFD700 92%,
+      #6B4800 100%
+    );
+  background-size: 250vw 100%, 100% 100%;
+  background-attachment: fixed, scroll;
+  animation: mx-ray 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 0, 0.3));
+}
+
+/* Red — static only, Λ and I never shimmer */
+.mx-crimson .mx-fill {
+  background-image: linear-gradient(
+    180deg,
+    #FF9090 0%,
+    #EE1111 20%,
+    #880000 45%,
+    #FF4444 60%,
+    #660000 78%,
+    #CC0000 92%,
+    #330000 100%
+  );
+  filter: drop-shadow(0 0 4px rgba(220, 20, 20, 0.3));
+}
+
+@keyframes mx-ray {
+  0%   { background-position: -250vw center, 0% center; }
+  55%  { background-position: 250vw center,  0% center; }
+  100% { background-position: 250vw center,  0% center; }
+}
+/* Nav & Footer wordmark size variants */
+.mx-nav {
+  display: inline-flex;
+  font-size: 18px;
+  letter-spacing: 4px;
+  padding-left: 4px;
+  line-height: 1;
+}
+
+.mx-footer {
+  display: inline-flex;
+  font-size: 22px;
+  letter-spacing: 5px;
+  padding-left: 5px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+/* Ensure mx-fill gradient works at all sizes */
+.mx-nav .mx-fill,
+.mx-footer .mx-fill {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mx-nav .mx-gold .mx-fill,
+.mx-footer .mx-gold .mx-fill {
+  background-image:
+    linear-gradient(105deg, transparent 30%, rgba(255,255,220,0.5) 50%, transparent 70%),
+    linear-gradient(180deg, #FFF0A0 0%, #FFD700 20%, #B8860B 45%, #FFE555 60%, #9A6F00 78%, #FFD700 92%, #6B4800 100%);
+  background-size: 250vw 100%, 100% 100%;
+  background-attachment: fixed, scroll;
+  animation: mx-ray 6s ease-in-out infinite;
+}
+
+.mx-nav .mx-crimson .mx-fill,
+.mx-footer .mx-crimson .mx-fill {
+  background-image: linear-gradient(180deg, #FF9090 0%, #EE1111 20%, #880000 45%, #FF4444 60%, #660000 78%, #CC0000 92%, #330000 100%);
+}
+.q-font,
+.a-font,
+.o-font { font-family: var(--ff-display); font-weight: 700; }
+
+
+.mx-flipped-a {
+  display: inline-flex;
+  align-items: baseline;
+  transform: translateY(0);
+}
+
+/* ── Mobile overrides (verbatim from mobile.css) ─────────────────────────── */
+@media (max-width: 768px) {
+  .mx-nav {
+    font-size: 18px;
+    letter-spacing: 4px;
+    padding-left: 4px;
+  }
+
+  .h1-brand.metallic-wordmark {
+    font-size: 42px;
+    letter-spacing: 9px;
+    padding-left: 9px;
+  }
+
+  .h1-brand .mx-fill,
+  .mx-nav .mx-fill {
+    animation: none;
+    background-attachment: scroll;
+    filter: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .h1-brand.metallic-wordmark {
+    font-size: 34px;
+    letter-spacing: 7px;
+    padding-left: 7px;
+  }
+}

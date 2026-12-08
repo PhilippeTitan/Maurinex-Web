@@ -1,0 +1,31 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   MAURINEX BRAND TOKENS
+   The wordmark depends on `--ff-display` being the Josefin Sans stack, and the
+   gold/crimson ramp anchors. Consumers that already define these tokens may skip
+   this file; new consumers must import it (or declare the same values) BEFORE
+   wordmark.css or the letters fall back to a generic sans face.
+   Values copied from the original index.css :root block.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --black:        #060606;
+  --black-2:      #0a0a0a;
+  --black-3:      #0e0e0e;
+  --black-4:      #121212;
+  --black-5:      #1a1a1a;
+
+  --gold:         #FFD700;
+  --gold-dim:     #FFD70066;
+  --gold-faint:   #FFD70022;
+  --gold-mid:     #C8A93A;
+  --crimson:      #991b1b;
+
+  --white:        #ffffff;
+  --white-dim:    #e8e8e8;
+  --white-faint:  #aaaaaa;
+  --white-ghost:  #777777;
+
+  --ff-display:   'Josefin Sans', sans-serif;
+  --ff-serif:     'Cormorant Garamond', Georgia, serif;
+  --ff-ui:        'Barlow Condensed', sans-serif;
+}

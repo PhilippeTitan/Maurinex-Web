@@ -2,85 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
 import LazyBackground from './components/LazyBackground';
-import maurAirWorkImg from './assets/img/services/MaurAIR-work.webp';
-import maurAirMobileImg from './assets/img/services/maurair-icon.webp';
-import maurTransferImg from './assets/img/services/MaurTransfer.webp';
-import mcceeIcon from './assets/img/services/MCCEE-icon.webp';
-import mauricelleIcon from './assets/img/services/MauricElle-icon.webp';
-
-const PROJECTS = [
-  {
-    id: 'maurair',
-    index: '01',
-    name: 'MaurAIR',
-    type: 'Broadcast Automation',
-    year: '2026',
-    badge: 'OUT NOW',
-    desc: 'Desktop app for automatic broadcast recording, renaming, and folder monitoring. Built for operators who need zero-friction capture pipelines.',
-    stack: ['Electron', 'Node.js', 'Folder Watcher', 'Tray UI'],
-    url: 'https://maurair.netlify.app',
-    accent: '#FFD700',
-    accentDim: 'rgba(255,215,0,0.10)',
-    span: 2,
-  },
-  {
-    id: 'maurtransfer',
-    index: '02',
-    name: 'MaurTransfer',
-    type: 'File Transfer Platform',
-    year: '2025',
-    badge: null,
-    desc: 'WeTransfer meets CloudConvert, hosted on Cloudflare R2. Presigned delivery, format conversion, luxury UI.',
-    stack: ['Cloudflare R2', 'Conversion API', 'Presigned URLs'],
-    url: 'https://maurtransfer.netlify.app',
-    accent: '#38BDF8',
-    accentDim: 'rgba(56,189,248,0.08)',
-    span: 1,
-  },
-  {
-    id: 'victoria',
-    name: "Victoria's Platform",
-    index: '03',
-    type: 'Author Website',
-    year: '2025',
-    badge: null,
-    desc: 'Full-stack author platform with a three-theme visual system, authenticated dashboard, and long-form publishing.',
-    stack: ['Next.js 14', 'Neon Postgres', 'Prisma', 'NextAuth'],
-    url: 'https://mauricelle.netlify.app',
-    accent: '#C084FC',
-    accentDim: 'rgba(192,132,252,0.08)',
-    span: 1,
-  },
-  {
-    id: 'mccee',
-    name: 'MCCEE',
-    index: '04',
-    type: 'Institution Website',
-    year: '2025',
-    badge: null,
-    desc: 'Maximalist luxury editorial site for an entrepreneurship institution. Twelve program modules, custom CMS, multilingual architecture.',
-    stack: ['12 Program Modules', 'Custom CMS', 'Multilingual'],
-    url: 'https://mccee.netlify.app',
-    accent: '#FFD700',
-    accentDim: 'rgba(255,215,0,0.08)',
-    span: 1,
-  },
-  {
-    id: 'maurmarket',
-    name: 'MaurMarket',
-    index: '05',
-    type: 'Marketplace Platform',
-    year: '2026',
-    badge: 'In Development',
-    desc: 'Haitian marketplace with MonCash/NatCash payment integration. Listings, contact, and local payment flows.',
-    stack: ['MonCash', 'NatCash', 'React'],
-    url: null,
-    accent: '#4ADE80',
-    accentDim: 'rgba(74,222,128,0.07)',
-    span: 1,
-  },
-];
-
+import { PROJECTS } from '@mx/services';
 const NOISE = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 function useMobileWorkCards() {
@@ -98,13 +20,10 @@ function useMobileWorkCards() {
 }
 
 function ProjectCard({ project, cardIndex, isMobileWork }) {
-  const imageUrl = useMemo(() => {
-    if (project.id === 'maurair') return isMobileWork ? maurAirMobileImg : maurAirWorkImg;
-    if (project.id === 'maurtransfer') return maurTransferImg;
-    if (project.id === 'mccee') return mcceeIcon;
-    if (project.id === 'victoria') return mauricelleIcon;
-    return null;
-  }, [project.id, isMobileWork]);
+  const imageUrl = useMemo(
+    () => (isMobileWork && project.imageMobile ? project.imageMobile : project.image),
+    [project.image, project.imageMobile, isMobileWork],
+  );
 
   const CardContent = (
     <article

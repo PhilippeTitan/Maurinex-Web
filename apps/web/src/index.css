@@ -2606,7 +2606,7 @@ strong { font-weight: 600; color: var(--gold); }
 .workCard:hover .workCardImg { transform: scale(1.05); }
 
 .workCardImgMaurair { 
-  background-image: url('./assets/img/services/maurair-icon.webp'); 
+  background-image: url('../../../packages/services/src/assets/maurair-icon.webp'); 
   background-size: contain; 
   background-position: center; 
   background-repeat: no-repeat;
@@ -2614,7 +2614,7 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .workCardImgMccee { 
-  background-image: url('./assets/img/services/MCCEE-icon.webp'); 
+  background-image: url('../../../packages/services/src/assets/MCCEE-icon.webp'); 
   background-size: contain; 
   background-position: center; 
   background-repeat: no-repeat;
@@ -2622,7 +2622,7 @@ strong { font-weight: 600; color: var(--gold); }
 }
 
 .workCardImgMauricelle { 
-  background-image: url('./assets/img/services/MauricElle-icon.webp'); 
+  background-image: url('../../../packages/services/src/assets/MauricElle-icon.webp'); 
   background-size: contain; 
   background-position: center; 
   background-repeat: no-repeat;

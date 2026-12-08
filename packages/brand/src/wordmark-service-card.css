@@ -1,0 +1,84 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   MAURINEX WORDMARK — SERVICE CARD TREATMENT (page variant)
+   Extracted verbatim from apps/web/src/index.css:1964-2031 and mobile.css:955-960.
+   This is a PAGE treatment attached to the services card, not part of the base
+   wordmark. It only activates where `.svcCardTitleSplit` exists, so it is inert
+   until the new Services page provides those hooks. Preserved, not deleted.
+   ───────────────────────────────────────────────────────────────────────────── */
+.svcCardTitleSplit .metallic-wordmark.mx-nav {
+  font-size: 36px;
+  letter-spacing: 4px;
+  padding-left: 4px;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit {
+  position: relative;
+  z-index: 20;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav {
+  position: relative;
+  z-index: 25;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-fill {
+  filter: drop-shadow(0 0 4px rgba(255, 160, 80, 0.3));
+  text-shadow: 0 0 4px rgba(255, 180, 90, 0.18);
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-gold .mx-fill {
+  background-image:
+    linear-gradient(105deg, transparent 30%, rgba(255,255,220,0.5) 50%, transparent 70%),
+    linear-gradient(180deg, #FFF2A5 0%, #FFD700 18%, #E8B42D 42%, #FFD75B 58%, #C19119 78%, #FFD700 92%, #8B6000 100%);
+  background-size: 250vw 100%, 100% 100%;
+  background-attachment: fixed, scroll;
+  animation: mx-ray 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 175, 60, 0.35));
+  text-shadow: 0 0 8px rgba(255, 190, 90, 0.28);
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-crimson .mx-fill {
+  background-image: linear-gradient(180deg, #FFB3B3 0%, #FF4B4B 18%, #A51010 45%, #FF6B6B 60%, #820000 78%, #D50000 92%, #330000 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 95, 30, 0.55));
+  text-shadow: 0 0 6px rgba(255, 100, 40, 0.45), 0 0 10px rgba(255, 80, 25, 0.18);
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-letter {
+  position: relative;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-letter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 80%;
+  height: 100%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.svcCardMediaManagement .svcCardTitleSplit .metallic-wordmark.mx-nav .mx-crimson::after {
+  background: radial-gradient(circle at 50% 10%, rgba(255, 190, 90, 0.25), transparent 22%),
+              radial-gradient(circle at 50% 32%, rgba(255, 100, 30, 0.16), transparent 20%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  filter: blur(2px);
+  animation: mx-crimson-flare 2.4s ease-in-out infinite;
+}
+
+@keyframes mx-crimson-flare {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-1px) scale(1.01); }
+  60% { transform: translateY(1px) scale(1.005); }
+}
+
+@media (max-width: 768px) {
+  .svcCardTitleSplit .metallic-wordmark.mx-nav {
+    font-size: 21px;
+    letter-spacing: 1px;
+    padding-left: 0;
+    line-height: 1;
+  }
+}

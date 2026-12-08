@@ -1,5 +1,8 @@
 import React from 'react';
 
+// PROTECTED IMPLEMENTATION — copied verbatim from the original
+// apps/web/src/components/MetallicWordmark.jsx. Do not redesign, retype the
+// letters, or swap the lambda for an "A". The styling lives in ./wordmark.css.
 export default function MetallicWordmark({ size = 'hero' }) {
   const cls = size === 'nav'    ? 'metallic-wordmark mx-nav'
             : size === 'footer' ? 'metallic-wordmark mx-footer'

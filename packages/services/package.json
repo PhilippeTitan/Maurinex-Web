@@ -1,0 +1,15 @@
+{
+  "name": "@mx/services",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maurinex service catalogue, tier pricing, portfolio projects and company facts",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./services": "./src/services.js",
+    "./projects": "./src/projects.js",
+    "./company": "./src/company.js",
+    "./assets/*": "./src/assets/*"
+  }
+}

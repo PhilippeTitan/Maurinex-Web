@@ -1,0 +1,92 @@
+// Portfolio / case-study data — extracted verbatim from apps/web/src/WorkPage.jsx:11-82.
+// Copy (name, type, year, stack, description, url, accent) is preserved as written.
+// `image` / `imageMobile` are presentation pointers only.
+
+import maurAirWorkImg from './assets/MaurAIR-work.webp';
+import maurAirIconImg from './assets/maurair-icon.webp';
+import maurTransferImg from './assets/MaurTransfer.webp';
+import mcceeIcon from './assets/MCCEE-icon.webp';
+import mauricelleIcon from './assets/MauricElle-icon.webp';
+
+export const PROJECTS = [
+  {
+    id: 'maurair',
+    index: '01',
+    name: 'MaurAIR',
+    type: 'Broadcast Automation',
+    year: '2026',
+    badge: 'OUT NOW',
+    desc: 'Desktop app for automatic broadcast recording, renaming, and folder monitoring. Built for operators who need zero-friction capture pipelines.',
+    stack: ['Electron', 'Node.js', 'Folder Watcher', 'Tray UI'],
+    url: 'https://maurair.netlify.app',
+    accent: '#FFD700',
+    accentDim: 'rgba(255,215,0,0.10)',
+    span: 2,
+    image: maurAirWorkImg,
+    imageMobile: maurAirIconImg,
+  },
+  {
+    id: 'maurtransfer',
+    index: '02',
+    name: 'MaurTransfer',
+    type: 'File Transfer Platform',
+    year: '2025',
+    badge: null,
+    desc: 'WeTransfer meets CloudConvert, hosted on Cloudflare R2. Presigned delivery, format conversion, luxury UI.',
+    stack: ['Cloudflare R2', 'Conversion API', 'Presigned URLs'],
+    url: 'https://maurtransfer.netlify.app',
+    accent: '#38BDF8',
+    accentDim: 'rgba(56,189,248,0.08)',
+    span: 1,
+    image: maurTransferImg,
+    imageMobile: null,
+  },
+  {
+    id: 'victoria',
+    name: "Victoria's Platform",
+    index: '03',
+    type: 'Author Website',
+    year: '2025',
+    badge: null,
+    desc: 'Full-stack author platform with a three-theme visual system, authenticated dashboard, and long-form publishing.',
+    stack: ['Next.js 14', 'Neon Postgres', 'Prisma', 'NextAuth'],
+    url: 'https://mauricelle.netlify.app',
+    accent: '#C084FC',
+    accentDim: 'rgba(192,132,252,0.08)',
+    span: 1,
+    image: mauricelleIcon,
+    imageMobile: null,
+  },
+  {
+    id: 'mccee',
+    name: 'MCCEE',
+    index: '04',
+    type: 'Institution Website',
+    year: '2025',
+    badge: null,
+    desc: 'Maximalist luxury editorial site for an entrepreneurship institution. Twelve program modules, custom CMS, multilingual architecture.',
+    stack: ['12 Program Modules', 'Custom CMS', 'Multilingual'],
+    url: 'https://mccee.netlify.app',
+    accent: '#FFD700',
+    accentDim: 'rgba(255,215,0,0.08)',
+    span: 1,
+    image: mcceeIcon,
+    imageMobile: null,
+  },
+  {
+    id: 'maurmarket',
+    name: 'MaurMarket',
+    index: '05',
+    type: 'Marketplace Platform',
+    year: '2026',
+    badge: 'In Development',
+    desc: 'Haitian marketplace with MonCash/NatCash payment integration. Listings, contact, and local payment flows.',
+    stack: ['MonCash', 'NatCash', 'React'],
+    url: null,
+    accent: '#4ADE80',
+    accentDim: 'rgba(74,222,128,0.07)',
+    span: 1,
+    image: null,
+    imageMobile: null,
+  },
+];

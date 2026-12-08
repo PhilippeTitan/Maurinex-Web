@@ -1,10 +1,9 @@
-import WebDevImg from '../assets/img/services/Web Development.webp';
-import VideoEditImg from '../assets/img/services/Video Editing.webp';
-import BrandImg from '../assets/img/services/Brand & Identity.jpeg';
-import StreamImg from '../assets/img/services/Streaming Setup.webp';
-import TechImg from '../assets/img/services/Tech Support.webp';
-import MediaManagementImg from '../assets/img/services/Maurinex Media Management.webp';
-import MeImg from '../assets/img/services/Me.webp';
+import WebDevImg from './assets/Web Development.webp';
+import VideoEditImg from './assets/Video Editing.webp';
+import BrandImg from './assets/Brand & Identity.jpeg';
+import StreamImg from './assets/Streaming Setup.webp';
+import TechImg from './assets/Tech Support.webp';
+import MediaManagementImg from './assets/Maurinex Media Management.webp';
 
 export const SERVICES = [
   {

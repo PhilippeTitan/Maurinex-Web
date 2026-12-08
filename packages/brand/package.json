@@ -1,0 +1,18 @@
+{
+  "name": "@mx/brand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Protected Maurinex wordmark and brand tokens",
+  "main": "src/index.jsx",
+  "exports": {
+    ".": "./src/index.jsx",
+    "./MetallicWordmark": "./src/MetallicWordmark.jsx",
+    "./wordmark.css": "./src/wordmark.css",
+    "./wordmark-service-card.css": "./src/wordmark-service-card.css",
+    "./brand-tokens.css": "./src/brand-tokens.css"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}
