@@ -93,29 +93,32 @@ export default function ScrollBoardHome({ title }) {
                   const fadeStart = 0.2 + cardIndex * 0.075
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const edgeStart = 0.62 + cardIndex * 0.025
-                  const edgeProgress = clamp((scrollProgress - edgeStart) / 0.14, 0, 1)
-                  const firstEdgeShare = cardIndex === 0 || cardIndex === 3 ? 0.42 : 0.5
-                  const firstEdgeProgress = clamp(edgeProgress / firstEdgeShare, 0, 1)
-                  const secondEdgeProgress = clamp((edgeProgress - firstEdgeShare) / (1 - firstEdgeShare), 0, 1)
                   const dropStart = 0.86 + cardIndex * 0.02
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
                   const laserPaths = [
-                    { d: 'M100 0 V88 Q100 100 88 100 H0', progress: edgeProgress },
-                    { d: 'M0 0 H88 Q100 0 100 12 V100', progress: edgeProgress },
-                    { d: 'M100 0 V100', progress: firstEdgeProgress },
-                    { d: 'M0 100 V0', progress: secondEdgeProgress },
-                    { d: 'M0 0 V88 Q0 100 12 100 H100', progress: edgeProgress },
-                    { d: 'M100 0 H12 Q0 0 0 12 V100', progress: edgeProgress },
+                    [
+                      { d: 'M100 0 V100', lineIndex: 0 },
+                      { d: 'M100 100 H0', lineIndex: 1 },
+                    ],
+                    [
+                      { d: 'M0 0 H100', lineIndex: 2 },
+                      { d: 'M100 0 V100', lineIndex: 3 },
+                    ],
+                    [
+                      { d: 'M0 0 V100', lineIndex: 4 },
+                      { d: 'M100 100 V0', lineIndex: 5 },
+                    ],
+                    [
+                      { d: 'M0 0 V100', lineIndex: 6 },
+                      { d: 'M0 100 H100', lineIndex: 7 },
+                    ],
+                    [
+                      { d: 'M100 0 H0', lineIndex: 8 },
+                      { d: 'M0 0 V100', lineIndex: 9 },
+                    ],
                   ]
-                  const cardLaserPaths = [
-                    [laserPaths[0]],
-                    [laserPaths[1]],
-                    laserPaths.slice(2, 4),
-                    [laserPaths[4]],
-                    [laserPaths[5]],
-                  ][cardIndex]
+                  const cardLaserPaths = laserPaths[cardIndex]
 
                   return (
                     <div
@@ -146,17 +149,22 @@ export default function ScrollBoardHome({ title }) {
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
                         <svg className="serviceEdgeLaser" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                          {cardLaserPaths.map(({ d, progress }, pathIndex) => (
-                            <path
-                              key={pathIndex}
-                              d={d}
-                              pathLength="100"
-                              className="serviceEdgeLaserPath"
-                              strokeDasharray="100 100"
-                              strokeDashoffset={progress * 100}
-                              opacity={mergeProgress > 0 ? 1 : 0}
-                            />
-                          ))}
+                          {cardLaserPaths.map(({ d, lineIndex }) => {
+                            const lineStart = 0.62 + lineIndex * 0.024
+                            const lineProgress = clamp((scrollProgress - lineStart) / 0.08, 0, 1)
+
+                            return (
+                              <path
+                                key={lineIndex}
+                                d={d}
+                                pathLength="100"
+                                className="serviceEdgeLaserPath"
+                                strokeDasharray="100 100"
+                                strokeDashoffset={lineProgress * 100}
+                                opacity={mergeProgress > 0 ? 1 : 0}
+                              />
+                            )
+                          })}
                         </svg>
                       </div>
                     </div>
