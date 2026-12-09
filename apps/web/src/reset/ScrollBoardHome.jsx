@@ -9,6 +9,7 @@ export default function ScrollBoardHome({ title }) {
   const chapterRef = useRef(null)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
+  const [viewportWidth, setViewportWidth] = useState(0)
   const cards = Array.from({ length: SERVICE_COUNT }, (_, index) => index)
 
   useEffect(() => {
@@ -30,7 +31,10 @@ export default function ScrollBoardHome({ title }) {
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
-    const updateViewport = () => setViewportHeight(window.innerHeight)
+    const updateViewport = () => {
+      setViewportHeight(window.innerHeight)
+      setViewportWidth(window.innerWidth)
+    }
     updateViewport()
     window.addEventListener('resize', updateViewport)
     return () => {
@@ -43,6 +47,9 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
+  const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
+  const cardGap = clamp(viewportWidth * 0.02, 12, 24) * (1 - mergeProgress)
+  const cellRadius = 12 * (1 - mergeProgress)
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
@@ -62,11 +69,18 @@ export default function ScrollBoardHome({ title }) {
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
             <h2 id="service-board-title">{t('nav.services')}</h2>
             <div className="serviceCardTrackViewport">
-              <div className="serviceCardTrack">
+              <div
+                className="serviceCardTrack"
+                style={{
+                  gap: `${cardGap}px`,
+                  borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
+                  borderRadius: `${cellRadius}px`,
+                }}
+              >
                 {cards.map((cardIndex) => {
                   const riseStart = 0.2 + cardIndex * 0.075
                   const riseProgress = clamp((scrollProgress - riseStart) / 0.075, 0, 1)
-                  const dropStart = 0.76 + cardIndex * 0.04
+                  const dropStart = 0.82 + cardIndex * 0.03
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
                   const riseY = (1 - riseProgress) * viewportHeight * 0.45
                   const dropY = dropProgress * (viewportHeight + 40)
@@ -80,7 +94,11 @@ export default function ScrollBoardHome({ title }) {
                         transform: `translate3d(0, ${riseY}px, 0)`,
                       }}
                     >
-                      <div className="casePlaceholder" aria-hidden="true">
+                      <div
+                        className="casePlaceholder"
+                        aria-hidden="true"
+                        style={{ borderRadius: `${cellRadius}px` }}
+                      >
                         <span className="casePlaceholderMedia" />
                         <span className="casePlaceholderBody" />
                       </div>
@@ -90,6 +108,8 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
+                          borderRadius: `${cellRadius}px`,
+                          borderColor: `rgba(255, 255, 255, ${1 - mergeProgress * 0.7})`,
                         }}
                       >
                         <span className="servicePlaceholderMedia" />

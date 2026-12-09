@@ -214,10 +214,12 @@ button:focus-visible {
 .serviceCardTrack {
   position: absolute;
   top: 0;
-  left: 0;
+  left: 50%;
   display: grid;
-  width: 100%;
+  width: max-content;
   height: 100%;
+  transform: translateX(-50%);
+  border: 1px solid transparent;
   grid-template-columns: repeat(3, 300px);
   grid-template-rows: repeat(2, minmax(0, 1fr));
   justify-content: center;
@@ -340,6 +342,10 @@ button:focus-visible {
   }
 
   .serviceCardTrack {
+    left: 0;
+    width: 100%;
+    transform: none;
+    border: 1px solid transparent;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 12px;
