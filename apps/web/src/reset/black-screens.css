@@ -289,6 +289,17 @@ button:focus-visible {
   will-change: transform, opacity;
 }
 
+.serviceLaserSweep {
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 5px 1px #fff, 0 0 14px 4px rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
 .servicePlaceholderMedia,
 .casePlaceholderMedia {
   display: block;

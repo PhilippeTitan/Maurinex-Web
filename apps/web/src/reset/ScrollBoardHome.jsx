@@ -82,10 +82,9 @@ export default function ScrollBoardHome({ title }) {
                   const fadeStart = 0.2 + cardIndex * 0.075
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const lineFadeStart = 0.62 + cardIndex * 0.025
-                  const lineFadeProgress = clamp((scrollProgress - lineFadeStart) / 0.06, 0, 1)
-                  const lineOpacity = 1 - lineFadeProgress
-                  const dropStart = 0.82 + cardIndex * 0.03
+                  const sweepStart = 0.62 + cardIndex * 0.035
+                  const sweepProgress = clamp((scrollProgress - sweepStart) / 0.035, 0, 1)
+                  const dropStart = 0.8 + cardIndex * 0.025
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
 
@@ -101,9 +100,9 @@ export default function ScrollBoardHome({ title }) {
                       <div
                         className="casePlaceholder"
                         aria-hidden="true"
-                        style={{ borderColor: `rgba(255, 255, 255, ${0.2 * lineOpacity})` }}
+                        style={{ clipPath: `inset(0 0 0 ${sweepProgress * 100}%)` }}
                       >
-                        <span className="casePlaceholderMedia" style={{ borderBottomColor: `rgba(255, 255, 255, ${0.32 * lineOpacity})` }} />
+                        <span className="casePlaceholderMedia" />
                         <span className="casePlaceholderBody" />
                       </div>
                       <div
@@ -112,11 +111,18 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
-                          borderColor: `rgba(255, 255, 255, ${lineOpacity})`,
+                          clipPath: `inset(0 0 0 ${sweepProgress * 100}%)`,
                         }}
                       >
-                        <span className="servicePlaceholderMedia" style={{ borderBottomColor: `rgba(255, 255, 255, ${0.32 * lineOpacity})` }} />
+                        <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
+                        <span
+                          className="serviceLaserSweep"
+                          style={{
+                            left: `${sweepProgress * 100}%`,
+                            opacity: sweepProgress > 0 && sweepProgress < 1 ? 1 : 0,
+                          }}
+                        />
                       </div>
                     </div>
                   )
