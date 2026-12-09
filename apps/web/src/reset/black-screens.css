@@ -289,11 +289,19 @@ button:focus-visible {
   will-change: transform, opacity;
 }
 
+.serviceDividerTrail {
+  position: absolute;
+  top: 62%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+}
+
 .serviceLaserSweep {
   position: absolute;
   z-index: 3;
-  top: -2px;
-  bottom: -2px;
+  top: calc(62% - 5px);
+  height: 11px;
   width: 2px;
   transform: translateX(-50%);
   background: #fff;
@@ -306,7 +314,10 @@ button:focus-visible {
   display: block;
   height: 62%;
   flex: 0 0 auto;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.casePlaceholderMedia {
+  border-bottom: 0;
 }
 
 .servicePlaceholderBody,

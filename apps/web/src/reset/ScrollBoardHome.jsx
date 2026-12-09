@@ -47,7 +47,7 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const mergeProgress = clamp((scrollProgress - 0.62) / 0.16, 0, 1)
+  const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
   const isMobile = viewportWidth <= 700
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
   const cardGap = initialGap * (1 - mergeProgress)
@@ -89,21 +89,15 @@ export default function ScrollBoardHome({ title }) {
                     borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
                   }}
                 />
-                <span
-                  className="serviceLaserSweep"
-                  aria-hidden="true"
-                  style={{
-                    left: `${mergeProgress * 100}%`,
-                    opacity: mergeProgress > 0 && mergeProgress < 1 ? 1 : 0,
-                  }}
-                />
                 {cards.map((cardIndex) => {
                   const fadeStart = 0.2 + cardIndex * 0.075
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const sweepProgress = mergeProgress
-                  const dropStart = 0.8 + cardIndex * 0.025
-                  const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
+                  const lineSweepStart = 0.62 + cardIndex * 0.04
+                  const lineSweepProgress = clamp((scrollProgress - lineSweepStart) / 0.08, 0, 1)
+                  const lineSweepActive = scrollProgress >= lineSweepStart && lineSweepProgress < 1
+                  const dropStart = 0.86 + cardIndex * 0.02
+                  const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
 
                   return (
@@ -118,7 +112,6 @@ export default function ScrollBoardHome({ title }) {
                       <div
                         className="casePlaceholder"
                         aria-hidden="true"
-                        style={{ clipPath: `inset(0 0 0 ${sweepProgress * 100}%)` }}
                       >
                         <span className="casePlaceholderMedia" />
                         <span className="casePlaceholderBody" />
@@ -129,11 +122,26 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
-                          clipPath: `inset(0 0 0 ${sweepProgress * 100}%)`,
                         }}
                       >
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
+                        <span
+                          className="serviceDividerTrail"
+                          aria-hidden="true"
+                          style={{
+                            left: `${lineSweepProgress * 100}%`,
+                            width: `${(1 - lineSweepProgress) * 100}%`,
+                          }}
+                        />
+                        <span
+                          className="serviceLaserSweep"
+                          aria-hidden="true"
+                          style={{
+                            left: `${lineSweepProgress * 100}%`,
+                            opacity: lineSweepActive ? 1 : 0,
+                          }}
+                        />
                       </div>
                     </div>
                   )
