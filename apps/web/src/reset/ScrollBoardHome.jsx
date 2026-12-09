@@ -101,52 +101,21 @@ export default function ScrollBoardHome({ title }) {
                   const dropStart = 0.86 + cardIndex * 0.02
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
-                  let innerEdges = []
-                  let laser = null
-
-                  if (cardIndex === 0) {
-                    innerEdges = [
-                      { edge: 'right', clipPath: `inset(${firstEdgeProgress * 100}% 0 0 0)` },
-                      { edge: 'bottom', clipPath: `inset(0 ${secondEdgeProgress * 100}% 0 0)` },
-                    ]
-                    laser = edgeProgress < firstEdgeShare
-                      ? { edge: 'horizontal', left: '100%', top: `${firstEdgeProgress * 100}%` }
-                      : { edge: 'vertical', left: `${(1 - secondEdgeProgress) * 100}%`, top: '100%' }
-                  } else if (cardIndex === 3) {
-                    innerEdges = [
-                      { edge: 'left', clipPath: `inset(${firstEdgeProgress * 100}% 0 0 0)` },
-                      { edge: 'bottom', clipPath: `inset(0 0 0 ${secondEdgeProgress * 100}%)` },
-                    ]
-                    laser = edgeProgress < firstEdgeShare
-                      ? { edge: 'horizontal', left: 0, top: `${firstEdgeProgress * 100}%` }
-                      : { edge: 'vertical', left: `${secondEdgeProgress * 100}%`, top: '100%' }
-                  } else if (cardIndex === 1) {
-                    innerEdges = [
-                      { edge: 'top', clipPath: `inset(0 0 0 ${firstEdgeProgress * 100}%)` },
-                      { edge: 'right', clipPath: `inset(${secondEdgeProgress * 100}% 0 0 0)` },
-                    ]
-                    laser = edgeProgress < firstEdgeShare
-                      ? { edge: 'vertical', left: `${firstEdgeProgress * 100}%`, top: 0 }
-                      : { edge: 'horizontal', left: '100%', top: `${secondEdgeProgress * 100}%` }
-                  } else if (cardIndex === 4) {
-                    innerEdges = [
-                      { edge: 'top', clipPath: `inset(0 ${firstEdgeProgress * 100}% 0 0)` },
-                      { edge: 'left', clipPath: `inset(${secondEdgeProgress * 100}% 0 0 0)` },
-                    ]
-                    laser = edgeProgress < firstEdgeShare
-                      ? { edge: 'vertical', left: `${(1 - firstEdgeProgress) * 100}%`, top: 0 }
-                      : { edge: 'horizontal', left: 0, top: `${secondEdgeProgress * 100}%` }
-                  } else {
-                    innerEdges = [
-                      { edge: 'right', clipPath: `inset(0 0 ${firstEdgeProgress * 100}% 0)` },
-                      { edge: 'left', clipPath: `inset(0 0 ${secondEdgeProgress * 100}% 0)` },
-                    ]
-                    laser = edgeProgress < firstEdgeShare
-                      ? { edge: 'horizontal', left: '100%', top: `${(1 - firstEdgeProgress) * 100}%` }
-                      : { edge: 'horizontal', left: 0, top: `${(1 - secondEdgeProgress) * 100}%` }
-                  }
-                  const innerEdgeStyles = Object.fromEntries(innerEdges.map(({ edge, clipPath }) => [edge, clipPath]))
-                  const cardSides = ['top', 'right', 'bottom', 'left']
+                  const laserPaths = [
+                    { d: 'M100 0 V88 Q100 100 88 100 H0', progress: edgeProgress },
+                    { d: 'M0 0 H88 Q100 0 100 12 V100', progress: edgeProgress },
+                    { d: 'M100 0 V100', progress: firstEdgeProgress },
+                    { d: 'M0 100 V0', progress: secondEdgeProgress },
+                    { d: 'M0 0 V88 Q0 100 12 100 H100', progress: edgeProgress },
+                    { d: 'M100 0 H12 Q0 0 0 12 V100', progress: edgeProgress },
+                  ]
+                  const cardLaserPaths = [
+                    [laserPaths[0]],
+                    [laserPaths[1]],
+                    laserPaths.slice(2, 4),
+                    [laserPaths[4]],
+                    [laserPaths[5]],
+                  ][cardIndex]
 
                   return (
                     <div
@@ -176,26 +145,19 @@ export default function ScrollBoardHome({ title }) {
                       >
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
-                        {cardSides.map((edge) => (
-                          <span
-                            className={`serviceCardSide serviceCardSide-${edge}`}
-                            key={edge}
-                            aria-hidden="true"
-                            style={{
-                              opacity: mergeProgress > 0 ? 1 : 0,
-                              clipPath: innerEdgeStyles[edge],
-                            }}
-                          />
-                        ))}
-                        <span
-                          className={`serviceLaserHead serviceLaserHead-${laser.edge}`}
-                          aria-hidden="true"
-                          style={{
-                            left: laser.left,
-                            top: laser.top,
-                            opacity: edgeProgress > 0 && edgeProgress < 1 ? 1 : 0,
-                          }}
-                        />
+                        <svg className="serviceEdgeLaser" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                          {cardLaserPaths.map(({ d, progress }, pathIndex) => (
+                            <path
+                              key={pathIndex}
+                              d={d}
+                              pathLength="100"
+                              className="serviceEdgeLaserPath"
+                              strokeDasharray="100 100"
+                              strokeDashoffset={progress * 100}
+                              opacity={mergeProgress > 0 ? 1 : 0}
+                            />
+                          ))}
+                        </svg>
                       </div>
                     </div>
                   )
