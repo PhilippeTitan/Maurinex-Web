@@ -289,39 +289,39 @@ button:focus-visible {
   will-change: transform, opacity;
 }
 
-.serviceInnerEdge {
+.serviceCardSide {
   position: absolute;
   pointer-events: none;
   background: rgba(255, 255, 255, 0.48);
 }
 
-.serviceInnerEdge-top,
-.serviceInnerEdge-bottom {
+.serviceCardSide-top,
+.serviceCardSide-bottom {
   left: 0;
   width: 100%;
   height: 1px;
 }
 
-.serviceInnerEdge-top {
+.serviceCardSide-top {
   top: 0;
 }
 
-.serviceInnerEdge-bottom {
+.serviceCardSide-bottom {
   bottom: 0;
 }
 
-.serviceInnerEdge-left,
-.serviceInnerEdge-right {
+.serviceCardSide-left,
+.serviceCardSide-right {
   top: 0;
   width: 1px;
   height: 100%;
 }
 
-.serviceInnerEdge-left {
+.serviceCardSide-left {
   left: 0;
 }
 
-.serviceInnerEdge-right {
+.serviceCardSide-right {
   right: 0;
 }
 

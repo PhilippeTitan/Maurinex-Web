@@ -145,6 +145,8 @@ export default function ScrollBoardHome({ title }) {
                       ? { edge: 'horizontal', left: '100%', top: `${(1 - firstEdgeProgress) * 100}%` }
                       : { edge: 'horizontal', left: 0, top: `${(1 - secondEdgeProgress) * 100}%` }
                   }
+                  const innerEdgeStyles = Object.fromEntries(innerEdges.map(({ edge, clipPath }) => [edge, clipPath]))
+                  const cardSides = ['top', 'right', 'bottom', 'left']
 
                   return (
                     <div
@@ -169,17 +171,20 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
-                          borderColor: scrollProgress < edgeStart ? '#fff' : 'transparent',
+                          borderColor: mergeProgress > 0 ? 'transparent' : '#fff',
                         }}
                       >
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
-                        {innerEdges.map(({ edge, clipPath }) => (
+                        {cardSides.map((edge) => (
                           <span
-                            className={`serviceInnerEdge serviceInnerEdge-${edge}`}
+                            className={`serviceCardSide serviceCardSide-${edge}`}
                             key={edge}
                             aria-hidden="true"
-                            style={{ opacity: edgeProgress < 1 ? 1 : 0, clipPath }}
+                            style={{
+                              opacity: mergeProgress > 0 ? 1 : 0,
+                              clipPath: innerEdgeStyles[edge],
+                            }}
                           />
                         ))}
                         <span
