@@ -48,7 +48,6 @@ export default function ScrollBoardHome({ title }) {
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
-  const lineOpacity = 1 - mergeProgress
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
@@ -80,11 +79,13 @@ export default function ScrollBoardHome({ title }) {
                   }}
                 />
                 {cards.map((cardIndex) => {
-                  const riseStart = 0.2 + cardIndex * 0.075
-                  const riseProgress = clamp((scrollProgress - riseStart) / 0.075, 0, 1)
+                  const fadeStart = 0.2 + cardIndex * 0.075
+                  const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
+                  const lineFadeStart = 0.62 + cardIndex * 0.025
+                  const lineFadeProgress = clamp((scrollProgress - lineFadeStart) / 0.06, 0, 1)
+                  const lineOpacity = 1 - lineFadeProgress
                   const dropStart = 0.82 + cardIndex * 0.03
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
-                  const riseY = (1 - riseProgress) * viewportHeight * 0.45
                   const dropY = dropProgress * (viewportHeight + 40)
 
                   return (
@@ -92,8 +93,7 @@ export default function ScrollBoardHome({ title }) {
                       className="serviceCardSlot"
                       key={cardIndex}
                       style={{
-                        opacity: riseProgress,
-                        transform: `translate3d(0, ${riseY}px, 0)`,
+                        opacity: fadeProgress,
                       }}
                     >
                       <div
