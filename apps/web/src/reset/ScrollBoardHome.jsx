@@ -48,8 +48,7 @@ export default function ScrollBoardHome({ title }) {
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
-  const cardGap = clamp(viewportWidth * 0.02, 12, 24) * (1 - mergeProgress)
-  const cellRadius = 12 * (1 - mergeProgress)
+  const cardGap = 8 + (clamp(viewportWidth * 0.02, 12, 24) - 8) * (1 - mergeProgress)
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
@@ -72,9 +71,7 @@ export default function ScrollBoardHome({ title }) {
               <div
                 className="serviceCardTrack"
                 style={{
-                  gap: `${cardGap}px`,
-                  borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
-                  borderRadius: `${cellRadius}px`,
+                  columnGap: `${cardGap}px`,
                 }}
               >
                 {cards.map((cardIndex) => {
@@ -94,11 +91,7 @@ export default function ScrollBoardHome({ title }) {
                         transform: `translate3d(0, ${riseY}px, 0)`,
                       }}
                     >
-                      <div
-                        className="casePlaceholder"
-                        aria-hidden="true"
-                        style={{ borderRadius: `${cellRadius}px` }}
-                      >
+                      <div className="casePlaceholder" aria-hidden="true">
                         <span className="casePlaceholderMedia" />
                         <span className="casePlaceholderBody" />
                       </div>
@@ -108,8 +101,6 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
-                          borderRadius: `${cellRadius}px`,
-                          borderColor: `rgba(255, 255, 255, ${1 - mergeProgress * 0.7})`,
                         }}
                       >
                         <span className="servicePlaceholderMedia" />

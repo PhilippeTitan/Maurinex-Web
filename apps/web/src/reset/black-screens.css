@@ -219,11 +219,11 @@ button:focus-visible {
   width: max-content;
   height: 100%;
   transform: translateX(-50%);
-  border: 1px solid transparent;
   grid-template-columns: repeat(3, 300px);
   grid-template-rows: repeat(2, minmax(0, 1fr));
   justify-content: center;
-  gap: clamp(12px, 2vw, 24px);
+  column-gap: clamp(12px, 2vw, 24px);
+  row-gap: clamp(12px, 2vw, 24px);
 }
 
 .serviceCardSlot {
@@ -345,10 +345,10 @@ button:focus-visible {
     left: 0;
     width: 100%;
     transform: none;
-    border: 1px solid transparent;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    column-gap: 12px;
+    row-gap: 12px;
   }
 
   .serviceCardSlot:nth-child(1) {
