@@ -86,21 +86,21 @@ export default function ScrollBoardHome({ title }) {
                   aria-hidden="true"
                   style={{
                     inset: 0,
-                    borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
+                    borderColor: mergeProgress > 0 ? 'rgba(255, 255, 255, 0.76)' : 'transparent',
                   }}
                 />
                 {cards.map((cardIndex) => {
                   const fadeStart = 0.2 + cardIndex * 0.075
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const edgeProgress = clamp((scrollProgress - (0.62 + cardIndex * 0.025)) / 0.14, 0, 1)
+                  const edgeStart = 0.62 + cardIndex * 0.025
+                  const edgeProgress = clamp((scrollProgress - edgeStart) / 0.14, 0, 1)
                   const firstEdgeShare = cardIndex === 0 || cardIndex === 3 ? 0.42 : 0.5
                   const firstEdgeProgress = clamp(edgeProgress / firstEdgeShare, 0, 1)
                   const secondEdgeProgress = clamp((edgeProgress - firstEdgeShare) / (1 - firstEdgeShare), 0, 1)
                   const dropStart = 0.86 + cardIndex * 0.02
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
-                  const edgeAlpha = 1 - mergeProgress
                   let innerEdges = []
                   let laser = null
 
@@ -138,12 +138,12 @@ export default function ScrollBoardHome({ title }) {
                       : { edge: 'horizontal', left: 0, top: `${secondEdgeProgress * 100}%` }
                   } else {
                     innerEdges = [
-                      { edge: 'left', clipPath: `inset(${firstEdgeProgress * 100}% 0 0 0)` },
-                      { edge: 'right', clipPath: `inset(${secondEdgeProgress * 100}% 0 0 0)` },
+                      { edge: 'right', clipPath: `inset(0 0 ${firstEdgeProgress * 100}% 0)` },
+                      { edge: 'left', clipPath: `inset(0 0 ${secondEdgeProgress * 100}% 0)` },
                     ]
                     laser = edgeProgress < firstEdgeShare
-                      ? { edge: 'horizontal', left: 0, top: `${firstEdgeProgress * 100}%` }
-                      : { edge: 'horizontal', left: '100%', top: `${secondEdgeProgress * 100}%` }
+                      ? { edge: 'horizontal', left: '100%', top: `${(1 - firstEdgeProgress) * 100}%` }
+                      : { edge: 'horizontal', left: 0, top: `${(1 - secondEdgeProgress) * 100}%` }
                   }
 
                   return (
@@ -158,6 +158,7 @@ export default function ScrollBoardHome({ title }) {
                       <div
                         className="casePlaceholder"
                         aria-hidden="true"
+                        style={{ borderColor: mergeProgress > 0 ? 'transparent' : undefined }}
                       >
                         <span className="casePlaceholderMedia" />
                         <span className="casePlaceholderBody" />
@@ -168,7 +169,7 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
-                          borderColor: `rgba(255, 255, 255, ${edgeAlpha})`,
+                          borderColor: scrollProgress < edgeStart ? '#fff' : 'transparent',
                         }}
                       >
                         <span className="servicePlaceholderMedia" />
