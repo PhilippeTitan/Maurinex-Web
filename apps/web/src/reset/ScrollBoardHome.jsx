@@ -81,6 +81,7 @@ export default function ScrollBoardHome({ title }) {
                 {cards.map((cardIndex) => {
                   const fadeStart = 0.2 + cardIndex * 0.075
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
+                  const riseY = (1 - fadeProgress) * viewportHeight * 0.45
                   const lineFadeStart = 0.62 + cardIndex * 0.025
                   const lineFadeProgress = clamp((scrollProgress - lineFadeStart) / 0.06, 0, 1)
                   const lineOpacity = 1 - lineFadeProgress
@@ -94,6 +95,7 @@ export default function ScrollBoardHome({ title }) {
                       key={cardIndex}
                       style={{
                         opacity: fadeProgress,
+                        transform: `translate3d(0, ${riseY}px, 0)`,
                       }}
                     >
                       <div
