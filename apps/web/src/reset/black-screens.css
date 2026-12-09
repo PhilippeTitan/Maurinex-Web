@@ -289,24 +289,62 @@ button:focus-visible {
   will-change: transform, opacity;
 }
 
-.serviceDividerTrail {
+.serviceInnerEdge {
   position: absolute;
-  top: 62%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.32);
   pointer-events: none;
+  background: rgba(255, 255, 255, 0.48);
 }
 
-.serviceLaserSweep {
+.serviceInnerEdge-top,
+.serviceInnerEdge-bottom {
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.serviceInnerEdge-top {
+  top: 0;
+}
+
+.serviceInnerEdge-bottom {
+  bottom: 0;
+}
+
+.serviceInnerEdge-left,
+.serviceInnerEdge-right {
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.serviceInnerEdge-left {
+  left: 0;
+}
+
+.serviceInnerEdge-right {
+  right: 0;
+}
+
+.serviceLaserHead {
   position: absolute;
   z-index: 3;
-  top: calc(62% - 5px);
-  height: 11px;
-  width: 2px;
+  border-radius: 999px;
   transform: translateX(-50%);
   background: #fff;
   box-shadow: 0 0 5px 1px #fff, 0 0 14px 4px rgba(255, 255, 255, 0.72);
   pointer-events: none;
+}
+
+.serviceLaserHead-horizontal {
+  width: 12px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.serviceLaserHead-vertical {
+  width: 2px;
+  height: 12px;
+  transform: translate(-50%, -50%);
 }
 
 .servicePlaceholderMedia,
@@ -317,6 +355,10 @@ button:focus-visible {
 }
 
 .casePlaceholderMedia {
+  border-bottom: 0;
+}
+
+.servicePlaceholderMedia {
   border-bottom: 0;
 }
 

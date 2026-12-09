@@ -93,12 +93,58 @@ export default function ScrollBoardHome({ title }) {
                   const fadeStart = 0.2 + cardIndex * 0.075
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const lineSweepStart = 0.62 + cardIndex * 0.04
-                  const lineSweepProgress = clamp((scrollProgress - lineSweepStart) / 0.08, 0, 1)
-                  const lineSweepActive = scrollProgress >= lineSweepStart && lineSweepProgress < 1
+                  const edgeProgress = clamp((scrollProgress - (0.62 + cardIndex * 0.025)) / 0.14, 0, 1)
+                  const firstEdgeShare = cardIndex === 0 || cardIndex === 3 ? 0.42 : 0.5
+                  const firstEdgeProgress = clamp(edgeProgress / firstEdgeShare, 0, 1)
+                  const secondEdgeProgress = clamp((edgeProgress - firstEdgeShare) / (1 - firstEdgeShare), 0, 1)
                   const dropStart = 0.86 + cardIndex * 0.02
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
+                  const edgeAlpha = 1 - mergeProgress
+                  let innerEdges = []
+                  let laser = null
+
+                  if (cardIndex === 0) {
+                    innerEdges = [
+                      { edge: 'right', clipPath: `inset(${firstEdgeProgress * 100}% 0 0 0)` },
+                      { edge: 'bottom', clipPath: `inset(0 ${secondEdgeProgress * 100}% 0 0)` },
+                    ]
+                    laser = edgeProgress < firstEdgeShare
+                      ? { edge: 'horizontal', left: '100%', top: `${firstEdgeProgress * 100}%` }
+                      : { edge: 'vertical', left: `${(1 - secondEdgeProgress) * 100}%`, top: '100%' }
+                  } else if (cardIndex === 3) {
+                    innerEdges = [
+                      { edge: 'left', clipPath: `inset(${firstEdgeProgress * 100}% 0 0 0)` },
+                      { edge: 'bottom', clipPath: `inset(0 0 0 ${secondEdgeProgress * 100}%)` },
+                    ]
+                    laser = edgeProgress < firstEdgeShare
+                      ? { edge: 'horizontal', left: 0, top: `${firstEdgeProgress * 100}%` }
+                      : { edge: 'vertical', left: `${secondEdgeProgress * 100}%`, top: '100%' }
+                  } else if (cardIndex === 1) {
+                    innerEdges = [
+                      { edge: 'top', clipPath: `inset(0 0 0 ${firstEdgeProgress * 100}%)` },
+                      { edge: 'right', clipPath: `inset(${secondEdgeProgress * 100}% 0 0 0)` },
+                    ]
+                    laser = edgeProgress < firstEdgeShare
+                      ? { edge: 'vertical', left: `${firstEdgeProgress * 100}%`, top: 0 }
+                      : { edge: 'horizontal', left: '100%', top: `${secondEdgeProgress * 100}%` }
+                  } else if (cardIndex === 4) {
+                    innerEdges = [
+                      { edge: 'top', clipPath: `inset(0 ${firstEdgeProgress * 100}% 0 0)` },
+                      { edge: 'left', clipPath: `inset(${secondEdgeProgress * 100}% 0 0 0)` },
+                    ]
+                    laser = edgeProgress < firstEdgeShare
+                      ? { edge: 'vertical', left: `${(1 - firstEdgeProgress) * 100}%`, top: 0 }
+                      : { edge: 'horizontal', left: 0, top: `${secondEdgeProgress * 100}%` }
+                  } else {
+                    innerEdges = [
+                      { edge: 'left', clipPath: `inset(${firstEdgeProgress * 100}% 0 0 0)` },
+                      { edge: 'right', clipPath: `inset(${secondEdgeProgress * 100}% 0 0 0)` },
+                    ]
+                    laser = edgeProgress < firstEdgeShare
+                      ? { edge: 'horizontal', left: 0, top: `${firstEdgeProgress * 100}%` }
+                      : { edge: 'horizontal', left: '100%', top: `${secondEdgeProgress * 100}%` }
+                  }
 
                   return (
                     <div
@@ -122,24 +168,26 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
+                          borderColor: `rgba(255, 255, 255, ${edgeAlpha})`,
                         }}
                       >
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
+                        {innerEdges.map(({ edge, clipPath }) => (
+                          <span
+                            className={`serviceInnerEdge serviceInnerEdge-${edge}`}
+                            key={edge}
+                            aria-hidden="true"
+                            style={{ opacity: edgeProgress < 1 ? 1 : 0, clipPath }}
+                          />
+                        ))}
                         <span
-                          className="serviceDividerTrail"
+                          className={`serviceLaserHead serviceLaserHead-${laser.edge}`}
                           aria-hidden="true"
                           style={{
-                            left: `${lineSweepProgress * 100}%`,
-                            width: `${(1 - lineSweepProgress) * 100}%`,
-                          }}
-                        />
-                        <span
-                          className="serviceLaserSweep"
-                          aria-hidden="true"
-                          style={{
-                            left: `${lineSweepProgress * 100}%`,
-                            opacity: lineSweepActive ? 1 : 0,
+                            left: laser.left,
+                            top: laser.top,
+                            opacity: edgeProgress > 0 && edgeProgress < 1 ? 1 : 0,
                           }}
                         />
                       </div>
