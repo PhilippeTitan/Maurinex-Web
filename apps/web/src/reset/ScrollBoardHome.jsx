@@ -48,7 +48,11 @@ export default function ScrollBoardHome({ title }) {
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
-  const cardGap = 8 + (clamp(viewportWidth * 0.02, 12, 24) - 8) * (1 - mergeProgress)
+  const cardGap = viewportWidth <= 700 ? 12 : clamp(viewportWidth * 0.02, 12, 24)
+  const isMobile = viewportWidth <= 700
+  const frameHorizontalInset = isMobile ? 0 : cardGap * mergeProgress / 2
+  const frameVerticalInset = cardGap * mergeProgress / 2
+  const lineOpacity = 1 - mergeProgress
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
@@ -70,10 +74,15 @@ export default function ScrollBoardHome({ title }) {
             <div className="serviceCardTrackViewport">
               <div
                 className="serviceCardTrack"
-                style={{
-                  columnGap: `${cardGap}px`,
-                }}
               >
+                <div
+                  className="serviceCardTrackFrame"
+                  aria-hidden="true"
+                  style={{
+                    inset: `${frameVerticalInset}px ${frameHorizontalInset}px`,
+                    borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
+                  }}
+                />
                 {cards.map((cardIndex) => {
                   const riseStart = 0.2 + cardIndex * 0.075
                   const riseProgress = clamp((scrollProgress - riseStart) / 0.075, 0, 1)
@@ -81,6 +90,17 @@ export default function ScrollBoardHome({ title }) {
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.08, 0, 1)
                   const riseY = (1 - riseProgress) * viewportHeight * 0.45
                   const dropY = dropProgress * (viewportHeight + 40)
+                  const desktopX = cardIndex < 2 ? cardGap / 2 : cardIndex > 2 ? -cardGap / 2 : 0
+                  const mobileX = cardIndex === 0 || cardIndex === 1
+                    ? -cardGap / 2
+                    : cardIndex === 3 || cardIndex === 4
+                      ? cardGap / 2
+                      : 0
+                  const isTopRow = isMobile ? cardIndex === 0 || cardIndex === 3 : cardIndex === 0 || cardIndex === 3
+                  const isBottomRow = isMobile ? cardIndex === 1 || cardIndex === 4 : cardIndex === 1 || cardIndex === 4
+                  const mergeX = (isMobile ? mobileX : desktopX) * mergeProgress
+                  const mergeY = (isTopRow ? cardGap / 2 : isBottomRow ? -cardGap / 2 : 0) * mergeProgress
+                  const cardTransform = `translate3d(${mergeX}px, ${riseY + mergeY}px, 0)`
 
                   return (
                     <div
@@ -88,11 +108,15 @@ export default function ScrollBoardHome({ title }) {
                       key={cardIndex}
                       style={{
                         opacity: riseProgress,
-                        transform: `translate3d(0, ${riseY}px, 0)`,
+                        transform: cardTransform,
                       }}
                     >
-                      <div className="casePlaceholder" aria-hidden="true">
-                        <span className="casePlaceholderMedia" />
+                      <div
+                        className="casePlaceholder"
+                        aria-hidden="true"
+                        style={{ borderColor: `rgba(255, 255, 255, ${0.2 * lineOpacity})` }}
+                      >
+                        <span className="casePlaceholderMedia" style={{ borderBottomColor: `rgba(255, 255, 255, ${0.32 * lineOpacity})` }} />
                         <span className="casePlaceholderBody" />
                       </div>
                       <div
@@ -101,9 +125,10 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
+                          borderColor: `rgba(255, 255, 255, ${lineOpacity})`,
                         }}
                       >
-                        <span className="servicePlaceholderMedia" />
+                        <span className="servicePlaceholderMedia" style={{ borderBottomColor: `rgba(255, 255, 255, ${0.32 * lineOpacity})` }} />
                         <span className="servicePlaceholderBody" />
                       </div>
                     </div>
