@@ -86,7 +86,7 @@ export default function ScrollBoardHome({ title }) {
                   aria-hidden="true"
                   style={{
                     inset: 0,
-                    borderColor: mergeProgress > 0 ? 'rgba(255, 255, 255, 0.76)' : 'transparent',
+                    borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
                   }}
                 />
                 {cards.map((cardIndex) => {
@@ -96,29 +96,6 @@ export default function ScrollBoardHome({ title }) {
                   const dropStart = 0.86 + cardIndex * 0.02
                   const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
-                  const laserPaths = [
-                    [
-                      { d: 'M100 0 V100', lineIndex: 0 },
-                      { d: 'M100 100 H0', lineIndex: 1 },
-                    ],
-                    [
-                      { d: 'M0 0 H100', lineIndex: 2 },
-                      { d: 'M100 0 V100', lineIndex: 3 },
-                    ],
-                    [
-                      { d: 'M0 0 V100', lineIndex: 4 },
-                      { d: 'M100 100 V0', lineIndex: 5 },
-                    ],
-                    [
-                      { d: 'M0 0 V100', lineIndex: 6 },
-                      { d: 'M0 100 H100', lineIndex: 7 },
-                    ],
-                    [
-                      { d: 'M100 0 H0', lineIndex: 8 },
-                      { d: 'M0 0 V100', lineIndex: 9 },
-                    ],
-                  ]
-                  const cardLaserPaths = laserPaths[cardIndex]
 
                   return (
                     <div
@@ -143,29 +120,11 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: 1 - dropProgress,
                           transform: `translate3d(0, ${dropY}px, 0)`,
-                          borderColor: mergeProgress > 0 ? 'transparent' : '#fff',
+                          borderColor: `rgba(255, 255, 255, ${1 - mergeProgress})`,
                         }}
                       >
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
-                        <svg className="serviceEdgeLaser" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                          {cardLaserPaths.map(({ d, lineIndex }) => {
-                            const lineStart = 0.62 + lineIndex * 0.024
-                            const lineProgress = clamp((scrollProgress - lineStart) / 0.08, 0, 1)
-
-                            return (
-                              <path
-                                key={lineIndex}
-                                d={d}
-                                pathLength="100"
-                                className="serviceEdgeLaserPath"
-                                strokeDasharray="100 100"
-                                strokeDashoffset={lineProgress * 100}
-                                opacity={mergeProgress > 0 ? 1 : 0}
-                              />
-                            )
-                          })}
-                        </svg>
                       </div>
                     </div>
                   )
