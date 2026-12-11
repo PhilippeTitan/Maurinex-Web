@@ -284,7 +284,7 @@ export default function ScrollBoardHome({ title }) {
                         aria-hidden="true"
                         style={{
                           borderColor: `rgba(255, 255, 255, ${1 - mergeProgress})`,
-                          opacity: (1 - boxShrinkProgress) * (1 - aboutProgress),
+                          opacity: (1 - mergeProgress) * (1 - boxShrinkProgress) * (1 - aboutProgress),
                         }}
                       >
                         <span className="servicePlaceholderMedia">
