@@ -6,9 +6,12 @@
   --mx-petrol: #123b3b;
   --mx-petrol-rgb: 18, 59, 59;
   --mx-petrol-light: #1b5552;
+  --mx-atmosphere-alpha: 0.16;
+  --mx-brand-gold: #d6b45c;
   --mx-gold: #d6b45c;
   --mx-gold-bright: #e6c975;
   --mx-highlight: #6bc4b6;
+  --mx-highlight-rgb: 107, 196, 182;
   --mx-line: #d6b45c;
   --mx-gold-rgb: 214, 180, 92;
   --mx-line-rgb: 214, 180, 92;
@@ -34,9 +37,12 @@
   --mx-petrol: #174b49;
   --mx-petrol-rgb: 23, 75, 73;
   --mx-petrol-light: #e6e1d4;
+  --mx-atmosphere-alpha: 0.07;
+  --mx-brand-gold: #d6b45c;
   --mx-gold: #a98232;
   --mx-gold-bright: #866722;
   --mx-highlight: #174b49;
+  --mx-highlight-rgb: 23, 75, 73;
   --mx-line: #d8d2c4;
   --mx-gold-rgb: 169, 130, 50;
   --mx-line-rgb: 216, 210, 196;
@@ -51,6 +57,18 @@
 
 :root[data-theme='light'] .serviceDetailInfo {
   background: linear-gradient(145deg, #ffffff, #f3f1ea 72%);
+}
+
+:root[data-theme='light'] .blackScreenHeader nav a,
+:root[data-theme='light'] .blackScreenFooter nav a,
+:root[data-theme='light'] .blackScreenLanguages button {
+  color: var(--mx-petrol);
+}
+
+:root[data-theme='light'] .blackScreenHeader nav a:hover,
+:root[data-theme='light'] .blackScreenFooter nav a:hover,
+:root[data-theme='light'] .blackScreenLanguages button:hover {
+  color: var(--mx-gold-bright);
 }
 
 :root[data-theme='light'] .headerThemeButton {
@@ -102,7 +120,7 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--mx-gold-bright);
+  outline: 2px solid var(--mx-highlight);
   outline-offset: 5px;
 }
 
@@ -112,7 +130,7 @@ button:focus-visible {
   min-height: 100svh;
   flex-direction: column;
   padding: clamp(20px, 4vw, 52px);
-  background: radial-gradient(ellipse at 50% 0%, rgba(var(--mx-petrol-rgb), 0.3), transparent 42%), var(--mx-black);
+  background: radial-gradient(ellipse at 50% 0%, rgba(var(--mx-petrol-rgb), var(--mx-atmosphere-alpha)), transparent 42%), var(--mx-black);
   color: var(--mx-cream);
 }
 
@@ -187,10 +205,10 @@ button:focus-visible {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.54);
+  border: 1px solid rgba(var(--mx-highlight-rgb, var(--mx-gold-rgb)), 0.54);
   border-radius: 50%;
   background: color-mix(in srgb, var(--mx-petrol) 52%, transparent);
-  color: var(--mx-gold);
+  color: var(--mx-highlight);
   cursor: pointer;
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
@@ -210,9 +228,9 @@ button:focus-visible {
 .headerThemeButton:focus-visible,
 .headerLanguageButton[aria-expanded='true'] {
   transform: translateY(-1px);
-  border-color: var(--mx-gold-bright);
+  border-color: var(--mx-highlight);
   background: var(--mx-petrol);
-  color: var(--mx-gold-bright);
+  color: var(--mx-highlight);
 }
 
 .headerThemeButton:hover,
@@ -304,7 +322,7 @@ button:focus-visible {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--mx-gold);
+  color: var(--mx-brand-gold);
   transition: color 180ms ease;
 }
 
@@ -319,7 +337,7 @@ button:focus-visible {
 .blackScreenFooter nav a:hover,
 .blackScreenLanguages button:hover,
 .blackScreenHome:hover {
-  color: var(--mx-gold-bright);
+  color: var(--mx-brand-gold);
 }
 
 .blackScreenHeader nav a,
@@ -345,7 +363,7 @@ button:focus-visible {
   font-size: clamp(36px, 9vw, 112px);
   font-weight: 400;
   line-height: 1;
-  color: var(--mx-gold);
+  color: var(--mx-cream);
 }
 
 .blackScreenMain > a {
@@ -375,7 +393,7 @@ button:focus-visible {
   font-size: clamp(36px, 9vw, 112px);
   font-weight: 400;
   line-height: 1;
-  color: var(--mx-gold-bright);
+  color: var(--mx-cream);
   text-shadow: 0 0 44px rgba(var(--mx-gold-rgb), 0.16);
 }
 
@@ -394,7 +412,7 @@ button:focus-visible {
   padding-block: var(--home-top-clearance, 0px) var(--home-bottom-clearance, 0px);
   overflow: hidden;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, rgba(var(--mx-petrol-rgb), 0.34), transparent 64%), var(--mx-black);
+  background: radial-gradient(ellipse at 50% 48%, rgba(var(--mx-petrol-rgb), var(--mx-atmosphere-alpha)), transparent 64%), var(--mx-black);
 }
 
 .serviceBoard {
