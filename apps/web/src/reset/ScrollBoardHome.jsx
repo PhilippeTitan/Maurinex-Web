@@ -51,7 +51,7 @@ export default function ScrollBoardHome({ title }) {
   const boxShrinkProgress = clamp((scrollProgress - 0.51) / 0.1, 0, 1)
   const workProgress = clamp((scrollProgress - 0.61) / 0.08, 0, 1)
   const workMergeProgress = clamp((scrollProgress - 0.79) / 0.1, 0, 1)
-  const boxContactProgress = clamp((workMergeProgress - 0.65) / 0.35, 0, 1)
+  const boxContactProgress = clamp((workMergeProgress - 0.85) / 0.15, 0, 1)
   const aboutProgress = clamp((scrollProgress - 0.89) / 0.1, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
