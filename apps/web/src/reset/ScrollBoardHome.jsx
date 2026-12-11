@@ -131,6 +131,7 @@ export default function ScrollBoardHome({ title }) {
   const returnDuration = 900 + returnCardCount * 200
   const returnElapsed = backRevealProgress * returnDuration
   const selectedRestoreProgress = clamp((returnElapsed - 780) / 120, 0, 1)
+  const frameReturnProgress = returningFromDetail ? clamp(returnElapsed / 780, 0, 1) : 1
   const siblingRevealProgress = clamp((returnElapsed - 900) / Math.max(1, returnDuration - 900), 0, 1)
   const getBackCardProgress = (index, selectedIndex, cardCount) => {
     const sequenceIndex = index < selectedIndex ? index : index - 1
@@ -244,9 +245,11 @@ export default function ScrollBoardHome({ title }) {
                   style={{
                     inset: 0,
                     borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
-                    transform: `scaleY(${serviceFrameScaleY})`,
+                    transform: `translate3d(0, ${(1 - frameReturnProgress) * 18}px, 0) scaleY(${serviceFrameScaleY})`,
                     transformOrigin: 'top center',
-                    opacity: (1 - workMergeProgress) * (1 - aboutProgress),
+                    opacity: returningFromDetail
+                      ? frameReturnProgress
+                      : (1 - workMergeProgress) * (1 - aboutProgress),
                   }}
                 />
                 {localizedServices.map((service, cardIndex) => {
