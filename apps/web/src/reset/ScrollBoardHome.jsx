@@ -4,7 +4,7 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-const SNAP_POINTS = [0, 0.325, 0.675, 0.895, 0.992]
+const SNAP_POINTS = [0, 0.345, 0.685, 0.905, 0.992]
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
@@ -295,7 +295,7 @@ export default function ScrollBoardHome({ title }) {
                         aria-hidden="true"
                         style={{
                           borderColor: `rgba(255, 255, 255, ${1 - mergeProgress})`,
-                          opacity: 1 - aboutProgress,
+                          opacity: (1 - boxShrinkProgress) * (1 - aboutProgress),
                         }}
                       >
                         <span className="servicePlaceholderMedia">
