@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { LANGUAGE_NAMES, LOCALES, useLang, useT } from '@mx/i18n'
 import ScrollBoardHome from './ScrollBoardHome.jsx'
 import ContactPanel from './ContactPanel.jsx'
@@ -30,24 +30,68 @@ function pageTitle(path, t) {
   return titles[path] || t('common.notFound')
 }
 
-function LanguagePicker() {
+function HeaderLanguageSwitcher() {
   const { lang, setLang } = useLang()
   const t = useT()
+  const [isOpen, setIsOpen] = useState(false)
+  const switcherRef = useRef(null)
+  const triggerRef = useRef(null)
+
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const closeOnOutsideClick = (event) => {
+      if (!switcherRef.current?.contains(event.target)) setIsOpen(false)
+    }
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return
+      setIsOpen(false)
+      triggerRef.current?.focus()
+    }
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [isOpen])
 
   return (
-    <div className="blackScreenLanguages" role="group" aria-label={t('common.language')}>
-      {LOCALES.map((locale) => (
-        <button
-          key={locale}
-          type="button"
-          lang={locale}
-          aria-label={LANGUAGE_NAMES[locale]}
-          aria-pressed={lang === locale}
-          onClick={() => setLang(locale)}
-        >
-          {locale.toUpperCase()}
-        </button>
-      ))}
+    <div className="headerLanguageSwitcher" ref={switcherRef}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="headerLanguageButton"
+        aria-label={t('common.language')}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3.5 12h17M12 3c2.3 2.4 3.4 5.4 3.4 9S14.3 18.6 12 21c-2.3-2.4-3.4-5.4-3.4-9S9.7 5.4 12 3Z" />
+        </svg>
+      </button>
+      {isOpen && (
+        <div className="headerLanguageMenu" role="menu" aria-label={t('common.language')}>
+          {LOCALES.map((locale) => (
+            <button
+              key={locale}
+              type="button"
+              role="menuitemradio"
+              className="headerLanguageOption"
+              lang={locale}
+              aria-checked={lang === locale}
+              onClick={() => {
+                setLang(locale)
+                setIsOpen(false)
+              }}
+            >
+              <span>{LANGUAGE_NAMES[locale]}</span>
+              <span className="headerLanguageCode">{locale.toUpperCase()}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -99,6 +143,7 @@ export default function BlackScreensApp() {
             </a>
           ))}
         </nav>
+        <HeaderLanguageSwitcher />
       </header>
 
       {path === '/' ? (
@@ -120,7 +165,6 @@ export default function BlackScreensApp() {
             {t('footer.legal.terms')}
           </a>
         </nav>
-        <LanguagePicker />
       </footer>
     </div>
   )
