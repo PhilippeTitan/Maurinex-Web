@@ -325,10 +325,12 @@ export default function ScrollBoardHome({ title }) {
                           title: clamp((workProgress - workIndex * 0.18 - workRevealDuration) / 0.08, 0, 1),
                         }
                     const cardProgress = isSelectedReturningWork ? 1 : siblingReturnProgress.card
-                    const cardOpacity = isSelectedReturningWork ? selectedRestoreProgress : siblingReturnProgress.card
+                    const cardOpacity = isSelectedReturningWork
+                      ? selectedRestoreProgress
+                      : siblingReturnProgress.card * (1 - workMergeProgress)
                     const workTitleOpacity = isSelectedReturningWork
                       ? selectedRestoreProgress
-                      : siblingReturnProgress.title
+                      : siblingReturnProgress.title * (1 - workMergeProgress)
                     const workRise = isSelectedReturningWork
                       ? 0
                       : isReturningWork
@@ -352,7 +354,7 @@ export default function ScrollBoardHome({ title }) {
                         }}
                       >
                         {project.image && <img className="serviceWorkImage" src={project.image} alt="" />}
-                        <span className="serviceWorkLabel" style={{ opacity: workTitleOpacity * (1 - workMergeProgress) }}>{project.name}</span>
+                        <span className="serviceWorkLabel" style={{ opacity: workTitleOpacity }}>{project.name}</span>
                       </button>
                     )
                   })}
