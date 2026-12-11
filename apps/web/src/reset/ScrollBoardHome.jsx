@@ -247,6 +247,11 @@ export default function ScrollBoardHome({ title, initialStage }) {
   const returnDuration = siblingReturnDuration + DETAIL_FRAME_RETURN_DURATION
   const returnElapsed = backRevealProgress * returnDuration
   const selectedRestoreProgress = clamp((returnElapsed - 780) / 120, 0, 1)
+  const selectedServiceRestoreProgress = returningFromDetail
+    && activeDetail?.kind === 'service'
+    && returnElapsed >= 780
+    ? 1
+    : 0
   const frameReturnProgress = returningFromDetail
     ? clamp((returnElapsed - siblingReturnDuration) / DETAIL_FRAME_RETURN_DURATION, 0, 1)
     : 1
@@ -391,7 +396,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
                   const cardReturnProgress = isSelectedReturningService
                     ? 1
                     : isReturningService ? siblingReturn.card : smoothStep(fadeProgress)
-                  const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : cardReturnProgress
+                  const cardOpacity = isSelectedReturningService ? selectedServiceRestoreProgress : cardReturnProgress
                   const titleOpacity = isReturningService
                     ? isSelectedReturningService ? selectedRestoreProgress : siblingReturn.title
                     : smoothStep(clamp((scrollProgress - fadeStart - SERVICE_CARD_REVEAL_DURATION) / 0.012, 0, 1))
@@ -546,7 +551,9 @@ export default function ScrollBoardHome({ title, initialStage }) {
                     className="serviceDetailImageFrame"
                     style={{
                       ...(detailExpanded ? detailTargetRect : activeDetail.initialRect),
-                      opacity: returningFromDetail ? 1 - selectedRestoreProgress : 1,
+                      opacity: returningFromDetail
+                        ? 1 - (activeDetail.kind === 'service' ? selectedServiceRestoreProgress : selectedRestoreProgress)
+                        : 1,
                     }}
                   >
                     {selectedImage && (
