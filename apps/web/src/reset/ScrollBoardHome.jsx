@@ -4,6 +4,7 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+const SNAP_POINTS = [0, 0.325, 0.675, 0.895, 0.992]
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
@@ -13,6 +14,7 @@ export default function ScrollBoardHome({ title }) {
   const removeDetailTimerRef = useRef(0)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [chapterScrollRange, setChapterScrollRange] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
   const [activeDetail, setActiveDetail] = useState(null)
@@ -148,6 +150,7 @@ export default function ScrollBoardHome({ title }) {
         const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
         const progress = clamp(-chapter.getBoundingClientRect().top / range, 0, 1)
 
+        setChapterScrollRange((previous) => previous === range ? previous : range)
         setScrollProgress((previous) => Math.abs(previous - progress) < 0.002 ? previous : progress)
       })
     }
@@ -205,6 +208,14 @@ export default function ScrollBoardHome({ title }) {
         className="serviceScrollChapter"
         aria-labelledby="service-board-title"
       >
+        {SNAP_POINTS.map((point) => (
+          <span
+            key={point}
+            className="serviceScrollSnapPoint"
+            aria-hidden="true"
+            style={{ top: `${chapterScrollRange * point}px` }}
+          />
+        ))}
         <div className="serviceScrollSticky">
           <div
             className="blackScreenHomeHero"
