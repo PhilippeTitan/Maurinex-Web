@@ -20,6 +20,8 @@ export default function ScrollBoardHome({ title }) {
   const workCards = PROJECTS.slice(0, 3)
 
   const openDetail = (kind, index, event) => {
+    event.preventDefault()
+    event.stopPropagation()
     if (activeDetail || !trackViewportRef.current) return
     window.clearTimeout(removeDetailTimerRef.current)
     const viewportRect = trackViewportRef.current.getBoundingClientRect()
