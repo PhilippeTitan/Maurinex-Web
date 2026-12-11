@@ -1,19 +1,61 @@
 :root {
-  --mx-black: #020606;
-  --mx-petrol-deep: #06191b;
-  --mx-petrol: #0a3032;
-  --mx-petrol-light: #12484a;
-  --mx-gold: #d8b765;
-  --mx-gold-bright: #f0d58c;
-  --mx-gold-rgb: 216, 183, 101;
-  --mx-cream: #f3f0e6;
-  --mx-muted: #abb2ad;
+  --mx-black: #090a0c;
+  --mx-black-rgb: 9, 10, 12;
+  --mx-petrol-deep: #0c2121;
+  --mx-petrol-deep-rgb: 12, 33, 33;
+  --mx-petrol: #123b3b;
+  --mx-petrol-rgb: 18, 59, 59;
+  --mx-petrol-light: #1b5552;
+  --mx-gold: #d6b45c;
+  --mx-gold-bright: #e6c975;
+  --mx-highlight: #6bc4b6;
+  --mx-line: #d6b45c;
+  --mx-gold-rgb: 214, 180, 92;
+  --mx-line-rgb: 214, 180, 92;
+  --mx-cream: #f0eee8;
+  --mx-muted: #aeb7b1;
+  --mx-overlay-rgb: 9, 10, 12;
+  --mx-shadow-rgb: 0, 0, 0;
   color-scheme: dark;
   background: var(--mx-black);
   color: var(--mx-cream);
   font-family: Arial, Helvetica, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-theme='light'] {
+  --mx-black: #f3f1ea;
+  --mx-black-rgb: 243, 241, 234;
+  --mx-petrol-deep: #ffffff;
+  --mx-petrol-deep-rgb: 255, 255, 255;
+  --mx-petrol: #174b49;
+  --mx-petrol-rgb: 23, 75, 73;
+  --mx-petrol-light: #e6e1d4;
+  --mx-gold: #a98232;
+  --mx-gold-bright: #866722;
+  --mx-highlight: #174b49;
+  --mx-line: #d8d2c4;
+  --mx-gold-rgb: 169, 130, 50;
+  --mx-line-rgb: 216, 210, 196;
+  --mx-cream: #172a28;
+  --mx-muted: #65716c;
+  --mx-overlay-rgb: 23, 42, 40;
+  --mx-shadow-rgb: 23, 42, 40;
+  color-scheme: light;
+}
+
+:root[data-theme='light'] .serviceDetailInfo {
+  background: linear-gradient(145deg, #ffffff, #f3f1ea 72%);
+}
+
+:root[data-theme='light'] .headerThemeButton {
+  background: color-mix(in srgb, var(--mx-petrol) 12%, transparent);
+}
+
+:root[data-theme='light'] .headerThemeButton:hover,
+:root[data-theme='light'] .headerThemeButton:focus-visible {
+  background: var(--mx-petrol-light);
 }
 
 * {
@@ -66,7 +108,7 @@ button:focus-visible {
   min-height: 100svh;
   flex-direction: column;
   padding: clamp(20px, 4vw, 52px);
-  background: radial-gradient(ellipse at 50% 0%, rgba(10, 48, 50, 0.3), transparent 42%), var(--mx-black);
+  background: radial-gradient(ellipse at 50% 0%, rgba(var(--mx-petrol-rgb), 0.3), transparent 42%), var(--mx-black);
   color: var(--mx-cream);
 }
 
@@ -104,7 +146,7 @@ button:focus-visible {
   gap: 24px;
   position: relative;
   z-index: 10;
-  background: linear-gradient(180deg, rgba(2, 6, 6, 0.96), rgba(2, 6, 6, 0.78));
+  background: linear-gradient(180deg, rgba(var(--mx-black-rgb), 0.96), rgba(var(--mx-black-rgb), 0.78));
   backdrop-filter: blur(12px);
 }
 
@@ -121,14 +163,21 @@ button:focus-visible {
   flex-wrap: nowrap;
 }
 
+.headerActions {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+}
+
 .headerLanguageSwitcher {
   position: relative;
   z-index: 12;
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
 }
 
+.headerThemeButton,
 .headerLanguageButton {
   display: grid;
   width: 38px;
@@ -136,7 +185,7 @@ button:focus-visible {
   place-items: center;
   border: 1px solid rgba(var(--mx-gold-rgb), 0.54);
   border-radius: 50%;
-  background: rgba(10, 48, 50, 0.52);
+  background: color-mix(in srgb, var(--mx-petrol) 52%, transparent);
   color: var(--mx-gold);
   cursor: pointer;
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
@@ -147,12 +196,25 @@ button:focus-visible {
   height: 19px;
 }
 
+.headerThemeButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.headerThemeButton:hover,
 .headerLanguageButton:hover,
+.headerThemeButton:focus-visible,
 .headerLanguageButton[aria-expanded='true'] {
   transform: translateY(-1px);
   border-color: var(--mx-gold-bright);
   background: var(--mx-petrol);
   color: var(--mx-gold-bright);
+}
+
+.headerThemeButton:hover,
+.headerThemeButton:focus-visible {
+  border-color: var(--mx-highlight);
+  color: var(--mx-highlight);
 }
 
 .headerLanguageMenu {
@@ -163,8 +225,8 @@ button:focus-visible {
   padding: 6px;
   border: 1px solid rgba(var(--mx-gold-rgb), 0.48);
   border-radius: 10px;
-  background: rgba(6, 25, 27, 0.98);
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.48);
+  background: color-mix(in srgb, var(--mx-petrol-deep) 96%, transparent);
+  box-shadow: 0 16px 44px rgba(var(--mx-shadow-rgb), 0.48);
   backdrop-filter: blur(16px);
 }
 
@@ -188,7 +250,7 @@ button:focus-visible {
 
 .headerLanguageOption:hover,
 .headerLanguageOption[aria-checked='true'] {
-  background: rgba(18, 72, 74, 0.72);
+  background: color-mix(in srgb, var(--mx-petrol-light) 72%, transparent);
   color: var(--mx-gold-bright);
 }
 
@@ -218,7 +280,7 @@ button:focus-visible {
   bottom: clamp(20px, 4vw, 52px);
   left: clamp(20px, 4vw, 52px);
   padding-top: 0;
-  background: linear-gradient(0deg, rgba(2, 6, 6, 0.98), rgba(2, 6, 6, 0.76));
+  background: linear-gradient(0deg, rgba(var(--mx-black-rgb), 0.98), rgba(var(--mx-black-rgb), 0.76));
   backdrop-filter: blur(12px);
 }
 
@@ -310,7 +372,7 @@ button:focus-visible {
   font-weight: 400;
   line-height: 1;
   color: var(--mx-gold-bright);
-  text-shadow: 0 0 44px rgba(216, 183, 101, 0.16);
+  text-shadow: 0 0 44px rgba(var(--mx-gold-rgb), 0.16);
 }
 
 .serviceScrollChapter {
@@ -328,7 +390,7 @@ button:focus-visible {
   padding-block: var(--home-top-clearance, 0px) var(--home-bottom-clearance, 0px);
   overflow: hidden;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, rgba(10, 48, 50, 0.34), transparent 64%), var(--mx-black);
+  background: radial-gradient(ellipse at 50% 48%, rgba(var(--mx-petrol-rgb), 0.34), transparent 64%), var(--mx-black);
 }
 
 .serviceBoard {
@@ -428,7 +490,7 @@ button:focus-visible {
   position: absolute;
   z-index: 6;
   inset: 0;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.82);
+  border: 1px solid color-mix(in srgb, var(--mx-line) 82%, transparent);
   border-radius: 12px;
   pointer-events: none;
 }
@@ -439,7 +501,7 @@ button:focus-visible {
   min-width: 0;
   align-items: flex-end;
   padding: 0;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.48);
+  border: 1px solid rgba(var(--mx-line-rgb), 0.58);
   border-radius: 12px;
   background: var(--mx-petrol-deep);
   color: var(--mx-cream);
@@ -462,7 +524,8 @@ button:focus-visible {
   z-index: 1;
   width: 100%;
   padding: 36px 16px 14px;
-  background: linear-gradient(transparent, rgba(2, 6, 6, 0.94));
+  background: linear-gradient(transparent, rgba(var(--mx-overlay-rgb), 0.94));
+  color: #f0eee8;
   font-size: 14px;
 }
 
@@ -538,7 +601,7 @@ button:focus-visible {
   position: absolute;
   z-index: 2;
   overflow: hidden;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.82);
+  border: 1px solid rgba(var(--mx-line-rgb), 0.82);
   border-radius: 12px;
   background: var(--mx-petrol-deep);
   transition: left 0.78s cubic-bezier(0.16, 1, 0.3, 1),
@@ -568,7 +631,7 @@ button:focus-visible {
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.78);
+  border: 1px solid rgba(var(--mx-line-rgb), 0.82);
   border-left: 0;
   border-radius: 0 12px 12px 0;
   background: linear-gradient(145deg, var(--mx-petrol), var(--mx-petrol-deep) 72%);
@@ -589,7 +652,7 @@ button:focus-visible {
   position: absolute;
   z-index: 4;
   inset: 0;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.82);
+  border: 1px solid rgba(var(--mx-line-rgb), 0.82);
   border-radius: 12px;
   opacity: 0;
   pointer-events: none;
@@ -658,7 +721,7 @@ button:focus-visible {
 .serviceDetailTier {
   min-width: 0;
   padding-top: 12px;
-  border-top: 1px solid rgba(var(--mx-gold-rgb), 0.38);
+  border-top: 1px solid rgba(var(--mx-line-rgb), 0.72);
 }
 
 .serviceDetailTierHead {
@@ -687,7 +750,7 @@ button:focus-visible {
 
 .serviceDetailStack li {
   padding: 8px 10px;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.4);
+  border: 1px solid rgba(var(--mx-line-rgb), 0.78);
   border-radius: 999px;
   font-size: 12px;
 }
@@ -713,7 +776,7 @@ button:focus-visible {
 .aboutTransitionImage {
   flex: 0 0 auto;
   min-width: 0;
-  border-right: 1px solid rgba(var(--mx-gold-rgb), 0.72);
+  border-right: 1px solid rgba(var(--mx-line-rgb), 0.82);
   background: radial-gradient(ellipse at 50% 40%, var(--mx-petrol-light), var(--mx-petrol-deep) 70%);
 }
 
@@ -769,7 +832,7 @@ button:focus-visible {
   grid-template-columns: 36% 64%;
   align-items: center;
   gap: 0;
-  background: linear-gradient(115deg, rgba(6, 25, 27, 0.78), rgba(2, 6, 6, 0.2) 62%);
+  background: linear-gradient(115deg, rgba(var(--mx-petrol-deep-rgb), 0.78), rgba(var(--mx-black-rgb), 0.2) 62%);
 }
 
 .serviceContactStage .scrollContactIntro {
@@ -836,7 +899,7 @@ button:focus-visible {
   flex-direction: column;
   gap: 6px;
   padding: 14px 0;
-  border-top: 1px solid rgba(var(--mx-gold-rgb), 0.4);
+  border-top: 1px solid rgba(var(--mx-line-rgb), 0.78);
   font-size: 14px;
   transition: border-color 180ms ease, color 180ms ease;
 }
@@ -906,18 +969,18 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(var(--mx-gold-rgb), 0.5);
+  border: 1px solid rgba(var(--mx-line-rgb), 0.72);
   border-radius: 12px;
   background: var(--mx-petrol-deep);
 }
 
 .casePlaceholder {
-  border-color: rgba(var(--mx-gold-rgb), 0.16);
+  border-color: rgba(var(--mx-line-rgb), 0.3);
   background: transparent;
 }
 
 .servicePlaceholder {
-  border-color: var(--mx-gold);
+  border-color: rgba(var(--mx-line-rgb), 0.9);
   background: var(--mx-petrol-deep);
   will-change: transform, opacity;
 }
@@ -941,7 +1004,7 @@ button:focus-visible {
 .servicePlaceholderMedia::after {
   position: absolute;
   inset: 35% 0 0;
-  background: linear-gradient(transparent, rgba(2, 6, 6, 0.82));
+  background: linear-gradient(transparent, rgba(var(--mx-overlay-rgb), 0.82));
   content: '';
   pointer-events: none;
 }
@@ -968,6 +1031,7 @@ button:focus-visible {
   display: block;
   padding: clamp(10px, 1.3vw, 16px);
   font-size: clamp(12px, 1.3vw, 16px);
+  color: #f0eee8;
   line-height: 1.25;
 }
 
@@ -1024,8 +1088,14 @@ button:focus-visible {
   }
 
   .headerLanguageSwitcher {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .headerActions {
     grid-column: 2;
     grid-row: 1;
+    gap: 7px;
   }
 
   .blackScreenMain {
@@ -1065,7 +1135,7 @@ button:focus-visible {
   .aboutTransitionImage {
     width: 100%;
     border-right: 0;
-    border-bottom: 1px solid rgba(var(--mx-gold-rgb), 0.72);
+    border-bottom: 1px solid rgba(var(--mx-line-rgb), 0.82);
   }
 
   .aboutTransitionText {
@@ -1077,7 +1147,7 @@ button:focus-visible {
     right: 0;
     bottom: 0;
     left: 0;
-    border: 1px solid rgba(var(--mx-gold-rgb), 0.78);
+    border: 1px solid rgba(var(--mx-line-rgb), 0.82);
     border-top: 0;
     border-radius: 0 0 12px 12px;
   }

@@ -10,6 +10,15 @@ const NAV_ITEMS = [
   { path: '/about', stage: 'about', key: 'nav.about' },
   { path: '/contact', stage: 'contact', key: 'nav.contact' },
 ]
+const THEME_STORAGE_KEY = 'maurinex-theme'
+
+function readSavedTheme() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark'
+  } catch {
+    return 'dark'
+  }
+}
 
 function normalizePath(path) {
   const trimmed = path.replace(/\/+$/, '')
@@ -84,6 +93,7 @@ function HeaderLanguageSwitcher() {
               onClick={() => {
                 setLang(locale)
                 setIsOpen(false)
+                triggerRef.current?.focus()
               }}
             >
               <span>{LANGUAGE_NAMES[locale]}</span>
@@ -96,8 +106,33 @@ function HeaderLanguageSwitcher() {
   )
 }
 
+function HeaderThemeSwitcher({ theme, onToggle }) {
+  const nextTheme = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button
+      type="button"
+      className="headerThemeButton"
+      aria-label={`Switch to ${nextTheme} theme`}
+      title={`Switch to ${nextTheme} theme`}
+      onClick={onToggle}
+    >
+      {theme === 'dark' ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M20.2 15.4A8.7 8.7 0 0 1 8.6 3.8 8.8 8.8 0 1 0 20.2 15.4Z" />
+        </svg>
+      )}
+    </button>
+  )
+}
+
 export default function BlackScreensApp() {
   const t = useT()
+  const [theme, setTheme] = useState(readSavedTheme)
   const requestedPath = normalizePath(window.location.pathname)
   const requestedSection = NAV_ITEMS.find((item) => item.path === requestedPath && item.stage !== 'home')
   const path = requestedSection ? '/' : requestedPath
@@ -114,6 +149,15 @@ export default function BlackScreensApp() {
   useEffect(() => {
     document.title = `${title} — Maurinex`
   }, [title])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Keep the selected theme for this session when storage is unavailable.
+    }
+  }, [theme])
 
   useEffect(() => {
     if (requestedSection) window.history.replaceState(null, '', `/#${requestedSection.stage}`)
@@ -143,7 +187,10 @@ export default function BlackScreensApp() {
             </a>
           ))}
         </nav>
-        <HeaderLanguageSwitcher />
+        <div className="headerActions">
+          <HeaderThemeSwitcher theme={theme} onToggle={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
+          <HeaderLanguageSwitcher />
+        </div>
       </header>
 
       {path === '/' ? (
