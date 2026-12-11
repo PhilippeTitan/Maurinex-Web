@@ -4,29 +4,23 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-const SNAP_POINTS_DOWN = [0.345, 0.685, 0.905, 0.992]
-const SNAP_POINTS_UP = [0, 0.1, 0.585, 0.805, 0.915]
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
   const chapterRef = useRef(null)
   const trackViewportRef = useRef(null)
   const backButtonRef = useRef(null)
-  const lastScrollYRef = useRef(0)
   const removeDetailTimerRef = useRef(0)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
-  const [chapterScrollRange, setChapterScrollRange] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
-  const [scrollDirection, setScrollDirection] = useState('down')
   const [activeDetail, setActiveDetail] = useState(null)
   const [detailExpanded, setDetailExpanded] = useState(false)
   const [returningFromDetail, setReturningFromDetail] = useState(false)
   const [backRevealProgress, setBackRevealProgress] = useState(0)
   const localizedServices = localizeServices(SERVICES, t)
   const workCards = PROJECTS.slice(0, 3)
-  const snapPoints = scrollDirection === 'down' ? SNAP_POINTS_DOWN : SNAP_POINTS_UP
 
   const openDetail = (kind, index, event) => {
     event.preventDefault()
@@ -146,12 +140,6 @@ export default function ScrollBoardHome({ title }) {
     let animationFrame = 0
 
     const update = () => {
-      const currentScrollY = window.scrollY
-      const scrollDelta = currentScrollY - lastScrollYRef.current
-      if (Math.abs(scrollDelta) > 1) {
-        setScrollDirection(scrollDelta > 0 ? 'down' : 'up')
-        lastScrollYRef.current = currentScrollY
-      }
       cancelAnimationFrame(animationFrame)
       animationFrame = requestAnimationFrame(() => {
         const chapter = chapterRef.current
@@ -160,7 +148,6 @@ export default function ScrollBoardHome({ title }) {
         const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
         const progress = clamp(-chapter.getBoundingClientRect().top / range, 0, 1)
 
-        setChapterScrollRange((previous) => previous === range ? previous : range)
         setScrollProgress((previous) => Math.abs(previous - progress) < 0.002 ? previous : progress)
       })
     }
@@ -218,14 +205,6 @@ export default function ScrollBoardHome({ title }) {
         className="serviceScrollChapter"
         aria-labelledby="service-board-title"
       >
-        {snapPoints.map((point) => (
-          <span
-            key={point}
-            className="serviceScrollSnapPoint"
-            aria-hidden="true"
-            style={{ top: `${chapterScrollRange * point}px` }}
-          />
-        ))}
         <div className="serviceScrollSticky">
           <div
             className="blackScreenHomeHero"

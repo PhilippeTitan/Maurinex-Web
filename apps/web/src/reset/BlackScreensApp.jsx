@@ -65,11 +65,6 @@ export default function BlackScreensApp() {
     document.title = `${title} — Maurinex`
   }, [title])
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('blackScreenScrollSnap', path === '/')
-    return () => document.documentElement.classList.remove('blackScreenScrollSnap')
-  }, [path])
-
   return (
     <div className={`blackScreen${path === '/' ? ' blackScreenHomeRoute' : ''}`}>
       <a className="blackScreenSkip" href="#main">{t('common.skipToContent')}</a>
