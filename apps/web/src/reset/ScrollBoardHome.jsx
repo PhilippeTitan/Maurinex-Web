@@ -47,12 +47,12 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const mergeProgress = clamp((scrollProgress - 0.38) / 0.1, 0, 1)
-  const boxShrinkProgress = clamp((scrollProgress - 0.51) / 0.1, 0, 1)
-  const workProgress = clamp((scrollProgress - 0.61) / 0.08, 0, 1)
-  const workMergeProgress = clamp((scrollProgress - 0.79) / 0.1, 0, 1)
+  const mergeProgress = clamp((scrollProgress - 0.4) / 0.08, 0, 1)
+  const boxShrinkProgress = clamp((scrollProgress - 0.53) / 0.08, 0, 1)
+  const workProgress = clamp((scrollProgress - 0.66) / 0.08, 0, 1)
+  const workMergeProgress = clamp((scrollProgress - 0.79) / 0.08, 0, 1)
   const boxContactProgress = clamp((workMergeProgress - 0.85) / 0.15, 0, 1)
-  const aboutProgress = clamp((scrollProgress - 0.89) / 0.1, 0, 1)
+  const aboutProgress = clamp((scrollProgress - 0.92) / 0.07, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
@@ -113,8 +113,8 @@ export default function ScrollBoardHome({ title }) {
                   }}
                 />
                 {cards.map((cardIndex) => {
-                  const fadeStart = 0.14 + cardIndex * 0.045
-                  const fadeProgress = clamp((scrollProgress - fadeStart) / 0.055, 0, 1)
+                  const fadeStart = 0.14 + cardIndex * 0.04
+                  const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
 
                   return (
