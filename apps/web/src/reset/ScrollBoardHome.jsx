@@ -11,6 +11,7 @@ export default function ScrollBoardHome({ title }) {
   const trackViewportRef = useRef(null)
   const backButtonRef = useRef(null)
   const removeDetailTimerRef = useRef(0)
+  const expandDetailTimerRef = useRef(0)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
@@ -27,6 +28,7 @@ export default function ScrollBoardHome({ title }) {
     event.stopPropagation()
     if (activeDetail || !trackViewportRef.current) return
     window.clearTimeout(removeDetailTimerRef.current)
+    window.clearTimeout(expandDetailTimerRef.current)
     window.cancelAnimationFrame(returnAnimationFrameRef.current)
     setReturningFromDetail(false)
     setBackRevealProgress(0)
@@ -52,7 +54,11 @@ export default function ScrollBoardHome({ title }) {
       },
     })
     setDetailExpanded(false)
-    window.requestAnimationFrame(() => setDetailExpanded(true))
+    if (kind === 'work') {
+      expandDetailTimerRef.current = window.setTimeout(() => setDetailExpanded(true), 360)
+    } else {
+      window.requestAnimationFrame(() => setDetailExpanded(true))
+    }
   }
 
   const closeDetail = () => {
@@ -61,6 +67,7 @@ export default function ScrollBoardHome({ title }) {
     setBackRevealProgress(0)
     setDetailExpanded(false)
     window.clearTimeout(removeDetailTimerRef.current)
+    window.clearTimeout(expandDetailTimerRef.current)
     window.cancelAnimationFrame(returnAnimationFrameRef.current)
     const trigger = activeDetail.trigger
     const cardCount = activeDetail.kind === 'service' ? localizedServices.length : workCards.length
@@ -99,6 +106,7 @@ export default function ScrollBoardHome({ title }) {
       document.body.style.paddingRight = originalBodyPaddingRight
       document.removeEventListener('keydown', handleKeyDown)
       window.clearTimeout(removeDetailTimerRef.current)
+      window.clearTimeout(expandDetailTimerRef.current)
       window.cancelAnimationFrame(returnAnimationFrameRef.current)
     }
   }, [activeDetail])
