@@ -227,6 +227,8 @@ export const UI_STRINGS = {
   // contact
   'contact.kicker': { en: "Ready?", fr: "Prêt ?", es: "¿Listo?", ht: "Prè?" },
   'contact.title': { en: "Let's build something.", fr: "Construisons quelque chose.", es: "Construyamos algo.", ht: "Ann bati yon bagay." },
+  'contact.business.title': { en: "Business enquiries", fr: "Demandes commerciales", es: "Consultas comerciales", ht: "Demann biznis" },
+  'contact.social.title': { en: "Follow Maurinex", fr: "Suivre Maurinex", es: "Sigue a Maurinex", ht: "Swiv Maurinex" },
   'contact.body': {
     en: "Describe your idea — then choose how to send it.",
     fr: "Décrivez votre idée — puis choisissez comment l'envoyer.",

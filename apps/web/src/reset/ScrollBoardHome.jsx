@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { SERVICE_COUNT } from '@mx/services'
 import { useT } from '@mx/i18n'
+import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
@@ -47,14 +48,15 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const mergeProgress = clamp((scrollProgress - 0.4) / 0.08, 0, 1)
-  const boxShrinkProgress = clamp((scrollProgress - 0.53) / 0.08, 0, 1)
-  const workProgress = clamp((scrollProgress - 0.66) / 0.08, 0, 1)
-  const workMergeProgress = clamp((scrollProgress - 0.79) / 0.08, 0, 1)
+  const mergeProgress = clamp((scrollProgress - 0.35) / 0.07, 0, 1)
+  const boxShrinkProgress = clamp((scrollProgress - 0.46) / 0.07, 0, 1)
+  const workProgress = clamp((scrollProgress - 0.57) / 0.07, 0, 1)
+  const workMergeProgress = clamp((scrollProgress - 0.68) / 0.07, 0, 1)
   const boxContactProgress = clamp((workMergeProgress - 0.85) / 0.15, 0, 1)
-  const aboutProgress = clamp((scrollProgress - 0.92) / 0.07, 0, 1)
+  const aboutProgress = clamp((scrollProgress - 0.79) / 0.07, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
+  const contactProgress = clamp((scrollProgress - 0.9) / 0.07, 0, 1)
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
   const workShelfHeight = 40 + workMergeProgress * 16
   const isMobile = viewportWidth <= 700
@@ -113,7 +115,7 @@ export default function ScrollBoardHome({ title }) {
                   }}
                 />
                 {cards.map((cardIndex) => {
-                  const fadeStart = 0.14 + cardIndex * 0.04
+                  const fadeStart = 0.1 + cardIndex * 0.04
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
 
@@ -191,7 +193,7 @@ export default function ScrollBoardHome({ title }) {
               <section
                 className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}`}
                 aria-labelledby="about-transition-title"
-                style={{ opacity: aboutProgress }}
+                style={{ opacity: aboutProgress * (1 - contactProgress) }}
               >
                 <div
                   className="aboutTransitionImage"
@@ -208,6 +210,13 @@ export default function ScrollBoardHome({ title }) {
                   <p>{t('about.bio.body')}</p>
                 </div>
               </section>
+              <div
+                className="serviceContactStage"
+                style={{ opacity: contactProgress }}
+                aria-hidden={contactProgress === 0}
+              >
+                <ContactPanel />
+              </div>
             </div>
           </div>
         </div>

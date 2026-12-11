@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { LANGUAGE_NAMES, LOCALES, useLang, useT } from '@mx/i18n'
 import ScrollBoardHome from './ScrollBoardHome.jsx'
+import ContactPanel from './ContactPanel.jsx'
 
 const NAV_ITEMS = [
   { path: '/', key: 'nav.home' },
@@ -88,6 +89,7 @@ export default function BlackScreensApp() {
       ) : (
         <main id="main" className="blackScreenMain" tabIndex={-1}>
           <h1>{title}</h1>
+          {path === '/contact' && <ContactPanel className="scrollContactPanelStandalone" />}
           {!knownPath && <a href="/">{t('common.returnHome')}</a>}
         </main>
       )}
