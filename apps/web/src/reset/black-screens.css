@@ -280,7 +280,7 @@ button:focus-visible {
 
 .serviceMergedFrame {
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   inset: 0;
   border: 1px solid rgba(255, 255, 255, 0.76);
   border-radius: 12px;
@@ -297,13 +297,11 @@ button:focus-visible {
 
 .aboutTransitionStage {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   inset: 0;
   display: flex;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  border-radius: 12px;
-  background: #000;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .aboutTransitionImage {

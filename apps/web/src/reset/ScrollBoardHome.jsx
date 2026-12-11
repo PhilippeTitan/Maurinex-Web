@@ -179,7 +179,7 @@ export default function ScrollBoardHome({ title }) {
               <div
                 className="serviceMergedFrame"
                 aria-hidden="true"
-                style={{ opacity: boxContactProgress * (1 - aboutProgress) }}
+                style={{ opacity: boxContactProgress }}
               />
               <section
                 className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}`}
