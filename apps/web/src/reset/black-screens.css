@@ -269,15 +269,6 @@ button:focus-visible {
   min-height: 0;
 }
 
-.serviceWorkMergeFrame {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  pointer-events: none;
-}
-
 .serviceMergedFrame {
   position: absolute;
   z-index: 6;

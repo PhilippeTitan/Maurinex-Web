@@ -161,13 +161,8 @@ export default function ScrollBoardHome({ title }) {
                 <h3 id="service-work-title" style={{ opacity: 1 - workMergeProgress }}>WORK</h3>
                 <div className="serviceWorkShelfBoard">
                   <div
-                    className="serviceWorkMergeFrame"
-                    aria-hidden="true"
-                    style={{ borderColor: `rgba(255, 255, 255, ${(1 - boxContactProgress) * 0.76})` }}
-                  />
-                  <div
                     className="serviceWorkShelfCards"
-                    style={{ gap: `${12 * (1 - workMergeProgress)}px` }}
+                    style={{ gap: `${(isMobile ? 12 : 24) * (1 - workMergeProgress)}px` }}
                   >
                   {[0, 1, 2].map((workIndex) => {
                     const cardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
