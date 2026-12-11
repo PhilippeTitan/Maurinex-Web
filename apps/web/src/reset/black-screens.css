@@ -21,6 +21,11 @@ body,
   background: #000;
 }
 
+html:has(.blackScreenHomeRoute) {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
 body {
   min-height: 100vh;
 }
