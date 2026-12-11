@@ -246,7 +246,7 @@ export default function ScrollBoardHome({ title }) {
                     borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
                     transform: `scaleY(${serviceFrameScaleY})`,
                     transformOrigin: 'top center',
-                    opacity: (1 - boxContactProgress) * (1 - aboutProgress),
+                    opacity: (1 - workMergeProgress) * (1 - aboutProgress),
                   }}
                 />
                 {localizedServices.map((service, cardIndex) => {
