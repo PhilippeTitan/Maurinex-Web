@@ -171,15 +171,16 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const mergeProgress = clamp((scrollProgress - 0.35) / 0.07, 0, 1)
-  const boxShrinkProgress = clamp((scrollProgress - 0.46) / 0.07, 0, 1)
-  const workProgress = clamp((scrollProgress - 0.57) / 0.07, 0, 1)
-  const workMergeProgress = clamp((scrollProgress - 0.68) / 0.07, 0, 1)
+  const mergeProgress = clamp((scrollProgress - 0.365) / 0.07, 0, 1)
+  const boxShrinkProgress = clamp((scrollProgress - 0.475) / 0.07, 0, 1)
+  const workProgress = clamp((scrollProgress - 0.585) / 0.07, 0, 1)
+  const workMergeProgress = clamp((scrollProgress - 0.695) / 0.07, 0, 1)
   const boxContactProgress = clamp((workMergeProgress - 0.85) / 0.15, 0, 1)
-  const aboutProgress = clamp((scrollProgress - 0.79) / 0.07, 0, 1)
+  const aboutProgress = clamp((scrollProgress - 0.805) / 0.07, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
-  const contactProgress = clamp((scrollProgress - 0.9) / 0.07, 0, 1)
+  const contactProgress = clamp((scrollProgress - 0.915) / 0.07, 0, 1)
+  const serviceCheckpointReady = scrollProgress >= 0.325 && mergeProgress === 0
   const isWorkCardsInteractive = workProgress === 1 && workMergeProgress === 0 && aboutProgress === 0 && !activeDetail
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
   const workShelfHeight = 40 + workMergeProgress * 16
@@ -213,7 +214,7 @@ export default function ScrollBoardHome({ title }) {
             <h1 id="home-title">{title}</h1>
           </div>
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
-            <h2 id="service-board-title" style={{ opacity: 1 - aboutProgress }}>{t('nav.services')}</h2>
+            <h2 id="service-board-title" style={{ opacity: 1 - mergeProgress }}>{t('nav.services')}</h2>
             <div
               ref={trackViewportRef}
               className={`serviceCardTrackViewport${activeDetail && !returningFromDetail ? ' is-detail-open' : ''}${returningFromDetail ? ' is-detail-returning' : ''}`}
@@ -252,7 +253,7 @@ export default function ScrollBoardHome({ title }) {
                   const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : siblingReturn.card
                   const titleOpacity = isReturningService
                     ? isSelectedReturningService ? selectedRestoreProgress : siblingReturn.title
-                    : clamp((scrollProgress - fadeStart - 0.05) / 0.025, 0, 1)
+                    : clamp((scrollProgress - fadeStart - 0.05) / 0.01, 0, 1)
                   const riseY = isSelectedReturningService ? 0 : (1 - cardReturnProgress) * viewportHeight * 0.45
 
                   return (
@@ -263,7 +264,7 @@ export default function ScrollBoardHome({ title }) {
                       aria-label={service.title}
                       aria-expanded={activeDetail?.kind === 'service' && activeDetail.index === cardIndex}
                       aria-controls={activeDetail ? 'service-card-detail' : undefined}
-                      disabled={fadeProgress < 1 || mergeProgress > 0 || Boolean(activeDetail)}
+                      disabled={fadeProgress < 1 || !serviceCheckpointReady || Boolean(activeDetail)}
                       onClick={(event) => openDetail('service', cardIndex, event)}
                       style={{
                         opacity: cardOpacity,
@@ -290,7 +291,7 @@ export default function ScrollBoardHome({ title }) {
                           <img src={service.image} alt="" />
                         </span>
                         <span className="servicePlaceholderBody">
-                          <span className="servicePlaceholderTitle" style={{ opacity: titleOpacity }}>{service.title}</span>
+                          <span className="servicePlaceholderTitle" style={{ opacity: titleOpacity * (1 - mergeProgress) }}>{service.title}</span>
                         </span>
                       </div>
                     </button>
@@ -351,7 +352,7 @@ export default function ScrollBoardHome({ title }) {
                         }}
                       >
                         {project.image && <img className="serviceWorkImage" src={project.image} alt="" />}
-                        <span className="serviceWorkLabel" style={{ opacity: workTitleOpacity }}>{project.name}</span>
+                        <span className="serviceWorkLabel" style={{ opacity: workTitleOpacity * (1 - workMergeProgress) }}>{project.name}</span>
                       </button>
                     )
                   })}
