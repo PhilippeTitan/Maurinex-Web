@@ -48,6 +48,8 @@ export default function ScrollBoardHome({ title }) {
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
+  const boxShrinkProgress = clamp((scrollProgress - 0.79) / 0.1, 0, 1)
+  const workProgress = clamp((scrollProgress - 0.88) / 0.1, 0, 1)
   const isMobile = viewportWidth <= 700
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
   const cardGap = initialGap * (1 - mergeProgress)
@@ -87,14 +89,16 @@ export default function ScrollBoardHome({ title }) {
                   style={{
                     inset: 0,
                     borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
+                    transform: `scaleY(${1 - boxShrinkProgress * 0.55})`,
+                    transformOrigin: 'top center',
                   }}
                 />
                 {cards.map((cardIndex) => {
-                  const fadeStart = 0.2 + cardIndex * 0.075
-                  const fadeProgress = clamp((scrollProgress - fadeStart) / 0.075, 0, 1)
+                  const fadeStart = 0.2 + cardIndex * 0.055
+                  const fadeProgress = clamp((scrollProgress - fadeStart) / 0.055, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const dropStart = 0.86 + cardIndex * 0.02
-                  const dropProgress = clamp((scrollProgress - dropStart) / 0.06, 0, 1)
+                  const dropStart = 0.66 + cardIndex * 0.02
+                  const dropProgress = clamp((scrollProgress - dropStart) / 0.035, 0, 1)
                   const dropY = dropProgress * (viewportHeight + 40)
 
                   return (
@@ -129,6 +133,26 @@ export default function ScrollBoardHome({ title }) {
                     </div>
                   )
                 })}
+              </div>
+              <div className="serviceWorkShelf" aria-labelledby="service-work-title" style={{ opacity: workProgress }}>
+                <h3 id="service-work-title">WORK</h3>
+                <div className="serviceWorkShelfCards">
+                  {[0, 1, 2].map((workIndex) => {
+                    const cardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
+
+                    return (
+                      <div
+                        className="serviceWorkCard"
+                        key={workIndex}
+                        aria-hidden="true"
+                        style={{
+                          opacity: cardProgress,
+                          transform: `scale(${0.94 + cardProgress * 0.06})`,
+                        }}
+                      />
+                    )
+                  })}
+                </div>
               </div>
             </div>
           </div>
