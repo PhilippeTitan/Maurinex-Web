@@ -47,9 +47,13 @@ export default function ScrollBoardHome({ title }) {
 
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
-  const mergeProgress = clamp((scrollProgress - 0.62) / 0.1, 0, 1)
-  const boxShrinkProgress = clamp((scrollProgress - 0.79) / 0.1, 0, 1)
-  const workProgress = clamp((scrollProgress - 0.88) / 0.1, 0, 1)
+  const mergeProgress = clamp((scrollProgress - 0.38) / 0.1, 0, 1)
+  const boxShrinkProgress = clamp((scrollProgress - 0.51) / 0.1, 0, 1)
+  const workProgress = clamp((scrollProgress - 0.61) / 0.1, 0, 1)
+  const workMergeProgress = clamp((scrollProgress - 0.72) / 0.08, 0, 1)
+  const aboutProgress = clamp((scrollProgress - 0.8) / 0.16, 0, 1)
+  const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
+  const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
   const isMobile = viewportWidth <= 700
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
   const cardGap = initialGap * (1 - mergeProgress)
@@ -71,7 +75,7 @@ export default function ScrollBoardHome({ title }) {
             <h1 id="home-title">{title}</h1>
           </div>
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
-            <h2 id="service-board-title">{t('nav.services')}</h2>
+            <h2 id="service-board-title" style={{ opacity: 1 - aboutProgress }}>{t('nav.services')}</h2>
             <div className="serviceCardTrackViewport">
               <div
                 className="serviceCardTrack"
@@ -91,10 +95,11 @@ export default function ScrollBoardHome({ title }) {
                     borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
                     transform: `scaleY(${1 - boxShrinkProgress * 0.55})`,
                     transformOrigin: 'top center',
+                    opacity: 1 - aboutProgress,
                   }}
                 />
                 {cards.map((cardIndex) => {
-                  const fadeStart = 0.2 + cardIndex * 0.055
+                  const fadeStart = 0.14 + cardIndex * 0.045
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.055, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
 
@@ -120,6 +125,7 @@ export default function ScrollBoardHome({ title }) {
                         aria-hidden="true"
                         style={{
                           borderColor: `rgba(255, 255, 255, ${1 - mergeProgress})`,
+                          opacity: 1 - aboutProgress,
                         }}
                       >
                         <span className="servicePlaceholderMedia" />
@@ -129,9 +135,18 @@ export default function ScrollBoardHome({ title }) {
                   )
                 })}
               </div>
-              <div className="serviceWorkShelf" aria-labelledby="service-work-title" style={{ opacity: workProgress }}>
+              <div className="serviceWorkShelf" aria-labelledby="service-work-title" style={{ opacity: workProgress * (1 - aboutProgress) }}>
                 <h3 id="service-work-title">WORK</h3>
-                <div className="serviceWorkShelfCards">
+                <div className="serviceWorkShelfBoard">
+                  <div
+                    className="serviceWorkMergeFrame"
+                    aria-hidden="true"
+                    style={{ borderColor: `rgba(255, 255, 255, ${workMergeProgress * 0.76})` }}
+                  />
+                  <div
+                    className="serviceWorkShelfCards"
+                    style={{ gap: `${12 * (1 - workMergeProgress)}px` }}
+                  >
                   {[0, 1, 2].map((workIndex) => {
                     const cardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
 
@@ -143,12 +158,34 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: cardProgress,
                           transform: `scale(${0.94 + cardProgress * 0.06})`,
+                          borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - workMergeProgress)})`,
                         }}
                       />
                     )
                   })}
+                  </div>
                 </div>
               </div>
+              <section
+                className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}`}
+                aria-labelledby="about-transition-title"
+                style={{ opacity: aboutProgress }}
+              >
+                <div
+                  className="aboutTransitionImage"
+                  aria-hidden="true"
+                  style={{
+                    flexBasis: `${36 * aboutImageProgress}%`,
+                    height: isMobile ? `${36 * aboutImageProgress}%` : undefined,
+                  }}
+                />
+                <div className="aboutTransitionText" style={{ opacity: aboutTextProgress }}>
+                  <p className="aboutTransitionKicker">{t('nav.about')}</p>
+                  <h3 id="about-transition-title">Melchisedek Philippe Maurice</h3>
+                  <p>{t('about.bio.lead')}</p>
+                  <p>{t('about.bio.body')}</p>
+                </div>
+              </section>
             </div>
           </div>
         </div>
