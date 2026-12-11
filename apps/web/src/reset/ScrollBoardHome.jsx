@@ -60,7 +60,17 @@ export default function ScrollBoardHome({ title }) {
   const isMobile = viewportWidth <= 700
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
   const cardGap = initialGap * (1 - mergeProgress)
-  const cardWidth = 300 + (isMobile ? 0 : initialGap * 2 * mergeProgress / 3)
+  const boardPadding = clamp(viewportWidth * 0.04, 20, 52)
+  const boardContentWidth = Math.max(0, viewportWidth - boardPadding * 2)
+  const initialTrackWidth = isMobile ? boardContentWidth : 900 + initialGap * 2
+  const horizontalExpansion = isMobile
+    ? 0
+    : Math.max(0, boardContentWidth - initialTrackWidth) * workMergeProgress
+  const trackWidth = initialTrackWidth + horizontalExpansion
+  const cardWidth = 300 + initialGap * 2 * mergeProgress / 3 + horizontalExpansion / 3
+  const workShelfWidth = isMobile
+    ? boardContentWidth
+    : initialTrackWidth + horizontalExpansion
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
@@ -85,6 +95,7 @@ export default function ScrollBoardHome({ title }) {
                 style={{
                   columnGap: `${cardGap}px`,
                   rowGap: `${cardGap}px`,
+                  width: `${trackWidth}px`,
                   gridTemplateColumns: isMobile
                     ? undefined
                     : `repeat(3, ${cardWidth}px)`,
@@ -144,6 +155,7 @@ export default function ScrollBoardHome({ title }) {
                 style={{
                   opacity: workProgress * (1 - aboutProgress),
                   height: `${workShelfHeight}%`,
+                  width: `${workShelfWidth}px`,
                 }}
               >
                 <h3 id="service-work-title" style={{ opacity: 1 - workMergeProgress }}>WORK</h3>
