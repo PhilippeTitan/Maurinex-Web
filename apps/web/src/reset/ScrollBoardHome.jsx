@@ -13,7 +13,15 @@ const HOME_STAGE_PROGRESS = {
   contact: 1,
 }
 
-export default function ScrollBoardHome({ title }) {
+function scrollToHomeStage(chapter, stage, behavior = 'smooth') {
+  const targetProgress = HOME_STAGE_PROGRESS[stage]
+  if (targetProgress === undefined || !chapter) return
+  const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
+  const top = window.scrollY + chapter.getBoundingClientRect().top + range * targetProgress
+  window.scrollTo({ top, behavior })
+}
+
+export default function ScrollBoardHome({ title, initialStage }) {
   const t = useT()
   const chapterRef = useRef(null)
   const trackViewportRef = useRef(null)
@@ -31,6 +39,14 @@ export default function ScrollBoardHome({ title }) {
   const [backRevealProgress, setBackRevealProgress] = useState(0)
   const localizedServices = localizeServices(SERVICES, t)
   const workCards = PROJECTS.slice(0, 3)
+
+  useEffect(() => {
+    if (!initialStage) return undefined
+    const frame = window.requestAnimationFrame(() => {
+      scrollToHomeStage(chapterRef.current, initialStage, 'auto')
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [initialStage])
 
   const openDetail = (kind, index, event) => {
     event.preventDefault()
@@ -98,24 +114,20 @@ export default function ScrollBoardHome({ title }) {
 
   useEffect(() => {
     const handleHomeNavigation = (event) => {
-      const targetProgress = HOME_STAGE_PROGRESS[event.detail?.stage]
-      const chapter = chapterRef.current
-      if (targetProgress === undefined || !chapter) return
-
-      const navigate = () => {
-        const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
-        const top = window.scrollY + chapter.getBoundingClientRect().top + range * targetProgress
-        window.scrollTo({ top, behavior: 'smooth' })
-      }
+      const stage = event.detail?.stage
+      if (HOME_STAGE_PROGRESS[stage] === undefined || !chapterRef.current) return
 
       window.clearTimeout(homeNavigationTimerRef.current)
       if (activeDetail) {
         const cardCount = activeDetail.kind === 'service' ? localizedServices.length : workCards.length
         closeDetail()
         const returnDuration = 900 + (cardCount - 1) * 200 + DETAIL_FRAME_RETURN_DURATION
-        homeNavigationTimerRef.current = window.setTimeout(navigate, returnDuration + 50)
+        homeNavigationTimerRef.current = window.setTimeout(
+          () => scrollToHomeStage(chapterRef.current, stage),
+          returnDuration + 50,
+        )
       } else {
-        navigate()
+        scrollToHomeStage(chapterRef.current, stage)
       }
     }
 

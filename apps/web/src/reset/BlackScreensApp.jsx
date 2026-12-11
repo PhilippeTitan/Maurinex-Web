@@ -54,7 +54,13 @@ function LanguagePicker() {
 
 export default function BlackScreensApp() {
   const t = useT()
-  const path = normalizePath(window.location.pathname)
+  const requestedPath = normalizePath(window.location.pathname)
+  const requestedSection = NAV_ITEMS.find((item) => item.path === requestedPath && item.stage !== 'home')
+  const path = requestedSection ? '/' : requestedPath
+  const hashStage = window.location.hash.slice(1)
+  const initialStage = requestedSection?.stage || (path === '/' && NAV_ITEMS.some((item) => item.stage === hashStage)
+    ? hashStage
+    : null)
   const title = pageTitle(path, t)
   const knownPath =
     NAV_ITEMS.some((item) => item.path === path) ||
@@ -64,6 +70,10 @@ export default function BlackScreensApp() {
   useEffect(() => {
     document.title = `${title} — Maurinex`
   }, [title])
+
+  useEffect(() => {
+    if (requestedSection) window.history.replaceState(null, '', `/#${requestedSection.stage}`)
+  }, [requestedSection])
 
   return (
     <div className={`blackScreen${path === '/' ? ' blackScreenHomeRoute' : ''}`}>
@@ -75,7 +85,7 @@ export default function BlackScreensApp() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.path}
-              href={path === '/' ? `#${item.stage}` : item.path}
+              href={`/#${item.stage}`}
               aria-current={path === item.path ? 'page' : undefined}
               onClick={(event) => {
                 if (path !== '/') return
@@ -92,7 +102,7 @@ export default function BlackScreensApp() {
       </header>
 
       {path === '/' ? (
-        <ScrollBoardHome title={title} />
+        <ScrollBoardHome title={title} initialStage={initialStage} />
       ) : (
         <main id="main" className="blackScreenMain" tabIndex={-1}>
           <h1>{title}</h1>
