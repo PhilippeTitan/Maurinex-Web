@@ -4,25 +4,29 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-const SNAP_POINTS = [0.345, 0.685, 0.905, 0.992]
+const SNAP_POINTS_DOWN = [0.345, 0.685, 0.905, 0.992]
+const SNAP_POINTS_UP = [0, 0.1, 0.585, 0.805, 0.915]
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
   const chapterRef = useRef(null)
   const trackViewportRef = useRef(null)
   const backButtonRef = useRef(null)
+  const lastScrollYRef = useRef(0)
   const removeDetailTimerRef = useRef(0)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [chapterScrollRange, setChapterScrollRange] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
+  const [scrollDirection, setScrollDirection] = useState('down')
   const [activeDetail, setActiveDetail] = useState(null)
   const [detailExpanded, setDetailExpanded] = useState(false)
   const [returningFromDetail, setReturningFromDetail] = useState(false)
   const [backRevealProgress, setBackRevealProgress] = useState(0)
   const localizedServices = localizeServices(SERVICES, t)
   const workCards = PROJECTS.slice(0, 3)
+  const snapPoints = scrollDirection === 'down' ? SNAP_POINTS_DOWN : SNAP_POINTS_UP
 
   const openDetail = (kind, index, event) => {
     event.preventDefault()
@@ -142,6 +146,12 @@ export default function ScrollBoardHome({ title }) {
     let animationFrame = 0
 
     const update = () => {
+      const currentScrollY = window.scrollY
+      const scrollDelta = currentScrollY - lastScrollYRef.current
+      if (Math.abs(scrollDelta) > 1) {
+        setScrollDirection(scrollDelta > 0 ? 'down' : 'up')
+        lastScrollYRef.current = currentScrollY
+      }
       cancelAnimationFrame(animationFrame)
       animationFrame = requestAnimationFrame(() => {
         const chapter = chapterRef.current
@@ -208,7 +218,7 @@ export default function ScrollBoardHome({ title }) {
         className="serviceScrollChapter"
         aria-labelledby="service-board-title"
       >
-        {SNAP_POINTS.map((point) => (
+        {snapPoints.map((point) => (
           <span
             key={point}
             className="serviceScrollSnapPoint"
