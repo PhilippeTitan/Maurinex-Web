@@ -4,6 +4,7 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+const DETAIL_FRAME_RETURN_DURATION = 600
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
@@ -71,7 +72,7 @@ export default function ScrollBoardHome({ title }) {
     window.cancelAnimationFrame(returnAnimationFrameRef.current)
     const trigger = activeDetail.trigger
     const cardCount = activeDetail.kind === 'service' ? localizedServices.length : workCards.length
-    const returnDuration = 900 + (cardCount - 1) * 200
+    const returnDuration = 900 + (cardCount - 1) * 200 + DETAIL_FRAME_RETURN_DURATION
     const animationStartedAt = performance.now()
     const animateReturn = (now) => {
       const progress = clamp((now - animationStartedAt) / returnDuration, 0, 1)
@@ -128,11 +129,14 @@ export default function ScrollBoardHome({ title }) {
   const returnCardCount = activeDetail
     ? (activeDetail.kind === 'service' ? localizedServices.length : workCards.length) - 1
     : 0
-  const returnDuration = 900 + returnCardCount * 200
+  const siblingReturnDuration = 900 + returnCardCount * 200
+  const returnDuration = siblingReturnDuration + DETAIL_FRAME_RETURN_DURATION
   const returnElapsed = backRevealProgress * returnDuration
   const selectedRestoreProgress = clamp((returnElapsed - 780) / 120, 0, 1)
-  const frameReturnProgress = returningFromDetail ? clamp(returnElapsed / 780, 0, 1) : 1
-  const siblingRevealProgress = clamp((returnElapsed - 900) / Math.max(1, returnDuration - 900), 0, 1)
+  const frameReturnProgress = returningFromDetail
+    ? clamp((returnElapsed - siblingReturnDuration) / DETAIL_FRAME_RETURN_DURATION, 0, 1)
+    : 1
+  const siblingRevealProgress = clamp((returnElapsed - 900) / Math.max(1, siblingReturnDuration - 900), 0, 1)
   const getBackCardProgress = (index, selectedIndex, cardCount) => {
     const sequenceIndex = index < selectedIndex ? index : index - 1
     const remainingCards = cardCount - 1
