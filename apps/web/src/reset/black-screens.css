@@ -279,11 +279,191 @@ button:focus-visible {
 }
 
 .serviceWorkCard {
+  display: block;
   min-width: 0;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.48);
   border-radius: 12px;
   background: #000;
+  color: #fff;
+  cursor: pointer;
   will-change: transform, opacity;
+}
+
+.serviceCardTrackViewport.is-detail-open > .serviceCardTrack,
+.serviceCardTrackViewport.is-detail-open > .serviceCardTrackFrame,
+.serviceCardTrackViewport.is-detail-open > .serviceWorkShelf,
+.serviceCardTrackViewport.is-detail-open > .serviceMergedFrame,
+.serviceCardTrackViewport.is-detail-open > .aboutTransitionStage,
+.serviceCardTrackViewport.is-detail-open > .serviceContactStage {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
+}
+
+.serviceDetailTransition {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+}
+
+.serviceDetailImageFrame {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 12px;
+  background: #000;
+  transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serviceDetailImageFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.serviceDetailInfo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 36%;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(18px);
+  transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serviceDetailTransition.is-expanded .serviceDetailInfo {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.serviceDetailOuterBorder {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.serviceDetailTransition.is-expanded .serviceDetailOuterBorder { opacity: 1; }
+
+.serviceDetailBack {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin: clamp(16px, 3vw, 32px) clamp(18px, 4vw, 48px) 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.serviceDetailCopy {
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(20px, 3vw, 36px) clamp(18px, 4vw, 48px) clamp(24px, 4vw, 48px);
+  overscroll-behavior: contain;
+}
+
+.serviceDetailKicker,
+.serviceDetailMeta {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+.serviceDetailCopy h2 {
+  margin: 0 0 18px;
+  font-size: clamp(26px, 3.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.serviceDetailLead {
+  max-width: 60ch;
+  margin: 0 0 24px;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.5;
+}
+
+.serviceDetailTiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.serviceDetailTier {
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.serviceDetailTierHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.serviceDetailTier h3,
+.serviceDetailTier p {
+  margin: 0;
+}
+
+.serviceDetailTier h3 { font-size: 14px; font-weight: 400; }
+.serviceDetailTierHead span { font-size: 12px; opacity: 0.7; }
+.serviceDetailTier p { margin-top: 8px; font-size: 13px; line-height: 1.45; opacity: 0.72; }
+
+.serviceDetailStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.serviceDetailStack li {
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.serviceDetailLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  font-size: 13px;
 }
 
 .aboutTransitionStage {
@@ -434,8 +614,15 @@ button:focus-visible {
 .serviceCardSlot {
   position: relative;
   z-index: 1;
+  display: block;
   min-width: 0;
   min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
   will-change: transform, opacity;
 }
 
@@ -577,6 +764,40 @@ button:focus-visible {
   .aboutTransitionText {
     padding: 16px;
   }
+
+  .serviceDetailInfo {
+    top: 36%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .serviceDetailImageFrame { border-radius: 12px 12px 0 0; }
+
+  .serviceDetailBack {
+    margin: 8px 16px 0;
+  }
+
+  .serviceDetailCopy {
+    padding: 12px 16px 20px;
+  }
+
+  .serviceDetailCopy h2 {
+    margin-bottom: 12px;
+    font-size: clamp(22px, 6vw, 32px);
+  }
+
+  .serviceDetailLead {
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .serviceDetailTiers { grid-template-columns: 1fr; gap: 12px; }
+
+  .serviceDetailTier p { font-size: 12px; }
 
   .scrollContactPanel {
     grid-template-columns: 1fr;

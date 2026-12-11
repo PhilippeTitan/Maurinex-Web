@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { SERVICE_COUNT } from '@mx/services'
+import { PROJECTS, SERVICES, localizeServices } from '@mx/services'
 import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
@@ -8,10 +8,77 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 export default function ScrollBoardHome({ title }) {
   const t = useT()
   const chapterRef = useRef(null)
+  const trackViewportRef = useRef(null)
+  const backButtonRef = useRef(null)
+  const removeDetailTimerRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
-  const cards = Array.from({ length: SERVICE_COUNT }, (_, index) => index)
+  const [activeDetail, setActiveDetail] = useState(null)
+  const [detailExpanded, setDetailExpanded] = useState(false)
+  const localizedServices = localizeServices(SERVICES, t)
+  const workCards = PROJECTS.slice(0, 3)
+
+  const openDetail = (kind, index, event) => {
+    if (activeDetail || !trackViewportRef.current) return
+    window.clearTimeout(removeDetailTimerRef.current)
+    const viewportRect = trackViewportRef.current.getBoundingClientRect()
+    const cardRect = event.currentTarget.getBoundingClientRect()
+    setActiveDetail({
+      kind,
+      index,
+      trigger: event.currentTarget,
+      initialRect: {
+        left: cardRect.left - viewportRect.left,
+        top: cardRect.top - viewportRect.top,
+        width: cardRect.width,
+        height: cardRect.height,
+      },
+    })
+    setDetailExpanded(false)
+    window.requestAnimationFrame(() => setDetailExpanded(true))
+  }
+
+  const closeDetail = () => {
+    if (!activeDetail) return
+    setDetailExpanded(false)
+    window.clearTimeout(removeDetailTimerRef.current)
+    const trigger = activeDetail.trigger
+    removeDetailTimerRef.current = window.setTimeout(() => {
+      setActiveDetail(null)
+      trigger?.focus()
+    }, 560)
+  }
+
+  useEffect(() => {
+    if (!activeDetail) return undefined
+    const originalBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeDetail()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = originalBodyOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+      window.clearTimeout(removeDetailTimerRef.current)
+    }
+  }, [activeDetail])
+
+  useEffect(() => {
+    if (activeDetail && detailExpanded) backButtonRef.current?.focus()
+  }, [activeDetail, detailExpanded])
+
+  const isMobile = viewportWidth <= 700
+  const detailTargetRect = isMobile
+    ? { left: 0, top: 0, width: '100%', height: '36%' }
+    : { left: 0, top: 0, width: '36%', height: '100%' }
+  const selectedItem = activeDetail
+    ? activeDetail.kind === 'service'
+      ? localizedServices[activeDetail.index]
+      : workCards[activeDetail.index]
+    : null
+  const selectedImage = selectedItem?.image || null
 
   useEffect(() => {
     let animationFrame = 0
@@ -59,7 +126,6 @@ export default function ScrollBoardHome({ title }) {
   const contactProgress = clamp((scrollProgress - 0.9) / 0.07, 0, 1)
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
   const workShelfHeight = 40 + workMergeProgress * 16
-  const isMobile = viewportWidth <= 700
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
   const cardGap = initialGap * (1 - mergeProgress)
   const boardPadding = clamp(viewportWidth * 0.04, 20, 52)
@@ -91,7 +157,10 @@ export default function ScrollBoardHome({ title }) {
           </div>
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
             <h2 id="service-board-title" style={{ opacity: 1 - aboutProgress }}>{t('nav.services')}</h2>
-            <div className="serviceCardTrackViewport">
+            <div
+              ref={trackViewportRef}
+              className={`serviceCardTrackViewport${activeDetail ? ' is-detail-open' : ''}`}
+            >
               <div
                 className="serviceCardTrack"
                 style={{
@@ -114,15 +183,21 @@ export default function ScrollBoardHome({ title }) {
                     opacity: (1 - boxContactProgress) * (1 - aboutProgress),
                   }}
                 />
-                {cards.map((cardIndex) => {
+                {localizedServices.map((service, cardIndex) => {
                   const fadeStart = 0.1 + cardIndex * 0.04
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
 
                   return (
-                    <div
+                    <button
+                      type="button"
                       className="serviceCardSlot"
                       key={cardIndex}
+                      aria-label={service.title}
+                      aria-expanded={activeDetail?.kind === 'service' && activeDetail.index === cardIndex}
+                      aria-controls={activeDetail ? 'service-card-detail' : undefined}
+                      disabled={fadeProgress < 1 || Boolean(activeDetail)}
+                      onClick={(event) => openDetail('service', cardIndex, event)}
                       style={{
                         opacity: fadeProgress,
                         transform: `translate3d(0, ${riseY}px, 0)`,
@@ -147,7 +222,7 @@ export default function ScrollBoardHome({ title }) {
                         <span className="servicePlaceholderMedia" />
                         <span className="servicePlaceholderBody" />
                       </div>
-                    </div>
+                    </button>
                   )
                 })}
               </div>
@@ -166,14 +241,19 @@ export default function ScrollBoardHome({ title }) {
                     className="serviceWorkShelfCards"
                     style={{ gap: `${(isMobile ? 12 : 24) * (1 - workMergeProgress)}px` }}
                   >
-                  {[0, 1, 2].map((workIndex) => {
+                  {workCards.map((project, workIndex) => {
                     const cardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
 
                     return (
-                      <div
+                      <button
+                        type="button"
                         className="serviceWorkCard"
                         key={workIndex}
-                        aria-hidden="true"
+                        aria-label={project.name}
+                        aria-expanded={activeDetail?.kind === 'work' && activeDetail.index === workIndex}
+                        aria-controls={activeDetail ? 'service-card-detail' : undefined}
+                        disabled={cardProgress < 1 || Boolean(activeDetail)}
+                        onClick={(event) => openDetail('work', workIndex, event)}
                         style={{
                           opacity: cardProgress,
                           transform: `scale(${0.94 + cardProgress * 0.06})`,
@@ -217,6 +297,65 @@ export default function ScrollBoardHome({ title }) {
               >
                 <ContactPanel />
               </div>
+              {activeDetail && selectedItem && (
+                <div
+                  className={`serviceDetailTransition${detailExpanded ? ' is-expanded' : ''}`}
+                  id="service-card-detail"
+                  aria-labelledby="service-detail-title"
+                >
+                  <div
+                    className="serviceDetailImageFrame"
+                    style={detailExpanded ? detailTargetRect : activeDetail.initialRect}
+                  >
+                    {selectedImage && <img src={selectedImage} alt={selectedItem.title || selectedItem.name} />}
+                  </div>
+                  <section className="serviceDetailInfo" aria-label={activeDetail.kind === 'service' ? t('nav.services') : t('nav.work')}>
+                    <button
+                      ref={backButtonRef}
+                      type="button"
+                      className="serviceDetailBack"
+                      onClick={closeDetail}
+                      tabIndex={detailExpanded ? 0 : -1}
+                    >
+                      <span aria-hidden="true">←</span> {t('ui.back')}
+                    </button>
+                    <div className="serviceDetailCopy">
+                      <p className="serviceDetailKicker">{activeDetail.kind === 'service' ? t('nav.services') : selectedItem.type}</p>
+                      <h2 id="service-detail-title">{selectedItem.title || selectedItem.name}</h2>
+                      {activeDetail.kind === 'service' ? (
+                        <>
+                          <p className="serviceDetailLead">{selectedItem.tagline}</p>
+                          <div className="serviceDetailTiers">
+                            {selectedItem.tiers.map((tier) => (
+                              <article className="serviceDetailTier" key={tier.nameKey}>
+                                <div className="serviceDetailTierHead">
+                                  <h3>{tier.name}</h3>
+                                  <span>{tier.price}</span>
+                                </div>
+                                <p>{tier.desc}</p>
+                              </article>
+                            ))}
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <p className="serviceDetailLead">{selectedItem.desc}</p>
+                          <p className="serviceDetailMeta">{selectedItem.year} · {selectedItem.type}</p>
+                          <ul className="serviceDetailStack">
+                            {selectedItem.stack.map((item) => <li key={item}>{item}</li>)}
+                          </ul>
+                          {selectedItem.url && (
+                            <a className="serviceDetailLink" href={selectedItem.url} target="_blank" rel="noopener noreferrer">
+                              Visit project <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </section>
+                  <div className="serviceDetailOuterBorder" aria-hidden="true" />
+                </div>
+              )}
             </div>
           </div>
         </div>
