@@ -11,11 +11,14 @@ export default function ScrollBoardHome({ title }) {
   const trackViewportRef = useRef(null)
   const backButtonRef = useRef(null)
   const removeDetailTimerRef = useRef(0)
+  const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
   const [activeDetail, setActiveDetail] = useState(null)
   const [detailExpanded, setDetailExpanded] = useState(false)
+  const [returningFromDetail, setReturningFromDetail] = useState(false)
+  const [backRevealProgress, setBackRevealProgress] = useState(0)
   const localizedServices = localizeServices(SERVICES, t)
   const workCards = PROJECTS.slice(0, 3)
 
@@ -24,6 +27,9 @@ export default function ScrollBoardHome({ title }) {
     event.stopPropagation()
     if (activeDetail || !trackViewportRef.current) return
     window.clearTimeout(removeDetailTimerRef.current)
+    window.cancelAnimationFrame(returnAnimationFrameRef.current)
+    setReturningFromDetail(false)
+    setBackRevealProgress(0)
     const viewportRect = trackViewportRef.current.getBoundingClientRect()
     const cardRect = event.currentTarget.getBoundingClientRect()
     setActiveDetail({
@@ -43,12 +49,24 @@ export default function ScrollBoardHome({ title }) {
 
   const closeDetail = () => {
     if (!activeDetail) return
+    setReturningFromDetail(true)
+    setBackRevealProgress(0)
     setDetailExpanded(false)
     window.clearTimeout(removeDetailTimerRef.current)
+    window.cancelAnimationFrame(returnAnimationFrameRef.current)
     const trigger = activeDetail.trigger
+    const animationStartedAt = performance.now()
+    const animateReturn = (now) => {
+      const progress = clamp((now - animationStartedAt) / 820, 0, 1)
+      setBackRevealProgress(progress)
+      if (progress < 1) returnAnimationFrameRef.current = window.requestAnimationFrame(animateReturn)
+    }
+    returnAnimationFrameRef.current = window.requestAnimationFrame(animateReturn)
     removeDetailTimerRef.current = window.setTimeout(() => {
       setActiveDetail(null)
-      trigger?.focus()
+      setReturningFromDetail(false)
+      setBackRevealProgress(0)
+      window.requestAnimationFrame(() => trigger?.focus())
     }, 820)
   }
 
@@ -64,6 +82,7 @@ export default function ScrollBoardHome({ title }) {
       document.body.style.overflow = originalBodyOverflow
       document.removeEventListener('keydown', handleKeyDown)
       window.clearTimeout(removeDetailTimerRef.current)
+      window.cancelAnimationFrame(returnAnimationFrameRef.current)
     }
   }, [activeDetail])
 
@@ -81,6 +100,14 @@ export default function ScrollBoardHome({ title }) {
       : workCards[activeDetail.index]
     : null
   const selectedImage = selectedItem?.image || null
+  const getBackCardProgress = (index, selectedIndex, cardCount) => {
+    if (index === selectedIndex) return 1
+    const sequenceIndex = index < selectedIndex ? index : index - 1
+    const remainingCards = cardCount - 1
+    const revealDuration = 0.48
+    const stagger = remainingCards > 1 ? (1 - revealDuration) / (remainingCards - 1) : 0
+    return clamp((backRevealProgress - sequenceIndex * stagger) / revealDuration, 0, 1)
+  }
 
   useEffect(() => {
     let animationFrame = 0
@@ -161,7 +188,7 @@ export default function ScrollBoardHome({ title }) {
             <h2 id="service-board-title" style={{ opacity: 1 - aboutProgress }}>{t('nav.services')}</h2>
             <div
               ref={trackViewportRef}
-              className={`serviceCardTrackViewport${activeDetail ? ' is-detail-open' : ''}`}
+              className={`serviceCardTrackViewport${activeDetail && !returningFromDetail ? ' is-detail-open' : ''}${returningFromDetail ? ' is-detail-returning' : ''}`}
             >
               <div
                 className="serviceCardTrack"
@@ -188,7 +215,11 @@ export default function ScrollBoardHome({ title }) {
                 {localizedServices.map((service, cardIndex) => {
                   const fadeStart = 0.1 + cardIndex * 0.04
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
-                  const riseY = (1 - fadeProgress) * viewportHeight * 0.45
+                  const isReturningService = returningFromDetail && activeDetail?.kind === 'service'
+                  const cardReturnProgress = isReturningService
+                    ? getBackCardProgress(cardIndex, activeDetail.index, localizedServices.length)
+                    : fadeProgress
+                  const riseY = (1 - cardReturnProgress) * viewportHeight * 0.45
 
                   return (
                     <button
@@ -201,7 +232,7 @@ export default function ScrollBoardHome({ title }) {
                       disabled={fadeProgress < 1 || mergeProgress > 0 || Boolean(activeDetail)}
                       onClick={(event) => openDetail('service', cardIndex, event)}
                       style={{
-                        opacity: fadeProgress,
+                        opacity: cardReturnProgress,
                         transform: `translate3d(0, ${riseY}px, 0)`,
                       }}
                     >
@@ -248,7 +279,14 @@ export default function ScrollBoardHome({ title }) {
                     style={{ gap: `${(isMobile ? 12 : 24) * (1 - workMergeProgress)}px` }}
                   >
                   {workCards.map((project, workIndex) => {
-                    const cardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
+                    const scrollCardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
+                    const isReturningWork = returningFromDetail && activeDetail?.kind === 'work'
+                    const cardProgress = isReturningWork
+                      ? getBackCardProgress(workIndex, activeDetail.index, workCards.length)
+                      : scrollCardProgress
+                    const workRise = isReturningWork
+                      ? (1 - cardProgress) * viewportHeight * 0.18
+                      : (1 - scrollCardProgress) * viewportHeight * 0.18
 
                     return (
                       <button
@@ -262,7 +300,7 @@ export default function ScrollBoardHome({ title }) {
                         onClick={(event) => openDetail('work', workIndex, event)}
                         style={{
                           opacity: cardProgress,
-                          transform: `scale(${0.94 + cardProgress * 0.06})`,
+                          transform: `translate3d(0, ${workRise}px, 0) scale(${0.94 + cardProgress * 0.06})`,
                           borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - boxContactProgress)})`,
                         }}
                       >

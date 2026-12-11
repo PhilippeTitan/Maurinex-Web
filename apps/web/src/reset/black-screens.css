@@ -322,6 +322,15 @@ button:focus-visible {
   transition: opacity 0.36s ease;
 }
 
+.serviceCardTrackViewport.is-detail-returning > .serviceCardTrack,
+.serviceCardTrackViewport.is-detail-returning > .serviceCardTrackFrame,
+.serviceCardTrackViewport.is-detail-returning > .serviceWorkShelf,
+.serviceCardTrackViewport.is-detail-returning > .serviceMergedFrame,
+.serviceCardTrackViewport.is-detail-returning > .aboutTransitionStage,
+.serviceCardTrackViewport.is-detail-returning > .serviceContactStage {
+  transition: none !important;
+}
+
 .serviceDetailTransition {
   position: absolute;
   z-index: 20;
