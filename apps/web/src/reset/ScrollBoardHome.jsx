@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { PROJECTS, SERVICES, localizeServices } from '@mx/services'
+import { MetallicWordmark } from '@mx/brand'
 import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
+import '@mx/brand/wordmark.css'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const smoothStep = (value) => value * value * (3 - 2 * value)
@@ -31,7 +33,7 @@ function scrollToHomeStage(chapter, stage, behavior = 'smooth') {
   window.scrollTo({ top, behavior })
 }
 
-export default function ScrollBoardHome({ title, initialStage }) {
+export default function ScrollBoardHome({ initialStage }) {
   const t = useT()
   const chapterRef = useRef(null)
   const trackViewportRef = useRef(null)
@@ -353,7 +355,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
             aria-labelledby="home-title"
             style={{ opacity: navigationStage === 'services' ? 0 : 1 - homeFade }}
           >
-            <h1 id="home-title">{title}</h1>
+            <h1 id="home-title" aria-label="Maurinex"><MetallicWordmark /></h1>
           </div>
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
             <h2 id="service-board-title" style={{ opacity: 1 - mergeProgress }}>{t('nav.services')}</h2>

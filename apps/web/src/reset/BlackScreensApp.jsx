@@ -194,7 +194,7 @@ export default function BlackScreensApp() {
       </header>
 
       {path === '/' ? (
-        <ScrollBoardHome title={title} initialStage={initialStage} />
+        <ScrollBoardHome initialStage={initialStage} />
       ) : (
         <main id="main" className="blackScreenMain" tabIndex={-1}>
           <h1>{title}</h1>
