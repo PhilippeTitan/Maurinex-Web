@@ -277,6 +277,7 @@ export default function ScrollBoardHome({ title }) {
                       style={{
                         opacity: cardOpacity,
                         transform: `translate3d(0, ${riseY}px, 0)`,
+                        pointerEvents: fadeProgress === 1 && serviceCheckpointReady && !activeDetail ? 'auto' : 'none',
                       }}
                     >
                       <div
