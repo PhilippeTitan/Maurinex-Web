@@ -49,7 +49,7 @@ export default function ScrollBoardHome({ title }) {
     removeDetailTimerRef.current = window.setTimeout(() => {
       setActiveDetail(null)
       trigger?.focus()
-    }, 560)
+    }, 820)
   }
 
   useEffect(() => {
@@ -221,8 +221,12 @@ export default function ScrollBoardHome({ title }) {
                           opacity: 1 - aboutProgress,
                         }}
                       >
-                        <span className="servicePlaceholderMedia" />
-                        <span className="servicePlaceholderBody" />
+                        <span className="servicePlaceholderMedia">
+                          <img src={service.image} alt="" />
+                        </span>
+                        <span className="servicePlaceholderBody">
+                          <span className="servicePlaceholderTitle">{service.title}</span>
+                        </span>
                       </div>
                     </button>
                   )
@@ -261,7 +265,10 @@ export default function ScrollBoardHome({ title }) {
                           transform: `scale(${0.94 + cardProgress * 0.06})`,
                           borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - boxContactProgress)})`,
                         }}
-                      />
+                      >
+                        {project.image && <img className="serviceWorkImage" src={project.image} alt="" />}
+                        <span className="serviceWorkLabel">{project.name}</span>
+                      </button>
                     )
                   })}
                   </div>
