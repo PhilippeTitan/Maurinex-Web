@@ -55,9 +55,11 @@ export default function ScrollBoardHome({ title }) {
     window.clearTimeout(removeDetailTimerRef.current)
     window.cancelAnimationFrame(returnAnimationFrameRef.current)
     const trigger = activeDetail.trigger
+    const cardCount = activeDetail.kind === 'service' ? localizedServices.length : workCards.length
+    const returnDuration = 900 + (cardCount - 1) * 200
     const animationStartedAt = performance.now()
     const animateReturn = (now) => {
-      const progress = clamp((now - animationStartedAt) / 820, 0, 1)
+      const progress = clamp((now - animationStartedAt) / returnDuration, 0, 1)
       setBackRevealProgress(progress)
       if (progress < 1) returnAnimationFrameRef.current = window.requestAnimationFrame(animateReturn)
     }
@@ -67,7 +69,7 @@ export default function ScrollBoardHome({ title }) {
       setReturningFromDetail(false)
       setBackRevealProgress(0)
       window.requestAnimationFrame(() => trigger?.focus())
-    }, 820)
+    }, returnDuration)
   }
 
   useEffect(() => {
@@ -100,13 +102,19 @@ export default function ScrollBoardHome({ title }) {
       : workCards[activeDetail.index]
     : null
   const selectedImage = selectedItem?.image || null
+  const returnCardCount = activeDetail
+    ? (activeDetail.kind === 'service' ? localizedServices.length : workCards.length) - 1
+    : 0
+  const returnDuration = 900 + returnCardCount * 200
+  const returnElapsed = backRevealProgress * returnDuration
+  const selectedRestoreProgress = clamp((returnElapsed - 780) / 120, 0, 1)
+  const siblingRevealProgress = clamp((returnElapsed - 900) / Math.max(1, returnDuration - 900), 0, 1)
   const getBackCardProgress = (index, selectedIndex, cardCount) => {
-    if (index === selectedIndex) return 1
     const sequenceIndex = index < selectedIndex ? index : index - 1
     const remainingCards = cardCount - 1
     const revealDuration = 0.48
     const stagger = remainingCards > 1 ? (1 - revealDuration) / (remainingCards - 1) : 0
-    return clamp((backRevealProgress - sequenceIndex * stagger) / revealDuration, 0, 1)
+    return clamp((siblingRevealProgress - sequenceIndex * stagger) / revealDuration, 0, 1)
   }
 
   useEffect(() => {
@@ -216,10 +224,13 @@ export default function ScrollBoardHome({ title }) {
                   const fadeStart = 0.1 + cardIndex * 0.04
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
                   const isReturningService = returningFromDetail && activeDetail?.kind === 'service'
-                  const cardReturnProgress = isReturningService
+                  const isSelectedReturningService = isReturningService && cardIndex === activeDetail.index
+                  const siblingReturnProgress = isReturningService
                     ? getBackCardProgress(cardIndex, activeDetail.index, localizedServices.length)
                     : fadeProgress
-                  const riseY = (1 - cardReturnProgress) * viewportHeight * 0.45
+                  const cardReturnProgress = isSelectedReturningService ? 1 : siblingReturnProgress
+                  const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : siblingReturnProgress
+                  const riseY = isSelectedReturningService ? 0 : (1 - cardReturnProgress) * viewportHeight * 0.45
 
                   return (
                     <button
@@ -232,7 +243,7 @@ export default function ScrollBoardHome({ title }) {
                       disabled={fadeProgress < 1 || mergeProgress > 0 || Boolean(activeDetail)}
                       onClick={(event) => openDetail('service', cardIndex, event)}
                       style={{
-                        opacity: cardReturnProgress,
+                        opacity: cardOpacity,
                         transform: `translate3d(0, ${riseY}px, 0)`,
                       }}
                     >
@@ -281,11 +292,16 @@ export default function ScrollBoardHome({ title }) {
                   {workCards.map((project, workIndex) => {
                     const scrollCardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
                     const isReturningWork = returningFromDetail && activeDetail?.kind === 'work'
-                    const cardProgress = isReturningWork
+                    const isSelectedReturningWork = isReturningWork && workIndex === activeDetail.index
+                    const siblingReturnProgress = isReturningWork
                       ? getBackCardProgress(workIndex, activeDetail.index, workCards.length)
                       : scrollCardProgress
-                    const workRise = isReturningWork
-                      ? (1 - cardProgress) * viewportHeight * 0.18
+                    const cardProgress = isSelectedReturningWork ? 1 : siblingReturnProgress
+                    const cardOpacity = isSelectedReturningWork ? selectedRestoreProgress : siblingReturnProgress
+                    const workRise = isSelectedReturningWork
+                      ? 0
+                      : isReturningWork
+                      ? (1 - siblingReturnProgress) * viewportHeight * 0.18
                       : (1 - scrollCardProgress) * viewportHeight * 0.18
 
                     return (
@@ -299,7 +315,7 @@ export default function ScrollBoardHome({ title }) {
                         disabled={cardProgress < 1 || workMergeProgress > 0 || aboutProgress > 0 || Boolean(activeDetail)}
                         onClick={(event) => openDetail('work', workIndex, event)}
                         style={{
-                          opacity: cardProgress,
+                          opacity: cardOpacity,
                           transform: `translate3d(0, ${workRise}px, 0) scale(${0.94 + cardProgress * 0.06})`,
                           borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - boxContactProgress)})`,
                         }}
@@ -353,7 +369,10 @@ export default function ScrollBoardHome({ title }) {
                 >
                   <div
                     className="serviceDetailImageFrame"
-                    style={detailExpanded ? detailTargetRect : activeDetail.initialRect}
+                    style={{
+                      ...(detailExpanded ? detailTargetRect : activeDetail.initialRect),
+                      opacity: returningFromDetail ? 1 - selectedRestoreProgress : 1,
+                    }}
                   >
                     {selectedImage && <img src={selectedImage} alt={selectedItem.title || selectedItem.name} />}
                   </div>
