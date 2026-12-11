@@ -295,7 +295,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
                   aria-hidden="true"
                   style={{
                     inset: 0,
-                    borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
+                    borderColor: `rgba(216, 183, 101, ${mergeProgress * 0.76})`,
                     transform: `translate3d(0, ${(1 - frameReturnProgress) * 18}px, 0) scaleY(${serviceFrameScaleY})`,
                     transformOrigin: 'top center',
                     opacity: returningFromDetail
@@ -346,7 +346,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
                         className="servicePlaceholder"
                         aria-hidden="true"
                         style={{
-                          borderColor: `rgba(255, 255, 255, ${1 - mergeProgress})`,
+                          borderColor: `rgba(216, 183, 101, ${1 - mergeProgress})`,
                           opacity: (1 - mergeProgress) * (1 - boxShrinkProgress) * (1 - aboutProgress),
                         }}
                       >
@@ -413,7 +413,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
                         style={{
                           opacity: cardOpacity,
                           transform: `translate3d(0, ${workRise}px, 0) scale(${0.94 + cardProgress * 0.06})`,
-                          borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - boxContactProgress)})`,
+                          borderColor: `rgba(216, 183, 101, ${cardProgress * (1 - boxContactProgress)})`,
                         }}
                       >
                         {project.image && <img className="serviceWorkImage" src={project.image} alt="" />}
