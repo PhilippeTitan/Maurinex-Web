@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { path: '/services', key: 'nav.services' },
   { path: '/work', key: 'nav.work' },
   { path: '/about', key: 'nav.about' },
-  { path: '/how', key: 'nav.how' },
   { path: '/contact', key: 'nav.contact' },
 ]
 
@@ -22,7 +21,6 @@ function pageTitle(path, t) {
     '/services': t('nav.services'),
     '/work': t('nav.work'),
     '/about': t('nav.about'),
-    '/how': t('nav.how'),
     '/contact': t('nav.contact'),
     '/legal/privacy': t('legal.privacy.title'),
     '/legal/terms': t('legal.terms.title'),
