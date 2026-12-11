@@ -97,9 +97,6 @@ export default function ScrollBoardHome({ title }) {
                   const fadeStart = 0.2 + cardIndex * 0.055
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.055, 0, 1)
                   const riseY = (1 - fadeProgress) * viewportHeight * 0.45
-                  const dropStart = 0.66 + cardIndex * 0.02
-                  const dropProgress = clamp((scrollProgress - dropStart) / 0.035, 0, 1)
-                  const dropY = dropProgress * (viewportHeight + 40)
 
                   return (
                     <div
@@ -122,8 +119,6 @@ export default function ScrollBoardHome({ title }) {
                         className="servicePlaceholder"
                         aria-hidden="true"
                         style={{
-                          opacity: 1 - dropProgress,
-                          transform: `translate3d(0, ${dropY}px, 0)`,
                           borderColor: `rgba(255, 255, 255, ${1 - mergeProgress})`,
                         }}
                       >
