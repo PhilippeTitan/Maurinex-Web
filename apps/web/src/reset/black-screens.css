@@ -100,6 +100,16 @@ button:focus-visible {
   left: clamp(20px, 4vw, 52px);
 }
 
+.blackScreenHomeRoute .blackScreenFooter {
+  position: fixed;
+  z-index: 10;
+  right: clamp(20px, 4vw, 52px);
+  bottom: clamp(20px, 4vw, 52px);
+  left: clamp(20px, 4vw, 52px);
+  padding-top: 0;
+  background: #000;
+}
+
 .blackScreenHomeRoute .blackScreenHomeMain {
   margin-top: calc(-1 * clamp(20px, 4vw, 52px));
 }
