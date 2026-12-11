@@ -83,13 +83,20 @@ export default function ScrollBoardHome({ title }) {
   useEffect(() => {
     if (!activeDetail) return undefined
     const originalBodyOverflow = document.body.style.overflow
+    const originalBodyPaddingRight = document.body.style.paddingRight
+    const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
     document.body.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) {
+      const currentPaddingRight = Number.parseFloat(getComputedStyle(document.body).paddingRight) || 0
+      document.body.style.paddingRight = `${currentPaddingRight + scrollbarWidth}px`
+    }
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') closeDetail()
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = originalBodyOverflow
+      document.body.style.paddingRight = originalBodyPaddingRight
       document.removeEventListener('keydown', handleKeyDown)
       window.clearTimeout(removeDetailTimerRef.current)
       window.cancelAnimationFrame(returnAnimationFrameRef.current)
