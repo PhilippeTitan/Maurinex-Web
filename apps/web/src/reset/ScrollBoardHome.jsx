@@ -49,10 +49,10 @@ export default function ScrollBoardHome({ title }) {
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.38) / 0.1, 0, 1)
   const boxShrinkProgress = clamp((scrollProgress - 0.51) / 0.1, 0, 1)
-  const workProgress = clamp((scrollProgress - 0.61) / 0.1, 0, 1)
-  const workMergeProgress = clamp((scrollProgress - 0.72) / 0.12, 0, 1)
+  const workProgress = clamp((scrollProgress - 0.61) / 0.08, 0, 1)
+  const workMergeProgress = clamp((scrollProgress - 0.79) / 0.1, 0, 1)
   const boxContactProgress = clamp((workMergeProgress - 0.65) / 0.35, 0, 1)
-  const aboutProgress = clamp((scrollProgress - 0.84) / 0.14, 0, 1)
+  const aboutProgress = clamp((scrollProgress - 0.89) / 0.1, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
