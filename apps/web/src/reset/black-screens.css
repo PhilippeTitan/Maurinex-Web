@@ -185,10 +185,12 @@ button:focus-visible {
 .blackScreenHeader::before,
 .blackScreenFooter::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   right: -52px;
   left: -52px;
   content: '';
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   pointer-events: none;
 }
 
@@ -196,6 +198,13 @@ button:focus-visible {
   top: -20px;
   bottom: -30px;
   background: linear-gradient(180deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+}
+
+.blackScreenHeader > * {
+  position: relative;
+  z-index: 1;
 }
 
 .blackScreenHeader .blackScreenHome {
@@ -339,6 +348,13 @@ button:focus-visible {
   top: -30px;
   bottom: -20px;
   background: linear-gradient(0deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
+}
+
+.blackScreenFooter > * {
+  position: relative;
+  z-index: 1;
 }
 
 .blackScreenHomeRoute .blackScreenHomeMain {
