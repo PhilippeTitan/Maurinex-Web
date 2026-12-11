@@ -818,6 +818,7 @@ button:focus-visible {
 
 .casePlaceholder {
   border-color: rgba(var(--mx-gold-rgb), 0.16);
+  background: transparent;
 }
 
 .servicePlaceholder {
