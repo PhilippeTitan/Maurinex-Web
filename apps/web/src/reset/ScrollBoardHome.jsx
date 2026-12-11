@@ -12,6 +12,13 @@ const HOME_STAGE_PROGRESS = {
   about: 0.89,
   contact: 1,
 }
+const HOME_STAGE_ENTRY_PROGRESS = {
+  home: 0,
+  services: 0.1,
+  work: 0.585,
+  about: 0.805,
+  contact: 0.915,
+}
 
 function scrollToHomeStage(chapter, stage, behavior = 'smooth') {
   const targetProgress = HOME_STAGE_PROGRESS[stage]
@@ -29,8 +36,15 @@ export default function ScrollBoardHome({ title, initialStage }) {
   const removeDetailTimerRef = useRef(0)
   const expandDetailTimerRef = useRef(0)
   const homeNavigationTimerRef = useRef(0)
+  const categoryNavigationTimerRef = useRef(0)
+  const categoryNavigationFrameRef = useRef(0)
+  const categoryNavigationActiveRef = useRef(false)
+  const scrollProgressRef = useRef(0)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [isCategoryNavigationActive, setIsCategoryNavigationActive] = useState(false)
+  const [isNavigationCurtainVisible, setIsNavigationCurtainVisible] = useState(false)
+  const [navigationStage, setNavigationStage] = useState(null)
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
   const [activeDetail, setActiveDetail] = useState(null)
@@ -118,16 +132,66 @@ export default function ScrollBoardHome({ title, initialStage }) {
       if (HOME_STAGE_PROGRESS[stage] === undefined || !chapterRef.current) return
 
       window.clearTimeout(homeNavigationTimerRef.current)
+      window.clearTimeout(categoryNavigationTimerRef.current)
+      window.cancelAnimationFrame(categoryNavigationFrameRef.current)
+
+      const beginCategoryNavigation = () => {
+        const startProgress = HOME_STAGE_ENTRY_PROGRESS[stage]
+        const endProgress = HOME_STAGE_PROGRESS[stage]
+        categoryNavigationActiveRef.current = true
+        setIsCategoryNavigationActive(true)
+        setNavigationStage(stage)
+        setIsNavigationCurtainVisible(true)
+
+        categoryNavigationTimerRef.current = window.setTimeout(() => {
+          const chapter = chapterRef.current
+          if (!chapter) {
+            categoryNavigationActiveRef.current = false
+            setIsCategoryNavigationActive(false)
+            setNavigationStage(null)
+            setIsNavigationCurtainVisible(false)
+            return
+          }
+
+          const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
+          const top = window.scrollY + chapter.getBoundingClientRect().top + range * endProgress
+          window.scrollTo({ top, behavior: 'auto' })
+          scrollProgressRef.current = startProgress
+          setScrollProgress(startProgress)
+          setIsNavigationCurtainVisible(false)
+
+          const animationStartedAt = performance.now()
+          const animationDuration = stage === 'home' ? 280 : 900
+          const animateEntry = (now) => {
+            const linearProgress = clamp((now - animationStartedAt) / animationDuration, 0, 1)
+            const easedProgress = 1 - (1 - linearProgress) ** 3
+            const progress = startProgress + (endProgress - startProgress) * easedProgress
+            scrollProgressRef.current = progress
+            setScrollProgress(progress)
+
+            if (linearProgress < 1) {
+              categoryNavigationFrameRef.current = window.requestAnimationFrame(animateEntry)
+              return
+            }
+
+            scrollProgressRef.current = endProgress
+            categoryNavigationActiveRef.current = false
+            setScrollProgress(endProgress)
+            setIsCategoryNavigationActive(false)
+            setNavigationStage(null)
+          }
+
+          categoryNavigationFrameRef.current = window.requestAnimationFrame(animateEntry)
+        }, 280)
+      }
+
       if (activeDetail) {
         const cardCount = activeDetail.kind === 'service' ? localizedServices.length : workCards.length
         closeDetail()
         const returnDuration = 900 + (cardCount - 1) * 200 + DETAIL_FRAME_RETURN_DURATION
-        homeNavigationTimerRef.current = window.setTimeout(
-          () => scrollToHomeStage(chapterRef.current, stage),
-          returnDuration + 50,
-        )
+        homeNavigationTimerRef.current = window.setTimeout(beginCategoryNavigation, returnDuration + 50)
       } else {
-        scrollToHomeStage(chapterRef.current, stage)
+        beginCategoryNavigation()
       }
     }
 
@@ -200,13 +264,16 @@ export default function ScrollBoardHome({ title, initialStage }) {
     let animationFrame = 0
 
     const update = () => {
+      if (categoryNavigationActiveRef.current) return
       cancelAnimationFrame(animationFrame)
       animationFrame = requestAnimationFrame(() => {
+        if (categoryNavigationActiveRef.current) return
         const chapter = chapterRef.current
         if (!chapter) return
 
         const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
         const progress = clamp(-chapter.getBoundingClientRect().top / range, 0, 1)
+        scrollProgressRef.current = progress
 
         setScrollProgress((previous) => Math.abs(previous - progress) < 0.0002 ? previous : progress)
       })
@@ -229,6 +296,12 @@ export default function ScrollBoardHome({ title, initialStage }) {
     }
   }, [])
 
+  useEffect(() => () => {
+    window.clearTimeout(homeNavigationTimerRef.current)
+    window.clearTimeout(categoryNavigationTimerRef.current)
+    window.cancelAnimationFrame(categoryNavigationFrameRef.current)
+  }, [])
+
   const homeFade = clamp(scrollProgress / 0.2, 0, 1)
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.365) / 0.07, 0, 1)
@@ -241,8 +314,8 @@ export default function ScrollBoardHome({ title, initialStage }) {
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
   const contactProgress = clamp((scrollProgress - 0.915) / 0.085, 0, 1)
   const serviceCheckpointReady = scrollProgress >= 0.323 && mergeProgress === 0
-  const isServiceCardsInteractive = serviceCheckpointReady && !activeDetail
-  const isWorkCardsInteractive = workProgress === 1 && workMergeProgress === 0 && aboutProgress === 0 && !activeDetail
+  const isServiceCardsInteractive = serviceCheckpointReady && !activeDetail && !isCategoryNavigationActive
+  const isWorkCardsInteractive = workProgress === 1 && workMergeProgress === 0 && aboutProgress === 0 && !activeDetail && !isCategoryNavigationActive
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
   const workShelfHeight = 40 + workMergeProgress * 16
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
@@ -270,7 +343,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
           <div
             className="blackScreenHomeHero"
             aria-labelledby="home-title"
-            style={{ opacity: 1 - homeFade }}
+            style={{ opacity: navigationStage === 'services' ? 0 : 1 - homeFade }}
           >
             <h1 id="home-title">{title}</h1>
           </div>
@@ -531,6 +604,10 @@ export default function ScrollBoardHome({ title, initialStage }) {
               )}
             </div>
           </div>
+          <div
+            className={`navTransitionCurtain${isNavigationCurtainVisible ? ' is-visible' : ''}`}
+            aria-hidden="true"
+          />
         </div>
       </section>
     </main>
