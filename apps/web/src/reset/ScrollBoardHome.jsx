@@ -198,7 +198,7 @@ export default function ScrollBoardHome({ title }) {
                       aria-label={service.title}
                       aria-expanded={activeDetail?.kind === 'service' && activeDetail.index === cardIndex}
                       aria-controls={activeDetail ? 'service-card-detail' : undefined}
-                      disabled={fadeProgress < 1 || Boolean(activeDetail)}
+                      disabled={fadeProgress < 1 || mergeProgress > 0 || Boolean(activeDetail)}
                       onClick={(event) => openDetail('service', cardIndex, event)}
                       style={{
                         opacity: fadeProgress,
@@ -254,7 +254,7 @@ export default function ScrollBoardHome({ title }) {
                         aria-label={project.name}
                         aria-expanded={activeDetail?.kind === 'work' && activeDetail.index === workIndex}
                         aria-controls={activeDetail ? 'service-card-detail' : undefined}
-                        disabled={cardProgress < 1 || Boolean(activeDetail)}
+                        disabled={cardProgress < 1 || workMergeProgress > 0 || aboutProgress > 0 || Boolean(activeDetail)}
                         onClick={(event) => openDetail('work', workIndex, event)}
                         style={{
                           opacity: cardProgress,
@@ -293,9 +293,10 @@ export default function ScrollBoardHome({ title }) {
                 </div>
               </section>
               <div
-                className="serviceContactStage"
+                className={`serviceContactStage${contactProgress === 1 ? ' is-interactive' : ''}`}
                 style={{ opacity: contactProgress }}
-                aria-hidden={contactProgress === 0}
+                aria-hidden={contactProgress < 1}
+                inert={contactProgress < 1}
               >
                 <ContactPanel />
               </div>

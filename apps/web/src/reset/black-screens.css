@@ -523,6 +523,9 @@ button:focus-visible {
   pointer-events: none;
 }
 
+.serviceContactStage .scrollContactPanel { pointer-events: none; }
+.serviceContactStage.is-interactive .scrollContactPanel { pointer-events: auto; }
+
 .serviceContactStage .scrollContactPanel {
   display: grid;
   width: 100%;
