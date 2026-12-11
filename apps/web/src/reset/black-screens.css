@@ -176,8 +176,7 @@ button:focus-visible {
   gap: 24px;
   position: relative;
   z-index: 10;
-  background: linear-gradient(180deg, rgba(var(--mx-black-rgb), 0.96), rgba(var(--mx-black-rgb), 0.78));
-  backdrop-filter: blur(12px);
+  background: transparent;
 }
 
 .blackScreenHeader .blackScreenHome {
@@ -310,8 +309,7 @@ button:focus-visible {
   bottom: clamp(20px, 4vw, 52px);
   left: clamp(20px, 4vw, 52px);
   padding-top: 0;
-  background: linear-gradient(0deg, rgba(var(--mx-black-rgb), 0.98), rgba(var(--mx-black-rgb), 0.76));
-  backdrop-filter: blur(12px);
+  background: transparent;
 }
 
 .blackScreenHomeRoute .blackScreenHomeMain {
