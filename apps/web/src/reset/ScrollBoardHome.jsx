@@ -50,11 +50,13 @@ export default function ScrollBoardHome({ title }) {
   const mergeProgress = clamp((scrollProgress - 0.38) / 0.1, 0, 1)
   const boxShrinkProgress = clamp((scrollProgress - 0.51) / 0.1, 0, 1)
   const workProgress = clamp((scrollProgress - 0.61) / 0.1, 0, 1)
-  const workMergeProgress = clamp((scrollProgress - 0.72) / 0.08, 0, 1)
-  const aboutProgress = clamp((scrollProgress - 0.8) / 0.16, 0, 1)
+  const workMergeProgress = clamp((scrollProgress - 0.72) / 0.12, 0, 1)
+  const boxContactProgress = clamp((workMergeProgress - 0.65) / 0.35, 0, 1)
+  const aboutProgress = clamp((scrollProgress - 0.84) / 0.14, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
-  const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.55
+  const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
+  const workShelfHeight = 40 + workMergeProgress * 16
   const isMobile = viewportWidth <= 700
   const initialGap = isMobile ? 12 : clamp(viewportWidth * 0.02, 12, 24)
   const cardGap = initialGap * (1 - mergeProgress)
@@ -96,7 +98,7 @@ export default function ScrollBoardHome({ title }) {
                     borderColor: `rgba(255, 255, 255, ${mergeProgress * 0.76})`,
                     transform: `scaleY(${serviceFrameScaleY})`,
                     transformOrigin: 'top center',
-                    opacity: 1 - aboutProgress,
+                    opacity: (1 - boxContactProgress) * (1 - aboutProgress),
                   }}
                 />
                 {cards.map((cardIndex) => {
@@ -140,16 +142,16 @@ export default function ScrollBoardHome({ title }) {
                 className="serviceWorkShelf"
                 aria-labelledby="service-work-title"
                 style={{
-                  opacity: workProgress * (1 - aboutProgress) * (1 - workMergeProgress),
-                  transform: `translate(-50%, ${-100 * workMergeProgress}%)`,
+                  opacity: workProgress * (1 - aboutProgress),
+                  height: `${workShelfHeight}%`,
                 }}
               >
-                <h3 id="service-work-title">WORK</h3>
+                <h3 id="service-work-title" style={{ opacity: 1 - workMergeProgress }}>WORK</h3>
                 <div className="serviceWorkShelfBoard">
                   <div
                     className="serviceWorkMergeFrame"
                     aria-hidden="true"
-                    style={{ borderColor: `rgba(255, 255, 255, ${workMergeProgress * 0.76})` }}
+                    style={{ borderColor: `rgba(255, 255, 255, ${(1 - boxContactProgress) * 0.76})` }}
                   />
                   <div
                     className="serviceWorkShelfCards"
@@ -166,7 +168,7 @@ export default function ScrollBoardHome({ title }) {
                         style={{
                           opacity: cardProgress,
                           transform: `scale(${0.94 + cardProgress * 0.06})`,
-                          borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - workMergeProgress)})`,
+                          borderColor: `rgba(255, 255, 255, ${cardProgress * (1 - boxContactProgress)})`,
                         }}
                       />
                     )
@@ -174,6 +176,11 @@ export default function ScrollBoardHome({ title }) {
                   </div>
                 </div>
               </div>
+              <div
+                className="serviceMergedFrame"
+                aria-hidden="true"
+                style={{ opacity: boxContactProgress * (1 - aboutProgress) }}
+              />
               <section
                 className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}`}
                 aria-labelledby="about-transition-title"
