@@ -6,7 +6,6 @@
   --mx-petrol: #123b3b;
   --mx-petrol-rgb: 18, 59, 59;
   --mx-petrol-light: #1b5552;
-  --mx-atmosphere-alpha: 0.16;
   --mx-brand-gold: #d6b45c;
   --mx-gold: #d6b45c;
   --mx-gold-bright: #e6c975;
@@ -21,6 +20,8 @@
   --mx-muted: #aeb7b1;
   --mx-overlay-rgb: 9, 10, 12;
   --mx-shadow-rgb: 0, 0, 0;
+  --mx-background-image: url('/assets/img/backgrounds/maurinex-background-dark.webp');
+  --mx-background-wash: rgba(9, 10, 12, 0.2);
   color-scheme: dark;
   background: var(--mx-black);
   color: var(--mx-cream);
@@ -37,7 +38,6 @@
   --mx-petrol: #174b49;
   --mx-petrol-rgb: 23, 75, 73;
   --mx-petrol-light: #e6e1d4;
-  --mx-atmosphere-alpha: 0.07;
   --mx-brand-gold: #d6b45c;
   --mx-gold: #a98232;
   --mx-gold-bright: #866722;
@@ -52,6 +52,8 @@
   --mx-muted: #65716c;
   --mx-overlay-rgb: 23, 42, 40;
   --mx-shadow-rgb: 23, 42, 40;
+  --mx-background-image: url('/assets/img/backgrounds/maurinex-background-light.webp');
+  --mx-background-wash: rgba(243, 241, 234, 0.12);
   color-scheme: light;
 }
 
@@ -116,13 +118,28 @@ button:focus-visible {
 }
 
 .blackScreen {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100vh;
   min-height: 100svh;
   flex-direction: column;
   padding: clamp(20px, 4vw, 52px);
-  background: radial-gradient(ellipse at 50% 0%, rgba(var(--mx-petrol-rgb), var(--mx-atmosphere-alpha)), transparent 42%), var(--mx-black);
+  background: var(--mx-black);
   color: var(--mx-cream);
+}
+
+.blackScreen::before {
+  position: fixed;
+  z-index: -1;
+  inset: -8px;
+  background-image: linear-gradient(var(--mx-background-wash), var(--mx-background-wash)), var(--mx-background-image);
+  background-position: center;
+  background-size: cover;
+  content: '';
+  filter: blur(5px);
+  pointer-events: none;
+  transform: scale(1.015);
 }
 
 .blackScreenSkip {
@@ -403,7 +420,7 @@ button:focus-visible {
   padding-block: var(--home-top-clearance, 0px) var(--home-bottom-clearance, 0px);
   overflow: hidden;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, rgba(var(--mx-petrol-rgb), var(--mx-atmosphere-alpha)), transparent 64%), var(--mx-black);
+  background: transparent;
 }
 
 .serviceBoard {
