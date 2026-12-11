@@ -129,7 +129,11 @@ export default function ScrollBoardHome({ title }) {
     const remainingCards = cardCount - 1
     const revealDuration = 0.48
     const stagger = remainingCards > 1 ? (1 - revealDuration) / (remainingCards - 1) : 0
-    return clamp((siblingRevealProgress - sequenceIndex * stagger) / revealDuration, 0, 1)
+    const localProgress = clamp((siblingRevealProgress - sequenceIndex * stagger) / revealDuration, 0, 1)
+    return {
+      card: clamp(localProgress / 0.78, 0, 1),
+      title: clamp((localProgress - 0.78) / 0.22, 0, 1),
+    }
   }
 
   useEffect(() => {
@@ -241,11 +245,14 @@ export default function ScrollBoardHome({ title }) {
                   const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
                   const isReturningService = returningFromDetail && activeDetail?.kind === 'service'
                   const isSelectedReturningService = isReturningService && cardIndex === activeDetail.index
-                  const siblingReturnProgress = isReturningService
+                  const siblingReturn = isReturningService && !isSelectedReturningService
                     ? getBackCardProgress(cardIndex, activeDetail.index, localizedServices.length)
-                    : fadeProgress
-                  const cardReturnProgress = isSelectedReturningService ? 1 : siblingReturnProgress
-                  const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : siblingReturnProgress
+                    : { card: fadeProgress, title: fadeProgress }
+                  const cardReturnProgress = isSelectedReturningService ? 1 : siblingReturn.card
+                  const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : siblingReturn.card
+                  const titleOpacity = isReturningService
+                    ? isSelectedReturningService ? selectedRestoreProgress : siblingReturn.title
+                    : clamp((scrollProgress - fadeStart - 0.05) / 0.025, 0, 1)
                   const riseY = isSelectedReturningService ? 0 : (1 - cardReturnProgress) * viewportHeight * 0.45
 
                   return (
@@ -283,7 +290,7 @@ export default function ScrollBoardHome({ title }) {
                           <img src={service.image} alt="" />
                         </span>
                         <span className="servicePlaceholderBody">
-                          <span className="servicePlaceholderTitle">{service.title}</span>
+                          <span className="servicePlaceholderTitle" style={{ opacity: titleOpacity }}>{service.title}</span>
                         </span>
                       </div>
                     </button>
@@ -306,18 +313,25 @@ export default function ScrollBoardHome({ title }) {
                     style={{ gap: `${(isMobile ? 12 : 24) * (1 - workMergeProgress)}px` }}
                   >
                   {workCards.map((project, workIndex) => {
-                    const scrollCardProgress = clamp((workProgress - workIndex * 0.18) / 0.64, 0, 1)
+                    const workRevealDuration = 0.56
+                    const scrollCardProgress = clamp((workProgress - workIndex * 0.18) / workRevealDuration, 0, 1)
                     const isReturningWork = returningFromDetail && activeDetail?.kind === 'work'
                     const isSelectedReturningWork = isReturningWork && workIndex === activeDetail.index
                     const siblingReturnProgress = isReturningWork
                       ? getBackCardProgress(workIndex, activeDetail.index, workCards.length)
-                      : scrollCardProgress
-                    const cardProgress = isSelectedReturningWork ? 1 : siblingReturnProgress
-                    const cardOpacity = isSelectedReturningWork ? selectedRestoreProgress : siblingReturnProgress
+                      : {
+                          card: scrollCardProgress,
+                          title: clamp((workProgress - workIndex * 0.18 - workRevealDuration) / 0.08, 0, 1),
+                        }
+                    const cardProgress = isSelectedReturningWork ? 1 : siblingReturnProgress.card
+                    const cardOpacity = isSelectedReturningWork ? selectedRestoreProgress : siblingReturnProgress.card
+                    const workTitleOpacity = isSelectedReturningWork
+                      ? selectedRestoreProgress
+                      : siblingReturnProgress.title
                     const workRise = isSelectedReturningWork
                       ? 0
                       : isReturningWork
-                      ? (1 - siblingReturnProgress) * viewportHeight * 0.18
+                      ? (1 - siblingReturnProgress.card) * viewportHeight * 0.18
                       : (1 - scrollCardProgress) * viewportHeight * 0.18
 
                     return (
@@ -337,7 +351,7 @@ export default function ScrollBoardHome({ title }) {
                         }}
                       >
                         {project.image && <img className="serviceWorkImage" src={project.image} alt="" />}
-                        <span className="serviceWorkLabel">{project.name}</span>
+                        <span className="serviceWorkLabel" style={{ opacity: workTitleOpacity }}>{project.name}</span>
                       </button>
                     )
                   })}
