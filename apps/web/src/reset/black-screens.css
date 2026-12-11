@@ -351,11 +351,15 @@ button:focus-visible {
     height 0.78s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.serviceDetailImageFrame img {
+.serviceDetailImageContent {
+  position: absolute;
   display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  transition: left 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    top 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.78s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .serviceDetailInfo {

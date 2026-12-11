@@ -32,6 +32,8 @@ export default function ScrollBoardHome({ title }) {
     setBackRevealProgress(0)
     const viewportRect = trackViewportRef.current.getBoundingClientRect()
     const cardRect = event.currentTarget.getBoundingClientRect()
+    const imageElement = event.currentTarget.querySelector('img')
+    const imageRect = imageElement?.getBoundingClientRect() || cardRect
     setActiveDetail({
       kind,
       index,
@@ -41,6 +43,12 @@ export default function ScrollBoardHome({ title }) {
         top: cardRect.top - viewportRect.top,
         width: cardRect.width,
         height: cardRect.height,
+      },
+      initialImageRect: {
+        left: imageRect.left - cardRect.left,
+        top: imageRect.top - cardRect.top,
+        width: imageRect.width,
+        height: imageRect.height,
       },
     })
     setDetailExpanded(false)
@@ -374,7 +382,16 @@ export default function ScrollBoardHome({ title }) {
                       opacity: returningFromDetail ? 1 - selectedRestoreProgress : 1,
                     }}
                   >
-                    {selectedImage && <img src={selectedImage} alt={selectedItem.title || selectedItem.name} />}
+                    {selectedImage && (
+                      <img
+                        className="serviceDetailImageContent"
+                        src={selectedImage}
+                        alt={selectedItem.title || selectedItem.name}
+                        style={detailExpanded
+                          ? { left: 0, top: 0, width: '100%', height: '100%' }
+                          : activeDetail.initialImageRect}
+                      />
+                    )}
                   </div>
                   <section className="serviceDetailInfo" aria-label={activeDetail.kind === 'service' ? t('nav.services') : t('nav.work')}>
                     <button
