@@ -245,7 +245,12 @@ button:focus-visible {
   flex-direction: column;
   gap: 12px;
   transform: translateX(-50%);
+  pointer-events: none;
 }
+
+.serviceWorkShelf.is-interactive { pointer-events: auto; }
+.serviceWorkShelf:not(.is-interactive) .serviceWorkCard { pointer-events: none; }
+.serviceWorkShelf.is-interactive .serviceWorkCard { pointer-events: auto; }
 
 .serviceWorkShelf h3 {
   margin: 0;
