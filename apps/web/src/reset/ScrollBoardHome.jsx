@@ -193,7 +193,7 @@ export default function ScrollBoardHome({ title }) {
               <section
                 className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}`}
                 aria-labelledby="about-transition-title"
-                style={{ opacity: aboutProgress * (1 - contactProgress) }}
+                style={{ opacity: aboutProgress }}
               >
                 <div
                   className="aboutTransitionImage"
@@ -203,7 +203,7 @@ export default function ScrollBoardHome({ title }) {
                     height: isMobile ? `${36 * aboutImageProgress}%` : undefined,
                   }}
                 />
-                <div className="aboutTransitionText" style={{ opacity: aboutTextProgress }}>
+                <div className="aboutTransitionText" style={{ opacity: aboutTextProgress * (1 - contactProgress) }}>
                   <p className="aboutTransitionKicker">{t('nav.about')}</p>
                   <h3 id="about-transition-title">Melchisedek Philippe Maurice</h3>
                   <p>{t('about.bio.lead')}</p>
