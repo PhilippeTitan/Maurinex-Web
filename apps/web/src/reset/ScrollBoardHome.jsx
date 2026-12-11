@@ -4,7 +4,7 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-const SNAP_POINTS = [0, 0.345, 0.685, 0.905, 0.992]
+const SNAP_POINTS = [0.345, 0.685, 0.905, 0.992]
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
