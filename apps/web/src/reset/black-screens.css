@@ -22,6 +22,8 @@
   --mx-shadow-rgb: 0, 0, 0;
   --mx-background-image: url('/assets/img/backgrounds/maurinex-background-dark.webp');
   --mx-background-wash: rgba(9, 10, 12, 0.2);
+  --mx-chrome-fade-rgb: 9, 10, 12;
+  --mx-chrome-fade-alpha: 0.58;
   color-scheme: dark;
   background: var(--mx-black);
   color: var(--mx-cream);
@@ -54,6 +56,8 @@
   --mx-shadow-rgb: 23, 42, 40;
   --mx-background-image: url('/assets/img/backgrounds/maurinex-background-light.webp');
   --mx-background-wash: rgba(243, 241, 234, 0.12);
+  --mx-chrome-fade-rgb: 23, 42, 40;
+  --mx-chrome-fade-alpha: 0.12;
   color-scheme: light;
 }
 
@@ -137,9 +141,7 @@ button:focus-visible {
   background-position: center;
   background-size: cover;
   content: '';
-  filter: blur(5px);
   pointer-events: none;
-  transform: scale(1.015);
 }
 
 .blackScreenSkip {
@@ -169,6 +171,7 @@ button:focus-visible {
 }
 
 .blackScreenHeader {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -177,6 +180,22 @@ button:focus-visible {
   position: relative;
   z-index: 10;
   background: transparent;
+}
+
+.blackScreenHeader::before,
+.blackScreenFooter::before {
+  position: absolute;
+  z-index: -1;
+  right: -52px;
+  left: -52px;
+  content: '';
+  pointer-events: none;
+}
+
+.blackScreenHeader::before {
+  top: -20px;
+  bottom: -30px;
+  background: linear-gradient(180deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
 }
 
 .blackScreenHeader .blackScreenHome {
@@ -310,6 +329,16 @@ button:focus-visible {
   left: clamp(20px, 4vw, 52px);
   padding-top: 0;
   background: transparent;
+}
+
+.blackScreenFooter {
+  position: relative;
+}
+
+.blackScreenFooter::before {
+  top: -30px;
+  bottom: -20px;
+  background: linear-gradient(0deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
 }
 
 .blackScreenHomeRoute .blackScreenHomeMain {
