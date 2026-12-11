@@ -4,11 +4,11 @@ import ScrollBoardHome from './ScrollBoardHome.jsx'
 import ContactPanel from './ContactPanel.jsx'
 
 const NAV_ITEMS = [
-  { path: '/', key: 'nav.home' },
-  { path: '/services', key: 'nav.services' },
-  { path: '/work', key: 'nav.work' },
-  { path: '/about', key: 'nav.about' },
-  { path: '/contact', key: 'nav.contact' },
+  { path: '/', stage: 'home', key: 'nav.home' },
+  { path: '/services', stage: 'services', key: 'nav.services' },
+  { path: '/work', stage: 'work', key: 'nav.work' },
+  { path: '/about', stage: 'about', key: 'nav.about' },
+  { path: '/contact', stage: 'contact', key: 'nav.contact' },
 ]
 
 function normalizePath(path) {
@@ -75,8 +75,15 @@ export default function BlackScreensApp() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.path}
-              href={item.path}
+              href={path === '/' ? `#${item.stage}` : item.path}
               aria-current={path === item.path ? 'page' : undefined}
+              onClick={(event) => {
+                if (path !== '/') return
+                event.preventDefault()
+                window.dispatchEvent(new CustomEvent('maurinex:home-navigate', {
+                  detail: { stage: item.stage },
+                }))
+              }}
             >
               {t(item.key)}
             </a>

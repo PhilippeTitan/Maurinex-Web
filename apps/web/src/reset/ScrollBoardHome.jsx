@@ -5,6 +5,13 @@ import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const DETAIL_FRAME_RETURN_DURATION = 600
+const HOME_STAGE_PROGRESS = {
+  home: 0,
+  services: 0.325,
+  work: 0.67,
+  about: 0.89,
+  contact: 1,
+}
 
 export default function ScrollBoardHome({ title }) {
   const t = useT()
@@ -13,6 +20,7 @@ export default function ScrollBoardHome({ title }) {
   const backButtonRef = useRef(null)
   const removeDetailTimerRef = useRef(0)
   const expandDetailTimerRef = useRef(0)
+  const homeNavigationTimerRef = useRef(0)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [viewportHeight, setViewportHeight] = useState(0)
@@ -87,6 +95,33 @@ export default function ScrollBoardHome({ title }) {
       window.requestAnimationFrame(() => trigger?.focus())
     }, returnDuration)
   }
+
+  useEffect(() => {
+    const handleHomeNavigation = (event) => {
+      const targetProgress = HOME_STAGE_PROGRESS[event.detail?.stage]
+      const chapter = chapterRef.current
+      if (targetProgress === undefined || !chapter) return
+
+      const navigate = () => {
+        const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
+        const top = window.scrollY + chapter.getBoundingClientRect().top + range * targetProgress
+        window.scrollTo({ top, behavior: 'smooth' })
+      }
+
+      window.clearTimeout(homeNavigationTimerRef.current)
+      if (activeDetail) {
+        const cardCount = activeDetail.kind === 'service' ? localizedServices.length : workCards.length
+        closeDetail()
+        const returnDuration = 900 + (cardCount - 1) * 200 + DETAIL_FRAME_RETURN_DURATION
+        homeNavigationTimerRef.current = window.setTimeout(navigate, returnDuration + 50)
+      } else {
+        navigate()
+      }
+    }
+
+    window.addEventListener('maurinex:home-navigate', handleHomeNavigation)
+    return () => window.removeEventListener('maurinex:home-navigate', handleHomeNavigation)
+  }, [activeDetail])
 
   useEffect(() => {
     if (!activeDetail) return undefined
