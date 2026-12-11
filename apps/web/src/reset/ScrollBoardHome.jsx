@@ -179,7 +179,7 @@ export default function ScrollBoardHome({ title }) {
   const aboutProgress = clamp((scrollProgress - 0.805) / 0.07, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
-  const contactProgress = clamp((scrollProgress - 0.915) / 0.07, 0, 1)
+  const contactProgress = clamp((scrollProgress - 0.915) / 0.085, 0, 1)
   const serviceCheckpointReady = scrollProgress >= 0.325 && mergeProgress === 0
   const isWorkCardsInteractive = workProgress === 1 && workMergeProgress === 0 && aboutProgress === 0 && !activeDetail
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05

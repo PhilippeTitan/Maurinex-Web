@@ -103,6 +103,7 @@ button:focus-visible {
 .blackScreenHomeRoute {
   --home-top-clearance: clamp(36px, calc(4vw + 18px), 70px);
   --home-bottom-clearance: clamp(54px, calc(4vw + 34px), 86px);
+  padding-bottom: 0;
 }
 
 .blackScreenHomeRoute .blackScreenFooter {
