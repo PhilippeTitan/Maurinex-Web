@@ -142,6 +142,11 @@ button:focus-visible {
   background-size: cover;
   content: '';
   pointer-events: none;
+  transition: filter 420ms ease;
+}
+
+.blackScreenHomeRoute:has(.serviceScrollChapter.is-background-blurred)::before {
+  filter: blur(4px);
 }
 
 .blackScreenSkip {

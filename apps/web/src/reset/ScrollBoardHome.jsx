@@ -263,7 +263,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
       <section
         ref={chapterRef}
-        className="serviceScrollChapter"
+        className={`serviceScrollChapter${scrollProgress > 0.2 ? ' is-background-blurred' : ''}`}
         aria-labelledby="service-board-title"
       >
         <div className="serviceScrollSticky">
