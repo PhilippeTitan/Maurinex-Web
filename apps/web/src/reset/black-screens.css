@@ -1143,8 +1143,13 @@ button:focus-visible {
 
 .servicePlaceholderMedia::after {
   position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(transparent, rgba(var(--mx-overlay-rgb), 0.82));
+  inset: 42% 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--mx-overlay-rgb), 0) 0%,
+    rgba(var(--mx-overlay-rgb), 0.18) 34%,
+    rgba(var(--mx-overlay-rgb), 0.92) 100%
+  );
   content: '';
   pointer-events: none;
 }
@@ -1169,10 +1174,13 @@ button:focus-visible {
 
 .servicePlaceholderTitle {
   display: block;
-  padding: clamp(10px, 1.3vw, 16px);
-  font-size: clamp(12px, 1.3vw, 16px);
+  width: 100%;
+  padding: clamp(14px, 1.8vw, 20px);
+  font-size: clamp(15px, 1.45vw, 18px);
+  font-weight: 600;
   color: #f0eee8;
-  line-height: 1.25;
+  line-height: 1.2;
+  text-shadow: 0 1px 12px rgba(var(--mx-overlay-rgb), 0.5);
 }
 
 .blackScreenFooter {
