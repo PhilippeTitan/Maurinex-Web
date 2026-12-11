@@ -250,7 +250,7 @@ export default function ScrollBoardHome({ title }) {
                   return (
                     <button
                       type="button"
-                      className="serviceCardSlot"
+                      className={`serviceCardSlot${activeDetail?.kind === 'service' && activeDetail.index === cardIndex ? ' is-selected-detail' : ''}`}
                       key={cardIndex}
                       aria-label={service.title}
                       aria-expanded={activeDetail?.kind === 'service' && activeDetail.index === cardIndex}
@@ -322,7 +322,7 @@ export default function ScrollBoardHome({ title }) {
                     return (
                       <button
                         type="button"
-                        className="serviceWorkCard"
+                        className={`serviceWorkCard${activeDetail?.kind === 'work' && activeDetail.index === workIndex ? ' is-selected-detail' : ''}`}
                         key={workIndex}
                         aria-label={project.name}
                         aria-expanded={activeDetail?.kind === 'work' && activeDetail.index === workIndex}

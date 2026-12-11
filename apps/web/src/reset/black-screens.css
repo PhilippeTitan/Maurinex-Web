@@ -311,15 +311,52 @@ button:focus-visible {
   font-size: 14px;
 }
 
-.serviceCardTrackViewport.is-detail-open > .serviceCardTrack,
 .serviceCardTrackViewport.is-detail-open > .serviceCardTrackFrame,
-.serviceCardTrackViewport.is-detail-open > .serviceWorkShelf,
 .serviceCardTrackViewport.is-detail-open > .serviceMergedFrame,
 .serviceCardTrackViewport.is-detail-open > .aboutTransitionStage,
 .serviceCardTrackViewport.is-detail-open > .serviceContactStage {
   opacity: 0 !important;
   pointer-events: none;
   transition: opacity 0.36s ease;
+}
+
+.serviceCardTrackViewport.is-detail-open > .serviceCardTrack {
+  opacity: 1 !important;
+  pointer-events: none;
+  transition: none !important;
+}
+
+.serviceCardTrackViewport.is-detail-open .serviceCardSlot {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
+}
+
+.serviceCardTrackViewport.is-detail-open .serviceCardSlot.is-selected-detail {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.serviceCardTrackViewport.is-detail-open > .serviceWorkShelf {
+  opacity: 1 !important;
+  pointer-events: none;
+  transition: none !important;
+}
+
+.serviceCardTrackViewport.is-detail-open .serviceWorkShelf h3 {
+  opacity: 0 !important;
+  transition: opacity 0.36s ease;
+}
+
+.serviceCardTrackViewport.is-detail-open .serviceWorkCard {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
+}
+
+.serviceCardTrackViewport.is-detail-open .serviceWorkCard.is-selected-detail {
+  opacity: 0 !important;
+  transition: none !important;
 }
 
 .serviceCardTrackViewport.is-detail-returning > .serviceCardTrack,
