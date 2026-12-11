@@ -22,8 +22,6 @@
   --mx-shadow-rgb: 0, 0, 0;
   --mx-background-image: url('/assets/img/backgrounds/maurinex-background-dark.webp');
   --mx-background-wash: rgba(9, 10, 12, 0.2);
-  --mx-chrome-fade-rgb: 9, 10, 12;
-  --mx-chrome-fade-alpha: 0.58;
   color-scheme: dark;
   background: var(--mx-black);
   color: var(--mx-cream);
@@ -56,8 +54,6 @@
   --mx-shadow-rgb: 23, 42, 40;
   --mx-background-image: url('/assets/img/backgrounds/maurinex-background-light.webp');
   --mx-background-wash: rgba(243, 241, 234, 0.12);
-  --mx-chrome-fade-rgb: 23, 42, 40;
-  --mx-chrome-fade-alpha: 0.12;
   color-scheme: light;
 }
 
@@ -194,15 +190,15 @@ button:focus-visible {
   right: -52px;
   left: -52px;
   content: '';
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   pointer-events: none;
 }
 
 .blackScreenHeader::before {
   top: -20px;
   bottom: -30px;
-  background: linear-gradient(180deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
+  background: transparent;
   mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
 }
@@ -336,7 +332,7 @@ button:focus-visible {
   bottom: auto;
   left: 0;
   height: clamp(190px, 30vh, 300px);
-  background: linear-gradient(180deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
+  background: transparent;
   mask-image: linear-gradient(180deg, #000 0%, #000 28%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 28%, transparent 100%);
 }
@@ -364,7 +360,7 @@ button:focus-visible {
   bottom: 0;
   left: 0;
   height: clamp(150px, 24vh, 250px);
-  background: linear-gradient(0deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
+  background: transparent;
   mask-image: linear-gradient(0deg, #000 0%, #000 28%, transparent 100%);
   -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 28%, transparent 100%);
 }
@@ -376,7 +372,7 @@ button:focus-visible {
 .blackScreenFooter::before {
   top: -30px;
   bottom: -20px;
-  background: linear-gradient(0deg, rgba(var(--mx-chrome-fade-rgb), var(--mx-chrome-fade-alpha)), transparent 100%);
+  background: transparent;
   mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
   -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
 }
