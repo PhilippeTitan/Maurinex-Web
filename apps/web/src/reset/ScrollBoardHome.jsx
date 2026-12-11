@@ -4,7 +4,10 @@ import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+const smoothStep = (value) => value * value * (3 - 2 * value)
 const DETAIL_FRAME_RETURN_DURATION = 600
+const SERVICE_CARD_REVEAL_DURATION = 0.06
+const SERVICE_CARD_REVEAL_STAGGER = 0.04
 const HOME_STAGE_PROGRESS = {
   home: 0,
   services: 0.325,
@@ -161,10 +164,10 @@ export default function ScrollBoardHome({ title, initialStage }) {
           setIsNavigationCurtainVisible(false)
 
           const animationStartedAt = performance.now()
-          const animationDuration = stage === 'home' ? 280 : 900
+          const animationDuration = stage === 'home' ? 280 : stage === 'services' ? 1400 : 900
           const animateEntry = (now) => {
             const linearProgress = clamp((now - animationStartedAt) / animationDuration, 0, 1)
-            const easedProgress = 1 - (1 - linearProgress) ** 3
+            const easedProgress = smoothStep(linearProgress)
             const progress = startProgress + (endProgress - startProgress) * easedProgress
             scrollProgressRef.current = progress
             setScrollProgress(progress)
@@ -378,18 +381,20 @@ export default function ScrollBoardHome({ title, initialStage }) {
                   }}
                 />
                 {localizedServices.map((service, cardIndex) => {
-                  const fadeStart = 0.1 + cardIndex * 0.04
-                  const fadeProgress = clamp((scrollProgress - fadeStart) / 0.05, 0, 1)
+                  const fadeStart = 0.09 + cardIndex * SERVICE_CARD_REVEAL_STAGGER
+                  const fadeProgress = clamp((scrollProgress - fadeStart) / SERVICE_CARD_REVEAL_DURATION, 0, 1)
                   const isReturningService = returningFromDetail && activeDetail?.kind === 'service'
                   const isSelectedReturningService = isReturningService && cardIndex === activeDetail.index
                   const siblingReturn = isReturningService && !isSelectedReturningService
                     ? getBackCardProgress(cardIndex, activeDetail.index, localizedServices.length)
                     : { card: fadeProgress, title: fadeProgress }
-                  const cardReturnProgress = isSelectedReturningService ? 1 : siblingReturn.card
-                  const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : siblingReturn.card
+                  const cardReturnProgress = isSelectedReturningService
+                    ? 1
+                    : isReturningService ? siblingReturn.card : smoothStep(fadeProgress)
+                  const cardOpacity = isSelectedReturningService ? selectedRestoreProgress : cardReturnProgress
                   const titleOpacity = isReturningService
                     ? isSelectedReturningService ? selectedRestoreProgress : siblingReturn.title
-                    : clamp((scrollProgress - fadeStart - 0.05) / 0.01, 0, 1)
+                    : smoothStep(clamp((scrollProgress - fadeStart - SERVICE_CARD_REVEAL_DURATION) / 0.012, 0, 1))
                   const riseY = isSelectedReturningService ? 0 : (1 - cardReturnProgress) * viewportHeight * 0.45
 
                   return (
