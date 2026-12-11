@@ -339,7 +339,7 @@ button:focus-visible {
   font-size: 14px;
 }
 
-.serviceCardTrackViewport.is-detail-open > .serviceCardTrackFrame,
+.serviceCardTrackViewport.is-detail-open .serviceCardTrackFrame,
 .serviceCardTrackViewport.is-detail-open > .serviceMergedFrame,
 .serviceCardTrackViewport.is-detail-open > .aboutTransitionStage,
 .serviceCardTrackViewport.is-detail-open > .serviceContactStage {
