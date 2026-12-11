@@ -208,7 +208,7 @@ export default function ScrollBoardHome({ title, initialStage }) {
         const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
         const progress = clamp(-chapter.getBoundingClientRect().top / range, 0, 1)
 
-        setScrollProgress((previous) => Math.abs(previous - progress) < 0.002 ? previous : progress)
+        setScrollProgress((previous) => Math.abs(previous - progress) < 0.0002 ? previous : progress)
       })
     }
 
@@ -240,7 +240,8 @@ export default function ScrollBoardHome({ title, initialStage }) {
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
   const contactProgress = clamp((scrollProgress - 0.915) / 0.085, 0, 1)
-  const serviceCheckpointReady = scrollProgress >= 0.325 && mergeProgress === 0
+  const serviceCheckpointReady = scrollProgress >= 0.323 && mergeProgress === 0
+  const isServiceCardsInteractive = serviceCheckpointReady && !activeDetail
   const isWorkCardsInteractive = workProgress === 1 && workMergeProgress === 0 && aboutProgress === 0 && !activeDetail
   const serviceFrameScaleY = 1 - boxShrinkProgress * 0.55 + workMergeProgress * 0.05
   const workShelfHeight = 40 + workMergeProgress * 16
@@ -326,12 +327,12 @@ export default function ScrollBoardHome({ title, initialStage }) {
                       aria-label={service.title}
                       aria-expanded={activeDetail?.kind === 'service' && activeDetail.index === cardIndex}
                       aria-controls={activeDetail ? 'service-card-detail' : undefined}
-                      disabled={fadeProgress < 1 || !serviceCheckpointReady || Boolean(activeDetail)}
+                      disabled={fadeProgress < 1 || !isServiceCardsInteractive}
                       onClick={(event) => openDetail('service', cardIndex, event)}
                       style={{
                         opacity: cardOpacity,
                         transform: `translate3d(0, ${riseY}px, 0)`,
-                        pointerEvents: fadeProgress === 1 && serviceCheckpointReady && !activeDetail ? 'auto' : 'none',
+                        pointerEvents: fadeProgress === 1 && isServiceCardsInteractive ? 'auto' : 'none',
                       }}
                     >
                       <div
