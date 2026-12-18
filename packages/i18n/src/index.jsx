@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// MAURINEX i18n — EN · FR · ES · HT
+// MAURINEX i18n — EN · FR
 //
 // Copy lives in two dictionaries:
 //   ./strings.js   UI chrome: nav, sections, buttons, pages, legal
 //   ./services.js  the service catalogue (5 services · 11 tiers · 69 features)
 //
 // Rules:
-//   * every key exists in all four locales, or the build fails (validate.js)
+//   * every key exists in both locales, or the build fails (validate.js)
 //   * `t()` throws on a missing key — there is no English fallback
 //   * the language is persisted and mirrored onto <html lang>
 // ─────────────────────────────────────────────────────────────────────────────

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Maurinex translations (EN/FR/ES/HT) and language context",
+  "description": "Maurinex translations (EN/FR) and language context",
   "main": "src/index.jsx",
   "exports": {
     ".": "./src/index.jsx",

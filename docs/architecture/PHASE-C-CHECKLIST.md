@@ -22,7 +22,7 @@ This checklist is the gate for Phase C. Nothing here touches the backend.
 
 ## 1. Translation completeness — the hard requirement
 
-Every customer-visible service string must exist in **EN, FR, ES and HT** before
+Every customer-visible service string must exist in **EN and FR** before
 the Services page ships. No language may fall back to English on a production path.
 
 ### 1.1 What must be translated
@@ -59,7 +59,7 @@ These are **business commitments**, not copy. They stay verbatim:
 
 ### 1.3 Translation rules
 
-1. **Meaning, not literalism.** FR/ES/HT must read as if written in that language,
+1. **Meaning, not literalism.** FR must read as if written in that language,
    while asserting exactly the same deliverable, limit and price.
 2. **Never soften or strengthen a promise.** "Uncapped" must not become "very
    generous". "Priority 24/7" must remain 24/7. "Free Trial" must remain free.
@@ -67,12 +67,10 @@ These are **business commitments**, not copy. They stay verbatim:
    ambiguous in translation and is flagged for owner review — not resolved by
    guessing.
 4. **Period and preposition words are localised, amounts are not.** Example:
-   `$150/mo` → FR `150 $/mois`, ES `150 $/mes`, HT `150 $ pa mwa`. The amount and
+   `$150/mo` → FR `150 $/mois`. The amount and
    currency symbol are unchanged; only the period word moves.
-   `From $50` → FR `À partir de 50 $`, ES `Desde 50 $`, HT `Soti nan 50 $`.
-5. **Orthography.** French uses proper accents and typographic apostrophes; Haitian
-   Creole uses the IPAP-style orthography already used in `packages/i18n`
-   (`ou`, `ak`, `pou`, `nan`, `yon`). Spanish uses correct accents.
+   `From $50` → FR `À partir de 50 $`.
+5. **Orthography.** French uses proper accents and typographic apostrophes.
 6. **Encoding.** The dictionaries are UTF-8 and are read/written as UTF-8 with no
    BOM. *(Corrected 2026-12-08: an earlier note claimed `index.jsx` contained
    mojibake. It does not — the file was valid UTF-8; the corruption was an artefact
@@ -111,12 +109,12 @@ Implemented as three layers:
 | Layer | File | Contains |
 |---|---|---|
 | Structure | `packages/services/src/catalog.js` | ids, tier order, price ranges, flags, feature counts, inheritance relationships. No copy, no images. |
-| Copy | `packages/i18n/src/services.js` | `SERVICE_STRINGS` — all 118 catalogue strings × 4 locales, keyed `svc.<id>.tier<n>.f.<k>`. |
+| Copy | `packages/i18n/src/services.js` | `SERVICE_STRINGS` — all 118 catalogue strings × 2 locales, keyed `svc.<id>.tier<n>.f.<k>`. |
 | Assembly | `packages/services/src/services.js` | joins structure + copy + imagery; exposes `*Key` fields and English mirrors for non-localised callers. |
 
 Enforcement is `packages/i18n/src/validate.js` plus the Vite `i18n-guard` plugin:
 the guard imports the structure and both dictionaries at build time, checks every
-key in all four locales, checks for empty values and unknown locale codes, and
+key in both supported locales, checks for empty values and unknown locale codes, and
 checks that every key the catalogue will request exists. Any failure throws and
 `npm run build` exits non-zero. The runtime provider runs the same validation at
 module load, and `t()` throws on an unknown key — there is no English fallback
@@ -131,7 +129,7 @@ re-running the build):
 | one French value emptied | build fails: “has an empty fr” |
 | one catalogue feature key renamed | build fails: “has no entry in SERVICE_STRINGS” |
 
-Acceptance: set language to each of EN/FR/ES/HT and confirm every one of the 118
+Acceptance: set language to EN and FR and confirm every one of the 118
 strings renders, with no English leaking into a non-English locale.
 
 ---
@@ -199,11 +197,10 @@ strings renders, with no English leaking into a non-English locale.
 
 ## 7. Translation QA workflow
 
-- [ ] FR and HT reviewed by the owner (written wording, not machine output)
-- [ ] ES reviewed for accent correctness
+- [ ] FR reviewed by the owner (written wording, not machine output)
 - [ ] Item-by-item check against the conditions register (§1.4)
 - [x] `packages/i18n` encoding verified (valid UTF-8; earlier "mojibake" was a terminal artefact)
-- [x] A script asserts key parity across all four locales — `node scripts/verify-i18n.mjs` (`npm run verify:i18n`)
+- [x] A script asserts key parity across EN and FR — `node scripts/verify-i18n.mjs` (`npm run verify:i18n`)
 
 ### 7.1 What the verification script checks
 
@@ -212,24 +209,24 @@ the same rules as the Vite guard, without needing Vite:
 
 | Rule | Failure message |
 |---|---|
-| Every dictionary key has a non-empty EN, FR, ES and HT value | `SERVICE_STRINGS: "<key>" has an empty "<locale>"` |
+| Every dictionary key has a non-empty EN and FR value | `SERVICE_STRINGS: "<key>" has an empty "<locale>"` |
 | No unknown locale is introduced | `... has an unknown locale "<locale>"` |
 | Every key the catalogue requests exists in the dictionary | `catalogue: "<key>" has no entry in SERVICE_STRINGS` |
 | No U+FFFD or double-encoded UTF-8 survives in any value | `... contains U+FFFD` / `... contains a double-encoded UTF-8 sequence` |
 | The 11 monetary values match the approved register | `catalog: price register drifted` |
-| `MAURINEX MEDIA SETUP` is verbatim in all four locales | `product name: ... must be "MAURINEX MEDIA SETUP"` |
+| `MAURINEX MEDIA SETUP` is verbatim in both locales | `product name: ... must be "MAURINEX MEDIA SETUP"` |
 | The 13 conditions in §1.4 still appear in the English copy | `conditions: "<text>" is missing from the English service copy` |
 
 Unused service keys are reported as warnings, not failures, so dead copy is
 visible without blocking a build.
 
 Each failure path was proven on a scratch copy of the repository (never on the
-working tree): emptying one HT value, changing `$80` to `$80.00`, and renaming
+working tree): emptying one FR value, changing `$80` to `$80.00`, and renaming
 one catalogue key each exit `1` with the specific message above. The clean tree
-exits `0` with `OK — every key resolves in all four locales.`
+exits `0` with `OK — every key resolves in all supported locales.`
 
 The script does **not** judge wording quality. That remains owner review
-(§7, items 1–3).
+(§7, item 1).
 
 ---
 
@@ -251,8 +248,8 @@ Any of these needing a change is a **separate** decision and a separate branch.
 Phase C is done when all of the following hold:
 
 1. Every page in §2 exists, is responsive, and has a deliberate desktop layout.
-2. All 118 service strings render in EN/FR/ES/HT with no English fallback outside EN.
+2. All 118 service strings render in EN/FR with no English fallback outside EN.
 3. The wordmark passes screenshot parity at 1440px and 390px.
 4. `npm run build` is clean; `/mx-control/` still serves.
 5. `git diff pre-reset-2026-12-08 -- netlify netlify.toml package-lock.json` is empty.
-6. Owner has reviewed the FR/HT service wording.
+6. Owner has reviewed the FR service wording.

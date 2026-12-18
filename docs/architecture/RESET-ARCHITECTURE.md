@@ -17,7 +17,7 @@ This document records the decisions taken after the Phase 1 report and the struc
 | 3 | **MX Control same-origin** at `/mx-control` | Auth behaviour unchanged; static files stay in the web deployment. |
 | 4 | **Netlify Functions untouched** | No file moves, no env changes, no DB changes. Customer API is designed separately. |
 | 5 | **Real desktop layouts** for `/about`, `/services`, `/how` | They are first-class IA, not mobile-only pages. |
-| 6 | **Translate tiers now** (EN/FR/ES/HT) | Tier names, descriptions, features move into the i18n model. Prices and promises are preserved verbatim. |
+| 6 | **Translate tiers now** (EN/FR) | Tier names, descriptions, features move into the i18n model. Prices and promises are preserved verbatim. |
 
 ### Non-negotiables carried from the brief
 
@@ -131,7 +131,7 @@ Requirements to design before Phase 5 (no code yet):
 | 0 | Checkpoint tag `pre-reset-2026-12-08` | ✅ done |
 | A | Move app to `apps/web` unchanged, retarget Vite, keep `publish = dist` | build + `/mx-control` + functions verified |
 | B | Extract `packages/{brand,services,i18n}` behind re-export shims | build + visual parity verified |
-| C | Fresh visual system, new IA, real desktop `/about`, `/services`, `/how`, full EN/FR/ES/HT service copy | owner review of designs + FR/HT wording (`docs/architecture/PHASE-C-CHECKLIST.md`) |
+| C | Fresh visual system, new IA, real desktop `/about`, `/services`, `/how`, full EN/FR service copy | owner review of designs + French wording (`docs/architecture/PHASE-C-CHECKLIST.md`) |
 | D | Remove legacy `index.css`/`mobile.css`/old pages, drop shims | wordmark screenshot parity |
 | E | Expo app + customer API design | separate approval |
 | F | Backend hardening (secret encryption, helper exposure, migrations) | separate approval |

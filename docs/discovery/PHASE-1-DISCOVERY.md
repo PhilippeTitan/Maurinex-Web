@@ -157,7 +157,7 @@ No router, no state library, no UI kit, no test runner, no linter, no TypeScript
 - 5 service categories, 11 tiers, prices, deliverables → `src/data/services.js`.
 - 5 portfolio projects (name, type, year, stack, description, URL, accent colour) → embedded `PROJECTS` array, `src/WorkPage.jsx:11-82`.
 - Company facts: founder name, Port-au-Prince location, "Est. 2023", 10+ projects / 3 years / 1:1 access stats, WhatsApp `+509 46 05 6792`, `maurinexus.contact@gmail.com`, Instagram `@maurinex`, Facebook page ID.
-- 174 translation keys × 4 languages (EN/FR/ES/HT) → `src/i18n.jsx`.
+- Translation keys in English and French → `src/i18n.jsx`.
 - Brand palette tokens (`--gold #FFD700`, `--crimson #991b1b`, near-black scale) and font stack: Josefin Sans (display), Cormorant Garamond (serif), Barlow Condensed (UI) — all from Google Fonts.
 
 ### 3.2 Functional assets
@@ -491,6 +491,6 @@ maurinex/
 3. **MX Control hosting:** stay at `maurinex.com/mx-control` (recommended, zero auth change) or move to a subdomain (auth change required)?
 4. **Backend location:** keep Netlify Functions as-is through the reset (recommended), or plan an extraction into `backend/` as a separate deployable?
 5. **Routes `/about`, `/services`, `/how`:** do they get real desktop layouts in v2, or fold into the home page?
-6. **Tier copy:** do we translate service tiers/features into EN/FR/ES/HT now, or defer?
+6. **Tier copy:** do we translate service tiers/features into English and French now, or defer?
 
 No destructive work has been performed. Awaiting approval to proceed to Phase 1.

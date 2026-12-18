@@ -11,7 +11,7 @@ apps/
 packages/
   brand/       protected MAURINEX wordmark + brand tokens
   services/    service catalogue, tier pricing, projects, company facts
-  i18n/        EN / FR / ES / HT strings
+  i18n/        EN / FR strings
 netlify/
   functions/   existing backend — licensing, payments, support, env vault
 docs/
@@ -45,6 +45,14 @@ Netlify deploys `dist/` and `netlify/functions/`. **Do not change `publish`.**
 | the wordmark | `packages/brand/src/` — **read the README first** |
 | the admin panel | `apps/web/public/mx-control/` |
 | a backend endpoint | `netlify/functions/` |
+
+## Temporarily hiding the home Work section
+
+Work is hidden, not deleted. To restore it, set `WORK_STAGE_HIDDEN` to `false`
+in `apps/web/src/reset/homeStageConfig.js`. That single toggle restores the Work
+navigation item, scroll stage, intro frame, progressive reveal animation, and
+`/work`/`#work` entry behavior while keeping the existing cards and project data
+intact.
 
 ## Rules
 

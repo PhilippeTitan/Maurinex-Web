@@ -35,4 +35,4 @@ isolated install when Phase E starts. Root scripts are unaffected.
 
 - `@mx/brand` — wordmark, tokens (mobile variant may need a native-safe port; do not fork the CSS blindly)
 - `@mx/services` — services, tiers, projects, company facts
-- `@mx/i18n` — the same strings, EN/FR/ES/HT
+- `@mx/i18n` — the same strings, EN/FR

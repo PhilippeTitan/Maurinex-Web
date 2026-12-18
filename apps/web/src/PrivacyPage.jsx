@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
+import { COMPANY } from '@mx/services';
 
 export default function PrivacyPage({ setPath }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -41,7 +42,7 @@ export default function PrivacyPage({ setPath }) {
         </section>
         <section className="legalSection">
           <h2 className="legalSecTitle">6. Your Rights</h2>
-          <p className="legalBody">You have the right to know what data we hold about you, request corrections, and request deletion. To exercise any of these rights, contact us via WhatsApp at +509 46 05 6792 or email through the contact form.</p>
+          <p className="legalBody">You have the right to know what data we hold about you, request corrections, and request deletion. To exercise any of these rights, contact us via WhatsApp at {COMPANY.whatsapp.display} or email through the contact form.</p>
         </section>
         <section className="legalSection">
           <h2 className="legalSecTitle">7. Changes</h2>

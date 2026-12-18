@@ -9,7 +9,7 @@ Single source of truth for what Maurinex sells.
 - Presentation flags (`highlight`, `phoenix`) are hints for the UI, not business data.
   Keep them, but do not add new ones without a design reason.
 - Copy is currently English-only. Tier names, descriptions and feature lists must
-  move into the translation model (EN/FR/ES/HT) without changing meaning. Prices are
+  move into the translation model (EN/FR) without changing meaning. Prices are
   language-neutral and must not be converted or reworded.
 
 ## Shape
@@ -26,13 +26,12 @@ Single source of truth for what Maurinex sells.
 
 Tier: `{ name, price, priceRange, desc, inheritLabel?, features[], highlight?, phoenix? }`
 
-`PROJECTS` — 5 portfolio entries (MaurAIR, MaurTransfer, Victoria's Platform, MCCEE, MaurMarket).
+`PROJECTS` — 3 featured entries (Victoria's Platform, MaurMarket, Philippedezign). The previous full catalog and technology stacks are preserved in `src/projects.archive.js`.
 
 `COMPANY` / `COMPANY_STATS` — contact details and the about-page figures.
 
 ## Known inconsistencies (do not "fix" silently)
 
 - Home page states **3 years**; work page states **2 years**.
-- Instagram link on the live site is `href="#"` — no profile URL exists.
 - `Brand & Identity.jpeg` is imported in `services.js` but not referenced by any tier.
 - Service tier copy is not translated yet.

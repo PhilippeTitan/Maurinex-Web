@@ -6,6 +6,7 @@ import { LangProvider, useLang, useT } from './i18n';
 import MobileNav from './components/MobileNav.jsx';
 import MetallicWordmark from './components/MetallicWordmark.jsx';
 import HudButton from './components/HudButton.jsx';
+import { COMPANY } from '@mx/services';
 
 // Data
 
@@ -142,8 +143,6 @@ function LazySvcCardImg({ image }) {
 const LANGS = [
   { code: 'en', label: 'EN', name: 'English', region: 'United States' },
   { code: 'fr', label: 'FR', name: 'Francais', region: 'France' },
-  { code: 'es', label: 'ES', name: 'Espanol', region: 'Spain' },
-  { code: 'ht', label: 'HT', name: 'Kreyol', region: 'Haiti' },
 ];
 
 function MobileLangPanel({ onDone }) {
@@ -679,7 +678,7 @@ function HomeView({ setPath }) {
                 <div className="ctaCardPrompt">{t('cta.form.open')} <ArrowRight size={14} /></div>
               </div></div>
             </button>
-            <a className="ctaCard" href="https://wa.me/50946056792" target="_blank" rel="noopener noreferrer">
+            <a className="ctaCard" href={COMPANY.whatsapp.url} target="_blank" rel="noopener noreferrer">
               <div className="ctaCardGlow" /><div className="ctaCardInner"><div className="ctaCardContent">
                 <div className="ctaCardIcon"><WhatsApp size={28} /></div>
                 <div className="ctaCardChannel">{t('cta.wa.channel')}</div>
@@ -691,8 +690,8 @@ function HomeView({ setPath }) {
           </div>
           <div className="ctaPortalDivider"><span className="socialPortalLine" /><span className="socialPortalLabel">{t('cta.social.label')}</span><span className="socialPortalLine" /></div>
           <div className="ctaSocialRow">
-            <a href="https://wa.me/50946056792" className="ctaSocialCard" target="_blank" rel="noopener noreferrer"><span className="ctaSocialIcon"><WhatsApp size={18} /></span><span className="ctaSocialName">WhatsApp</span><span className="ctaSocialHandle">+509 46 05 6792</span></a>
-            <a href="#" className="ctaSocialCard" target="_blank" rel="noopener noreferrer"><span className="ctaSocialIcon"><Instagram size={18} /></span><span className="ctaSocialName">Instagram</span><span className="ctaSocialHandle">@maurinex</span></a>
+            <a href={COMPANY.whatsapp.url} className="ctaSocialCard" target="_blank" rel="noopener noreferrer"><span className="ctaSocialIcon"><WhatsApp size={18} /></span><span className="ctaSocialName">WhatsApp</span><span className="ctaSocialHandle">{COMPANY.whatsapp.display}</span></a>
+            <a href={COMPANY.social.instagram.url} className="ctaSocialCard" target="_blank" rel="noopener noreferrer"><span className="ctaSocialIcon"><Instagram size={18} /></span><span className="ctaSocialName">Instagram</span><span className="ctaSocialHandle">{COMPANY.social.instagram.handle}</span></a>
             <a href="https://www.facebook.com/profile.php?id=61586755045304" className="ctaSocialCard" target="_blank" rel="noopener noreferrer"><span className="ctaSocialIcon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span><span className="ctaSocialName">Facebook</span><span className="ctaSocialHandle">Maurinex</span></a>
           </div>
         </div>
@@ -720,7 +719,7 @@ function HomeView({ setPath }) {
           </div>
           <div className="footerCol">
             <div className="footerColTitle">{t('footer.social.title')}</div>
-            <div className="footerSocial"><a href="#" aria-label="Instagram"><Instagram size={18} /></a><a href="https://www.facebook.com/profile.php?id=61586755045304" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div>
+            <div className="footerSocial"><a href={COMPANY.social.instagram.url} aria-label="Instagram"><Instagram size={18} /></a><a href={COMPANY.social.facebook.url} aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></div>
           </div>
         </div>
         <div className="footerBottom"><div className="footerLine" /><div className="footerCopy">{t('footer.copy')}</div></div>

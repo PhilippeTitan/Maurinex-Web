@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Navbar } from './App';
 import { useT } from './i18n';
+import { COMPANY } from '@mx/services';
 
 export default function TermsPage({ setPath }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -49,7 +50,7 @@ export default function TermsPage({ setPath }) {
         </section>
         <section className="legalSection">
           <h2 className="legalSecTitle">8. Contact</h2>
-          <p className="legalBody">For any questions about these terms, reach us via WhatsApp at +509 46 05 6792 or through the contact form at maurinex.com.</p>
+          <p className="legalBody">For any questions about these terms, reach us via WhatsApp at {COMPANY.whatsapp.display} or through the contact form at maurinex.com.</p>
         </section>
 
         <footer className="legalFoot">

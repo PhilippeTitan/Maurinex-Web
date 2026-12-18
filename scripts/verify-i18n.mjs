@@ -9,10 +9,10 @@
 //   * the service catalogue asks for a key the dictionary does not provide
 //   * a string contains U+FFFD or a classic double-encoded UTF-8 sequence
 //   * the monetary price register in catalog.js has drifted from the approved list
-//   * the product name MAURINEX MEDIA SETUP is not verbatim in all four locales
+//   * the product name MAURINEX MEDIA SETUP is not verbatim in all supported locales
 //   * a condition from the checklist register is missing from the English copy
 //
-// It does not replace human review of FR/HT wording or ES accents.
+// It does not replace human review of French wording or accents.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +31,7 @@ const { collectProblems } = await load('packages/i18n/src/validate.js');
 const problems = [];
 const warnings = [];
 
-// 1. Structural parity — every key has all four non-empty locales.
+// 1. Structural parity — every key has all supported non-empty locales.
 for (const [label, dict] of [
   ['UI_STRINGS', UI_STRINGS],
   ['SERVICE_STRINGS', SERVICE_STRINGS],
@@ -154,4 +154,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log('\nOK — every key resolves in all four locales.');
+console.log('\nOK — every key resolves in all supported locales.');

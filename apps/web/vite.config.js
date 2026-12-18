@@ -35,6 +35,7 @@ const i18nGuard = () => ({
 
     const { UI_STRINGS } = await import(pathToFileURL(path.join(i18nDir, 'strings.js')).href)
     const { SERVICE_STRINGS } = await import(pathToFileURL(path.join(i18nDir, 'services.js')).href)
+    const { LOCALES } = await import(pathToFileURL(path.join(i18nDir, 'locales.js')).href)
     const { requiredServiceKeys } = await import(pathToFileURL(catalogPath).href)
     const { validateI18n } = await import(pathToFileURL(path.join(i18nDir, 'validate.js')).href)
 
@@ -45,7 +46,7 @@ const i18nGuard = () => ({
     })
 
     this.info(
-      `i18n: ${stats.uiKeys} UI keys + ${stats.serviceKeys} service keys × 4 locales validated`,
+      `i18n: ${stats.uiKeys} UI keys + ${stats.serviceKeys} service keys × ${LOCALES.length} locales validated`,
     )
   },
 })

@@ -59,8 +59,8 @@ function ProjectCard({ project, cardIndex, isMobileWork }) {
             {project.stack.map(s => <span key={s} className="wpCardChip">{s}</span>)}
           </div>
           <h3 className="wpCardTitle">{project.name}</h3>
-          <p className="wpCardTag">{project.type} · {project.year}</p>
-          <p className="wpCardDesc">{project.desc}</p>
+          {(project.type || project.year) && <p className="wpCardTag">{[project.type, project.year].filter(Boolean).join(' · ')}</p>}
+          {project.desc && <p className="wpCardDesc">{project.desc}</p>}
         </div>
       </div>
     </article>

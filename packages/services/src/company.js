@@ -11,13 +11,12 @@ export const COMPANY = {
   timezone: 'America/Port-au-Prince',
   email: 'maurinexus.contact@gmail.com',
   whatsapp: {
-    display: '+509 46 05 6792',
-    number: '50946056792',
-    url: 'https://wa.me/50946056792',
+    display: '+509 35 44 69 69',
+    number: '50935446969',
+    url: 'https://wa.me/50935446969',
   },
   social: {
-    // NOTE: the live site links Instagram to href="#" — no real profile URL exists yet.
-    instagram: { handle: '@maurinex', url: null },
+    instagram: { handle: '@maurinexhq', url: 'https://www.instagram.com/maurinexhq/' },
     facebook: {
       handle: 'Maurinex',
       url: 'https://www.facebook.com/profile.php?id=61586755045304',

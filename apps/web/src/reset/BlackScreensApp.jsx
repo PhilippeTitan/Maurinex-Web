@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import { LANGUAGE_NAMES, LOCALES, useLang, useT } from '@mx/i18n'
 import ScrollBoardHome from './ScrollBoardHome.jsx'
 import ContactPanel from './ContactPanel.jsx'
+import { WORK_STAGE_HIDDEN } from './homeStageConfig.js'
 
 const NAV_ITEMS = [
   { path: '/', stage: 'home', key: 'nav.home' },
   { path: '/services', stage: 'services', key: 'nav.services' },
-  { path: '/work', stage: 'work', key: 'nav.work' },
+  { path: '/work', stage: 'work', key: 'nav.work', visible: !WORK_STAGE_HIDDEN },
   { path: '/about', stage: 'about', key: 'nav.about' },
   { path: '/contact', stage: 'contact', key: 'nav.contact' },
 ]
@@ -107,13 +108,15 @@ function HeaderLanguageSwitcher() {
 }
 
 function HeaderThemeSwitcher({ theme, onToggle }) {
+  const t = useT()
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
+  const label = t(nextTheme === 'light' ? 'theme.switchToLight' : 'theme.switchToDark')
   return (
     <button
       type="button"
       className="headerThemeButton"
-      aria-label={`Switch to ${nextTheme} theme`}
-      title={`Switch to ${nextTheme} theme`}
+      aria-label={label}
+      title={label}
       onClick={onToggle}
     >
       {theme === 'dark' ? (
@@ -133,22 +136,51 @@ function HeaderThemeSwitcher({ theme, onToggle }) {
 export default function BlackScreensApp() {
   const t = useT()
   const [theme, setTheme] = useState(readSavedTheme)
+  const [isThemeTransitioning, setIsThemeTransitioning] = useState(false)
+  const themeTransitionTimerRef = useRef(0)
   const requestedPath = normalizePath(window.location.pathname)
   const requestedSection = NAV_ITEMS.find((item) => item.path === requestedPath && item.stage !== 'home')
   const path = requestedSection ? '/' : requestedPath
   const hashStage = window.location.hash.slice(1)
-  const initialStage = requestedSection?.stage || (path === '/' && NAV_ITEMS.some((item) => item.stage === hashStage)
+  const resolvedInitialStage = requestedSection?.stage || (path === '/' && NAV_ITEMS.some((item) => item.stage === hashStage)
     ? hashStage
     : null)
+  const initialStage = WORK_STAGE_HIDDEN && resolvedInitialStage === 'work' ? 'about' : resolvedInitialStage
   const title = pageTitle(path, t)
+  const [activeStage, setActiveStage] = useState(path === '/' ? initialStage || 'home' : null)
   const knownPath =
     NAV_ITEMS.some((item) => item.path === path) ||
     path === '/legal/privacy' ||
     path === '/legal/terms'
 
+  const toggleTheme = () => {
+    if (isThemeTransitioning) return
+    const changeTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark')
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      changeTheme()
+      return
+    }
+
+    setIsThemeTransitioning(true)
+    themeTransitionTimerRef.current = window.setTimeout(() => {
+      changeTheme()
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => setIsThemeTransitioning(false))
+      })
+    }, 180)
+  }
+
   useEffect(() => {
     document.title = `${title} — Maurinex`
   }, [title])
+
+  useEffect(() => () => window.clearTimeout(themeTransitionTimerRef.current), [])
+
+  useEffect(() => {
+    const updateActiveStage = (event) => setActiveStage(event.detail?.stage || 'home')
+    window.addEventListener('maurinex:home-stage-change', updateActiveStage)
+    return () => window.removeEventListener('maurinex:home-stage-change', updateActiveStage)
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -160,21 +192,26 @@ export default function BlackScreensApp() {
   }, [theme])
 
   useEffect(() => {
-    if (requestedSection) window.history.replaceState(null, '', `/#${requestedSection.stage}`)
+    if (requestedSection) {
+      const stage = WORK_STAGE_HIDDEN && requestedSection.stage === 'work' ? 'about' : requestedSection.stage
+      window.history.replaceState(null, '', `/#${stage}`)
+    }
   }, [requestedSection])
 
   return (
-    <div className={`blackScreen${path === '/' ? ' blackScreenHomeRoute' : ''}`}>
+    <div className={`blackScreen${path === '/' ? ' blackScreenHomeRoute' : ''}${isThemeTransitioning ? ' is-theme-transitioning' : ''}`}>
       <a className="blackScreenSkip" href="#main">{t('common.skipToContent')}</a>
 
       <header className="blackScreenHeader">
-        <a className="blackScreenHome" href="/" aria-label="Maurinex">Maurinex</a>
+        <a className="blackScreenHome" href="/" aria-label="Maurinex"><span>M</span><span className="heroAccent">Λ</span><span>U</span><span>R</span><span className="heroAccent">I</span><span>N</span><span>E</span><span>X</span></a>
         <nav aria-label={t('footer.nav.title')}>
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter((item) => item.visible !== false).map((item) => (
             <a
               key={item.path}
               href={`/#${item.stage}`}
-              aria-current={path === item.path ? 'page' : undefined}
+              aria-current={path === '/'
+                ? (activeStage === item.stage ? 'location' : undefined)
+                : (path === item.path ? 'page' : undefined)}
               onClick={(event) => {
                 if (path !== '/') return
                 event.preventDefault()
@@ -188,7 +225,7 @@ export default function BlackScreensApp() {
           ))}
         </nav>
         <div className="headerActions">
-          <HeaderThemeSwitcher theme={theme} onToggle={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
+          <HeaderThemeSwitcher theme={theme} onToggle={toggleTheme} />
           <HeaderLanguageSwitcher />
         </div>
       </header>

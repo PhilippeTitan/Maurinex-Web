@@ -1,15 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { PROJECTS, SERVICES, localizeServices } from '@mx/services'
-import { MetallicWordmark } from '@mx/brand'
 import { useT } from '@mx/i18n'
 import ContactPanel from './ContactPanel.jsx'
-import '@mx/brand/wordmark.css'
+import { WORK_STAGE_HIDDEN } from './homeStageConfig.js'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const smoothStep = (value) => value * value * (3 - 2 * value)
 const DETAIL_FRAME_RETURN_DURATION = 600
 const SERVICE_CARD_REVEAL_DURATION = 0.06
 const SERVICE_CARD_REVEAL_STAGGER = 0.04
+const PROJECT_STACK_TRANSLATIONS = {
+  maurair: {
+    'Folder Watcher': 'work.project.maurair.stack.folderWatcher',
+    'Tray UI': 'work.project.maurair.stack.trayUi',
+  },
+  maurtransfer: {
+    'Conversion API': 'work.project.maurtransfer.stack.conversionApi',
+    'Presigned URLs': 'work.project.maurtransfer.stack.presignedUrls',
+  },
+  mccee: {
+    '12 Program Modules': 'work.project.mccee.stack.programModules',
+    'Custom CMS': 'work.project.mccee.stack.customCms',
+    Multilingual: 'work.project.mccee.stack.multilingual',
+  },
+}
 const HOME_STAGE_PROGRESS = {
   home: 0,
   services: 0.325,
@@ -21,7 +35,7 @@ const HOME_STAGE_ENTRY_PROGRESS = {
   home: 0,
   services: 0.1,
   work: 0.585,
-  about: 0.805,
+  about: WORK_STAGE_HIDDEN ? 0.545 : 0.805,
   contact: 0.915,
 }
 
@@ -33,10 +47,24 @@ function scrollToHomeStage(chapter, stage, behavior = 'smooth') {
   window.scrollTo({ top, behavior })
 }
 
+function getHomeStageAtProgress(progress) {
+  if (progress < 0.18) return 'home'
+  if (progress < (WORK_STAGE_HIDDEN ? 0.545 : 0.56)) return 'services'
+  if (WORK_STAGE_HIDDEN) return progress < 0.91 ? 'about' : 'contact'
+  if (progress < 0.79) return 'work'
+  if (progress < 0.91) return 'about'
+  return 'contact'
+}
+
 export default function ScrollBoardHome({ initialStage }) {
   const t = useT()
   const chapterRef = useRef(null)
   const trackViewportRef = useRef(null)
+  const aboutContentRef = useRef(null)
+  const aboutGridRef = useRef(null)
+  const aboutSectionBackRef = useRef(null)
+  const aboutSectionTriggerRef = useRef(null)
+  const aboutSectionReturnTimerRef = useRef(0)
   const backButtonRef = useRef(null)
   const removeDetailTimerRef = useRef(0)
   const expandDetailTimerRef = useRef(0)
@@ -45,6 +73,7 @@ export default function ScrollBoardHome({ initialStage }) {
   const categoryNavigationFrameRef = useRef(0)
   const categoryNavigationActiveRef = useRef(false)
   const scrollProgressRef = useRef(0)
+  const lastAnnouncedStageRef = useRef(null)
   const returnAnimationFrameRef = useRef(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [isCategoryNavigationActive, setIsCategoryNavigationActive] = useState(false)
@@ -53,11 +82,129 @@ export default function ScrollBoardHome({ initialStage }) {
   const [viewportHeight, setViewportHeight] = useState(0)
   const [viewportWidth, setViewportWidth] = useState(0)
   const [activeDetail, setActiveDetail] = useState(null)
+  const [activeAboutSection, setActiveAboutSection] = useState(null)
+  const [aboutSectionOrigin, setAboutSectionOrigin] = useState(null)
+  const [aboutSectionExpanded, setAboutSectionExpanded] = useState(false)
   const [detailExpanded, setDetailExpanded] = useState(false)
   const [returningFromDetail, setReturningFromDetail] = useState(false)
   const [backRevealProgress, setBackRevealProgress] = useState(0)
   const localizedServices = localizeServices(SERVICES, t)
   const workCards = PROJECTS.slice(0, 3)
+  const aboutSections = [
+    { id: 'company', titleKey: 'about.company.title' },
+    { id: 'philosophy', titleKey: 'about.philosophy.title' },
+    { id: 'history', titleKey: 'about.history.title' },
+    { id: 'approach', titleKey: 'about.approach.title' },
+    { id: 'founder', titleKey: 'about.founder.title' },
+  ].map(({ id, titleKey }) => ({ id, title: t(titleKey), teaser: t(`about.overview.${id}`) }))
+  const aboutDetailContent = {
+    company: (
+      <>
+        <p>{t('about.company.body')}</p>
+        <p className="aboutStoryCapabilities">{t('about.company.capabilities')}</p>
+      </>
+    ),
+    philosophy: (
+      <>
+        <p>{t('about.philosophy.body')}</p>
+        <p className="aboutStoryExamples">{t('about.philosophy.examples')}</p>
+        <p className="aboutStoryPrinciple">{t('about.philosophy.principle')}</p>
+      </>
+    ),
+    history: (
+      <div className="aboutTimeline">
+        {['foundation', 'commercial', 'company'].map((stage) => (
+          <article className="aboutTimelineStage" key={stage}>
+            <h3>{t(`about.history.${stage}.title`)}</h3>
+            <p>{t(`about.history.${stage}.body`)}</p>
+          </article>
+        ))}
+      </div>
+    ),
+    approach: (
+      <>
+        <div className="aboutApproachGrid">
+          {['understand', 'guide', 'execute', 'empower'].map((step, index) => (
+            <article className="aboutApproachStep" key={step}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <h3>{t(`about.approach.${step}.title`)}</h3>
+              <p>{t(`about.approach.${step}.body`)}</p>
+            </article>
+          ))}
+        </div>
+        <p className="aboutStoryPrinciple">{t('about.approach.principle')}</p>
+      </>
+    ),
+    founder: (
+      <>
+        <h3 className="aboutFounderName">{t('about.founder.name')}</h3>
+        <p>{t('about.founder.body')}</p>
+        <div className="aboutInitiatives">
+          <h4>{t('about.founder.initiatives')}</h4>
+          <p>{t('about.founder.initiatives.body')}</p>
+        </div>
+      </>
+    ),
+  }
+  const workIntroText = t('work.introTitle').toLocaleUpperCase()
+  const workIntroCharacterCount = Array.from(workIntroText).length
+  const workIntroWords = workIntroText.split(/\s+/)
+  const workIntroEmphasis = workIntroWords.pop()
+  const workIntroPrefix = workIntroWords.join(' ')
+  const announceActiveStage = (progress) => {
+    const stage = getHomeStageAtProgress(progress)
+    if (lastAnnouncedStageRef.current === stage) return
+    lastAnnouncedStageRef.current = stage
+    window.dispatchEvent(new CustomEvent('maurinex:home-stage-change', { detail: { stage } }))
+  }
+
+  const openAboutSection = (sectionId, event) => {
+    window.clearTimeout(aboutSectionReturnTimerRef.current)
+    const card = event.currentTarget.closest('.aboutSectionCard')
+    const gridRect = aboutGridRef.current?.getBoundingClientRect()
+    const cardRect = card?.getBoundingClientRect()
+    if (!gridRect || !cardRect) return
+    aboutSectionTriggerRef.current = event.currentTarget
+    setAboutSectionOrigin({
+      left: cardRect.left - gridRect.left,
+      top: cardRect.top - gridRect.top,
+      width: cardRect.width,
+      height: cardRect.height,
+    })
+    setAboutSectionExpanded(false)
+    if (aboutContentRef.current) aboutContentRef.current.scrollTop = 0
+    setActiveAboutSection(sectionId)
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const grid = aboutGridRef.current
+      if (grid && card?.isConnected) {
+        const gridRect = grid.getBoundingClientRect()
+        card.style.left = '0px'
+        card.style.top = '0px'
+        card.style.width = `${gridRect.width}px`
+        card.style.height = `${gridRect.height}px`
+        card.classList.add('is-expanded')
+      }
+      setAboutSectionExpanded(true)
+    }))
+  }
+
+  const closeAboutSection = () => {
+    if (aboutContentRef.current) aboutContentRef.current.scrollTop = 0
+    setAboutSectionExpanded(false)
+    const selectedCard = aboutSectionBackRef.current?.closest('.aboutSectionCard')
+    if (selectedCard && aboutSectionOrigin) {
+      selectedCard.classList.remove('is-expanded')
+      selectedCard.style.left = `${aboutSectionOrigin.left}px`
+      selectedCard.style.top = `${aboutSectionOrigin.top}px`
+      selectedCard.style.width = `${aboutSectionOrigin.width}px`
+      selectedCard.style.height = `${aboutSectionOrigin.height}px`
+    }
+    window.clearTimeout(aboutSectionReturnTimerRef.current)
+    aboutSectionReturnTimerRef.current = window.setTimeout(() => {
+      setActiveAboutSection(null)
+      setAboutSectionOrigin(null)
+    }, 520)
+  }
 
   useEffect(() => {
     if (!initialStage) return undefined
@@ -133,12 +280,31 @@ export default function ScrollBoardHome({ initialStage }) {
 
   useEffect(() => {
     const handleHomeNavigation = (event) => {
-      const stage = event.detail?.stage
+      const requestedStage = event.detail?.stage
+      const stage = WORK_STAGE_HIDDEN && requestedStage === 'work' ? 'about' : requestedStage
       if (HOME_STAGE_PROGRESS[stage] === undefined || !chapterRef.current) return
+
+      if (stage !== 'about') {
+        setActiveAboutSection(null)
+        if (aboutContentRef.current) aboutContentRef.current.scrollTop = 0
+      }
 
       window.clearTimeout(homeNavigationTimerRef.current)
       window.clearTimeout(categoryNavigationTimerRef.current)
       window.cancelAnimationFrame(categoryNavigationFrameRef.current)
+
+      const isSharedAboutContactNavigation =
+        scrollProgressRef.current >= HOME_STAGE_ENTRY_PROGRESS.about &&
+        (stage === 'about' || stage === 'contact')
+
+      if (isSharedAboutContactNavigation) {
+        categoryNavigationActiveRef.current = false
+        setIsCategoryNavigationActive(false)
+        setNavigationStage(null)
+        setIsNavigationCurtainVisible(false)
+        scrollToHomeStage(chapterRef.current, stage, 'smooth')
+        return
+      }
 
       const beginCategoryNavigation = () => {
         const startProgress = HOME_STAGE_ENTRY_PROGRESS[stage]
@@ -163,6 +329,7 @@ export default function ScrollBoardHome({ initialStage }) {
           window.scrollTo({ top, behavior: 'auto' })
           scrollProgressRef.current = startProgress
           setScrollProgress(startProgress)
+          announceActiveStage(startProgress)
           setIsNavigationCurtainVisible(false)
 
           const animationStartedAt = performance.now()
@@ -173,6 +340,7 @@ export default function ScrollBoardHome({ initialStage }) {
             const progress = startProgress + (endProgress - startProgress) * easedProgress
             scrollProgressRef.current = progress
             setScrollProgress(progress)
+            announceActiveStage(progress)
 
             if (linearProgress < 1) {
               categoryNavigationFrameRef.current = window.requestAnimationFrame(animateEntry)
@@ -232,6 +400,19 @@ export default function ScrollBoardHome({ initialStage }) {
     if (activeDetail && detailExpanded) backButtonRef.current?.focus()
   }, [activeDetail, detailExpanded])
 
+  useEffect(() => {
+    if (!activeAboutSection) {
+      if (isAboutInteractive) aboutSectionTriggerRef.current?.focus()
+      return undefined
+    }
+    aboutSectionBackRef.current?.focus({ preventScroll: true })
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') closeAboutSection()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [activeAboutSection])
+
   const isMobile = viewportWidth <= 700
   const detailTargetRect = isMobile
     ? { left: 0, top: 0, width: '100%', height: '36%' }
@@ -284,6 +465,7 @@ export default function ScrollBoardHome({ initialStage }) {
         const range = Math.max(1, chapter.offsetHeight - window.innerHeight)
         const progress = clamp(-chapter.getBoundingClientRect().top / range, 0, 1)
         scrollProgressRef.current = progress
+        announceActiveStage(progress)
 
         setScrollProgress((previous) => Math.abs(previous - progress) < 0.0002 ? previous : progress)
       })
@@ -316,13 +498,18 @@ export default function ScrollBoardHome({ initialStage }) {
   const boardProgress = clamp(scrollProgress / 0.12, 0, 1)
   const mergeProgress = clamp((scrollProgress - 0.365) / 0.07, 0, 1)
   const boxShrinkProgress = clamp((scrollProgress - 0.475) / 0.07, 0, 1)
-  const workProgress = clamp((scrollProgress - 0.585) / 0.07, 0, 1)
-  const workMergeProgress = clamp((scrollProgress - 0.695) / 0.07, 0, 1)
+  const workProgress = WORK_STAGE_HIDDEN ? 0 : clamp((scrollProgress - 0.585) / 0.07, 0, 1)
+  const workBackgroundProgress = smoothStep(clamp(workProgress / 0.24, 0, 1))
+  const workIntroProgress = smoothStep(clamp((workProgress - 0.2) / 0.3, 0, 1))
+  const workCardsProgress = smoothStep(clamp((workProgress - 0.48) / 0.52, 0, 1))
+  const workMergeProgress = WORK_STAGE_HIDDEN ? 0 : clamp((scrollProgress - 0.695) / 0.07, 0, 1)
   const boxContactProgress = clamp((workMergeProgress - 0.85) / 0.15, 0, 1)
-  const aboutProgress = clamp((scrollProgress - 0.805) / 0.07, 0, 1)
+  const aboutProgress = clamp((scrollProgress - (WORK_STAGE_HIDDEN ? 0.545 : 0.805)) / 0.07, 0, 1)
   const aboutImageProgress = clamp(aboutProgress / 0.5, 0, 1)
   const aboutTextProgress = clamp((aboutProgress - 0.3) / 0.55, 0, 1)
   const contactProgress = clamp((scrollProgress - 0.915) / 0.085, 0, 1)
+  const isAboutInteractive = aboutProgress >= 0.98 && contactProgress === 0 && !isCategoryNavigationActive
+  const isContactInteractive = contactProgress >= 0.98 && !isCategoryNavigationActive
   const serviceCheckpointReady = scrollProgress >= 0.323 && mergeProgress === 0
   const isServiceCardsInteractive = serviceCheckpointReady && !activeDetail && !isCategoryNavigationActive
   const isWorkCardsInteractive = workProgress === 1 && workMergeProgress === 0 && aboutProgress === 0 && !activeDetail && !isCategoryNavigationActive
@@ -341,13 +528,22 @@ export default function ScrollBoardHome({ initialStage }) {
   const workShelfWidth = isMobile
     ? boardContentWidth
     : initialTrackWidth + horizontalExpansion
+  const workIntroPadding = isMobile ? 8 : clamp(viewportWidth * 0.04, 16, 52)
+  const workIntroAvailableWidth = Math.max(0, trackWidth - workIntroPadding * 2)
+  const workIntroBaseFontSize = isMobile
+    ? clamp(viewportWidth * 0.05, 18, 30)
+    : clamp(viewportWidth * 0.06, 34, 68)
+  const workIntroFontSize = Math.min(
+    workIntroBaseFontSize,
+    workIntroAvailableWidth / (workIntroCharacterCount * (isMobile ? 0.7 : 0.82)),
+  )
 
   return (
     <main id="main" className="blackScreenHomeMain" tabIndex={-1}>
       <section
         ref={chapterRef}
         className={`serviceScrollChapter${scrollProgress > 0.2 ? ' is-background-blurred' : ''}`}
-        aria-labelledby="service-board-title"
+        aria-label={t('nav.services')}
       >
         <div className="serviceScrollSticky">
           <div
@@ -355,10 +551,12 @@ export default function ScrollBoardHome({ initialStage }) {
             aria-labelledby="home-title"
             style={{ opacity: navigationStage === 'services' ? 0 : 1 - homeFade }}
           >
-            <h1 id="home-title" aria-label="Maurinex"><MetallicWordmark /></h1>
+            <div className="homeHeroLockup">
+              <h1 id="home-title"><span>M</span><span className="heroAccent">Λ</span><span>U</span><span>R</span><span className="heroAccent">I</span><span>N</span><span>E</span><span>X</span></h1>
+              <p>{t('hero.tagline.word1')} . {t('hero.tagline.word2')} . {t('hero.tagline.word3')}</p>
+            </div>
           </div>
           <div className="serviceBoard" style={{ opacity: boardProgress }}>
-            <h2 id="service-board-title" style={{ opacity: 1 - mergeProgress }}>{t('nav.services')}</h2>
             <div
               ref={trackViewportRef}
               className={`serviceCardTrackViewport${activeDetail && !returningFromDetail ? ' is-detail-open' : ''}${returningFromDetail ? ' is-detail-returning' : ''}`}
@@ -376,17 +574,37 @@ export default function ScrollBoardHome({ initialStage }) {
               >
                 <div
                   className="serviceCardTrackFrame"
-                  aria-hidden="true"
+                  aria-hidden={WORK_STAGE_HIDDEN || workProgress === 0 || aboutProgress > 0}
                   style={{
                     inset: 0,
+                    background: 'transparent',
                     borderColor: `rgba(var(--mx-card-border-rgb), ${mergeProgress * 0.76})`,
                     transform: `translate3d(0, ${(1 - frameReturnProgress) * 18}px, 0) scaleY(${serviceFrameScaleY})`,
                     transformOrigin: 'top center',
-                    opacity: returningFromDetail
+                    opacity: WORK_STAGE_HIDDEN ? 0 : returningFromDetail
                       ? frameReturnProgress
                       : (1 - workMergeProgress) * (1 - aboutProgress),
                   }}
-                />
+                >
+                  <span
+                    className="serviceWorkFrameSurface"
+                    aria-hidden="true"
+                    style={{ opacity: workBackgroundProgress * (1 - workMergeProgress) * (1 - aboutProgress) }}
+                  />
+                  <span
+                    className="serviceWorkIntroTitle"
+                    style={{
+                      opacity: workIntroProgress * (1 - workMergeProgress) * (1 - aboutProgress),
+                      transform: `scaleY(${1 / serviceFrameScaleY})`,
+                      fontSize: `${workIntroFontSize}px`,
+                    }}
+                  >
+                    <span className="serviceWorkIntroLetters">
+                      <span>{workIntroPrefix}</span>{' '}
+                      <span className="serviceWorkIntroEmphasis">{workIntroEmphasis}</span>
+                    </span>
+                  </span>
+                </div>
                 {localizedServices.map((service, cardIndex) => {
                   const fadeStart = 0.09 + cardIndex * SERVICE_CARD_REVEAL_STAGGER
                   const fadeProgress = clamp((scrollProgress - fadeStart) / SERVICE_CARD_REVEAL_DURATION, 0, 1)
@@ -449,14 +667,15 @@ export default function ScrollBoardHome({ initialStage }) {
               </div>
               <div
                 className={`serviceWorkShelf${isWorkCardsInteractive ? ' is-interactive' : ''}`}
-                aria-labelledby="service-work-title"
+                aria-label={t('nav.work')}
+                aria-hidden={WORK_STAGE_HIDDEN}
+                inert={WORK_STAGE_HIDDEN}
                 style={{
                   opacity: workProgress * (1 - aboutProgress),
                   height: `${workShelfHeight}%`,
                   width: `${workShelfWidth}px`,
                 }}
               >
-                <h3 id="service-work-title" style={{ opacity: 1 - workMergeProgress }}>WORK</h3>
                 <div className="serviceWorkShelfBoard">
                   <div
                     className="serviceWorkShelfCards"
@@ -464,7 +683,7 @@ export default function ScrollBoardHome({ initialStage }) {
                   >
                   {workCards.map((project, workIndex) => {
                     const workRevealDuration = 0.56
-                    const scrollCardProgress = clamp((workProgress - workIndex * 0.18) / workRevealDuration, 0, 1)
+                    const scrollCardProgress = clamp((workCardsProgress - workIndex * 0.18) / workRevealDuration, 0, 1)
                     const isReturningWork = returningFromDetail && activeDetail?.kind === 'work'
                     const isSelectedReturningWork = isReturningWork && workIndex === activeDetail.index
                     const siblingReturnProgress = isReturningWork
@@ -516,30 +735,85 @@ export default function ScrollBoardHome({ initialStage }) {
                 style={{ opacity: boxContactProgress }}
               />
               <section
-                className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}`}
-                aria-labelledby="about-transition-title"
-                style={{ opacity: aboutProgress }}
+                className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}${isAboutInteractive ? ' is-interactive' : ''}`}
+                aria-label={t('nav.about')}
+                aria-hidden={!isAboutInteractive}
+                inert={!isAboutInteractive}
+                style={{ opacity: aboutProgress * (1 - contactProgress) }}
               >
-                <div
-                  className="aboutTransitionImage"
-                  aria-hidden="true"
+                <aside
+                  className="aboutTransitionIdentity"
                   style={{
                     flexBasis: `${36 * aboutImageProgress}%`,
                     height: isMobile ? `${36 * aboutImageProgress}%` : undefined,
                   }}
-                />
-                <div className="aboutTransitionText" style={{ opacity: aboutTextProgress * (1 - contactProgress) }}>
-                  <p className="aboutTransitionKicker">{t('nav.about')}</p>
-                  <h3 id="about-transition-title">Melchisedek Philippe Maurice</h3>
-                  <p>{t('about.bio.lead')}</p>
-                  <p>{t('about.bio.body')}</p>
+                >
+                  <span className="aboutIdentityLabel">MAURINEX · {t('about.identity.label')}</span>
+                  <strong>{t('about.identity.promise')}</strong>
+                  <span className="aboutIdentityRule" aria-hidden="true" />
+                  <span className="aboutIdentityDescriptor">{t('about.identity.descriptor')}</span>
+                </aside>
+                <div
+                  ref={aboutContentRef}
+                  className={`aboutTransitionText${activeAboutSection ? ' has-active-section' : ''}`}
+                  style={{ opacity: aboutTextProgress * (1 - contactProgress) }}
+                >
+                  <div ref={aboutGridRef} className={`aboutSectionGrid${activeAboutSection ? ' has-active-card' : ''}`}>
+                    <h2 className="aboutOverviewHeading">{t('about.overview.kicker')}</h2>
+                    {aboutSections.map((section, index) => (
+                      <article
+                        className={`aboutSectionCard aboutSectionCard--${section.id}${activeAboutSection === section.id ? ' is-selected' : ''}${activeAboutSection && activeAboutSection !== section.id ? ' is-dismissed' : ''}${activeAboutSection === section.id && aboutSectionExpanded ? ' is-expanded' : ''}`}
+                        key={section.id}
+                        aria-hidden={Boolean(activeAboutSection && activeAboutSection !== section.id)}
+                        style={activeAboutSection === section.id && aboutSectionOrigin ? {
+                          '--about-card-left': `${aboutSectionOrigin.left}px`,
+                          '--about-card-top': `${aboutSectionOrigin.top}px`,
+                          '--about-card-width': `${aboutSectionOrigin.width}px`,
+                          '--about-card-height': `${aboutSectionOrigin.height}px`,
+                          left: aboutSectionExpanded ? 0 : `${aboutSectionOrigin.left}px`,
+                          top: aboutSectionExpanded ? 0 : `${aboutSectionOrigin.top}px`,
+                          width: aboutSectionExpanded ? '100%' : `${aboutSectionOrigin.width}px`,
+                          height: aboutSectionExpanded ? '100%' : `${aboutSectionOrigin.height}px`,
+                        } : undefined}
+                      >
+                        <button
+                          type="button"
+                          className="aboutSectionCardOpen"
+                          aria-expanded={activeAboutSection === section.id}
+                          aria-hidden={activeAboutSection === section.id}
+                          inert={activeAboutSection === section.id}
+                          onClick={(event) => openAboutSection(section.id, event)}
+                        >
+                          <span className="aboutSectionCardIndex">{String(index + 1).padStart(2, '0')}</span>
+                          <span className="aboutSectionCardCopy">
+                            <strong>{section.title}</strong>
+                            <span>{section.teaser}</span>
+                          </span>
+                          <span className="aboutSectionCardArrow" aria-hidden="true">↗</span>
+                        </button>
+                        {activeAboutSection === section.id && (
+                          <section className="aboutSectionDetail" aria-labelledby="about-section-detail-title">
+                            <button ref={aboutSectionBackRef} type="button" className="aboutSectionDetailBack" onClick={closeAboutSection}>
+                              <span aria-hidden="true">←</span> {t('about.overview.back')}
+                            </button>
+                            <div className="aboutSectionDetailHeading">
+                              <span className="aboutStoryIndex">{String(index + 1).padStart(2, '0')} / 05</span>
+                              <h2 id="about-section-detail-title">{section.title}</h2>
+                            </div>
+                            <div className="aboutSectionDetailContent">{aboutDetailContent[activeAboutSection]}</div>
+                          </section>
+                        )}
+                      </article>
+                    ))}
+                    {activeAboutSection && <div className={`aboutSectionCardPlaceholder aboutSectionCardPlaceholder--${activeAboutSection}`} aria-hidden="true" />}
+                  </div>
                 </div>
               </section>
               <div
-                className={`serviceContactStage${contactProgress === 1 ? ' is-interactive' : ''}`}
+                className={`serviceContactStage${isContactInteractive ? ' is-interactive' : ''}`}
                 style={{ opacity: contactProgress }}
-                aria-hidden={contactProgress < 1}
-                inert={contactProgress < 1}
+                aria-hidden={!isContactInteractive}
+                inert={!isContactInteractive}
               >
                 <ContactPanel />
               </div>
@@ -580,29 +854,54 @@ export default function ScrollBoardHome({ initialStage }) {
                       <span aria-hidden="true">←</span> {t('ui.back')}
                     </button>
                     <div className="serviceDetailCopy">
-                      <p className="serviceDetailKicker">{activeDetail.kind === 'service' ? t('nav.services') : selectedItem.type}</p>
-                      <h2 id="service-detail-title">{selectedItem.title || selectedItem.name}</h2>
+                      {activeDetail.kind !== 'service' && selectedItem.type && (
+                        <p className="serviceDetailKicker">{t(`work.project.${selectedItem.id}.type`)}</p>
+                      )}
                       {activeDetail.kind === 'service' ? (
                         <>
+                          <div className="serviceDetailTitleRow">
+                            <h2 id="service-detail-title">{selectedItem.title || selectedItem.name}</h2>
+                            <button
+                              className="serviceDetailRequestLink"
+                              type="button"
+                              onClick={() => {
+                                window.dispatchEvent(new CustomEvent('maurinex:contact-service-request', {
+                                  detail: { serviceId: selectedItem.id },
+                                }))
+                                window.dispatchEvent(new CustomEvent('maurinex:home-navigate', {
+                                  detail: { stage: 'contact' },
+                                }))
+                              }}
+                            >
+                              {t('contact.request.chooseThis')} <span aria-hidden="true">↗</span>
+                            </button>
+                          </div>
                           <p className="serviceDetailLead">{selectedItem.tagline}</p>
                           <div className="serviceDetailTiers">
                             {selectedItem.tiers.map((tier) => (
                               <article className="serviceDetailTier" key={tier.nameKey}>
-                                <div className="serviceDetailTierHead">
-                                  <h3>{tier.name}</h3>
-                                  <span>{tier.price}</span>
-                                </div>
+                                <div className="serviceDetailTierHead"><h3>{tier.name}</h3></div>
+                                {tier.inheritLabel && <p className="serviceDetailTierInherit">{tier.inheritLabel}</p>}
                                 <p>{tier.desc}</p>
+                                <ul className="serviceDetailFeatures">
+                                  {tier.features.map((feature, featureIndex) => <li key={`${tier.nameKey}-${featureIndex}`}>{feature}</li>)}
+                                </ul>
                               </article>
                             ))}
                           </div>
                         </>
                       ) : (
                         <>
-                          <p className="serviceDetailLead">{selectedItem.desc}</p>
-                          <p className="serviceDetailMeta">{selectedItem.year} · {selectedItem.type}</p>
+                          <h2 id="service-detail-title">{selectedItem.title || selectedItem.name}</h2>
+                          {selectedItem.desc && <p className="serviceDetailLead">{t(`work.project.${selectedItem.id}.desc`)}</p>}
+                          {(selectedItem.year || selectedItem.type) && (
+                            <p className="serviceDetailMeta">{[selectedItem.year, selectedItem.type && t(`work.project.${selectedItem.id}.type`)].filter(Boolean).join(' · ')}</p>
+                          )}
                           <ul className="serviceDetailStack">
-                            {selectedItem.stack.map((item) => <li key={item}>{item}</li>)}
+                            {selectedItem.stack.map((item) => {
+                              const translationKey = PROJECT_STACK_TRANSLATIONS[selectedItem.id]?.[item]
+                              return <li key={item}>{translationKey ? t(translationKey) : item}</li>
+                            })}
                           </ul>
                           {selectedItem.url && (
                             <a className="serviceDetailLink" href={selectedItem.url} target="_blank" rel="noopener noreferrer">
