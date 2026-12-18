@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { LANGUAGE_NAMES, LOCALES, useLang, useT } from '@mx/i18n'
-import ScrollBoardHome from './ScrollBoardHome.jsx'
+import MobileHome from './MobileHome.jsx'
 import ContactPanel from './ContactPanel.jsx'
 import { WORK_STAGE_HIDDEN } from './homeStageConfig.js'
+
+const ScrollBoardHome = React.lazy(() => import('./ScrollBoardHome.jsx'))
 
 const NAV_ITEMS = [
   { path: '/', stage: 'home', key: 'nav.home' },
@@ -135,6 +137,10 @@ function HeaderThemeSwitcher({ theme, onToggle }) {
 
 export default function BlackScreensApp() {
   const t = useT()
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 700px)').matches)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef(null)
+  const menuButtonRef = useRef(null)
   const [theme, setTheme] = useState(readSavedTheme)
   const [isThemeTransitioning, setIsThemeTransitioning] = useState(false)
   const themeTransitionTimerRef = useRef(0)
@@ -152,6 +158,33 @@ export default function BlackScreensApp() {
     NAV_ITEMS.some((item) => item.path === path) ||
     path === '/legal/privacy' ||
     path === '/legal/terms'
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 700px)')
+    const update = () => setIsMobile(query.matches)
+    query.addEventListener('change', update)
+    update()
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const outside = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false)
+    }
+    const escape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [menuOpen])
 
   const toggleTheme = () => {
     if (isThemeTransitioning) return
@@ -202,8 +235,22 @@ export default function BlackScreensApp() {
     <div className={`blackScreen${path === '/' ? ' blackScreenHomeRoute' : ''}${isThemeTransitioning ? ' is-theme-transitioning' : ''}`}>
       <a className="blackScreenSkip" href="#main">{t('common.skipToContent')}</a>
 
-      <header className="blackScreenHeader">
-        <a className="blackScreenHome" href="/" aria-label="Maurinex"><span>M</span><span className="heroAccent">Λ</span><span>U</span><span>R</span><span className="heroAccent">I</span><span>N</span><span>E</span><span>X</span></a>
+      <header className="blackScreenHeader" ref={headerRef}>
+        <a className="blackScreenHome" href="/" aria-label="MΛURINEX home"><span>M</span><span className="heroAccent">Λ</span><span>U</span><span>R</span><span className="heroAccent">I</span><span>N</span><span>E</span><span>X</span></a>
+        {isMobile && (
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="mobileMenuButton"
+            aria-label={t('footer.nav.title')}
+            aria-expanded={menuOpen}
+            aria-controls="header-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true" />
+          </button>
+        )}
+        <div id="header-menu" className={`headerMenu${menuOpen ? ' is-open' : ''}`}>
         <nav aria-label={t('footer.nav.title')}>
           {NAV_ITEMS.filter((item) => item.visible !== false).map((item) => (
             <a
@@ -213,6 +260,7 @@ export default function BlackScreensApp() {
                 ? (activeStage === item.stage ? 'location' : undefined)
                 : (path === item.path ? 'page' : undefined)}
               onClick={(event) => {
+                setMenuOpen(false)
                 if (path !== '/') return
                 event.preventDefault()
                 window.dispatchEvent(new CustomEvent('maurinex:home-navigate', {
@@ -228,10 +276,11 @@ export default function BlackScreensApp() {
           <HeaderThemeSwitcher theme={theme} onToggle={toggleTheme} />
           <HeaderLanguageSwitcher />
         </div>
+        </div>
       </header>
 
       {path === '/' ? (
-        <ScrollBoardHome initialStage={initialStage} />
+        isMobile ? <MobileHome /> : <React.Suspense fallback={<main id="main" />}><ScrollBoardHome initialStage={initialStage} /></React.Suspense>
       ) : (
         <main id="main" className="blackScreenMain" tabIndex={-1}>
           <h1>{title}</h1>

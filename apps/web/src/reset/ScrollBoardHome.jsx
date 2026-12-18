@@ -669,7 +669,7 @@ export default function ScrollBoardHome({ initialStage }) {
                 className={`serviceWorkShelf${isWorkCardsInteractive ? ' is-interactive' : ''}`}
                 aria-label={t('nav.work')}
                 aria-hidden={WORK_STAGE_HIDDEN}
-                inert={WORK_STAGE_HIDDEN}
+                inert={WORK_STAGE_HIDDEN ? '' : undefined}
                 style={{
                   opacity: workProgress * (1 - aboutProgress),
                   height: `${workShelfHeight}%`,
@@ -738,7 +738,7 @@ export default function ScrollBoardHome({ initialStage }) {
                 className={`aboutTransitionStage${isMobile ? ' is-mobile' : ''}${isAboutInteractive ? ' is-interactive' : ''}`}
                 aria-label={t('nav.about')}
                 aria-hidden={!isAboutInteractive}
-                inert={!isAboutInteractive}
+                inert={!isAboutInteractive ? '' : undefined}
                 style={{ opacity: aboutProgress * (1 - contactProgress) }}
               >
                 <aside
@@ -781,7 +781,7 @@ export default function ScrollBoardHome({ initialStage }) {
                           className="aboutSectionCardOpen"
                           aria-expanded={activeAboutSection === section.id}
                           aria-hidden={activeAboutSection === section.id}
-                          inert={activeAboutSection === section.id}
+                          inert={activeAboutSection === section.id ? '' : undefined}
                           onClick={(event) => openAboutSection(section.id, event)}
                         >
                           <span className="aboutSectionCardIndex">{String(index + 1).padStart(2, '0')}</span>
@@ -813,7 +813,7 @@ export default function ScrollBoardHome({ initialStage }) {
                 className={`serviceContactStage${isContactInteractive ? ' is-interactive' : ''}`}
                 style={{ opacity: contactProgress }}
                 aria-hidden={!isContactInteractive}
-                inert={!isContactInteractive}
+                inert={!isContactInteractive ? '' : undefined}
               >
                 <ContactPanel />
               </div>

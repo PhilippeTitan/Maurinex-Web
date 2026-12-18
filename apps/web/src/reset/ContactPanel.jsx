@@ -74,22 +74,22 @@ export default function ContactPanel({ className = '' }) {
         <div className="scrollContactGroups">
           <div className="scrollContactGroup" aria-labelledby="scroll-contact-business">
             <h3 id="scroll-contact-business">{t('contact.business.title')}</h3>
-            <a href={`mailto:${COMPANY.email}`}>
+            <a href={`mailto:${COMPANY.email}`} aria-label={`${t('contact.field.email')}: ${COMPANY.email}`} title={t('contact.field.email')}>
               <span className="scrollContactLinkIcon scrollContactLinkIcon--email"><ContactIcon type="email" /></span>
               <span className="scrollContactLinkCopy"><span>{t('contact.field.email')}</span><span>{COMPANY.email}</span></span>
             </a>
-            <a href={COMPANY.whatsapp.url} target="_blank" rel="noopener noreferrer">
+            <a href={COMPANY.whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp Business: ${COMPANY.whatsapp.display}`} title="WhatsApp Business">
               <span className="scrollContactLinkIcon scrollContactLinkIcon--whatsapp"><ContactIcon type="whatsapp" /></span>
               <span className="scrollContactLinkCopy"><span>{t('contact.whatsapp.business')}</span><span>{COMPANY.whatsapp.display}</span></span>
             </a>
           </div>
           <div className="scrollContactGroup scrollContactSocials" aria-labelledby="scroll-contact-socials">
             <h3 id="scroll-contact-socials">{t('contact.social.title')}</h3>
-            <a href={COMPANY.social.instagram.url} target="_blank" rel="noopener noreferrer">
+            <a href={COMPANY.social.instagram.url} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${COMPANY.social.instagram.handle}`} title="Instagram">
               <span className="scrollContactLinkIcon scrollContactLinkIcon--instagram"><ContactIcon type="instagram" /></span>
               <span className="scrollContactLinkCopy"><span>Instagram</span><span>{COMPANY.social.instagram.handle}</span></span>
             </a>
-            <a href={COMPANY.social.facebook.url} target="_blank" rel="noopener noreferrer">
+            <a href={COMPANY.social.facebook.url} target="_blank" rel="noopener noreferrer" aria-label={`Facebook ${COMPANY.social.facebook.handle}`} title="Facebook">
               <span className="scrollContactLinkIcon scrollContactLinkIcon--facebook"><ContactIcon type="facebook" /></span>
               <span className="scrollContactLinkCopy"><span>Facebook</span><span>{COMPANY.social.facebook.handle}</span></span>
             </a>
